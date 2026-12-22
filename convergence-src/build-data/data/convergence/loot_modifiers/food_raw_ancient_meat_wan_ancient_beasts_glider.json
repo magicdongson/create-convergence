@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "table": "convergence:entities/food/raw_ancient_meat_wan_ancient_beasts_glider",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "wan_ancient_beasts:entities/glider"
+    }
+  ]
+}

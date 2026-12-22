@@ -13,5 +13,16 @@
  "item.flavorbuffs.clam_chowder": "Clam Chowder",
  "item.flavorbuffs.skygrazer_skewer": "Skygrazer Skewer",
  "item.flavorbuffs.cloudgrazer_stew": "Cloudgrazer Stew",
- "item.flavorbuffs.toxlacanth_roll": "Toxlacanth Roll"
+ "item.flavorbuffs.toxlacanth_roll": "Toxlacanth Roll",
+ "item.flavorbuffs.raw_reptile_meat": "Raw Reptile Meat",
+ "item.flavorbuffs.cooked_reptile_meat": "Cooked Reptile Meat",
+ "item.flavorbuffs.raw_shark_fillet": "Raw Shark Fillet",
+ "item.flavorbuffs.cooked_shark_fillet": "Cooked Shark Fillet",
+ "item.flavorbuffs.raw_sky_fillet": "Raw Sky Fillet",
+ "item.flavorbuffs.cooked_sky_fillet": "Cooked Sky Fillet",
+ "item.flavorbuffs.reptile_kebab": "Reptile Kebab",
+ "item.flavorbuffs.gator_gumbo": "Gator Gumbo",
+ "item.flavorbuffs.shark_fin_soup": "Shark Fin Soup",
+ "item.flavorbuffs.sky_fillet_roll": "Sky Fillet Roll",
+ "item.flavorbuffs.dino_roast": "Dino Roast"
 }

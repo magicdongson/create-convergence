@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#ec_ad:spawns_chorusoatls",
+  "spawners": {
+    "type": "ec_ad:chorusoatl",
+    "maxCount": 5,
+    "minCount": 3,
+    "weight": 3
+  }
+}

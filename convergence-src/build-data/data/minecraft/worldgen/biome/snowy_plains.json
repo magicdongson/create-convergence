@@ -6,7 +6,7 @@
       "minecraft:canyon"
     ]
   },
-  "creature_spawn_probability": 0.105,
+  "creature_spawn_probability": 0.1155,
   "downfall": 0.5,
   "effects": {
     "fog_color": 12638463,
@@ -102,7 +102,7 @@
         "type": "minecraft:rabbit",
         "maxCount": 3,
         "minCount": 2,
-        "weight": 10
+        "weight": 8
       },
       {
         "type": "minecraft:polar_bear",
@@ -117,55 +117,55 @@
         "type": "minecraft:spider",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 85
       },
       {
         "type": "minecraft:zombie",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 95
+        "weight": 81
       },
       {
         "type": "minecraft:zombie_villager",
         "maxCount": 1,
         "minCount": 1,
-        "weight": 5
+        "weight": 4
       },
       {
         "type": "minecraft:skeleton",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 20
+        "weight": 17
       },
       {
         "type": "minecraft:creeper",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 85
       },
       {
         "type": "minecraft:slime",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 85
       },
       {
         "type": "minecraft:enderman",
         "maxCount": 4,
         "minCount": 1,
-        "weight": 10
+        "weight": 8
       },
       {
         "type": "minecraft:witch",
         "maxCount": 1,
         "minCount": 1,
-        "weight": 5
+        "weight": 4
       },
       {
         "type": "minecraft:stray",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 80
+        "weight": 68
       }
     ],
     "underground_water_creature": [

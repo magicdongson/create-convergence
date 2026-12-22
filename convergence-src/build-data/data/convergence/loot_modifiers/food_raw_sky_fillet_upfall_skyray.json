@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "table": "convergence:entities/food/raw_sky_fillet_upfall_skyray",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "upfall:entities/skyray"
+    }
+  ]
+}

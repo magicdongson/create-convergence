@@ -113,7 +113,7 @@
         "type": "minecraft:goat",
         "maxCount": 3,
         "minCount": 1,
-        "weight": 5
+        "weight": 4
       }
     ],
     "misc": [],
@@ -122,13 +122,13 @@
         "type": "minecraft:spider",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 85
       },
       {
         "type": "minecraft:zombie",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 19
+        "weight": 16
       },
       {
         "type": "minecraft:zombie_villager",
@@ -140,37 +140,37 @@
         "type": "minecraft:skeleton",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 85
       },
       {
         "type": "minecraft:creeper",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 85
       },
       {
         "type": "minecraft:slime",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 100
+        "weight": 85
       },
       {
         "type": "minecraft:enderman",
         "maxCount": 4,
         "minCount": 1,
-        "weight": 10
+        "weight": 8
       },
       {
         "type": "minecraft:witch",
         "maxCount": 1,
         "minCount": 1,
-        "weight": 5
+        "weight": 4
       },
       {
         "type": "minecraft:husk",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 80
+        "weight": 68
       }
     ],
     "underground_water_creature": [
@@ -185,5 +185,5 @@
     "water_creature": []
   },
   "temperature": 0.0,
-  "creature_spawn_probability": 0.15
+  "creature_spawn_probability": 0.165
 }

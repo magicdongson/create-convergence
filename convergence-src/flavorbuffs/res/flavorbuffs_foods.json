@@ -1,50 +1,645 @@
 {
-  "_doc": "Dishes for modded animal drops. One source for: item registration (FlavorBuffs.java), their base effects, recipes (gen/modules/97_dishes.py) and textures/models/lang (tools/dish_art.py). effects = effect:seconds[:amplifier] before the processing-depth scaling. recipe: shapeless list, or {pot: [...]} for the Farmer's Delight cooking pot. art: [base texture, hue shift in degrees, saturation factor, value factor].",
-  "foods": [
-    {"id": "mammoth_jerky", "name": "Mammoth Jerky", "nutrition": 5, "saturation": 0.7, "fast": true,
-     "effects": ["resistance:45"], "recipe": ["naturalist:cooked_mammoth_meat", "minecraft:sugar"], "count": 2,
-     "art": ["farmersdelight:item/chicken_cuts", 25, 1.7, 0.62]},
-    {"id": "mammoth_pot_roast", "name": "Mammoth Pot Roast", "nutrition": 14, "saturation": 0.85, "bowl": true,
-     "effects": ["resistance:60", "health_boost:90"], "recipe": {"pot": ["naturalist:cooked_mammoth_meat", "#c:crops/potato", "#c:crops/carrot", "#c:crops/onion"]},
-     "art": ["farmersdelight:item/beef_stew", -10, 0.85, 0.9]},
-    {"id": "primal_skewer", "name": "Primal Skewer", "nutrition": 9, "saturation": 0.8,
-     "effects": ["strength:30"], "recipe": ["wan_ancient_beasts:cooked_ancient_meat", "minecraft:stick", "#c:crops/onion"],
-     "art": ["farmersdelight:item/barbecue_stick", -10, 1.0, 0.85]},
-    {"id": "primal_stew", "name": "Primal Stew", "nutrition": 13, "saturation": 0.85, "bowl": true,
-     "effects": ["strength:45", "haste:45"], "recipe": {"pot": ["wan_ancient_beasts:cooked_ancient_meat", "minecraft:brown_mushroom", "#c:crops/potato", "#c:crops/tomato"]},
-     "art": ["farmersdelight:item/vegetable_soup", -20, 0.9, 0.85]},
-    {"id": "megafauna_platter", "name": "Megafauna Platter", "nutrition": 20, "saturation": 1.0,
-     "effects": ["resistance:90", "strength:60"], "recipe": ["flavorbuffs:mammoth_pot_roast", "flavorbuffs:primal_skewer", "minecraft:baked_potato"],
-     "art": ["farmersdelight:item/steak_and_potatoes", -15, 0.95, 0.9]},
-    {"id": "hunters_stew", "name": "Hunter's Stew", "nutrition": 12, "saturation": 0.8, "bowl": true,
-     "effects": ["speed:45", "night_vision:60"], "recipe": {"pot": ["naturalist:venison", "minecraft:red_mushroom", "#c:crops/potato", "minecraft:sweet_berries"]},
-     "art": ["farmersdelight:item/fish_stew", 15, 0.8, 0.85]},
-    {"id": "bushmeat_wrap", "name": "Bushmeat Wrap", "nutrition": 10, "saturation": 0.8,
-     "effects": ["jump_boost:30", "speed:30"], "recipe": ["naturalist:cooked_bushmeat", "minecraft:bread", "#c:crops/cabbage"],
-     "art": ["farmersdelight:item/mutton_wrap", 5, 0.9, 0.9]},
-    {"id": "roast_duck_with_berries", "name": "Roast Duck with Berries", "nutrition": 11, "saturation": 0.8,
-     "effects": ["slow_falling:30", "regeneration:8"], "recipe": ["naturalist:cooked_duck", "minecraft:sweet_berries", "minecraft:sweet_berries", "minecraft:bread"],
-     "art": ["farmersdelight:item/roasted_mutton_chops", 8, 1.0, 0.9]},
-    {"id": "drumstick_basket", "name": "Drumstick Basket", "nutrition": 12, "saturation": 0.7,
-     "effects": ["speed:40"], "recipe": ["naturalist:cooked_drumstick", "naturalist:cooked_drumstick", "minecraft:bread"],
-     "art": ["farmersdelight:item/bacon_sandwich", -5, 0.95, 1.0]},
-    {"id": "crispy_lizard_tail", "name": "Crispy Lizard Tail", "nutrition": 6, "saturation": 0.6, "fast": true,
-     "effects": ["regeneration:10"], "recipe": ["naturalist:cooked_lizard_tail", "#c:crops/onion"],
-     "art": ["naturalist:item/cooked_lizard_tail", 10, 1.1, 0.75]},
-    {"id": "crab_cakes", "name": "Crab Cakes", "nutrition": 7, "saturation": 0.7, "fast": true,
-     "effects": ["water_breathing:60", "resistance:30"], "recipe": ["naturalist:cooked_crab_meat", "minecraft:bread", "minecraft:egg"], "count": 2,
-     "art": ["farmersdelight:item/dumplings", -15, 1.1, 0.95]},
-    {"id": "clam_chowder", "name": "Clam Chowder", "nutrition": 11, "saturation": 0.8, "bowl": true,
-     "effects": ["water_breathing:90", "regeneration:8"], "recipe": {"pot": ["naturalist:clam_meat", "#c:drinks/milk", "#c:crops/potato", "#c:crops/onion"]},
-     "art": ["farmersdelight:item/baked_cod_stew", 0, 0.5, 1.05]},
-    {"id": "skygrazer_skewer", "name": "Skygrazer Skewer", "nutrition": 9, "saturation": 0.75,
-     "effects": ["slow_falling:40", "jump_boost:30"], "recipe": ["upfall:cooked_skygrazer_meat", "minecraft:stick", "minecraft:sweet_berries"],
-     "art": ["farmersdelight:item/barbecue_stick", 170, 0.55, 1.0]},
-    {"id": "cloudgrazer_stew", "name": "Cloudgrazer Stew", "nutrition": 12, "saturation": 0.8, "bowl": true,
-     "effects": ["slow_falling:60", "regeneration:8"], "recipe": {"pot": ["upfall:raw_skygrazer_meat", "#c:crops/potato", "#c:crops/carrot", "#c:crops/onion"]},
-     "art": ["farmersdelight:item/vegetable_soup", 185, 0.45, 1.05]},
-    {"id": "toxlacanth_roll", "name": "Toxlacanth Roll", "nutrition": 7, "saturation": 0.7, "fast": true,
-     "effects": ["water_breathing:60", "resistance:20"], "recipe": ["wan_ancient_beasts:cooked_toxlacanth", "farmersdelight:cooked_rice", "minecraft:dried_kelp"], "count": 2,
-     "art": ["farmersdelight:item/salmon_roll", 95, 0.6, 0.85]}
-  ]
+ "_doc": "Dishes for modded animal drops. One source for: item registration (FlavorBuffs.java), their base effects, recipes (gen/modules/97_dishes.py) and textures/models/lang (tools/dish_art.py). effects = effect:seconds[:amplifier] before the processing-depth scaling. recipe: shapeless list, or {pot: [...]} for the Farmer's Delight cooking pot. art: [base texture, hue shift in degrees, saturation factor, value factor]. Raw meats have recipe null; cooked ones have cook: <raw id> (furnace, smoker, campfire). drops: mobs that drop a raw meat (gen/modules/97_dishes.py writes the loot).",
+ "foods": [
+  {
+   "id": "mammoth_jerky",
+   "name": "Mammoth Jerky",
+   "nutrition": 5,
+   "saturation": 0.7,
+   "fast": true,
+   "effects": [
+    "resistance:45"
+   ],
+   "recipe": [
+    "naturalist:cooked_mammoth_meat",
+    "minecraft:sugar"
+   ],
+   "count": 2,
+   "art": [
+    "farmersdelight:item/chicken_cuts",
+    25,
+    1.7,
+    0.62
+   ]
+  },
+  {
+   "id": "mammoth_pot_roast",
+   "name": "Mammoth Pot Roast",
+   "nutrition": 14,
+   "saturation": 0.85,
+   "bowl": true,
+   "effects": [
+    "resistance:60",
+    "health_boost:90"
+   ],
+   "recipe": {
+    "pot": [
+     "naturalist:cooked_mammoth_meat",
+     "#c:crops/potato",
+     "#c:crops/carrot",
+     "#c:crops/onion"
+    ]
+   },
+   "art": [
+    "farmersdelight:item/beef_stew",
+    -10,
+    0.85,
+    0.9
+   ]
+  },
+  {
+   "id": "primal_skewer",
+   "name": "Primal Skewer",
+   "nutrition": 9,
+   "saturation": 0.8,
+   "effects": [
+    "strength:30"
+   ],
+   "recipe": [
+    "wan_ancient_beasts:cooked_ancient_meat",
+    "minecraft:stick",
+    "#c:crops/onion"
+   ],
+   "art": [
+    "farmersdelight:item/barbecue_stick",
+    -10,
+    1.0,
+    0.85
+   ]
+  },
+  {
+   "id": "primal_stew",
+   "name": "Primal Stew",
+   "nutrition": 13,
+   "saturation": 0.85,
+   "bowl": true,
+   "effects": [
+    "strength:45",
+    "haste:45"
+   ],
+   "recipe": {
+    "pot": [
+     "wan_ancient_beasts:cooked_ancient_meat",
+     "minecraft:brown_mushroom",
+     "#c:crops/potato",
+     "#c:crops/tomato"
+    ]
+   },
+   "art": [
+    "farmersdelight:item/vegetable_soup",
+    -20,
+    0.9,
+    0.85
+   ]
+  },
+  {
+   "id": "megafauna_platter",
+   "name": "Megafauna Platter",
+   "nutrition": 20,
+   "saturation": 1.0,
+   "effects": [
+    "resistance:90",
+    "strength:60"
+   ],
+   "recipe": [
+    "flavorbuffs:mammoth_pot_roast",
+    "flavorbuffs:primal_skewer",
+    "minecraft:baked_potato"
+   ],
+   "art": [
+    "farmersdelight:item/steak_and_potatoes",
+    -15,
+    0.95,
+    0.9
+   ]
+  },
+  {
+   "id": "hunters_stew",
+   "name": "Hunter's Stew",
+   "nutrition": 12,
+   "saturation": 0.8,
+   "bowl": true,
+   "effects": [
+    "speed:45",
+    "night_vision:60"
+   ],
+   "recipe": {
+    "pot": [
+     "naturalist:venison",
+     "minecraft:red_mushroom",
+     "#c:crops/potato",
+     "minecraft:sweet_berries"
+    ]
+   },
+   "art": [
+    "farmersdelight:item/fish_stew",
+    15,
+    0.8,
+    0.85
+   ]
+  },
+  {
+   "id": "bushmeat_wrap",
+   "name": "Bushmeat Wrap",
+   "nutrition": 10,
+   "saturation": 0.8,
+   "effects": [
+    "jump_boost:30",
+    "speed:30"
+   ],
+   "recipe": [
+    "naturalist:cooked_bushmeat",
+    "minecraft:bread",
+    "#c:crops/cabbage"
+   ],
+   "art": [
+    "farmersdelight:item/mutton_wrap",
+    5,
+    0.9,
+    0.9
+   ]
+  },
+  {
+   "id": "roast_duck_with_berries",
+   "name": "Roast Duck with Berries",
+   "nutrition": 11,
+   "saturation": 0.8,
+   "effects": [
+    "slow_falling:30",
+    "regeneration:8"
+   ],
+   "recipe": [
+    "naturalist:cooked_duck",
+    "minecraft:sweet_berries",
+    "minecraft:sweet_berries",
+    "minecraft:bread"
+   ],
+   "art": [
+    "farmersdelight:item/roasted_mutton_chops",
+    8,
+    1.0,
+    0.9
+   ]
+  },
+  {
+   "id": "drumstick_basket",
+   "name": "Drumstick Basket",
+   "nutrition": 12,
+   "saturation": 0.7,
+   "effects": [
+    "speed:40"
+   ],
+   "recipe": [
+    "naturalist:cooked_drumstick",
+    "naturalist:cooked_drumstick",
+    "minecraft:bread"
+   ],
+   "art": [
+    "farmersdelight:item/bacon_sandwich",
+    -5,
+    0.95,
+    1.0
+   ]
+  },
+  {
+   "id": "crispy_lizard_tail",
+   "name": "Crispy Lizard Tail",
+   "nutrition": 6,
+   "saturation": 0.6,
+   "fast": true,
+   "effects": [
+    "regeneration:10"
+   ],
+   "recipe": [
+    "naturalist:cooked_lizard_tail",
+    "#c:crops/onion"
+   ],
+   "art": [
+    "naturalist:item/cooked_lizard_tail",
+    10,
+    1.1,
+    0.75
+   ]
+  },
+  {
+   "id": "crab_cakes",
+   "name": "Crab Cakes",
+   "nutrition": 7,
+   "saturation": 0.7,
+   "fast": true,
+   "effects": [
+    "water_breathing:60",
+    "resistance:30"
+   ],
+   "recipe": [
+    "naturalist:cooked_crab_meat",
+    "minecraft:bread",
+    "minecraft:egg"
+   ],
+   "count": 2,
+   "art": [
+    "farmersdelight:item/dumplings",
+    -15,
+    1.1,
+    0.95
+   ]
+  },
+  {
+   "id": "clam_chowder",
+   "name": "Clam Chowder",
+   "nutrition": 11,
+   "saturation": 0.8,
+   "bowl": true,
+   "effects": [
+    "water_breathing:90",
+    "regeneration:8"
+   ],
+   "recipe": {
+    "pot": [
+     "naturalist:clam_meat",
+     "#c:drinks/milk",
+     "#c:crops/potato",
+     "#c:crops/onion"
+    ]
+   },
+   "art": [
+    "farmersdelight:item/baked_cod_stew",
+    0,
+    0.5,
+    1.05
+   ]
+  },
+  {
+   "id": "skygrazer_skewer",
+   "name": "Skygrazer Skewer",
+   "nutrition": 9,
+   "saturation": 0.75,
+   "effects": [
+    "slow_falling:40",
+    "jump_boost:30"
+   ],
+   "recipe": [
+    "upfall:cooked_skygrazer_meat",
+    "minecraft:stick",
+    "minecraft:sweet_berries"
+   ],
+   "art": [
+    "farmersdelight:item/barbecue_stick",
+    170,
+    0.55,
+    1.0
+   ]
+  },
+  {
+   "id": "cloudgrazer_stew",
+   "name": "Cloudgrazer Stew",
+   "nutrition": 12,
+   "saturation": 0.8,
+   "bowl": true,
+   "effects": [
+    "slow_falling:60",
+    "regeneration:8"
+   ],
+   "recipe": {
+    "pot": [
+     "upfall:raw_skygrazer_meat",
+     "#c:crops/potato",
+     "#c:crops/carrot",
+     "#c:crops/onion"
+    ]
+   },
+   "art": [
+    "farmersdelight:item/vegetable_soup",
+    185,
+    0.45,
+    1.05
+   ]
+  },
+  {
+   "id": "toxlacanth_roll",
+   "name": "Toxlacanth Roll",
+   "nutrition": 7,
+   "saturation": 0.7,
+   "fast": true,
+   "effects": [
+    "water_breathing:60",
+    "resistance:20"
+   ],
+   "recipe": [
+    "wan_ancient_beasts:cooked_toxlacanth",
+    "farmersdelight:cooked_rice",
+    "minecraft:dried_kelp"
+   ],
+   "count": 2,
+   "art": [
+    "farmersdelight:item/salmon_roll",
+    95,
+    0.6,
+    0.85
+   ]
+  },
+  {
+   "id": "raw_reptile_meat",
+   "name": "Raw Reptile Meat",
+   "nutrition": 2,
+   "saturation": 0.3,
+   "effects": [],
+   "recipe": null,
+   "art": [
+    "minecraft:item/rabbit",
+    95,
+    0.8,
+    0.95
+   ],
+   "drops": {
+    "naturalist:alligator": [
+     1,
+     3
+    ],
+    "naturalist:snake": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "cooked_reptile_meat",
+   "name": "Cooked Reptile Meat",
+   "nutrition": 6,
+   "saturation": 0.7,
+   "effects": [
+    "resistance:20"
+   ],
+   "recipe": null,
+   "cook": "flavorbuffs:raw_reptile_meat",
+   "art": [
+    "minecraft:item/cooked_rabbit",
+    70,
+    0.8,
+    0.9
+   ]
+  },
+  {
+   "id": "raw_shark_fillet",
+   "name": "Raw Shark Fillet",
+   "nutrition": 2,
+   "saturation": 0.3,
+   "effects": [],
+   "recipe": null,
+   "art": [
+    "minecraft:item/salmon",
+    190,
+    0.55,
+    1.0
+   ],
+   "drops": {
+    "naturalist:great_white_shark": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "id": "cooked_shark_fillet",
+   "name": "Cooked Shark Fillet",
+   "nutrition": 7,
+   "saturation": 0.8,
+   "effects": [
+    "water_breathing:45"
+   ],
+   "recipe": null,
+   "cook": "flavorbuffs:raw_shark_fillet",
+   "art": [
+    "minecraft:item/cooked_salmon",
+    170,
+    0.5,
+    0.95
+   ]
+  },
+  {
+   "id": "raw_sky_fillet",
+   "name": "Raw Sky Fillet",
+   "nutrition": 2,
+   "saturation": 0.3,
+   "effects": [],
+   "recipe": null,
+   "art": [
+    "minecraft:item/cod",
+    210,
+    0.9,
+    1.1
+   ],
+   "drops": {
+    "upfall:skyray": [
+     1,
+     2
+    ],
+    "upfall:loftkin": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "cooked_sky_fillet",
+   "name": "Cooked Sky Fillet",
+   "nutrition": 6,
+   "saturation": 0.7,
+   "effects": [
+    "slow_falling:30"
+   ],
+   "recipe": null,
+   "cook": "flavorbuffs:raw_sky_fillet",
+   "art": [
+    "minecraft:item/cooked_cod",
+    200,
+    0.9,
+    1.05
+   ]
+  },
+  {
+   "id": "reptile_kebab",
+   "name": "Reptile Kebab",
+   "nutrition": 9,
+   "saturation": 0.8,
+   "effects": [
+    "resistance:40"
+   ],
+   "recipe": [
+    "flavorbuffs:cooked_reptile_meat",
+    "flavorbuffs:cooked_reptile_meat",
+    "#c:crops/onion",
+    "minecraft:stick"
+   ],
+   "art": [
+    "farmersdelight:item/barbecue_stick",
+    40,
+    0.9,
+    0.85
+   ]
+  },
+  {
+   "id": "gator_gumbo",
+   "name": "Gator Gumbo",
+   "nutrition": 13,
+   "saturation": 0.85,
+   "bowl": true,
+   "effects": [
+    "resistance:60",
+    "strength:30"
+   ],
+   "recipe": {
+    "pot": [
+     "flavorbuffs:raw_reptile_meat",
+     "#c:crops/rice",
+     "#c:crops/tomato",
+     "#c:crops/onion"
+    ]
+   },
+   "art": [
+    "farmersdelight:item/vegetable_soup",
+    15,
+    1.1,
+    0.8
+   ]
+  },
+  {
+   "id": "shark_fin_soup",
+   "name": "Shark Fin Soup",
+   "nutrition": 12,
+   "saturation": 0.85,
+   "bowl": true,
+   "effects": [
+    "water_breathing:120",
+    "dolphins_grace:30"
+   ],
+   "recipe": {
+    "pot": [
+     "flavorbuffs:raw_shark_fillet",
+     "minecraft:dried_kelp",
+     "minecraft:brown_mushroom",
+     "#c:crops/carrot"
+    ]
+   },
+   "art": [
+    "farmersdelight:item/fish_stew",
+    -30,
+    0.7,
+    1.0
+   ]
+  },
+  {
+   "id": "sky_fillet_roll",
+   "name": "Sky Fillet Roll",
+   "nutrition": 8,
+   "saturation": 0.7,
+   "effects": [
+    "slow_falling:60",
+    "jump_boost:30"
+   ],
+   "recipe": [
+    "flavorbuffs:cooked_sky_fillet",
+    "#c:crops/rice",
+    "minecraft:dried_kelp"
+   ],
+   "count": 2,
+   "art": [
+    "farmersdelight:item/salmon_roll",
+    180,
+    0.8,
+    1.05
+   ]
+  },
+  {
+   "id": "dino_roast",
+   "name": "Dino Roast",
+   "nutrition": 14,
+   "saturation": 0.9,
+   "bowl": true,
+   "effects": [
+    "strength:60",
+    "resistance:40"
+   ],
+   "recipe": {
+    "pot": [
+     "wan_ancient_beasts:raw_ancient_meat",
+     "#c:crops/potato",
+     "#c:crops/carrot",
+     "#c:crops/onion"
+    ]
+   },
+   "art": [
+    "farmersdelight:item/roast_chicken",
+    -10,
+    1.0,
+    0.75
+   ]
+  }
+ ],
+ "extra_drops": {
+  "wan_ancient_beasts:raw_ancient_meat": {
+   "wan_ancient_beasts:crusher": [
+    1,
+    3
+   ],
+   "wan_ancient_beasts:walker": [
+    1,
+    3
+   ],
+   "wan_ancient_beasts:glider": [
+    1,
+    3
+   ],
+   "wan_ancient_beasts:soarer": [
+    1,
+    3
+   ],
+   "wan_ancient_beasts:surfer": [
+    1,
+    3
+   ],
+   "ec_ad:lushsaur": [
+    1,
+    3
+   ],
+   "ec_ad:obsidiceratops": [
+    1,
+    3
+   ],
+   "ec_ad:therimoss": [
+    1,
+    3
+   ],
+   "ec_ad:chorusoatl": [
+    1,
+    3
+   ],
+   "ec_ad:sculkraptor": [
+    1,
+    3
+   ]
+  },
+  "naturalist:bushmeat": {
+   "naturalist:bear": [
+    1,
+    3
+   ],
+   "naturalist:black_bear": [
+    1,
+    3
+   ],
+   "naturalist:lion": [
+    1,
+    3
+   ],
+   "naturalist:tiger": [
+    1,
+    3
+   ],
+   "naturalist:hippo": [
+    1,
+    3
+   ]
+  }
+ }
 }

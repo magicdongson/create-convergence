@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "flavorbuffs:raw_sky_fillet"
+  },
+  "result": {
+    "id": "flavorbuffs:cooked_sky_fillet"
+  },
+  "experience": 0.35,
+  "cookingtime": 600,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "flavorbuffs"
+    }
+  ]
+}

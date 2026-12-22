@@ -74,7 +74,7 @@
         "type": "minecraft:strider",
         "maxCount": 2,
         "minCount": 1,
-        "weight": 60
+        "weight": 51
       }
     ],
     "misc": [],
@@ -89,13 +89,13 @@
         "type": "minecraft:hoglin",
         "maxCount": 4,
         "minCount": 3,
-        "weight": 9
+        "weight": 8
       },
       {
         "type": "minecraft:piglin",
         "maxCount": 4,
         "minCount": 3,
-        "weight": 5
+        "weight": 4
       }
     ],
     "underground_water_creature": [],
@@ -103,5 +103,5 @@
     "water_creature": []
   },
   "temperature": 2.0,
-  "creature_spawn_probability": 0.15
+  "creature_spawn_probability": 0.165
 }

@@ -8,13 +8,17 @@ a copy of the biome with only that field changed. Edit WEIGHTS / PROB below. Onl
 import glob, io, json, os, re, zipfile
 REQUIRES = []
 PROB = 0.2      # farm-animal biomes: at least this (vanilla default 0.1)
-BOOST = 1.5     # then every overworld biome with animals gets 1.5x its chance of an animal group per chunk
+BOOST = 1.65    # then every overworld biome with animals gets this x its chance of an animal group per chunk
+                # (1.5 = +50% asked first; 1.65 = +10% more so modded animals rise while vanilla weights drop below)
+VANILLA = 0.85  # vanilla creature and monster weights in every overworld biome (user: "decrease vanilla mob spawns slightly")
+DINO = 1.5      # Archie's dinos that spawn naturally (sculkraptor, chorusoatl): weight x this. The big dinos come from
+                # territories/structures and the archie from its own handler, so they have no spawn weight to change.
 # entity: (weight, min, max, excluded tags)
 WEIGHTS = {
-    "minecraft:sheep": (24, 2, 4, ["minecraft:is_savanna", "c:is_swamp"]),
-    "minecraft:cow": (16, 2, 4, ["minecraft:is_savanna", "c:is_swamp"]),
-    "minecraft:chicken": (20, 2, 4, ["minecraft:is_savanna", "c:is_swamp"]),
-    "minecraft:pig": (20, 1, 3, ["minecraft:is_savanna", "c:is_swamp", "minecraft:is_forest"]),
+    "minecraft:sheep": (20, 2, 4, ["minecraft:is_savanna", "c:is_swamp"]),
+    "minecraft:cow": (14, 2, 4, ["minecraft:is_savanna", "c:is_swamp"]),
+    "minecraft:chicken": (17, 2, 4, ["minecraft:is_savanna", "c:is_swamp"]),
+    "minecraft:pig": (17, 1, 3, ["minecraft:is_savanna", "c:is_swamp", "minecraft:is_forest"]),
 }
 FARM = set(WEIGHTS)
 SKIP_DIMS = ("nether", "end", "upfall")
@@ -75,15 +79,37 @@ def build(g):
     # Farm-animal biomes start from at least PROB; every overworld biome with animals is then raised by BOOST.
     for b in sorted(biomes):
         d = biomes[b]
-        if not d.get("spawners", {}).get("creature") or any(s in b for s in SKIP_DIMS):
+        sp = d.get("spawners", {})
+        if any(s in b for s in SKIP_DIMS) or not (sp.get("creature") or sp.get("monster")):
             continue
-        base = d.get("creature_spawn_probability", 0.1)
-        if b in homes:
-            base = max(base, PROB)
-        new = round(min(0.9, base * BOOST), 4)
-        if new <= d.get("creature_spawn_probability", 0.1):
+        d = json.loads(json.dumps(d))
+        changed = False
+        if sp.get("creature"):
+            base = d.get("creature_spawn_probability", 0.1)
+            if b in homes:
+                base = max(base, PROB)
+            new = round(min(0.9, base * BOOST), 4)
+            if new > d.get("creature_spawn_probability", 0.1):
+                d["creature_spawn_probability"] = new
+                changed = True
+        for cat in ("creature", "monster"):
+            for e in d["spawners"].get(cat, []):
+                if e["type"].startswith("minecraft:") and e.get("weight", 0) > 1:
+                    e["weight"] = max(1, round(e["weight"] * VANILLA))
+                    changed = True
+        if changed:
+            ns, path = b.split(":", 1)
+            g.file(f"data/{ns}/worldgen/biome/{path}.json", d)
+    # Archie's dinos: ship their own biome modifiers with the weight raised
+    for j in _jars(g):
+        if "ec_ad" not in os.path.basename(j):
             continue
-        d = dict(d)
-        d["creature_spawn_probability"] = new
-        ns, path = b.split(":", 1)
-        g.file(f"data/{ns}/worldgen/biome/{path}.json", d)
+        z = zipfile.ZipFile(j)
+        for n in z.namelist():
+            if re.match(r"data/ec_ad/neoforge/biome_modifier/.+\.json$", n):
+                d = json.loads(z.read(n))
+                if "add_spawns" not in d.get("type", ""):
+                    continue
+                for e in d["spawners"] if isinstance(d["spawners"], list) else [d["spawners"]]:
+                    e["weight"] = max(e["weight"] + 1, round(e["weight"] * DINO))
+                g.file(n, d)

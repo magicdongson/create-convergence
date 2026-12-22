@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "table": "convergence:entities/food/raw_shark_fillet_naturalist_great_white_shark",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "naturalist:entities/great_white_shark"
+    }
+  ]
+}

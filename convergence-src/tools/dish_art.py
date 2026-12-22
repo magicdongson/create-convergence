@@ -16,12 +16,16 @@ SAT, CONTRAST, COLORS = 0.78, 0.92, 10   # Ashen grade: mean saturation ~0.33, s
 def find_texture(rid):
     ns, path = rid.split(":", 1)
     want = f"assets/{ns}/textures/{path}.png"
-    for j in sorted(glob.glob(os.path.join(MODS, "*.jar"))):
+    # Ashen bundle first (the look the pack uses), then mods, then vanilla's client jar
+    bundle = os.path.join(os.path.dirname(SRC), "minecraft", "resourcepacks", "Ashen Bundle (dino magic).zip")
+    prism = os.path.abspath(os.path.join(MODS, "..", "..", "..", ".."))
+    vanilla = sorted(glob.glob(os.path.join(prism, "libraries/net/minecraft/client/*/client-*-extra.jar")))[-1:]
+    for j in [bundle] + sorted(glob.glob(os.path.join(MODS, "*.jar"))) + vanilla:
         try:
             z = zipfile.ZipFile(j)
             if want in z.namelist():
                 return Image.open(io.BytesIO(z.read(want))).convert("RGBA")
-        except zipfile.BadZipFile:
+        except (zipfile.BadZipFile, FileNotFoundError):
             continue
     raise SystemExit(f"base texture {rid} not found in {MODS}")
 

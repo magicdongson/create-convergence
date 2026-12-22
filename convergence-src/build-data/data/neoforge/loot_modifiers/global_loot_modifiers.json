@@ -24,6 +24,26 @@
     "convergence:cindaria_hat_cindaria",
     "convergence:hippocamtus_hippocamtus",
     "convergence:symbiocto_tentacle_symbiocto",
-    "convergence:urchinkin_urchinkin"
+    "convergence:urchinkin_urchinkin",
+    "convergence:food_raw_reptile_meat_naturalist_alligator",
+    "convergence:food_raw_reptile_meat_naturalist_snake",
+    "convergence:food_raw_shark_fillet_naturalist_great_white_shark",
+    "convergence:food_raw_sky_fillet_upfall_skyray",
+    "convergence:food_raw_sky_fillet_upfall_loftkin",
+    "convergence:food_raw_ancient_meat_wan_ancient_beasts_crusher",
+    "convergence:food_raw_ancient_meat_wan_ancient_beasts_walker",
+    "convergence:food_raw_ancient_meat_wan_ancient_beasts_glider",
+    "convergence:food_raw_ancient_meat_wan_ancient_beasts_soarer",
+    "convergence:food_raw_ancient_meat_wan_ancient_beasts_surfer",
+    "convergence:food_raw_ancient_meat_ec_ad_lushsaur",
+    "convergence:food_raw_ancient_meat_ec_ad_obsidiceratops",
+    "convergence:food_raw_ancient_meat_ec_ad_therimoss",
+    "convergence:food_raw_ancient_meat_ec_ad_chorusoatl",
+    "convergence:food_raw_ancient_meat_ec_ad_sculkraptor",
+    "convergence:food_bushmeat_naturalist_bear",
+    "convergence:food_bushmeat_naturalist_black_bear",
+    "convergence:food_bushmeat_naturalist_lion",
+    "convergence:food_bushmeat_naturalist_tiger",
+    "convergence:food_bushmeat_naturalist_hippo"
   ]
 }

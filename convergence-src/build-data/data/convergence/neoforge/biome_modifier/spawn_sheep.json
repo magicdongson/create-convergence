@@ -3,7 +3,7 @@
   "biomes": "#convergence:farm_homes/sheep",
   "spawners": {
     "type": "minecraft:sheep",
-    "weight": 24,
+    "weight": 20,
     "minCount": 2,
     "maxCount": 4
   }

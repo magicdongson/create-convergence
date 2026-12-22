@@ -3,7 +3,7 @@
   "biomes": "#convergence:farm_homes/cow",
   "spawners": {
     "type": "minecraft:cow",
-    "weight": 16,
+    "weight": 14,
     "minCount": 2,
     "maxCount": 4
   }

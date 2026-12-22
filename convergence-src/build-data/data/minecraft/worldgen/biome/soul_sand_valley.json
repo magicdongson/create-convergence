@@ -91,7 +91,7 @@
         "type": "minecraft:strider",
         "maxCount": 2,
         "minCount": 1,
-        "weight": 60
+        "weight": 51
       }
     ],
     "misc": [],
@@ -100,13 +100,13 @@
         "type": "minecraft:skeleton",
         "maxCount": 5,
         "minCount": 5,
-        "weight": 20
+        "weight": 17
       },
       {
         "type": "minecraft:ghast",
         "maxCount": 4,
         "minCount": 4,
-        "weight": 50
+        "weight": 42
       },
       {
         "type": "minecraft:enderman",
@@ -120,5 +120,5 @@
     "water_creature": []
   },
   "temperature": 2.0,
-  "creature_spawn_probability": 0.15
+  "creature_spawn_probability": 0.165
 }

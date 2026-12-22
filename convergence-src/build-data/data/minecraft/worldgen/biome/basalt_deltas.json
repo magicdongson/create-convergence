@@ -72,7 +72,7 @@
         "type": "minecraft:strider",
         "maxCount": 2,
         "minCount": 1,
-        "weight": 60
+        "weight": 51
       }
     ],
     "misc": [],
@@ -81,13 +81,13 @@
         "type": "minecraft:ghast",
         "maxCount": 1,
         "minCount": 1,
-        "weight": 40
+        "weight": 34
       },
       {
         "type": "minecraft:magma_cube",
         "maxCount": 5,
         "minCount": 2,
-        "weight": 100
+        "weight": 85
       }
     ],
     "underground_water_creature": [],
@@ -95,5 +95,5 @@
     "water_creature": []
   },
   "temperature": 2.0,
-  "creature_spawn_probability": 0.15
+  "creature_spawn_probability": 0.165
 }

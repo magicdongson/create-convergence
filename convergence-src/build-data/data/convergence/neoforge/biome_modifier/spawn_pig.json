@@ -3,7 +3,7 @@
   "biomes": "#convergence:farm_homes/pig",
   "spawners": {
     "type": "minecraft:pig",
-    "weight": 20,
+    "weight": 17,
     "minCount": 1,
     "maxCount": 3
   }
