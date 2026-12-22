@@ -73,7 +73,7 @@ Read from the jar (sha1-checked download from Modrinth):
   7. `git checkout --` any file the launch changed, then diff against the saved status.
 
 ## Open questions for the user
-1. Approve the generator items 2, 4, 5, 6, 8 and 10?
+1. Approve the generator items 2, 4, 5, 6, 8 and 10? (Deferred by the user on 2026-12-22: "not now".)
 2. Who runs the villager-trade audit for Trading Floor: this branch, or main?
 
 ## Known issues
