@@ -2,7 +2,7 @@
 
 ## Installed
 - mods/convergence-1.0.0.jar: data-only progression (230 recipes, plus tags, aspects and temperatures). It loads after every mod it changes.
-- config/ftbquests/quests/: quest book, 25 chapters and 488 quests (open it with the FTB Quests book or the inventory button).
+- config/ftbquests/quests/: quest book, 25 chapters and 491 quests (open it with the FTB Quests book or the inventory button).
 - mods/blockxp.jar: XP for breaking blocks. Edit config/blockxp.json, then run /blockxp reload. /blockxp check shows the block you're looking at.
 - mods/flavorbuffs.jar: foods give effects that fit what they are. Edit config/flavorbuffs.json, then run /flavorbuffs reload. The effects show in food tooltips.
 - mods/create_wizardry, ftb-quests/library/teams (copied from ATM10).
@@ -20,6 +20,7 @@
 
 ## How the mods connect
 - Kitchen: Mechanical Arms load pots, stoves and cutting boards (Central Kitchen).
+- Farming: roosts, contraption fishing nets and the vacuum harvester (Integrated Farming); the pack's own seeds feed chickens.
 - Magic: salis mundus, arcane essence and source gems convert between Thaumaturge, Iron's and Ars. Each mod's elements work as Iron's school focuses.
 - Monster drops: crush or fan-wash them into materials, or scan them for Thaumaturge aspects.
 - Climate: engines, burners and nitor warm you, soul braziers cool you, and robes and fossil armor insulate you. Modded saplings follow the seasons.

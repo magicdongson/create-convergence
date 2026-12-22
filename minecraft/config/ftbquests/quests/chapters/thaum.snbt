@@ -9,12 +9,12 @@
 	id: "47031732B562D86E"
 	images: [{
 		height: 1.8d
-		id: "6C1A85C307F3F638"
+		id: "0FCDF5CD5F2D596F"
 		image: "convergence:textures/quests/bn_thaum.png"
 		rotation: 0.0d
 		width: 9.6d
-		x: 2.2d
-		y: -7.03d
+		x: 2.7d
+		y: -9.9d
 	}]
 	order_index: 1
 	progression_mode: "flexible"
@@ -35,8 +35,8 @@
 				item: { count: 1, id: "thaumaturge:thaumonomicon" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 0.0d
+			x: 1.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["31D90437FD8A91C1"]
@@ -51,7 +51,7 @@
 				item: { count: 1, id: "thaumaturge:scribing_tools" }
 				type: "item"
 			}]
-			x: 2.0d
+			x: 3.0d
 			y: -1.5d
 		}
 		{
@@ -67,8 +67,8 @@
 				item: { count: 1, id: "thaumaturge:goggles_revealing" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: 1.5d
+			x: 3.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["4C4B2059D2B8C586"]
@@ -83,8 +83,8 @@
 				item: { count: 1, id: "thaumaturge:thaumometer" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: 1.5d
+			x: 5.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["724CA22E0FCD7929"]
@@ -100,8 +100,8 @@
 				item: { count: 1, id: "thaumaturge:ore_cinnabar" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 3.0d
+			x: 1.0d
+			y: 2.0d
 		}
 		{
 			dependencies: [
@@ -119,8 +119,8 @@
 				item: { count: 1, id: "thaumaturge:quicksilver" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: 3.0d
+			x: 3.0d
+			y: 2.5d
 		}
 		{
 			dependencies: ["63FA26ED0BDA0B43"]
@@ -137,8 +137,8 @@
 				item: { count: 1, id: "thaumaturge:amber" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: 4.5d
+			x: 1.0d
+			y: 3.5d
 		}
 		{
 			dependencies: ["24215BD2019C8B06"]
@@ -154,7 +154,7 @@
 				type: "item"
 			}]
 			x: 4.0d
-			y: -1.5d
+			y: -3.0d
 		}
 		{
 			dependencies: ["7C4803DCD118F9BD"]
@@ -169,8 +169,8 @@
 				item: { count: 1, id: "thaumaturge:arcane_workbench" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: -1.5d
+			x: 8.0d
+			y: -5.0d
 		}
 		{
 			dependencies: ["4D8C389C3462EE27"]
@@ -186,8 +186,8 @@
 				item: { count: 1, id: "thaumaturge:crucible" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: 1.5d
+			x: 8.0d
+			y: 2.5d
 		}
 		{
 			dependencies: ["2CEDA2B9D890B21A"]
@@ -203,7 +203,7 @@
 				type: "item"
 			}]
 			x: 8.0d
-			y: 3.0d
+			y: 5.0d
 		}
 		{
 			dependencies: ["2CEDA2B9D890B21A"]
@@ -220,8 +220,8 @@
 				item: { count: 1, id: "thaumaturge:ingot_thaumium" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: 1.5d
+			x: 10.0d
+			y: 2.5d
 		}
 		{
 			dependencies: ["1C514FFD6FCC8FBB"]
@@ -239,7 +239,7 @@
 				type: "item"
 			}]
 			x: 10.0d
-			y: 1.5d
+			y: 0.5d
 		}
 		{
 			dependencies: ["1C514FFD6FCC8FBB"]
@@ -254,8 +254,8 @@
 				item: { count: 1, id: "thaumaturge:thaumium_chest" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: 3.0d
+			x: 11.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["2CEDA2B9D890B21A"]
@@ -290,8 +290,8 @@
 				item: { count: 1, id: "thaumaturge:jar_normal" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: -0.5d
+			x: 8.0d
+			y: -2.5d
 		}
 		{
 			dependencies: ["6562C86FD01D796E"]
@@ -323,7 +323,7 @@
 				type: "item"
 			}]
 			x: 8.0d
-			y: -1.5d
+			y: -6.5d
 		}
 		{
 			dependencies: [
@@ -342,8 +342,8 @@
 				item: { count: 1, id: "thaumaturge:infusion_matrix" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: -3.5d
+			x: 12.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["7D3D332E1FE17E69"]
@@ -358,8 +358,8 @@
 				item: { count: 1, id: "thaumaturge:golem_builder" }
 				type: "item"
 			}]
-			x: 12.0d
-			y: -3.5d
+			x: 13.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["72C689407DE3184E"]
@@ -377,7 +377,7 @@
 				type: "item"
 			}]
 			x: 14.0d
-			y: -3.5d
+			y: 2.0d
 		}
 		{
 			dependencies: ["09B98DBF1EEE6CCC"]
@@ -394,8 +394,8 @@
 				item: { count: 1, id: "thaumaturge:grapple_gun" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: -3.5d
+			x: 6.0d
+			y: -5.0d
 		}
 		{
 			dependencies: ["09B98DBF1EEE6CCC"]
@@ -412,8 +412,8 @@
 				item: { count: 1, id: "thaumaturge:focus_pouch" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: -3.5d
+			x: 10.0d
+			y: -5.0d
 		}
 		{
 			dependencies: ["7D3D332E1FE17E69"]
@@ -432,7 +432,7 @@
 				type: "kill"
 				value: 1L
 			}]
-			x: 12.0d
+			x: 14.0d
 			y: -1.5d
 		}
 		{
@@ -471,8 +471,8 @@
 				item: { count: 1, id: "create_thaumaturgy:thaumium_plating" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 5.5d
+			x: 10.0d
+			y: 6.0d
 		}
 		{
 			dependencies: ["43170CAE236060C6"]
@@ -487,8 +487,8 @@
 				item: { count: 1, id: "create_thaumaturgy:arcane_casing" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: 5.5d
+			x: 4.0d
+			y: 6.5d
 		}
 		{
 			dependencies: ["3F9FF894C307C6C4"]
@@ -504,8 +504,8 @@
 				item: { count: 1, id: "create_thaumaturgy:arcane_assembler" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: 5.5d
+			x: 8.0d
+			y: 8.0d
 		}
 		{
 			dependencies: ["3F9FF894C307C6C4"]
@@ -520,8 +520,8 @@
 				item: { count: 1, id: "create_thaumaturgy:thaumic_turbine" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: 7.0d
+			x: 2.0d
+			y: 8.0d
 		}
 		{
 			dependencies: ["0942183D2EDA4CED"]
@@ -537,8 +537,8 @@
 				item: { count: 1, id: "create_thaumaturgy:difference_engine" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: 5.5d
+			x: 11.0d
+			y: 8.5d
 		}
 		{
 			dependencies: ["67E128B39C706D81"]
@@ -555,8 +555,8 @@
 				item: { count: 1, id: "create_thaumaturgy:ignis_burner" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: 7.0d
+			x: 4.0d
+			y: 8.0d
 		}
 		{
 			dependencies: ["1B9CD706FE05DA42"]
@@ -573,8 +573,8 @@
 				item: { count: 1, id: "create_thaumaturgy:infernal_crusher" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: 5.5d
+			x: 13.0d
+			y: 8.0d
 		}
 		{
 			dependencies: ["1B9CD706FE05DA42"]
@@ -591,8 +591,8 @@
 				item: { count: 1, id: "create_thaumaturgy:thaumium_drill" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: 7.0d
+			x: 12.0d
+			y: 6.5d
 		}
 		{
 			dependencies: [
@@ -631,8 +631,8 @@
 				id: "1DE86D703D0D38B8"
 				type: "checkmark"
 			}]
-			x: 4.0d
-			y: 4.2d
+			x: 5.0d
+			y: -1.0d
 		}
 	]
 }

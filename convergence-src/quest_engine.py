@@ -61,6 +61,26 @@ def Q(key, task, title=None, desc="", deps=(), x=0.0, y=0.0, size=1.0, sh=None, 
                 rw=rw, icon=icon, scale=scale)
 
 
+def esc(v):
+    """FTB reads & as the start of a colour code, so a plain "&" (before a space or at the end) must be written \\&."""
+    if isinstance(v, list):
+        return [esc(x) for x in v]
+    return re.sub(r"(?<!\\)&(?=\s|$)", r"\\&", v)
+
+
+def bad_text(s):
+    """Why FTB's text parser would reject this line, or None."""
+    i = 0
+    while i < len(s):
+        if s[i] == "\\":
+            i += 2
+            continue
+        if s[i] in "&\u00a7" and not re.match(r"[0-9a-fk-or]|#[0-9A-Fa-f]{6}", s[i + 1:]):
+            return "bare & or unknown colour code"
+        i += 1
+    return None
+
+
 def strip_codes(s):
     return re.sub(r"&[0-9a-fk-or]", "", s)
 
@@ -224,6 +244,7 @@ def write_all(OUT, REFS):
               "progression_mode": "flexible", "quest_links": [], "quests": quests}
         open(f"{OUT}/chapters/{c['key']}.snbt", "w", encoding="utf-8", newline="\n").write(snbt(ch) + "\n")
         stats.append((c["key"], len(quests)))
+    LANG = {k: esc(v) for k, v in LANG.items()}
     open(f"{OUT}/lang/en_us.snbt", "w", encoding="utf-8", newline="\n").write(snbt(LANG) + "\n")
     json.dump({k: sorted(v) for k, v in refs.items()}, open(REFS, "w", encoding="utf-8", newline="\n"), indent=1)
     return nq, nimg, stats
@@ -257,7 +278,14 @@ def check(OUT):
     lang = open(f"{OUT}/lang/en_us.snbt", encoding="utf-8").read()
     if strip_strings(lang).count("{") != strip_strings(lang).count("}"):
         errs.append("lang unbalanced")
-    # overlap check
+    for m in re.finditer(r'^\t([\w.]+): (.*)$', lang, re.M):
+        for t in re.findall(r'"(?:[^"\\]|\\.)*"', m.group(2)):
+            why = bad_text(json.loads(t))
+            w = re.search(r"\{image:\S+ width:(\d+)", t)
+            if w and int(w.group(1)) > art.PANEL:
+                why = f"image is {w.group(1)} wide, the quest window fits {art.PANEL}"
+            if why:
+                errs.append(f"{m.group(1)}: {why}: {t[:60]}")
     return errs, len(ids), len(deps)
 
 

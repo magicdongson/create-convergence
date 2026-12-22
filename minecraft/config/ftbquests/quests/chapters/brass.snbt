@@ -9,7 +9,7 @@
 	id: "0C2E6F7D5C797ABD"
 	images: [{
 		height: 1.8d
-		id: "6A6D7F99FD3AB2FB"
+		id: "514191032F38332E"
 		image: "convergence:textures/quests/bn_brass.png"
 		rotation: 0.0d
 		width: 9.6d
@@ -35,7 +35,7 @@
 				type: "item"
 			}]
 			x: 0.0d
-			y: 0.0d
+			y: 1.0d
 		}
 		{
 			dependencies: ["5EDAD2A8EEECFE35"]
@@ -53,7 +53,7 @@
 				type: "item"
 			}]
 			x: 0.0d
-			y: 2.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["5EDAD2A8EEECFE35"]
@@ -69,7 +69,7 @@
 				type: "item"
 			}]
 			x: 2.0d
-			y: 1.5d
+			y: 1.0d
 		}
 		{
 			dependencies: ["4B76E2D62B219686"]
@@ -85,7 +85,7 @@
 				type: "item"
 			}]
 			x: 2.0d
-			y: -1.5d
+			y: -2.0d
 		}
 		{
 			dependencies: ["371E26C977A1DAA8"]
@@ -102,7 +102,7 @@
 				type: "item"
 			}]
 			x: 4.0d
-			y: -1.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["6D577AB12CA5F25B"]
@@ -118,7 +118,7 @@
 				type: "item"
 			}]
 			x: 4.0d
-			y: -3.5d
+			y: -2.0d
 		}
 		{
 			dependencies: ["6D577AB12CA5F25B"]
@@ -133,8 +133,8 @@
 				item: { count: 1, id: "create:brass_casing" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: -1.5d
+			x: 7.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["6D577AB12CA5F25B"]
@@ -149,8 +149,8 @@
 				item: { count: 1, id: "create:deployer" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: 1.5d
+			x: 6.0d
+			y: 0.0d
 		}
 		{
 			dependencies: [
@@ -170,7 +170,7 @@
 				item: { count: 1, id: "create:precision_mechanism" }
 				type: "item"
 			}]
-			x: 7.5d
+			x: 8.0d
 			y: 0.0d
 		}
 		{
@@ -188,7 +188,7 @@
 				type: "item"
 			}]
 			x: 10.0d
-			y: -1.5d
+			y: 0.5d
 		}
 		{
 			dependencies: ["6D577AB12CA5F25B"]
@@ -219,8 +219,8 @@
 				item: { count: 1, id: "create:mechanical_pump" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: 3.0d
+			x: 9.0d
+			y: 3.5d
 		}
 		{
 			dependencies: ["16196375F2137211"]
@@ -235,8 +235,8 @@
 				item: { count: 1, id: "create:spout" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: 3.0d
+			x: 11.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["63913A9D0E460C9C"]
@@ -253,7 +253,7 @@
 				item: { count: 1, id: "create:item_drain" }
 				type: "item"
 			}]
-			x: 12.0d
+			x: 11.0d
 			y: 3.0d
 		}
 		{
@@ -269,8 +269,8 @@
 				item: { count: 1, id: "create:mechanical_arm" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: 1.5d
+			x: 8.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["09D6189A49791EE2"]
@@ -303,8 +303,8 @@
 				item: { count: 1, id: "create:brass_funnel" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: -1.5d
+			x: 9.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["6D2CB4BD44D77D43"]
@@ -322,7 +322,7 @@
 				type: "item"
 			}]
 			x: 12.0d
-			y: 0.0d
+			y: -1.0d
 		}
 	]
 }

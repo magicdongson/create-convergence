@@ -1,0 +1,1418 @@
+{
+"a.alloy": [
+-1,
+0.0
+],
+"a.belt": [
+10.0,
+-1.0
+],
+"a.casing": [
+-1,
+2.0
+],
+"a.chute": [
+10,
+1.0
+],
+"a.cog": [
+1,
+0.0
+],
+"a.crank": [
+1,
+-1.5
+],
+"a.crush": [
+7,
+2.5
+],
+"a.depot": [
+8,
+0.0
+],
+"a.drill": [
+3,
+2.0
+],
+"a.fan": [
+6,
+0.0
+],
+"a.goggles": [
+-3.0,
+0.0
+],
+"a.mill": [
+5,
+1.5
+],
+"a.press": [
+5,
+-2.5
+],
+"a.saw": [
+3,
+3.5
+],
+"a.sheet": [
+7,
+-2.5
+],
+"a.wheel": [
+3,
+0.0
+],
+"a.windmill": [
+3,
+-1.5
+],
+"a.wolfram": [
+10,
+3.0
+],
+"a.wrench": [
+-1,
+-2.5
+],
+"a.zinc": [
+8,
+4.5
+],
+"ar.agro": [
+1,
+4.0
+],
+"ar.alch": [
+9,
+5.0
+],
+"ar.alter": [
+12,
+4.5
+],
+"ar.apparatus": [
+7,
+-3.0
+],
+"ar.apprentice": [
+10,
+-7.5
+],
+"ar.archmage": [
+12,
+-6.0
+],
+"ar.book": [
+2,
+-1.5
+],
+"ar.bookwyrm": [
+15.0,
+0.0
+],
+"ar.core": [
+7,
+-1.0
+],
+"ar.creo": [
+13.0,
+6.0
+],
+"ar.dominion": [
+15.0,
+-1.5
+],
+"ar.drygmy": [
+14.0,
+2.0
+],
+"ar.flight": [
+12,
+-4.0
+],
+"ar.gem": [
+2,
+0.5
+],
+"ar.imbue": [
+9,
+3.0
+],
+"ar.jar": [
+5,
+1.0
+],
+"ar.loom": [
+0,
+-5.5
+],
+"ar.mycelial": [
+3,
+4.5
+],
+"ar.notebook": [
+-1,
+-1.5
+],
+"ar.pedestal": [
+5,
+-3.0
+],
+"ar.press": [
+0,
+-7.0
+],
+"ar.relay": [
+7.0,
+0.5
+],
+"ar.ritual": [
+10.0,
+-3.0
+],
+"ar.sorcerer": [
+9.0,
+-4.7
+],
+"ar.starby": [
+13.0,
+0.5
+],
+"ar.table": [
+3,
+-3.0
+],
+"ar.thread": [
+11,
+3.0
+],
+"ar.transcribe": [
+0,
+-4.0
+],
+"ar.turret": [
+4,
+-5.5
+],
+"ar.vitalic": [
+7,
+3.5
+],
+"ar.volcanic": [
+5,
+3.0
+],
+"ar.well": [
+2,
+-6.0
+],
+"ar.whirli": [
+11,
+1.5
+],
+"ar.wixie": [
+13,
+-1.0
+],
+"b.arm": [
+8,
+2.0
+],
+"b.basin": [
+2,
+1.0
+],
+"b.brass": [
+4,
+0.0
+],
+"b.burner": [
+0.0,
+1.0
+],
+"b.cake": [
+0,
+-1.0
+],
+"b.casing": [
+7,
+-2.0
+],
+"b.crafter": [
+10,
+0.5
+],
+"b.deployer": [
+6,
+0.0
+],
+"b.drain": [
+11,
+3.0
+],
+"b.funnel": [
+9,
+-2.0
+],
+"b.mixer": [
+2,
+-2.0
+],
+"b.precision": [
+8,
+0.0
+],
+"b.pump": [
+9,
+3.5
+],
+"b.sheet": [
+4,
+-2.0
+],
+"b.spout": [
+11,
+4.5
+],
+"b.sturdy": [
+12,
+-1.0
+],
+"b.tank": [
+6,
+1.5
+],
+"b.vault": [
+8,
+-3.5
+],
+"boss.abyss.eye": [
+0,
+-1.5
+],
+"boss.abyss.kill": [
+0,
+-3.5
+],
+"boss.cryo": [
+13,
+4.5
+],
+"boss.cursed.eye": [
+0,
+4.5
+],
+"boss.cursed.kill": [
+2,
+6.5
+],
+"boss.deadking": [
+13,
+-2.5
+],
+"boss.desert.eye": [
+-2.0,
+0.0
+],
+"boss.desert.kill": [
+-2,
+2.0
+],
+"boss.firelord": [
+11,
+4.5
+],
+"boss.flame.eye": [
+7,
+-1.5
+],
+"boss.flame.kill": [
+9,
+-1.5
+],
+"boss.mech.eye": [
+1,
+2.5
+],
+"boss.mech.kill": [
+2,
+4.5
+],
+"boss.monstrous.eye": [
+4,
+2.5
+],
+"boss.monstrous.kill": [
+6,
+2.5
+],
+"boss.necro": [
+15,
+-2.5
+],
+"boss.storm.eye": [
+3,
+-2.5
+],
+"boss.storm.kill": [
+3,
+-4.5
+],
+"boss.void.eye": [
+4,
+0.5
+],
+"boss.void.kill": [
+6,
+0.5
+],
+"c.cake": [
+-4.6,
+2.5
+],
+"c.crate": [
+-2,
+4.5
+],
+"c.done": [
+0,
+3.5
+],
+"c.energy": [
+-1.5999999999999996,
+6.5
+],
+"c.motor": [
+-1,
+0.5
+],
+"c.tank": [
+-2,
+2.5
+],
+"c.trophy.abyssal_egg": [
+-4,
+-2.0
+],
+"c.trophy.ancient_metal_ingot": [
+-4.6,
+-4.0
+],
+"c.trophy.black_steel_ingot": [
+3,
+-5.0
+],
+"c.trophy.cursium_ingot": [
+1,
+-3.5
+],
+"c.trophy.divine_soulshard": [
+2.9000000000000004,
+-2.0
+],
+"c.trophy.essence_of_the_storm": [
+4,
+-3.5
+],
+"c.trophy.gauntlet_of_guard": [
+-2,
+-5.5
+],
+"c.trophy.ignitium_ingot": [
+-3,
+-3.5
+],
+"c.trophy.monstrous_horn": [
+-1,
+-2.0
+],
+"c.trophy.void_core": [
+1,
+-2.0
+],
+"c.trophy.witherite_ingot": [
+-1,
+-3.5
+],
+"d.beam": [
+4,
+2.5
+],
+"d.board": [
+2,
+3.0
+],
+"d.copycat": [
+2,
+1.5
+],
+"d.cube": [
+2,
+-0.5
+],
+"d.diorama": [
+-3,
+-2.0
+],
+"d.lantern": [
+6,
+1.0
+],
+"d.paste": [
+-1,
+1.5
+],
+"d.power": [
+1,
+-2.0
+],
+"d.rug": [
+-3,
+1.0
+],
+"d.saw": [
+-1,
+-0.5
+],
+"d.slabs": [
+-3,
+-0.5
+],
+"d.tatami": [
+-3,
+2.5
+],
+"d.window": [
+4.0,
+1.0
+],
+"e.accum": [
+11.0,
+-2.0
+],
+"e.alt": [
+9,
+-4.5
+],
+"e.barbed": [
+2,
+-4.0
+],
+"e.biomass": [
+8,
+2.0
+],
+"e.cap": [
+6,
+2.0
+],
+"e.connector": [
+9,
+-2.5
+],
+"e.electrum": [
+4,
+2.5
+],
+"e.electrumwire": [
+5,
+4.5
+],
+"e.lbb": [
+10,
+2.0
+],
+"e.motor": [
+4,
+-1.0
+],
+"e.pei": [
+11,
+-3.5
+],
+"e.pump": [
+6,
+-1.5
+],
+"e.rod": [
+6,
+0.0
+],
+"e.rolling": [
+2.0,
+0.5
+],
+"e.servo": [
+7,
+-3.0
+],
+"e.spool": [
+4,
+-3.0
+],
+"e.tesla": [
+7,
+4.5
+],
+"e.wire": [
+2,
+-1.5
+],
+"f.amber": [
+-2,
+-0.5
+],
+"f.archie": [
+0,
+-3.5
+],
+"f.armor": [
+6,
+-6.0
+],
+"f.chorus": [
+0,
+3.5
+],
+"f.chorusarmor": [
+7.0,
+6.0
+],
+"f.claw": [
+2,
+-4.0
+],
+"f.coral": [
+2,
+-1.0
+],
+"f.coralarmor": [
+4,
+-1.0
+],
+"f.core": [
+-2,
+-4.0
+],
+"f.crusher": [
+-8.0,
+3.0
+],
+"f.glider": [
+-4,
+1.5
+],
+"f.guidebook": [
+0,
+2.0
+],
+"f.horn": [
+2,
+0.5
+],
+"f.lushmace": [
+-2,
+-5.5
+],
+"f.meat": [
+-7.0,
+1.5
+],
+"f.obsarmor": [
+5,
+1.0
+],
+"f.ribbow": [
+2,
+-2.5
+],
+"f.sculkarmor": [
+6,
+4.0
+],
+"f.shield": [
+-5.0,
+4.0
+],
+"f.talon": [
+2,
+2.0
+],
+"f.therimossarmor": [
+5,
+-2.5
+],
+"f.totem": [
+-2,
+1.5
+],
+"f.toxin": [
+5,
+2.5
+],
+"f.toxl": [
+-4,
+-0.5
+],
+"f.wolfarmor": [
+6,
+-0.5
+],
+"g.intro": [
+0,
+0.5
+],
+"k.assembler": [
+0,
+0.0
+],
+"k.bearing": [
+1,
+-2.5
+],
+"k.burner": [
+8,
+-4.5
+],
+"k.cannon": [
+7,
+-1.0
+],
+"k.envelope": [
+5,
+-4.5
+],
+"k.gbearing": [
+4,
+1.0
+],
+"k.goggles": [
+-2.0,
+1.5
+],
+"k.gyro": [
+3,
+-1.0
+],
+"k.levitite": [
+5,
+-2.5
+],
+"k.prop": [
+1,
+-4.0
+],
+"k.rock": [
+3,
+5.0
+],
+"k.rope": [
+-2.0,
+-2.0
+],
+"k.sail": [
+0,
+2.0
+],
+"k.smart": [
+5,
+-0.5
+],
+"k.steer": [
+-2.0,
+0.0
+],
+"k.tire": [
+3,
+3.0
+],
+"k.wheel": [
+2,
+1.5
+],
+"m.anvil": [
+6,
+0.0
+],
+"m.arcaneingot": [
+9,
+0.0
+],
+"m.armor": [
+6,
+-3.5
+],
+"m.book": [
+4,
+-2.0
+],
+"m.cauldron": [
+2,
+2.0
+],
+"m.compass": [
+10,
+-1.5
+],
+"m.core": [
+0,
+0.0
+],
+"m.essence": [
+2,
+0.0
+],
+"m.forge": [
+4,
+2.0
+],
+"m.mana": [
+8,
+-3.5
+],
+"m.mithril": [
+4,
+0.0
+],
+"m.orb": [
+6,
+2.0
+],
+"m.rune": [
+8,
+-1.5
+],
+"m.table": [
+2,
+-2.0
+],
+"s.apoth": [
+6,
+-3.5
+],
+"s.blood": [
+-3,
+-2.5
+],
+"s.book": [
+1,
+-0.5
+],
+"s.catacombs": [
+14.7,
+4.0
+],
+"s.cooldown": [
+-1,
+-4.0
+],
+"s.elixir": [
+3,
+-2.7
+],
+"s.fireboss": [
+10,
+-4.5
+],
+"s.ice": [
+-3,
+0.5
+],
+"s.ink": [
+5,
+-1.5
+],
+"s.mana": [
+-1,
+-2.0
+],
+"s.netherite": [
+-5,
+2.0
+],
+"s.orb.blood": [
+13,
+4.0
+],
+"s.orb.cooldown": [
+14,
+2.5
+],
+"s.orb.ender": [
+15,
+-1.5
+],
+"s.orb.evocation": [
+11,
+0.5
+],
+"s.orb.fire": [
+10,
+-2.5
+],
+"s.orb.holy": [
+15,
+-3.0
+],
+"s.orb.ice": [
+12,
+-1.5
+],
+"s.orb.lightning": [
+13,
+-3.0
+],
+"s.orb.nature": [
+11,
+2.0
+],
+"s.orb.protection": [
+15,
+0.5
+],
+"s.orbs": [
+13,
+0.5
+],
+"s.pyro": [
+-5.0,
+3.5
+],
+"s.pyromancer": [
+-3,
+5.0
+],
+"s.rapier": [
+-3,
+3.5
+],
+"s.salvage": [
+3,
+-1.0
+],
+"s.scroll": [
+3,
+0.5
+],
+"s.staff": [
+-3,
+-1.0
+],
+"tc.assembler": [
+8,
+8.0
+],
+"tc.casing": [
+4,
+6.5
+],
+"tc.crusher": [
+13,
+8.0
+],
+"tc.drill": [
+12.0,
+6.5
+],
+"tc.engine": [
+11,
+8.5
+],
+"tc.ignis": [
+4,
+8.0
+],
+"tc.plating": [
+10.0,
+6.0
+],
+"tc.turbine": [
+2,
+8.0
+],
+"th.alembic": [
+10,
+-2.0
+],
+"th.amber": [
+1,
+3.5
+],
+"th.armor": [
+11,
+4.5
+],
+"th.book": [
+1.0,
+-0.5
+],
+"th.brass": [
+8,
+5.0
+],
+"th.crucible": [
+8,
+2.5
+],
+"th.eldritch": [
+14.0,
+-1.5
+],
+"th.exchange": [
+6,
+3.0
+],
+"th.focus": [
+10,
+-5.0
+],
+"th.goggles": [
+3,
+0.5
+],
+"th.golem": [
+13.0,
+0.5
+],
+"th.grapple": [
+6,
+-5.0
+],
+"th.jar": [
+8,
+-2.5
+],
+"th.matrix": [
+12,
+-1.5
+],
+"th.meter": [
+5,
+0.5
+],
+"th.ore": [
+1,
+2.0
+],
+"th.quick": [
+3,
+2.5
+],
+"th.scribe": [
+3,
+-1.5
+],
+"th.seal": [
+14.0,
+2.0
+],
+"th.table": [
+4.0,
+-3.0
+],
+"th.taint": [
+12,
+3.0
+],
+"th.thaumium": [
+10,
+2.5
+],
+"th.trophies": [
+5,
+-1.0
+],
+"th.tube": [
+8,
+0.0
+],
+"th.vis": [
+8.0,
+-6.5
+],
+"th.void": [
+10,
+0.5
+],
+"th.workbench": [
+8,
+-5.0
+],
+"v.anchor": [
+8,
+2.0
+],
+"v.anem": [
+8,
+5.0
+],
+"v.bearing": [
+2.0,
+0.5
+],
+"v.brake": [
+5,
+-5.5
+],
+"v.cannon": [
+-5.0,
+-3.0
+],
+"v.cart": [
+2,
+-2.0
+],
+"v.clutch": [
+5,
+-4.0
+],
+"v.controller": [
+-4,
+-0.5
+],
+"v.cotton": [
+10.0,
+3.0
+],
+"v.crank": [
+7,
+-5.5
+],
+"v.display": [
+-2,
+-2.0
+],
+"v.ending": [
+-1,
+4.5
+],
+"v.fanc": [
+7,
+-4.0
+],
+"v.fragile": [
+1,
+5.0
+],
+"v.freeze": [
+-1,
+3.0
+],
+"v.gearbox": [
+7,
+-2.5
+],
+"v.glue": [
+2.0,
+2.0
+],
+"v.green": [
+11.0,
+1.0
+],
+"v.grip": [
+-5,
+-4.5
+],
+"v.growl": [
+13,
+1.0
+],
+"v.hatch": [
+1,
+3.5
+],
+"v.hose": [
+7,
+0.5
+],
+"v.intro": [
+0,
+0.5
+],
+"v.link": [
+-4,
+1.0
+],
+"v.piston": [
+5.0,
+-1.0
+],
+"v.pulley": [
+5,
+0.5
+],
+"v.sail": [
+8,
+3.5
+],
+"v.schem": [
+4,
+3.5
+],
+"v.steam": [
+0,
+-1.5
+],
+"v.tank": [
+-2,
+0.0
+],
+"v.track": [
+3,
+-5.5
+],
+"x.arm": [
+4,
+-2.5
+],
+"x.basket": [
+-2,
+2.5
+],
+"x.board": [
+-1,
+-2.0
+],
+"x.dragon": [
+13,
+0.5
+],
+"x.end": [
+11,
+2.0
+],
+"x.fert": [
+2,
+-5.5
+],
+"x.fugu": [
+10,
+4.0
+],
+"x.hoglin": [
+6,
+9.5
+],
+"x.knife": [
+0,
+0.0
+],
+"x.lender": [
+8.0,
+-2.5
+],
+"x.leviathan": [
+8,
+-4.0
+],
+"x.maled": [
+10,
+-2.5
+],
+"x.net": [
+-5,
+-7.0
+],
+"x.nether": [
+6,
+8.0
+],
+"x.ocean": [
+8,
+3.5
+],
+"x.pepper": [
+8,
+8.0
+],
+"x.pie": [
+10.0,
+0.5
+],
+"x.pot": [
+4,
+1.0
+],
+"x.rice": [
+-5.0,
+-1.5
+],
+"x.rich": [
+-3,
+0.5
+],
+"x.roost": [
+-5.0,
+-5.5
+],
+"x.saw": [
+5,
+-4.5
+],
+"x.shulker": [
+12.0,
+4.5
+],
+"x.skillet": [
+2,
+2.0
+],
+"x.slicer": [
+2,
+-2.5
+],
+"x.soup": [
+6,
+-2.0
+],
+"x.sprinkler": [
+2,
+-4.0
+],
+"x.squid": [
+10,
+6.0
+],
+"x.stew": [
+10,
+-1.0
+],
+"x.stove": [
+2,
+0.0
+],
+"x.tea": [
+6,
+4.5
+],
+"x.tomato": [
+-3.0,
+-1.0
+],
+"x.vacuum": [
+-3,
+-5.5
+],
+"z.acid": [
+2,
+-2.0
+],
+"z.bear": [
+6,
+-5.7
+],
+"z.carmor": [
+-3,
+5.0
+],
+"z.chain": [
+9.0,
+8.0
+],
+"z.clogger": [
+-3,
+2.5
+],
+"z.dagger": [
+-3,
+1.0
+],
+"z.extract": [
+11,
+1.5
+],
+"z.eye": [
+8.0,
+-1.5
+],
+"z.heavy": [
+2,
+1.5
+],
+"z.horrors": [
+9.0,
+5.5
+],
+"z.hunter": [
+5,
+-1.0
+],
+"z.immortal": [
+5,
+1.5
+],
+"z.ingot": [
+-7.0,
+-3.7
+],
+"z.intro": [
+0.0,
+1.0
+],
+"z.lurker": [
+0,
+3.5
+],
+"z.mace": [
+6.0,
+3.5
+],
+"z.moon": [
+2,
+-4.0
+],
+"z.ore": [
+-3,
+-0.5
+],
+"z.parts": [
+4,
+6.0
+],
+"z.pregnant": [
+5,
+-2.5
+],
+"z.prim": [
+11.0,
+5.5
+],
+"z.set": [
+-7,
+-5.5
+],
+"z.smokebomb": [
+0,
+-4.0
+],
+"z.smoker": [
+0,
+-2.5
+],
+"z.somno": [
+9.0,
+1.5
+],
+"z.spitter": [
+2.0,
+-0.5
+],
+"z.swarmer": [
+8,
+-5.0
+],
+"z.sword": [
+-6.0,
+-2.0
+],
+"z.tooth": [
+4,
+4.0
+],
+"z.wolf": [
+4,
+-5.0
+]
+}

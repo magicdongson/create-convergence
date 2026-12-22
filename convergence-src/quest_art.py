@@ -736,10 +736,13 @@ def banner(name, title, sub, icons, accent=BRASS):
     return _save(im, name)
 
 
+PANEL = 194  # the quest window is 200 wide unless the title is longer; wider images get cut off on both sides
+
+
 def tag(name, w=None, h=None, align="center"):
     """Description line for an image already rendered."""
     nw, nh = MADE[name]
-    dw = min(nw, 230)
+    dw = min(nw, PANEL)
     dh = round(nh * dw / nw)
     return f"{{image:convergence:textures/quests/{name}.png width:{dw} height:{dh} align:{align}}}"
 

@@ -14,7 +14,7 @@ unless it's marked **PENDING**.
 | `convergence-src/tools/` | `depcheck.py` (required/incompatible mod deps), `jemcheck.py` (CEM model vs texture layout), `inventory.py` (item/recipe/tag index → inv.json), `rcp.py` (print original recipe JSON), `validate.py` (every id in the generated data and quests exists). |
 
 ## Done
-- **Instance tuning:** ZGC flags, 10 GB heap, dGPU env vars, gamemode. `instance.cfg.bak-claude` holds the old config.
+- **Instance tuning:** G1 flags (see Performance), 10 GB heap, dGPU env vars, gamemode. `instance.cfg.bak-claude` holds the old config.
 - **Iris Extension:** patched jar without the dragon-sync mixins (those crashed through Sinytra Connector).
 - **Progression (gen_data.py):**
   - wolfram pins in Precision Mechanisms
@@ -81,7 +81,7 @@ unless it's marked **PENDING**.
 - **Tyz's Skills:** `custom/` does override `default/`. Read from the mod's code: `FileManager.readSkills` loads default first, then merges each custom skill over it. The quests no longer advertise its spells, which this pack turns off.
 
 ## PENDING (in priority order)
-0. **Try the new content by hand.** The pack launches and a new world loads 9128 recipes and all 488 quests with no recipe errors. Not looked at yet: the quest book, a Central Kitchen pot loaded by a Mechanical Arm, the magic exchange, monster part recipes, and LSO temperature near a lit engine. Quest art regenerated on Windows gives slightly different PNGs for 61 of 90 files; the committed ones were kept, and the reason was not looked into.
+0. **Try the new content by hand.** The pack launches and a new world loads 9131 recipes and all 491 quests with no recipe errors. Not looked at yet: the quest book, a Central Kitchen pot loaded by a Mechanical Arm, the magic exchange, monster part recipes, and LSO temperature near a lit engine. Quest art regenerated on Windows gives slightly different PNGs for 61 of 90 files; the committed ones were kept, and the reason was not looked into.
 1. **Resource pack bugs the user reported** (causes and fixes are under "Resource bundle fixes"; the GUI fix still needs a look in game):
    - GUI textures are broken.
    - Goats are broken. The log shows `Missing sound for event: minecraft:entity.goat.screaming.horn_break` and `minecraft:item.goat_horn.play`, so check the bundle's merged `assets/minecraft/sounds.json` against the source packs (the merge does `dict.update`), and check goat CEM models vs textures. Note `jemcheck.py`'s name guess may miss goat.
@@ -96,6 +96,24 @@ unless it's marked **PENDING**.
    - Item tasks already open JEI on click.
 5. ~~Create Central Kitchen~~ installed and loading, see above.
 6. A look at Tectonic and region cohesion in a new world, and an in-game test of the terminal GUI. Known harmless log noise: `Unknown recipe category` for imbuement recipes, and create_connected `dye_depot` loot tables.
+
+   - Block selection outline: reported as looking odd, not reproduced. The Eclipse shader draws it solid black, sways it on plants, and draws it at reduced resolution because `TAA_UPSCALING=true` (that setting saves FPS). Shader options: Misc Settings > Selection Box.
+   - Closing a test world hung once on "Saving worlds": the server thread looped in `ChunkMap.processUnloads` for 2 minutes and had to be ended. The next close took 9 s. Cause not known; suspects are the mods that generate chunks in the background (voxyworldgenv2, streamsreflowing).
+
+## Performance
+- The low FPS was a full heap: ZGC had 6.9 of 8 GB live and stalled 409 times in 25 s. G1 with 10 GB stopped the stalls (pauses 10-30 ms). After that the GPU is the limit, so a lower shader profile is the next step for more FPS.
+- `voxyworldgenv2.json`: radius 128 -> 64 and 6 -> 2 tasks, so less far terrain is generated ahead of time.
+- About 2 GB of heap is duplicated block model data. FerriteCore/ModernFix target that; they are not installed.
+
+## Quest book checks
+- A bare `&` breaks FTB text ("Invalid formatting!"); `quest_engine.esc()` escapes it and `check()` rejects bad text.
+- Quest card images must be at most `quest_art.PANEL` (194) wide, or the quest window cuts both sides off. `check()` enforces it.
+- `gen_quests.py` prints "tangled lines". If it lists any, run `python quest_layout.py` (about 25 s); it moves quests and saves positions in `quest_layout.json`.
+
+## Ashen on modded content
+- Ashen has to come after `mod_resources` in `options.txt` (above it in the menu). Before this, the mods' own textures covered every recoloured one.
+- `python convergence-src/extend_ashen.py` recolours what the bundle lacks: connected textures, items, mobs, armour, grey menus. It needs no source packs. Re-run it after adding mods, or after rebuilding with `build_ashen_bundle.py`, with the game closed.
+- Left alone on purpose: glow layers, biome-tinted textures, dyes, spell glyph icons, menus with their own coloured art.
 
 ## Rules learned
 - NeoForge 21.1 uses FML loader 4.0.45; leave fancymodloader 10.x off the classpath.
@@ -115,7 +133,7 @@ Backup: `build_ashen_bundle.py.bak2`. Fixes are in `build_ashen_bundle.py` (new 
 - Regenerate: `cd convergence-src && python3 -I gen_quests.py ../minecraft/config/ftbquests/quests /tmp/refs.json && python3 -I validate.py build-data /tmp/refs.json && python3 -I package.py "$PWD/build-data" "$PWD/../minecraft/mods/convergence-1.0.0.jar"`.
 - Files: `gen_quests.py` (entry), `quest_engine.py` (DSL `chapter()`/`Q()`, SNBT writer, sanity check, overlap check), `quest_art.py` (icon resolver pack -> mods -> vanilla; recipe cards, strips, banners, dividers), content in `qc_main.py` `qc_magic.py` `qc_world.py` `qc_tech.py`.
 - Desc tokens: `@recipe:<item id>` (auto card from the best recipe, pack overrides first), `@card:<recipe id>`, `@img:<art name>`, `@div`, `---` (= `{@pagebreak}`). Task syntax: `item:id*n`, `kill:entity`, `check`, joined with `+`.
-- Output: 25 chapters, 488 quests, 91 PNGs (25 banners, recipe cards, strips, dividers) in `build-data/assets/convergence/textures/quests/` (stale PNGs are deleted on each run). Needs `build-data/data` recipes for `@card:convergence:*` (regenerated by gen/run.py; same ids).
+- Output: 25 chapters, 491 quests, 91 PNGs (25 banners, recipe cards, strips, dividers) in `build-data/assets/convergence/textures/quests/` (stale PNGs are deleted on each run). Needs `build-data/data` recipes for `@card:convergence:*` (regenerated by gen/run.py; same ids).
 - Unresolved/stand-in icons: `ars_nouveau:archmage_spell_book` (builtin entity model, uses enchanted_book texture), `backpacked:backpack` (entity model, uses bundle texture). Everything else is a real item icon.
 - Not edited: gen/, README. Quest text for Tyz's Skills, Wet Backpacks etc. is general (those mods have no items). Undead Revamped chapter added (`undead`).
 

@@ -9,12 +9,12 @@
 	id: "39AD412DEC6ACAC7"
 	images: [{
 		height: 1.8d
-		id: "4DE6FF2CA890AB2F"
+		id: "5A8755FB4EEB8D34"
 		image: "convergence:textures/quests/bn_sky.png"
 		rotation: 0.0d
 		width: 9.6d
 		x: -1.8d
-		y: -6.4d
+		y: -7.9d
 	}]
 	order_index: 4
 	progression_mode: "flexible"
@@ -55,8 +55,8 @@
 				item: { count: 1, id: "simulated:gyroscopic_mechanism" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: 0.0d
+			x: 3.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["160288286B75F286"]
@@ -71,8 +71,8 @@
 				item: { count: 1, id: "aeronautics:propeller_bearing" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: -2.0d
+			x: 1.0d
+			y: -2.5d
 		}
 		{
 			dependencies: ["29987CE0DE13DBB0"]
@@ -87,8 +87,8 @@
 				item: { count: 1, id: "aeronautics:andesite_propeller" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: -3.0d
+			x: 1.0d
+			y: -4.0d
 		}
 		{
 			dependencies: ["1215FFF100A08EDD"]
@@ -103,8 +103,8 @@
 				item: { count: 1, id: "aeronautics:smart_propeller" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: -1.0d
+			x: 5.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["1215FFF100A08EDD"]
@@ -140,8 +140,8 @@
 				item: { count: 1, id: "aeronautics:levitite" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: 0.0d
+			x: 5.0d
+			y: -2.5d
 		}
 		{
 			dependencies: [
@@ -159,8 +159,8 @@
 				item: { count: 1, id: "aeronautics:white_envelope" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: -3.0d
+			x: 5.0d
+			y: -4.5d
 		}
 		{
 			dependencies: ["6F1F99C3B7B9A126"]
@@ -176,7 +176,7 @@
 				type: "item"
 			}]
 			x: 8.0d
-			y: -3.0d
+			y: -4.5d
 		}
 		{
 			dependencies: ["160288286B75F286"]
@@ -192,7 +192,7 @@
 				type: "item"
 			}]
 			x: 2.0d
-			y: 2.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["1AD2606BDDA9CADE"]
@@ -209,8 +209,8 @@
 				item: { count: 1, id: "offroad:large_tire" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: 2.5d
+			x: 3.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["40B23C9A769BA1B9"]
@@ -227,8 +227,8 @@
 				item: { count: 1, id: "offroad:rockcutting_wheel" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: 2.5d
+			x: 3.0d
+			y: 5.0d
 		}
 		{
 			dependencies: ["160288286B75F286"]
@@ -296,7 +296,7 @@
 				type: "item"
 			}]
 			x: -2.0d
-			y: 2.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["21D86CC9146A3995"]
@@ -313,8 +313,8 @@
 				item: { count: 1, id: "aeronautics:mounted_potato_cannon" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: 0.0d
+			x: 7.0d
+			y: -1.0d
 		}
 	]
 }

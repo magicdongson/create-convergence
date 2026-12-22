@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "aeronauticswinds:cotton_seeds",
+      "required": false
+    },
+    {
+      "id": "legendarysurvivaloverhaul:sun_fern_seeds",
+      "required": false
+    },
+    {
+      "id": "legendarysurvivaloverhaul:ice_fern_seeds",
+      "required": false
+    },
+    {
+      "id": "legendarysurvivaloverhaul:water_plant_seeds",
+      "required": false
+    }
+  ]
+}

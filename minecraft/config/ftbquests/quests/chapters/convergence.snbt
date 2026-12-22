@@ -9,12 +9,12 @@
 	id: "3A3EEC8359CAD962"
 	images: [{
 		height: 1.8d
-		id: "2AFF890D0A2F5735"
+		id: "5E09EF1CEE2C9B46"
 		image: "convergence:textures/quests/bn_convergence.png"
 		rotation: 0.0d
 		width: 9.6d
-		x: -4.65d
-		y: -6.78d
+		x: -5.1d
+		y: -8.78d
 	}]
 	order_index: 6
 	progression_mode: "flexible"
@@ -36,8 +36,8 @@
 				item: { count: 1, id: "cataclysm:ancient_metal_ingot" }
 				type: "item"
 			}]
-			x: -3.6d
-			y: -3.5d
+			x: -4.6d
+			y: -4.0d
 		}
 		{
 			dependencies: ["0FCDFD097B46F107"]
@@ -55,7 +55,7 @@
 				item: { count: 1, id: "cataclysm:ignitium_ingot" }
 				type: "item"
 			}]
-			x: -2.1d
+			x: -3.0d
 			y: -3.5d
 		}
 		{
@@ -74,7 +74,7 @@
 				item: { count: 1, id: "cataclysm:witherite_ingot" }
 				type: "item"
 			}]
-			x: -0.6000000000000001d
+			x: -1.0d
 			y: -3.5d
 		}
 		{
@@ -93,7 +93,7 @@
 				item: { count: 1, id: "cataclysm:cursium_ingot" }
 				type: "item"
 			}]
-			x: 0.8999999999999999d
+			x: 1.0d
 			y: -3.5d
 		}
 		{
@@ -112,8 +112,8 @@
 				item: { count: 1, id: "cataclysm:black_steel_ingot" }
 				type: "item"
 			}]
-			x: 2.4d
-			y: -3.5d
+			x: 3.0d
+			y: -5.0d
 		}
 		{
 			dependencies: ["0FCDFD097B46F107"]
@@ -131,7 +131,7 @@
 				item: { count: 1, id: "cataclysm:essence_of_the_storm" }
 				type: "item"
 			}]
-			x: 3.9d
+			x: 4.0d
 			y: -3.5d
 		}
 		{
@@ -150,7 +150,7 @@
 				item: { count: 1, id: "cataclysm:abyssal_egg" }
 				type: "item"
 			}]
-			x: -3.6d
+			x: -4.0d
 			y: -2.0d
 		}
 		{
@@ -169,8 +169,8 @@
 				item: { count: 1, id: "cataclysm:gauntlet_of_guard" }
 				type: "item"
 			}]
-			x: -2.1d
-			y: -2.0d
+			x: -2.0d
+			y: -5.5d
 		}
 		{
 			dependencies: ["0FCDFD097B46F107"]
@@ -188,7 +188,7 @@
 				item: { count: 1, id: "cataclysm:monstrous_horn" }
 				type: "item"
 			}]
-			x: -0.6000000000000001d
+			x: -1.0d
 			y: -2.0d
 		}
 		{
@@ -207,7 +207,7 @@
 				item: { count: 1, id: "cataclysm:void_core" }
 				type: "item"
 			}]
-			x: 0.8999999999999999d
+			x: 1.0d
 			y: -2.0d
 		}
 		{
@@ -226,7 +226,7 @@
 				item: { count: 1, id: "irons_spellbooks:divine_soulshard" }
 				type: "item"
 			}]
-			x: 2.4d
+			x: 2.9000000000000004d
 			y: -2.0d
 		}
 		{
@@ -260,8 +260,8 @@
 				item: { count: 1, id: "create:creative_blaze_cake" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 0.5d
+			x: -4.6d
+			y: 2.5d
 		}
 		{
 			dependencies: ["369ADDFED79DC092"]
@@ -277,8 +277,8 @@
 				item: { count: 1, id: "create:creative_motor" }
 				type: "item"
 			}]
-			x: 3.5d
-			y: -1.5d
+			x: -1.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["369ADDFED79DC092"]
@@ -294,8 +294,8 @@
 				item: { count: 1, id: "createaddition:creative_energy" }
 				type: "item"
 			}]
-			x: 3.5d
-			y: 1.5d
+			x: -1.5999999999999996d
+			y: 6.5d
 		}
 		{
 			dependencies: ["369ADDFED79DC092"]
@@ -311,7 +311,7 @@
 				item: { count: 1, id: "create:creative_fluid_tank" }
 				type: "item"
 			}]
-			x: -3.5d
+			x: -2.0d
 			y: 2.5d
 		}
 		{
@@ -328,7 +328,7 @@
 				item: { count: 1, id: "create:creative_crate" }
 				type: "item"
 			}]
-			x: -3.5d
+			x: -2.0d
 			y: 4.5d
 		}
 		{
@@ -353,7 +353,7 @@
 				id: "4CAB925826A67917"
 				type: "checkmark"
 			}]
-			x: 3.5d
+			x: 0.0d
 			y: 3.5d
 		}
 	]

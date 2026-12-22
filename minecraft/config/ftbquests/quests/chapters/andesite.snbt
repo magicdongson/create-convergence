@@ -9,11 +9,11 @@
 	id: "389A69AC5D10DDEA"
 	images: [{
 		height: 1.8d
-		id: "447F8EAEBBE123F5"
+		id: "55397502CDF7A2ED"
 		image: "convergence:textures/quests/bn_andesite.png"
 		rotation: 0.0d
 		width: 9.6d
-		x: 0.2d
+		x: -1.3d
 		y: -5.9d
 	}]
 	order_index: 0
@@ -34,7 +34,7 @@
 				item: { count: 1, id: "create:andesite_alloy" }
 				type: "item"
 			}]
-			x: 0.0d
+			x: -1.0d
 			y: 0.0d
 		}
 		{
@@ -50,8 +50,8 @@
 				item: { count: 1, id: "create:wrench" }
 				type: "item"
 			}]
-			x: -2.0d
-			y: -1.5d
+			x: -1.0d
+			y: -2.5d
 		}
 		{
 			dependencies: ["53D86D3344753DA7"]
@@ -66,8 +66,8 @@
 				item: { count: 1, id: "create:goggles" }
 				type: "item"
 			}]
-			x: -2.0d
-			y: 1.5d
+			x: -3.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["53D86D3344753DA7"]
@@ -82,7 +82,7 @@
 				item: { count: 1, id: "create:cogwheel" }
 				type: "item"
 			}]
-			x: 2.0d
+			x: 1.0d
 			y: 0.0d
 		}
 		{
@@ -98,7 +98,7 @@
 				item: { count: 1, id: "create:water_wheel" }
 				type: "item"
 			}]
-			x: 4.0d
+			x: 3.0d
 			y: 0.0d
 		}
 		{
@@ -116,8 +116,8 @@
 				item: { count: 1, id: "create:windmill_bearing" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: -2.0d
+			x: 3.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["4F8A08223D96EF1E"]
@@ -134,8 +134,8 @@
 				item: { count: 1, id: "create:hand_crank" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: -2.5d
+			x: 1.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["157111DD62180DC8"]
@@ -150,8 +150,8 @@
 				item: { count: 1, id: "create:mechanical_press" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: -2.0d
+			x: 5.0d
+			y: -2.5d
 		}
 		{
 			dependencies: ["3EFC042F7D90033E"]
@@ -166,8 +166,8 @@
 				item: { count: 1, id: "create:iron_sheet" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: -2.0d
+			x: 7.0d
+			y: -2.5d
 		}
 		{
 			dependencies: ["157111DD62180DC8"]
@@ -182,8 +182,8 @@
 				item: { count: 1, id: "create:millstone" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: 2.0d
+			x: 5.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["7C094ACA02699496"]
@@ -199,8 +199,8 @@
 				item: { count: 1, id: "create:crushing_wheel" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: 2.0d
+			x: 7.0d
+			y: 2.5d
 		}
 		{
 			dependencies: ["157111DD62180DC8"]
@@ -231,8 +231,8 @@
 				item: { count: 1, id: "create:mechanical_drill" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: 2.5d
+			x: 3.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["5825D9A3D05CED6F"]
@@ -249,8 +249,8 @@
 				item: { count: 1, id: "create:mechanical_saw" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: 2.5d
+			x: 3.0d
+			y: 3.5d
 		}
 		{
 			dependencies: ["151CF5FB826B866A"]
@@ -315,8 +315,8 @@
 				item: { count: 1, id: "create:andesite_casing" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 2.5d
+			x: -1.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["724CA22E0FCD7929"]
@@ -332,8 +332,8 @@
 				item: { count: 1, id: "create:zinc_ingot" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: 3.5d
+			x: 8.0d
+			y: 4.5d
 		}
 		{
 			dependencies: [
@@ -353,8 +353,8 @@
 				item: { count: 1, id: "subterrous:wolfram_ingot" }
 				type: "item"
 			}]
-			x: 12.0d
-			y: 1.0d
+			x: 10.0d
+			y: 3.0d
 		}
 	]
 }

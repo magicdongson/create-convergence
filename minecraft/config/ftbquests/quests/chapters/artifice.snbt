@@ -4,12 +4,12 @@
 	filename: "artifice"
 	group: "6FC36446A3A235C3"
 	icon: {
-		id: "irons_artifice:clockwork_rifle"
+		id: "irons_artifice:mechanical_components"
 	}
 	id: "35067F1FFF22B55E"
 	images: [{
 		height: 1.8d
-		id: "12F29B6AB5852A61"
+		id: "780CF70A6AA8031B"
 		image: "convergence:textures/quests/bn_artifice.png"
 		rotation: 0.0d
 		width: 9.6d

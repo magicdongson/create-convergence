@@ -9,12 +9,12 @@
 	id: "6B8D8A55F3E4D9DB"
 	images: [{
 		height: 1.8d
-		id: "0E13B3EFF0C91806"
+		id: "46C3F9806D5537A4"
 		image: "convergence:textures/quests/bn_kitchen.png"
 		rotation: 0.0d
 		width: 9.6d
-		x: 0.2d
-		y: -8.53d
+		x: -0.8d
+		y: -10.4d
 	}]
 	order_index: 6
 	progression_mode: "flexible"
@@ -33,8 +33,8 @@
 				item: { count: 1, id: "farmersdelight:cutting_board" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 0.0d
+			x: -1.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["1CBB110D23B01656"]
@@ -49,8 +49,8 @@
 				item: { count: 1, id: "farmersdelight:iron_knife" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: -1.5d
+			x: 0.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["1CBB110D23B01656"]
@@ -66,7 +66,7 @@
 				type: "item"
 			}]
 			x: 2.0d
-			y: 1.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["29044AC05E12EB22"]
@@ -81,8 +81,8 @@
 				item: { count: 1, id: "farmersdelight:skillet" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: 3.0d
+			x: 2.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["29044AC05E12EB22"]
@@ -99,7 +99,7 @@
 				type: "item"
 			}]
 			x: 4.0d
-			y: 1.5d
+			y: 1.0d
 		}
 		{
 			dependencies: ["1CBB110D23B01656"]
@@ -114,8 +114,8 @@
 				item: { count: 1, id: "farmersdelight:rice" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: -2.0d
+			x: -5.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["2BF1FA99F86FADF1"]
@@ -130,8 +130,8 @@
 				item: { count: 1, id: "farmersdelight:tomato" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: -3.5d
+			x: -3.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["2BF1FA99F86FADF1"]
@@ -146,8 +146,8 @@
 				item: { count: 1, id: "farmersdelight:rich_soil" }
 				type: "item"
 			}]
-			x: -2.0d
-			y: -2.0d
+			x: -3.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["48E5F85150E306FE"]
@@ -165,7 +165,7 @@
 				type: "item"
 			}]
 			x: -2.0d
-			y: -3.5d
+			y: 2.5d
 		}
 		{
 			dependencies: ["080D8BEB2D487DB5"]
@@ -180,8 +180,8 @@
 				item: { count: 1, id: "farmersdelight:beef_stew" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: 0.5d
+			x: 10.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["080D8BEB2D487DB5"]
@@ -197,7 +197,7 @@
 				type: "item"
 			}]
 			x: 6.0d
-			y: 2.5d
+			y: -2.0d
 		}
 		{
 			dependencies: ["080D8BEB2D487DB5"]
@@ -215,7 +215,7 @@
 				type: "item"
 			}]
 			x: 6.0d
-			y: 4.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["2595DEAEAFF2A21B"]
@@ -232,7 +232,7 @@
 				item: { count: 1, id: "farmersdelight:apple_pie" }
 				type: "item"
 			}]
-			x: 8.0d
+			x: 10.0d
 			y: 0.5d
 		}
 		{
@@ -252,7 +252,7 @@
 				type: "item"
 			}]
 			x: 2.0d
-			y: -3.5d
+			y: -2.5d
 		}
 		{
 			dependencies: ["08B6E9A30736B175"]
@@ -267,8 +267,8 @@
 				item: { count: 1, id: "sliceanddice:sprinkler" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: -3.5d
+			x: 2.0d
+			y: -4.0d
 		}
 		{
 			dependencies: ["5BBE0BB8FCB3B21C"]
@@ -285,8 +285,8 @@
 				item: { count: 1, id: "sliceanddice:fertilizer_bucket" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: -3.5d
+			x: 2.0d
+			y: -5.5d
 		}
 		{
 			dependencies: ["080D8BEB2D487DB5"]
@@ -302,7 +302,7 @@
 				type: "item"
 			}]
 			x: 8.0d
-			y: 2.5d
+			y: 3.5d
 		}
 		{
 			dependencies: ["32F494B6CEF8E315"]
@@ -320,7 +320,7 @@
 				type: "item"
 			}]
 			x: 10.0d
-			y: 2.5d
+			y: 6.0d
 		}
 		{
 			dependencies: ["32F494B6CEF8E315"]
@@ -353,8 +353,8 @@
 				item: { count: 1, id: "mynethersdelight:nether_bricks_stove" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: 4.5d
+			x: 6.0d
+			y: 8.0d
 		}
 		{
 			dependencies: ["291092638AC69009"]
@@ -371,8 +371,8 @@
 				item: { count: 1, id: "mynethersdelight:bullet_pepper" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: 5.5d
+			x: 8.0d
+			y: 8.0d
 		}
 		{
 			dependencies: ["291092638AC69009"]
@@ -389,8 +389,8 @@
 				item: { count: 1, id: "mynethersdelight:roast_stuffed_hoglin" }
 				type: "item"
 			}]
-			x: 12.0d
-			y: 4.5d
+			x: 6.0d
+			y: 9.5d
 		}
 		{
 			dependencies: ["080D8BEB2D487DB5"]
@@ -405,8 +405,8 @@
 				item: { count: 1, id: "ends_delight:chorus_fruit_milk_tea" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: -1.5d
+			x: 11.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["5C9D5006FA6E7547"]
@@ -423,8 +423,8 @@
 				item: { count: 1, id: "ends_delight:dragon_leg" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: -1.5d
+			x: 13.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["5C9D5006FA6E7547"]
@@ -441,8 +441,8 @@
 				item: { count: 1, id: "ends_delight:shulker_meat" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: 0.0d
+			x: 12.0d
+			y: 4.5d
 		}
 		{
 			dependencies: [
@@ -461,8 +461,8 @@
 				item: { count: 1, id: "create:mechanical_arm" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: -5.0d
+			x: 4.0d
+			y: -2.5d
 		}
 		{
 			dependencies: ["5109268D07A608AF"]
@@ -479,8 +479,63 @@
 				item: { count: 1, id: "create:mechanical_saw" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: -5.0d
+			x: 5.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["1CBB110D23B01656"]
+			id: "29F07714720CE493"
+			rewards: [{
+				id: "4193D8E9EED13B51"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "76383F9084A33576"
+				item: { count: 1, id: "create_integrated_farming:roost" }
+				type: "item"
+			}]
+			x: -5.0d
+			y: -5.5d
+		}
+		{
+			dependencies: [
+				"29F07714720CE493"
+				"172F9B1FCC60B647"
+			]
+			id: "1312CDA0EF287B29"
+			rewards: [{
+				id: "71A51E7B78FB9121"
+				type: "xp"
+				xp: 50
+			}]
+			tasks: [{
+				id: "0CF1527BCEE7248A"
+				item: { count: 1, id: "create_integrated_farming:fishing_net" }
+				type: "item"
+			}]
+			x: -5.0d
+			y: -7.0d
+		}
+		{
+			dependencies: [
+				"29F07714720CE493"
+				"09D6189A49791EE2"
+			]
+			id: "04AF98BC5E2CBE85"
+			rewards: [{
+				id: "5FFE2827A7EA53A4"
+				type: "xp"
+				xp: 80
+			}]
+			size: 1.25d
+			tasks: [{
+				id: "5B99585DB48D4F1F"
+				item: { count: 1, id: "create_integrated_farming:vacuum_harvester" }
+				type: "item"
+			}]
+			x: -3.0d
+			y: -5.5d
 		}
 		{
 			dependencies: [
@@ -499,7 +554,7 @@
 				type: "item"
 			}]
 			x: 8.0d
-			y: -3.0d
+			y: -2.5d
 		}
 		{
 			dependencies: [
@@ -519,8 +574,8 @@
 				item: { count: 1, id: "lendersdelight:cooked_leviathan" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: -3.0d
+			x: 8.0d
+			y: -4.0d
 		}
 		{
 			dependencies: [
@@ -540,8 +595,8 @@
 				item: { count: 1, id: "lendersdelight:ender_blood_glazed_maledictus_heart" }
 				type: "item"
 			}]
-			x: 12.0d
-			y: -3.0d
+			x: 10.0d
+			y: -2.5d
 		}
 	]
 }

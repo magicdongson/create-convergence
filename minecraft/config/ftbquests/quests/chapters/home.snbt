@@ -9,12 +9,12 @@
 	id: "399F34EABCF82FC4"
 	images: [{
 		height: 1.8d
-		id: "60AEA75BFA7360F2"
+		id: "513F58A790967202"
 		image: "convergence:textures/quests/bn_home.png"
 		rotation: 0.0d
 		width: 9.6d
-		x: -3.8d
-		y: -4.9d
+		x: -3.3d
+		y: -5.4d
 	}]
 	order_index: 2
 	progression_mode: "flexible"
@@ -34,8 +34,8 @@
 				item: { count: 1, id: "framedblocks:framing_saw" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 0.0d
+			x: -1.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["28085EAF0CD8990E"]
@@ -52,8 +52,8 @@
 				item: { count: 1, id: "framedblocks:powered_framing_saw" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: -1.5d
+			x: 1.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["28085EAF0CD8990E"]
@@ -70,7 +70,7 @@
 				item: { count: 1, id: "framedblocks:phantom_paste" }
 				type: "item"
 			}]
-			x: 2.0d
+			x: -1.0d
 			y: 1.5d
 		}
 		{
@@ -86,8 +86,8 @@
 				item: { count: 1, id: "framedblocks:framed_cube" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: 0.0d
+			x: 2.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["28085EAF0CD8990E"]
@@ -102,8 +102,8 @@
 				item: { count: 1, id: "create:copycat_panel" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 2.0d
+			x: 2.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["24504A000ECB754D"]
@@ -137,7 +137,7 @@
 				type: "item"
 			}]
 			x: 4.0d
-			y: 3.0d
+			y: 2.5d
 		}
 		{
 			dependencies: ["24504A000ECB754D"]
@@ -155,7 +155,7 @@
 				type: "item"
 			}]
 			x: 4.0d
-			y: 1.5d
+			y: 1.0d
 		}
 		{
 			dependencies: ["13080394B14B1A83"]
@@ -173,7 +173,7 @@
 				type: "item"
 			}]
 			x: 6.0d
-			y: 1.5d
+			y: 1.0d
 		}
 		{
 			dependencies: ["28085EAF0CD8990E"]
@@ -192,8 +192,8 @@
 				id: "7A972E5CFC23B12A"
 				type: "checkmark"
 			}]
-			x: -2.0d
-			y: 0.0d
+			x: -3.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["5EFECD2136F96BBF"]
@@ -212,8 +212,8 @@
 				id: "3BD394C8D57A241C"
 				type: "checkmark"
 			}]
-			x: -4.0d
-			y: 0.0d
+			x: -3.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["5EFECD2136F96BBF"]
@@ -230,8 +230,8 @@
 				item: { count: 1, id: "farmersdelight:canvas_rug" }
 				type: "item"
 			}]
-			x: -2.0d
-			y: 2.0d
+			x: -3.0d
+			y: 1.0d
 		}
 		{
 			dependencies: ["2A1DE5FF4D9E7A27"]
@@ -248,8 +248,8 @@
 				item: { count: 1, id: "farmersdelight:tatami" }
 				type: "item"
 			}]
-			x: -4.0d
-			y: 2.0d
+			x: -3.0d
+			y: 2.5d
 		}
 	]
 }

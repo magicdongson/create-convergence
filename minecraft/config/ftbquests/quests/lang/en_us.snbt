@@ -2,14 +2,14 @@
 	file.0000000000000001.title: "Create: Convergence"
 	chapter_group.75A280F0B5214E12.title: "Start Here"
 	chapter_group.51396F7FD6A4C7B7.title: "Main Questline"
-	chapter_group.6FC36446A3A235C3.title: "Magic & Mysticism"
-	chapter_group.72D36FC47BA7FB60.title: "Survival & Exploration"
-	chapter_group.33AA91DF5E49C335.title: "Engineering & Home"
+	chapter_group.6FC36446A3A235C3.title: "Magic \\& Mysticism"
+	chapter_group.72D36FC47BA7FB60.title: "Survival \\& Exploration"
+	chapter_group.33AA91DF5E49C335.title: "Engineering \\& Home"
 	chapter.771267F7D4636F44.title: "&6Welcome to Convergence"
 	chapter.771267F7D4636F44.chapter_subtitle: ["Read this first: how the pack and this book work"]
 	quest.4C8B593C2AC9F143.title: "Create: Convergence"
 	quest.4C8B593C2AC9F143.quest_subtitle: "Welcome, engineer"
-	quest.4C8B593C2AC9F143.quest_desc: ["{image:convergence:textures/quests/st_tiers.png width:230 height:48 align:center}", "", "Every mod in this pack feeds into &6Create&r. Machines are the spine; magic, beasts, food and bosses supply the parts.", "{image:convergence:textures/quests/div_brass.png width:230 height:13 align:center}", "&eThe Main Questline&r walks seven tiers in order. The other groups are &aField Guides&r: take them in any order, when a mod interests you.", "{@pagebreak}", "&6Tip:&r quests complete by themselves when the item is in your inventory. Click any item task to open its recipe in &aJEI&r."]
+	quest.4C8B593C2AC9F143.quest_desc: ["{image:convergence:textures/quests/st_tiers.png width:194 height:41 align:center}", "", "Every mod in this pack feeds into &6Create&r. Machines are the spine; magic, beasts, food and bosses supply the parts.", "{image:convergence:textures/quests/div_brass.png width:194 height:11 align:center}", "&eThe Main Questline&r walks seven tiers in order. The other groups are &aField Guides&r: take them in any order, when a mod interests you.", "{@pagebreak}", "&6Tip:&r quests complete by themselves when the item is in your inventory. Click any item task to open its recipe in &aJEI&r."]
 	quest.45FE0956B93DA33D.title: "Using this Book"
 	quest.45FE0956B93DA33D.quest_subtitle: "Reading the map"
 	quest.45FE0956B93DA33D.quest_desc: ["&6Shapes&r tell you what a quest is:", "&7Gear&r: a milestone of a tier. &7Hexagon&r: raw materials and checkmarks. &7Octagon&r: a boss kill. &7Pentagon&r: a mob kill. &7Diamond&r: &boptional&r side quest. &7Rounded square&r: a normal craft.", "Greyed lines show what unlocks what. Some late quests stay hidden until their prerequisites are visible.", "Rewards are &aexperience&r (scaled by tier) and occasionally starter gear. Claim them with the chest icon."]
@@ -17,7 +17,7 @@
 	quest.2C271FB17A8B0360.quest_desc: ["Press &aR&r over an item for how it is made, &aU&r for what it makes. Every recipe this pack changed is shown there, including mixing, crushing, sequenced assembly and mechanical-crafter grids. Click any task in this book to jump straight to it."]
 	quest.5CA215A44C54F543.title: "The Gates"
 	quest.5CA215A44C54F543.quest_subtitle: "What changed, at a glance"
-	quest.5CA215A44C54F543.quest_desc: ["{image:convergence:textures/quests/st_gates.png width:230 height:66 align:center}", "", "&6Precision Mechanisms&r need &bWolfram Nuggets&r (Subterrous).", "&6Electric Motors and Alternators&r use &bWolfram Rods&r; the &6Tesla Coil&r needs an Iron's &dEnergized Core&r.", "&6Electrum&r is gold plus &dCrushed Mithril&r (no silver here).", "{@pagebreak}", "&dArcane Anvil, Scroll Forge, Alchemist Cauldron&r need Create parts. Ars Nouveau's Enchanting Apparatus needs a Precision Mechanism; its Imbuement Chamber and Arcane Core need brass.", "&6Gyroscopic Mechanisms&r need &dArcane Essence&r; &6Levitite&r needs &eamber&r.", "&eFossil armor&r upgrades wolfram armor. All &cCataclysm eyes&r are mechanical-crafted. &dSchool orbs&r each need a boss or beast trophy."]
+	quest.5CA215A44C54F543.quest_desc: ["{image:convergence:textures/quests/st_gates.png width:194 height:56 align:center}", "", "&6Precision Mechanisms&r need &bWolfram Nuggets&r (Subterrous).", "&6Electric Motors and Alternators&r use &bWolfram Rods&r; the &6Tesla Coil&r needs an Iron's &dEnergized Core&r.", "&6Electrum&r is gold plus &dCrushed Mithril&r (no silver here).", "{@pagebreak}", "&dArcane Anvil, Scroll Forge, Alchemist Cauldron&r need Create parts. Ars Nouveau's Enchanting Apparatus needs a Precision Mechanism; its Imbuement Chamber and Arcane Core need brass.", "&6Gyroscopic Mechanisms&r need &dArcane Essence&r; &6Levitite&r needs &eamber&r.", "&eFossil armor&r upgrades wolfram armor. All &cCataclysm eyes&r are mechanical-crafted. &dSchool orbs&r each need a boss or beast trophy."]
 	quest.70F388AC2C89E12B.title: "Block XP"
 	quest.70F388AC2C89E12B.quest_subtitle: "Mining pays"
 	quest.70F388AC2C89E12B.quest_desc: ["Breaking blocks gives &aexperience&r: ores most, stone least.", "&7/blockxp check&r shows the value of the block you are looking at. &7/blockxp reload&r re-reads the config.", "Edit values in game: &eMods > Block XP > Config&r, or &7config/blockxp-common.toml&r. XP feeds your level, the Tyz's Skills tree and enchanting."]
@@ -36,7 +36,7 @@
 	quest.071B553232C99598.title: "A new world helps"
 	quest.071B553232C99598.quest_subtitle: "Biomes in big regions"
 	quest.071B553232C99598.quest_desc: ["Terrain comes from &aTectonic&r with softened biome tuning, and &aLithostitched&r regions are enlarged so biomes feel coherent. This affects only &bnew chunks&r: start a fresh world for the full effect. Voxy and Distant-style world gen mods extend your view distance."]
-	quest.19626B2036B559BC.title: "Seasons & survival"
+	quest.19626B2036B559BC.title: "Seasons \\& survival"
 	quest.19626B2036B559BC.quest_subtitle: "Read: Legendary Survival"
 	quest.19626B2036B559BC.quest_desc: ["&aSerene Seasons&r changes crop growth and weather by season; &aLegendary Survival Overhaul&r adds thirst, temperature and injuries. Both have their own guides: pick a &aCanteen&r early."]
 	quest.7BDE115051602118.title: "Archie the Paleontologist"
@@ -44,18 +44,18 @@
 	quest.7BDE115051602118.quest_desc: ["Archie spawns where dinosaurs live. He &abuys and sells every fossil drop&r for emeralds, so a missing biome never blocks you. Trade him a &fBook&r for the &eDinosaur Guidebook&r."]
 	quest.78B968D9A399C308.title: "Where to go next"
 	quest.78B968D9A399C308.quest_subtitle: "Chapter index"
-	quest.78B968D9A399C308.quest_desc: ["&6Main Questline&r: Andesite, Brass, Electric, Arcane, Skyward, Boss Gauntlet, Convergence.", "&dMagic&r: Ars Nouveau, Thaumaturge, Iron's Spells, Artifice.", "&aSurvival&r: Legendary Survival, Backpacks, Fossils, Cataclysm spoils, Underground, Wilds, Kitchen.", "&bEngineering&r: Brass Terminal storage, Create extras, Home & decor, Skills."]
+	quest.78B968D9A399C308.quest_desc: ["&6Main Questline&r: Andesite, Brass, Electric, Arcane, Skyward, Boss Gauntlet, Convergence.", "&dMagic&r: Ars Nouveau, Thaumaturge, Iron's Spells, Artifice.", "&aSurvival&r: Legendary Survival, Backpacks, Fossils, Cataclysm spoils, Underground, Wilds, Kitchen.", "&bEngineering&r: Brass Terminal storage, Create extras, Home \\& decor, Skills."]
 	chapter.389A69AC5D10DDEA.title: "&7I · Andesite Age"
 	chapter.389A69AC5D10DDEA.chapter_subtitle: ["Rotation, presses and ore doubling"]
 	quest.53D86D3344753DA7.title: "Andesite Alloy"
 	quest.53D86D3344753DA7.quest_subtitle: "The first metal of Create"
-	quest.53D86D3344753DA7.quest_desc: ["Andesite plus an iron or zinc nugget. Everything in this tier is built from it.", "{image:convergence:textures/quests/st_andesite.png width:230 height:66 align:center}", ""]
+	quest.53D86D3344753DA7.quest_desc: ["Andesite plus an iron or zinc nugget. Everything in this tier is built from it.", "{image:convergence:textures/quests/st_andesite.png width:194 height:56 align:center}", ""]
 	quest.6047F7D97963D9E7.title: "Wrench"
 	quest.6047F7D97963D9E7.quest_desc: ["Rotate and pick up kinetic blocks instantly. Right-click to rotate, sneak and click to dismantle."]
 	quest.44872F05C24D1A27.title: "Engineer's Goggles"
 	quest.44872F05C24D1A27.quest_desc: ["Shows stress, speed and fluid contents. Wear them always."]
 	quest.4F8A08223D96EF1E.title: "Cogwheel"
-	quest.4F8A08223D96EF1E.quest_desc: ["Shafts and cogwheels carry rotation. Neighbouring cogs reverse each other; large cogs change speed.", "{image:convergence:textures/quests/rc_create_crafting_kinetics_cogwheel.png width:230 height:127 align:center}", ""]
+	quest.4F8A08223D96EF1E.quest_desc: ["Shafts and cogwheels carry rotation. Neighbouring cogs reverse each other; large cogs change speed.", "{image:convergence:textures/quests/rc_create_crafting_kinetics_cogwheel.png width:194 height:107 align:center}", ""]
 	quest.157111DD62180DC8.title: "Water Wheel"
 	quest.157111DD62180DC8.quest_subtitle: "First power"
 	quest.157111DD62180DC8.quest_desc: ["Free, steady stress. Put it beside flowing water. Later: windmills, steam engines and electric motors."]
@@ -70,7 +70,7 @@
 	quest.7C094ACA02699496.title: "Millstone"
 	quest.7C094ACA02699496.quest_desc: ["Grinds ores, flowers and grain."]
 	quest.724CA22E0FCD7929.title: "Crushing Wheels"
-	quest.724CA22E0FCD7929.quest_desc: ["Ore doubling: crushed ores wash into nuggets for roughly &a1.75x&r yield. &bWolfram&r ore crushes too.", "{image:convergence:textures/quests/rc_convergence_crushing_raw_wolfram.png width:230 height:144 align:center}", ""]
+	quest.724CA22E0FCD7929.quest_desc: ["Ore doubling: crushed ores wash into nuggets for roughly &a1.75x&r yield. &bWolfram&r ore crushes too.", "{image:convergence:textures/quests/rc_convergence_crushing_raw_wolfram.png width:194 height:121 align:center}", ""]
 	quest.151CF5FB826B866A.title: "Encased Fan"
 	quest.151CF5FB826B866A.quest_desc: ["Bulk processing. Through water: washing. Through fire or lava: smelting. Through soul fire: haunting."]
 	quest.5825D9A3D05CED6F.title: "Mechanical Drill"
@@ -99,7 +99,7 @@
 	quest.4B76E2D62B219686.title: "Basin"
 	quest.4B76E2D62B219686.quest_desc: ["Mixers and presses work on a basin. Hoppers and pipes can fill and drain it."]
 	quest.371E26C977A1DAA8.title: "Mechanical Mixer"
-	quest.371E26C977A1DAA8.quest_desc: ["Mixer + basin + heat = alloys.", "{image:convergence:textures/quests/st_brass.png width:230 height:66 align:center}", ""]
+	quest.371E26C977A1DAA8.quest_desc: ["Mixer + basin + heat = alloys.", "{image:convergence:textures/quests/st_brass.png width:194 height:56 align:center}", ""]
 	quest.6D577AB12CA5F25B.title: "Brass Ingot"
 	quest.6D577AB12CA5F25B.quest_desc: ["Copper and zinc in a heated mixer. Mix in bulk and press into sheets."]
 	quest.76BFF81E1592C807.title: "Brass Sheet"
@@ -110,10 +110,10 @@
 	quest.6B09046C00819CF9.quest_desc: ["A robot hand: places and uses items. Required for sequenced assembly."]
 	quest.6D2CB4BD44D77D43.title: "Precision Mechanism"
 	quest.6D2CB4BD44D77D43.quest_subtitle: "Now with tungsten"
-	quest.6D2CB4BD44D77D43.quest_desc: ["Sequenced assembly on a gold sheet: cogwheel, large cogwheel, &bwolfram nugget&r, five loops.", "{image:convergence:textures/quests/rc_create_sequenced_assembly_precision_mechanism.png width:230 height:58 align:center}", "", "{@pagebreak}", "This single part unlocks mechanical crafting, Iron's &dArcane Anvil&r, Ars Nouveau's Enchanting Apparatus and most boss eyes.", "Failed rolls give back useful scraps, so a loop is never wasted."]
+	quest.6D2CB4BD44D77D43.quest_desc: ["Sequenced assembly on a gold sheet: cogwheel, large cogwheel, &bwolfram nugget&r, five loops.", "{image:convergence:textures/quests/rc_create_sequenced_assembly_precision_mechanism.png width:194 height:49 align:center}", "", "{@pagebreak}", "This single part unlocks mechanical crafting, Iron's &dArcane Anvil&r, Ars Nouveau's Enchanting Apparatus and most boss eyes.", "Failed rolls give back useful scraps, so a loop is never wasted."]
 	quest.4D2EAC1D6297D46A.title: "Mechanical Crafter"
 	quest.4D2EAC1D6297D46A.quest_subtitle: "Big recipes"
-	quest.4D2EAC1D6297D46A.quest_desc: ["Chains of crafters make grids up to 9x9. Every &cCataclysm eye&r and the &6Creative Blaze Cake&r are crafted here.", "{image:convergence:textures/quests/rc_create_crafting_kinetics_mechanical_crafter.png width:200 height:150 align:center}", ""]
+	quest.4D2EAC1D6297D46A.quest_desc: ["Chains of crafters make grids up to 9x9. Every &cCataclysm eye&r and the &6Creative Blaze Cake&r are crafted here.", "{image:convergence:textures/quests/rc_create_crafting_kinetics_mechanical_crafter.png width:194 height:146 align:center}", ""]
 	quest.2116086C4DF4D52D.title: "Fluid Tank"
 	quest.2116086C4DF4D52D.quest_desc: ["Also the heart of Iron's &dAlchemist Cauldron&r."]
 	quest.16196375F2137211.title: "Mechanical Pump"
@@ -131,7 +131,7 @@
 	quest.4399914716927ACA.title: "Sturdy Sheet"
 	quest.4399914716927ACA.quest_desc: ["Refined obsidian. Needed for Create's late kit (trains, sturdy blocks)."]
 	chapter.7917AE30405B57D8.title: "&bIII · Electric Age"
-	chapter.7917AE30405B57D8.chapter_subtitle: ["Create Crafts & Additions"]
+	chapter.7917AE30405B57D8.chapter_subtitle: ["Create Crafts \\& Additions"]
 	quest.552B4829487AB4FE.title: "Rolling Mill"
 	quest.552B4829487AB4FE.quest_desc: ["Rolls ingots into rods and wire. Roll &bwolfram ingots&r into 2 &bwolfram rods&r."]
 	quest.7524EC9208A970A8.title: "Copper Wire"
@@ -145,10 +145,10 @@
 	quest.1CEE7CAF72CFB484.quest_desc: ["Motors and alternators wind copper around a &bwolfram rod&r instead of iron."]
 	quest.325DCD22006ACC67.title: "Alternator"
 	quest.325DCD22006ACC67.quest_subtitle: "Rotation to energy"
-	quest.325DCD22006ACC67.quest_desc: ["Turns stress into FE.", "{image:convergence:textures/quests/rc_createaddition_mechanical_crafting_alternator.png width:230 height:148 align:center}", ""]
+	quest.325DCD22006ACC67.quest_desc: ["Turns stress into FE.", "{image:convergence:textures/quests/rc_createaddition_mechanical_crafting_alternator.png width:194 height:125 align:center}", ""]
 	quest.4336E19ADA7883F8.title: "Electric Motor"
 	quest.4336E19ADA7883F8.quest_subtitle: "Energy to rotation"
-	quest.4336E19ADA7883F8.quest_desc: ["Turns FE into adjustable rotation.", "{image:convergence:textures/quests/rc_createaddition_mechanical_crafting_electric_motor.png width:230 height:124 align:center}", ""]
+	quest.4336E19ADA7883F8.quest_desc: ["Turns FE into adjustable rotation.", "{image:convergence:textures/quests/rc_createaddition_mechanical_crafting_electric_motor.png width:194 height:105 align:center}", ""]
 	quest.550E447EED17D724.title: "Connector"
 	quest.550E447EED17D724.quest_desc: ["Wires link energy blocks. Right-click two connectors with each other."]
 	quest.24C54E224D7ADD67.title: "Modular Accumulator"
@@ -157,11 +157,11 @@
 	quest.27018D92BEFCEA48.quest_desc: ["Charges contraptions and vehicles on the move."]
 	quest.2D4183B49C51EC3B.title: "Electrum Ingot"
 	quest.2D4183B49C51EC3B.quest_subtitle: "Gold meets mithril"
-	quest.2D4183B49C51EC3B.quest_desc: ["No silver in this pack: gold plus &dCrushed Mithril&r in a heated basin.", "{image:convergence:textures/quests/rc_convergence_mixing_electrum_from_mithril.png width:220 height:118 align:center}", ""]
+	quest.2D4183B49C51EC3B.quest_desc: ["No silver in this pack: gold plus &dCrushed Mithril&r in a heated basin.", "{image:convergence:textures/quests/rc_convergence_mixing_electrum_from_mithril.png width:194 height:104 align:center}", ""]
 	quest.7147684407294A70.title: "Electrum Wire"
 	quest.7147684407294A70.quest_desc: ["Better conductors and the Tesla Coil's wiring."]
 	quest.4D3A14E0FB018D7D.title: "Tesla Coil"
-	quest.4D3A14E0FB018D7D.quest_desc: ["Zaps mobs and charges items. Needs an Iron's &dEnergized Core&r.", "{image:convergence:textures/quests/rc_createaddition_mechanical_crafting_tesla_coil.png width:230 height:157 align:center}", ""]
+	quest.4D3A14E0FB018D7D.quest_desc: ["Zaps mobs and charges items. Needs an Iron's &dEnergized Core&r.", "{image:convergence:textures/quests/rc_createaddition_mechanical_crafting_tesla_coil.png width:194 height:133 align:center}", ""]
 	quest.1B94EE50511AAFA4.title: "Electric Pump"
 	quest.1B94EE50511AAFA4.quest_desc: ["Electric fluid pump for places without a shaft."]
 	quest.03AC049877D7A19C.title: "Servo Motor"
@@ -183,16 +183,16 @@
 	quest.6D5C5742C4D89DE7.quest_desc: ["Holds the spells you have learned. Equip it and open the spell wheel."]
 	quest.4BF1CC473843AAB1.title: "Scroll Forge"
 	quest.4BF1CC473843AAB1.quest_subtitle: "Brass-framed"
-	quest.4BF1CC473843AAB1.quest_desc: ["Forge scrolls from ink and paper. Its frame is a &6Brass Casing&r.", "{image:convergence:textures/quests/rc_irons_spellbooks_scroll_forge.png width:230 height:127 align:center}", ""]
+	quest.4BF1CC473843AAB1.quest_desc: ["Forge scrolls from ink and paper. Its frame is a &6Brass Casing&r.", "{image:convergence:textures/quests/rc_irons_spellbooks_scroll_forge.png width:194 height:107 align:center}", ""]
 	quest.5CBFD5B6D4020BB5.title: "Alchemist Cauldron"
 	quest.5CBFD5B6D4020BB5.quest_subtitle: "Tank-built"
-	quest.5CBFD5B6D4020BB5.quest_desc: ["Brews inks and potions. Built around a &6Fluid Tank&r. Create: Wizardry can fill and drain it with pipes.", "{image:convergence:textures/quests/rc_irons_spellbooks_alchemist_cauldron.png width:230 height:127 align:center}", ""]
+	quest.5CBFD5B6D4020BB5.quest_desc: ["Brews inks and potions. Built around a &6Fluid Tank&r. Create: Wizardry can fill and drain it with pipes.", "{image:convergence:textures/quests/rc_irons_spellbooks_alchemist_cauldron.png width:194 height:107 align:center}", ""]
 	quest.16CFB14C03316BB0.title: "Mithril Ingot"
 	quest.16CFB14C03316BB0.quest_subtitle: "Deep ore"
 	quest.16CFB14C03316BB0.quest_desc: ["Deep underground. Crush it with Create for &aCrushed Mithril&r: doubled yield and the electrum ingredient."]
 	quest.6561233A630DDBD8.title: "Arcane Anvil"
 	quest.6561233A630DDBD8.quest_subtitle: "Precision-forged"
-	quest.6561233A630DDBD8.quest_desc: ["Upgrade and imbue gear.", "{image:convergence:textures/quests/rc_irons_spellbooks_arcane_anvil.png width:230 height:127 align:center}", ""]
+	quest.6561233A630DDBD8.quest_desc: ["Upgrade and imbue gear.", "{image:convergence:textures/quests/rc_irons_spellbooks_arcane_anvil.png width:194 height:107 align:center}", ""]
 	quest.0FAFCB258157885B.title: "Blank Rune"
 	quest.0FAFCB258157885B.quest_desc: ["Runes take 8 focus items. Many drops now count:", "&cFire&r: Dying Ember, Burning Ashes. &bIce&r: Pointed Icicle. &eLightning&r: Sparkgel.", "&aNature&r: Lush Core, Mossy Claw. &5Ender&r: Chorus Fossil, Void Shard. &4Blood&r: Raptor Talon.", "&6Evocation&r: Koboleton Bone. &3Eldritch&r: Sculk Toxin. &fHoly&r: Blessed Crab Meat."]
 	quest.077905B592676E7F.title: "Upgrade Orb"
@@ -213,10 +213,10 @@
 	chapter.39AD412DEC6ACAC7.chapter_subtitle: ["Create Aeronautics, Simulated, Offroad, Winds"]
 	quest.160288286B75F286.title: "Physics Assembler"
 	quest.160288286B75F286.quest_subtitle: "Contraptions with real physics"
-	quest.160288286B75F286.quest_desc: ["Turns a built structure into a physics-driven vehicle. Place it, press, and the blocks around it become a ship.", "{image:convergence:textures/quests/st_sky.png width:230 height:66 align:center}", ""]
+	quest.160288286B75F286.quest_desc: ["Turns a built structure into a physics-driven vehicle. Place it, press, and the blocks around it become a ship.", "{image:convergence:textures/quests/st_sky.png width:194 height:56 align:center}", ""]
 	quest.1215FFF100A08EDD.title: "Gyroscopic Mechanism"
 	quest.1215FFF100A08EDD.quest_subtitle: "Arcane-stabilised"
-	quest.1215FFF100A08EDD.quest_desc: ["Sequenced assembly on an iron sheet; the last step deploys &dArcane Essence&r instead of brass.", "{image:convergence:textures/quests/rc_simulated_sequenced_assembly_gyroscopic_mechanism.png width:230 height:58 align:center}", ""]
+	quest.1215FFF100A08EDD.quest_desc: ["Sequenced assembly on an iron sheet; the last step deploys &dArcane Essence&r instead of brass.", "{image:convergence:textures/quests/rc_simulated_sequenced_assembly_gyroscopic_mechanism.png width:194 height:49 align:center}", ""]
 	quest.29987CE0DE13DBB0.title: "Propeller Bearing"
 	quest.29987CE0DE13DBB0.quest_desc: ["Spin a propeller for thrust."]
 	quest.16862C34C0E09D1E.title: "Andesite Propeller"
@@ -227,7 +227,7 @@
 	quest.3086A6CC201BC45C.quest_desc: ["Keeps your craft level."]
 	quest.21D86CC9146A3995.title: "Levitite"
 	quest.21D86CC9146A3995.quest_subtitle: "Stone that floats"
-	quest.21D86CC9146A3995.quest_desc: ["Mix &eamber&r + 4 end stone powder + 2 zinc nuggets + water, heated. Amber comes from fossil ore or Archie.", "{image:convergence:textures/quests/rc_aeronautics_mixing_levitite_blend.png width:230 height:106 align:center}", "", "{@pagebreak}", "Also part of the &5Void Eye&r."]
+	quest.21D86CC9146A3995.quest_desc: ["Mix &eamber&r + 4 end stone powder + 2 zinc nuggets + water, heated. Amber comes from fossil ore or Archie.", "{image:convergence:textures/quests/rc_aeronautics_mixing_levitite_blend.png width:194 height:89 align:center}", "", "{@pagebreak}", "Also part of the &5Void Eye&r."]
 	quest.6F1F99C3B7B9A126.title: "White Envelope"
 	quest.6F1F99C3B7B9A126.quest_desc: ["Lift for airships. Dye them in any colour."]
 	quest.6D224BE777FC2641.title: "Adjustable Burner"
@@ -253,37 +253,37 @@
 	chapter.57D2434C71843A49.chapter_subtitle: ["L_Ender's Cataclysm + Iron's bosses"]
 	quest.0FCDFD097B46F107.title: "The Gauntlet"
 	quest.0FCDFD097B46F107.quest_subtitle: "Eight eyes, eight bosses"
-	quest.0FCDFD097B46F107.quest_desc: ["{image:convergence:textures/quests/st_eyes.png width:230 height:48 align:center}", "", "Each &cCataclysm&r eye points to its boss structure and is built in a &6Mechanical Crafter&r from fossil, arcane and electric parts.", "Order is flexible, but each eye's ingredients pull you through a different mod. JEI shows every pattern. Bring food, a spare bed, and a backpack."]
+	quest.0FCDFD097B46F107.quest_desc: ["{image:convergence:textures/quests/st_eyes.png width:194 height:41 align:center}", "", "Each &cCataclysm&r eye points to its boss structure and is built in a &6Mechanical Crafter&r from fossil, arcane and electric parts.", "Order is flexible, but each eye's ingredients pull you through a different mod. JEI shows every pattern. Bring food, a spare bed, and a backpack."]
 	quest.6B84A3B0FCC54719.title: "Ancient Remnant: the Eye"
-	quest.6B84A3B0FCC54719.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_desert_eye.png width:230 height:127 align:center}", ""]
+	quest.6B84A3B0FCC54719.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_desert_eye.png width:194 height:107 align:center}", ""]
 	quest.2CE189831C64C7FD.title: "Defeat Ancient Remnant"
 	quest.2CE189831C64C7FD.quest_desc: ["Ancient Metal and the &eSandstorm in a Bottle&r (Cooldown orb)."]
 	quest.20BE713A3F6C9E53.title: "The Leviathan: the Eye"
-	quest.20BE713A3F6C9E53.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_abyss_eye.png width:230 height:127 align:center}", ""]
+	quest.20BE713A3F6C9E53.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_abyss_eye.png width:194 height:107 align:center}", ""]
 	quest.3881A7F23416C082.title: "Defeat The Leviathan"
 	quest.3881A7F23416C082.quest_desc: ["Abyssal Egg and Tidal Claws. Lacrima from ocean mobs powers the Holy orb."]
 	quest.6E48C250B09BD3C4.title: "The Harbinger: the Eye"
-	quest.6E48C250B09BD3C4.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_mech_eye.png width:230 height:127 align:center}", ""]
+	quest.6E48C250B09BD3C4.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_mech_eye.png width:194 height:107 align:center}", ""]
 	quest.6D4B4CDA68228254.title: "Defeat The Harbinger"
 	quest.6D4B4CDA68228254.quest_desc: ["&8Witherite&r: the Evocation orb, the Mechanical Fusion Anvil, the Monstrous Eye."]
 	quest.1A5F7938B2C2CE08.title: "Scylla: the Eye"
-	quest.1A5F7938B2C2CE08.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_storm_eye.png width:230 height:127 align:center}", ""]
+	quest.1A5F7938B2C2CE08.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_storm_eye.png width:194 height:107 align:center}", ""]
 	quest.53FCE9D4E524CFC2.title: "Defeat Scylla"
 	quest.53FCE9D4E524CFC2.quest_desc: ["&eEssence of the Storm&r: the Lightning orb."]
 	quest.3EF0E73EB3586821.title: "Maledictus: the Eye"
-	quest.3EF0E73EB3586821.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_cursed_eye.png width:230 height:127 align:center}", ""]
+	quest.3EF0E73EB3586821.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_cursed_eye.png width:194 height:107 align:center}", ""]
 	quest.4CE08654E1AE6C91.title: "Defeat Maledictus"
 	quest.4CE08654E1AE6C91.quest_desc: ["&4Cursium&r: the Blood orb. Draugr in the Frosted Prison drop Black Steel (Ice orb)."]
 	quest.7D10D6C9390500D6.title: "Ignis: the Eye"
-	quest.7D10D6C9390500D6.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_flame_eye.png width:230 height:127 align:center}", ""]
+	quest.7D10D6C9390500D6.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_flame_eye.png width:194 height:107 align:center}", ""]
 	quest.710BCD3AE9693621.title: "Defeat Ignis"
 	quest.710BCD3AE9693621.quest_desc: ["&6Ignitium&r: the Fire orb and Ignitium gear."]
 	quest.69C8374C1A840BF8.title: "Netherite Monstrosity: the Eye"
-	quest.69C8374C1A840BF8.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_monstrous_eye.png width:230 height:127 align:center}", ""]
+	quest.69C8374C1A840BF8.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_monstrous_eye.png width:194 height:107 align:center}", ""]
 	quest.77619181B6CF1C65.title: "Defeat Netherite Monstrosity"
 	quest.77619181B6CF1C65.quest_desc: ["Monstrous Horn and the Infernal Forge."]
 	quest.7888A1DC6C90FB07.title: "Ender Guardian: the Eye"
-	quest.7888A1DC6C90FB07.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_void_eye.png width:230 height:127 align:center}", ""]
+	quest.7888A1DC6C90FB07.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_void_eye.png width:194 height:107 align:center}", ""]
 	quest.0BDEBAA10D9FF828.title: "Defeat Ender Guardian"
 	quest.0BDEBAA10D9FF828.quest_desc: ["Gauntlet of Guard. Ender Golems in the Ruined Citadel drop the &5Void Core&r (Ender orb)."]
 	quest.1A48625C5C436191.title: "Defeat the Dead King"
@@ -322,9 +322,9 @@
 	quest.4E574D35DFB43BA8.quest_desc: ["One of the Creative Blaze Cake's trophies."]
 	quest.369ADDFED79DC092.title: "Creative Blaze Cake"
 	quest.369ADDFED79DC092.quest_subtitle: "Convergence"
-	quest.369ADDFED79DC092.quest_desc: ["The pack's capstone, built in a 5x5 Mechanical Crafter grid from every boss trophy, five fossil drops, an upgrade orb, an energized core, electrum, levitite, a gyroscopic mechanism, precision mechanisms, a wolfram block and a blaze cake.", "{image:convergence:textures/quests/st_cake.png width:230 height:48 align:center}", "", "{@pagebreak}", "{image:convergence:textures/quests/rc_convergence_mechanical_crafting_creative_blaze_cake.png width:230 height:148 align:center}", "", "Each Creative item below consumes one cake."]
+	quest.369ADDFED79DC092.quest_desc: ["The pack's capstone, built in a 5x5 Mechanical Crafter grid from every boss trophy, five fossil drops, an upgrade orb, an energized core, electrum, levitite, a gyroscopic mechanism, precision mechanisms, a wolfram block and a blaze cake.", "{image:convergence:textures/quests/st_cake.png width:194 height:41 align:center}", "", "{@pagebreak}", "{image:convergence:textures/quests/rc_convergence_mechanical_crafting_creative_blaze_cake.png width:194 height:125 align:center}", "", "Each Creative item below consumes one cake."]
 	quest.753D5D4E2AE27C77.title: "Creative Motor"
-	quest.753D5D4E2AE27C77.quest_desc: ["Infinite rotation.", "{image:convergence:textures/quests/rc_convergence_creative_motor.png width:230 height:127 align:center}", ""]
+	quest.753D5D4E2AE27C77.quest_desc: ["Infinite rotation.", "{image:convergence:textures/quests/rc_convergence_creative_motor.png width:194 height:107 align:center}", ""]
 	quest.65E18D50BEC0CBCB.title: "Creative Energy"
 	quest.65E18D50BEC0CBCB.quest_desc: ["Infinite FE."]
 	quest.1CE04644AA95F4A3.title: "Creative Fluid Tank"
@@ -338,7 +338,7 @@
 	chapter.3EF43B698F04E4E8.chapter_subtitle: ["Source magic, glyphs, familiars (+ Ars Creo, Ars 'n Spells)"]
 	quest.2CD4EBA0FE712617.title: "Source Gem"
 	quest.2CD4EBA0FE712617.quest_subtitle: "Crystallised mana"
-	quest.2CD4EBA0FE712617.quest_desc: ["Source is the mana of Ars Nouveau. Crushing an &bAmethyst Block&r in Create has a chance to drop a Source Gem; you also find them in amethyst geodes.", "{image:convergence:textures/quests/rc_convergence_crushing_amethyst_block_source.png width:220 height:126 align:center}", "", "{image:convergence:textures/quests/st_ars.png width:230 height:66 align:center}", ""]
+	quest.2CD4EBA0FE712617.quest_desc: ["Source is the mana of Ars Nouveau. Crushing an &bAmethyst Block&r in Create has a chance to drop a Source Gem; you also find them in amethyst geodes.", "{image:convergence:textures/quests/rc_convergence_crushing_amethyst_block_source.png width:194 height:111 align:center}", "", "{image:convergence:textures/quests/st_ars.png width:194 height:56 align:center}", ""]
 	quest.7283916593651EB4.title: "Worn Notebook"
 	quest.7283916593651EB4.quest_desc: ["Ars' in-game guidebook. Keep it handy: every glyph and ritual is described in it."]
 	quest.0FD9AC5970AF9B72.title: "Source Jar"
@@ -361,11 +361,11 @@
 	quest.3610177CE80DE3DB.quest_desc: ["Holds items for the Enchanting Apparatus. Place 3 or more in a ring."]
 	quest.53FF22A7950A8E13.title: "Enchanting Apparatus"
 	quest.53FF22A7950A8E13.quest_subtitle: "Create-gated"
-	quest.53FF22A7950A8E13.quest_desc: ["The ritual table: glyphs, enchantments, familiars. In this pack it needs a &6Precision Mechanism&r.", "{image:convergence:textures/quests/rc_ars_nouveau_enchanting_apparatus.png width:230 height:127 align:center}", ""]
+	quest.53FF22A7950A8E13.quest_desc: ["The ritual table: glyphs, enchantments, familiars. In this pack it needs a &6Precision Mechanism&r.", "{image:convergence:textures/quests/rc_ars_nouveau_enchanting_apparatus.png width:194 height:107 align:center}", ""]
 	quest.59DD2996A19ADBBC.title: "Imbuement Chamber"
-	quest.59DD2996A19ADBBC.quest_desc: ["Imbue items with Source into spell parchment and thread. It needs &6brass&r here.", "{image:convergence:textures/quests/rc_ars_nouveau_imbuement_chamber.png width:230 height:127 align:center}", ""]
+	quest.59DD2996A19ADBBC.quest_desc: ["Imbue items with Source into spell parchment and thread. It needs &6brass&r here.", "{image:convergence:textures/quests/rc_ars_nouveau_imbuement_chamber.png width:194 height:107 align:center}", ""]
 	quest.3D8CA3DFB9FC1AC3.title: "Arcane Core"
-	quest.3D8CA3DFB9FC1AC3.quest_desc: ["Brass-bound heart of Ars machinery: relays, sourcelinks and the Arcane Platform.", "{image:convergence:textures/quests/rc_ars_nouveau_arcane_core.png width:230 height:127 align:center}", ""]
+	quest.3D8CA3DFB9FC1AC3.quest_desc: ["Brass-bound heart of Ars machinery: relays, sourcelinks and the Arcane Platform.", "{image:convergence:textures/quests/rc_ars_nouveau_arcane_core.png width:194 height:107 align:center}", ""]
 	quest.243EB4D1A7F1B21F.title: "Relay"
 	quest.243EB4D1A7F1B21F.quest_desc: ["Moves Source between jars and machines. Splitters and deposits fine-tune."]
 	quest.41405E56E4A73F4D.title: "Sorcerer Robes"
@@ -379,7 +379,7 @@
 	quest.120C72CBA376FFF5.title: "Alteration Table"
 	quest.120C72CBA376FFF5.quest_desc: ["Swap threads onto armour here."]
 	quest.35AA2906FB6D2ACD.title: "Starbuncle Charm"
-	quest.35AA2906FB6D2ACD.quest_desc: ["Summon a Starbuncle with a charm. Gives it an item to carry; bonds to chests and jars. Hold a Dominion Wand to command.", "{image:convergence:textures/quests/st_familiars.png width:230 height:66 align:center}", ""]
+	quest.35AA2906FB6D2ACD.quest_desc: ["Summon a Starbuncle with a charm. Gives it an item to carry; bonds to chests and jars. Hold a Dominion Wand to command.", "{image:convergence:textures/quests/st_familiars.png width:194 height:56 align:center}", ""]
 	quest.6604EEC3D5F938BB.title: "Whirlisprig Charm"
 	quest.6604EEC3D5F938BB.quest_desc: ["Tends and bonemeals crops, and makes Sourceberry fields."]
 	quest.3F1E0386DCB8FD55.title: "Drygmy Charm"
@@ -410,7 +410,7 @@
 	chapter.47031732B562D86E.chapter_subtitle: ["Aspects, research, golems, + Create: Thaumaturgy"]
 	quest.31D90437FD8A91C1.title: "Thaumonomicon"
 	quest.31D90437FD8A91C1.quest_subtitle: "Start here"
-	quest.31D90437FD8A91C1.quest_desc: ["The research encyclopedia. Open it to start and follow its pages. Most progress is research notes you earn by observing things and solving puzzles.", "{image:convergence:textures/quests/st_thaum.png width:230 height:66 align:center}", ""]
+	quest.31D90437FD8A91C1.quest_desc: ["The research encyclopedia. Open it to start and follow its pages. Most progress is research notes you earn by observing things and solving puzzles.", "{image:convergence:textures/quests/st_thaum.png width:194 height:56 align:center}", ""]
 	quest.24215BD2019C8B06.title: "Scribing Tools"
 	quest.24215BD2019C8B06.quest_desc: ["Writes research notes; keep ink and paper in reserve."]
 	quest.4C4B2059D2B8C586.title: "Goggles Revealing"
@@ -418,9 +418,9 @@
 	quest.4D8C389C3462EE27.title: "Thaumometer"
 	quest.4D8C389C3462EE27.quest_desc: ["Scan blocks and creatures to learn their aspects."]
 	quest.63FA26ED0BDA0B43.title: "Cinnabar and Amber ores"
-	quest.63FA26ED0BDA0B43.quest_desc: ["Thaumaturge's ores &bcrush in Create&r: Cinnabar, Amber and Quartz give extra drops plus experience nuggets. Native clusters wash into nuggets.", "{image:convergence:textures/quests/rc_convergence_crushing_thaumaturge_ore_cinnabar.png width:230 height:178 align:center}", ""]
+	quest.63FA26ED0BDA0B43.quest_desc: ["Thaumaturge's ores &bcrush in Create&r: Cinnabar, Amber and Quartz give extra drops plus experience nuggets. Native clusters wash into nuggets.", "{image:convergence:textures/quests/rc_convergence_crushing_thaumaturge_ore_cinnabar.png width:194 height:150 align:center}", ""]
 	quest.2B8C3677E8F8B8F4.title: "Quicksilver"
-	quest.2B8C3677E8F8B8F4.quest_desc: ["Two raw cinnabar in a heated basin make quicksilver.", "{image:convergence:textures/quests/rc_convergence_mixing_quicksilver.png width:220 height:126 align:center}", ""]
+	quest.2B8C3677E8F8B8F4.quest_desc: ["Two raw cinnabar in a heated basin make quicksilver.", "{image:convergence:textures/quests/rc_convergence_mixing_quicksilver.png width:194 height:111 align:center}", ""]
 	quest.4AB36F14A233A8C7.title: "Amber"
 	quest.4AB36F14A233A8C7.quest_desc: ["Also usable for Levitite and the Desert Eye. Unified with Archie's amber."]
 	quest.7C4803DCD118F9BD.title: "Research Table"
@@ -460,7 +460,7 @@
 	quest.72F2C8E0211D41E1.title: "Taint Crawler"
 	quest.72F2C8E0211D41E1.quest_desc: ["Taint spreads when a flux rift opens. Clear it with purifying tools and fight crawlers."]
 	quest.43170CAE236060C6.title: "Thaumium Plating"
-	quest.43170CAE236060C6.quest_desc: ["Create meets Thaumcraft: architectural thaumium blocks for your factory.", "{image:convergence:textures/quests/st_thaumcreate.png width:230 height:82 align:center}", ""]
+	quest.43170CAE236060C6.quest_desc: ["Create meets Thaumcraft: architectural thaumium blocks for your factory.", "{image:convergence:textures/quests/st_thaumcreate.png width:194 height:69 align:center}", ""]
 	quest.3F9FF894C307C6C4.title: "Arcane Casing"
 	quest.3F9FF894C307C6C4.quest_desc: ["The new casing for arcane contraptions."]
 	quest.0942183D2EDA4CED.title: "Arcane Assembler"
@@ -508,13 +508,13 @@
 	quest.2C56AEC23CF93BE7.title: "Amethyst Rapier"
 	quest.2C56AEC23CF93BE7.quest_desc: ["Spell-sword: a blade that mixes with your spells."]
 	quest.545784C108D9100F.title: "School orbs"
-	quest.545784C108D9100F.quest_desc: ["{image:convergence:textures/quests/st_orbs.png width:230 height:82 align:center}", "", "Every school has an &dUpgrade Orb&r that raises spell power. Each recipe asks for the base orb, several of the matching rune, and one trophy from a boss or beast. In the Arcane Anvil or Create mixer both routes exist.", "{image:convergence:textures/quests/rc_irons_spellbooks_fire_upgrade_orb.png width:230 height:127 align:center}", ""]
+	quest.545784C108D9100F.quest_desc: ["{image:convergence:textures/quests/st_orbs.png width:194 height:69 align:center}", "", "Every school has an &dUpgrade Orb&r that raises spell power. Each recipe asks for the base orb, several of the matching rune, and one trophy from a boss or beast. In the Arcane Anvil or Create mixer both routes exist.", "{image:convergence:textures/quests/rc_irons_spellbooks_fire_upgrade_orb.png width:194 height:107 align:center}", ""]
 	quest.035C7566DA577359.title: "&6Fire orb"
-	quest.035C7566DA577359.quest_desc: ["Needs 1 &dFire Rune&r stack, an upgrade orb and &6ignitium ingot&r.", "{image:convergence:textures/quests/rc_irons_spellbooks_fire_upgrade_orb.png width:230 height:127 align:center}", ""]
+	quest.035C7566DA577359.quest_desc: ["Needs 1 &dFire Rune&r stack, an upgrade orb and &6ignitium ingot&r.", "{image:convergence:textures/quests/rc_irons_spellbooks_fire_upgrade_orb.png width:194 height:107 align:center}", ""]
 	quest.2DF1C4B6400C331E.title: "&bIce orb"
-	quest.2DF1C4B6400C331E.quest_desc: ["Needs 1 &dIce Rune&r stack, an upgrade orb and &6black steel ingot&r.", "{image:convergence:textures/quests/rc_irons_spellbooks_ice_upgrade_orb.png width:230 height:127 align:center}", ""]
+	quest.2DF1C4B6400C331E.quest_desc: ["Needs 1 &dIce Rune&r stack, an upgrade orb and &6black steel ingot&r.", "{image:convergence:textures/quests/rc_irons_spellbooks_ice_upgrade_orb.png width:194 height:107 align:center}", ""]
 	quest.5A9DC93927F0472D.title: "&eLightning orb"
-	quest.5A9DC93927F0472D.quest_desc: ["Needs 1 &dLightning Rune&r stack, an upgrade orb and &6essence of the storm&r.", "{image:convergence:textures/quests/rc_irons_spellbooks_lightning_upgrade_orb.png width:230 height:127 align:center}", ""]
+	quest.5A9DC93927F0472D.quest_desc: ["Needs 1 &dLightning Rune&r stack, an upgrade orb and &6essence of the storm&r.", "{image:convergence:textures/quests/rc_irons_spellbooks_lightning_upgrade_orb.png width:194 height:107 align:center}", ""]
 	quest.33345E6394492A0B.title: "&fHoly orb"
 	quest.33345E6394492A0B.quest_desc: ["Needs 1 &dHoly Rune&r stack, an upgrade orb and &6lacrima&r.", ""]
 	quest.015209C67A1B596F.title: "&5Ender orb"
@@ -566,7 +566,7 @@
 	chapter.35067F1FFF22B55E.title: "&6Iron's Artifice"
 	chapter.35067F1FFF22B55E.chapter_subtitle: ["Magi-tech firearms and modifiers"]
 	quest.0EC648EDBB98054E.title: "Simple Mechanical Components"
-	quest.0EC648EDBB98054E.quest_desc: ["The base part for every gun. Press and assemble metal parts.", "{image:convergence:textures/quests/st_guns.png width:230 height:66 align:center}", ""]
+	quest.0EC648EDBB98054E.quest_desc: ["The base part for every gun. Press and assemble metal parts.", "{image:convergence:textures/quests/st_guns.png width:194 height:56 align:center}", ""]
 	quest.6EF5DBED7B850783.title: "Blackpowder"
 	quest.6EF5DBED7B850783.quest_desc: ["Powder for bullets and charges."]
 	quest.705C8B720F4ED926.title: "Bullet"
@@ -596,7 +596,7 @@
 	chapter.6B33F5DBF07D5208.title: "&aLegendary Survival"
 	chapter.6B33F5DBF07D5208.chapter_subtitle: ["Thirst, temperature, injuries, seasons"]
 	quest.6F65DCEBE64D4BCB.title: "Survival overhaul"
-	quest.6F65DCEBE64D4BCB.quest_desc: ["{image:convergence:textures/quests/st_lso.png width:230 height:66 align:center}", "", "Three new systems: &bthirst&r, &6body temperature&r and &cinjuries&r. Natural Temperature is turned off: LSO replaces it. Serene Seasons shifts the weather and the crops. Tune all of it with Configured.", "Watch the thirst bar next to hunger; drink from water, but &cdirty water hurts&r."]
+	quest.6F65DCEBE64D4BCB.quest_desc: ["{image:convergence:textures/quests/st_lso.png width:194 height:56 align:center}", "", "Three new systems: &bthirst&r, &6body temperature&r and &cinjuries&r. Natural Temperature is turned off: LSO replaces it. Serene Seasons shifts the weather and the crops. Tune all of it with Configured.", "Watch the thirst bar next to hunger; drink from water, but &cdirty water hurts&r."]
 	quest.471106DA07E96435.title: "Canteen"
 	quest.471106DA07E96435.quest_desc: ["A reusable bottle: right-click water to fill. Purify it with a Water Purifier or boil it."]
 	quest.6DFA91A022709224.title: "Large Canteen"
@@ -604,7 +604,7 @@
 	quest.08C335993635BEB9.title: "Water Purifier"
 	quest.08C335993635BEB9.quest_desc: ["Cleans water: right-click a source with a purifier built in."]
 	quest.3457802BFB35725E.title: "Purified Water Bottle"
-	quest.3457802BFB35725E.quest_desc: ["In Create, three bottles and 750 mB of water in a heated basin give purified water.", "{image:convergence:textures/quests/rc_convergence_mixing_purified_water_bottle.png width:220 height:118 align:center}", "", "{image:convergence:textures/quests/st_water.png width:230 height:82 align:center}", ""]
+	quest.3457802BFB35725E.quest_desc: ["In Create, three bottles and 750 mB of water in a heated basin give purified water.", "{image:convergence:textures/quests/rc_convergence_mixing_purified_water_bottle.png width:194 height:104 align:center}", "", "{image:convergence:textures/quests/st_water.png width:194 height:69 align:center}", ""]
 	quest.0A07259E8CA989A3.title: "Apple Juice"
 	quest.0A07259E8CA989A3.quest_desc: ["Create's press and mixer make juices (apple, carrot, beetroot, melon, berries, pumpkin). Each hydrates and is a fun buff."]
 	quest.1AA3AFCD705170E5.title: "Thermometer"
@@ -648,7 +648,7 @@
 	chapter.1C303CE0F9514388.title: "&6Backpacks"
 	chapter.1C303CE0F9514388.chapter_subtitle: ["Backpacked + Augmented, Shells, World of Color, Wet Backpacks"]
 	quest.057D872EB7A79DD5.title: "Backpack"
-	quest.057D872EB7A79DD5.quest_desc: ["Your portable storage. In this pack it is built from &6iron sheets&r, so it needs a Mechanical Press.", "{image:convergence:textures/quests/rc_backpacked_backpack.png width:230 height:127 align:center}", "", "{image:convergence:textures/quests/st_pack.png width:230 height:82 align:center}", ""]
+	quest.057D872EB7A79DD5.quest_desc: ["Your portable storage. In this pack it is built from &6iron sheets&r, so it needs a Mechanical Press.", "{image:convergence:textures/quests/rc_backpacked_backpack.png width:194 height:107 align:center}", "", "{image:convergence:textures/quests/st_pack.png width:194 height:69 align:center}", ""]
 	quest.0A94B21C5686417D.title: "Oak Backpack Shelf"
 	quest.0A94B21C5686417D.quest_desc: ["Display a backpack on a shelf. Any wood."]
 	quest.66C95A438A125183.title: "Backpack Dock"
@@ -669,11 +669,11 @@
 	quest.5D6B1CF5C2EF9273.quest_desc: ["Backpacks are for carrying; a vault and Brass Terminal are for storing."]
 	quest.28F7E184A1E46DB8.title: "Pickpockets"
 	quest.28F7E184A1E46DB8.quest_desc: ["Other players can steal from your pack unless you lock it. Configure pickpocketing in &7backpacked.pickpocketing.toml&r. A wandering trader sells rare skins too."]
-	chapter.6122C7595DF67052.title: "&eFossils & Beasts"
+	chapter.6122C7595DF67052.title: "&eFossils \\& Beasts"
 	chapter.6122C7595DF67052.chapter_subtitle: ["Archie's Dinosaurs + Ancient Beasts"]
 	quest.0CC3D5212C0C2D4F.title: "Amber"
 	quest.0CC3D5212C0C2D4F.quest_subtitle: "Fossil resin"
-	quest.0CC3D5212C0C2D4F.quest_desc: ["Amber ore generates in badlands and near desert ruined portals. Used in &6Levitite&r, the &cDesert Eye&r and all fossil totems.", "{image:convergence:textures/quests/st_fossil.png width:230 height:56 align:center}", ""]
+	quest.0CC3D5212C0C2D4F.quest_desc: ["Amber ore generates in badlands and near desert ruined portals. Used in &6Levitite&r, the &cDesert Eye&r and all fossil totems.", "{image:convergence:textures/quests/st_fossil.png width:194 height:47 align:center}", ""]
 	quest.15FBA17528C44BA2.title: "Mossy Claw"
 	quest.15FBA17528C44BA2.quest_desc: ["Jungle: Therimoss. A nature focus; Theri-claw weapons."]
 	quest.7140E7073B9CDEF1.title: "Lush Core"
@@ -691,10 +691,10 @@
 	quest.66F2347F564ABFDA.title: "Dinosaur Guidebook"
 	quest.66F2347F564ABFDA.quest_desc: ["Archie trades it for a book: all species, drops and habitats."]
 	quest.1E8ED49FD695E857.title: "Wolfram Armor"
-	quest.1E8ED49FD695E857.quest_desc: ["Every fossil armor piece is crafted around the matching &bwolfram&r piece.", "{image:convergence:textures/quests/st_armor.png width:230 height:107 align:center}", ""]
+	quest.1E8ED49FD695E857.quest_desc: ["Every fossil armor piece is crafted around the matching &bwolfram&r piece.", "{image:convergence:textures/quests/st_armor.png width:194 height:91 align:center}", ""]
 	quest.3CECCD607A7B079F.title: "Fossil Armor"
 	quest.3CECCD607A7B079F.quest_subtitle: "Wolfram, upgraded"
-	quest.3CECCD607A7B079F.quest_desc: ["Ring a wolfram piece with the dinosaur's drop. Each set has its own ability.", "{image:convergence:textures/quests/rc_ec_ad_lushsaur_chestplate.png width:230 height:127 align:center}", ""]
+	quest.3CECCD607A7B079F.quest_desc: ["Ring a wolfram piece with the dinosaur's drop. Each set has its own ability.", "{image:convergence:textures/quests/rc_ec_ad_lushsaur_chestplate.png width:194 height:107 align:center}", ""]
 	quest.218532C22CE499DA.title: "Coralosaur Chestplate"
 	quest.218532C22CE499DA.quest_desc: ["Breathe underwater and swim fast."]
 	quest.69F94A43D9211D37.title: "Obsidiceratops Chestplate"
@@ -766,13 +766,13 @@
 	chapter.65CA1DAC6D9199B0.title: "&bThe Underground"
 	chapter.65CA1DAC6D9199B0.chapter_subtitle: ["Subterrous: caves, wolfram, citrine"]
 	quest.24C6D6AA746D1250.title: "Raw Wolfram"
-	quest.24C6D6AA746D1250.quest_desc: ["Crushing Wheels turn 1 raw wolfram into &a12 to 18 nuggets&r (about 1.67 ingots). Ores crush into extra raw wolfram.", "{image:convergence:textures/quests/rc_convergence_crushing_raw_wolfram.png width:230 height:144 align:center}", ""]
+	quest.24C6D6AA746D1250.quest_desc: ["Crushing Wheels turn 1 raw wolfram into &a12 to 18 nuggets&r (about 1.67 ingots). Ores crush into extra raw wolfram.", "{image:convergence:textures/quests/rc_convergence_crushing_raw_wolfram.png width:194 height:121 align:center}", ""]
 	quest.29D4E9AF02693A44.title: "Wolfram Nugget"
 	quest.29D4E9AF02693A44.quest_desc: ["Precision Mechanism pins."]
 	quest.449B9A75C4E39244.title: "Wolfram Tools"
 	quest.449B9A75C4E39244.quest_desc: ["Between iron and diamond."]
 	quest.1C4E79176CC86681.title: "Wolfram Rod"
-	quest.1C4E79176CC86681.quest_desc: ["Rolled in the Rolling Mill: Alternator and Motor cores.", "{image:convergence:textures/quests/rc_convergence_rolling_wolfram_rod.png width:220 height:106 align:center}", ""]
+	quest.1C4E79176CC86681.quest_desc: ["Rolled in the Rolling Mill: Alternator and Motor cores.", "{image:convergence:textures/quests/rc_convergence_rolling_wolfram_rod.png width:194 height:93 align:center}", ""]
 	quest.2D40C1C926695A09.title: "Sparkgel"
 	quest.2D40C1C926695A09.quest_subtitle: "Sparkslime"
 	quest.2D40C1C926695A09.quest_desc: ["Counts as a &elightning focus&r: Energized Cores and lightning runes."]
@@ -820,10 +820,10 @@
 	quest.7B96DF67F3F671AB.quest_desc: ["Chop a log and the whole tree falls (sneak to chop one log). Great for big redwoods."]
 	quest.5DDD3A2F984979FF.title: "Biome titles"
 	quest.5DDD3A2F984979FF.quest_desc: ["A title appears when you enter a new biome. Collect them all; the start of an exploration list."]
-	chapter.6B8D8A55F3E4D9DB.title: "&6Kitchen & Farm"
-	chapter.6B8D8A55F3E4D9DB.chapter_subtitle: ["Farmer's Delight family + Slice & Dice"]
+	chapter.6B8D8A55F3E4D9DB.title: "&6Kitchen \\& Farm"
+	chapter.6B8D8A55F3E4D9DB.chapter_subtitle: ["Farmer's Delight family + Slice \\& Dice"]
 	quest.1CBB110D23B01656.title: "Cutting Board"
-	quest.1CBB110D23B01656.quest_desc: ["Knives on a board process food and drops. Axes cut logs, shovels bury.", "{image:convergence:textures/quests/st_kitchen.png width:230 height:66 align:center}", ""]
+	quest.1CBB110D23B01656.quest_desc: ["Knives on a board process food and drops. Axes cut logs, shovels bury.", "{image:convergence:textures/quests/st_kitchen.png width:194 height:56 align:center}", ""]
 	quest.5D157819DA6685C3.title: "Iron Knife"
 	quest.5D157819DA6685C3.quest_desc: ["The all-purpose tool: cuts food, cuts crops."]
 	quest.29044AC05E12EB22.title: "Stove"
@@ -849,7 +849,7 @@
 	quest.410B223CD3E05D16.title: "Apple Pie"
 	quest.410B223CD3E05D16.quest_desc: ["A baked dessert. Slice it at the board."]
 	quest.08B6E9A30736B175.title: "Slicer"
-	quest.08B6E9A30736B175.quest_subtitle: "Slice & Dice"
+	quest.08B6E9A30736B175.quest_subtitle: "Slice \\& Dice"
 	quest.08B6E9A30736B175.quest_desc: ["Automate the board: Create-powered cutting."]
 	quest.5BBE0BB8FCB3B21C.title: "Sprinkler"
 	quest.5BBE0BB8FCB3B21C.quest_desc: ["Sprays fertiliser: grow a farm with Create."]
@@ -881,6 +881,13 @@
 	quest.5109268D07A608AF.quest_desc: ["Create: Central Kitchen lets &6Mechanical Arms&r load cooking pots, stoves and cutting boards, and serve finished feasts. Funnels take cooked food out of the pot. Hold &eW&r over a pot or board to watch the Ponder scene."]
 	quest.0A448403938B5B3F.title: "Saw and Deployer cutting"
 	quest.0A448403938B5B3F.quest_desc: ["A saw, or a Deployer holding a knife, cuts food too: no Slicer needed for a small line."]
+	quest.29F07714720CE493.title: "Roost"
+	quest.29F07714720CE493.quest_subtitle: "Create: Integrated Farming"
+	quest.29F07714720CE493.quest_desc: ["Right-click a chicken with an empty roost to catch it. It lays eggs on its own, and faster when fed: use seeds, or pipe &6plant oil&r in with a Spout. Funnels and arms work on it."]
+	quest.1312CDA0EF287B29.title: "Fishing Net"
+	quest.1312CDA0EF287B29.quest_desc: ["Fasten nets to a moving contraption and drag them through water. They fish as they go: try one under a boat or on a slow bearing."]
+	quest.04AF98BC5E2CBE85.title: "Vacuum Harvester"
+	quest.04AF98BC5E2CBE85.quest_desc: ["Charges with rotation, then harvests every crop around it in one go. Faster shafts charge it faster, and it also works on contraptions."]
 	quest.3D2EAFA837BF180F.title: "Ignitium Knife"
 	quest.3D2EAFA837BF180F.quest_subtitle: "Lender's Delight"
 	quest.3D2EAFA837BF180F.quest_desc: ["Cataclysm boss meats become feasts."]
@@ -891,7 +898,7 @@
 	chapter.27FA68F2300885B3.title: "&2The Undead"
 	chapter.27FA68F2300885B3.chapter_subtitle: ["The Undead Revamped: new zombies and horrors"]
 	quest.43AAB140AF110519.title: "A worse night"
-	quest.43AAB140AF110519.quest_desc: ["The Undead Revamped replaces the plain zombie with many dangerous types: hunters, spitters, heavies, lurkers and larger horrors. Fight in a lit, closed base or on a bridge.", "{image:convergence:textures/quests/st_undead.png width:230 height:82 align:center}", ""]
+	quest.43AAB140AF110519.quest_desc: ["The Undead Revamped replaces the plain zombie with many dangerous types: hunters, spitters, heavies, lurkers and larger horrors. Fight in a lit, closed base or on a bridge.", "{image:convergence:textures/quests/st_undead.png width:194 height:69 align:center}", ""]
 	quest.2861DA1F101BC816.title: "Thehunter"
 	quest.2861DA1F101BC816.quest_desc: ["A fast stalker that tracks you. Drops its eye."]
 	quest.73CA306FF7DBDB77.title: "Huntereye"
@@ -949,21 +956,21 @@
 	quest.7F914D7A77252241.title: "Thebeartamer"
 	quest.7F914D7A77252241.quest_desc: ["A tamer: and its bear."]
 	quest.5B90291E66A43DBC.title: "Nothing is wasted"
-	quest.5B90291E66A43DBC.quest_desc: ["Crush &7heavy teeth&r and &7clogger ribs&r into bone meal; sucker membranes wash into leather. Skulls, sacs and extracts also hold Thaumaturge aspects: scan them.", "{image:convergence:textures/quests/rc_convergence_crushing_heavytooth.png width:220 height:126 align:center}", ""]
+	quest.5B90291E66A43DBC.quest_desc: ["Crush &7heavy teeth&r and &7clogger ribs&r into bone meal; sucker membranes wash into leather. Skulls, sacs and extracts also hold Thaumaturge aspects: scan them.", "{image:convergence:textures/quests/rc_convergence_crushing_heavytooth.png width:194 height:111 align:center}", ""]
 	chapter.1A10692BCED0A741.title: "&bBrass Terminal Storage"
 	chapter.1A10692BCED0A741.chapter_subtitle: ["One screen for every chest (this pack's own mod)"]
 	quest.2641DBC8E9950A30.title: "A better storage system"
-	quest.2641DBC8E9950A30.quest_desc: ["Brass Terminal links vaults, chests, barrels and other containers into one network with a search screen, so you never dig through chests again.", "{image:convergence:textures/quests/st_net.png width:230 height:82 align:center}", ""]
+	quest.2641DBC8E9950A30.quest_desc: ["Brass Terminal links vaults, chests, barrels and other containers into one network with a search screen, so you never dig through chests again.", "{image:convergence:textures/quests/st_net.png width:194 height:69 align:center}", ""]
 	quest.5B344697FA1331D1.title: "Storage Link"
-	quest.5B344697FA1331D1.quest_desc: ["Connects containers into a network: 4 per craft from brass sheets and andesite casing. Place a link touching a container; links chain to each other like cables.", "{image:convergence:textures/quests/rc_brassterminal_storage_link.png width:230 height:127 align:center}", ""]
+	quest.5B344697FA1331D1.quest_desc: ["Connects containers into a network: 4 per craft from brass sheets and andesite casing. Place a link touching a container; links chain to each other like cables.", "{image:convergence:textures/quests/rc_brassterminal_storage_link.png width:194 height:107 align:center}", ""]
 	quest.5C39981404C8EE52.title: "Storage Terminal"
 	quest.5C39981404C8EE52.quest_subtitle: "Diamond tier"
-	quest.5C39981404C8EE52.quest_desc: ["The main screen. Search items by name, or type &7@mod&r to filter by mod. Sort by amount, name or mod; scroll; shift-click to store; a button stores everything from your inventory.", "{image:convergence:textures/quests/rc_brassterminal_storage_terminal.png width:230 height:127 align:center}", "", "{image:convergence:textures/quests/st_terminal.png width:230 height:56 align:center}", ""]
+	quest.5C39981404C8EE52.quest_desc: ["The main screen. Search items by name, or type &7@mod&r to filter by mod. Sort by amount, name or mod; scroll; shift-click to store; a button stores everything from your inventory.", "{image:convergence:textures/quests/rc_brassterminal_storage_terminal.png width:194 height:107 align:center}", "", "{image:convergence:textures/quests/st_terminal.png width:194 height:47 align:center}", ""]
 	quest.5E4B4E7FFF5DE99F.title: "Crafting Terminal"
-	quest.5E4B4E7FFF5DE99F.quest_desc: ["A terminal with a crafting grid: ingredients refill from the network. Needs a crafting table, mechanical crafter and diamonds as well.", "{image:convergence:textures/quests/rc_brassterminal_crafting_terminal.png width:230 height:127 align:center}", ""]
+	quest.5E4B4E7FFF5DE99F.quest_desc: ["A terminal with a crafting grid: ingredients refill from the network. Needs a crafting table, mechanical crafter and diamonds as well.", "{image:convergence:textures/quests/rc_brassterminal_crafting_terminal.png width:194 height:107 align:center}", ""]
 	quest.16B5BC350E95341D.title: "What counts as storage"
 	quest.16B5BC350E95341D.quest_desc: ["The network reads any item-handler block that is not in the tag &7brassterminal:excluded&r (machines are excluded). Vaults and double chests are counted once."]
-	quest.4D5388C230985209.title: "Backpacks & the network"
+	quest.4D5388C230985209.title: "Backpacks \\& the network"
 	quest.4D5388C230985209.quest_desc: ["Backpacks are not part of the network; use Store All to dump a full bag into the terminal when you return home."]
 	quest.79A6F0EAC355828C.title: "Barrel"
 	quest.79A6F0EAC355828C.quest_desc: ["A cheap tank-like storage: a perfect start for a network."]
@@ -1040,10 +1047,10 @@
 	quest.28CA23FE1CAE608A.quest_desc: ["Blow a fan through &bpowder snow&r. Ice packs down to blue ice, blaze rods become breeze rods, bones become &bfrozen bones&r for Iron's, and string can become &bcold string&r for insulated clothes."]
 	quest.6756E16A63A90E7B.title: "Bulk ending"
 	quest.6756E16A63A90E7B.quest_desc: ["Blow a fan through a &ddragon head&r or &ddragon's breath&r. Cobblestone turns to end stone, apples to chorus fruit, leather to phantom membrane and obsidian to &dvoid stone&r."]
-	chapter.399F34EABCF82FC4.title: "&eHome & Decor"
+	chapter.399F34EABCF82FC4.title: "&eHome \\& Decor"
 	chapter.399F34EABCF82FC4.chapter_subtitle: ["FramedBlocks, copycats, slabs, dioramas"]
 	quest.28085EAF0CD8990E.title: "Framing Saw"
-	quest.28085EAF0CD8990E.quest_desc: ["Cut shapes of framed blocks: slabs, stairs, panels, doors and many more. Put any block inside the frame to copy its look.", "{image:convergence:textures/quests/st_deco.png width:230 height:82 align:center}", ""]
+	quest.28085EAF0CD8990E.quest_desc: ["Cut shapes of framed blocks: slabs, stairs, panels, doors and many more. Put any block inside the frame to copy its look.", "{image:convergence:textures/quests/st_deco.png width:194 height:69 align:center}", ""]
 	quest.525F8A0AF31469FE.title: "Powered Framing Saw"
 	quest.525F8A0AF31469FE.quest_desc: ["Faster and powered: an upgrade for many crafts."]
 	quest.22B3E177912E6EA3.title: "Phantom Paste"
@@ -1060,7 +1067,7 @@
 	quest.13080394B14B1A83.quest_desc: ["Elegant windows, with warded glass options."]
 	quest.4EFD5587C196C86D.title: "Arcane Lantern"
 	quest.4EFD5587C196C86D.quest_desc: ["Arcane lamps for study and vault."]
-	quest.5EFECD2136F96BBF.title: "Slabs & terrain"
+	quest.5EFECD2136F96BBF.title: "Slabs \\& terrain"
 	quest.5EFECD2136F96BBF.quest_desc: ["Terrain Slabs adds slab versions of natural terrain, and Klee Slabs make slab stacking easy: you can combine two slabs into a full block. Great for gentle hills and shorelines."]
 	quest.397C1D5C70A6AA89.title: "Diorama"
 	quest.397C1D5C70A6AA89.quest_desc: ["Diorama and its Framed addon create tiny worlds in a frame. A showcase or map for your base."]
@@ -1068,7 +1075,7 @@
 	quest.2A1DE5FF4D9E7A27.quest_desc: ["Cosy floors from Farmer's Delight."]
 	quest.6733C3461D2252C6.title: "Tatami"
 	quest.6733C3461D2252C6.quest_desc: ["Tatami mats for a calm room."]
-	chapter.63583D5F18C704C2.title: "&5Skills & Combat"
+	chapter.63583D5F18C704C2.title: "&5Skills \\& Combat"
 	chapter.63583D5F18C704C2.chapter_subtitle: ["Tyz's Skills, Combat Roll, quality of fight"]
 	quest.7A1292E2A80E3E10.title: "Skill points"
 	quest.7A1292E2A80E3E10.quest_desc: ["&dTyz's Skills&r lets you spend Skill Points (SP) on passive abilities. Magic comes from Iron's, Ars and Thaumaturge, so this pack turns the mod's own spells off and halves its bonuses. Open the Skill Menu from the key (Controls: Tyz's Skills) or the inventory button.", "You earn XP from play and from Block XP; levels give points."]

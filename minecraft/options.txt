@@ -48,7 +48,7 @@ mouseSensitivity:0.5
 damageTiltStrength:1.0
 highContrast:false
 narratorHotkey:true
-resourcePacks:["vanilla","fabric","file/Ashen Bundle (dino magic).zip","generated/fragmentum_layer","mod_resources","subterrous:st_vanilla_asset_override","moonlight:merged_pack"]
+resourcePacks:["vanilla","fabric","generated/fragmentum_layer","mod_resources","file/Ashen Bundle (dino magic).zip","subterrous:st_vanilla_asset_override","moonlight:merged_pack"]
 incompatibleResourcePacks:[]
 lastServer:
 lang:en_us

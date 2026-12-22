@@ -9,12 +9,12 @@
 	id: "6122C7595DF67052"
 	images: [{
 		height: 1.8d
-		id: "72987E52A8F9DE87"
+		id: "2B279012578294DC"
 		image: "convergence:textures/quests/bn_fossils.png"
 		rotation: 0.0d
 		width: 9.6d
-		x: -4.8d
-		y: -7.9d
+		x: -5.3d
+		y: -9.53d
 	}]
 	order_index: 2
 	progression_mode: "flexible"
@@ -35,8 +35,8 @@
 				item: { count: 1, id: "ec_ad:amber" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 0.0d
+			x: -2.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["0CC3D5212C0C2D4F"]
@@ -52,7 +52,7 @@
 				type: "item"
 			}]
 			x: 2.0d
-			y: -4.5d
+			y: -4.0d
 		}
 		{
 			dependencies: ["0CC3D5212C0C2D4F"]
@@ -67,8 +67,8 @@
 				item: { count: 1, id: "ec_ad:lush_core" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: -3.0d
+			x: -2.0d
+			y: -4.0d
 		}
 		{
 			dependencies: ["0CC3D5212C0C2D4F"]
@@ -84,7 +84,7 @@
 				type: "item"
 			}]
 			x: 2.0d
-			y: -1.5d
+			y: -1.0d
 		}
 		{
 			dependencies: ["0CC3D5212C0C2D4F"]
@@ -100,7 +100,7 @@
 				type: "item"
 			}]
 			x: 2.0d
-			y: 0.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["0CC3D5212C0C2D4F"]
@@ -116,7 +116,7 @@
 				type: "item"
 			}]
 			x: 2.0d
-			y: 1.5d
+			y: 2.0d
 		}
 		{
 			dependencies: ["36DACACB2E1C0B9D"]
@@ -131,8 +131,8 @@
 				item: { count: 1, id: "ec_ad:sculk_toxin" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: 1.5d
+			x: 5.0d
+			y: 2.5d
 		}
 		{
 			dependencies: ["0CC3D5212C0C2D4F"]
@@ -147,8 +147,8 @@
 				item: { count: 1, id: "ec_ad:chorus_fossil" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: 3.0d
+			x: 0.0d
+			y: 3.5d
 		}
 		{
 			dependencies: ["0CC3D5212C0C2D4F"]
@@ -179,8 +179,8 @@
 				item: { count: 1, id: "subterrous:wolfram_chestplate" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: -1.5d
+			x: 6.0d
+			y: -0.5d
 		}
 		{
 			dependencies: [
@@ -200,7 +200,7 @@
 				type: "item"
 			}]
 			x: 6.0d
-			y: -1.5d
+			y: -6.0d
 		}
 		{
 			dependencies: [
@@ -220,8 +220,8 @@
 				item: { components: { "minecraft:attribute_modifiers": { modifiers: [ { amount: 5.0d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.armor" }, { amount: 0.0d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.armor_toughness" }, { amount: 0.10000000149011612d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.knockback_resistance" } ] }, "minecraft:max_damage": 530 }, count: 1, id: "ec_ad:coralosaur_chestplate" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: 0.0d
+			x: 4.0d
+			y: -1.0d
 		}
 		{
 			dependencies: [
@@ -241,8 +241,8 @@
 				item: { components: { "minecraft:attribute_modifiers": { modifiers: [ { amount: 6.0d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.armor" }, { amount: 0.0d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.armor_toughness" } ] }, "minecraft:max_damage": 530 }, count: 1, id: "ec_ad:obsidiceratops_chestplate" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: 1.5d
+			x: 5.0d
+			y: 1.0d
 		}
 		{
 			dependencies: [
@@ -263,7 +263,7 @@
 				type: "item"
 			}]
 			x: 6.0d
-			y: 3.0d
+			y: 4.0d
 		}
 		{
 			dependencies: [
@@ -283,8 +283,8 @@
 				item: { components: { "minecraft:attribute_modifiers": { modifiers: [ { amount: 6.0d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.armor" }, { amount: 0.0d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.armor_toughness" } ] }, "minecraft:max_damage": 530 }, count: 1, id: "ec_ad:chorusoatl_chestplate" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: 4.5d
+			x: 7.0d
+			y: 6.0d
 		}
 		{
 			dependencies: [
@@ -304,8 +304,8 @@
 				item: { components: { "minecraft:attribute_modifiers": { modifiers: [ { amount: 6.0d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.armor" }, { amount: 0.0d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.armor_toughness" }, { amount: 0.10000000149011612d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.knockback_resistance" } ] }, "minecraft:max_damage": 530 }, count: 1, id: "ec_ad:therimoss_chestplate" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: -3.0d
+			x: 5.0d
+			y: -2.5d
 		}
 		{
 			dependencies: ["7140E7073B9CDEF1"]
@@ -322,8 +322,8 @@
 				item: { components: { "minecraft:attribute_modifiers": { modifiers: [ { amount: 10.0d, id: "minecraft:base_attack_damage", operation: "add_value", slot: "mainhand", type: "minecraft:generic.attack_damage" }, { amount: -3.0d, id: "minecraft:base_attack_speed", operation: "add_value", slot: "mainhand", type: "minecraft:generic.attack_speed" } ] }, "minecraft:max_damage": 2048 }, count: 1, id: "ec_ad:lush_mace" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: -3.0d
+			x: -2.0d
+			y: -5.5d
 		}
 		{
 			dependencies: ["3B0229F7CF3337D5"]
@@ -340,8 +340,8 @@
 				item: { count: 1, id: "ec_ad:rib_bow" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: -0.2d
+			x: 2.0d
+			y: -2.5d
 		}
 		{
 			dependencies: ["0CC3D5212C0C2D4F"]
@@ -359,7 +359,7 @@
 				type: "item"
 			}]
 			x: -2.0d
-			y: 0.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["7140E7073B9CDEF1"]
@@ -378,7 +378,7 @@
 				value: 1L
 			}]
 			x: 0.0d
-			y: -3.0d
+			y: -3.5d
 		}
 		{
 			dependencies: ["0CC3D5212C0C2D4F"]
@@ -393,8 +393,8 @@
 				item: { count: 1, id: "wan_ancient_beasts:hang_glider" }
 				type: "item"
 			}]
-			x: -2.0d
-			y: 2.0d
+			x: -4.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["0CC3D5212C0C2D4F"]
@@ -411,8 +411,8 @@
 				type: "kill"
 				value: 1L
 			}]
-			x: -2.0d
-			y: -2.0d
+			x: -4.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["5EBBA2A05BD06C00"]
@@ -430,8 +430,8 @@
 				type: "kill"
 				value: 1L
 			}]
-			x: -4.0d
-			y: 2.0d
+			x: -8.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["6C9CCAD3EFF1CA4D"]
@@ -448,8 +448,8 @@
 				item: { count: 1, id: "wan_ancient_beasts:cooked_ancient_meat" }
 				type: "item"
 			}]
-			x: -6.0d
-			y: 2.0d
+			x: -7.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["6C9CCAD3EFF1CA4D"]
@@ -466,8 +466,8 @@
 				item: { count: 1, id: "wan_ancient_beasts:reinforced_shield" }
 				type: "item"
 			}]
-			x: -4.0d
-			y: 3.5d
+			x: -5.0d
+			y: 4.0d
 		}
 	]
 }

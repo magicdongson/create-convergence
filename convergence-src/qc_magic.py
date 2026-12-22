@@ -162,7 +162,7 @@ chapter("wizardry", "&dCreate: Wizardry", "create_wizardry:arcane_casing", "magi
 art.strip("st_guns", "Gun parts", [
     ("irons_artifice:simple_mechanical_components", "Parts"), ("irons_artifice:flintlock", "Flintlock"), ("irons_artifice:blackpowder", "Blackpowder"),
     ("irons_artifice:bullet", "Bullet"), ("irons_artifice:clockwork_rifle", "Rifle")], (200, 150, 90))
-chapter("artifice", "&6Iron's Artifice", "irons_artifice:clockwork_rifle", "magic", "Magi-tech firearms and modifiers", [
+chapter("artifice", "&6Iron's Artifice", "irons_artifice:mechanical_components", "magic", "Magi-tech firearms and modifiers", [
     Q("ia.parts", "item:irons_artifice:simple_mechanical_components", None, "The base part for every gun. Press and assemble metal parts.\n@img:st_guns", "b.sheet", 0, 0, size=1.25, xp=40),
     Q("ia.powder", "item:irons_artifice:blackpowder", None, "Powder for bullets and charges.", "ia.parts", 2, -1.5),
     Q("ia.bullet", "item:irons_artifice:bullet", None, "Standard ammunition. Box them in a bullet box.", "ia.powder", 4, -1.5),

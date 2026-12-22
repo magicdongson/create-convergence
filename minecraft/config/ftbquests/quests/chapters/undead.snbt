@@ -9,12 +9,12 @@
 	id: "27FA68F2300885B3"
 	images: [{
 		height: 1.8d
-		id: "42B8741F3F9EAE25"
+		id: "57014115D754FC28"
 		image: "convergence:textures/quests/bn_undead.png"
 		rotation: 0.0d
 		width: 9.6d
 		x: -2.8d
-		y: -8.1d
+		y: -9.1d
 	}]
 	order_index: 7
 	progression_mode: "flexible"
@@ -38,7 +38,7 @@
 				type: "checkmark"
 			}]
 			x: 0.0d
-			y: 0.0d
+			y: 1.0d
 		}
 		{
 			dependencies: ["43AAB140AF110519"]
@@ -55,8 +55,8 @@
 				type: "kill"
 				value: 1L
 			}]
-			x: 2.0d
-			y: -2.0d
+			x: 5.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["2861DA1F101BC816"]
@@ -72,8 +72,8 @@
 				item: { count: 1, id: "undead_revamp2:huntereye" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: -2.0d
+			x: 8.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["43AAB140AF110519"]
@@ -91,7 +91,7 @@
 				value: 1L
 			}]
 			x: 2.0d
-			y: 0.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["000BC8F7FA6C7C27"]
@@ -108,8 +108,8 @@
 				item: { count: 1, id: "undead_revamp2:acidsack" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: 0.0d
+			x: 2.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["43AAB140AF110519"]
@@ -127,7 +127,7 @@
 				value: 1L
 			}]
 			x: 2.0d
-			y: 2.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["7241BCEE470B97BF"]
@@ -144,7 +144,7 @@
 				type: "item"
 			}]
 			x: 4.0d
-			y: 2.0d
+			y: 4.0d
 		}
 		{
 			dependencies: ["34B92D801561F4A6"]
@@ -160,7 +160,7 @@
 				type: "item"
 			}]
 			x: 6.0d
-			y: 2.0d
+			y: 3.5d
 		}
 		{
 			dependencies: ["43AAB140AF110519"]
@@ -178,7 +178,7 @@
 				value: 1L
 			}]
 			x: 0.0d
-			y: 2.5d
+			y: 3.5d
 		}
 		{
 			dependencies: ["43AAB140AF110519"]
@@ -232,8 +232,8 @@
 				type: "kill"
 				value: 1L
 			}]
-			x: 4.0d
-			y: -3.5d
+			x: 8.0d
+			y: -5.0d
 		}
 		{
 			dependencies: ["000BC8F7FA6C7C27"]
@@ -251,8 +251,8 @@
 				type: "kill"
 				value: 1L
 			}]
-			x: 6.0d
-			y: 0.0d
+			x: 5.0d
+			y: -2.5d
 		}
 		{
 			dependencies: ["43AAB140AF110519"]
@@ -267,8 +267,8 @@
 				item: { count: 1, id: "undead_revamp2:bonedagger" }
 				type: "item"
 			}]
-			x: -2.0d
-			y: 0.0d
+			x: -3.0d
+			y: 1.0d
 		}
 		{
 			dependencies: ["4C13992AE319C33F"]
@@ -284,8 +284,8 @@
 				item: { count: 1, id: "undead_revamp2:bostroxore" }
 				type: "item"
 			}]
-			x: -4.0d
-			y: 0.0d
+			x: -3.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["70495E6176CB7400"]
@@ -301,8 +301,8 @@
 				item: { count: 1, id: "undead_revamp2:bostroxingot" }
 				type: "item"
 			}]
-			x: -4.0d
-			y: -1.5d
+			x: -7.0d
+			y: -3.7d
 		}
 		{
 			dependencies: ["0B3099B0342E7F1F"]
@@ -318,7 +318,7 @@
 				type: "item"
 			}]
 			x: -6.0d
-			y: -1.5d
+			y: -2.0d
 		}
 		{
 			dependencies: ["0B3099B0342E7F1F"]
@@ -333,8 +333,8 @@
 				item: { count: 1, id: "undead_revamp2:bostroxset_chestplate" }
 				type: "item"
 			}]
-			x: -6.0d
-			y: -3.0d
+			x: -7.0d
+			y: -5.5d
 		}
 		{
 			dependencies: ["43AAB140AF110519"]
@@ -352,7 +352,7 @@
 				type: "kill"
 				value: 1L
 			}]
-			x: -2.0d
+			x: -3.0d
 			y: 2.5d
 		}
 		{
@@ -370,8 +370,8 @@
 				item: { count: 1, id: "undead_revamp2:cloggerarmor_chestplate" }
 				type: "item"
 			}]
-			x: -4.0d
-			y: 2.5d
+			x: -3.0d
+			y: 5.0d
 		}
 		{
 			dependencies: [
@@ -393,8 +393,8 @@
 				type: "kill"
 				value: 1L
 			}]
-			x: 6.0d
-			y: 4.0d
+			x: 5.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["4456DEF2CFD4AC71"]
@@ -413,8 +413,8 @@
 				type: "kill"
 				value: 1L
 			}]
-			x: 8.0d
-			y: 4.0d
+			x: 9.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["3E251123B756A20D"]
@@ -430,8 +430,8 @@
 				item: { count: 1, id: "undead_revamp2:the_somnolenceextract" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: 4.0d
+			x: 11.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["3E251123B756A20D"]
@@ -450,7 +450,7 @@
 				type: "kill"
 				value: 1L
 			}]
-			x: 8.0d
+			x: 9.0d
 			y: 5.5d
 		}
 		{
@@ -468,7 +468,7 @@
 				item: { count: 1, id: "undead_revamp2:primodialarmour_chestplate" }
 				type: "item"
 			}]
-			x: 10.0d
+			x: 11.0d
 			y: 5.5d
 		}
 		{
@@ -486,8 +486,8 @@
 				item: { count: 1, id: "undead_revamp2:chainsword" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: 7.0d
+			x: 9.0d
+			y: 8.0d
 		}
 		{
 			dependencies: ["43AAB140AF110519"]
@@ -525,7 +525,7 @@
 				value: 1L
 			}]
 			x: 4.0d
-			y: -4.7d
+			y: -5.0d
 		}
 		{
 			dependencies: ["4D26BDABDA689905"]
@@ -544,7 +544,7 @@
 				value: 1L
 			}]
 			x: 6.0d
-			y: -4.7d
+			y: -5.7d
 		}
 		{
 			dependencies: [
@@ -565,7 +565,7 @@
 				type: "checkmark"
 			}]
 			x: 4.0d
-			y: 5.5d
+			y: 6.0d
 		}
 	]
 }

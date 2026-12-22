@@ -9,12 +9,12 @@
 	id: "7917AE30405B57D8"
 	images: [{
 		height: 1.8d
-		id: "6F9B064C6507F98F"
+		id: "2166857F758D79BD"
 		image: "convergence:textures/quests/bn_electric.png"
 		rotation: 0.0d
 		width: 9.6d
-		x: 1.2d
-		y: -6.9d
+		x: 1.7d
+		y: -8.03d
 	}]
 	order_index: 2
 	progression_mode: "flexible"
@@ -34,8 +34,8 @@
 				item: { count: 1, id: "createaddition:rolling_mill" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 0.0d
+			x: 2.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["552B4829487AB4FE"]
@@ -67,7 +67,7 @@
 				type: "item"
 			}]
 			x: 4.0d
-			y: -1.5d
+			y: -3.0d
 		}
 		{
 			dependencies: ["552B4829487AB4FE"]
@@ -82,8 +82,8 @@
 				item: { count: 1, id: "createaddition:capacitor" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: 1.5d
+			x: 6.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["552B4829487AB4FE"]
@@ -98,8 +98,8 @@
 				item: { count: 1, id: "subterrous:wolfram_rod" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: -3.5d
+			x: 6.0d
+			y: 0.0d
 		}
 		{
 			dependencies: [
@@ -118,8 +118,8 @@
 				item: { count: 1, id: "createaddition:alternator" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: -2.5d
+			x: 9.0d
+			y: -4.5d
 		}
 		{
 			dependencies: [
@@ -138,8 +138,8 @@
 				item: { count: 1, id: "createaddition:electric_motor" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: -0.5d
+			x: 4.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["325DCD22006ACC67"]
@@ -154,7 +154,7 @@
 				item: { count: 1, id: "createaddition:connector" }
 				type: "item"
 			}]
-			x: 8.0d
+			x: 9.0d
 			y: -2.5d
 		}
 		{
@@ -170,8 +170,8 @@
 				item: { count: 1, id: "createaddition:modular_accumulator" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: -2.5d
+			x: 11.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["24C54E224D7ADD67"]
@@ -188,8 +188,8 @@
 				item: { count: 1, id: "createaddition:portable_energy_interface" }
 				type: "item"
 			}]
-			x: 12.0d
-			y: -2.5d
+			x: 11.0d
+			y: -3.5d
 		}
 		{
 			dependencies: [
@@ -210,7 +210,7 @@
 				type: "item"
 			}]
 			x: 4.0d
-			y: 2.0d
+			y: 2.5d
 		}
 		{
 			dependencies: ["2D4183B49C51EC3B"]
@@ -225,8 +225,8 @@
 				item: { count: 1, id: "createaddition:electrum_wire" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: 2.0d
+			x: 5.0d
+			y: 4.5d
 		}
 		{
 			dependencies: [
@@ -245,8 +245,8 @@
 				item: { count: 1, id: "createaddition:tesla_coil" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: 2.0d
+			x: 7.0d
+			y: 4.5d
 		}
 		{
 			dependencies: ["4336E19ADA7883F8"]
@@ -263,8 +263,8 @@
 				item: { count: 1, id: "createaddition:electric_pump" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: -0.5d
+			x: 6.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["4336E19ADA7883F8"]
@@ -281,8 +281,8 @@
 				item: { count: 1, id: "createaddition:servo_motor" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: -0.5d
+			x: 7.0d
+			y: -3.0d
 		}
 		{
 			dependencies: ["24D92FA1527C4911"]
@@ -299,8 +299,8 @@
 				item: { count: 1, id: "createaddition:biomass_pellet" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: 3.5d
+			x: 8.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["4E8B69B68432C90F"]
@@ -317,8 +317,8 @@
 				item: { count: 1, id: "createaddition:straw" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: 3.5d
+			x: 10.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["7524EC9208A970A8"]
@@ -335,8 +335,8 @@
 				item: { count: 1, id: "createaddition:barbed_wire" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: -3.5d
+			x: 2.0d
+			y: -4.0d
 		}
 	]
 }

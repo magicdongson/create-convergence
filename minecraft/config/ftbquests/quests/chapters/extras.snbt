@@ -9,12 +9,12 @@
 	id: "62DCAEDF6289982E"
 	images: [{
 		height: 1.8d
-		id: "5AA88087A798C7B9"
+		id: "0283D2BE3B316223"
 		image: "convergence:textures/quests/bn_extras.png"
 		rotation: 0.0d
 		width: 9.6d
 		x: -0.8d
-		y: -6.9d
+		y: -8.9d
 	}]
 	order_index: 1
 	progression_mode: "flexible"
@@ -37,7 +37,7 @@
 				type: "checkmark"
 			}]
 			x: 0.0d
-			y: 0.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["0C5244B9A9A31DF3"]
@@ -69,7 +69,7 @@
 				type: "item"
 			}]
 			x: 2.0d
-			y: 0.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["3772BF3CF14C3100"]
@@ -84,8 +84,8 @@
 				item: { count: 1, id: "create:mechanical_piston" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: 0.0d
+			x: 5.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["0E44BF6F41527332"]
@@ -100,8 +100,8 @@
 				item: { count: 1, id: "create:rope_pulley" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: 0.0d
+			x: 5.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["34A172424E8537DF"]
@@ -118,8 +118,8 @@
 				item: { count: 1, id: "create:hose_pulley" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: 0.0d
+			x: 7.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["0C5244B9A9A31DF3"]
@@ -152,7 +152,7 @@
 				type: "item"
 			}]
 			x: 4.0d
-			y: 2.0d
+			y: 3.5d
 		}
 		{
 			dependencies: ["4399914716927ACA"]
@@ -168,8 +168,8 @@
 				item: { count: 1, id: "create:track" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: -3.5d
+			x: 3.0d
+			y: -5.5d
 		}
 		{
 			dependencies: ["0C5244B9A9A31DF3"]
@@ -185,7 +185,7 @@
 				type: "item"
 			}]
 			x: 0.0d
-			y: -2.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["0C5244B9A9A31DF3"]
@@ -202,8 +202,8 @@
 				item: { count: 1, id: "create:display_link" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 2.0d
+			x: -2.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["0C5244B9A9A31DF3"]
@@ -218,8 +218,8 @@
 				item: { count: 1, id: "create:redstone_link" }
 				type: "item"
 			}]
-			x: -2.0d
-			y: 0.0d
+			x: -4.0d
+			y: 1.0d
 		}
 		{
 			dependencies: ["158BC6B2DE2352C8"]
@@ -237,7 +237,7 @@
 				type: "item"
 			}]
 			x: -4.0d
-			y: 0.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["0C5244B9A9A31DF3"]
@@ -254,8 +254,8 @@
 				item: { count: 1, id: "create:potato_cannon" }
 				type: "item"
 			}]
-			x: -2.0d
-			y: 2.0d
+			x: -5.0d
+			y: -3.0d
 		}
 		{
 			dependencies: ["4C732F5DAD552D03"]
@@ -272,8 +272,8 @@
 				item: { count: 1, id: "create:extendo_grip" }
 				type: "item"
 			}]
-			x: -4.0d
-			y: 2.0d
+			x: -5.0d
+			y: -4.5d
 		}
 		{
 			dependencies: ["158BC6B2DE2352C8"]
@@ -291,7 +291,7 @@
 				type: "item"
 			}]
 			x: -2.0d
-			y: -2.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["0E44BF6F41527332"]
@@ -306,8 +306,8 @@
 				item: { count: 1, id: "create_connected:centrifugal_clutch" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: -2.0d
+			x: 5.0d
+			y: -4.0d
 		}
 		{
 			dependencies: ["308AB6474AEA6EA6"]
@@ -324,8 +324,8 @@
 				item: { count: 1, id: "create_connected:brass_gearbox" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: -2.0d
+			x: 7.0d
+			y: -2.5d
 		}
 		{
 			dependencies: ["308AB6474AEA6EA6"]
@@ -342,8 +342,8 @@
 				item: { count: 1, id: "create_connected:brake" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: -3.5d
+			x: 5.0d
+			y: -5.5d
 		}
 		{
 			dependencies: ["308AB6474AEA6EA6"]
@@ -360,8 +360,8 @@
 				item: { count: 1, id: "create_connected:crank_wheel" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: -3.5d
+			x: 7.0d
+			y: -5.5d
 		}
 		{
 			dependencies: ["308AB6474AEA6EA6"]
@@ -378,8 +378,8 @@
 				item: { count: 1, id: "create_connected:blue_fan_dyeing_catalyst" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: -2.0d
+			x: 7.0d
+			y: -4.0d
 		}
 		{
 			dependencies: ["0C5244B9A9A31DF3"]
@@ -394,8 +394,8 @@
 				item: { count: 1, id: "aeronauticswinds:cotton_sail" }
 				type: "item"
 			}]
-			x: 6.0d
-			y: 2.2d
+			x: 8.0d
+			y: 3.5d
 		}
 		{
 			dependencies: ["6B518875182B45F9"]
@@ -412,8 +412,8 @@
 				item: { count: 1, id: "aeronauticswinds:cotton_seeds" }
 				type: "item"
 			}]
-			x: 8.0d
-			y: 2.2d
+			x: 10.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["6B518875182B45F9"]
@@ -430,8 +430,8 @@
 				item: { count: 1, id: "aeronauticswinds:greenhouse_radiator" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: 2.2d
+			x: 11.0d
+			y: 1.0d
 		}
 		{
 			dependencies: ["439D760FDFB10897"]
@@ -448,8 +448,8 @@
 				item: { count: 1, id: "aeronauticswinds:grow_light" }
 				type: "item"
 			}]
-			x: 12.0d
-			y: 2.2d
+			x: 13.0d
+			y: 1.0d
 		}
 		{
 			dependencies: ["6B518875182B45F9"]
@@ -467,7 +467,7 @@
 				type: "item"
 			}]
 			x: 8.0d
-			y: 3.7d
+			y: 5.0d
 		}
 		{
 			dependencies: ["6B518875182B45F9"]
@@ -484,8 +484,8 @@
 				item: { count: 1, id: "aeronauticswinds:anchor" }
 				type: "item"
 			}]
-			x: 10.0d
-			y: 3.7d
+			x: 8.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["0C5244B9A9A31DF3"]
@@ -500,8 +500,8 @@
 				item: { count: 1, id: "create_dragons_plus:fluid_hatch" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 4.0d
+			x: 1.0d
+			y: 3.5d
 		}
 		{
 			dependencies: ["761140E8232C283E"]
@@ -518,8 +518,8 @@
 				item: { count: 1, id: "create_dragons_plus:fragile_fluid_tank" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: 4.0d
+			x: 1.0d
+			y: 5.0d
 		}
 		{
 			dependencies: [
@@ -539,8 +539,8 @@
 				id: "7153E204C0AC14B3"
 				type: "checkmark"
 			}]
-			x: -2.0d
-			y: 4.0d
+			x: -1.0d
+			y: 3.0d
 		}
 		{
 			dependencies: ["28CA23FE1CAE608A"]
@@ -557,8 +557,8 @@
 				id: "03C37A0F3A167B6E"
 				type: "checkmark"
 			}]
-			x: -4.0d
-			y: 4.0d
+			x: -1.0d
+			y: 4.5d
 		}
 	]
 }

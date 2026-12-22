@@ -5,6 +5,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from quest_engine import *  # noqa
 import quest_engine as E
+import quest_layout
 
 OUT, REFS = sys.argv[1], sys.argv[2]
 group("guide", "Start Here")
@@ -14,6 +15,7 @@ group("world", "Survival & Exploration")
 group("tech", "Engineering & Home")
 import qc_main, qc_magic, qc_world, qc_tech  # noqa
 
+quest_layout.apply(E.CH)
 nq, nimg, stats = E.write_all(OUT, REFS)
 # drop stale PNGs that no quest references
 for f in os.listdir(art.OUT):
@@ -24,5 +26,5 @@ ov = E.overlaps()
 print(f"{len(CH)} chapters, {nq} quests, {nimg} chapter images, {len(art.MADE)} PNGs, {nids} ids, {ndeps} deps")
 for k, n in stats:
     print(f"  {k}: {n}")
-print("sanity errors:", errs or "none", "| overlaps:", ov or "none")
+print("sanity errors:", errs or "none", "| overlaps:", ov or "none", "| tangled lines:", quest_layout.report(E.CH) or "none")
 print("unresolved art:", art.UNRESOLVED or "none")

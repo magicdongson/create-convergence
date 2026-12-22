@@ -9,12 +9,12 @@
 	id: "23456736DA903DE4"
 	images: [{
 		height: 1.8d
-		id: "1A01D59F198F31A3"
+		id: "632A5F50CC4775B7"
 		image: "convergence:textures/quests/bn_spells.png"
 		rotation: 0.0d
 		width: 9.6d
-		x: 1.05d
-		y: -7.72d
+		x: 0.2d
+		y: -8.03d
 	}]
 	order_index: 2
 	progression_mode: "flexible"
@@ -35,8 +35,8 @@
 				item: { components: { "irons_spellbooks:spell_container": { data: [ ], maxSpells: 8, mustEquip: 1b, spellWheel: 1b } }, count: 1, id: "irons_spellbooks:gold_spell_book" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 0.0d
+			x: 1.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["3E47C85057E5C8CD"]
@@ -51,8 +51,8 @@
 				item: { count: 1, id: "irons_spellbooks:scroll" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: -2.0d
+			x: 3.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["6DE0222BE0AAE2A3"]
@@ -67,8 +67,8 @@
 				item: { count: 1, id: "irons_spellbooks:rare_ink" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: -2.0d
+			x: 5.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["3E47C85057E5C8CD"]
@@ -83,8 +83,8 @@
 				item: { count: 1, id: "irons_spellbooks:arcane_ingot" }
 				type: "item"
 			}]
-			x: 2.0d
-			y: 2.0d
+			x: 3.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["3E47C85057E5C8CD"]
@@ -99,7 +99,7 @@
 				item: { count: 1, id: "irons_spellbooks:mana_ring" }
 				type: "item"
 			}]
-			x: 0.0d
+			x: -1.0d
 			y: -2.0d
 		}
 		{
@@ -115,8 +115,8 @@
 				item: { count: 1, id: "irons_spellbooks:cooldown_ring" }
 				type: "item"
 			}]
-			x: -2.0d
-			y: -2.0d
+			x: -1.0d
+			y: -4.0d
 		}
 		{
 			dependencies: ["3E47C85057E5C8CD"]
@@ -131,8 +131,8 @@
 				item: { count: 1, id: "irons_spellbooks:graybeard_staff" }
 				type: "item"
 			}]
-			x: -2.0d
-			y: 0.0d
+			x: -3.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["059841E3F2717C30"]
@@ -149,8 +149,8 @@
 				item: { count: 1, id: "irons_spellbooks:ice_staff" }
 				type: "item"
 			}]
-			x: -4.0d
-			y: 0.0d
+			x: -3.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["059841E3F2717C30"]
@@ -167,8 +167,8 @@
 				item: { count: 1, id: "irons_spellbooks:blood_staff" }
 				type: "item"
 			}]
-			x: -4.0d
-			y: -1.5d
+			x: -3.0d
+			y: -2.5d
 		}
 		{
 			dependencies: ["2E0EF5924DA96B18"]
@@ -185,8 +185,8 @@
 				item: { count: 1, id: "irons_spellbooks:oakskin_elixir" }
 				type: "item"
 			}]
-			x: 4.0d
-			y: 2.0d
+			x: 3.0d
+			y: -2.7d
 		}
 		{
 			dependencies: ["3E47C85057E5C8CD"]
@@ -203,8 +203,8 @@
 				item: { components: { "irons_spellbooks:spell_container": { data: [ ], maxSpells: 1, mustEquip: 1b, spellWheel: 1b } }, count: 1, id: "irons_spellbooks:pyromancer_chestplate" }
 				type: "item"
 			}]
-			x: 0.0d
-			y: 2.0d
+			x: -5.0d
+			y: 3.5d
 		}
 		{
 			dependencies: ["0E17A797A7F02C8C"]
@@ -221,7 +221,7 @@
 				item: { components: { "irons_spellbooks:spell_container": { data: [ ], maxSpells: 1, mustEquip: 1b, spellWheel: 1b } }, count: 1, id: "irons_spellbooks:netherite_mage_chestplate" }
 				type: "item"
 			}]
-			x: -2.0d
+			x: -5.0d
 			y: 2.0d
 		}
 		{
@@ -239,7 +239,7 @@
 				item: { components: { "irons_spellbooks:spell_container": { data: [{ id: "irons_spellbooks:echoing_strikes", index: 0, level: 5, locked: 1b }], maxSpells: 1, mustEquip: 0b, spellWheel: 1b } }, count: 1, id: "irons_spellbooks:amethyst_rapier" }
 				type: "item"
 			}]
-			x: -2.0d
+			x: -3.0d
 			y: 3.5d
 		}
 		{
@@ -262,8 +262,8 @@
 				id: "48FDB879AB742C2B"
 				type: "checkmark"
 			}]
-			x: 6.0d
-			y: 0.0d
+			x: 13.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["545784C108D9100F"]
@@ -278,8 +278,8 @@
 				item: { count: 1, id: "irons_spellbooks:fire_upgrade_orb" }
 				type: "item"
 			}]
-			x: 8.5d
-			y: -2.0d
+			x: 10.0d
+			y: -2.5d
 		}
 		{
 			dependencies: ["545784C108D9100F"]
@@ -294,8 +294,8 @@
 				item: { count: 1, id: "irons_spellbooks:ice_upgrade_orb" }
 				type: "item"
 			}]
-			x: 10.3d
-			y: -2.0d
+			x: 12.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["545784C108D9100F"]
@@ -310,8 +310,8 @@
 				item: { count: 1, id: "irons_spellbooks:lightning_upgrade_orb" }
 				type: "item"
 			}]
-			x: 12.1d
-			y: -2.0d
+			x: 13.0d
+			y: -3.0d
 		}
 		{
 			dependencies: ["545784C108D9100F"]
@@ -326,8 +326,8 @@
 				item: { count: 1, id: "irons_spellbooks:holy_upgrade_orb" }
 				type: "item"
 			}]
-			x: 13.9d
-			y: -2.0d
+			x: 15.0d
+			y: -3.0d
 		}
 		{
 			dependencies: ["545784C108D9100F"]
@@ -342,8 +342,8 @@
 				item: { count: 1, id: "irons_spellbooks:ender_upgrade_orb" }
 				type: "item"
 			}]
-			x: 15.7d
-			y: -2.0d
+			x: 15.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["545784C108D9100F"]
@@ -358,8 +358,8 @@
 				item: { count: 1, id: "irons_spellbooks:blood_upgrade_orb" }
 				type: "item"
 			}]
-			x: 8.5d
-			y: 0.6000000000000001d
+			x: 13.0d
+			y: 4.0d
 		}
 		{
 			dependencies: ["545784C108D9100F"]
@@ -374,8 +374,8 @@
 				item: { count: 1, id: "irons_spellbooks:evocation_upgrade_orb" }
 				type: "item"
 			}]
-			x: 10.3d
-			y: 0.6000000000000001d
+			x: 11.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["545784C108D9100F"]
@@ -390,8 +390,8 @@
 				item: { count: 1, id: "irons_spellbooks:nature_upgrade_orb" }
 				type: "item"
 			}]
-			x: 12.1d
-			y: 0.6000000000000001d
+			x: 11.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["545784C108D9100F"]
@@ -406,8 +406,8 @@
 				item: { count: 1, id: "irons_spellbooks:cooldown_upgrade_orb" }
 				type: "item"
 			}]
-			x: 13.9d
-			y: 0.6000000000000001d
+			x: 14.0d
+			y: 2.5d
 		}
 		{
 			dependencies: ["545784C108D9100F"]
@@ -422,8 +422,8 @@
 				item: { count: 1, id: "irons_spellbooks:protection_upgrade_orb" }
 				type: "item"
 			}]
-			x: 15.7d
-			y: 0.6000000000000001d
+			x: 15.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["035C7566DA577359"]
@@ -443,7 +443,7 @@
 				value: 1L
 			}]
 			x: 10.0d
-			y: -4.2d
+			y: -4.5d
 		}
 		{
 			dependencies: ["3C440587D1D1D993"]
@@ -461,8 +461,8 @@
 				type: "kill"
 				value: 1L
 			}]
-			x: 14.0d
-			y: -4.2d
+			x: 14.7d
+			y: 4.0d
 		}
 		{
 			dependencies: ["730E43F2825C4CA1"]
@@ -481,7 +481,7 @@
 				value: 1L
 			}]
 			x: 6.0d
-			y: -3.8d
+			y: -3.5d
 		}
 		{
 			dependencies: ["0E17A797A7F02C8C"]
@@ -499,7 +499,7 @@
 				type: "kill"
 				value: 1L
 			}]
-			x: -2.0d
+			x: -3.0d
 			y: 5.0d
 		}
 	]
