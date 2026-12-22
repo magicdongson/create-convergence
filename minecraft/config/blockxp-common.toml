@@ -16,7 +16,7 @@
 	enabled = true
 	# Default: 0.04
 	# Range: 0.0 ~ 10.0
-	xpPerHardness = 0.04
+	xpPerHardness = 0.2
 	# Default: 3.0
 	# Range: 0.0 ~ 1000.0
 	maxXp = 3.0
@@ -26,4 +26,4 @@
 	blacklist = ["#minecraft:leaves", "minecraft:short_grass", "minecraft:tall_grass", "minecraft:snow", "minecraft:torch"]
 	#One rule per line: 'match = min-max @chance'. match = block id, #tag, or modid:* (whole mod).
 	#First match wins, checked as: exact ids, then tags, then whole-mod rules. @chance is optional (0-1).
-	rules = ["minecraft:ancient_debris = 6-10", "minecraft:reinforced_deepslate = 25", "minecraft:budding_amethyst = 3-5", "minecraft:amethyst_cluster = 1-2", "minecraft:crying_obsidian = 2-4", "minecraft:suspicious_sand = 1-3", "minecraft:suspicious_gravel = 1-3", "minecraft:trial_spawner = 15-25", "minecraft:vault = 5-10", "#c:ores = 1-4", "#c:budding_blocks = 2-4", "#c:clusters = 1-2", "#c:obsidians = 1-2", "#minecraft:logs = 0-1 @0.15", "#minecraft:crops = 0-1 @0.05", "#minecraft:base_stone_overworld = 1 @0.04", "#minecraft:base_stone_nether = 1 @0.05", "#c:end_stones = 1 @0.08", "#c:storage_blocks = 0", "#c:glass_blocks = 0"]
+	rules = ["minecraft:ancient_debris = 6-10", "minecraft:reinforced_deepslate = 25", "minecraft:budding_amethyst = 3-5", "minecraft:amethyst_cluster = 1-2", "minecraft:crying_obsidian = 2-4", "minecraft:suspicious_sand = 1-3", "minecraft:suspicious_gravel = 1-3", "minecraft:trial_spawner = 15-25", "minecraft:vault = 5-10", "#c:ores = 2-5", "#c:budding_blocks = 2-4", "#c:clusters = 1-2", "#c:obsidians = 1-2", "#minecraft:logs = 1 @0.3", "#minecraft:crops = 1 @0.15", "#minecraft:base_stone_overworld = 1 @0.25", "#minecraft:base_stone_nether = 1 @0.3", "#c:end_stones = 1 @0.35", "#c:storage_blocks = 0", "#c:glass_blocks = 0"]
