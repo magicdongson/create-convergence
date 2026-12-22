@@ -7,65 +7,50 @@
 		id: "backpacked:backpack"
 	}
 	id: "1C303CE0F9514388"
-	images: [
-		{
-			height: 1.8d
-			image: "convergence:textures/quests/bn_packs.png"
-			rotation: 0.0d
-			width: 9.6d
-			x: -2.8d
-			y: -4.9d
-		}
-	]
-	order_index: 14
+	images: [{
+		height: 1.8d
+		id: "717A03064C018290"
+		image: "convergence:textures/quests/bn_packs.png"
+		rotation: 0.0d
+		width: 9.6d
+		x: -2.8d
+		y: -4.9d
+	}]
+	order_index: 1
 	progression_mode: "flexible"
 	quest_links: [ ]
 	quests: [
 		{
 			dependencies: ["4946A7A58B3D0CF2"]
 			id: "057D872EB7A79DD5"
-			rewards: [
-				{
-					id: "095DB04B5E45D3D6"
-					type: "xp"
-					xp: 50
-				}
-			]
+			rewards: [{
+				id: "095DB04B5E45D3D6"
+				type: "xp"
+				xp: 50
+			}]
 			shape: "gear"
 			size: 1.5d
-			tasks: [
-				{
-					id: "6C53DE2084A55D53"
-					item: {
-						count: 1
-						id: "backpacked:backpack"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "6C53DE2084A55D53"
+				item: { count: 1, id: "backpacked:backpack" }
+				type: "item"
+			}]
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["057D872EB7A79DD5"]
 			id: "0A94B21C5686417D"
-			rewards: [
-				{
-					id: "281B26DFD1128DCB"
-					type: "xp"
-					xp: 30
-				}
-			]
-			tasks: [
-				{
-					id: "461D8A5D0FDE5CE1"
-					item: {
-						count: 1
-						id: "backpacked:oak_backpack_shelf"
-					}
-					type: "item"
-				}
-			]
+			rewards: [{
+				id: "281B26DFD1128DCB"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "461D8A5D0FDE5CE1"
+				item: { count: 1, id: "backpacked:oak_backpack_shelf" }
+				type: "item"
+			}]
 			x: 2.0d
 			y: -1.5d
 		}
@@ -73,48 +58,34 @@
 			dependencies: ["0A94B21C5686417D"]
 			id: "66C95A438A125183"
 			optional: true
-			rewards: [
-				{
-					id: "5CD5C0B2CDC1D8B7"
-					type: "xp"
-					xp: 30
-				}
-			]
+			rewards: [{
+				id: "5CD5C0B2CDC1D8B7"
+				type: "xp"
+				xp: 30
+			}]
 			shape: "diamond"
-			tasks: [
-				{
-					id: "09EC014EB7B4BA7F"
-					item: {
-						count: 1
-						id: "backpacked:backpack_dock"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "09EC014EB7B4BA7F"
+				item: { count: 1, id: "backpacked:backpack_dock" }
+				type: "item"
+			}]
 			x: 4.0d
 			y: -1.5d
 		}
 		{
 			dependencies: ["057D872EB7A79DD5"]
 			id: "404495C1566651DA"
-			rewards: [
-				{
-					id: "3A4B2FE38383CABB"
-					type: "xp"
-					xp: 30
-				}
-			]
+			rewards: [{
+				id: "3A4B2FE38383CABB"
+				type: "xp"
+				xp: 30
+			}]
 			shape: "hexagon"
-			tasks: [
-				{
-					id: "785CF985208F602E"
-					item: {
-						count: 1
-						id: "backpacked:unlock_token"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "785CF985208F602E"
+				item: { count: 1, id: "backpacked:unlock_token" }
+				type: "item"
+			}]
 			x: 2.0d
 			y: 1.5d
 		}
@@ -124,19 +95,15 @@
 				id: "backpacked:unlock_token"
 			}
 			id: "1D6E5D1315F09A3D"
-			rewards: [
-				{
-					id: "6F32FA5ECA70A697"
-					type: "xp"
-					xp: 30
-				}
-			]
-			tasks: [
-				{
-					id: "2601AEA39BAD4152"
-					type: "checkmark"
-				}
-			]
+			rewards: [{
+				id: "6F32FA5ECA70A697"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "2601AEA39BAD4152"
+				type: "checkmark"
+			}]
 			x: 4.0d
 			y: 1.5d
 		}
@@ -146,19 +113,15 @@
 				id: "minecraft:crafting_table"
 			}
 			id: "629A81A96D2EC30A"
-			rewards: [
-				{
-					id: "4C11CE6100EF40B3"
-					type: "xp"
-					xp: 30
-				}
-			]
-			tasks: [
-				{
-					id: "184B54D49093C9C6"
-					type: "checkmark"
-				}
-			]
+			rewards: [{
+				id: "4C11CE6100EF40B3"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "184B54D49093C9C6"
+				type: "checkmark"
+			}]
 			x: 0.0d
 			y: 2.0d
 		}
@@ -169,20 +132,16 @@
 			}
 			id: "23DD1725FFACE30B"
 			optional: true
-			rewards: [
-				{
-					id: "04AB3B719E9C1D14"
-					type: "xp"
-					xp: 30
-				}
-			]
+			rewards: [{
+				id: "04AB3B719E9C1D14"
+				type: "xp"
+				xp: 30
+			}]
 			shape: "diamond"
-			tasks: [
-				{
-					id: "710B51884CFDCA35"
-					type: "checkmark"
-				}
-			]
+			tasks: [{
+				id: "710B51884CFDCA35"
+				type: "checkmark"
+			}]
 			x: 6.0d
 			y: 1.5d
 		}
@@ -193,20 +152,16 @@
 			}
 			id: "40F7B7841FD08FB2"
 			optional: true
-			rewards: [
-				{
-					id: "7A78E1CD7EE4D3A0"
-					type: "xp"
-					xp: 30
-				}
-			]
+			rewards: [{
+				id: "7A78E1CD7EE4D3A0"
+				type: "xp"
+				xp: 30
+			}]
 			shape: "diamond"
-			tasks: [
-				{
-					id: "1B255B0DC30709C9"
-					type: "checkmark"
-				}
-			]
+			tasks: [{
+				id: "1B255B0DC30709C9"
+				type: "checkmark"
+			}]
 			x: 6.0d
 			y: 3.0d
 		}
@@ -217,20 +172,16 @@
 			}
 			id: "5D0EDDB4D7FA9525"
 			optional: true
-			rewards: [
-				{
-					id: "7E8DF7200ABD6A7C"
-					type: "xp"
-					xp: 30
-				}
-			]
+			rewards: [{
+				id: "7E8DF7200ABD6A7C"
+				type: "xp"
+				xp: 30
+			}]
 			shape: "diamond"
-			tasks: [
-				{
-					id: "5B31FB6F280DD2CB"
-					type: "checkmark"
-				}
-			]
+			tasks: [{
+				id: "5B31FB6F280DD2CB"
+				type: "checkmark"
+			}]
 			x: 4.0d
 			y: 3.0d
 		}
@@ -238,24 +189,17 @@
 			dependencies: ["057D872EB7A79DD5"]
 			id: "5D6B1CF5C2EF9273"
 			optional: true
-			rewards: [
-				{
-					id: "73301E5954C5B54A"
-					type: "xp"
-					xp: 30
-				}
-			]
+			rewards: [{
+				id: "73301E5954C5B54A"
+				type: "xp"
+				xp: 30
+			}]
 			shape: "diamond"
-			tasks: [
-				{
-					id: "01F86425E23C771A"
-					item: {
-						count: 1
-						id: "create:item_vault"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "01F86425E23C771A"
+				item: { count: 1, id: "create:item_vault" }
+				type: "item"
+			}]
 			x: -2.0d
 			y: 0.0d
 		}
@@ -266,20 +210,16 @@
 			}
 			id: "28F7E184A1E46DB8"
 			optional: true
-			rewards: [
-				{
-					id: "4BBBB0BA9E8F3E36"
-					type: "xp"
-					xp: 30
-				}
-			]
+			rewards: [{
+				id: "4BBBB0BA9E8F3E36"
+				type: "xp"
+				xp: 30
+			}]
 			shape: "diamond"
-			tasks: [
-				{
-					id: "4BA3058F4F7405C4"
-					type: "checkmark"
-				}
-			]
+			tasks: [{
+				id: "4BA3058F4F7405C4"
+				type: "checkmark"
+			}]
 			x: -2.0d
 			y: 2.0d
 		}

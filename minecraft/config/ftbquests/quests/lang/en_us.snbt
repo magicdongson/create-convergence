@@ -475,6 +475,10 @@
 	quest.21252A8720956CBD.quest_desc: ["Crushes with thaumic force. Ore multiplier on a budget."]
 	quest.73550AB828DF088B.title: "Thaumium Drill"
 	quest.73550AB828DF088B.quest_desc: ["A mechanical drill made of thaumium."]
+	quest.1B13D87A9B93E2D6.title: "The arcane exchange"
+	quest.1B13D87A9B93E2D6.quest_desc: ["The three schools of magic trade with each other:", "&bSalis Mundus&r becomes Iron's &darcane essence&r in an Ars Imbuement Chamber.", "&dArcane essence&r becomes a &5source gem&r in the same chamber.", "The &bcrucible&r makes a source gem from amethyst, or arcane essence from lapis."]
+	quest.05545401008C6766.title: "Trophies have aspects"
+	quest.05545401008C6766.quest_desc: ["Boss drops, fossils and monster parts now hold aspects. Scan them for research, or melt spares in the crucible: a &cvoid core&r is full of Vacuos, &6ignitium&r of Ignis."]
 	chapter.23456736DA903DE4.title: "&5Spellcraft: Iron's Spells"
 	chapter.23456736DA903DE4.chapter_subtitle: ["Books, schools, orbs, accessories"]
 	quest.3E47C85057E5C8CD.title: "Spell book tiers"
@@ -604,7 +608,7 @@
 	quest.0A07259E8CA989A3.title: "Apple Juice"
 	quest.0A07259E8CA989A3.quest_desc: ["Create's press and mixer make juices (apple, carrot, beetroot, melon, berries, pumpkin). Each hydrates and is a fun buff."]
 	quest.1AA3AFCD705170E5.title: "Thermometer"
-	quest.1AA3AFCD705170E5.quest_desc: ["Shows your temperature and the world's. Read it before you choose armour."]
+	quest.1AA3AFCD705170E5.quest_desc: ["Shows your temperature and the world's. Read it before you choose armour. Machines count: lit engines, blaze burners, stoves and nitor warm the air, soul braziers cool it, and robes and fossil armor insulate you."]
 	quest.07D66BC2E060A31B.title: "Snow gear"
 	quest.07D66BC2E060A31B.quest_desc: ["Insulated clothing for the cold. Parts: helmet, chestplate, leggings, boots."]
 	quest.690EFC4E9B1BF8BD.title: "Desert gear"
@@ -872,6 +876,11 @@
 	quest.76B448F63B49F112.quest_desc: ["A prize cut from the dragon."]
 	quest.4AAD068E0D856584.title: "Shulker Meat"
 	quest.4AAD068E0D856584.quest_desc: ["Cook shulker slices."]
+	quest.5109268D07A608AF.title: "Central Kitchen"
+	quest.5109268D07A608AF.quest_subtitle: "Create: Central Kitchen"
+	quest.5109268D07A608AF.quest_desc: ["Create: Central Kitchen lets &6Mechanical Arms&r load cooking pots, stoves and cutting boards, and serve finished feasts. Funnels take cooked food out of the pot. Hold &eW&r over a pot or board to watch the Ponder scene."]
+	quest.0A448403938B5B3F.title: "Saw and Deployer cutting"
+	quest.0A448403938B5B3F.quest_desc: ["A saw, or a Deployer holding a knife, cuts food too: no Slicer needed for a small line."]
 	quest.3D2EAFA837BF180F.title: "Ignitium Knife"
 	quest.3D2EAFA837BF180F.quest_subtitle: "Lender's Delight"
 	quest.3D2EAFA837BF180F.quest_desc: ["Cataclysm boss meats become feasts."]
@@ -886,11 +895,11 @@
 	quest.2861DA1F101BC816.title: "Thehunter"
 	quest.2861DA1F101BC816.quest_desc: ["A fast stalker that tracks you. Drops its eye."]
 	quest.73CA306FF7DBDB77.title: "Huntereye"
-	quest.73CA306FF7DBDB77.quest_desc: ["A trophy of the Hunter."]
+	quest.73CA306FF7DBDB77.quest_desc: ["A trophy of the Hunter. Wash it with a fan for a spider eye and sometimes an ender pearl, or use it as an eldritch focus in Iron's."]
 	quest.000BC8F7FA6C7C27.title: "Thespitter"
 	quest.000BC8F7FA6C7C27.quest_desc: ["Spits acid: use a shield or stay back."]
 	quest.7424EC42DA6EA2A8.title: "Acidsack"
-	quest.7424EC42DA6EA2A8.quest_desc: ["An acid sack: ammo for bombs and brews."]
+	quest.7424EC42DA6EA2A8.quest_desc: ["An acid sack: ammo for bombs and brews. Fan-wash it into slime balls, or use it as a nature focus in Iron's."]
 	quest.7241BCEE470B97BF.title: "Theheavy"
 	quest.7241BCEE470B97BF.quest_desc: ["Armored brute that hits hard."]
 	quest.34B92D801561F4A6.title: "Heavytooth"
@@ -939,6 +948,8 @@
 	quest.4D26BDABDA689905.quest_desc: ["A pack hunter."]
 	quest.7F914D7A77252241.title: "Thebeartamer"
 	quest.7F914D7A77252241.quest_desc: ["A tamer: and its bear."]
+	quest.5B90291E66A43DBC.title: "Nothing is wasted"
+	quest.5B90291E66A43DBC.quest_desc: ["Crush &7heavy teeth&r and &7clogger ribs&r into bone meal; sucker membranes wash into leather. Skulls, sacs and extracts also hold Thaumaturge aspects: scan them.", "{image:convergence:textures/quests/rc_convergence_crushing_heavytooth.png width:220 height:126 align:center}", ""]
 	chapter.1A10692BCED0A741.title: "&bBrass Terminal Storage"
 	chapter.1A10692BCED0A741.chapter_subtitle: ["One screen for every chest (this pack's own mod)"]
 	quest.2641DBC8E9950A30.title: "A better storage system"
@@ -1020,6 +1031,15 @@
 	quest.5035FDAF10312CCE.quest_desc: ["Reads wind speed: key for sails and propellers."]
 	quest.65B1D880B8906CC3.title: "Anchor"
 	quest.65B1D880B8906CC3.quest_desc: ["Moor your ship."]
+	quest.761140E8232C283E.title: "Fluid Hatch"
+	quest.761140E8232C283E.quest_subtitle: "Create: Dragons Plus"
+	quest.761140E8232C283E.quest_desc: ["Put it on a tank: right-click with a bucket or bottle to fill or empty it."]
+	quest.730DF69990D1F2FB.title: "Fragile Fluid Tank"
+	quest.730DF69990D1F2FB.quest_desc: ["Breaks on impact and splashes its fluid: lava burns, milk clears effects, potions apply to everyone near."]
+	quest.28CA23FE1CAE608A.title: "Bulk freezing"
+	quest.28CA23FE1CAE608A.quest_desc: ["Blow a fan through &bpowder snow&r. Ice packs down to blue ice, blaze rods become breeze rods, bones become &bfrozen bones&r for Iron's, and string can become &bcold string&r for insulated clothes."]
+	quest.6756E16A63A90E7B.title: "Bulk ending"
+	quest.6756E16A63A90E7B.quest_desc: ["Blow a fan through a &ddragon head&r or &ddragon's breath&r. Cobblestone turns to end stone, apples to chorus fruit, leather to phantom membrane and obsidian to &dvoid stone&r."]
 	chapter.399F34EABCF82FC4.title: "&eHome & Decor"
 	chapter.399F34EABCF82FC4.chapter_subtitle: ["FramedBlocks, copycats, slabs, dioramas"]
 	quest.28085EAF0CD8990E.title: "Framing Saw"
@@ -1051,11 +1071,9 @@
 	chapter.63583D5F18C704C2.title: "&5Skills & Combat"
 	chapter.63583D5F18C704C2.chapter_subtitle: ["Tyz's Skills, Combat Roll, quality of fight"]
 	quest.7A1292E2A80E3E10.title: "Skill points"
-	quest.7A1292E2A80E3E10.quest_desc: ["&dTyz's Skills&r lets you spend Skill Points (SP) on abilities and spells. Open the Skill Menu from the key (Controls: Tyz's Skills) or the inventory button.", "You earn XP from play and from Block XP; levels give points."]
+	quest.7A1292E2A80E3E10.quest_desc: ["&dTyz's Skills&r lets you spend Skill Points (SP) on passive abilities. Magic comes from Iron's, Ars and Thaumaturge, so this pack turns the mod's own spells off and halves its bonuses. Open the Skill Menu from the key (Controls: Tyz's Skills) or the inventory button.", "You earn XP from play and from Block XP; levels give points."]
 	quest.255C9FD566271275.title: "The Skill Menu"
 	quest.255C9FD566271275.quest_desc: ["Tabs: All, Abilities, Combat, Misc and Bookmarks. Hold Shift to see requirements and properties. You can search by name or ID. Some skills lock each other out: check incompatibilities."]
-	quest.0F416FFE2150004E.title: "Spell wheel"
-	quest.0F416FFE2150004E.quest_desc: ["Assign unlocked spells to the wheel or to quick-cast slots 1 to 5 with the keybinds."]
 	quest.786AB1BB1DCAAF3B.title: "Statistics"
 	quest.786AB1BB1DCAAF3B.quest_desc: ["See session XP, total XP, SP earned and spent, skills unlocked."]
 	quest.75EB8C232F684F13.title: "Spend wisely"

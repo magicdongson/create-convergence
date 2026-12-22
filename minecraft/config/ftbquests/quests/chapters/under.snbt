@@ -7,134 +7,98 @@
 		id: "subterrous:wolfram_ingot"
 	}
 	id: "65CA1DAC6D9199B0"
-	images: [
-		{
-			height: 1.8d
-			image: "convergence:textures/quests/bn_under.png"
-			rotation: 0.0d
-			width: 9.6d
-			x: -1.8d
-			y: -6.4d
-		}
-	]
-	order_index: 17
+	images: [{
+		height: 1.8d
+		id: "5B07856879200599"
+		image: "convergence:textures/quests/bn_under.png"
+		rotation: 0.0d
+		width: 9.6d
+		x: -1.8d
+		y: -6.4d
+	}]
+	order_index: 4
 	progression_mode: "flexible"
 	quest_links: [ ]
 	quests: [
 		{
 			dependencies: ["724CA22E0FCD7929"]
 			id: "24C6D6AA746D1250"
-			rewards: [
-				{
-					id: "385C05424A60537E"
-					type: "xp"
-					xp: 30
-				}
-			]
+			rewards: [{
+				id: "385C05424A60537E"
+				type: "xp"
+				xp: 30
+			}]
 			shape: "hexagon"
 			size: 1.25d
-			tasks: [
-				{
-					id: "657469EF37487287"
-					item: {
-						count: 1
-						id: "subterrous:raw_wolfram"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "657469EF37487287"
+				item: { count: 1, id: "subterrous:raw_wolfram" }
+				type: "item"
+			}]
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["24C6D6AA746D1250"]
 			id: "29D4E9AF02693A44"
-			rewards: [
-				{
-					id: "1C5809784F761D40"
-					type: "xp"
-					xp: 25
-				}
-			]
-			tasks: [
-				{
-					id: "44CDC604FF714C0C"
-					item: {
-						count: 1
-						id: "subterrous:wolfram_nugget"
-					}
-					type: "item"
-				}
-			]
+			rewards: [{
+				id: "1C5809784F761D40"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "44CDC604FF714C0C"
+				item: { count: 1, id: "subterrous:wolfram_nugget" }
+				type: "item"
+			}]
 			x: 2.0d
 			y: -1.5d
 		}
 		{
 			dependencies: ["24C6D6AA746D1250"]
 			id: "449B9A75C4E39244"
-			rewards: [
-				{
-					id: "56F3C5F4E775D5F5"
-					type: "xp"
-					xp: 25
-				}
-			]
-			tasks: [
-				{
-					id: "5CFEDEBE453E2EDC"
-					item: {
-						count: 1
-						id: "subterrous:wolfram_pickaxe"
-					}
-					type: "item"
-				}
-			]
+			rewards: [{
+				id: "56F3C5F4E775D5F5"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "5CFEDEBE453E2EDC"
+				item: { count: 1, id: "subterrous:wolfram_pickaxe" }
+				type: "item"
+			}]
 			x: 2.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["29D4E9AF02693A44"]
 			id: "1C4E79176CC86681"
-			rewards: [
-				{
-					id: "6F98B2F3078385F1"
-					type: "xp"
-					xp: 25
-				}
-			]
-			tasks: [
-				{
-					id: "52E207EC6A80B895"
-					item: {
-						count: 1
-						id: "subterrous:wolfram_rod"
-					}
-					type: "item"
-				}
-			]
+			rewards: [{
+				id: "6F98B2F3078385F1"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "52E207EC6A80B895"
+				item: { count: 1, id: "subterrous:wolfram_rod" }
+				type: "item"
+			}]
 			x: 4.0d
 			y: -1.5d
 		}
 		{
 			dependencies: ["24C6D6AA746D1250"]
 			id: "2D40C1C926695A09"
-			rewards: [
-				{
-					id: "1C616D9A778426F6"
-					type: "xp"
-					xp: 25
-				}
-			]
-			tasks: [
-				{
-					id: "43644FFC5C80D844"
-					item: {
-						count: 1
-						id: "subterrous:sparkgel"
-					}
-					type: "item"
-				}
-			]
+			rewards: [{
+				id: "1C616D9A778426F6"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "43644FFC5C80D844"
+				item: { count: 1, id: "subterrous:sparkgel" }
+				type: "item"
+			}]
 			x: 0.0d
 			y: 3.0d
 		}
@@ -142,45 +106,34 @@
 			dependencies: ["2D40C1C926695A09"]
 			id: "3C81A5E8A3EC6E6B"
 			optional: true
-			rewards: [
-				{
-					id: "09595E0897C17412"
-					type: "xp"
-					xp: 25
-				}
-			]
+			rewards: [{
+				id: "09595E0897C17412"
+				type: "xp"
+				xp: 25
+			}]
 			shape: "pentagon"
-			tasks: [
-				{
-					entity: "subterrous:sparkslime"
-					id: "0BDBA58C8F63B456"
-					type: "kill"
-					value: 1L
-				}
-			]
+			tasks: [{
+				entity: "subterrous:sparkslime"
+				id: "0BDBA58C8F63B456"
+				type: "kill"
+				value: 1L
+			}]
 			x: 0.0d
 			y: 5.0d
 		}
 		{
 			dependencies: ["24C6D6AA746D1250"]
 			id: "73C971FF2DC0EF66"
-			rewards: [
-				{
-					id: "6AE1CB05EB223A64"
-					type: "xp"
-					xp: 25
-				}
-			]
-			tasks: [
-				{
-					id: "0ACE85D6A2099007"
-					item: {
-						count: 1
-						id: "subterrous:citrine_shard"
-					}
-					type: "item"
-				}
-			]
+			rewards: [{
+				id: "6AE1CB05EB223A64"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "0ACE85D6A2099007"
+				item: { count: 1, id: "subterrous:citrine_shard" }
+				type: "item"
+			}]
 			x: 0.0d
 			y: -3.0d
 		}
@@ -188,24 +141,17 @@
 			dependencies: ["73C971FF2DC0EF66"]
 			id: "4BB85F84E9F6DC6D"
 			optional: true
-			rewards: [
-				{
-					id: "5146D20133438B20"
-					type: "xp"
-					xp: 25
-				}
-			]
+			rewards: [{
+				id: "5146D20133438B20"
+				type: "xp"
+				xp: 25
+			}]
 			shape: "diamond"
-			tasks: [
-				{
-					id: "2D3502316110BCE9"
-					item: {
-						count: 1
-						id: "subterrous:citrine_torch"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "2D3502316110BCE9"
+				item: { count: 1, id: "subterrous:citrine_torch" }
+				type: "item"
+			}]
 			x: 2.0d
 			y: -3.0d
 		}
@@ -213,24 +159,17 @@
 			dependencies: ["24C6D6AA746D1250"]
 			id: "0CC8092E4C4ECB43"
 			optional: true
-			rewards: [
-				{
-					id: "5A84DA54299FF504"
-					type: "xp"
-					xp: 25
-				}
-			]
+			rewards: [{
+				id: "5A84DA54299FF504"
+				type: "xp"
+				xp: 25
+			}]
 			shape: "diamond"
-			tasks: [
-				{
-					id: "4311269FB42C358E"
-					item: {
-						count: 1
-						id: "subterrous:arkose"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "4311269FB42C358E"
+				item: { count: 1, id: "subterrous:arkose" }
+				type: "item"
+			}]
 			x: 4.0d
 			y: 1.5d
 		}
@@ -238,22 +177,18 @@
 			dependencies: ["0CC8092E4C4ECB43"]
 			id: "59F385FC5DF05B59"
 			optional: true
-			rewards: [
-				{
-					id: "2440D84AF7A3ABA8"
-					type: "xp"
-					xp: 25
-				}
-			]
+			rewards: [{
+				id: "2440D84AF7A3ABA8"
+				type: "xp"
+				xp: 25
+			}]
 			shape: "pentagon"
-			tasks: [
-				{
-					entity: "subterrous:bulwark"
-					id: "37B91999F67A0591"
-					type: "kill"
-					value: 1L
-				}
-			]
+			tasks: [{
+				entity: "subterrous:bulwark"
+				id: "37B91999F67A0591"
+				type: "kill"
+				value: 1L
+			}]
 			x: 6.0d
 			y: 1.5d
 		}
@@ -261,22 +196,18 @@
 			dependencies: ["0CC8092E4C4ECB43"]
 			id: "110A0B0BB3386C30"
 			optional: true
-			rewards: [
-				{
-					id: "5EDEB6EC097DD67D"
-					type: "xp"
-					xp: 25
-				}
-			]
+			rewards: [{
+				id: "5EDEB6EC097DD67D"
+				type: "xp"
+				xp: 25
+			}]
 			shape: "pentagon"
-			tasks: [
-				{
-					entity: "subterrous:miasmer"
-					id: "66A02EC031F6D17E"
-					type: "kill"
-					value: 1L
-				}
-			]
+			tasks: [{
+				entity: "subterrous:miasmer"
+				id: "66A02EC031F6D17E"
+				type: "kill"
+				value: 1L
+			}]
 			x: 6.0d
 			y: 3.0d
 		}
@@ -284,24 +215,17 @@
 			dependencies: ["0CC8092E4C4ECB43"]
 			id: "200FA9C1B602F63D"
 			optional: true
-			rewards: [
-				{
-					id: "3F2512DF5AE346AB"
-					type: "xp"
-					xp: 25
-				}
-			]
+			rewards: [{
+				id: "3F2512DF5AE346AB"
+				type: "xp"
+				xp: 25
+			}]
 			shape: "diamond"
-			tasks: [
-				{
-					id: "74851863C1E40070"
-					item: {
-						count: 1
-						id: "subterrous:gray_inventory_node"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "74851863C1E40070"
+				item: { count: 1, id: "subterrous:gray_inventory_node" }
+				type: "item"
+			}]
 			x: 4.0d
 			y: 3.0d
 		}

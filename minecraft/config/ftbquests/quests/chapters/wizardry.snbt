@@ -7,110 +7,84 @@
 		id: "create_wizardry:arcane_casing"
 	}
 	id: "6DA9D23D0A2D7F8E"
-	images: [
-		{
-			height: 1.8d
-			image: "convergence:textures/quests/bn_wizardry.png"
-			rotation: 0.0d
-			width: 9.6d
-			x: -1.8d
-			y: -4.9d
-		}
-	]
-	order_index: 11
+	images: [{
+		height: 1.8d
+		id: "49A000E64F343D3D"
+		image: "convergence:textures/quests/bn_wizardry.png"
+		rotation: 0.0d
+		width: 9.6d
+		x: -1.8d
+		y: -4.9d
+	}]
+	order_index: 3
 	progression_mode: "flexible"
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["297DB299F9D89536", "09D6189A49791EE2"]
+			dependencies: [
+				"297DB299F9D89536"
+				"09D6189A49791EE2"
+			]
 			id: "0044B8AD65BAA68C"
-			rewards: [
-				{
-					id: "0BBA681FA252BC11"
-					type: "xp"
-					xp: 50
-				}
-			]
+			rewards: [{
+				id: "0BBA681FA252BC11"
+				type: "xp"
+				xp: 50
+			}]
 			size: 1.25d
-			tasks: [
-				{
-					id: "3EE8F5E0578597DA"
-					item: {
-						count: 1
-						id: "create_wizardry:arcane_casing"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "3EE8F5E0578597DA"
+				item: { count: 1, id: "create_wizardry:arcane_casing" }
+				type: "item"
+			}]
 			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0044B8AD65BAA68C"]
 			id: "6CB2431ECF68A4EE"
-			rewards: [
-				{
-					id: "0EB2AAA79747AC0A"
-					type: "xp"
-					xp: 40
-				}
-			]
-			tasks: [
-				{
-					id: "69AAA0672371F169"
-					item: {
-						count: 1
-						id: "create_wizardry:arcane_pipe"
-					}
-					type: "item"
-				}
-			]
+			rewards: [{
+				id: "0EB2AAA79747AC0A"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "69AAA0672371F169"
+				item: { count: 1, id: "create_wizardry:arcane_pipe" }
+				type: "item"
+			}]
 			x: 2.0d
 			y: -1.5d
 		}
 		{
 			dependencies: ["6CB2431ECF68A4EE"]
 			id: "0BED38728BBCF85F"
-			rewards: [
-				{
-					id: "7EF93D34D619B6F0"
-					type: "xp"
-					xp: 40
-				}
-			]
-			tasks: [
-				{
-					id: "5E6659880C9D5119"
-					item: {
-						count: 1
-						id: "create_wizardry:arcane_pump"
-					}
-					type: "item"
-				}
-			]
+			rewards: [{
+				id: "7EF93D34D619B6F0"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "5E6659880C9D5119"
+				item: { count: 1, id: "create_wizardry:arcane_pump" }
+				type: "item"
+			}]
 			x: 4.0d
 			y: -1.5d
 		}
 		{
 			dependencies: ["0BED38728BBCF85F"]
 			id: "3A4DFBE0CEB7D002"
-			rewards: [
-				{
-					id: "2C4F657ABA109935"
-					type: "xp"
-					xp: 40
-				}
-			]
-			tasks: [
-				{
-					id: "2BA6FF200C2972C0"
-					item: {
-						count: 1
-						id: "create_wizardry:mana_siphon"
-					}
-					type: "item"
-				}
-			]
+			rewards: [{
+				id: "2C4F657ABA109935"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "2BA6FF200C2972C0"
+				item: { count: 1, id: "create_wizardry:mana_siphon" }
+				type: "item"
+			}]
 			x: 6.0d
 			y: -1.5d
 		}
@@ -118,48 +92,34 @@
 			dependencies: ["6CB2431ECF68A4EE"]
 			id: "5FEE97A5E55C3D57"
 			optional: true
-			rewards: [
-				{
-					id: "3B272C10C0B5C5C0"
-					type: "xp"
-					xp: 40
-				}
-			]
+			rewards: [{
+				id: "3B272C10C0B5C5C0"
+				type: "xp"
+				xp: 40
+			}]
 			shape: "diamond"
-			tasks: [
-				{
-					id: "0060A2369E1AE428"
-					item: {
-						count: 1
-						id: "create_wizardry:mana_bucket"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "0060A2369E1AE428"
+				item: { count: 1, id: "create_wizardry:mana_bucket" }
+				type: "item"
+			}]
 			x: 4.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0044B8AD65BAA68C"]
 			id: "57F92CC5E1EDF296"
-			rewards: [
-				{
-					id: "1A0552B231170296"
-					type: "xp"
-					xp: 40
-				}
-			]
+			rewards: [{
+				id: "1A0552B231170296"
+				type: "xp"
+				xp: 40
+			}]
 			shape: "hexagon"
-			tasks: [
-				{
-					id: "24BA1E9F0EBBE5DF"
-					item: {
-						count: 1
-						id: "create_wizardry:crushed_mithril"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "24BA1E9F0EBBE5DF"
+				item: { count: 1, id: "create_wizardry:crushed_mithril" }
+				type: "item"
+			}]
 			x: 2.0d
 			y: 1.5d
 		}
@@ -167,94 +127,66 @@
 			dependencies: ["57F92CC5E1EDF296"]
 			id: "537405799D3D169A"
 			optional: true
-			rewards: [
-				{
-					id: "61B2EA978CDFC36A"
-					type: "xp"
-					xp: 40
-				}
-			]
+			rewards: [{
+				id: "61B2EA978CDFC36A"
+				type: "xp"
+				xp: 40
+			}]
 			shape: "diamond"
-			tasks: [
-				{
-					id: "17A6351E0697ACB9"
-					item: {
-						count: 1
-						id: "create_wizardry:mithril_nugget"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "17A6351E0697ACB9"
+				item: { count: 1, id: "create_wizardry:mithril_nugget" }
+				type: "item"
+			}]
 			x: 4.0d
 			y: 1.5d
 		}
 		{
 			dependencies: ["57F92CC5E1EDF296"]
 			id: "12BC2BB9912EB58F"
-			rewards: [
-				{
-					id: "336AFA3C78062F7F"
-					type: "xp"
-					xp: 40
-				}
-			]
-			tasks: [
-				{
-					id: "097827482E31013C"
-					item: {
-						count: 1
-						id: "create_wizardry:arcane_sheet"
-					}
-					type: "item"
-				}
-			]
+			rewards: [{
+				id: "336AFA3C78062F7F"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "097827482E31013C"
+				item: { count: 1, id: "create_wizardry:arcane_sheet" }
+				type: "item"
+			}]
 			x: 4.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["12BC2BB9912EB58F"]
 			id: "4C4DA255B43CA750"
-			rewards: [
-				{
-					id: "36F3C1E6C35F09EC"
-					type: "xp"
-					xp: 70
-				}
-			]
+			rewards: [{
+				id: "36F3C1E6C35F09EC"
+				type: "xp"
+				xp: 70
+			}]
 			size: 1.25d
-			tasks: [
-				{
-					id: "4A1782CA621FED15"
-					item: {
-						count: 1
-						id: "create_wizardry:blaze_caster"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "4A1782CA621FED15"
+				item: { count: 1, id: "create_wizardry:blaze_caster" }
+				type: "item"
+			}]
 			x: 6.0d
 			y: 3.0d
 		}
 		{
 			dependencies: ["12BC2BB9912EB58F"]
 			id: "4341C0151607CB12"
-			rewards: [
-				{
-					id: "6BCA80B3C121EEC3"
-					type: "xp"
-					xp: 40
-				}
-			]
-			tasks: [
-				{
-					id: "2D06929C8340FF1C"
-					item: {
-						count: 1
-						id: "create_wizardry:channeler"
-					}
-					type: "item"
-				}
-			]
+			rewards: [{
+				id: "6BCA80B3C121EEC3"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "2D06929C8340FF1C"
+				item: { count: 1, id: "create_wizardry:channeler" }
+				type: "item"
+			}]
 			x: 6.0d
 			y: 1.5d
 		}
@@ -262,24 +194,17 @@
 			dependencies: ["5FEE97A5E55C3D57"]
 			id: "0E70F7A70118F549"
 			optional: true
-			rewards: [
-				{
-					id: "2E4616054E579ACE"
-					type: "xp"
-					xp: 40
-				}
-			]
+			rewards: [{
+				id: "2E4616054E579ACE"
+				type: "xp"
+				xp: 40
+			}]
 			shape: "diamond"
-			tasks: [
-				{
-					id: "6A9ED1E8615921B0"
-					item: {
-						count: 1
-						id: "create_wizardry:casters_scone"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "6A9ED1E8615921B0"
+				item: { count: 1, id: "create_wizardry:casters_scone" }
+				type: "item"
+			}]
 			x: 6.0d
 			y: 0.0d
 		}
@@ -287,24 +212,17 @@
 			dependencies: ["0044B8AD65BAA68C"]
 			id: "2FF24D651370F91C"
 			optional: true
-			rewards: [
-				{
-					id: "5D8261FDBABA2CCA"
-					type: "xp"
-					xp: 40
-				}
-			]
+			rewards: [{
+				id: "5D8261FDBABA2CCA"
+				type: "xp"
+				xp: 40
+			}]
 			shape: "diamond"
-			tasks: [
-				{
-					id: "0FC17D44AD3184CF"
-					item: {
-						count: 1
-						id: "create_wizardry:arcane_block"
-					}
-					type: "item"
-				}
-			]
+			tasks: [{
+				id: "0FC17D44AD3184CF"
+				item: { count: 1, id: "create_wizardry:arcane_block" }
+				type: "item"
+			}]
 			x: 0.0d
 			y: 2.0d
 		}

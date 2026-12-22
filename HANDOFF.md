@@ -69,7 +69,7 @@ unless it's marked **PENDING**.
   - 11 quests used items that do not exist (`ftbquests:missing_item` in game). Fixed in `qc_*.py`; the Caster's Tea quest is removed because Iron's no longer has the item. `validate.py` now needs an item model for every quest item.
   - FTB Quests rewrites the snbt files in its own layout, so compare values, not text, after the game has run.
 
-- **Deeper integration (2026-12-21, checked offline only; see PENDING 0):**
+- **Deeper integration (2026-12-21, loads clean in a new world; not yet tried by hand, see PENDING 0):**
   - Create: Central Kitchen 2.6.2b and its library Create: Dragons Plus 1.11.9 are in `mods/` and `mods.lock.json`.
   - `11_ores.py`: Create crushes Nature's Spirit chert ores and Archie's amber ore.
   - `75_monster_parts.py`: undead, ancient-beast, Cataclysm and Wilden drops are crushed or fan-washed into materials. Bostrox is tagged like other metals, and ancient meat and toxlacanth count as generic meat and fish.
@@ -81,7 +81,7 @@ unless it's marked **PENDING**.
 - **Tyz's Skills:** `custom/` does override `default/`. Read from the mod's code: `FileManager.readSkills` loads default first, then merges each custom skill over it. The quests no longer advertise its spells, which this pack turns off.
 
 ## PENDING (in priority order)
-0. **Launch once with the new jar and mods**, in a new world. Check that the log has no recipe, tag or data map errors for `convergence`, then look at the quest book, a Central Kitchen pot loaded by a Mechanical Arm, and an LSO temperature near a lit engine. Quest art regenerated on Windows gives slightly different PNGs for 61 of 90 files; the committed ones were kept, and the reason was not looked into.
+0. **Try the new content by hand.** The pack launches and a new world loads 9128 recipes and all 488 quests with no recipe errors. Not looked at yet: the quest book, a Central Kitchen pot loaded by a Mechanical Arm, the magic exchange, monster part recipes, and LSO temperature near a lit engine. Quest art regenerated on Windows gives slightly different PNGs for 61 of 90 files; the committed ones were kept, and the reason was not looked into.
 1. **Resource pack bugs the user reported** (causes and fixes are under "Resource bundle fixes"; the GUI fix still needs a look in game):
    - GUI textures are broken.
    - Goats are broken. The log shows `Missing sound for event: minecraft:entity.goat.screaming.horn_break` and `minecraft:item.goat_horn.play`, so check the bundle's merged `assets/minecraft/sounds.json` against the source packs (the merge does `dict.update`), and check goat CEM models vs textures. Note `jemcheck.py`'s name guess may miss goat.
@@ -94,8 +94,8 @@ unless it's marked **PENDING**.
    - Use varied shapes (rsquare, hexagon, diamond, gear, octagon, pentagon), plus `optional`, `hide_dependency_lines` and `{@pagebreak}`.
    - Render the recipe cards and chapter banners with PIL from the real item textures (bundle → mod jars → vanilla; block items as isometric cubes; first frame of animated strips; vanilla `font/ascii.png` for pixel text). Put them in `build-data/assets/convergence/textures/quests/`.
    - Item tasks already open JEI on click.
-5. ~~Create Central Kitchen~~ installed, see above. Not yet launched.
-6. A new-world test for Tectonic and region cohesion, and an in-game test of the terminal GUI.
+5. ~~Create Central Kitchen~~ installed and loading, see above.
+6. A look at Tectonic and region cohesion in a new world, and an in-game test of the terminal GUI. Known harmless log noise: `Unknown recipe category` for imbuement recipes, and create_connected `dye_depot` loot tables.
 
 ## Rules learned
 - NeoForge 21.1 uses FML loader 4.0.45; leave fancymodloader 10.x off the classpath.
