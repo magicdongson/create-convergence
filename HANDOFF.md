@@ -323,3 +323,17 @@ Open questions for the user:
 - Rules for all three: one game launch at a time on the shared instance; never merge into main without the owner's say-so.
 
 **Still saved for last:** the final super armour, in its own chat. It combines every major mod's best set on Protection Pixel's best set, with a dyeable 3D voxel model; see "SAVED FOR LAST" above.
+
+### Session 4, later
+- **Kaleidoscope is now the only kitchen** (7e647df, `gen/modules/97b_one_kitchen.py`). Still open: whether to remove Create Central Kitchen and the two Farmer's Cutting mods, which now do almost nothing; the user hasn't decided yet.
+- **Texture fixes:**
+  - The `Convergence Fixes` resource pack (`tools/fix_art.py`): Thaumaturge crystals, obsidian family, Eldritch Obelisk, amber ore.
+  - The `ThaumaturgeObeliskMixin` in shaderfixes.
+  - The sea-foam glow fix in `tools/patch_shader_ids.py`.
+- **New mods (fa35796):**
+  - Waystones are built on the mechanical crafter (`85h_waystones.py`).
+  - Own mod `convergence-src/worldrules`: natural waystones need a netherite pickaxe.
+  - YAGM (owner-only for 15 minutes), Legendary Shrines, The Ravenous.
+  - **After cloning, run `sh tools/fetch_external.sh`**: The Ravenous's licence forbids committing its jar.
+- Recommended against: Wan's Skill Tree (keep Tyz's), Create: Progressive Engineering (64x machines; needs Wan's Skill Tree). Undecided: Wan's Mob Variants, an ETF texture pack that overlaps Ashen mobs; run modelcheck first.
+- The `villager-voices` branch was dropped: the port was DMCA'd and its audio is paid content.
