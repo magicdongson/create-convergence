@@ -1,0 +1,61 @@
+# Handoff: cross-mod compat (Create, Ars Nouveau, Thaumaturge, Iron's, Cataclysm)
+
+Branch `claude/crossmod-compat-4ac2af`. Last updated 2026-12-22.
+
+## Current state
+- Phase 1 (research) is done. The full report is in `CROSSMOD_AUDIT.md` (commit 833f8c8).
+- Phase 2 (implementation) has **not started**. It waits for the user to pick items from the audit's §6.
+- Nothing downloaded, installed or changed in `minecraft/` or `convergence-src/`.
+
+## Findings so far (details in CROSSMOD_AUDIT.md)
+- **Base mods:** Create 6.0.10, Ars 5.14.0, Iron's 3.16.5 and Cataclysm 3.33 are the latest 1.21.1 NeoForge versions. Thaumaturge 1.1.1's latest version can't be checked: it is not on Modrinth, and cfwidget found no CurseForge slug.
+- **Already-installed bridges:** Create: Thaumaturgy 1.0.0, Create: Wizardry 0.5.1-pre1, Ars Creo 5.4.0 and Ars 'n Spells 3.5.1. Cataclysm: Spellbooks stays disabled (combat).
+- **Weakest link: Ars ↔ Create.** Only 13 recipes use Ars items in Create machines. Iron's has about 250, Thaumaturge about 55.
+- **Create: Thaumaturgy's Essentia Packager and Gauge** need Create: Deployer API (not installed).
+- **No KubeJS Thaumaturge exists.** Recommendation: keep the Python generator, no KubeJS.
+- **Rejected:** Cataclysm x Create Integration, NeoCreate: Cataclysm, Create: Ars Nouveau Compat, Recipe Integration, Ars Technic, Electrodynamic Thaumaturgy.
+
+## What's next (once the user approves)
+Recommended picks are items 1-6, 8 and 10 of audit §6.
+1. **Downloads into the scratchpad:** Create: Deployer API 1.3.0 (Modrinth `deployer`) and Create: Ars Compat 1.0.1 (Modrinth `create-ars-noua`). Optional: Create Ars Nouveau 1.20.6 (`create-ars-nouveau`).
+   - Read each jar's `neoforge.mods.toml` and contents first.
+   - Then copy into `minecraft/mods` and add to `mods.lock.json` (url, sha1, size).
+2. **Generator modules** in `convergence-src/gen/modules/`, each with `REQUIRES`, `g.need()` and dedupe checks:
+   - Ars ↔ Create processing:
+     - milling magebloom into fiber;
+     - Create crushing for Ars Crush-glyph recipes that Create has no route for;
+     - sequenced assembly for blank parchment.
+   - Extend `77_aspects` to Ars, Iron's and Cataclysm materials that have no aspects.
+   - Cataclysm material pass: building blocks; no combat or boss changes.
+   - 3-6 extra infusion and crucible routes. Each keeps the item's native recipe.
+   - A Thaumaturge research category ("Convergence Arcana", data `thaumaturge/research_entry`, `research_category`, `scan`). See Create: Thaumaturgy's jar for the format.
+3. **Quests:** Mod Map row (`qc_web.py`). Run with the game closed.
+
+## How to verify
+- From `convergence-src`, in this order:
+  1. `python3 -I gen/run.py ../minecraft/mods build-data`
+  2. `python3 -I validate.py build-data`
+  3. `python3 -I tools/pack_audit.py clashes`
+  4. `python3 -I tools/pack_audit.py loops`
+  5. `python3 -I tools/quest_flow.py`
+  6. `package.py`
+- **One test launch:**
+  1. Check that no game is running: `pgrep -f 'java.*minecraft'`.
+  2. Start it with `tools/test_launch.sh "Test World"`.
+  3. Check:
+     - `latest.log` has no recipe errors;
+     - EMI shows the Essentia Packager and Gauge recipes;
+     - the Mechanical Arm targets an Arcane Pedestal;
+     - the research category opens.
+  4. Stop it with `tools/test_stop.sh`.
+- **The live instance is shared.** Install there only temporarily, then restore the main checkout's files from git.
+
+## Open questions for the user
+1. Which audit items to implement (recommended: 1-6, 8, 10)?
+2. Install the optional Create Ars Nouveau (an Ars Source-fuelled burner)?
+3. Install Create: Trading Floor later? It needs a villager-trade exploit audit first.
+
+## Known issues
+- **Create: Wizardry** only allows Iron's up to 3.17.0. Don't update Iron's past 3.16.x until Wizardry updates.
+- **Ars 'n Spells** lets spells deal up to 5× damage (`max_damage_multiplier = 5.0`). This is a combat effect that already exists; flagged, not changed.
+- **Create: Thaumaturgy "cape server":** a third-party listing says the mod contacts one. Grep found no URLs or cape code in the installed 1.0.0 jar. Check again on any update.
