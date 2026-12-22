@@ -3,7 +3,10 @@
 Last updated 2026-12-22.
 
 ## Current state
-**Blocked on a licence decision. No code, audio or jar exists yet.** Work stopped at step 1 (the licence check), as the task brief required.
+**Blocked on a decision. No code, audio or jar exists yet.**
+- Villager News assets can't go in the repo.
+- The link-only route is gone too, because the port has been taken down; see "Update 2026-12-22" below.
+- Waiting on the user to approve route (a), the original-only voice mod.
 
 ## What was checked
 Source: https://github.com/Luporion/villager-news-addon-neoforge-port. It is a fork of AKIRA-MEDIA's NeoForge port, which comes from MarcYohannTheScripter's Fabric port of the Bedrock add-on.
@@ -18,6 +21,16 @@ Source: https://github.com/Luporion/villager-news-addon-neoforge-port. It is a f
 The original add-on is a paid Bedrock Marketplace product (1,170 Minecoins). Nothing found grants permission to redistribute its audio. Committing the jar or its sounds would hand paid, copyrighted assets to everyone who has this repo.
 
 Nothing was downloaded. The verdict comes from the repo's `LICENSE`, `LICENSE-PORT` and `README.md`, read through the GitHub API.
+
+## Update 2026-12-22: the port has been taken down
+- The user chose a link-only approach: list the port in `mods.lock.json`, never commit its files. It **was not carried out**.
+- The main port repo, `AKIRA-MEDIA/villager-news-addon-neoforge-port`, now returns HTTP 451. GitHub blocked it after a DMCA notice from Oreville Studios Ltd, dated 2026-10-21: https://github.com/github/dmca/blob/master/2026/10/2026-10-21-oreville-studios-2.md
+  - The notice calls the port "Unauthorised Distribution of Our Commercial Product" and says "The entire repository is infringing".
+  - Oreville filed 18 notices that month (`github/dmca` 2026/10/*oreville-studios*).
+- The Luporion fork has no releases, and its source still carries the same assets.
+- Linking or fetching the port would mean pulling in material its owner has formally taken down. Nothing was downloaded, and nothing was added to `mods.lock.json`.
+- **EMF 3.3.17 and ETF 7.2.11 are already installed. ESF is not.**
+- The only workable route left is **(a)**, the original-only voice mod. It does not need the port, ESF, or any Villager News assets.
 
 ## What works and is verified
 - Nothing in game yet. The licence finding above is verified.
