@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "snow_Armor",
+  "key": {
+    "#": {
+      "item": "naturalist:hide"
+    },
+    "w": {
+      "item": "naturalist:fur"
+    }
+  },
+  "pattern": [
+    "w w",
+    "www",
+    "w#w"
+  ],
+  "result": {
+    "count": 1,
+    "id": "legendarysurvivaloverhaul:snow_chestplate"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "legendarysurvivaloverhaul"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "naturalist"
+    }
+  ]
+}

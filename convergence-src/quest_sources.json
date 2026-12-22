@@ -1,4 +1,6 @@
 {
+ "arsdelight:chimera_meat": "Dropped by Wilden Chimera.",
+ "arsdelight:wilden_meat": "Dropped by Wilden Hunter.",
  "backpacked:unlock_token": "Found in dungeon, mineshaft, stronghold, desert pyramid, jungle temple and end city chests.",
  "betterend:crystal_shards": "Break aurora crystal.",
  "betterend:silk_fiber": "Dropped by Silk Moth.",
@@ -22,10 +24,23 @@
  "irons_spellbooks:divine_soulshard": "Dropped by Echo of Tyros, First Flamebearer.",
  "legendarysurvivaloverhaul:first_aid_supplies": "Found in pillager outpost chests.",
  "legendarysurvivaloverhaul:nether_chalice": "Traded by Piglins, for gold.",
+ "naturalist:antler": "Dropped by Deer.",
+ "naturalist:fat": "Dropped by Boar, Mammoth, Whale.",
+ "naturalist:fur": "Dropped by Bear, Black Bear, Capybara, Lion and more.",
+ "naturalist:hide": "Dropped by Boar, Elephant, Komodo Dragon, Rhino.",
+ "naturalist:scorpion_poison_gland": "Dropped by Desert Scorpion, Jungle Scorpion.",
+ "naturalist:tooth": "Dropped by Alligator, Great White Shark, Lion, Snake and more.",
  "natures_spirit:cattail": "Found in the world: mine or pick it.",
  "subterrous:sparkgel": "Dropped by Sparkslime.",
  "undead_revamp2:acidsack": "Dropped by The Spitter.",
  "undead_revamp2:heavytooth": "Dropped by The Heavy.",
  "undead_revamp2:huntereye": "Dropped by The Hunter.",
- "undead_revamp2:the_somnolenceextract": "Dropped by The Skeeper, The Somnolence."
+ "undead_revamp2:the_somnolenceextract": "Dropped by The Skeeper, The Somnolence.",
+ "upfall:cloudberry": "Break cloud fern, cloudberry crop. Found in cloud hamlet home chests, drifting ruins chests.",
+ "upfall:fold_heart": "Dropped by Fold Warden.",
+ "upfall:fold_shard": "Found in tilted reliquary satellite chests. Dropped by Fold Warden.",
+ "upfall:gravity_sceptre": "Found in pearl aerie keep chests.",
+ "upfall:lumen_shard": "Break azure cluster, rose cluster, verdant cluster. Found in crystal grotto chests, pearl aerie tower chests.",
+ "upfall:nimbusite_upgrade_smithing_template": "Found in drifting ruins chests, inverted observatory chests, pearl aerie armory chests, pearl aerie keep chests and more.",
+ "upfall:rewinding_hourglass": "Found in chronospire vault chests."
 }

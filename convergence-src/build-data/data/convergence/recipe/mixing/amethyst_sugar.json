@@ -1,0 +1,33 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "farmers_spell:amethyst_beetroot"
+    },
+    {
+      "item": "farmers_spell:amethyst_beetroot"
+    },
+    {
+      "item": "farmers_spell:amethyst_beetroot"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    }
+  ],
+  "results": [
+    {
+      "id": "farmers_spell:amethyst_sugar"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmers_spell"
+    }
+  ]
+}

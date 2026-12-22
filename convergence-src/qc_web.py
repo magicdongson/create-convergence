@@ -19,6 +19,8 @@ MODS = {
                 "Create: Atmospherics and Serene Seasons. Weather moves ships, and seasons change crops and body temperature."),
     "addons": ("Create Add-ons", "create_connected:brass_gearbox", TECH, ["create_connected", "create_dragons_plus"], ["v.hatch", "v.freeze", "v.ending", "v.clutch", "v.gearbox"],
                "Create: Connected and Create: Dragons Plus. More parts, plus Bulk Freezing and Bulk Ending with fans."),
+    "xp": ("Enchantment Ind.", "create_enchantment_industry:experience_cake", TECH, ["create_enchantment_industry"], ["ei.grind", "ei.xp", "ei.template", "ei.enchanter", "ei.forger", "ei.cake"],
+           "Create: Enchantment Industry. Liquid experience and Blazes that enchant; its forger and printer are built on Iron's tables."),
     "storage": ("Brass Terminal", "brassterminal:storage_terminal", TECH, ["brassterminal"], ["b.vault", "t.link", "t.terminal", "t.crafting"],
                 "One screen for every vault and chest. Built from brass sheets and Precision Mechanisms."),
     "irons": ("Iron's Spells", "irons_spellbooks:iron_spell_book", MAGIC, ["irons_spellbooks", "aces_spell_utils"], ["m.essence", "m.book", "m.mithril", "m.orb", "s.orbs", "boss.deadking"],
@@ -29,6 +31,10 @@ MODS = {
                  "Guns that work with magic. Powder is mixed and parts are pressed in Create."),
     "ars": ("Ars Nouveau", "ars_nouveau:source_gem", MAGIC, ["ars_nouveau", "ars_creo", "ars_n_spells"], ["ar.gem", "ar.book", "ar.imbue", "ar.apparatus", "ar.archmage", "ar.press"],
             "Build your own spells. Its tables need brass and Precision Mechanisms; Ars 'n Spells joins it to Iron's Spells."),
+    "arsfood": ("Ars Flavors & Delight", "arsdelight:wilden_meat", MAGIC, ["arsdelight"], ["ek.bark", "ek.jam", "ek.wilden", "ek.stew", "ek.chimera", "ek.honey"],
+                "Ars Nouveau's pods, bark and beasts, cooked in Farmer's Delight pots. Meals that boost mana and spells."),
+    "spellfood": ("Farmer's Spell", "farmers_spell:alchemist_pot", MAGIC, ["farmers_spell"], ["ek.pot", "ek.season", "ek.cheese", "ek.mithril", "ek.mknife", "ek.orb"],
+                  "Iron's Spells in the kitchen: an arcane pot, helpful Foodgeists, mithril knives and a school of Gluttony."),
     "thaum": ("Thaumaturge", "thaumaturge:thaumonomicon", MAGIC, ["thaumaturge"], ["th.book", "th.table", "th.crucible", "th.thaumium", "th.matrix", "th.golem"],
               "Research and aspects. Its ores crush in Create, and its crucible turns one mod's magic into another's."),
     "thaumcreate": ("Create: Thaumaturgy", "create_thaumaturgy:arcane_assembler", MAGIC, ["create_thaumaturgy"], ["tc.plating", "tc.casing", "tc.assembler", "tc.engine", "tc.crusher"],
@@ -43,14 +49,18 @@ MODS = {
                "New Nether biomes, metal and gems. Its rubies go into the Flame Eye, and its ores crush in Create."),
     "farend": ("BetterEnd", "betterend:aeternium_ingot", WILD, ["betterend", "fcbe"], ["be.raw", "be.term", "be.aet", "be.aarmor", "be.cryst", "be.eternal"],
                "New End islands and three metals. Create mixes the alloys, Terminite makes the Void Eye and Aeternium the Creative Crate."),
+    "upfall": ("The Upfall", "upfall:skyward_key", WILD, ["upfall"], ["uf.key", "uf.enter", "uf.nimb", "uf.lev", "uf.larmor", "uf.warden"],
+               "A dimension above the clouds. Levitite and Aeternium open the way, and Create crushes and mixes its two metals."),
     "beasts": ("Wan's Ancient Beasts", "wan_ancient_beasts:eater_tooth", WILD, ["wan_ancient_beasts"], None,
                "Wild bosses that roam the world. Their teeth and spikes crush in Create."),
     "lso": ("Survival Overhaul", "legendarysurvivaloverhaul:canteen", WILD, ["legendarysurvivaloverhaul"], ["l.canteen", "l.purified", "l.thermo", "l.coat", "l.heart"],
             "Thirst and temperature. Create purifies water and mixes juice, and cold string comes from Bulk Freezing."),
+    "animals": ("Naturalist", "naturalist:antler", WILD, ["naturalist"], ["an.intro", "an.net", "an.antler", "an.venison", "an.fur", "an.gland"],
+                "47 animals. Their meat goes in any pot, fur makes snow gear, and Create washes hides and grinds antlers."),
     "wilds": ("Nature's Spirit", "natures_spirit:coconut", WILD, ["natures_spirit"], ["n.intro", "n.coconut", "n.cattail", "n.chert", "n.lantern"],
               "New biomes and woods. Ores found in chert crush in Create like any other."),
     "horses": ("Icy's Better Horses", "icys-better-horses:upgraded_saddle", WILD, ["icys-better-horses"], ["n.horse", "n.hearth", "n.cart"],
-               "Breeds, saddles and carts: early transport before you can fly."),
+               "Breeds, saddles and carts: early transport before you can fly. Cart wheels turn on a Create shaft."),
     "packs": ("Backpacked", "backpacked:backpack", HOME, ["backpacked"], ["p.pack", "p.shelf", "p.dock", "p.token", "p.skins"],
               "Bags with looks to unlock. The bag needs pressed iron sheets, and slot tokens turn up in dungeon chests."),
     "kitchen": ("Farmer's Delight family", "farmersdelight:cooking_pot", FOOD, ["farmersdelight", "mynethersdelight", "ends_delight", "oceansdelight", "lendersdelight"],
@@ -100,9 +110,9 @@ def row_art(key):
 
 def wheel():
     """All mods in a ring; a thicker line means more shared recipes."""
-    S = 1000
+    S = 1360
     im = art.panel(S, S, art.BRASS)
-    keys, c, r = list(MODS), S // 2, 385
+    keys, c, r = list(MODS), S // 2, 545
     at = {k: (c + r * math.sin(2 * math.pi * i / len(keys)), c - r * math.cos(2 * math.pi * i / len(keys))) for i, k in enumerate(keys)}
     lines = sorted({(n[0], *sorted((a, b))) for a in keys for b, n in SHARED[a].items()})
     for n, a, b in lines:
@@ -116,7 +126,7 @@ def wheel():
         art.ImageDraw.Draw(im).ellipse((x - 33, y - 33, x + 33, y + 33), fill=(24, 20, 16, 255), outline=MODS[k][2] + (255,), width=3)
         im.alpha_composite(art.icon(MODS[k][1]).resize((48, 48), art.Image.NEAREST), (int(x - 24), int(y - 24)))
         words = art.wrap(MODS[k][0], 14)
-        up = y < c - 250
+        up = y < c - 400
         for i, w in enumerate(words):
             tx = min(max(x, 12 + art.text_w(w) / 2), S - 12 - art.text_w(w) / 2)
             art.text_c(im, int(tx), int(y - 38 - 11 * (len(words) - i) if up else y + 40 + 11 * i), w, art.CREAM, 1)
@@ -150,6 +160,6 @@ _q.append(Q("web.quiet", "check", "Mods without a tech tree", [
     "&6Handy&r: JEI, Jade, Mouse Tweaks, Klee Slabs, Sorted, Better Days",
     "&6Looks&r: Iris, Particular, Subtle Effects, Rustling Leaves, Item Physic, Diorama"],
     (), 0.95, _y, sh="gear", size=1.25, xp=0, icon="minecraft:map", opt=True))
-_im.append((wheel(), WIDTH + 1.5, -1, 20))
+_im.append((wheel(), WIDTH + 1.5, -1, 27))
 chapter("web", "&bMod Map", "create:display_link", "guide", "Every mod's path, and how they link", _q,
         accent=(120, 200, 220), icons=["create:precision_mechanism", "irons_spellbooks:blank_rune"], extra_images=_im, links=_l)

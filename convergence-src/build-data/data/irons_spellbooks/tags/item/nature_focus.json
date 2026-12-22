@@ -20,6 +20,10 @@
     {
       "id": "undead_revamp2:acidsack",
       "required": false
+    },
+    {
+      "id": "naturalist:scorpion_poison_gland",
+      "required": false
     }
   ]
 }

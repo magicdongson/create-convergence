@@ -1193,30 +1193,192 @@
 	quest.7DFB5AA51BBB834B.quest_desc: ["A pie from the End's caves."]
 	quest.0B09D30D74167BCA.title: "End Villages"
 	quest.0B09D30D74167BCA.quest_desc: ["Small villages and libraries dot the islands. Their chests hold upgrade templates."]
+	chapter.3222C28F26BD6097.title: "&bThe Upfall"
+	chapter.3222C28F26BD6097.chapter_subtitle: ["Where the sky falls upward"]
+	quest.6C94015CA18F6178.title: "Skyward Key"
+	quest.6C94015CA18F6178.quest_desc: ["The way up: an elytra, a Nether Star, feathers and a block of &bLevitite&r, the crystal that lifts your airships.", "{image:convergence:textures/quests/rc_upfall_skyward_key.png width:194 height:107 align:center}", ""]
+	quest.21D893A7F541CEC7.title: "Halo Frame"
+	quest.21D893A7F541CEC7.quest_desc: ["Built around an &5Aeternium Ingot&r. One craft gives eight.", "{image:convergence:textures/quests/rc_upfall_halo_frame.png width:194 height:107 align:center}", ""]
+	quest.4A97EDF9FD5E73B3.title: "Fall Upward"
+	quest.4A97EDF9FD5E73B3.quest_desc: ["Build the portal in the Overworld &6above Y 200&r and light it with the Skyward Key. Fly the frames up by airship.", "{image:convergence:textures/quests/st_upfall.png width:194 height:91 align:center}", ""]
+	quest.5DD30C7EC4A30F63.title: "Updraft Compass"
+	quest.5DD30C7EC4A30F63.quest_desc: ["Points to the nearest updraft: a column of mist that carries you up."]
+	quest.37AF024E8EEAB77A.title: "Nimbus Flask"
+	quest.37AF024E8EEAB77A.quest_desc: ["Makes a small cloud under your feet. It has saved many falls."]
+	quest.39343190EC97FCAD.title: "Cloudberry"
+	quest.39343190EC97FCAD.quest_desc: ["Grows on the islands. Farmer's Delight counts it as a berry.", "", "&6Where to get it&r: Break cloud fern, cloudberry crop. Found in cloud hamlet home chests, drifting ruins chests."]
+	quest.0BE5E8C704B3891E.title: "Cloudberry Tart"
+	quest.0BE5E8C704B3891E.quest_desc: ["Cloudberries, sugar, egg and wheat."]
+	quest.76D5D441C7B06530.title: "Cooked Skygrazer Meat"
+	quest.76D5D441C7B06530.quest_desc: ["Works in any recipe that takes beef."]
+	quest.1B01EAEF624D01D4.title: "Cloud Hamlets"
+	quest.1B01EAEF624D01D4.quest_desc: ["The Loftkin live here and will barter. They may sell a Nimbusite template."]
+	quest.16DF6D2CA092380A.title: "Nimbusite Ingot"
+	quest.16DF6D2CA092380A.quest_desc: ["Needs a &6netherite pickaxe&r. Crushing Wheels give more.", "{image:convergence:textures/quests/rc_convergence_crushing_upfall_nimbusite_ore.png width:194 height:150 align:center}", ""]
+	quest.4CB1BD4414C8D9A9.title: "Nimbusite Upgrade Smithing Template"
+	quest.4CB1BD4414C8D9A9.quest_desc: ["Found in Drifting Ruins and Pearl Aeries, or bought from a Loftkin.", "", "&6Where to get it&r: Found in drifting ruins chests, inverted observatory chests, pearl aerie armory chests, pearl aerie keep chests and more."]
+	quest.0D859B6324899D20.title: "Nimbusite Armor"
+	quest.0D859B6324899D20.quest_desc: ["The first tier above netherite."]
+	quest.7D580D9F77E9060E.title: "Kairite Gear"
+	quest.7D580D9F77E9060E.quest_desc: ["Mine Kairite in the Rustworks &6as it flares&r. Crushing it gives dust, and nine dust make a gear."]
+	quest.3E6A9E9172576F43.title: "Veil Mask"
+	quest.3E6A9E9172576F43.quest_desc: ["Lets you breathe in Veil Gas. The blueprint is in Stalled Engines."]
+	quest.4D6934AC886FE694.title: "Phase Watch"
+	quest.4D6934AC886FE694.quest_desc: ["Tells the Chronospire's time. Its blueprint is in Stalled Engines too."]
+	quest.356F190E99EC4793.title: "Rewinding Hourglass"
+	quest.356F190E99EC4793.quest_desc: ["Solve the Chronospire's puzzles and open its vault.", "", "&6Where to get it&r: Found in chronospire vault chests."]
+	quest.474EC0C8140D13AB.title: "Levitite Shard"
+	quest.474EC0C8140D13AB.quest_desc: ["Only in the rare Gilded Ridge, and only with a &6Nimbusite pickaxe&r. Not the same as the airship crystal, but a mixer can turn one into the other.", "{image:convergence:textures/quests/rc_convergence_mixing_levitite_from_sky_shard.png width:194 height:104 align:center}", ""]
+	quest.3FB1E7E12812F617.title: "Levitite Ingot"
+	quest.3FB1E7E12812F617.quest_desc: ["Shards and Nimbusite. A superheated mixer needs fewer of both.", "{image:convergence:textures/quests/rc_convergence_mixing_sky_levitite.png width:194 height:104 align:center}", ""]
+	quest.4AD499317B6BE8A6.title: "Sky Levitite Armor"
+	quest.4AD499317B6BE8A6.quest_desc: ["The strongest set up here. Templates hang in Inverted Observatories."]
+	quest.189B671495A0535D.title: "Quantum Pedestal"
+	quest.189B671495A0535D.quest_desc: ["Gives Sky Levitite gear new powers. The blueprint is in Shifting Vaults."]
+	quest.040CCA2FAA810C63.title: "Gravity Sceptre"
+	quest.040CCA2FAA810C63.quest_desc: ["Walk on the ceiling. Kept in a Pearl Aerie.", "", "&6Where to get it&r: Found in pearl aerie keep chests."]
+	quest.2D5EBDE9E96DCA76.title: "Fold Shard"
+	quest.2D5EBDE9E96DCA76.quest_desc: ["In the chests of the cubes that float around a Tilted Reliquary.", "", "&6Where to get it&r: Found in tilted reliquary satellite chests. Dropped by Fold Warden."]
+	quest.5AB81E181C9CC905.title: "Fold Warden"
+	quest.5AB81E181C9CC905.quest_desc: ["Set the four shards in their sockets, then hold your nerve. It drops the &dFold Anchor&r."]
+	quest.1BEF3037AEB78C7C.title: "Fold Heart"
+	quest.1BEF3037AEB78C7C.quest_desc: ["The still-turning core of the Warden.", "", "&6Where to get it&r: Dropped by Fold Warden."]
+	quest.666C0303D396804D.title: "Lumen Shard"
+	quest.666C0303D396804D.quest_desc: ["From crystal clusters. The Imbuement Chamber turns one into a &dSource Gem&r.", "{image:convergence:textures/quests/rc_convergence_imbuement_source_gem_from_lumen_shard.png width:194 height:93 align:center}", "", "", "&6Where to get it&r: Break azure cluster, rose cluster, verdant cluster. Found in crystal grotto chests, pearl aerie tower chests."]
+	chapter.39F74A6722100F13.title: "&aEnchantment Industry"
+	chapter.39F74A6722100F13.chapter_subtitle: ["Liquid experience and enchanting Blazes"]
+	quest.7509A2F22FD0AEF6.title: "Mechanical Grindstone"
+	quest.7509A2F22FD0AEF6.quest_desc: ["Grinds experience nuggets into a liquid, and does all a grindstone and sandpaper do."]
+	quest.6C07BE56EB389472.title: "Experience Bucket"
+	quest.6C07BE56EB389472.quest_desc: ["Your crushers already make experience nuggets. Grind them and pipe the liquid.", "{image:convergence:textures/quests/st_xp.png width:194 height:91 align:center}", ""]
+	quest.24AAE4E25D80EF46.title: "Experience Hatch"
+	quest.24AAE4E25D80EF46.quest_desc: ["Puts your own experience into a tank, and gives it back."]
+	quest.255CE96B20A2F76F.title: "Experience Lantern"
+	quest.255CE96B20A2F76F.quest_desc: ["Soaks up experience orbs, and yours too if you stand close. Works on moving machines."]
+	quest.3EDFE80013F43BC8.title: "Enchanting Template"
+	quest.3EDFE80013F43BC8.quest_desc: ["Pressed from a block of experience. Enchant it once, then use it on gear."]
+	quest.6EB4B89B1C5D4D32.title: "Blaze Upgrade Smithing Template"
+	quest.6EB4B89B1C5D4D32.quest_subtitle: "Create: Dragons Plus"
+	quest.6EB4B89B1C5D4D32.quest_desc: ["Turns a Blaze Burner into something cleverer. Make the first in Mechanical Crafters, then copy it by hand.", "{image:convergence:textures/quests/rc_convergence_mechanical_crafting_blaze_upgrade.png width:194 height:107 align:center}", ""]
+	quest.26A47D27F61A7C9B.title: "Blaze Enchanter"
+	quest.26A47D27F61A7C9B.quest_desc: ["A Blaze that enchants for you. Feed it liquid experience."]
+	quest.3FB7E8C032DFC950.title: "Blaze Forger"
+	quest.3FB7E8C032DFC950.quest_desc: ["An anvil with no repair cost, built on Iron's &dArcane Anvil&r."]
+	quest.09074E38E5E820B5.title: "Printer"
+	quest.09074E38E5E820B5.quest_desc: ["Copies books, enchanted books, name tags and train schedules. It works on Iron's &dInscription Table&r.", "{image:convergence:textures/quests/rc_create_enchantment_industry_crafting_printer.png width:194 height:146 align:center}", ""]
+	quest.141C00CF2B54393F.title: "Experience Cake"
+	quest.141C00CF2B54393F.quest_desc: ["Feed it to a Blaze Forger to go past the usual enchantment limits. &cPut a Lightning Rod nearby."]
+	chapter.109B4934A562F49C.title: "&dThe Enchanted Kitchen"
+	chapter.109B4934A562F49C.chapter_subtitle: ["Magic mods meet Farmer's Delight"]
+	quest.36F6603B97BE7921.title: "Two Kinds of Magic Food"
+	quest.36F6603B97BE7921.quest_desc: ["To the right, &dArs Nouveau&r: pods, bark and Wilden meat. Below, &5Iron's Spells&r: an arcane pot that unlocks dishes with scrolls.", "{image:convergence:textures/quests/st_mcook.png width:194 height:91 align:center}", ""]
+	quest.2A9A4010BB04FDB0.title: "Flourishing Bark"
+	quest.2A9A4010BB04FDB0.quest_desc: ["Cut green archwood on a board with an &6axe&r. Each colour gives its own bark."]
+	quest.08B82FC75421562E.title: "Activated Mendosteen Jam"
+	quest.08B82FC75421562E.quest_desc: ["Bark brings out the best in a pod.", "", "&6Where to get it&r: &eMendosteen Pods&r grow on green archwood trees."]
+	quest.2FF0C2A4B4108E15.title: "Mendosteen Jelly"
+	quest.2FF0C2A4B4108E15.quest_desc: ["Place it to bounce anyone who falls on it."]
+	quest.77255F96ED54DBFD.title: "Arch Soup"
+	quest.77255F96ED54DBFD.quest_desc: ["Four barks in one bowl."]
+	quest.794FDFDC66158AE0.title: "Wilden Meat"
+	quest.794FDFDC66158AE0.quest_desc: ["Kill a &6Wilden Hunter&r with a knife in hand.", "", "&6Where to get it&r: Dropped by Wilden Hunter."]
+	quest.396B1A73ACE03064.title: "Wilden Stew"
+	quest.396B1A73ACE03064.quest_desc: ["More mana, faster mana and stronger spells. Millstones grind twice as much horn powder.", "{image:convergence:textures/quests/rc_convergence_milling_wilden_horn.png width:194 height:93 align:center}", ""]
+	quest.20E86DF0EF85E2FA.title: "Chimera Meat"
+	quest.20E86DF0EF85E2FA.quest_desc: ["Kill the &cWilden Chimera&r with a knife. Use an axe for its horn.", "", "&6Where to get it&r: Dropped by Wilden Chimera."]
+	quest.7BD491416DAC9CDE.title: "Honey Glazed Chimera"
+	quest.7BD491416DAC9CDE.quest_desc: ["A feast for a whole party of mages."]
+	quest.24AB97A1B0F28634.title: "Enchanters Knife"
+	quest.24AB97A1B0F28634.quest_desc: ["Casts a spell with every hit. Set the spell at the Scribe's Table."]
+	quest.04DF742E3F63B2E7.title: "Alchemist Pot"
+	quest.04DF742E3F63B2E7.quest_desc: ["Arcane ingots and hogskin around a Cooking Pot. Its mist draws in &dFoodgeists&r."]
+	quest.7576992BB1628D68.title: "Foodgeist Seasoning"
+	quest.7576992BB1628D68.quest_desc: ["A gift from a Foodgeist you have fed."]
+	quest.17852BFB6157C06F.title: "Foodgeist Cheese"
+	quest.17852BFB6157C06F.quest_desc: ["Seasoning and milk."]
+	quest.507D2278558F57A2.title: "Mithril Cheese"
+	quest.507D2278558F57A2.quest_desc: ["Cheese wrapped in mithril. It makes the best knives."]
+	quest.7E02012D1C9B6BA5.title: "Decrepit Scrap"
+	quest.7E02012D1C9B6BA5.quest_desc: ["Dropped by Citadel Keepers."]
+	quest.654FB883C233E77D.title: "Mithril Knife"
+	quest.654FB883C233E77D.quest_desc: ["Four elemental knives start from this one."]
+	quest.71491F45F1EEE074.title: "Dragon Pizza"
+	quest.71491F45F1EEE074.quest_desc: ["Dragon breath, cheese and dough, served on dragonskin."]
+	quest.562EFE4E5BB96476.title: "Glutton Rune"
+	quest.562EFE4E5BB96476.quest_desc: ["Eight seasonings around a blank rune."]
+	quest.4FD5AC5802260157.title: "Foodgeist Ring"
+	quest.4FD5AC5802260157.quest_desc: ["Eat twice as fast, and good food gives more mana."]
+	quest.65EEFA30267D138B.title: "Upgrade Orb Gluttony"
+	quest.65EEFA30267D138B.quest_desc: ["Gluttony is its own school of magic."]
+	quest.6DAF9B750BFD2209.title: "Amethyst Beetroot"
+	quest.6DAF9B750BFD2209.quest_desc: ["Use a Deployer to put an Amethyst Shard on beetroot seeds, then plant them on amethyst or calcite.", "{image:convergence:textures/quests/rc_convergence_deploying_amethyst_beetroot_seeds.png width:194 height:104 align:center}", "", "", "&6Where to get it&r: Seeds also drop now and then from grass cut with a &eHarvest Sickle&r."]
+	quest.33DBBA16E9FD9C07.title: "Amethyst Burger"
+	quest.33DBBA16E9FD9C07.quest_desc: ["The butter in it only cooks with a &eHoly&r spell scroll in the pot."]
+	quest.27F83B2F034BDE85.title: "Icy Egg"
+	quest.27F83B2F034BDE85.quest_desc: ["From Ice Spiders and Strays.", "", "&6Where to get it&r: Ice Spiders always drop one, Strays sometimes. It can be planted."]
+	chapter.364C58EA39FF9C68.title: "&2Naturalist"
+	chapter.364C58EA39FF9C68.chapter_subtitle: ["47 animals: what they give, and what it is for"]
+	quest.00344EA054EB0B15.title: "Wild Neighbours"
+	quest.00344EA054EB0B15.quest_desc: ["Deer in the woods, lions on the savanna, whales at sea. Most leave you alone. Bears, tigers and hippos may not.", "{image:convergence:textures/quests/st_animals.png width:194 height:91 align:center}", ""]
+	quest.332DD8E97C8D5F74.title: "Capture Net"
+	quest.332DD8E97C8D5F74.quest_desc: ["Catches butterflies, birds and other small things."]
+	quest.249F909A67E244EA.title: "Butterfly"
+	quest.249F909A67E244EA.quest_desc: ["Caught with a net.", "", "&6Where to get it&r: Use a &eCapture Net&r on one."]
+	quest.621DF2FD4A0254D5.title: "Glow Goop"
+	quest.621DF2FD4A0254D5.quest_desc: ["From fireflies or baked glow berries. Mix with ink for glow ink.", "{image:convergence:textures/quests/rc_convergence_mixing_glow_ink.png width:194 height:104 align:center}", ""]
+	quest.7F05BD38FEE2FA1A.title: "Hide"
+	quest.7F05BD38FEE2FA1A.quest_desc: ["Wash it with a fan for leather.", "{image:convergence:textures/quests/rc_convergence_splashing_hide.png width:194 height:93 align:center}", "", "", "&6Where to get it&r: Dropped by Boar, Elephant, Komodo Dragon, Rhino."]
+	quest.587B51FBF16B2A68.title: "Knapsack"
+	quest.587B51FBF16B2A68.quest_desc: ["Three hides sewn together. It carries a small animal, so you can bring one home."]
+	quest.2F73BD20B90BF920.title: "Fur"
+	quest.2F73BD20B90BF920.quest_desc: ["Bears, lions and mammoths. Four pieces of &bSnow Gear&r can be made from it, no wool needed.", "{image:convergence:textures/quests/rc_convergence_snow_chestplate_from_fur.png width:194 height:107 align:center}", "", "", "&6Where to get it&r: Dropped by Bear, Black Bear, Capybara, Lion and more."]
+	quest.2E7F766B7E749071.title: "Antler"
+	quest.2E7F766B7E749071.quest_desc: ["Shed by deer. A Millstone turns it into bone meal.", "{image:convergence:textures/quests/rc_convergence_milling_antler.png width:194 height:111 align:center}", "", "", "&6Where to get it&r: Dropped by Deer."]
+	quest.2211B994CD731CF3.title: "Cooked Venison"
+	quest.2211B994CD731CF3.quest_desc: ["Any recipe that takes beef takes venison too."]
+	quest.5EB1B134F8537223.title: "Hunter's Stew"
+	quest.5EB1B134F8537223.quest_subtitle: "Farmer's Delight"
+	quest.5EB1B134F8537223.quest_desc: ["Make a beef stew. Venison, bushmeat or mammoth will do."]
+	quest.7D76F9839F8DC6D9.title: "Cooked Mammoth Meat"
+	quest.7D76F9839F8DC6D9.quest_desc: ["A mammoth feeds a village. Cold places only."]
+	quest.6911C06ED23EE8C5.title: "Fat"
+	quest.6911C06ED23EE8C5.quest_desc: ["From boars, mammoths and whales. Heat it with string to make candles.", "{image:convergence:textures/quests/rc_convergence_mixing_fat_candle.png width:194 height:104 align:center}", "", "", "&6Where to get it&r: Dropped by Boar, Mammoth, Whale."]
+	quest.138F61743D2BBEB0.title: "Scorpion Poison Gland"
+	quest.138F61743D2BBEB0.quest_desc: ["A scorpion's sting. It works as a focus for Iron's &2Nature Rune&r.", "", "&6Where to get it&r: Dropped by Desert Scorpion, Jungle Scorpion."]
+	quest.1399FC52C5FF475A.title: "Tooth"
+	quest.1399FC52C5FF475A.quest_desc: ["From big cats, sharks and alligators.", "", "&6Where to get it&r: Dropped by Alligator, Great White Shark, Lion, Snake and more."]
+	quest.40A2C2DE8D85BC00.title: "Whistle"
+	quest.40A2C2DE8D85BC00.quest_desc: ["Tells a tamed animal to follow you or to wander."]
 	chapter.2A2AC211BE09032B.title: "&bMod Map"
 	chapter.2A2AC211BE09032B.chapter_subtitle: ["Every mod's path, and how they link"]
 	quest.4B7D184FD3EE6EA3.title: "Create"
-	quest.4B7D184FD3EE6EA3.quest_desc: ["The spine of the pack. Every other mod's machines, gear or materials pass through it, and it ends in the Creative Blaze Cake.", "", "&6Progression&r: Andesite Alloy > Mechanical Press > Brass Ingot > Precision Mechanism > Mechanical Crafter > Creative Blaze Cake", "{@pagebreak}", "&6Shares recipes with&r", "&eIron's Spells&r: 287, such as Cursed Eye", "&eThaumaturge&r: 154, such as Experience Nugget", "&eCreate Add-ons&r: 110, such as Shear Pin", "&eAeronautics&r: 74, such as Levitite Blend", "&eCreate: Thaumaturgy&r: 67, such as Arcane Assembler", "&eCrafts \\& Additions&r: 62, such as Mech Eye", "&eCataclysm&r: 46, such as Abyss Eye", "&eFramedBlocks&r: 44, such as Framed Centered Slab", "&eSubterrous&r: 43, such as Mech Eye", "&eCreate: Wizardry&r: 42, such as Electrum Ingot", "&eWeather \\& Seasons&r: 35, such as Anchor Winch", "&eFarmer's Delight family&r: 33, such as Chorus Flower Pie", "&eArchie's Fossils&r: 32, such as Abyss Eye", "&eIron's Artifice&r: 15, such as Bullet", "&eArs Nouveau&r: 14, such as Starbuncle Wheel", "&eSurvival Overhaul&r: 13, such as Cold String", "&eBetterEnd&r: 9, such as Void Eye", "&eNature's Spirit&r: 8, such as Experience Nugget", "&eSlice \\& Dice, Farming&r: 6, such as Fishing Net", "&eUndead Revamped&r: 6, such as Bone", "&eBetterNether&r: 3, such as Flame Eye", "&eBrass Terminal&r: 3, such as Crafting Terminal", "&eWan's Ancient Beasts&r: 2, such as Bone Meal", "&eBackpacked&r: 1, such as Backpack"]
+	quest.4B7D184FD3EE6EA3.quest_desc: ["The spine of the pack. Every other mod's machines, gear or materials pass through it, and it ends in the Creative Blaze Cake.", "", "&6Progression&r: Andesite Alloy > Mechanical Press > Brass Ingot > Precision Mechanism > Mechanical Crafter > Creative Blaze Cake", "{@pagebreak}", "&6Shares recipes with&r", "&eIron's Spells&r: 295, such as Cursed Eye", "&eThaumaturge&r: 154, such as Experience Nugget", "&eCreate Add-ons&r: 116, such as Shear Pin", "&eAeronautics&r: 75, such as Levitite Blend", "&eCreate: Thaumaturgy&r: 67, such as Arcane Assembler", "&eCrafts \\& Additions&r: 62, such as Mech Eye", "&eCataclysm&r: 46, such as Abyss Eye", "&eFramedBlocks&r: 44, such as Framed Centered Slab", "&eSubterrous&r: 43, such as Mech Eye", "&eCreate: Wizardry&r: 42, such as Electrum Ingot", "&eWeather \\& Seasons&r: 35, such as Anchor Winch", "&eFarmer's Delight family&r: 33, such as Chorus Flower Pie", "&eArchie's Fossils&r: 32, such as Abyss Eye", "&eFarmer's Spell&r: 17, such as Amethyst Beetroot Seeds", "&eArs Nouveau&r: 16, such as Starbuncle Wheel", "&eEnchantment Ind.&r: 16, such as Printer", "&eIron's Artifice&r: 15, such as Bullet", "&eSurvival Overhaul&r: 13, such as Cold String", "&eThe Upfall&r: 12, such as Experience Nugget", "&eBetterEnd&r: 9, such as Void Eye", "&eNature's Spirit&r: 8, such as Experience Nugget", "&eSlice \\& Dice, Farming&r: 6, such as Fishing Net", "&eNaturalist&r: 6, such as Bone Meal", "&eUndead Revamped&r: 6, such as Bone", "&eBetterNether&r: 3, such as Flame Eye", "&eBrass Terminal&r: 3, such as Crafting Terminal", "&eArs Flavors \\& Delight&r: 2, such as Wilden Horn Powder", "&eWan's Ancient Beasts&r: 2, such as Bone Meal", "&eBackpacked&r: 1, such as Backpack"]
 	quest.7F30D47B98C38CAD.title: "Crafts \\& Additions"
 	quest.7F30D47B98C38CAD.quest_desc: ["Electricity. Electrum is made from Iron's mithril, and the Mechanical Eye needs its parts.", "", "&6Progression&r: Rolling Mill > Capacitor > Alternator > Electric Motor > Tesla Coil", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 62, such as Mech Eye", "&eSubterrous&r: 4, such as Mech Eye", "&eCataclysm&r: 1, such as Mech Eye", "&eCreate: Wizardry&r: 1, such as Electrum Ingot", "&eIron's Spells&r: 1, such as Tesla Coil"]
 	quest.3A0251142792961A.title: "Subterrous"
 	quest.3A0251142792961A.quest_desc: ["Wolfram from deep underground. Precision Mechanisms, alternators and fossil armor all need it.", "", "&6Progression&r: Raw Wolfram > Wolfram > Wolfram Rod > Wolfram Tools", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 43, such as Mech Eye", "&eArchie's Fossils&r: 24, such as Chorusoatl Boots", "&eCrafts \\& Additions&r: 4, such as Mech Eye", "&eCataclysm&r: 1, such as Mech Eye"]
 	quest.6D87FCCA0D8A0F7A.title: "Aeronautics"
-	quest.6D87FCCA0D8A0F7A.quest_desc: ["Airships and vehicles. Gyroscopes take Arcane Essence, Levitite takes amber, and Levitite makes the Void Eye.", "", "&6Progression&r: Physics Assembler > Gyroscopic Mechanism > Propeller Bearing > Levitite > White Envelope > Mounted Potato Cannon", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 74, such as Levitite Blend", "&eBetterEnd&r: 1, such as Void Eye", "&eCataclysm&r: 1, such as Void Eye", "&eCreate Add-ons&r: 1, such as Levitite Fragile Fluid Tank", "&eArchie's Fossils&r: 1, such as Void Eye", "&eIron's Spells&r: 1, such as Andesite Alloy"]
+	quest.6D87FCCA0D8A0F7A.quest_desc: ["Airships and vehicles. Gyroscopes take Arcane Essence, Levitite takes amber, and Levitite makes the Void Eye.", "", "&6Progression&r: Physics Assembler > Gyroscopic Mechanism > Propeller Bearing > Levitite > White Envelope > Mounted Potato Cannon", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 75, such as Levitite Blend", "&eThe Upfall&r: 2, such as Levitite", "&eBetterEnd&r: 1, such as Void Eye", "&eCataclysm&r: 1, such as Void Eye", "&eCreate Add-ons&r: 1, such as Levitite Fragile Fluid Tank", "&eArchie's Fossils&r: 1, such as Void Eye", "&eIron's Spells&r: 1, such as Andesite Alloy"]
 	quest.20FE7E2D2D66656E.title: "Weather \\& Seasons"
 	quest.20FE7E2D2D66656E.quest_desc: ["Create: Atmospherics and Serene Seasons. Weather moves ships, and seasons change crops and body temperature.", "", "&6Progression&r: Seasons \\& survival > Create Atmospherics > Anemometer > Greenhouse Radiator > Anchor Winch", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 35, such as Anchor Winch"]
 	quest.045C6EA9D24F04B0.title: "Create Add-ons"
-	quest.045C6EA9D24F04B0.quest_desc: ["Create: Connected and Create: Dragons Plus. More parts, plus Bulk Freezing and Bulk Ending with fans.", "", "&6Progression&r: Fluid Hatch > Bulk freezing > Bulk ending > Create: Connected > Brass Gearbox", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 110, such as Shear Pin", "&eCataclysm&r: 2, such as Void Stone", "&eAeronautics&r: 1, such as Levitite Fragile Fluid Tank", "&eIron's Spells&r: 1, such as Frozen Bone", "&eSurvival Overhaul&r: 1, such as Cold String"]
+	quest.045C6EA9D24F04B0.quest_desc: ["Create: Connected and Create: Dragons Plus. More parts, plus Bulk Freezing and Bulk Ending with fans.", "", "&6Progression&r: Fluid Hatch > Bulk freezing > Bulk ending > Create: Connected > Brass Gearbox", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 116, such as Shear Pin", "&eEnchantment Ind.&r: 5, such as Blaze Forger", "&eCataclysm&r: 2, such as Void Stone", "&eIron's Spells&r: 2, such as Frozen Bone", "&eAeronautics&r: 1, such as Levitite Fragile Fluid Tank", "&eSurvival Overhaul&r: 1, such as Cold String"]
+	quest.31D51332BFFCE07C.title: "Enchantment Ind."
+	quest.31D51332BFFCE07C.quest_desc: ["Create: Enchantment Industry. Liquid experience and Blazes that enchant; its forger and printer are built on Iron's tables.", "", "&6Progression&r: Mechanical Grindstone > Experience Bucket > Enchanting Template > Blaze Enchanter > Blaze Forger > Experience Cake", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 16, such as Printer", "&eCreate Add-ons&r: 5, such as Blaze Forger", "&eArs Nouveau&r: 2, such as Experience", "&eIron's Spells&r: 2, such as Printer", "&eFarmer's Delight family&r: 1, such as Experience Cake Slice"]
 	quest.7A7DA53260DD3D86.title: "Brass Terminal"
 	quest.7A7DA53260DD3D86.quest_desc: ["One screen for every vault and chest. Built from brass sheets and Precision Mechanisms.", "", "&6Progression&r: Item Vault > Storage Link > Storage Terminal > Crafting Terminal", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 3, such as Crafting Terminal"]
 	quest.5242B0525EC2D026.title: "Iron's Spells"
-	quest.5242B0525EC2D026.quest_desc: ["The main magic mod. Its runes, essence and mithril feed Create machines and boss eyes, and boss trophies make its school orbs.", "", "&6Progression&r: Arcane Essence > First Spell Book > Mithril Ingot > Upgrade Orb > School orbs > Defeat the Dead King", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 287, such as Cursed Eye", "&eCreate: Wizardry&r: 35, such as Arcane Block", "&eCataclysm&r: 23, such as Cursed Eye", "&eArs Nouveau&r: 10, such as Mana Infusion", "&eArchie's Fossils&r: 5, such as Cursed Eye", "&eThaumaturge&r: 2, such as Arcane Essence", "&eBetterNether&r: 1, such as Flame Eye", "&eCreate Add-ons&r: 1, such as Frozen Bone", "&eCrafts \\& Additions&r: 1, such as Tesla Coil", "&eAeronautics&r: 1, such as Andesite Alloy"]
+	quest.5242B0525EC2D026.quest_desc: ["The main magic mod. Its runes, essence and mithril feed Create machines and boss eyes, and boss trophies make its school orbs.", "", "&6Progression&r: Arcane Essence > First Spell Book > Mithril Ingot > Upgrade Orb > School orbs > Defeat the Dead King", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 295, such as Cursed Eye", "&eFarmer's Spell&r: 47, such as Amethyst Tequila", "&eCreate: Wizardry&r: 35, such as Arcane Block", "&eCataclysm&r: 23, such as Cursed Eye", "&eFarmer's Delight family&r: 13, such as Blood Tofu", "&eArs Nouveau&r: 10, such as Mana Infusion", "&eArchie's Fossils&r: 5, such as Cursed Eye", "&eCreate Add-ons&r: 2, such as Frozen Bone", "&eEnchantment Ind.&r: 2, such as Printer", "&eThaumaturge&r: 2, such as Arcane Essence", "&eBetterNether&r: 1, such as Flame Eye", "&eCrafts \\& Additions&r: 1, such as Tesla Coil", "&eAeronautics&r: 1, such as Andesite Alloy"]
 	quest.46533E83214C9AF6.title: "Create: Wizardry"
 	quest.46533E83214C9AF6.quest_desc: ["Mana as a fluid, and machines that cast spells. Its crushed mithril is the start of electrum.", "", "&6Progression&r: Arcane Casing > Arcane Pipe > Crushed Mithril > Arcane Sheet > Blaze Caster", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 42, such as Electrum Ingot", "&eIron's Spells&r: 35, such as Arcane Block", "&eCrafts \\& Additions&r: 1, such as Electrum Ingot"]
 	quest.6EE0436CE3D04AF7.title: "Iron's Artifice"
 	quest.6EE0436CE3D04AF7.quest_desc: ["Guns that work with magic. Powder is mixed and parts are pressed in Create.", "", "&6Progression&r: Blackpowder > Simple Mechanical Components > Flintlock > Mechanical Components > Clockwork Rifle", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 15, such as Bullet"]
 	quest.411C7419741DB683.title: "Ars Nouveau"
-	quest.411C7419741DB683.quest_desc: ["Build your own spells. Its tables need brass and Precision Mechanisms; Ars 'n Spells joins it to Iron's Spells.", "", "&6Progression&r: Source Gem > Novice Spell Book > Imbuement Chamber > Enchanting Apparatus > Archmage Spell Book > Glyph Press", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 14, such as Starbuncle Wheel", "&eIron's Spells&r: 10, such as Mana Infusion", "&eThaumaturge&r: 2, such as Source Gem"]
+	quest.411C7419741DB683.quest_desc: ["Build your own spells. Its tables need brass and Precision Mechanisms; Ars 'n Spells joins it to Iron's Spells.", "", "&6Progression&r: Source Gem > Novice Spell Book > Imbuement Chamber > Enchanting Apparatus > Archmage Spell Book > Glyph Press", "{@pagebreak}", "&6Shares recipes with&r", "&eArs Flavors \\& Delight&r: 60, such as Enchanters Knife", "&eFarmer's Delight family&r: 45, such as Enchanters Knife", "&eCreate&r: 16, such as Starbuncle Wheel", "&eIron's Spells&r: 10, such as Mana Infusion", "&eEnchantment Ind.&r: 2, such as Experience", "&eThaumaturge&r: 2, such as Source Gem", "&eThe Upfall&r: 1, such as Source Gem"]
+	quest.55775D4A3122D8A4.title: "Ars Flavors \\& Delight"
+	quest.55775D4A3122D8A4.quest_desc: ["Ars Nouveau's pods, bark and beasts, cooked in Farmer's Delight pots. Meals that boost mana and spells.", "", "&6Progression&r: Flourishing Bark > Activated Mendosteen Jam > Wilden Meat > Wilden Stew > Chimera Meat > Honey Glazed Chimera", "{@pagebreak}", "&6Shares recipes with&r", "&eArs Nouveau&r: 60, such as Enchanters Knife", "&eFarmer's Delight family&r: 56, such as Enchanters Knife", "&eCreate&r: 2, such as Wilden Horn Powder"]
+	quest.263BD099DD0FB10A.title: "Farmer's Spell"
+	quest.263BD099DD0FB10A.quest_desc: ["Iron's Spells in the kitchen: an arcane pot, helpful Foodgeists, mithril knives and a school of Gluttony.", "", "&6Progression&r: Alchemist Pot > Foodgeist Seasoning > Foodgeist Cheese > Mithril Cheese > Mithril Knife > Upgrade Orb Gluttony", "{@pagebreak}", "&6Shares recipes with&r", "&eIron's Spells&r: 47, such as Amethyst Tequila", "&eFarmer's Delight family&r: 24, such as Blood Tofu", "&eCreate&r: 17, such as Amethyst Beetroot Seeds"]
 	quest.1E1DC5EC59E96B96.title: "Thaumaturge"
 	quest.1E1DC5EC59E96B96.quest_desc: ["Research and aspects. Its ores crush in Create, and its crucible turns one mod's magic into another's.", "", "&6Progression&r: Thaumonomicon > Research Table > Crucible > Ingot Thaumium > Infusion Matrix > Golem Builder", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 154, such as Experience Nugget", "&eCreate: Thaumaturgy&r: 131, such as Arcane Assembler", "&eArs Nouveau&r: 2, such as Source Gem", "&eIron's Spells&r: 2, such as Arcane Essence"]
 	quest.60EF444852B529AC.title: "Create: Thaumaturgy"
@@ -1230,19 +1392,23 @@
 	quest.4691EE37590E775D.title: "BetterNether"
 	quest.4691EE37590E775D.quest_desc: ["New Nether biomes, metal and gems. Its rubies go into the Flame Eye, and its ores crush in Create.", "", "&6Progression&r: Cincinnasite > Cincinnasite Ingot > Nether Ruby > Ruby Armor > Flaming Template > Flaming Ruby Armor", "{@pagebreak}", "&6Shares recipes with&r", "&eFarmer's Delight family&r: 51, such as Anchor Tree Stripped Bark", "&eCreate&r: 3, such as Flame Eye", "&eCataclysm&r: 1, such as Flame Eye", "&eArchie's Fossils&r: 1, such as Flame Eye", "&eIron's Spells&r: 1, such as Flame Eye"]
 	quest.0D3F34BB95F78017.title: "BetterEnd"
-	quest.0D3F34BB95F78017.quest_desc: ["New End islands and three metals. Create mixes the alloys, Terminite makes the Void Eye and Aeternium the Creative Crate.", "", "&6Progression&r: Thallasium Raw > Terminite Ingot > Aeternium Ingot > Aeternium Armor > Crystalite Armor > Eternal Crystal", "{@pagebreak}", "&6Shares recipes with&r", "&eFarmer's Delight family&r: 76, such as Blue Dye", "&eCreate&r: 9, such as Void Eye", "&eAeronautics&r: 1, such as Void Eye", "&eCataclysm&r: 1, such as Void Eye", "&eArchie's Fossils&r: 1, such as Void Eye"]
+	quest.0D3F34BB95F78017.quest_desc: ["New End islands and three metals. Create mixes the alloys, Terminite makes the Void Eye and Aeternium the Creative Crate.", "", "&6Progression&r: Thallasium Raw > Terminite Ingot > Aeternium Ingot > Aeternium Armor > Crystalite Armor > Eternal Crystal", "{@pagebreak}", "&6Shares recipes with&r", "&eFarmer's Delight family&r: 76, such as Blue Dye", "&eCreate&r: 9, such as Void Eye", "&eAeronautics&r: 1, such as Void Eye", "&eCataclysm&r: 1, such as Void Eye", "&eArchie's Fossils&r: 1, such as Void Eye", "&eThe Upfall&r: 1, such as Halo Frame"]
+	quest.01BCF1B2CBA8857A.title: "The Upfall"
+	quest.01BCF1B2CBA8857A.quest_desc: ["A dimension above the clouds. Levitite and Aeternium open the way, and Create crushes and mixes its two metals.", "", "&6Progression&r: Skyward Key > Fall Upward > Nimbusite Ingot > Levitite Ingot > Sky Levitite Armor > Fold Warden", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 12, such as Experience Nugget", "&eAeronautics&r: 2, such as Levitite", "&eArs Nouveau&r: 1, such as Source Gem", "&eBetterEnd&r: 1, such as Halo Frame"]
 	quest.70FC4C881D622288.title: "Wan's Ancient Beasts"
 	quest.70FC4C881D622288.quest_desc: ["Wild bosses that roam the world. Their teeth and spikes crush in Create.", "", "&6Progression&r: Hang Glider > Toxlacanth > Crusher > Cooked Ancient Meat > Reinforced Shield", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 2, such as Bone Meal"]
 	quest.7BF462DA3CD6D140.title: "Survival Overhaul"
-	quest.7BF462DA3CD6D140.quest_desc: ["Thirst and temperature. Create purifies water and mixes juice, and cold string comes from Bulk Freezing.", "", "&6Progression&r: Canteen > Purified Water Bottle > Thermometer > Thermal Coat 1 > Heart Container", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 13, such as Cold String", "&eCreate Add-ons&r: 1, such as Cold String"]
+	quest.7BF462DA3CD6D140.quest_desc: ["Thirst and temperature. Create purifies water and mixes juice, and cold string comes from Bulk Freezing.", "", "&6Progression&r: Canteen > Purified Water Bottle > Thermometer > Thermal Coat 1 > Heart Container", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 13, such as Cold String", "&eNaturalist&r: 4, such as Snow Boots", "&eCreate Add-ons&r: 1, such as Cold String"]
+	quest.285606D3832E0377.title: "Naturalist"
+	quest.285606D3832E0377.quest_desc: ["47 animals. Their meat goes in any pot, fur makes snow gear, and Create washes hides and grinds antlers.", "", "&6Progression&r: Wild Neighbours > Capture Net > Antler > Cooked Venison > Fur > Scorpion Poison Gland", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 6, such as Bone Meal", "&eSurvival Overhaul&r: 4, such as Snow Boots"]
 	quest.372B78901294B8D5.title: "Nature's Spirit"
 	quest.372B78901294B8D5.quest_desc: ["New biomes and woods. Ores found in chert crush in Create like any other.", "", "&6Progression&r: Exploring > Coconut > Cattail > Chert > Blue Paper Lantern", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 8, such as Experience Nugget"]
 	quest.70572507C75A4A32.title: "Icy's Better Horses"
-	quest.70572507C75A4A32.quest_desc: ["Breeds, saddles and carts: early transport before you can fly.", "", "&6Progression&r: Better Horses > Hearthlight > Horse Cart Gear", "", "It shares no recipes with other mods."]
+	quest.70572507C75A4A32.quest_desc: ["Breeds, saddles and carts: early transport before you can fly. Cart wheels turn on a Create shaft.", "", "&6Progression&r: Better Horses > Hearthlight > Horse Cart Gear", "", "It shares no recipes with other mods."]
 	quest.4D7A94EA94BA6828.title: "Backpacked"
 	quest.4D7A94EA94BA6828.quest_desc: ["Bags with looks to unlock. The bag needs pressed iron sheets, and slot tokens turn up in dungeon chests.", "", "&6Progression&r: Backpack > Oak Backpack Shelf > Backpack Dock > Unlock Token > Challenges", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 1, such as Backpack"]
 	quest.3C57D3FE36A4479B.title: "Farmer's Delight family"
-	quest.3C57D3FE36A4479B.quest_desc: ["Cooking, from the first stove to meals made of boss meat. Central Kitchen lets Mechanical Arms load the pots.", "", "&6Progression&r: Iron Knife > Stove > Cooking Pot > Guardian Soup > Nether Bricks Stove > Ignitium Knife", "{@pagebreak}", "&6Shares recipes with&r", "&eBetterEnd&r: 76, such as Blue Dye", "&eBetterNether&r: 51, such as Anchor Tree Stripped Bark", "&eCataclysm&r: 45, such as Coral And Void", "&eCreate&r: 33, such as Chorus Flower Pie", "&eSlice \\& Dice, Farming&r: 3, such as Fishing Net"]
+	quest.3C57D3FE36A4479B.quest_desc: ["Cooking, from the first stove to meals made of boss meat. Central Kitchen lets Mechanical Arms load the pots.", "", "&6Progression&r: Iron Knife > Stove > Cooking Pot > Guardian Soup > Nether Bricks Stove > Ignitium Knife", "{@pagebreak}", "&6Shares recipes with&r", "&eBetterEnd&r: 76, such as Blue Dye", "&eArs Flavors \\& Delight&r: 56, such as Enchanters Knife", "&eBetterNether&r: 51, such as Anchor Tree Stripped Bark", "&eArs Nouveau&r: 45, such as Enchanters Knife", "&eCataclysm&r: 45, such as Coral And Void", "&eCreate&r: 33, such as Chorus Flower Pie", "&eFarmer's Spell&r: 24, such as Blood Tofu", "&eIron's Spells&r: 13, such as Blood Tofu", "&eSlice \\& Dice, Farming&r: 3, such as Fishing Net", "&eEnchantment Ind.&r: 1, such as Experience Cake Slice"]
 	quest.5A39BEF50B1FB451.title: "Slice \\& Dice, Farming"
 	quest.5A39BEF50B1FB451.quest_desc: ["Automatic slicing, watering, egg roosts and fishing nets, all driven by Create.", "", "&6Progression&r: Slicer > Sprinkler > Central Kitchen > Roost > Fishing Net", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 6, such as Fishing Net", "&eFarmer's Delight family&r: 3, such as Fishing Net"]
 	quest.0874C8872CF38315.title: "FramedBlocks"

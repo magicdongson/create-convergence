@@ -16,6 +16,11 @@ DRINKS = {
     "oceansdelight:guardian_soup": (4, 1.5), "oceansdelight:bowl_of_guardian_soup": (4, 1.5),
     "lendersdelight:red_coral_stew": (3, 1.0), "lendersdelight:maledictus_heart_stew": (2, 1.0), "ec_ad:coral_stew": (3, 1.0),
     "create:builders_tea": (6, 3.0),
+    "farmers_spell:goodberry_juice": (6, 3.0), "farmers_spell:pumpkin_juice": (6, 3.0), "farmers_spell:arcane_cocoa": (4, 2.0), "farmers_spell:butter_beer": (5, 2.0),
+    "farmers_spell:evasion_milk": (4, 2.0), "farmers_spell:holy_milkshake": (4, 2.0), "farmers_spell:ink_beer": (4, 1.5), "farmers_spell:amethyst_tequila": (3, 1.0),
+    "farmers_spell:catacombs_wine": (3, 1.0), "farmers_spell:ice_venom_wine": (4, 1.5), "farmers_spell:original_nectar": (5, 2.0), "farmers_spell:bowl_of_pumpkin_soup": (4, 1.5),
+    **{f"arsdelight:{b}_tea": (6, 3.0) for b in ("source_berry", "mendosteen", "bastion", "frostaya", "bombegrante")},
+    "arsdelight:arch_soup": (4, 1.5), "arsdelight:wilden_stew": (3, 1.0),
 }
 
 

@@ -25,6 +25,10 @@ HINTS = {
     "n.fern": "Grows wild. Break large flaxen ferns.",
     "n.hibiscus": "Grows wild.",
     "u.citrine": "Break citrine clusters underground.",
+    "ek.beet": "Seeds also drop now and then from grass cut with a &eHarvest Sickle&r.",
+    "ek.egg": "Ice Spiders always drop one, Strays sometimes. It can be planted.",
+    "an.fly": "Use a &eCapture Net&r on one.",
+    "ek.jam": "&eMendosteen Pods&r grow on green archwood trees.",
     "b.burner": "Craft an Empty Blaze Burner, then use it on a Blaze or a Blaze Spawner.",
     "th.ore": "Mine it underground. The quest needs the ore block, so use Silk Touch if it drops something else.",
 }
@@ -36,7 +40,7 @@ NEEDS = {
 }
 # needed quests in the same chapter whose line would run through other quests; the text above names them instead
 SAID = {("e.alt", "e.rod"), ("e.tesla", "e.spool"), ("tc.assembler", "th.workbench"), ("tc.ignis", "th.tube")}
-BASE = {"betternether:nether_reed_stem", "betternether:agave_leaf", "ars_nouveau:starbuncle_shards", "ars_nouveau:whirlisprig_shards", "ars_nouveau:drygmy_shard", "ars_nouveau:wixie_shards",
+BASE = {"ars_nouveau:frostaya_pod", "ars_nouveau:bombegranate_pod", "farmers_spell:amethyst_beetroot", "ars_nouveau:mendosteen_pod", "ars_nouveau:bastion_pod", "ars_nouveau:sourceberry_bush", "betternether:nether_reed_stem", "betternether:agave_leaf", "ars_nouveau:starbuncle_shards", "ars_nouveau:whirlisprig_shards", "ars_nouveau:drygmy_shard", "ars_nouveau:wixie_shards",
         "ars_nouveau:wilden_tribute", "ars_nouveau:bookwyrm_charm", "thaumaturge:arcane_workbench", "thaumaturge:golem_press",
         "thaumaturge:golem_builder", "thaumaturge:void_seed", "thaumaturge:rare_earth"}
 # their loot entries are side finds, or the quest text already covers them

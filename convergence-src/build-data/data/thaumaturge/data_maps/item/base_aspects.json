@@ -162,6 +162,614 @@
         }
       ]
     },
+    "upfall:raw_nimbusite": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "upfall"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 10
+        }
+      ]
+    },
+    "upfall:levitite_shard": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "upfall"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:volatus",
+          "amount": 10
+        }
+      ]
+    },
+    "upfall:kairite_dust": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "upfall"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:machina",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:potentia",
+          "amount": 5
+        }
+      ]
+    },
+    "upfall:lumen_shard": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "upfall"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 10
+        }
+      ]
+    },
+    "upfall:cloud_pearl": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "upfall"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        }
+      ]
+    },
+    "upfall:mist_gel": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "upfall"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 5
+        }
+      ]
+    },
+    "upfall:duskwing_plume": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "upfall"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:volatus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:tenebrae",
+          "amount": 5
+        }
+      ]
+    },
+    "upfall:cragmaw_fang": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "upfall"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 10
+        }
+      ]
+    },
+    "upfall:down_tuft": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "upfall"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 5
+        }
+      ]
+    },
+    "upfall:cloudberry": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "upfall"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 5
+        }
+      ]
+    },
+    "upfall:fold_shard": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "upfall"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 15
+        }
+      ]
+    },
+    "upfall:fold_heart": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "upfall"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:potentia",
+          "amount": 20
+        }
+      ]
+    },
+    "upfall:raw_skygrazer_meat": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "upfall"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 5
+        }
+      ]
+    },
+    "upfall:flicker_shard": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "upfall"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 10
+        }
+      ]
+    },
+    "arsdelight:wilden_meat": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "arsdelight"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 5
+        }
+      ]
+    },
+    "arsdelight:chimera_meat": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "arsdelight"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 10
+        }
+      ]
+    },
+    "arsdelight:chimera_horn": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "arsdelight"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 15
+        }
+      ]
+    },
+    "farmers_spell:foodgeist_seasoning": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "farmers_spell"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        }
+      ]
+    },
+    "farmers_spell:icy_egg": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "farmers_spell"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:gelum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        }
+      ]
+    },
+    "farmers_spell:amethyst_beetroot": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "farmers_spell"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        }
+      ]
+    },
+    "farmers_spell:goodberry": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "farmers_spell"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 5
+        }
+      ]
+    },
+    "farmers_spell:vex_ginger": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "farmers_spell"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 5
+        }
+      ]
+    },
+    "naturalist:hide": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "naturalist"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 5
+        }
+      ]
+    },
+    "naturalist:fur": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "naturalist"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        }
+      ]
+    },
+    "naturalist:fat": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "naturalist"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 5
+        }
+      ]
+    },
+    "naturalist:antler": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "naturalist"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 5
+        }
+      ]
+    },
+    "naturalist:tooth": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "naturalist"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 5
+        }
+      ]
+    },
+    "naturalist:venison": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "naturalist"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 5
+        }
+      ]
+    },
+    "naturalist:bushmeat": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "naturalist"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 5
+        }
+      ]
+    },
+    "naturalist:mammoth_meat": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "naturalist"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        }
+      ]
+    },
+    "naturalist:scorpion_poison_gland": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "naturalist"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 10
+        }
+      ]
+    },
+    "naturalist:snail_shell": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "naturalist"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 5
+        }
+      ]
+    },
+    "naturalist:crab_meat": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "naturalist"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 5
+        }
+      ]
+    },
+    "naturalist:glow_goop": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "naturalist"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 10
+        }
+      ]
+    },
     "ars_nouveau:wilden_horn": {
       "neoforge:conditions": [
         {

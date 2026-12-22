@@ -1,0 +1,29 @@
+{
+  "type": "create:milling",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "item": "ars_nouveau:wilden_horn"
+    }
+  ],
+  "results": [
+    {
+      "id": "arsdelight:wilden_horn_powder",
+      "count": 2
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "arsdelight"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

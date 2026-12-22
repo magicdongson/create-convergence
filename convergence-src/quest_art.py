@@ -531,6 +531,12 @@ def card_recipe(rid, name=None, title=None, sub=None, result_name=None, rjson=No
         heat = r.get("heat_requirement")
         return flow(name, title, sub or MACHINE[t][1], list(merged.items()), MACHINE[t][0],
                     {"heated": "Heated", "superheated": "Superheated"}.get(heat, MACHINE[t][1]), outs, heat=heat)
+    if t == "create:deploying":
+        return flow(name, title, sub or "Deployer", [ing(x) for x in r["ingredients"]], "create:deployer", "Deployer", [ing(x) for x in r["results"]][:4])
+    if t == "minecraft:smithing_transform":
+        return flow(name, title, sub or "Smithing Table", [ing(r[k]) for k in ("template", "base", "addition")], "minecraft:smithing_table", "Smithing", [ritem])
+    if t == "ars_nouveau:imbuement":
+        return flow(name, title, sub or "Imbuement Chamber", [ing(r["input"])], "ars_nouveau:imbuement_chamber", "Imbue", [ing(r["output"])])
     UNRESOLVED["recipe:" + rid] = "unsupported type " + t
     return None
 

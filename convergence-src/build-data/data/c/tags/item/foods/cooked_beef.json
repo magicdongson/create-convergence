@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "naturalist:cooked_bushmeat",
+      "required": false
+    },
+    {
+      "id": "naturalist:cooked_venison",
+      "required": false
+    },
+    {
+      "id": "naturalist:cooked_mammoth_meat",
+      "required": false
+    },
+    {
+      "id": "upfall:cooked_skygrazer_meat",
+      "required": false
+    }
+  ]
+}

@@ -175,6 +175,8 @@ def write_all(OUT, REFS):
                 elif kind == "kill":
                     tasks.append({"entity": arg, "id": tid, "type": "kill", "value": L(n)})
                     refs["entities"].add(arg)
+                elif kind == "dim":
+                    tasks.append({"dimension": arg, "id": tid, "type": "dimension"})
                 elif kind == "check":
                     tasks.append({"id": tid, "type": "checkmark"})
                 else:

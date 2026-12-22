@@ -44,4 +44,4 @@ def build(g):
             "results": [g.res("betterend:ender_dust"), g.res("betterend:ender_dust", 1, 0.25)]})
     # the Farmer's Delight pots take the new fish and berries
     g.tag("item", "c:foods/safe_raw_fish", ["betterend:end_fish_raw"])
-    g.tag("item", "c:foods/berry", ["betterend:blossom_berry", "betterend:shadow_berry_raw"])
+    g.tag("item", "c:foods/berry", ["betterend:blossom_berry", "betterend:shadow_berry_raw", "upfall:cloudberry", "farmers_spell:goodberry"])

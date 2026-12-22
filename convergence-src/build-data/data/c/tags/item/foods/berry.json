@@ -8,6 +8,14 @@
     {
       "id": "betterend:shadow_berry_raw",
       "required": false
+    },
+    {
+      "id": "upfall:cloudberry",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:goodberry",
+      "required": false
     }
   ]
 }

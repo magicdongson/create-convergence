@@ -1,0 +1,379 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "animals"
+	group: "72D36FC47BA7FB60"
+	icon: {
+		id: "naturalist:antler"
+	}
+	id: "364C58EA39FF9C68"
+	images: [
+		{
+			height: 1.805d
+			image: "convergence:textures/quests/bn_animals.png"
+			rotation: 0.0d
+			width: 9.625d
+			x: -0.5d
+			y: -7.327d
+		}
+	]
+	order_index: 30
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["4C8B593C2AC9F143"]
+			icon: {
+				id: "naturalist:butterfly"
+			}
+			id: "00344EA054EB0B15"
+			rewards: [
+				{
+					id: "47B9088803896B08"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "2A62AB80088DADCE"
+					type: "checkmark"
+				}
+			]
+			x: -1.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["00344EA054EB0B15"]
+			id: "332DD8E97C8D5F74"
+			rewards: [
+				{
+					id: "5310F3275AC24D21"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "022D7E6A135DE215"
+					item: {
+						count: 1
+						id: "naturalist:capture_net"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["332DD8E97C8D5F74"]
+			id: "249F909A67E244EA"
+			optional: true
+			rewards: [
+				{
+					id: "06ACF35C7B1F576B"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "58C5ADE59D8A0174"
+					item: {
+						count: 1
+						id: "naturalist:butterfly"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["332DD8E97C8D5F74"]
+			id: "621DF2FD4A0254D5"
+			rewards: [
+				{
+					id: "4D449EBB1202AEAA"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "39CAE78F3D50B4D8"
+					item: {
+						count: 1
+						id: "naturalist:glow_goop"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["00344EA054EB0B15"]
+			id: "7F05BD38FEE2FA1A"
+			rewards: [
+				{
+					id: "51C43F655965361C"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "34156AC832D63AD7"
+					item: {
+						count: 1
+						id: "naturalist:hide"
+					}
+					type: "item"
+				}
+			]
+			x: 1.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7F05BD38FEE2FA1A"]
+			id: "587B51FBF16B2A68"
+			rewards: [
+				{
+					id: "21DD3B98E067D578"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "7A99AF284CD652E5"
+					item: {
+						count: 1
+						id: "naturalist:knapsack"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7F05BD38FEE2FA1A"]
+			id: "2F73BD20B90BF920"
+			rewards: [
+				{
+					id: "5AA1E13CFD676ABF"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "74CBB340D013B66C"
+					item: {
+						count: 1
+						id: "naturalist:fur"
+					}
+					type: "item"
+				}
+			]
+			x: 1.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["00344EA054EB0B15"]
+			id: "2E7F766B7E749071"
+			rewards: [
+				{
+					id: "115F6F288349D407"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "786265A06BF4DFBD"
+					item: {
+						count: 1
+						id: "naturalist:antler"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2E7F766B7E749071"]
+			id: "2211B994CD731CF3"
+			rewards: [
+				{
+					id: "781B574F7DB10BB7"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "659D0D8A333BDB5F"
+					item: {
+						count: 1
+						id: "naturalist:cooked_venison"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2211B994CD731CF3", "080D8BEB2D487DB5"]
+			id: "5EB1B134F8537223"
+			rewards: [
+				{
+					id: "6010A19E1565A9E0"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "54DC6A3392BDFD5B"
+					item: {
+						count: 1
+						id: "farmersdelight:beef_stew"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["2211B994CD731CF3"]
+			id: "7D76F9839F8DC6D9"
+			rewards: [
+				{
+					id: "784C853392324321"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "06F2D474161B0EB7"
+					item: {
+						count: 1
+						id: "naturalist:cooked_mammoth_meat"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["00344EA054EB0B15"]
+			id: "6911C06ED23EE8C5"
+			rewards: [
+				{
+					id: "75A42A4E3AFDA2B8"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "64C08B1B6278608D"
+					item: {
+						count: 1
+						id: "naturalist:fat"
+					}
+					type: "item"
+				}
+			]
+			x: -1.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["00344EA054EB0B15"]
+			id: "138F61743D2BBEB0"
+			rewards: [
+				{
+					id: "549D8D91CCA88A52"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "338E0F87B778C82E"
+					item: {
+						count: 1
+						id: "naturalist:scorpion_poison_gland"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["138F61743D2BBEB0"]
+			id: "1399FC52C5FF475A"
+			optional: true
+			rewards: [
+				{
+					id: "7F42B0ADE7F41122"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "52D8533D8E44844A"
+					item: {
+						count: 1
+						id: "naturalist:tooth"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["00344EA054EB0B15"]
+			id: "40A2C2DE8D85BC00"
+			optional: true
+			rewards: [
+				{
+					id: "13F86245FBA9D66E"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "36CB6B45DB9711D3"
+					item: {
+						count: 1
+						id: "naturalist:whistle"
+					}
+					type: "item"
+				}
+			]
+			x: -1.0d
+			y: -5.0d
+		}
+	]
+}

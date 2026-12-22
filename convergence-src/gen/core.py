@@ -94,9 +94,13 @@ class Gen:
         self.file(f"data/{ns}/recipe/{path}.json", obj)
 
     def tag(self, kind, tid, values):
+        """Add to a tag. Several modules may add to the same one."""
+        self.tags = getattr(self, "tags", {})
+        have = self.tags.setdefault((kind, tid), [])
+        have += [v for v in values if v not in have]
         ns, path = tid.split(":", 1)
         self.file(f"data/{ns}/tags/{kind}/{path}.json",
-                  {"replace": False, "values": [{"id": v, "required": False} for v in values]})
+                  {"replace": False, "values": [{"id": v, "required": False} for v in have]})
 
     def loot(self, name, target, table):
         """Add our loot table `table` to another mod's loot table `target`."""

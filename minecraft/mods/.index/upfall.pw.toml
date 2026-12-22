@@ -1,0 +1,19 @@
+filename = 'upfall-1.4.0+1.21.1.jar'
+name = "The Upfall"
+side = 'both'
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '1.4.0'
+
+[download]
+hash = 'a7924757bbd7b6f740ee299da70400af51615882a4cba3d34bcb6f2ca827a6d8852c2b487d6d4c73fc8fafdb51afce9f46bb2c1b11604c7e836c99adac8affa5'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/ojKP4ZTu/versions/snzXQ1oO/upfall-1.4.0%2B1.21.1.jar'
+
+[update.modrinth]
+mod-id = 'ojKP4ZTu'
+version = 'snzXQ1oO'

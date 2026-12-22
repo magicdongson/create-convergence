@@ -43,6 +43,15 @@
  "e.servo": [
   "v.bearing"
  ],
+ "ei.hatch": [
+  "v.hatch"
+ ],
+ "ek.honey": [
+  "x.rice"
+ ],
+ "ek.stew": [
+  "x.tomato"
+ ],
  "k.bearing": [
   "b.casing"
  ],

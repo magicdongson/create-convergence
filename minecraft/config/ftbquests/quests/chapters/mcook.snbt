@@ -1,0 +1,569 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "mcook"
+	group: "6FC36446A3A235C3"
+	icon: {
+		id: "farmers_spell:alchemist_pot"
+	}
+	id: "109B4934A562F49C"
+	images: [
+		{
+			height: 1.805d
+			image: "convergence:textures/quests/bn_mcook.png"
+			rotation: 0.0d
+			width: 9.625d
+			x: 2.5d
+			y: -7.452d
+		}
+	]
+	order_index: 29
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["080D8BEB2D487DB5"]
+			icon: {
+				id: "farmers_spell:alchemist_pot"
+			}
+			id: "36F6603B97BE7921"
+			rewards: [
+				{
+					id: "735E922DC8226248"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "2986D96105B253D0"
+					type: "checkmark"
+				}
+			]
+			x: -2.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["36F6603B97BE7921", "2CD4EBA0FE712617"]
+			id: "2A9A4010BB04FDB0"
+			rewards: [
+				{
+					id: "5C41BE5294501B8C"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "2451A79140449811"
+					item: {
+						count: 1
+						id: "arsdelight:flourishing_bark"
+					}
+					type: "item"
+				}
+			]
+			x: -1.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["2A9A4010BB04FDB0"]
+			id: "08B82FC75421562E"
+			rewards: [
+				{
+					id: "3297E39D7F76FA6E"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "7CD67EA1E296835D"
+					item: {
+						count: 1
+						id: "arsdelight:activated_mendosteen_jam"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["08B82FC75421562E"]
+			id: "2FF0C2A4B4108E15"
+			optional: true
+			rewards: [
+				{
+					id: "3DEDFFAD493E68F5"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "47239BB6E8B7629E"
+					item: {
+						count: 1
+						id: "arsdelight:mendosteen_jelly"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["2A9A4010BB04FDB0"]
+			id: "77255F96ED54DBFD"
+			rewards: [
+				{
+					id: "7E3089607D153AFB"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "5C87EB874A8419BA"
+					item: {
+						count: 1
+						id: "arsdelight:arch_soup"
+					}
+					type: "item"
+				}
+			]
+			x: 1.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2A9A4010BB04FDB0"]
+			id: "794FDFDC66158AE0"
+			rewards: [
+				{
+					id: "294A0F2CACAC8409"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "67FC4FF48D37C228"
+					item: {
+						count: 1
+						id: "arsdelight:wilden_meat"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["794FDFDC66158AE0", "294865EE050D26C8"]
+			id: "396B1A73ACE03064"
+			rewards: [
+				{
+					id: "5269F33B81E1B677"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "65978FE74E7EFC2F"
+					item: {
+						count: 1
+						id: "arsdelight:wilden_stew"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["794FDFDC66158AE0", "2FA6A7CD8EFE695D"]
+			id: "20E86DF0EF85E2FA"
+			rewards: [
+				{
+					id: "05A96EBEC3AAFA46"
+					type: "xp"
+					xp: 120
+				}
+			]
+			tasks: [
+				{
+					id: "1FA923E7E0B6A841"
+					item: {
+						count: 1
+						id: "arsdelight:chimera_meat"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["20E86DF0EF85E2FA", "2BF1FA99F86FADF1"]
+			id: "7BD491416DAC9CDE"
+			rewards: [
+				{
+					id: "6871A478BB33E7AE"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "110E0218FE7991C4"
+					item: {
+						count: 1
+						id: "arsdelight:honey_glazed_chimera"
+					}
+					type: "item"
+				}
+			]
+			x: 7.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["2A9A4010BB04FDB0", "53FF22A7950A8E13"]
+			id: "24AB97A1B0F28634"
+			rewards: [
+				{
+					id: "3E6073997D00D868"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					id: "4FEDBCDC5F705588"
+					item: {
+						count: 1
+						id: "arsdelight:enchanters_knife"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -0.5d
+		}
+		{
+			dependencies: ["36F6603B97BE7921", "7B90B2FBE6D4B56A"]
+			id: "04DF742E3F63B2E7"
+			rewards: [
+				{
+					id: "10EE4A4E5A8B2EC1"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "6ADBFEBD9B9AC4FA"
+					item: {
+						count: 1
+						id: "farmers_spell:alchemist_pot"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["04DF742E3F63B2E7"]
+			id: "7576992BB1628D68"
+			rewards: [
+				{
+					id: "5EB56119AEB14CF0"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "63636206591EFCB1"
+					item: {
+						count: 1
+						id: "farmers_spell:foodgeist_seasoning"
+					}
+					type: "item"
+				}
+			]
+			x: 1.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7576992BB1628D68"]
+			id: "17852BFB6157C06F"
+			rewards: [
+				{
+					id: "31572C36C9AB7AE2"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "3CA9C480E70A8609"
+					item: {
+						count: 1
+						id: "farmers_spell:foodgeist_cheese"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["17852BFB6157C06F", "16CFB14C03316BB0"]
+			id: "507D2278558F57A2"
+			rewards: [
+				{
+					id: "46FE191471F60E8E"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "0E0553A56240E8C2"
+					item: {
+						count: 1
+						id: "farmers_spell:mithril_cheese"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["04DF742E3F63B2E7"]
+			id: "7E02012D1C9B6BA5"
+			rewards: [
+				{
+					id: "6D1A030C0E06C4C6"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "2D1ABF17380A2F67"
+					item: {
+						count: 1
+						id: "farmers_spell:decrepit_scrap"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["507D2278558F57A2", "7E02012D1C9B6BA5"]
+			id: "654FB883C233E77D"
+			rewards: [
+				{
+					id: "54862B2D406B11B5"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "05393C6BA88F25C3"
+					item: {
+						count: 1
+						id: "farmers_spell:mithril_knife"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["17852BFB6157C06F"]
+			id: "71491F45F1EEE074"
+			optional: true
+			rewards: [
+				{
+					id: "39F8E772D7A553D1"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "659B988E4D9EB67C"
+					item: {
+						count: 1
+						id: "farmers_spell:dragon_pizza"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["7576992BB1628D68", "0FAFCB258157885B"]
+			id: "562EFE4E5BB96476"
+			rewards: [
+				{
+					id: "245914E0FF5B9CB7"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					id: "366B37A67D3CFDBE"
+					item: {
+						count: 1
+						id: "farmers_spell:glutton_rune"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["562EFE4E5BB96476"]
+			id: "4FD5AC5802260157"
+			rewards: [
+				{
+					id: "7CB747222F97190C"
+					type: "xp"
+					xp: 120
+				}
+			]
+			tasks: [
+				{
+					id: "485F9B7E7B6BF4FA"
+					item: {
+						count: 1
+						id: "farmers_spell:foodgeist_ring"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["562EFE4E5BB96476", "077905B592676E7F"]
+			id: "65EEFA30267D138B"
+			rewards: [
+				{
+					id: "6F9726AB3CA95910"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3FEF253BC3BE3D9F"
+					item: {
+						count: 1
+						id: "farmers_spell:upgrade_orb_gluttony"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["04DF742E3F63B2E7"]
+			id: "6DAF9B750BFD2209"
+			rewards: [
+				{
+					id: "372BC171C99D5D49"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "421A10C3843AA239"
+					item: {
+						count: 1
+						id: "farmers_spell:amethyst_beetroot"
+					}
+					type: "item"
+				}
+			]
+			x: -2.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["6DAF9B750BFD2209"]
+			id: "33DBBA16E9FD9C07"
+			optional: true
+			rewards: [
+				{
+					id: "0EBC71A2E8098D81"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "487EA4DB590E2608"
+					item: {
+						count: 1
+						id: "farmers_spell:amethyst_burger"
+					}
+					type: "item"
+				}
+			]
+			x: -2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["04DF742E3F63B2E7"]
+			id: "27F83B2F034BDE85"
+			rewards: [
+				{
+					id: "6BFC5403E45F0D89"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "526033CB291671FD"
+					item: {
+						count: 1
+						id: "farmers_spell:icy_egg"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+	]
+}

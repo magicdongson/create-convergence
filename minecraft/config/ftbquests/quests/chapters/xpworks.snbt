@@ -1,0 +1,265 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "xpworks"
+	group: "33AA91DF5E49C335"
+	icon: {
+		id: "create_enchantment_industry:blaze_enchanter"
+	}
+	id: "39F74A6722100F13"
+	images: [
+		{
+			height: 1.805d
+			image: "convergence:textures/quests/bn_xpworks.png"
+			rotation: 0.0d
+			width: 9.625d
+			x: 5.0d
+			y: -4.327d
+		}
+	]
+	order_index: 28
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["6D577AB12CA5F25B"]
+			id: "7509A2F22FD0AEF6"
+			rewards: [
+				{
+					id: "648511E106B793A2"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4FA42672494AAA7E"
+					item: {
+						count: 1
+						id: "create_enchantment_industry:mechanical_grindstone"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7509A2F22FD0AEF6", "2116086C4DF4D52D"]
+			id: "6C07BE56EB389472"
+			rewards: [
+				{
+					id: "114DBB047C4052EB"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "6F18C0FB408D6773"
+					item: {
+						count: 1
+						id: "create_enchantment_industry:experience_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6C07BE56EB389472", "761140E8232C283E"]
+			id: "24AAE4E25D80EF46"
+			rewards: [
+				{
+					id: "7439B4D4A35F524B"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "0C7CF8B3C77114DD"
+					item: {
+						count: 1
+						id: "create_enchantment_industry:experience_hatch"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["24AAE4E25D80EF46"]
+			id: "255CE96B20A2F76F"
+			rewards: [
+				{
+					id: "660F1CB2AE9CD968"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "2EE4F5C6AF863064"
+					item: {
+						count: 1
+						id: "create_enchantment_industry:experience_lantern"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6C07BE56EB389472"]
+			id: "3EDFE80013F43BC8"
+			rewards: [
+				{
+					id: "2AEA092C878B3E22"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "65672B8C1D8CCE03"
+					item: {
+						count: 1
+						id: "create_enchantment_industry:enchanting_template"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5EDAD2A8EEECFE35", "4D2EAC1D6297D46A", "4399914716927ACA"]
+			id: "6EB4B89B1C5D4D32"
+			rewards: [
+				{
+					id: "51F44ACEA3549485"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "4AEE4E1A1ED1C4D3"
+					item: {
+						count: 1
+						id: "create_dragons_plus:blaze_upgrade_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["3EDFE80013F43BC8", "6EB4B89B1C5D4D32"]
+			id: "26A47D27F61A7C9B"
+			rewards: [
+				{
+					id: "486B4E65A3E21557"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "0ECD1C60A9D9DE47"
+					item: {
+						count: 1
+						id: "create_enchantment_industry:blaze_enchanter"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["26A47D27F61A7C9B", "6561233A630DDBD8"]
+			id: "3FB7E8C032DFC950"
+			rewards: [
+				{
+					id: "20EA9B05AC082F07"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "6BB5E4DE8D2E896E"
+					item: {
+						count: 1
+						id: "create_enchantment_industry:blaze_forger"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6C07BE56EB389472", "60AA154D81B6B011", "63913A9D0E460C9C"]
+			id: "09074E38E5E820B5"
+			rewards: [
+				{
+					id: "3CA5C2D5BCA076C5"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "77C202200ED03CA2"
+					item: {
+						count: 1
+						id: "create_enchantment_industry:printer"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3FB7E8C032DFC950"]
+			id: "141C00CF2B54393F"
+			rewards: [
+				{
+					id: "0654E8789AB72862"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "74AF0A2BB6AD79FE"
+					item: {
+						count: 1
+						id: "create_enchantment_industry:experience_cake"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+	]
+}

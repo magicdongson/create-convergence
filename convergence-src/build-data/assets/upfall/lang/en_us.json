@@ -1,0 +1,19 @@
+{
+  "item.upfall.levitite_axe": "Sky Levitite Axe",
+  "item.upfall.levitite_boots": "Sky Levitite Boots",
+  "item.upfall.levitite_chestplate": "Sky Levitite Chestplate",
+  "item.upfall.levitite_helmet": "Sky Levitite Helmet",
+  "item.upfall.levitite_hoe": "Sky Levitite Hoe",
+  "item.upfall.levitite_ingot": "Sky Levitite Ingot",
+  "item.upfall.levitite_leggings": "Sky Levitite Leggings",
+  "item.upfall.levitite_pickaxe": "Sky Levitite Pickaxe",
+  "item.upfall.levitite_shard": "Sky Levitite Shard",
+  "item.upfall.levitite_shovel": "Sky Levitite Shovel",
+  "item.upfall.levitite_sword": "Sky Levitite Sword",
+  "block.upfall.levitite_block": "Block of Sky Levitite",
+  "block.upfall.levitite_ore": "Sky Levitite Ore",
+  "upgrade.upfall.levitite_upgrade": "Sky Levitite Upgrade",
+  "item.upfall.smithing_template.levitite_upgrade.additions_slot_description": "Add Sky Levitite Ingot",
+  "item.upfall.smithing_template.levitite_upgrade.ingredients": "Sky Levitite Ingot",
+  "message.upfall.incantation.no_piece": "Place a Sky Levitite piece on the Quantum Pedestal first"
+}

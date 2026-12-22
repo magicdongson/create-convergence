@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "E": {
+      "item": "minecraft:elytra"
+    },
+    "F": {
+      "item": "minecraft:feather"
+    },
+    "S": {
+      "item": "minecraft:nether_star"
+    },
+    "L": {
+      "item": "aeronautics:levitite"
+    }
+  },
+  "pattern": [
+    "FSF",
+    "FEF",
+    " L "
+  ],
+  "result": {
+    "count": 1,
+    "id": "upfall:skyward_key"
+  }
+}
