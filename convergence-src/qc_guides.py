@@ -1,6 +1,6 @@
 """Field guides for the content mods added after the main book: Create Weaponry, Advanced Netherite, Cataclysm Weaponery,
 Oreganized, Alloyed, Legendary Monsters, Kaleidoscope Cookery, TrimsEffects, MmmMmmMmmMmm, Cosmetic Armor Reworked,
-YDM's Weapon Master, Advanced Loot Info and Ancient Remnants. Facts come from each mod's Modrinth page or wiki and from
+YDM's Weapon Master, EMI and its addons, and Ancient Remnants. Facts come from each mod's Modrinth page or wiki and from
 its jar (recipes, loot tables, lang, advancements). Recipes that this pack may change are shown as live cards (@card),
 so the text does not repeat ingredient lists."""
 from quest_engine import *  # noqa
@@ -215,8 +215,10 @@ chapter("gearx", "&bGear Extras", "minecraft:sentry_armor_trim_smithing_template
       "your real armor still protects you. Cosmetic slots are not kept when you die.", "gx.trim", 2, 2, icon="minecraft:leather_chestplate", xp=10),
     Q("gx.ydm", "check", "Weapons on Your Back", "&6YDM's Weapon Master&r shows the tools and weapons in your hotbar on your character, with their own spots for a shield and banner. "
       "Its settings key (&eV&r) is also Iron's spell-cast key: rebind one in Controls.", "gx.cosmetic", 4, 2, icon="minecraft:iron_sword", xp=10, opt=True),
-    Q("gx.ali", "check", "Loot in JEI", "&6Advanced Loot Info&r adds loot tabs to JEI. Press &aR&r on an item: beside its recipes you see the blocks, mobs, chests, fishing, "
-      "bartering and trades that give it, with chances and conditions.", "gx.trim", -2, 2, icon="minecraft:chest", xp=10),
+    Q("gx.ali", "check", "Recipes, Loot and Groups (EMI)", "The item list is &6EMI&r. Press &aR&r on an item for its recipes, &aU&r for its uses. "
+      "&6EMI Loot&r adds tabs for the blocks, mobs and chests that drop it; &6EMI Ores&r shows where ores generate.{@pagebreak}"
+      "&6EMIxx&r folds similar items into groups (walls, planks, potions...): click a group to open or close it, and use the tabs at the top "
+      "of the list for creative-style categories. EMI can also plan the whole crafting tree for an item and list the base materials it needs.", "gx.trim", -2, 2, icon="minecraft:chest", xp=10),
     Q("gx.mono", "check", "Ancient Monoliths", "&6Ancient Remnants&r hides rare monuments of a forgotten people, each design tied to a biome. Defeat the creatures guarding the "
       "&dElderheart&r at the centre to receive its blessing: Hunter Instincts, Warrior Wrath, Sentinel Aegis, Desperate Vitality, Architect Reach or Bountiful Harvest.\n"
       "---\nResearch Scraps left by a wandering trader fill in the &6Monolith Codex&r page by page.", "gx.trim", -2, -2, icon="ancient_remnants:monolith_codex", xp=30),

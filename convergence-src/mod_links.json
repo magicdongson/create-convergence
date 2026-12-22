@@ -384,6 +384,22 @@
 "cataclysm:flame_eye"
 ]
 ],
+"betternether kaleidoscope_cookery": [
+6,
+[
+"kaleidoscope_nether:black_apple_salad",
+"kaleidoscope_nether:ruby_steak",
+"kaleidoscope_nether:nether_reed_stew"
+]
+],
+"betternether kaleidoscope_nether": [
+3,
+[
+"kaleidoscope_nether:black_apple_salad",
+"kaleidoscope_nether:ruby_steak",
+"kaleidoscope_nether:nether_reed_stew"
+]
+],
 "betternether occultism": [
 1,
 [
@@ -463,6 +479,20 @@
 "cataclysm:cursed_eye",
 "cataclysm:flame_eye",
 "cataclysm:storm_eye"
+]
+],
+"cataclysm kaleidoscope_cookery": [
+2,
+[
+"kaleidoscope_nether:giant_beast_croissant",
+"kaleidoscope_nether:magma_sweet_and_sour_pork"
+]
+],
+"cataclysm kaleidoscope_nether": [
+2,
+[
+"kaleidoscope_nether:giant_beast_croissant",
+"kaleidoscope_nether:magma_sweet_and_sour_pork"
 ]
 ],
 "cataclysm lendersdelight": [
@@ -635,12 +665,28 @@
 "cataclysm:storm_eye"
 ]
 ],
-"create kaleidoscope_cookery": [
-15,
+"create kaleidoscope_chinesefood": [
+4,
 [
-"kaleidoscope_cookery:raw_dough",
-"kaleidoscope_cookery:raw_dough",
-"kaleidoscope_cookery:raw_dough"
+"kaleidoscope_chinesefood:yellow_croaker_tofu_soup",
+"kaleidoscope_chinesefood:yellow_croaker_tofu_soup",
+"kaleidoscope_chinesefood:yellow_croaker_tofu_soup"
+]
+],
+"create kaleidoscope_cookery": [
+22,
+[
+"kaleidoscope_chinesefood:yellow_croaker_tofu_soup",
+"kaleidoscope_chinesefood:yellow_croaker_tofu_soup",
+"kaleidoscope_chinesefood:yellow_croaker_tofu_soup"
+]
+],
+"create kaleidoscope_nether": [
+3,
+[
+"kaleidoscope_nether:roujiamo",
+"kaleidoscope_nether:roujiamo",
+"kaleidoscope_nether:roujiamo"
 ]
 ],
 "create legendarysurvivaloverhaul": [
@@ -745,7 +791,7 @@
 ]
 ],
 "create thaumaturge": [
-148,
+147,
 [
 "thaumaturge:nugget_quicksilver",
 "create:copper_nugget",
@@ -1004,6 +1050,19 @@
 "farmers_spell:dragonskin_aspic"
 ]
 ],
+"farmersdelight kaleidoscope_cookery": [
+1,
+[
+"kaleidoscope_nether:ham_slice"
+]
+],
+"farmersdelight kaleidoscope_nether": [
+2,
+[
+"kaleidoscope_nether:ham_slice",
+"farmersdelight:honey_glazed_ham_block"
+]
+],
 "farmersdelight legendarysurvivaloverhaul": [
 1,
 [
@@ -1222,6 +1281,38 @@
 [
 "irons_spellbooks:arcane_essence",
 "irons_spellbooks:arcane_essence"
+]
+],
+"kaleidoscope_chinesefood kaleidoscope_cookery": [
+86,
+[
+"kaleidoscope_chinesefood:yellow_croaker_tofu_soup",
+"kaleidoscope_chinesefood:yellow_croaker_tofu_soup",
+"kaleidoscope_chinesefood:yellow_croaker_tofu_soup"
+]
+],
+"kaleidoscope_cookery kaleidoscope_nether": [
+95,
+[
+"kaleidoscope_nether:braised_pork_rice",
+"kaleidoscope_nether:black_apple_salad",
+"kaleidoscope_nether:ruby_steak"
+]
+],
+"kaleidoscope_cookery mynethersdelight": [
+4,
+[
+"kaleidoscope_nether:strider_rock_shell",
+"kaleidoscope_cookery:oil",
+"kaleidoscope_cookery:oil"
+]
+],
+"kaleidoscope_nether mynethersdelight": [
+4,
+[
+"mynethersdelight:hoglin_trophy",
+"mynethersdelight:raw_stuffed_hoglin",
+"mynethersdelight:hoglin_trophy"
 ]
 ],
 "legendarysurvivaloverhaul naturalist": [

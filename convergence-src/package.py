@@ -2,7 +2,7 @@
 """Package conv/build into mods/convergence-1.0.0.jar (lowcode data/asset mod)."""
 import json, os, sys, zipfile
 BUILD, OUT = sys.argv[1], sys.argv[2]
-AFTER = ["create", "createaddition", "create_wizardry", "irons_spellbooks", "cataclysm", "ec_ad", "subterrous", "simulated",
+AFTER = ["kaleidoscope_nether", "kaleidoscope_chinesefood", "kaleidoscope_compat", "kaleidoscope_contraption", "emi", "create", "createaddition", "create_wizardry", "irons_spellbooks", "cataclysm", "ec_ad", "subterrous", "simulated",
          "aeronautics", "ftbquests", "lithostitched", "tectonic", "natures_spirit", "ars_nouveau", "thaumaturge",
          "create_thaumaturgy", "legendarysurvivaloverhaul", "backpacked", "farmersdelight", "brassterminal", "undead_revamp2",
          "upfall", "create_enchantment_industry", "arsdelight", "farmers_spell", "naturalist", "betterend", "betternether", "icys_better_horses",

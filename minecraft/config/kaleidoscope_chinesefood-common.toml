@@ -1,0 +1,3 @@
+["Compatibility Settings"]
+	#效果是否仅对矿物生效
+	instantSmeltingOnlyOres = false

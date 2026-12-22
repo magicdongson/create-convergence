@@ -1,0 +1,16 @@
+{
+  "type": "kaleidoscope_cookery:flex_stockpot",
+  "ingredients": [
+    {
+      "tag": "c:crops/lettuce"
+    },
+    {
+      "tag": "c:flours/wheat"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_chinesefood:yellow_croaker_tofu_soup"
+  },
+  "soup_base": "kaleidoscope_chinesefood:yellow_croaker_bucket"
+}

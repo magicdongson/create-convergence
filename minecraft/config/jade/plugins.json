@@ -107,6 +107,9 @@
   "immersiveengineering": {
     "multiblock_icon": true
   },
+  "kaleidoscope_chinesefood": {
+    "pickle_jar": true
+  },
   "jade": {
     "coordinates.rel": false,
     "registry_name.special": false,

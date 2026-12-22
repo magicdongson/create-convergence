@@ -1,0 +1,33 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "kaleidoscope_cookery:cooked_lamb_chops",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cooked_cow_offal",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cooked_pork_belly",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cooked_cut_small_meats",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_nether:cooked_strider_meat",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_nether:cooked_piglin_meat",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_nether:roasted_ham",
+      "required": false
+    }
+  ]
+}
