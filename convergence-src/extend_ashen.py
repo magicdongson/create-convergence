@@ -7,6 +7,7 @@ build_ashen_bundle.py recolours mod *block* textures. This adds, for every insta
   blocks    what the bundle skipped by size or name, most importantly connected-texture sheets, matched to their base
   items     Ashen's item grading, measured against vanilla (luma 0.80x+0.04, chroma x0.62)
   entities  mobs, block entities and armour (luma 0.89x+0.03, chroma x0.89)
+  leaves    leaf blocks without a bushy model get one, in their own colours
   menus     only screens drawn in vanilla's grey, remapped to the greys Ashen uses for vanilla menus
 Left alone: glow/emissive layers, biome-tinted masks, coloured GUI art, dyes, and anything a source pack provides.
 Files it adds are listed in ADDED inside the zip, so a re-run replaces them instead of stacking.
@@ -18,7 +19,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from json import loads
+from json import dumps, loads
 from pack_paths import INST, MODS, need_vanilla
 
 PACK = f"{INST}/minecraft/resourcepacks/Ashen Bundle (dino magic).zip"
@@ -101,6 +102,50 @@ def menu(a):
     return r
 
 
+# leaf blocks Ashen has no bushy model for -> (bushy texture whose shape to borrow, model parent)
+BUSHY_SHAPE = {"larch": ("natures_spirit:block/larch_bushy", "minecraft:block/spruce_fixed"),
+               "azalea": ("minecraft:block/azalea_bushy", "minecraft:block/default_fixed"),
+               "": ("minecraft:block/oak_bushy", "minecraft:block/default_fixed")}
+
+
+def bushy(leaf, shape):
+    """The shape and shading of an Ashen bushy texture in the colours of a leaf texture."""
+    lum = lambda px: px[:, :3] @ W
+    src = leaf[leaf[..., 3] > 128]
+    src = src[np.argsort(lum(src), kind="stable")]
+    r, op = shape.copy(), shape[..., 3] > 5
+    px = shape[op]
+    order = np.argsort(lum(px) + np.random.default_rng(7).random(len(px)) * 6, kind="stable")   # mix equal shades
+    col = np.empty((len(px), 3), np.uint8)
+    col[order] = src[(np.arange(len(px)) * len(src) // len(px)), :3]
+    r[op, :3] = col
+    return r
+
+
+def bushy_leaves(src, have, jars):
+    out = {}
+    tex = lambda t: "assets/{}/textures/{}.png".format(*t.split(":"))
+    for _, z in jars:
+        zn = set(z.namelist())
+        for n in sorted(zn):
+            m = re.match(r"assets/([^/]+)/models/block/([^/]*leaves[^/]*)\.json$", n)
+            if not m or n in have or f"assets/{m[1]}/blockstates/{m[2]}.json" not in zn:
+                continue
+            d = loads(z.read(n))
+            t = (d.get("textures") or {}).get("all")
+            if d.get("parent") not in ("minecraft:block/leaves", "minecraft:block/cube_all") or not t or tex(t) not in zn | have:
+                continue
+            shape, parent = next(v for k, v in BUSHY_SHAPE.items() if k in m[2])
+            leaf = load(src.read(tex(t)) if tex(t) in have else z.read(tex(t)))
+            name = f"{m[1]}:block/{m[2]}_bushy"
+            out[tex(name)] = png(bushy(leaf, load(src.read(tex(shape)))))
+            out[n] = dumps({"parent": parent, "render_type": "minecraft:cutout_mipped", "textures": {"bushy": name}}).encode()
+            mid = f"{m[1]}:block/{m[2]}"
+            out[f"assets/{m[1]}/blockstates/{m[2]}.json"] = dumps({"variants": {"": [
+                {"model": mid}, {"model": mid, "y": 90}, {"model": mid, "x": 90}, {"model": mid, "x": 90, "y": 90}]}}).encode()
+    return out
+
+
 def main():
     src = zipfile.ZipFile(PACK)
     old = set(src.read(ADDED).decode().split("\n")) if ADDED in src.namelist() else set()
@@ -147,6 +192,9 @@ def main():
             if n + ".mcmeta" in zn:      # metadata is only looked up in the same pack or above
                 new[n + ".mcmeta"] = z.read(n + ".mcmeta")
             stat[kind, "recoloured"] += 1
+    b = bushy_leaves(src, have, jars)
+    new.update(b)
+    print("bushy leaves:", ", ".join(sorted(n.split("/")[-1][:-10] for n in b if n.endswith("_bushy.png"))))
     tmp = PACK + ".tmp"
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as o:
         for n in names:

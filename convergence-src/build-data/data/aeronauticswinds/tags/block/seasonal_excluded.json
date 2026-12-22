@@ -1,0 +1,137 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ars_nouveau:blue_archwood_leaves",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:green_archwood_leaves",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:purple_archwood_leaves",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:red_archwood_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:blue_wisteria_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:cedar_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:cypress_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:fir_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:frosty_fir_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:frosty_larch_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:frosty_redwood_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:ghaf_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:joshua_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:olive_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:orange_maple_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:palo_verde_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:part_blue_wisteria_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:part_pink_wisteria_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:part_purple_wisteria_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:part_white_wisteria_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:pink_wisteria_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:purple_wisteria_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:red_maple_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:redwood_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:saxaul_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:white_wisteria_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:willow_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:wisteria_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:yellow_aspen_leaves",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:yellow_maple_leaves",
+      "required": false
+    },
+    {
+      "id": "subterrous:white_azalea_leaves",
+      "required": false
+    },
+    {
+      "id": "subterrous:yellow_azalea_leaves",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:leaves_silverwood",
+      "required": false
+    }
+  ]
+}

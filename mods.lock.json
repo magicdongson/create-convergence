@@ -472,6 +472,14 @@
   "version": "7.2.11-neoforge-1.21"
  },
  {
+  "file": "ferritecore-7.0.3-neoforge.jar",
+  "sha1": "9563692efb708b6b568df27a01ec52f6311928ef",
+  "size": 121559,
+  "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar",
+  "project": "uXXizFIs",
+  "version": "7.0.3-neoforge"
+ },
+ {
   "file": "forgified-fabric-api-0.116.14+2.3.0+1.21.1.jar",
   "sha1": "f03504497d29c72a4a7747515d7aa06bbc78c93d",
   "size": 5592346,
@@ -646,6 +654,14 @@
   "url": "https://cdn.modrinth.com/data/codAaoxh/versions/BnYxyl21/midnightlib-neoforge-1.10.1%2B1.21.1.jar",
   "project": "codAaoxh",
   "version": "1.10.1+1.21.1-neoforge"
+ },
+ {
+  "file": "modernfix-neoforge-5.28.0+mc1.21.1.jar",
+  "sha1": "394ceee6751bb4139972337828d6b2fb61272a85",
+  "size": 643128,
+  "url": "https://cdn.modrinth.com/data/nmDcB62a/versions/bxqTIGhS/modernfix-neoforge-5.28.0%2Bmc1.21.1.jar",
+  "project": "nmDcB62a",
+  "version": "5.28.0+mc1.21.1"
  },
  {
   "file": "modonomicon-1.21.1-neoforge-1.123.4.jar",

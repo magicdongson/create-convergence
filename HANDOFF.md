@@ -97,13 +97,13 @@ unless it's marked **PENDING**.
 5. ~~Create Central Kitchen~~ installed and loading, see above.
 6. A look at Tectonic and region cohesion in a new world, and an in-game test of the terminal GUI. Known harmless log noise: `Unknown recipe category` for imbuement recipes, and create_connected `dye_depot` loot tables.
 
-   - Block selection outline: reported as looking odd, not reproduced. The Eclipse shader draws it solid black, sways it on plants, and draws it at reduced resolution because `TAA_UPSCALING=true` (that setting saves FPS). Shader options: Misc Settings > Selection Box.
+   - Block selection outline: was very thick on an ultrawide, because vanilla scales line width with screen width and the shader upscales on top. `thinoutline` (own mod, `convergence-src/thinoutline`, build with `tools/build.sh thinoutline`) sets it by screen height instead; adjust in Mods > Thin Outline > Config. Loads without errors; the look in game still needs a check.
    - Closing a test world hung once on "Saving worlds": the server thread looped in `ChunkMap.processUnloads` for 2 minutes and had to be ended. The next close took 9 s. Cause not known; suspects are the mods that generate chunks in the background (voxyworldgenv2, streamsreflowing).
 
 ## Performance
 - The low FPS was a full heap: ZGC had 6.9 of 8 GB live and stalled 409 times in 25 s. G1 with 10 GB stopped the stalls (pauses 10-30 ms). After that the GPU is the limit, so a lower shader profile is the next step for more FPS.
 - `voxyworldgenv2.json`: radius 128 -> 64 and 6 -> 2 tasks, so less far terrain is generated ahead of time.
-- About 2 GB of heap is duplicated block model data. FerriteCore/ModernFix target that; they are not installed.
+- ModernFix 5.28.0 and FerriteCore 7.0.3, default settings: launch into the test world went from 77 s to 62-67 s, and live heap 75 s after joining from 5.4 to 4.7 GB (single runs, different spots in the world).
 
 ## Quest book checks
 - A bare `&` breaks FTB text ("Invalid formatting!"); `quest_engine.esc()` escapes it and `check()` rejects bad text.
@@ -114,6 +114,8 @@ unless it's marked **PENDING**.
 - Ashen has to come after `mod_resources` in `options.txt` (above it in the menu). Before this, the mods' own textures covered every recoloured one.
 - `python convergence-src/extend_ashen.py` recolours what the bundle lacks: connected textures, items, mobs, armour, grey menus. It needs no source packs. Re-run it after adding mods, or after rebuilding with `build_ashen_bundle.py`, with the game closed.
 - Left alone on purpose: glow layers, biome-tinted textures, dyes, spell glyph icons, menus with their own coloured art.
+- Leaves: `extend_ashen.py` also gives every leaf block without a bushy model one, in its own colours (silverwood, greatwood, frosty larch, white and yellow azalea).
+- Create Atmospherics tints everything in `#minecraft:leaves` green. `gen/modules/82_leaf_colours.py` lists the leaves that already have their real colour in its `seasonal_excluded` tag; add coloured leaves from new mods there. Excluded leaves also skip its autumn leaf fall.
 
 ## Rules learned
 - NeoForge 21.1 uses FML loader 4.0.45; leave fancymodloader 10.x off the classpath.

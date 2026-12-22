@@ -38,6 +38,7 @@ minecraft/mods/*.jar
 !minecraft/mods/ftb-quests-neoforge-2101.1.42.jar
 !minecraft/mods/ftb-teams-neoforge-2101.1.12.jar
 !minecraft/mods/thaumaturge-1.21.1-NeoForge-1.1.1.jar
+!minecraft/mods/thinoutline.jar
 minecraft/mods/*.disabled
 # build outputs
 convergence-src/*/classes/

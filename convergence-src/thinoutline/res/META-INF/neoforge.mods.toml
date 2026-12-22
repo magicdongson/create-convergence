@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="thinoutline"
+version="1.0.0"
+displayName="Thin Outline"
+authors="Generated for this instance"
+description='''Sets how thick the block outline is. Minecraft scales it with screen width, which is far too thick on ultrawides, more so with shaders. Mods > Thin Outline > Config.'''
+
+[[dependencies.thinoutline]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.thinoutline]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="CLIENT"
+
+[[mixins]]
+config="thinoutline.mixins.json"
