@@ -98,6 +98,13 @@ class Gen:
         self.file(f"data/{ns}/tags/{kind}/{path}.json",
                   {"replace": False, "values": [{"id": v, "required": False} for v in values]})
 
+    def loot(self, name, target, table):
+        """Add our loot table `table` to another mod's loot table `target`."""
+        self.file(f"data/convergence/loot_modifiers/{name}.json", {"type": "neoforge:add_table", "table": table,
+                  "conditions": [{"condition": "neoforge:loot_table_id", "loot_table_id": target}]})
+        self.modifiers = getattr(self, "modifiers", []) + ["convergence:" + name]
+        self.file("data/neoforge/loot_modifiers/global_loot_modifiers.json", {"replace": False, "entries": self.modifiers})
+
     def file(self, rel, obj):
         p = os.path.join(self.out, rel)
         os.makedirs(os.path.dirname(p), exist_ok=True)

@@ -49,9 +49,9 @@ def group(key, title):
     GROUPS.append((key, title))
 
 
-def chapter(key, title, icon, grp, subtitle, quests, xp=25, shape="rsquare", accent=art.BRASS, icons=None, extra_images=()):
+def chapter(key, title, icon, grp, subtitle, quests, xp=25, shape="rsquare", accent=art.BRASS, icons=None, extra_images=(), links=()):
     CH.append(dict(key=key, title=title, icon=icon, group=grp, subtitle=subtitle, quests=quests, xp=xp, shape=shape,
-                   accent=accent, icons=icons or [icon, icon], extra_images=list(extra_images)))
+                   accent=accent, icons=icons or [icon, icon], extra_images=list(extra_images), links=list(links)))
 
 
 def Q(key, task, title=None, desc="", deps=(), x=0.0, y=0.0, size=1.0, sh=None, xp=None, sub=None, opt=False,
@@ -239,9 +239,12 @@ def write_all(OUT, REFS):
             images.append({"height": round(iw * nh / nw, 3), "image": f"convergence:textures/quests/{name}.png",
                            "rotation": 0.0, "width": float(iw), "x": float(ix), "y": float(iy)})
         nimg += len(images)
+        # the same quest shown on a second page, with its live progress; lines are drawn on the page's own art instead
+        links = [{"hide_dependency_lines": True, "id": hid(f"l/{c['key']}/{k}/{n}"), "linked_quest": alias[k], "x": float(x), "y": float(y)}
+                 for n, (k, x, y) in enumerate(c["links"])]
         ch = {"default_hide_dependency_lines": False, "default_quest_shape": c["shape"], "filename": c["key"],
               "group": gid[c["group"]], "icon": {"id": c["icon"]}, "id": cid, "images": images, "order_index": order,
-              "progression_mode": "flexible", "quest_links": [], "quests": quests}
+              "progression_mode": "flexible", "quest_links": links, "quests": quests}
         open(f"{OUT}/chapters/{c['key']}.snbt", "w", encoding="utf-8", newline="\n").write(snbt(ch) + "\n")
         stats.append((c["key"], len(quests)))
     LANG = {k: esc(v) for k, v in LANG.items()}
@@ -270,6 +273,7 @@ def check(OUT):
             ids[m.group(1)] = f
             if m.group(1)[0] in "89ABCDEF":
                 errs.append(f"{f}: id {m.group(1)} is out of FTB Quests' range")
+        deps += [(f, d) for d in re.findall(r'linked_quest: "([0-9A-F]{16})"', s)]
         for m in re.finditer(r"dependencies: \[([^\]]*)\]", s):
             deps += [(f, d) for d in re.findall(r'"([0-9A-F]{16})"', m.group(1))]
     for f, d in deps:

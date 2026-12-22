@@ -56,7 +56,7 @@ chapter("extras", "&3Create Extras", "create_connected:brass_gearbox", "tech", "
     Q("v.green", "item:aeronauticswinds:greenhouse_radiator", None, "Heat a greenhouse to defeat the winter.", "v.sail", 10, 2.2, opt=True),
     Q("v.growl", "item:aeronauticswinds:grow_light", None, "Grow crops in the dark.", "v.green", 12, 2.2, opt=True),
     Q("v.anem", "item:aeronauticswinds:anemometer", None, "Reads wind speed: key for sails and propellers.", "v.sail", 8, 3.7, opt=True),
-    Q("v.anchor", "item:aeronauticswinds:anchor", None, "Moor your ship.", "v.sail", 10, 3.7, opt=True),
+    Q("v.anchor", "item:aeronauticswinds:anchor_winch", None, "Moor your ship: the winch lowers its anchor on a chain.", "v.sail", 10, 3.7, opt=True),
     Q("v.hatch", "item:create_dragons_plus:fluid_hatch", None, "Put it on a tank: right-click with a bucket or bottle to fill or empty it.", "v.intro", 0, 4, sub="Create: Dragons Plus"),
     Q("v.fragile", "item:create_dragons_plus:fragile_fluid_tank", None, "Breaks on impact and splashes its fluid: lava burns, milk clears effects, potions apply to everyone near.", "v.hatch", 2, 4, opt=True),
     Q("v.freeze", "check", "Bulk freezing", "Blow a fan through &bpowder snow&r. Ice packs down to blue ice, blaze rods become breeze rods, bones become &bfrozen bones&r for Iron's, and string can become &bcold string&r for insulated clothes.",
@@ -69,10 +69,10 @@ art.strip("st_deco", "Build looks", [("framedblocks:framing_saw", "Framing saw")
           ("framedblocks:phantom_paste", "Paste")], (200, 170, 120))
 chapter("home", "&eHome & Decor", "framedblocks:framing_saw", "tech", "FramedBlocks, copycats, slabs, dioramas", [
     Q("d.saw", "item:framedblocks:framing_saw", None, "Cut shapes of framed blocks: slabs, stairs, panels, doors and many more. Put any block inside the frame to copy its look.\n@img:st_deco",
-      "a.casing", 0, 0, size=1.25, xp=30),
+      "d.cube", 0, 0, size=1.25, xp=30),
     Q("d.power", "item:framedblocks:powered_framing_saw", None, "Faster and powered: an upgrade for many crafts.", "d.saw", 2, -1.5, opt=True),
     Q("d.paste", "item:framedblocks:phantom_paste", None, "Make frames phantom so you can walk through.", "d.saw", 2, 1.5, opt=True),
-    Q("d.cube", "item:framedblocks:framed_cube", None, "A plain framed cube: use a Framing Saw for others.", "d.saw", 4, 0),
+    Q("d.cube", "item:framedblocks:framed_cube", None, "Craft the first ones by hand from planks and sticks. The Framing Saw is made from them, then cuts every other shape.", "a.casing", 0, -2),
     Q("d.copycat", "item:create:copycat_panel", None, "Create's own copycats: panels and steps that take another block's look.", "d.saw", 0, 2),
     Q("d.board", "item:create_connected:copycat_board", None, "More copycat shapes from Create: Connected.", "d.copycat", 2, 3),
     Q("d.beam", "item:create_connected:copycat_beam", None, "Beams: the structure of a wooden hall.", "d.board", 4, 3, opt=True),

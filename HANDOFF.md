@@ -81,7 +81,7 @@ unless it's marked **PENDING**.
 - **Tyz's Skills:** `custom/` does override `default/`. Read from the mod's code: `FileManager.readSkills` loads default first, then merges each custom skill over it. The quests no longer advertise its spells, which this pack turns off.
 
 ## PENDING (in priority order)
-0. **Try the new content by hand.** The pack launches and a new world loads 9131 recipes and all 491 quests with no recipe errors. Not looked at yet: the quest book, a Central Kitchen pot loaded by a Mechanical Arm, the magic exchange, monster part recipes, and LSO temperature near a lit engine. Quest art regenerated on Windows gives slightly different PNGs for 61 of 90 files; the committed ones were kept, and the reason was not looked into.
+0. **Try the new content by hand.** The pack launches and a new world loads all recipes and all 516 quests with no recipe errors. Not looked at yet: the quest book, a Central Kitchen pot loaded by a Mechanical Arm, the magic exchange, monster part recipes, and LSO temperature near a lit engine. Quest art regenerated on Windows gives slightly different PNGs for 61 of 90 files; the committed ones were kept, and the reason was not looked into.
 1. **Resource pack bugs the user reported** (causes and fixes are under "Resource bundle fixes"; the GUI fix still needs a look in game):
    - GUI textures are broken.
    - Goats are broken. The log shows `Missing sound for event: minecraft:entity.goat.screaming.horn_break` and `minecraft:item.goat_horn.play`, so check the bundle's merged `assets/minecraft/sounds.json` against the source packs (the merge does `dict.update`), and check goat CEM models vs textures. Note `jemcheck.py`'s name guess may miss goat.
@@ -116,6 +116,14 @@ unless it's marked **PENDING**.
 - Left alone on purpose: glow layers, biome-tinted textures, dyes, spell glyph icons, menus with their own coloured art.
 - Leaves: `extend_ashen.py` also gives every leaf block without a bushy model one, in its own colours (silverwood, greatwood, frosty larch, white and yellow azalea).
 - Create Atmospherics tints everything in `#minecraft:leaves` green. `gen/modules/82_leaf_colours.py` lists the leaves that already have their real colour in its `seasonal_excluded` tag; add coloured leaves from new mods there. Excluded leaves also skip its autumn leaf fall.
+
+## Quest and recipe audit
+- `python tools/quest_flow.py` (from convergence-src, a few seconds) follows every recipe and loot table from what the world gives. It reports items nobody can get, quests that come before something they need, and missing links. Run it after `gen/run.py` and before `gen_quests.py`: it writes `quest_links.json` (links to quests in other chapters), `quest_sources.json` ("Where to get it" lines) and `mod_links.json` (recipe counts for the Mod Map). Add `--lost` to list everything recipes need that nothing gives.
+- Things mods hand out in code cannot be seen by the tool; they are listed with their hints in `quest_hints.py`.
+- Found and fixed: the Void Eye and the final cake could not be made, because Levitite could not be picked up (now `convergence:compacting/levitite`); Lender's Delight ships no loot data, so no raw boss meat dropped (`83_boss_meat.py`); the backpack Unlock Token had no source (now in 6 kinds of vanilla chest); the Research Table, Bostrox ore and Anchor quests asked for items you can never hold.
+- `g.loot(name, target, table)` adds one of our loot tables to another mod's.
+- Mod Map (`qc_web.py`): one row per mod, made of quest links to the real quests, plus a wheel of shared recipes. To add a mod, add a row to `MODS`.
+- Not yet seen in game: the Mod Map page, and the new drops.
 
 ## Rain and weather
 - Create Atmospherics replaces vanilla weather with its own regions. With `rainOnlyBeneathClouds = true` (common config), `/weather rain` shows nothing; use `/atmospherics weather rain 600 world`, and `/atmospherics weather reset world` to hand it back. Setting it to false gives plain vanilla rain instead, without the regional storms.

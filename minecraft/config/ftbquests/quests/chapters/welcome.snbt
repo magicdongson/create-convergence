@@ -7,15 +7,16 @@
 		id: "create:creative_blaze_cake"
 	}
 	id: "771267F7D4636F44"
-	images: [{
-		height: 1.8d
-		id: "2F024D36AC0DE9C3"
-		image: "convergence:textures/quests/bn_welcome.png"
-		rotation: 0.0d
-		width: 9.6d
-		x: -3.55d
-		y: -5.53d
-	}]
+	images: [
+		{
+			height: 1.8d
+			image: "convergence:textures/quests/bn_welcome.png"
+			rotation: 0.0d
+			width: 9.6d
+			x: -3.55d
+			y: -5.53d
+		}
+	]
 	order_index: 0
 	progression_mode: "flexible"
 	quest_links: [ ]
@@ -25,17 +26,21 @@
 				id: "create:creative_blaze_cake"
 			}
 			id: "4C8B593C2AC9F143"
-			rewards: [{
-				id: "319B249EAB3BE586"
-				type: "xp"
-				xp: 10
-			}]
+			rewards: [
+				{
+					id: "319B249EAB3BE586"
+					type: "xp"
+					xp: 10
+				}
+			]
 			shape: "gear"
 			size: 2.0d
-			tasks: [{
-				id: "5C47070F2232D511"
-				type: "checkmark"
-			}]
+			tasks: [
+				{
+					id: "5C47070F2232D511"
+					type: "checkmark"
+				}
+			]
 			x: 0.0d
 			y: 0.0d
 		}
@@ -45,15 +50,19 @@
 				id: "minecraft:writable_book"
 			}
 			id: "45FE0956B93DA33D"
-			rewards: [{
-				id: "462450E799C477BA"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "781B56F13D596CA8"
-				type: "checkmark"
-			}]
+			rewards: [
+				{
+					id: "462450E799C477BA"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "781B56F13D596CA8"
+					type: "checkmark"
+				}
+			]
 			x: -2.5d
 			y: -2.0d
 		}
@@ -63,15 +72,19 @@
 				id: "minecraft:book"
 			}
 			id: "2C271FB17A8B0360"
-			rewards: [{
-				id: "5D733E7323D001D4"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "6DACE98FB5D19D99"
-				type: "checkmark"
-			}]
+			rewards: [
+				{
+					id: "5D733E7323D001D4"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "6DACE98FB5D19D99"
+					type: "checkmark"
+				}
+			]
 			x: -2.5d
 			y: 2.0d
 		}
@@ -81,16 +94,20 @@
 				id: "create:precision_mechanism"
 			}
 			id: "5CA215A44C54F543"
-			rewards: [{
-				id: "44757DA9FB039997"
-				type: "xp"
-				xp: 15
-			}]
+			rewards: [
+				{
+					id: "44757DA9FB039997"
+					type: "xp"
+					xp: 15
+				}
+			]
 			size: 1.25d
-			tasks: [{
-				id: "68A7924D52423D56"
-				type: "checkmark"
-			}]
+			tasks: [
+				{
+					id: "68A7924D52423D56"
+					type: "checkmark"
+				}
+			]
 			x: 2.5d
 			y: -2.0d
 		}
@@ -100,15 +117,19 @@
 				id: "minecraft:experience_bottle"
 			}
 			id: "70F388AC2C89E12B"
-			rewards: [{
-				id: "3D29DD03E2195A97"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "4710B9E030BF88A2"
-				type: "checkmark"
-			}]
+			rewards: [
+				{
+					id: "3D29DD03E2195A97"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "4710B9E030BF88A2"
+					type: "checkmark"
+				}
+			]
 			x: 2.5d
 			y: 2.0d
 		}
@@ -118,15 +139,19 @@
 				id: "minecraft:cooked_cod"
 			}
 			id: "17932F051861A622"
-			rewards: [{
-				id: "5BA910EECAE2CD0D"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "68CE9D5520B3E6BD"
-				type: "checkmark"
-			}]
+			rewards: [
+				{
+					id: "5BA910EECAE2CD0D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "68CE9D5520B3E6BD"
+					type: "checkmark"
+				}
+			]
 			x: 5.0d
 			y: 2.0d
 		}
@@ -136,15 +161,19 @@
 				id: "minecraft:spyglass"
 			}
 			id: "4DC5525C96EF8624"
-			rewards: [{
-				id: "753731F8F2CEE99D"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "6AA7E406BFDC54D8"
-				type: "checkmark"
-			}]
+			rewards: [
+				{
+					id: "753731F8F2CEE99D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "6AA7E406BFDC54D8"
+					type: "checkmark"
+				}
+			]
 			x: 5.0d
 			y: -2.0d
 		}
@@ -154,15 +183,19 @@
 				id: "minecraft:comparator"
 			}
 			id: "44980E39E64506B2"
-			rewards: [{
-				id: "616676B0579A0800"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "3E8D263B4F56C935"
-				type: "checkmark"
-			}]
+			rewards: [
+				{
+					id: "616676B0579A0800"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3E8D263B4F56C935"
+					type: "checkmark"
+				}
+			]
 			x: 7.5d
 			y: -2.0d
 		}
@@ -173,16 +206,20 @@
 			}
 			id: "5AF8A892FDD586DF"
 			optional: true
-			rewards: [{
-				id: "1FC048B037C319AE"
-				type: "xp"
-				xp: 10
-			}]
+			rewards: [
+				{
+					id: "1FC048B037C319AE"
+					type: "xp"
+					xp: 10
+				}
+			]
 			shape: "diamond"
-			tasks: [{
-				id: "03FA70BFF1E8D15F"
-				type: "checkmark"
-			}]
+			tasks: [
+				{
+					id: "03FA70BFF1E8D15F"
+					type: "checkmark"
+				}
+			]
 			x: -5.0d
 			y: 2.0d
 		}
@@ -192,15 +229,19 @@
 				id: "minecraft:grass_block"
 			}
 			id: "071B553232C99598"
-			rewards: [{
-				id: "4A06D1954D48F4C4"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "373AA5E2527A887C"
-				type: "checkmark"
-			}]
+			rewards: [
+				{
+					id: "4A06D1954D48F4C4"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "373AA5E2527A887C"
+					type: "checkmark"
+				}
+			]
 			x: -5.0d
 			y: -2.0d
 		}
@@ -210,15 +251,19 @@
 				id: "legendarysurvivaloverhaul:canteen"
 			}
 			id: "19626B2036B559BC"
-			rewards: [{
-				id: "76CCEA781DB977B9"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "7C9BF4A3DED49009"
-				type: "checkmark"
-			}]
+			rewards: [
+				{
+					id: "76CCEA781DB977B9"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "7C9BF4A3DED49009"
+					type: "checkmark"
+				}
+			]
 			x: 0.0d
 			y: 3.5d
 		}
@@ -228,15 +273,19 @@
 				id: "ec_ad:guidebook"
 			}
 			id: "7BDE115051602118"
-			rewards: [{
-				id: "09024537419B0C55"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "67C36BAA11894D90"
-				type: "checkmark"
-			}]
+			rewards: [
+				{
+					id: "09024537419B0C55"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "67C36BAA11894D90"
+					type: "checkmark"
+				}
+			]
 			x: -2.5d
 			y: 4.5d
 		}
@@ -246,15 +295,19 @@
 				id: "minecraft:filled_map"
 			}
 			id: "78B968D9A399C308"
-			rewards: [{
-				id: "14F3EDA518B62260"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "5FF22ABD4B1B45C9"
-				type: "checkmark"
-			}]
+			rewards: [
+				{
+					id: "14F3EDA518B62260"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5FF22ABD4B1B45C9"
+					type: "checkmark"
+				}
+			]
 			x: 2.5d
 			y: 4.5d
 		}

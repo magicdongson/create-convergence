@@ -1,0 +1,1512 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "web"
+	group: "75A280F0B5214E12"
+	icon: {
+		id: "create:display_link"
+	}
+	id: "2A2AC211BE09032B"
+	images: [
+		{
+			height: 1.8d
+			image: "convergence:textures/quests/bn_web.png"
+			rotation: 0.0d
+			width: 9.6d
+			x: -3.85d
+			y: -3.52d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_create.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: -1.0d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_electric.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 1.25d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_subterrous.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 3.5d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_sky.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 5.75d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_weather.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_addons.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 10.25d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_storage.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 12.5d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_irons.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 14.75d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_wizardry.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 17.0d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_artifice.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 19.25d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_ars.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 21.5d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_thaum.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 23.75d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_thaumcreate.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 26.0d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_cataclysm.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 28.25d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_fossils.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 30.5d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_undead.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 32.75d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_beasts.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 35.0d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_lso.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 37.25d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_wilds.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 39.5d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_horses.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 41.75d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_packs.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 44.0d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_kitchen.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 46.25d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_farming.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 48.5d
+		}
+		{
+			height: 2.0d
+			image: "convergence:textures/quests/web_framed.png"
+			rotation: 0.0d
+			width: 26.4d
+			x: 0.0d
+			y: 50.75d
+		}
+		{
+			height: 20.0d
+			image: "convergence:textures/quests/web_wheel.png"
+			rotation: 0.0d
+			width: 20.0d
+			x: 27.9d
+			y: -1.0d
+		}
+	]
+	order_index: 25
+	progression_mode: "flexible"
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "211A79757C3EF4C8"
+			linked_quest: "53D86D3344753DA7"
+			x: 7.4d
+			y: 0.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6567861BD03A0D70"
+			linked_quest: "3EFC042F7D90033E"
+			x: 9.200000000000001d
+			y: 0.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6FC13ACA9C071A7E"
+			linked_quest: "6D577AB12CA5F25B"
+			x: 11.0d
+			y: 0.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "56091CA4223D1C9C"
+			linked_quest: "6D2CB4BD44D77D43"
+			x: 12.8d
+			y: 0.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6680EFA4FE4FD053"
+			linked_quest: "4D2EAC1D6297D46A"
+			x: 14.600000000000001d
+			y: 0.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "4CC583688F7D50F2"
+			linked_quest: "369ADDFED79DC092"
+			x: 16.4d
+			y: 0.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "27A370AE9FD94FE2"
+			linked_quest: "552B4829487AB4FE"
+			x: 7.4d
+			y: 2.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "77F305E8214DF41B"
+			linked_quest: "24D92FA1527C4911"
+			x: 9.200000000000001d
+			y: 2.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "128E53ACC6883AFF"
+			linked_quest: "325DCD22006ACC67"
+			x: 11.0d
+			y: 2.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "64DAAA7344300919"
+			linked_quest: "4336E19ADA7883F8"
+			x: 12.8d
+			y: 2.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5B30B87686E3FF2A"
+			linked_quest: "4D3A14E0FB018D7D"
+			x: 14.600000000000001d
+			y: 2.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "50A8769EE8ECB913"
+			linked_quest: "24C6D6AA746D1250"
+			x: 7.4d
+			y: 4.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "203CBF9997D29D80"
+			linked_quest: "22CAC358C7949E9E"
+			x: 9.200000000000001d
+			y: 4.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "70A51AC31F43CA0D"
+			linked_quest: "1C4E79176CC86681"
+			x: 11.0d
+			y: 4.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "112AF0DF77AC3374"
+			linked_quest: "449B9A75C4E39244"
+			x: 12.8d
+			y: 4.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3485A51BE456D1D7"
+			linked_quest: "160288286B75F286"
+			x: 7.4d
+			y: 6.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0B72FF77947E14FD"
+			linked_quest: "1215FFF100A08EDD"
+			x: 9.200000000000001d
+			y: 6.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "08A61853D716668E"
+			linked_quest: "29987CE0DE13DBB0"
+			x: 11.0d
+			y: 6.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "276D0F6C3DA1764B"
+			linked_quest: "21D86CC9146A3995"
+			x: 12.8d
+			y: 6.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "00D00205FCF189B5"
+			linked_quest: "6F1F99C3B7B9A126"
+			x: 14.600000000000001d
+			y: 6.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0E9DE66851C268A4"
+			linked_quest: "21F5FC0F64EDB316"
+			x: 16.4d
+			y: 6.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3B75933C0E78E80D"
+			linked_quest: "19626B2036B559BC"
+			x: 7.4d
+			y: 9.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0DFA9C6E0BCEEA9E"
+			linked_quest: "6B518875182B45F9"
+			x: 9.200000000000001d
+			y: 9.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "436C359AF1F59466"
+			linked_quest: "5035FDAF10312CCE"
+			x: 11.0d
+			y: 9.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "462D302DB92F1771"
+			linked_quest: "439D760FDFB10897"
+			x: 12.8d
+			y: 9.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "102C4BC8600457FF"
+			linked_quest: "65B1D880B8906CC3"
+			x: 14.600000000000001d
+			y: 9.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "77D72908F4C1D014"
+			linked_quest: "761140E8232C283E"
+			x: 7.4d
+			y: 11.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1A70D903E36C8272"
+			linked_quest: "28CA23FE1CAE608A"
+			x: 9.200000000000001d
+			y: 11.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0279CC1E5054E634"
+			linked_quest: "6756E16A63A90E7B"
+			x: 11.0d
+			y: 11.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "335B5606FEAE59F5"
+			linked_quest: "308AB6474AEA6EA6"
+			x: 12.8d
+			y: 11.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "572D06DFE8915CA8"
+			linked_quest: "44B7924E36B8E38F"
+			x: 14.600000000000001d
+			y: 11.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1DFEC694009C2EB6"
+			linked_quest: "17BFC59148D34EB5"
+			x: 7.4d
+			y: 13.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "069B77E0FC690ABF"
+			linked_quest: "5B344697FA1331D1"
+			x: 9.200000000000001d
+			y: 13.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6B49DBD1D89E08AB"
+			linked_quest: "5C39981404C8EE52"
+			x: 11.0d
+			y: 13.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "080906A21392DD46"
+			linked_quest: "5E4B4E7FFF5DE99F"
+			x: 12.8d
+			y: 13.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "222BBAC871F5F932"
+			linked_quest: "297DB299F9D89536"
+			x: 7.4d
+			y: 15.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "671E72BFE76A5F31"
+			linked_quest: "6D5C5742C4D89DE7"
+			x: 9.200000000000001d
+			y: 15.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6B048B70E2ED2010"
+			linked_quest: "16CFB14C03316BB0"
+			x: 11.0d
+			y: 15.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "4401ED9C5D866449"
+			linked_quest: "077905B592676E7F"
+			x: 12.8d
+			y: 15.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "309087F27A38BD54"
+			linked_quest: "545784C108D9100F"
+			x: 14.600000000000001d
+			y: 15.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0186EEA56236FB87"
+			linked_quest: "1A48625C5C436191"
+			x: 16.4d
+			y: 15.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5A6E7CD56DAC39FF"
+			linked_quest: "0044B8AD65BAA68C"
+			x: 7.4d
+			y: 18.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "2F0FA56C6E0787E3"
+			linked_quest: "6CB2431ECF68A4EE"
+			x: 9.200000000000001d
+			y: 18.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "45F85CFBABFC9B92"
+			linked_quest: "57F92CC5E1EDF296"
+			x: 11.0d
+			y: 18.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "59B6718DB63F04A3"
+			linked_quest: "12BC2BB9912EB58F"
+			x: 12.8d
+			y: 18.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "015F5DBA7DB55B7F"
+			linked_quest: "4C4DA255B43CA750"
+			x: 14.600000000000001d
+			y: 18.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "4F4EE4F53969D23D"
+			linked_quest: "6EF5DBED7B850783"
+			x: 7.4d
+			y: 20.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5CB1479502E729F0"
+			linked_quest: "0EC648EDBB98054E"
+			x: 9.200000000000001d
+			y: 20.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "291CC75DF56751C5"
+			linked_quest: "36BE51FD748FD0ED"
+			x: 11.0d
+			y: 20.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1F7CFF39FD815D47"
+			linked_quest: "662A51D1CD8A3D6A"
+			x: 12.8d
+			y: 20.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "7196461A0792C4D6"
+			linked_quest: "395D645A3E5B49B2"
+			x: 14.600000000000001d
+			y: 20.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1FDEA21E4B7F482A"
+			linked_quest: "2CD4EBA0FE712617"
+			x: 7.4d
+			y: 22.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0078CC81D4011B0A"
+			linked_quest: "2D13A153809873E8"
+			x: 9.200000000000001d
+			y: 22.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1136E894A1EAA08F"
+			linked_quest: "59DD2996A19ADBBC"
+			x: 11.0d
+			y: 22.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "68431389B59FC9B9"
+			linked_quest: "53FF22A7950A8E13"
+			x: 12.8d
+			y: 22.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1AEF5C471BE881AB"
+			linked_quest: "5758A92019C85E2A"
+			x: 14.600000000000001d
+			y: 22.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6BA554938445F4B3"
+			linked_quest: "586385B9117F644E"
+			x: 16.4d
+			y: 22.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3E74C6933B968989"
+			linked_quest: "31D90437FD8A91C1"
+			x: 7.4d
+			y: 24.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "17AB0741454DC724"
+			linked_quest: "7C4803DCD118F9BD"
+			x: 9.200000000000001d
+			y: 24.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5CA33380BBECFFE2"
+			linked_quest: "2CEDA2B9D890B21A"
+			x: 11.0d
+			y: 24.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "19706DF21F166D6D"
+			linked_quest: "1C514FFD6FCC8FBB"
+			x: 12.8d
+			y: 24.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0E6B11BA69E982CD"
+			linked_quest: "7D3D332E1FE17E69"
+			x: 14.600000000000001d
+			y: 24.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "2146D3679C842465"
+			linked_quest: "72C689407DE3184E"
+			x: 16.4d
+			y: 24.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "59C203FD371C99A8"
+			linked_quest: "43170CAE236060C6"
+			x: 7.4d
+			y: 27.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "2FCDE0ACC7880C17"
+			linked_quest: "3F9FF894C307C6C4"
+			x: 9.200000000000001d
+			y: 27.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3A19097ED6F36993"
+			linked_quest: "0942183D2EDA4CED"
+			x: 11.0d
+			y: 27.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "60812E6A5B1537AE"
+			linked_quest: "1B9CD706FE05DA42"
+			x: 12.8d
+			y: 27.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1ABC2CB042DF5B1A"
+			linked_quest: "21252A8720956CBD"
+			x: 14.600000000000001d
+			y: 27.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6496F5389E3E75E5"
+			linked_quest: "2CE189831C64C7FD"
+			x: 7.4d
+			y: 29.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "7CBC63282C02A856"
+			linked_quest: "6D4B4CDA68228254"
+			x: 9.200000000000001d
+			y: 29.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3E2583BD0D41152B"
+			linked_quest: "710BCD3AE9693621"
+			x: 11.0d
+			y: 29.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "680B1D89C482D797"
+			linked_quest: "0BDEBAA10D9FF828"
+			x: 12.8d
+			y: 29.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3D1A01D2C2EAD2EC"
+			linked_quest: "7353BFECFD0ECAC0"
+			x: 14.600000000000001d
+			y: 29.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0C76D44901261436"
+			linked_quest: "65201CF1B15235C1"
+			x: 16.4d
+			y: 29.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "27F818920FD4C91E"
+			linked_quest: "0CC3D5212C0C2D4F"
+			x: 7.4d
+			y: 31.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6ABD3A8C4426CBC7"
+			linked_quest: "15FBA17528C44BA2"
+			x: 9.200000000000001d
+			y: 31.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "4D45698AC512A483"
+			linked_quest: "1E8ED49FD695E857"
+			x: 11.0d
+			y: 31.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0301E5CDB6FDF3CE"
+			linked_quest: "3CECCD607A7B079F"
+			x: 12.8d
+			y: 31.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "103BA1163492FB7E"
+			linked_quest: "2142613B31E4E265"
+			x: 14.600000000000001d
+			y: 31.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6B2459092120BC32"
+			linked_quest: "43AAB140AF110519"
+			x: 7.4d
+			y: 33.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "59C5724808134A59"
+			linked_quest: "34B92D801561F4A6"
+			x: 9.200000000000001d
+			y: 33.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0CBEDB73B46CAC09"
+			linked_quest: "70495E6176CB7400"
+			x: 11.0d
+			y: 33.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "2CE9710E8CBC4E14"
+			linked_quest: "0B3099B0342E7F1F"
+			x: 12.8d
+			y: 33.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "18FA525572A230D3"
+			linked_quest: "6B620EC0DCDC158C"
+			x: 14.600000000000001d
+			y: 33.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "005CB2983BE49297"
+			linked_quest: "34168CFA153DE3C7"
+			x: 16.4d
+			y: 33.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0ACC6C95404C0F0A"
+			linked_quest: "5EBBA2A05BD06C00"
+			x: 7.4d
+			y: 36.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3753129CDDA1A3D3"
+			linked_quest: "56849FD465DC8961"
+			x: 9.200000000000001d
+			y: 36.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0405A136480E1183"
+			linked_quest: "6C9CCAD3EFF1CA4D"
+			x: 11.0d
+			y: 36.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "636BD1A59C5D59E8"
+			linked_quest: "7B62EC68219EA06F"
+			x: 12.8d
+			y: 36.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "680BC23310C19E3F"
+			linked_quest: "22972D6FF05E89D4"
+			x: 14.600000000000001d
+			y: 36.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "044F149CEC273829"
+			linked_quest: "471106DA07E96435"
+			x: 7.4d
+			y: 38.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "39B7A549FB82A06A"
+			linked_quest: "3457802BFB35725E"
+			x: 9.200000000000001d
+			y: 38.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6B80149272AB8553"
+			linked_quest: "1AA3AFCD705170E5"
+			x: 11.0d
+			y: 38.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "29412F770D7E9D49"
+			linked_quest: "129897151367A9CD"
+			x: 12.8d
+			y: 38.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5B1832B0AE76DBFF"
+			linked_quest: "351D1A2029983DE3"
+			x: 14.600000000000001d
+			y: 38.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "06837C681E8E38BD"
+			linked_quest: "7F2D78FC593D45CB"
+			x: 7.4d
+			y: 40.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "7B2E1B5D5EC10092"
+			linked_quest: "173F2E704A149705"
+			x: 9.200000000000001d
+			y: 40.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "208E7F211863EF8A"
+			linked_quest: "385095A12268D2B6"
+			x: 11.0d
+			y: 40.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1CC65F0FD6FB4A87"
+			linked_quest: "23C8CC244C7A4CF6"
+			x: 12.8d
+			y: 40.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "115442B793635220"
+			linked_quest: "3EFA1784AF752EC2"
+			x: 14.600000000000001d
+			y: 40.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "064E6BD0DB21B7E8"
+			linked_quest: "06C9C611EE01737D"
+			x: 7.4d
+			y: 42.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "022E6A942411FA0C"
+			linked_quest: "0444A22B00055904"
+			x: 9.200000000000001d
+			y: 42.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "322CBC654867471A"
+			linked_quest: "2E4CDC196B65D181"
+			x: 11.0d
+			y: 42.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "4B9CF855225C4297"
+			linked_quest: "057D872EB7A79DD5"
+			x: 7.4d
+			y: 45.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0F49E55E988F25E8"
+			linked_quest: "0A94B21C5686417D"
+			x: 9.200000000000001d
+			y: 45.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5C51E0DCE413279F"
+			linked_quest: "66C95A438A125183"
+			x: 11.0d
+			y: 45.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "4599BC05A9A89FCE"
+			linked_quest: "404495C1566651DA"
+			x: 12.8d
+			y: 45.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6ADA4AA754673D07"
+			linked_quest: "1D6E5D1315F09A3D"
+			x: 14.600000000000001d
+			y: 45.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5BCA00F84CF5457A"
+			linked_quest: "5D157819DA6685C3"
+			x: 7.4d
+			y: 47.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "788AB3332FA9E811"
+			linked_quest: "29044AC05E12EB22"
+			x: 9.200000000000001d
+			y: 47.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "148A3A5AF2AB9FF3"
+			linked_quest: "080D8BEB2D487DB5"
+			x: 11.0d
+			y: 47.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5A84E8C062FA7A93"
+			linked_quest: "32F494B6CEF8E315"
+			x: 12.8d
+			y: 47.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6EF262FEA911B27F"
+			linked_quest: "291092638AC69009"
+			x: 14.600000000000001d
+			y: 47.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3693D94CE6FAC91D"
+			linked_quest: "3D2EAFA837BF180F"
+			x: 16.4d
+			y: 47.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "00370F2FF6C5449C"
+			linked_quest: "08B6E9A30736B175"
+			x: 7.4d
+			y: 49.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "114A93F667EA1FC4"
+			linked_quest: "5BBE0BB8FCB3B21C"
+			x: 9.200000000000001d
+			y: 49.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "4F1174F794924F8F"
+			linked_quest: "5109268D07A608AF"
+			x: 11.0d
+			y: 49.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "34F3335C0645E1A6"
+			linked_quest: "29F07714720CE493"
+			x: 12.8d
+			y: 49.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "375D5AF2271B9ABB"
+			linked_quest: "1312CDA0EF287B29"
+			x: 14.600000000000001d
+			y: 49.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "60B98D14AF747D4D"
+			linked_quest: "0916C56C20DA2939"
+			x: 7.4d
+			y: 51.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "49AF1073FA157405"
+			linked_quest: "28085EAF0CD8990E"
+			x: 9.200000000000001d
+			y: 51.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5650FE2A5C015A96"
+			linked_quest: "525F8A0AF31469FE"
+			x: 11.0d
+			y: 51.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "01243F2340888026"
+			linked_quest: "22B3E177912E6EA3"
+			x: 12.8d
+			y: 51.75d
+		}
+	]
+	quests: [
+		{
+			icon: {
+				id: "create:cogwheel"
+			}
+			id: "4B7D184FD3EE6EA3"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "189AB2D4DEEEDE05"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 0.0d
+		}
+		{
+			icon: {
+				id: "createaddition:electric_motor"
+			}
+			id: "7F30D47B98C38CAD"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "114ACB09B8DE98A9"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 2.25d
+		}
+		{
+			icon: {
+				id: "subterrous:raw_wolfram"
+			}
+			id: "3A0251142792961A"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "5B2CD916348E26DB"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 4.5d
+		}
+		{
+			icon: {
+				id: "aeronautics:propeller_bearing"
+			}
+			id: "6D87FCCA0D8A0F7A"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3B7A14F289CD85CC"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 6.75d
+		}
+		{
+			icon: {
+				id: "aeronauticswinds:cotton_sail"
+			}
+			id: "20FE7E2D2D66656E"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "0BB7FF232858600F"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 9.0d
+		}
+		{
+			icon: {
+				id: "create_connected:brass_gearbox"
+			}
+			id: "045C6EA9D24F04B0"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "1635A136E67F9B3E"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 11.25d
+		}
+		{
+			icon: {
+				id: "brassterminal:storage_terminal"
+			}
+			id: "7A7DA53260DD3D86"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "25DF657913EADE5C"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 13.5d
+		}
+		{
+			icon: {
+				id: "irons_spellbooks:iron_spell_book"
+			}
+			id: "5242B0525EC2D026"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "486725C26817D9AD"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 15.75d
+		}
+		{
+			icon: {
+				id: "create_wizardry:blaze_caster"
+			}
+			id: "46533E83214C9AF6"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "601F7958A0F9A28B"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 18.0d
+		}
+		{
+			icon: {
+				id: "irons_artifice:flintlock"
+			}
+			id: "6EE0436CE3D04AF7"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4E66D43C75B76D7E"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 20.25d
+		}
+		{
+			icon: {
+				id: "ars_nouveau:source_gem"
+			}
+			id: "411C7419741DB683"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "57D6996C729FCF19"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 22.5d
+		}
+		{
+			icon: {
+				id: "thaumaturge:thaumonomicon"
+			}
+			id: "1E1DC5EC59E96B96"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "0399C39DBE1DBDAB"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 24.75d
+		}
+		{
+			icon: {
+				id: "create_thaumaturgy:arcane_assembler"
+			}
+			id: "60EF444852B529AC"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "1C929E500A2EE172"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 27.0d
+		}
+		{
+			icon: {
+				id: "cataclysm:void_eye"
+			}
+			id: "43DAE4DA9A2062AD"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "24234AC862FB0856"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 29.25d
+		}
+		{
+			icon: {
+				id: "ec_ad:amber"
+			}
+			id: "7CE2817FBB3B25D8"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "5C8B3F55534306C0"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 31.5d
+		}
+		{
+			icon: {
+				id: "undead_revamp2:rawbostrox"
+			}
+			id: "5FA23A8CA47A7665"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "5EDDB1801D4F01AF"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 33.75d
+		}
+		{
+			icon: {
+				id: "wan_ancient_beasts:eater_tooth"
+			}
+			id: "70FC4C881D622288"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "5E27E1265A365E2B"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 36.0d
+		}
+		{
+			icon: {
+				id: "legendarysurvivaloverhaul:canteen"
+			}
+			id: "7BF462DA3CD6D140"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "17F8AC1021B14991"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 38.25d
+		}
+		{
+			icon: {
+				id: "natures_spirit:coconut"
+			}
+			id: "372B78901294B8D5"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "414C6318A15F6563"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 40.5d
+		}
+		{
+			icon: {
+				id: "icys-better-horses:upgraded_saddle"
+			}
+			id: "70572507C75A4A32"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "0F77D114B0A6D5D4"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 42.75d
+		}
+		{
+			icon: {
+				id: "backpacked:backpack"
+			}
+			id: "4D7A94EA94BA6828"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "0931CF3389FEB312"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 45.0d
+		}
+		{
+			icon: {
+				id: "farmersdelight:cooking_pot"
+			}
+			id: "3C57D3FE36A4479B"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "05A2DB0EC692F823"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 47.25d
+		}
+		{
+			icon: {
+				id: "sliceanddice:slicer"
+			}
+			id: "5A39BEF50B1FB451"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4AB76B0B61FC510E"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 49.5d
+		}
+		{
+			icon: {
+				id: "framedblocks:framing_saw"
+			}
+			id: "0874C8872CF38315"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "364BF93027D8A6A7"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 51.75d
+		}
+		{
+			icon: {
+				id: "minecraft:map"
+			}
+			id: "3E45C424305374CF"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "03EE609F506F5589"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 54.0d
+		}
+	]
+}

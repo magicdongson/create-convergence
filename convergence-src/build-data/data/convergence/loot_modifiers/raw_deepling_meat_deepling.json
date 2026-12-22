@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "table": "convergence:entities/raw_deepling_meat",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "cataclysm:entities/deepling"
+    }
+  ]
+}

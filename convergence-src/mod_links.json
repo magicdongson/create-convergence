@@ -1,0 +1,481 @@
+{
+"aeronautics cataclysm": [
+1,
+[
+"cataclysm:void_eye"
+]
+],
+"aeronautics create": [
+29,
+[
+"aeronautics:levitite_blend",
+"cataclysm:void_eye",
+"aeronautics:levitite"
+]
+],
+"aeronautics create_dragons_plus": [
+1,
+[
+"create_dragons_plus:levitite_fragile_fluid_tank"
+]
+],
+"aeronautics ec_ad": [
+1,
+[
+"cataclysm:void_eye"
+]
+],
+"aeronautics simulated": [
+2,
+[
+"aeronautics:gyroscopic_propeller_bearing",
+"aeronautics:smart_propeller"
+]
+],
+"aeronauticswinds create": [
+35,
+[
+"aeronauticswinds:anchor_winch",
+"aeronauticswinds:andesite_mast",
+"aeronauticswinds:andesite_yard"
+]
+],
+"ars_creo ars_nouveau": [
+1,
+[
+"ars_creo:starbuncle_wheel"
+]
+],
+"ars_creo create": [
+1,
+[
+"ars_creo:starbuncle_wheel"
+]
+],
+"ars_n_spells ars_nouveau": [
+7,
+[
+"ars_n_spells:mana_infusion",
+"ars_n_spells:mana_well",
+"ars_n_spells:spell_transcription"
+]
+],
+"ars_n_spells irons_spellbooks": [
+4,
+[
+"ars_n_spells:mana_infusion",
+"ars_n_spells:mana_well",
+"ars_n_spells:spell_transcription"
+]
+],
+"ars_nouveau create": [
+13,
+[
+"ars_nouveau:arcane_core",
+"ars_nouveau:enchanting_apparatus",
+"ars_nouveau:imbuement_chamber"
+]
+],
+"ars_nouveau irons_spellbooks": [
+6,
+[
+"irons_spellbooks:arcane_essence",
+"ars_nouveau:source_gem",
+"ars_n_spells:mana_infusion"
+]
+],
+"ars_nouveau thaumaturge": [
+2,
+[
+"ars_nouveau:source_gem",
+"irons_spellbooks:arcane_essence"
+]
+],
+"backpacked create": [
+1,
+[
+"backpacked:backpack"
+]
+],
+"brassterminal create": [
+3,
+[
+"brassterminal:crafting_terminal",
+"brassterminal:storage_link",
+"brassterminal:storage_terminal"
+]
+],
+"cataclysm create": [
+46,
+[
+"cataclysm:abyss_eye",
+"cataclysm:ancient_spear",
+"cataclysm:black_steel_axe"
+]
+],
+"cataclysm create_dragons_plus": [
+2,
+[
+"cataclysm:void_stone",
+"cataclysm:pointed_icicle"
+]
+],
+"cataclysm createaddition": [
+1,
+[
+"cataclysm:mech_eye"
+]
+],
+"cataclysm ec_ad": [
+6,
+[
+"cataclysm:abyss_eye",
+"cataclysm:cursed_eye",
+"cataclysm:flame_eye"
+]
+],
+"cataclysm farmersdelight": [
+14,
+[
+"lendersdelight:coral_and_void",
+"lendersdelight:coral_chunk_sandwich",
+"lendersdelight:crystallized_coral_pie"
+]
+],
+"cataclysm irons_spellbooks": [
+23,
+[
+"cataclysm:cursed_eye",
+"cataclysm:flame_eye",
+"cataclysm:storm_eye"
+]
+],
+"cataclysm lendersdelight": [
+31,
+[
+"lendersdelight:ancient_knife",
+"lendersdelight:black_steel_knife",
+"lendersdelight:cursium_knife"
+]
+],
+"cataclysm subterrous": [
+1,
+[
+"cataclysm:mech_eye"
+]
+],
+"create create_connected": [
+91,
+[
+"create_connected:shear_pin",
+"create_connected:brake",
+"create_connected:brass_chute"
+]
+],
+"create create_dragons_plus": [
+19,
+[
+"create_dragons_plus:fluid_hatch",
+"create_dragons_plus:fragile_fluid_tank",
+"create_dragons_plus:dragon_breath"
+]
+],
+"create create_integrated_farming": [
+2,
+[
+"create_integrated_farming:fishing_net",
+"create_integrated_farming:vacuum_harvester"
+]
+],
+"create create_thaumaturgy": [
+67,
+[
+"create_thaumaturgy:arcane_assembler",
+"create_thaumaturgy:arcane_projector",
+"create_thaumaturgy:aura_barometer"
+]
+],
+"create create_wizardry": [
+42,
+[
+"createaddition:electrum_ingot",
+"create_wizardry:arcane_pipe",
+"create_wizardry:arcane_pump"
+]
+],
+"create createaddition": [
+62,
+[
+"cataclysm:mech_eye",
+"createaddition:electrum_ingot",
+"createaddition:electrum_amulet"
+]
+],
+"create ec_ad": [
+32,
+[
+"cataclysm:abyss_eye",
+"cataclysm:cursed_eye",
+"cataclysm:flame_eye"
+]
+],
+"create ends_delight": [
+2,
+[
+"ends_delight:chorus_flower_pie",
+"ends_delight:ender_noodle"
+]
+],
+"create farmersdelight": [
+23,
+[
+"farmersdelight:milk_bottle",
+"farmersdelight:rotten_tomato",
+"create_integrated_farming:fishing_net"
+]
+],
+"create framedblocks": [
+44,
+[
+"framedblocks:framed_centered_slab",
+"framedblocks:framed_centered_panel",
+"framedblocks:framed_divided_slab"
+]
+],
+"create irons_artifice": [
+15,
+[
+"irons_artifice:bullet",
+"irons_artifice:bullet",
+"irons_artifice:bullet"
+]
+],
+"create irons_spellbooks": [
+287,
+[
+"cataclysm:cursed_eye",
+"cataclysm:flame_eye",
+"cataclysm:storm_eye"
+]
+],
+"create legendarysurvivaloverhaul": [
+13,
+[
+"legendarysurvivaloverhaul:cold_string",
+"legendarysurvivaloverhaul:warm_string",
+"legendarysurvivaloverhaul:apple_juice"
+]
+],
+"create lendersdelight": [
+5,
+[
+"lendersdelight:ancient_knife",
+"lendersdelight:black_steel_knife",
+"lendersdelight:cursium_knife"
+]
+],
+"create mynethersdelight": [
+2,
+[
+"mynethersdelight:giant_takoyaki",
+"mynethersdelight:ghast_sourdough"
+]
+],
+"create natures_spirit": [
+8,
+[
+"create:experience_nugget",
+"create:crushed_raw_copper",
+"create:experience_nugget"
+]
+],
+"create oceansdelight": [
+1,
+[
+"oceansdelight:squid_rings"
+]
+],
+"create offroad": [
+7,
+[
+"offroad:borehead_bearing",
+"offroad:large_tire",
+"offroad:monstrous_tire"
+]
+],
+"create simulated": [
+38,
+[
+"create:andesite_alloy",
+"aeronautics:gyroscopic_propeller_bearing",
+"aeronautics:smart_propeller"
+]
+],
+"create sliceanddice": [
+4,
+[
+"sliceanddice:fertilizer",
+"sliceanddice:fertilizer",
+"sliceanddice:slicer"
+]
+],
+"create subterrous": [
+43,
+[
+"cataclysm:mech_eye",
+"create:experience_nugget",
+"create:experience_nugget"
+]
+],
+"create thaumaturge": [
+154,
+[
+"create:experience_nugget",
+"create:experience_nugget",
+"create:experience_nugget"
+]
+],
+"create undead_revamp2": [
+6,
+[
+"minecraft:bone",
+"minecraft:bone_meal",
+"create:experience_nugget"
+]
+],
+"create wan_ancient_beasts": [
+2,
+[
+"minecraft:bone_meal",
+"minecraft:bone_meal"
+]
+],
+"create_dragons_plus irons_spellbooks": [
+1,
+[
+"irons_spellbooks:frozen_bone"
+]
+],
+"create_dragons_plus legendarysurvivaloverhaul": [
+1,
+[
+"legendarysurvivaloverhaul:cold_string"
+]
+],
+"create_integrated_farming farmersdelight": [
+2,
+[
+"create_integrated_farming:fishing_net",
+"create_integrated_farming:roost"
+]
+],
+"create_thaumaturgy thaumaturge": [
+131,
+[
+"create_thaumaturgy:arcane_assembler",
+"create_thaumaturgy:arcane_formula",
+"create_thaumaturgy:arcane_projector"
+]
+],
+"create_wizardry createaddition": [
+1,
+[
+"createaddition:electrum_ingot"
+]
+],
+"create_wizardry irons_spellbooks": [
+35,
+[
+"create_wizardry:arcane_block",
+"create_wizardry:arcane_casing",
+"irons_spellbooks:arcane_ingot"
+]
+],
+"createaddition irons_spellbooks": [
+1,
+[
+"createaddition:tesla_coil"
+]
+],
+"createaddition subterrous": [
+4,
+[
+"cataclysm:mech_eye",
+"subterrous:wolfram_rod",
+"createaddition:alternator"
+]
+],
+"ec_ad irons_spellbooks": [
+5,
+[
+"cataclysm:cursed_eye",
+"cataclysm:flame_eye",
+"cataclysm:storm_eye"
+]
+],
+"ec_ad subterrous": [
+24,
+[
+"ec_ad:chorusoatl_boots",
+"ec_ad:chorusoatl_chestplate",
+"ec_ad:chorusoatl_helmet"
+]
+],
+"ends_delight farmersdelight": [
+31,
+[
+"ends_delight:half_dragon_egg_shell",
+"ends_delight:ender_pearl_grain",
+"ends_delight:assorted_salad"
+]
+],
+"farmersdelight lendersdelight": [
+31,
+[
+"lendersdelight:amethyst_crab_meat_stick",
+"lendersdelight:amethyst_crab_sandwich",
+"lendersdelight:berserker_stick"
+]
+],
+"farmersdelight mynethersdelight": [
+43,
+[
+"farmersdelight:straw",
+"mynethersdelight:boiled_egg",
+"mynethersdelight:burnt_roll"
+]
+],
+"farmersdelight oceansdelight": [
+14,
+[
+"oceansdelight:cabbage_wrapped_elder_guardian",
+"oceansdelight:braised_sea_pickle",
+"oceansdelight:guardian_soup"
+]
+],
+"farmersdelight sliceanddice": [
+1,
+[
+"sliceanddice:fertilizer"
+]
+],
+"irons_spellbooks simulated": [
+1,
+[
+"create:andesite_alloy"
+]
+],
+"irons_spellbooks thaumaturge": [
+2,
+[
+"irons_spellbooks:arcane_essence",
+"irons_spellbooks:arcane_essence"
+]
+],
+"offroad simulated": [
+1,
+[
+"offroad:wheel_mount"
+]
+]
+}

@@ -3,16 +3,16 @@
   "processing_time": 350,
   "ingredients": [
     {
-      "item": "undead_revamp2:bostroxore"
+      "item": "undead_revamp2:rawbostrox"
     }
   ],
   "results": [
     {
-      "id": "undead_revamp2:rawbostrox"
+      "id": "undead_revamp2:bostroxingot"
     },
     {
-      "id": "undead_revamp2:rawbostrox",
-      "chance": 0.75
+      "id": "undead_revamp2:bostroxingot",
+      "chance": 0.5
     },
     {
       "id": "create:experience_nugget",

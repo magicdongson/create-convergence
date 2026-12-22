@@ -1,0 +1,136 @@
+{
+ "boss.cursed.eye": [
+  "c.trophy.black_steel_ingot"
+ ],
+ "boss.monstrous.eye": [
+  "c.trophy.witherite_ingot"
+ ],
+ "c.cake": [
+  "b.cake",
+  "f.chorus",
+  "f.coral",
+  "f.core",
+  "f.horn",
+  "f.talon",
+  "m.core"
+ ],
+ "c.crate": [
+  "b.vault"
+ ],
+ "c.energy": [
+  "e.alt",
+  "e.accum"
+ ],
+ "c.motor": [
+  "e.motor",
+  "e.tesla"
+ ],
+ "c.tank": [
+  "b.tank",
+  "b.spout"
+ ],
+ "d.copycat": [
+  "a.zinc"
+ ],
+ "d.window": [
+  "tc.plating"
+ ],
+ "e.pump": [
+  "b.pump"
+ ],
+ "e.servo": [
+  "v.bearing"
+ ],
+ "k.bearing": [
+  "b.casing"
+ ],
+ "k.gbearing": [
+  "b.casing"
+ ],
+ "k.goggles": [
+  "a.goggles"
+ ],
+ "k.smart": [
+  "b.casing"
+ ],
+ "k.tire": [
+  "a.belt"
+ ],
+ "s.orb.blood": [
+  "c.trophy.cursium_ingot"
+ ],
+ "s.orb.ender": [
+  "c.trophy.void_core"
+ ],
+ "s.orb.evocation": [
+  "c.trophy.witherite_ingot"
+ ],
+ "s.orb.fire": [
+  "c.trophy.ignitium_ingot"
+ ],
+ "s.orb.ice": [
+  "c.trophy.black_steel_ingot"
+ ],
+ "s.orb.lightning": [
+  "c.trophy.essence_of_the_storm"
+ ],
+ "s.orb.nature": [
+  "f.core"
+ ],
+ "s.orb.protection": [
+  "c.trophy.ancient_metal_ingot"
+ ],
+ "s.pyro": [
+  "m.armor"
+ ],
+ "tc.assembler": [
+  "b.arm"
+ ],
+ "tc.drill": [
+  "a.drill"
+ ],
+ "u.tools": [
+  "a.wolfram"
+ ],
+ "v.cannon": [
+  "b.precision"
+ ],
+ "v.clutch": [
+  "a.sheet"
+ ],
+ "v.crank": [
+  "a.crank"
+ ],
+ "v.hatch": [
+  "b.drain"
+ ],
+ "wz.casing": [
+  "m.arcaneingot"
+ ],
+ "wz.channeler": [
+  "a.sheet",
+  "m.core"
+ ],
+ "wz.siphon": [
+  "b.drain"
+ ],
+ "x.annihilator": [
+  "c.trophy.black_steel_ingot",
+  "c.trophy.cursium_ingot"
+ ],
+ "x.bulwark": [
+  "c.trophy.ignitium_ingot"
+ ],
+ "x.cursed": [
+  "c.trophy.cursium_ingot"
+ ],
+ "x.helm": [
+  "c.trophy.ignitium_ingot"
+ ],
+ "x.incinerator": [
+  "c.trophy.ignitium_ingot"
+ ],
+ "x.lender": [
+  "c.trophy.ignitium_ingot"
+ ]
+}

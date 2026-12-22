@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "entries": [
+    "convergence:unlock_token_simple_dungeon",
+    "convergence:unlock_token_abandoned_mineshaft",
+    "convergence:unlock_token_stronghold_corridor",
+    "convergence:unlock_token_desert_pyramid",
+    "convergence:unlock_token_jungle_temple",
+    "convergence:unlock_token_end_city_treasure",
+    "convergence:leviathan_the_leviathan",
+    "convergence:maledictus_heart_maledictus",
+    "convergence:scylla_snake_scylla",
+    "convergence:netherite_monstrosity_meat_netherite_monstrosity",
+    "convergence:ender_golem_meat_ender_golem",
+    "convergence:coral_golem_meat_coral_golem",
+    "convergence:crab_legs_amethyst_crab",
+    "convergence:berserker_ignited_berserker",
+    "convergence:koboleton_meat_koboleton",
+    "convergence:raw_deepling_meat_deepling",
+    "convergence:raw_deepling_meat_deepling_angler",
+    "convergence:raw_deepling_meat_deepling_priest",
+    "convergence:raw_brute_deepling_meat_deepling_brute",
+    "convergence:raw_warlock_deepling_meat_deepling_warlock",
+    "convergence:cindaria_hat_cindaria",
+    "convergence:hippocamtus_hippocamtus",
+    "convergence:symbiocto_tentacle_symbiocto",
+    "convergence:urchinkin_urchinkin"
+  ]
+}

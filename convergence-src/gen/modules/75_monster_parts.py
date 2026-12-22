@@ -37,9 +37,9 @@ def build(g):
         g.tag("block", "c:ores", ["undead_revamp2:bostroxore"])
         g.tag("item", "c:raw_materials/bostrox", ["undead_revamp2:rawbostrox"])
         g.tag("item", "c:ingots/bostrox", ["undead_revamp2:bostroxingot"])
-        g.write("convergence:crushing/bostrox_ore", {"type": "create:crushing", "processing_time": 350,
-            "ingredients": [g.I("undead_revamp2:bostroxore")],
-            "results": [g.res("undead_revamp2:rawbostrox"), g.res("undead_revamp2:rawbostrox", 1, 0.75),
+        g.write("convergence:crushing/raw_bostrox", {"type": "create:crushing", "processing_time": 350,
+            "ingredients": [g.I("undead_revamp2:rawbostrox")],
+            "results": [g.res("undead_revamp2:bostroxingot"), g.res("undead_revamp2:bostroxingot", 1, 0.5),
                         g.res("create:experience_nugget", 1, 0.75)]})
     if g.has("wan_ancient_beasts"):
         # Ancient meat and toxlacanth work in every recipe that takes generic meat or fish.

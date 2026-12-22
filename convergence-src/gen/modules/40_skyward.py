@@ -11,3 +11,8 @@ def build(g):
     r = g.orig("aeronautics:mixing/levitite_blend")
     r["ingredients"].insert(0, g.I("#c:gems/amber"))
     g.write("aeronautics:mixing/levitite_blend", r)
+    # Levitite crystallized in the world drops nothing, so without this the Void Eye and the final cake cannot be made.
+    g.need("aeronautics:levitite")
+    g.write("convergence:compacting/levitite", {"type": "create:compacting", "heat_requirement": "heated",
+            "ingredients": [{"type": "neoforge:single", "amount": 1000, "fluid": "aeronautics:levitite_blend"}],
+            "results": [g.res("aeronautics:levitite")]})
