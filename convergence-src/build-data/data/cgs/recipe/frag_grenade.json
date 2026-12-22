@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "C": {
+      "tag": "c:nuggets/copper"
+    },
+    "G": {
+      "item": "irons_artifice:blackpowder"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "\u0416": {
+      "item": "create:cogwheel"
+    }
+  },
+  "pattern": [
+    " C\u0416",
+    "IGB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "cgs:frag_grenade"
+  }
+}

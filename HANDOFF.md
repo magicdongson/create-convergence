@@ -163,7 +163,16 @@ unless it's marked **PENDING**.
 ## Animals and client fixes
 - `gen/modules/93_animals.py`: gives Naturalist animals and horses homes in the Nature's Spirit biomes their own tags miss (their lists mostly name Biomes O' Plenty and Terralith). Add a biome or animal in `HOMES`. The End, Nether, caves and the Upfall are left alone on purpose.
 - `brassterminal` `client/ModFixes.java` (reflection, skipped when the mod is absent): keeps the Tyz's Skills inventory button beside the creative and survival panels, and turns NukaTeam's Gun Lib arms back on (it hides them whenever Iris is installed).
-- Create: Gunsmithing 1.4.9 with NTGL 3.2.0 is NOT in the pack. It was tried in the separate Prism instance "Convergence Gunsmithing Test": loads, guns draw, arms show with the fix above. Shooting was not tested.
+
+## Create: Gunsmithing
+- Mods: Create: Gunsmithing 1.4.9 (`cgs`) and its library NTGL 3.2.0 (`ntgl`). Recipes: `gen/modules/94_gunsmithing.py`. Quests: `qc_guns.py`, chapter `guns`, keys `cg.*`.
+- Its lead, steel, sulfur and niter copied Immersive Engineering's. They are untagged, hidden and never made; its lead ore no longer generates; Nether sulfur ore stays and drops Immersive Engineering sulfur.
+- Links: blanks take Iron's Artifice blackpowder, rounds take its bullets, piercing rounds are a normal round plus a steel nugget. Guns take Artifice components (flintlock, revolver, shotgun) or Immersive Engineering ones (nailgun, gatling, launcher), the Blazegun takes cinder essence.
+- `config/ntgl-common.toml` has `blindMobs = false`: stun grenades that blind mobs can crash a server.
+- Hands were missing with shaders on; `brassterminal` `ModFixes` sets `Ntgl.irisLoaded` to false. Keep that when updating NTGL, and check it still exists.
+- Keys: X reload, Alt+X attachments, Ctrl+X melee, Home fire mode, End ammo type, Insert unload. X is shared with Iron's Artifice on purpose, each only acts on its own guns.
+- The guns have no flat texture. `quest_geo.py` draws their quest art from the 3D model.
+- Shooting has not been tested by hand.
 
 ## Rules learned
 - NeoForge 21.1 uses FML loader 4.0.45; leave fancymodloader 10.x off the classpath.

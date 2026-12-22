@@ -1,0 +1,43 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "c:nuggets/steel"
+  },
+  "results": [
+    {
+      "count": 6,
+      "id": "cgs:nail_steel"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "item": "immersiveengineering:nugget_steel"
+        }
+      ],
+      "results": [
+        {
+          "id": "immersiveengineering:nugget_steel"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "immersiveengineering:nugget_steel"
+        }
+      ],
+      "results": [
+        {
+          "id": "immersiveengineering:nugget_steel"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "immersiveengineering:nugget_steel"
+  }
+}

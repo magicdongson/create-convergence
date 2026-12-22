@@ -1,0 +1,16 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "cgs:round_revolver"
+    },
+    {
+      "tag": "c:nuggets/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "cgs:round_revolver_piercing"
+    }
+  ]
+}

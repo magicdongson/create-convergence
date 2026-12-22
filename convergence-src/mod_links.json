@@ -407,6 +407,36 @@
 "cataclysm:mech_eye"
 ]
 ],
+"cgs create": [
+54,
+[
+"cgs:flintlock",
+"cgs:frag_grenade",
+"cgs:blazegun"
+]
+],
+"cgs immersiveengineering": [
+23,
+[
+"cgs:gatling",
+"cgs:launcher",
+"cgs:nailgun"
+]
+],
+"cgs irons_artifice": [
+13,
+[
+"cgs:flintlock",
+"cgs:frag_grenade",
+"cgs:revolver"
+]
+],
+"cgs irons_spellbooks": [
+1,
+[
+"cgs:blazegun"
+]
+],
 "create create_connected": [
 91,
 [
@@ -502,23 +532,23 @@
 ]
 ],
 "create immersiveengineering": [
-178,
+197,
 [
 "aeronauticswinds:thermometer",
 "cataclysm:mechanical_fusion_anvil",
-"immersiveengineering:ingot_aluminum"
+"cgs:gatling"
 ]
 ],
 "create irons_artifice": [
-19,
+30,
 [
-"irons_artifice:bullet",
-"irons_artifice:bullet",
-"irons_artifice:bullet"
+"cgs:flintlock",
+"cgs:frag_grenade",
+"cgs:revolver"
 ]
 ],
 "create irons_spellbooks": [
-291,
+292,
 [
 "cataclysm:cursed_eye",
 "cataclysm:flame_eye",
@@ -879,11 +909,11 @@
 ]
 ],
 "immersiveengineering irons_artifice": [
-9,
+13,
 [
-"immersiveengineering:bullet_buckshot",
-"immersiveengineering:bullet_casull",
-"immersiveengineering:toolupgrade_revolver_magazine"
+"cgs:revolver",
+"cgs:shotgun",
+"cgs:paper_cartridge"
 ]
 ],
 "immersiveengineering irons_spellbooks": [

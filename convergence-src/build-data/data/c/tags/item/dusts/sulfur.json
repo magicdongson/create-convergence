@@ -5,5 +5,11 @@
       "id": "betterend:crystalline_sulphur",
       "required": false
     }
+  ],
+  "remove": [
+    {
+      "id": "cgs:sulfur",
+      "required": false
+    }
   ]
 }

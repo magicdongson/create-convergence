@@ -27,6 +27,7 @@ HINTS = {
     "u.citrine": "Break citrine clusters underground.",
     "ek.beet": "Seeds also drop now and then from grass cut with a &eHarvest Sickle&r.",
     "ek.egg": "Ice Spiders always drop one, Strays sometimes. It can be planted.",
+    "cg.tank": "Craft an empty Fluid Container, then fill it with water under a Spout.",
     "an.fly": "Use a &eCapture Net&r on one.",
     "ek.jam": "&eMendosteen Pods&r grow on green archwood trees.",
     "b.burner": "Craft an Empty Blaze Burner, then use it on a Blaze or a Blaze Spawner.",

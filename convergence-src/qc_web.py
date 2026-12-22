@@ -15,6 +15,8 @@ MODS = {
                   "Heavy industry. Create moves its goods and makes its power, and its steel goes back into engines, guns and armor."),
     "pixel": ("Protection Pixel", "protection_pixel:powerengine", TECH, ["protection_pixel"], ["pp.reactor", "pp.lining", "pp.helm", "pp.alloy", "pp.tosaki"],
               "Steam armor. Precision parts from Create over linings of Immersive Engineering steel."),
+    "guns": ("Gunsmithing", "cgs:gatling", TECH, ["cgs"], ["cg.flint", "cg.round", "cg.revolver", "cg.gatling", "cg.launcher"],
+             "Create: Gunsmithing. Steam-age guns that fire Iron's Artifice bullets and are built from Immersive Engineering steel."),
     "subterrous": ("Subterrous", "subterrous:raw_wolfram", TECH, ["subterrous"], ["u.raw", "a.wolfram", "u.rod", "u.tools"],
                    "Wolfram from deep underground. Precision Mechanisms, alternators and fossil armor all need it."),
     "sky": ("Aeronautics", "aeronautics:propeller_bearing", TECH, ["aeronautics", "simulated", "offroad"], ["k.assembler", "k.gyro", "k.bearing", "k.levitite", "k.envelope", "k.cannon"],

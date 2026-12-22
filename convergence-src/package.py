@@ -8,7 +8,7 @@ AFTER = ["create", "createaddition", "create_wizardry", "irons_spellbooks", "cat
          "upfall", "create_enchantment_industry", "arsdelight", "farmers_spell", "naturalist", "betterend", "betternether", "icys_better_horses",
          "terrain_slabs", "sereneseasons", "aeronauticswinds", "immersiveengineering", "occultism", "protection_pixel", "irons_artifice",
          "wan_ancient_beasts", "create_connected", "offroad", "ends_delight", "mynethersdelight", "oceansdelight", "lendersdelight",
-         "leans_extra_backpacks"]
+         "leans_extra_backpacks", "cgs", "ntgl"]
 toml = '''modLoader="lowcodefml"
 loaderVersion="[4,)"
 license="MIT"

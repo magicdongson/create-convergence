@@ -31,6 +31,19 @@
   "b.tank",
   "b.spout"
  ],
+ "cg.blaze": [
+  "b.tank"
+ ],
+ "cg.engine": [
+  "b.tank"
+ ],
+ "cg.hammer": [
+  "v.tank",
+  "v.piston"
+ ],
+ "cg.nailgun": [
+  "v.tank"
+ ],
  "d.copycat": [
   "a.zinc"
  ],

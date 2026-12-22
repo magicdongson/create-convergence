@@ -372,3 +372,13 @@ modelPart_hat:true
 key_key.occultism.backpack:key.keyboard.s:ALT
 key_key.occultism.ender_bag:key.keyboard.z:ALT
 key_key.occultism.storage_remote:key.keyboard.n:ALT
+key_key.ntgl.reload:key.keyboard.x
+key_key.ntgl.attachments:key.keyboard.x:ALT
+key_key.ntgl.melee:key.keyboard.x:CONTROL
+key_key.ntgl.fire_select:key.keyboard.home
+key_key.ntgl.ammo_select:key.keyboard.end
+key_key.ntgl.unload:key.keyboard.insert
+key_key.ntgl.inspect:key.keyboard.unknown
+key_key.ntgl.alt:key.keyboard.unknown
+key_key.ntgl.leave:key.keyboard.unknown
+key_key.ntgl.key_tips:key.keyboard.f4

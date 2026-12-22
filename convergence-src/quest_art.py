@@ -283,6 +283,10 @@ def icon(rid):
         res = base if ok else None
     elif m and m["elements"]:
         res = _render(m["elements"], m["textures"])
+    if res is None and _read(f"assets/{ns}/geo/weapons/{p}.geo.json"):  # only a 3D model: draw it from the side
+        import quest_geo
+        tex = Image.open(io.BytesIO(_read(f"assets/{ns}/textures/weapons/{p}/{p}.png"))).convert("RGBA")
+        res = quest_geo.render(_jget(f"assets/{ns}/geo/weapons/{p}.geo.json"), tex, p)
     if res is None:  # texture-name fallbacks
         for sub in (f"item/{p}", f"block/{p}", f"block/{p}_top", f"item/{p}_0"):
             t = _texture(f"{ns}:{sub}", {})

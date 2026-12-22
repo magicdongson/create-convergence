@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    {
+      "id": "cgs:lead_nugget",
+      "required": false
+    }
+  ]
+}
