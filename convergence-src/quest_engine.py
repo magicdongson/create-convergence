@@ -243,7 +243,12 @@ def write_all(OUT, REFS):
         bn = "bn_" + c["key"]
         art.banner(bn, strip_codes(c["title"]).replace("\u00b7", "-"), strip_codes(c["subtitle"]).replace("\u00b7", "-"), c["icons"], c["accent"])
         bw = 8.25
-        images = [picture(bn, (min(xs) + max(xs)) / 2 - bw / 2, min(ys) - 2.6, bw)]
+        # clear of the page's own art as well, and centred on it when the art is the page
+        mid, top = (min(xs) + max(xs)) / 2, min([min(ys) - 2.6] + [iy - 2.2 for _, _, iy, _ in c["extra_images"]])
+        for _, ix, _, iw in c["extra_images"]:
+            if len(c["extra_images"]) == 1 and iw > max(xs) - min(xs):
+                mid = ix + iw / 2
+        images = [picture(bn, mid - bw / 2, top, bw)]
         for name, ix, iy, iw in c["extra_images"]:
             images.append(picture(name, ix, iy, iw))
         nimg += len(images)

@@ -13,8 +13,8 @@
 			image: "convergence:textures/quests/bn_flow.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: 49.375d
-			y: 3.673d
+			x: 52.308d
+			y: -2.427d
 		}
 		{
 			height: 315.045d

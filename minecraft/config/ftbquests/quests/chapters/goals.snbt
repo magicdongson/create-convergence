@@ -13,8 +13,8 @@
 			image: "convergence:textures/quests/bn_goals.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: 16.875d
-			y: -1.177d
+			x: 17.35d
+			y: -1.427d
 		}
 		{
 			height: 77.107d

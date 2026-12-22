@@ -127,7 +127,6 @@ def build():
     for i, t in enumerate(HELP):
         assert art.text_w(t) < W * U - 20
         art.text_c(im, int(W * U / 2), 16 + 16 * i, t, art.CREAM, 1)
-    # the title banner sits above the topmost quest, so this one keeps it clear of the first cards
     qs = [Q("goal.help", "check", "Think backwards", [
         "You do not have to follow a questline. Start with something you want, and ask what it takes.", "",
         "Say you want one screen for all your chests. That screen needs a Precision Mechanism. The mechanism needs wolfram, and wolfram is deep underground. So today you go mining.", "",
