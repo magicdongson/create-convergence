@@ -12,7 +12,9 @@ Branch `claude/crossmod-compat-4ac2af`. Last updated 2026-12-22.
   - Create: Trading Floor 3.0.16
 - **Added to the branch** (`mods.lock.json` + `minecraft/mods/.index/*.pw.toml`): items 1, 3 and 9 only. Restore the jars with `tools/fetch_mods.py`.
 - **Item 7 (Create Ars Nouveau) is ON HOLD.** Its jar has real problems (see Known issues), so it waits for the user's decision.
-- **Test launch done (2026-12-22 15:35), items 1, 3 and 9 in "Test World":**
+- **Rebased on origin/main (2639453):** Central Kitchen and Farmer's Cutting removed, Kaleidoscope is the only kitchen, Waystones and others added. Re-tested at 15:40 on that pack with the same result: the game loaded, 66 recipe parse errors (the baseline), and no errors from the new mods.
+- **The pack's own `minecraft/mods/.index/farmers-cutting-*.pw.toml` files** are still in git after main removed those jars, and Prism deletes them when the game starts. I restored them after the test; main should remove them in git.
+- **First test launch (2026-12-22 15:35, before the rebase), items 1, 3 and 9 in "Test World":**
   - The game loaded and the player joined.
   - Recipe parse errors: 66, the same as the run before. All of them come from recipes for mods that aren't installed.
   - No errors or exceptions from deployer, trading_floor or createarscompat.
@@ -84,7 +86,7 @@ Recommended picks are items 1-6, 8 and 10 of audit §6.
   - Its essence recipe (1 essence + Source → 2 essences) would multiply essences, and its result uses `amount` where it should use `count`.
   - It replaces 183 Ars Nouveau textures with its own art.
   - Fixable only by overriding it from the generator, or by not installing it.
-- **Create: Trading Floor** mixes into Villager, WorkAtPoi and the vanilla trade listings. Watch for clashes with the villager-voices work, and for trade exploits.
+- **Create: Trading Floor** mixes into Villager, WorkAtPoi and the vanilla trade listings. The villager-voices branch was dropped, so only trade exploits remain to watch.
 - **Create: Deployer API** mixes heavily into Create's packager, stock ticker and factory gauge code, and bundles compat_manager 1.0.10, constants_manager 1.1.0 and mixinextras 0.5.5. It needs NeoForge ≥21.1.265; the instance has 21.1.268.
 - **Create: Wizardry** only allows Iron's up to 3.17.0. Don't update Iron's past 3.16.x until Wizardry updates.
 - **Ars 'n Spells** lets spells deal up to 5× damage (`max_damage_multiplier = 5.0`). This is a combat effect that already exists; flagged, not changed.
