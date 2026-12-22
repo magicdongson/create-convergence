@@ -9,12 +9,12 @@
 	id: "1C303CE0F9514388"
 	images: [
 		{
-			height: 1.8d
+			height: 1.805d
 			image: "convergence:textures/quests/bn_packs.png"
 			rotation: 0.0d
-			width: 9.6d
-			x: -2.8d
-			y: -4.9d
+			width: 9.625d
+			x: 2.0d
+			y: -3.827d
 		}
 	]
 	order_index: 14

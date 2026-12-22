@@ -9,12 +9,12 @@
 	id: "3A3EEC8359CAD962"
 	images: [
 		{
-			height: 1.8d
+			height: 1.805d
 			image: "convergence:textures/quests/bn_convergence.png"
 			rotation: 0.0d
-			width: 9.6d
-			x: -5.1d
-			y: -8.78d
+			width: 9.625d
+			x: -0.3d
+			y: -7.702d
 		}
 	]
 	order_index: 7

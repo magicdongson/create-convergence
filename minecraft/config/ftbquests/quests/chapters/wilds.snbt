@@ -9,12 +9,12 @@
 	id: "26E35687559C390F"
 	images: [
 		{
-			height: 1.8d
+			height: 1.805d
 			image: "convergence:textures/quests/bn_wilds.png"
 			rotation: 0.0d
-			width: 9.6d
-			x: -2.8d
-			y: -5.4d
+			width: 9.625d
+			x: 2.0d
+			y: -4.327d
 		}
 	]
 	order_index: 18

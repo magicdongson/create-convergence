@@ -113,6 +113,15 @@ def expand_desc(d):
 
 
 # ------------------------------------------------------------------ output
+def picture(name, left, top, width):
+    """A chapter picture, given its top left corner and width in quest-grid units.
+    FTB Quests places pictures by their centre, and draws their size at 6/7 of the grid step (button without its gap)."""
+    nw, nh = art.MADE[name]
+    height = width * nh / nw
+    return {"height": round(height * 7 / 6, 3), "image": f"convergence:textures/quests/{name}.png", "rotation": 0.0,
+            "width": round(width * 7 / 6, 3), "x": round(left + width / 2, 3), "y": round(top + height / 2, 3)}
+
+
 def write_all(OUT, REFS):
     os.makedirs(f"{OUT}/chapters", exist_ok=True)
     os.makedirs(f"{OUT}/lang", exist_ok=True)
@@ -227,17 +236,14 @@ def write_all(OUT, REFS):
                 LANG[f"quest.{qid}.quest_desc"] = expand_desc(q["desc"])
             nq += 1
         # banner above the quests
-        xs = [q["x"] for q in c["quests"]]
+        xs = [q["x"] for q in c["quests"]] + [l[1] for l in c["links"]]
         ys = [q["y"] - q["size"] / 2 for q in c["quests"]]
         bn = "bn_" + c["key"]
         art.banner(bn, strip_codes(c["title"]).replace("\u00b7", "-"), strip_codes(c["subtitle"]).replace("\u00b7", "-"), c["icons"], c["accent"])
-        bw = 9.6
-        images = [{"height": round(bw * 96 / 512, 3), "image": f"convergence:textures/quests/{bn}.png", "rotation": 0.0,
-                   "width": bw, "x": round((min(xs) + max(xs)) / 2 - bw / 2, 2), "y": round(min(ys) - 2.9, 2)}]
+        bw = 8.25
+        images = [picture(bn, (min(xs) + max(xs)) / 2 - bw / 2, min(ys) - 2.6, bw)]
         for name, ix, iy, iw in c["extra_images"]:
-            nw, nh = art.MADE[name]
-            images.append({"height": round(iw * nh / nw, 3), "image": f"convergence:textures/quests/{name}.png",
-                           "rotation": 0.0, "width": float(iw), "x": float(ix), "y": float(iy)})
+            images.append(picture(name, ix, iy, iw))
         nimg += len(images)
         # the same quest shown on a second page, with its live progress; lines are drawn on the page's own art instead
         links = [{"hide_dependency_lines": True, "id": hid(f"l/{c['key']}/{k}/{n}"), "linked_quest": alias[k], "x": float(x), "y": float(y)}

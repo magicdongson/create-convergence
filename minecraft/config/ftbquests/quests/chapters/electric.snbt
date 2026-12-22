@@ -9,12 +9,12 @@
 	id: "7917AE30405B57D8"
 	images: [
 		{
-			height: 1.8d
+			height: 1.805d
 			image: "convergence:textures/quests/bn_electric.png"
 			rotation: 0.0d
-			width: 9.6d
-			x: 1.2d
-			y: -8.03d
+			width: 9.625d
+			x: 6.0d
+			y: -6.952d
 		}
 	]
 	order_index: 3

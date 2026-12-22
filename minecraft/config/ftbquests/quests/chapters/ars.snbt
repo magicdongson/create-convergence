@@ -9,12 +9,12 @@
 	id: "3EF43B698F04E4E8"
 	images: [
 		{
-			height: 1.8d
+			height: 1.805d
 			image: "convergence:textures/quests/bn_ars.png"
 			rotation: 0.0d
-			width: 9.6d
-			x: 2.2d
-			y: -12.4d
+			width: 9.625d
+			x: 7.0d
+			y: -11.327d
 		}
 	]
 	order_index: 8

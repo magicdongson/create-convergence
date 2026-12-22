@@ -9,212 +9,212 @@
 	id: "2A2AC211BE09032B"
 	images: [
 		{
-			height: 1.8d
+			height: 1.805d
 			image: "convergence:textures/quests/bn_web.png"
 			rotation: 0.0d
-			width: 9.6d
-			x: -3.85d
-			y: -3.52d
+			width: 9.625d
+			x: 8.675d
+			y: -2.452d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_create.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: -1.0d
+			width: 30.8d
+			x: 13.2d
+			y: 0.0d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_electric.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 1.25d
+			width: 30.8d
+			x: 13.2d
+			y: 2.25d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_subterrous.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 3.5d
+			width: 30.8d
+			x: 13.2d
+			y: 4.5d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_sky.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 5.75d
+			width: 30.8d
+			x: 13.2d
+			y: 6.75d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_weather.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 8.0d
+			width: 30.8d
+			x: 13.2d
+			y: 9.0d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_addons.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 10.25d
+			width: 30.8d
+			x: 13.2d
+			y: 11.25d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_storage.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 12.5d
+			width: 30.8d
+			x: 13.2d
+			y: 13.5d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_irons.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 14.75d
+			width: 30.8d
+			x: 13.2d
+			y: 15.75d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_wizardry.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 17.0d
+			width: 30.8d
+			x: 13.2d
+			y: 18.0d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_artifice.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 19.25d
+			width: 30.8d
+			x: 13.2d
+			y: 20.25d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_ars.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 21.5d
+			width: 30.8d
+			x: 13.2d
+			y: 22.5d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_thaum.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 23.75d
+			width: 30.8d
+			x: 13.2d
+			y: 24.75d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_thaumcreate.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 26.0d
+			width: 30.8d
+			x: 13.2d
+			y: 27.0d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_cataclysm.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 28.25d
+			width: 30.8d
+			x: 13.2d
+			y: 29.25d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_fossils.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 30.5d
+			width: 30.8d
+			x: 13.2d
+			y: 31.5d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_undead.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 32.75d
+			width: 30.8d
+			x: 13.2d
+			y: 33.75d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_beasts.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 35.0d
+			width: 30.8d
+			x: 13.2d
+			y: 36.0d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_lso.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 37.25d
+			width: 30.8d
+			x: 13.2d
+			y: 38.25d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_wilds.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 39.5d
+			width: 30.8d
+			x: 13.2d
+			y: 40.5d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_horses.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 41.75d
+			width: 30.8d
+			x: 13.2d
+			y: 42.75d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_packs.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 44.0d
+			width: 30.8d
+			x: 13.2d
+			y: 45.0d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_kitchen.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 46.25d
+			width: 30.8d
+			x: 13.2d
+			y: 47.25d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_farming.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 48.5d
+			width: 30.8d
+			x: 13.2d
+			y: 49.5d
 		}
 		{
-			height: 2.0d
+			height: 2.334d
 			image: "convergence:textures/quests/web_framed.png"
 			rotation: 0.0d
-			width: 26.4d
-			x: 0.0d
-			y: 50.75d
+			width: 30.8d
+			x: 13.2d
+			y: 51.75d
 		}
 		{
-			height: 20.0d
+			height: 23.333d
 			image: "convergence:textures/quests/web_wheel.png"
 			rotation: 0.0d
-			width: 20.0d
-			x: 27.9d
-			y: -1.0d
+			width: 23.333d
+			x: 37.9d
+			y: 9.0d
 		}
 	]
 	order_index: 25

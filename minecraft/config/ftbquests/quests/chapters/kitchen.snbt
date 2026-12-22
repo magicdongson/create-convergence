@@ -9,12 +9,12 @@
 	id: "6B8D8A55F3E4D9DB"
 	images: [
 		{
-			height: 1.8d
+			height: 1.805d
 			image: "convergence:textures/quests/bn_kitchen.png"
 			rotation: 0.0d
-			width: 9.6d
-			x: 0.2d
-			y: -11.4d
+			width: 9.625d
+			x: 5.0d
+			y: -10.327d
 		}
 	]
 	order_index: 19

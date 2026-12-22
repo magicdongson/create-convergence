@@ -9,12 +9,12 @@
 	id: "47031732B562D86E"
 	images: [
 		{
-			height: 1.8d
+			height: 1.805d
 			image: "convergence:textures/quests/bn_thaum.png"
 			rotation: 0.0d
-			width: 9.6d
-			x: 2.2d
-			y: -10.4d
+			width: 9.625d
+			x: 7.0d
+			y: -9.327d
 		}
 	]
 	order_index: 9

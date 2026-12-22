@@ -122,8 +122,9 @@ unless it's marked **PENDING**.
 - Things mods hand out in code cannot be seen by the tool; they are listed with their hints in `quest_hints.py`.
 - Found and fixed: the Void Eye and the final cake could not be made, because Levitite could not be picked up (now `convergence:compacting/levitite`); Lender's Delight ships no loot data, so no raw boss meat dropped (`83_boss_meat.py`); the backpack Unlock Token had no source (now in 6 kinds of vanilla chest); the Research Table, Bostrox ore and Anchor quests asked for items you can never hold.
 - `g.loot(name, target, table)` adds one of our loot tables to another mod's.
-- Mod Map (`qc_web.py`): one row per mod, made of quest links to the real quests, plus a wheel of shared recipes. To add a mod, add a row to `MODS`.
-- Not yet seen in game: the Mod Map page, and the new drops.
+- Mod Map (`qc_web.py`): one row per mod, made of quest links to the real quests, plus a wheel of shared recipes. To add a mod, add a row to `MODS`. FTB Quests places chapter pictures by their centre and draws their size at 6/7 of the grid step; `quest_engine.picture()` converts, so give it top-left corners in grid units.
+- Run `gen_quests.py` with the game CLOSED: the game writes its own copy of the quest files when it exits, which undoes a book generated while it was open.
+- Not yet seen in game: the new drops, and the Mod Map after its pictures were lined up.
 
 ## Rain and weather
 - Create Atmospherics replaces vanilla weather with its own regions. With `rainOnlyBeneathClouds = true` (common config), `/weather rain` shows nothing; use `/atmospherics weather rain 600 world`, and `/atmospherics weather reset world` to hand it back. Setting it to false gives plain vanilla rain instead, without the regional storms.

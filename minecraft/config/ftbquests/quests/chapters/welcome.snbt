@@ -9,12 +9,12 @@
 	id: "771267F7D4636F44"
 	images: [
 		{
-			height: 1.8d
+			height: 1.805d
 			image: "convergence:textures/quests/bn_welcome.png"
 			rotation: 0.0d
-			width: 9.6d
-			x: -3.55d
-			y: -5.53d
+			width: 9.625d
+			x: 1.25d
+			y: -4.452d
 		}
 	]
 	order_index: 0

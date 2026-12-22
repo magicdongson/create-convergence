@@ -9,12 +9,12 @@
 	id: "0C2E6F7D5C797ABD"
 	images: [
 		{
-			height: 1.8d
+			height: 1.805d
 			image: "convergence:textures/quests/bn_brass.png"
 			rotation: 0.0d
-			width: 9.6d
-			x: 1.2d
-			y: -6.9d
+			width: 9.625d
+			x: 6.0d
+			y: -5.827d
 		}
 	]
 	order_index: 2

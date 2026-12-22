@@ -15,10 +15,10 @@ MODS = {
                    "Wolfram from deep underground. Precision Mechanisms, alternators and fossil armor all need it."),
     "sky": ("Aeronautics", "aeronautics:propeller_bearing", TECH, ["aeronautics", "simulated", "offroad"], ["k.assembler", "k.gyro", "k.bearing", "k.levitite", "k.envelope", "k.cannon"],
             "Airships and vehicles. Gyroscopes take Arcane Essence, Levitite takes amber, and Levitite makes the Void Eye."),
-    "weather": ("Atmospherics & Seasons", "aeronauticswinds:cotton_sail", TECH, ["aeronauticswinds", "sereneseasons"], ["w.seasons", "v.sail", "v.anem", "v.green", "v.anchor"],
-                "Wind, storms and seasons. Weather moves ships, and seasons change crops and body temperature."),
-    "addons": ("Connected & Dragons Plus", "create_connected:brass_gearbox", TECH, ["create_connected", "create_dragons_plus"], ["v.hatch", "v.freeze", "v.ending", "v.clutch", "v.gearbox"],
-               "More Create parts, plus Bulk Freezing and Bulk Ending with fans."),
+    "weather": ("Weather & Seasons", "aeronauticswinds:cotton_sail", TECH, ["aeronauticswinds", "sereneseasons"], ["w.seasons", "v.sail", "v.anem", "v.green", "v.anchor"],
+                "Create: Atmospherics and Serene Seasons. Weather moves ships, and seasons change crops and body temperature."),
+    "addons": ("Create Add-ons", "create_connected:brass_gearbox", TECH, ["create_connected", "create_dragons_plus"], ["v.hatch", "v.freeze", "v.ending", "v.clutch", "v.gearbox"],
+               "Create: Connected and Create: Dragons Plus. More parts, plus Bulk Freezing and Bulk Ending with fans."),
     "storage": ("Brass Terminal", "brassterminal:storage_terminal", TECH, ["brassterminal"], ["b.vault", "t.link", "t.terminal", "t.crafting"],
                 "One screen for every vault and chest. Built from brass sheets and Precision Mechanisms."),
     "irons": ("Iron's Spells", "irons_spellbooks:iron_spell_book", MAGIC, ["irons_spellbooks", "aces_spell_utils"], ["m.essence", "m.book", "m.mithril", "m.orb", "s.orbs", "boss.deadking"],
@@ -78,6 +78,7 @@ PITCH, STEP, X0, XL, WIDTH, CHIPS = 2.25, 1.8, 7.4, 17.9, 26.4, 8
 def row_art(key):
     name, _, col, _, stages, _ = MODS[key]
     im = art.panel(int(WIDTH * U), 2 * U, col)
+    assert art.text_w(name, 2) < (X0 - 0.6) * U - 92, f"{name} is too long for its row"
     art.text(im, 92, 26, name, art.BRASS_L, 2)
     n = len(SHARED[key])
     note = "stands on its own" if not n else f"shares recipes with {n} mod" + "s" * (n > 1) + (f" (top {CHIPS} shown)" if n > CHIPS else "")

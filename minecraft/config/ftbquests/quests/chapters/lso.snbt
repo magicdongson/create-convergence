@@ -9,12 +9,12 @@
 	id: "6B33F5DBF07D5208"
 	images: [
 		{
-			height: 1.8d
+			height: 1.805d
 			image: "convergence:textures/quests/bn_lso.png"
 			rotation: 0.0d
-			width: 9.6d
-			x: -1.8d
-			y: -9.03d
+			width: 9.625d
+			x: 3.0d
+			y: -7.952d
 		}
 	]
 	order_index: 13

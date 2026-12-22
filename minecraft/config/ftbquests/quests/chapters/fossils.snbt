@@ -9,12 +9,12 @@
 	id: "6122C7595DF67052"
 	images: [
 		{
-			height: 1.8d
+			height: 1.805d
 			image: "convergence:textures/quests/bn_fossils.png"
 			rotation: 0.0d
-			width: 9.6d
-			x: -3.3d
-			y: -10.4d
+			width: 9.625d
+			x: 1.5d
+			y: -9.327d
 		}
 	]
 	order_index: 15

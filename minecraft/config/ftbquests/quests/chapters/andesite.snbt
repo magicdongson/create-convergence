@@ -9,12 +9,12 @@
 	id: "389A69AC5D10DDEA"
 	images: [
 		{
-			height: 1.8d
+			height: 1.805d
 			image: "convergence:textures/quests/bn_andesite.png"
 			rotation: 0.0d
-			width: 9.6d
-			x: -1.3d
-			y: -5.9d
+			width: 9.625d
+			x: 3.5d
+			y: -4.827d
 		}
 	]
 	order_index: 1

@@ -9,12 +9,12 @@
 	id: "6DA9D23D0A2D7F8E"
 	images: [
 		{
-			height: 1.8d
+			height: 1.805d
 			image: "convergence:textures/quests/bn_wizardry.png"
 			rotation: 0.0d
-			width: 9.6d
-			x: -1.8d
-			y: -5.9d
+			width: 9.625d
+			x: 3.0d
+			y: -4.827d
 		}
 	]
 	order_index: 11

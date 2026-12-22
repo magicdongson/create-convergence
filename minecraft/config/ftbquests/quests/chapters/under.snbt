@@ -9,12 +9,12 @@
 	id: "65CA1DAC6D9199B0"
 	images: [
 		{
-			height: 1.8d
+			height: 1.805d
 			image: "convergence:textures/quests/bn_under.png"
 			rotation: 0.0d
-			width: 9.6d
-			x: -1.8d
-			y: -6.4d
+			width: 9.625d
+			x: 3.0d
+			y: -5.327d
 		}
 	]
 	order_index: 17

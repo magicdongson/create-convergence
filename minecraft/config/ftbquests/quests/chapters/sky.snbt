@@ -9,12 +9,12 @@
 	id: "39AD412DEC6ACAC7"
 	images: [
 		{
-			height: 1.8d
+			height: 1.805d
 			image: "convergence:textures/quests/bn_sky.png"
 			rotation: 0.0d
-			width: 9.6d
-			x: -1.8d
-			y: -7.9d
+			width: 9.625d
+			x: 3.0d
+			y: -6.827d
 		}
 	]
 	order_index: 5

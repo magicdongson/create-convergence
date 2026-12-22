@@ -9,12 +9,12 @@
 	id: "1A10692BCED0A741"
 	images: [
 		{
-			height: 1.8d
+			height: 1.805d
 			image: "convergence:textures/quests/bn_storage.png"
 			rotation: 0.0d
-			width: 9.6d
-			x: 0.2d
-			y: -6.6d
+			width: 9.625d
+			x: 5.0d
+			y: -5.527d
 		}
 	]
 	order_index: 21

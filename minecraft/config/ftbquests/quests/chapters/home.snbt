@@ -9,12 +9,12 @@
 	id: "399F34EABCF82FC4"
 	images: [
 		{
-			height: 1.8d
+			height: 1.805d
 			image: "convergence:textures/quests/bn_home.png"
 			rotation: 0.0d
-			width: 9.6d
-			x: -3.3d
-			y: -5.4d
+			width: 9.625d
+			x: 1.5d
+			y: -4.327d
 		}
 	]
 	order_index: 23
