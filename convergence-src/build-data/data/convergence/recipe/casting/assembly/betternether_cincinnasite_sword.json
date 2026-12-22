@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "alloygear:cincinnasite_sword_head"
+    },
+    {
+      "item": "create_wt:handle"
+    }
+  ],
+  "result": {
+    "id": "betternether:cincinnasite_sword"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloygear"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betternether"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_wt"
+    }
+  ]
+}

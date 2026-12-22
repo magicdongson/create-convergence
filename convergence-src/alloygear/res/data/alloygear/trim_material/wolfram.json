@@ -1,0 +1,9 @@
+{
+ "asset_name": "alloygear_wolfram",
+ "ingredient": "subterrous:wolfram_ingot",
+ "item_model_index": 0.912,
+ "description": {
+  "translate": "trim_material.alloygear.wolfram",
+  "color": "#7B7466"
+ }
+}

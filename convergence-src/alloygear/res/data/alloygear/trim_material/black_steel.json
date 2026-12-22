@@ -1,0 +1,9 @@
+{
+ "asset_name": "alloygear_black_steel",
+ "ingredient": "cataclysm:black_steel_ingot",
+ "item_model_index": 0.925,
+ "description": {
+  "translate": "trim_material.alloygear.black_steel",
+  "color": "#2F3440"
+ }
+}

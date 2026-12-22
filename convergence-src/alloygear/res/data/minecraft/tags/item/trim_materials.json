@@ -1,0 +1,141 @@
+{
+ "replace": false,
+ "values": [
+  {
+   "id": "immersiveengineering:ingot_silver",
+   "required": false
+  },
+  {
+   "id": "immersiveengineering:ingot_lead",
+   "required": false
+  },
+  {
+   "id": "createaddition:electrum_ingot",
+   "required": false
+  },
+  {
+   "id": "immersiveengineering:nugget_netherite",
+   "required": false
+  },
+  {
+   "id": "create:zinc_ingot",
+   "required": false
+  },
+  {
+   "id": "create:brass_ingot",
+   "required": false
+  },
+  {
+   "id": "alloyed:bronze_ingot",
+   "required": false
+  },
+  {
+   "id": "immersiveengineering:ingot_constantan",
+   "required": false
+  },
+  {
+   "id": "immersiveengineering:ingot_nickel",
+   "required": false
+  },
+  {
+   "id": "immersiveengineering:ingot_aluminum",
+   "required": false
+  },
+  {
+   "id": "immersiveengineering:ingot_uranium",
+   "required": false
+  },
+  {
+   "id": "immersiveengineering:ingot_steel",
+   "required": false
+  },
+  {
+   "id": "subterrous:wolfram_ingot",
+   "required": false
+  },
+  {
+   "id": "thaumaturge:quicksilver",
+   "required": false
+  },
+  {
+   "id": "irons_spellbooks:mithril_ingot",
+   "required": false
+  },
+  {
+   "id": "irons_spellbooks:pyrium_ingot",
+   "required": false
+  },
+  {
+   "id": "irons_spellbooks:arcane_ingot",
+   "required": false
+  },
+  {
+   "id": "occultism:iesnium_ingot",
+   "required": false
+  },
+  {
+   "id": "upfall:levitite_ingot",
+   "required": false
+  },
+  {
+   "id": "upfall:nimbusite_ingot",
+   "required": false
+  },
+  {
+   "id": "betterend:thallasium_ingot",
+   "required": false
+  },
+  {
+   "id": "betterend:terminite_ingot",
+   "required": false
+  },
+  {
+   "id": "betterend:aeternium_ingot",
+   "required": false
+  },
+  {
+   "id": "betternether:cincinnasite_ingot",
+   "required": false
+  },
+  {
+   "id": "undead_revamp2:bostroxingot",
+   "required": false
+  },
+  {
+   "id": "cataclysm:black_steel_ingot",
+   "required": false
+  },
+  {
+   "id": "legendary_monsters:enderitium_ingot",
+   "required": false
+  },
+  {
+   "id": "legendary_monsters:molten_metal_ingot",
+   "required": false
+  },
+  {
+   "id": "create:andesite_alloy",
+   "required": false
+  },
+  {
+   "id": "betternether:nether_ruby",
+   "required": false
+  },
+  {
+   "id": "advancednetherite:netherite_iron_ingot",
+   "required": false
+  },
+  {
+   "id": "advancednetherite:netherite_gold_ingot",
+   "required": false
+  },
+  {
+   "id": "advancednetherite:netherite_emerald_ingot",
+   "required": false
+  },
+  {
+   "id": "advancednetherite:netherite_diamond_ingot",
+   "required": false
+  }
+ ]
+}

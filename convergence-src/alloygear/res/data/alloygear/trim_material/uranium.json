@@ -1,0 +1,9 @@
+{
+ "asset_name": "alloygear_uranium",
+ "ingredient": "immersiveengineering:ingot_uranium",
+ "item_model_index": 0.91,
+ "description": {
+  "translate": "trim_material.alloygear.uranium",
+  "color": "#5F6D55"
+ }
+}

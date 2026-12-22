@@ -1,0 +1,9 @@
+{
+ "asset_name": "alloygear_pyrium",
+ "ingredient": "irons_spellbooks:pyrium_ingot",
+ "item_model_index": 0.915,
+ "description": {
+  "translate": "trim_material.alloygear.pyrium",
+  "color": "#D6AF39"
+ }
+}

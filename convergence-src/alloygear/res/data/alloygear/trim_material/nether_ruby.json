@@ -1,0 +1,9 @@
+{
+ "asset_name": "alloygear_nether_ruby",
+ "ingredient": "betternether:nether_ruby",
+ "item_model_index": 0.929,
+ "description": {
+  "translate": "trim_material.alloygear.nether_ruby",
+  "color": "#CE1425"
+ }
+}

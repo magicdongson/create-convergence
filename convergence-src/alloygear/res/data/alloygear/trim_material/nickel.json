@@ -1,0 +1,9 @@
+{
+ "asset_name": "alloygear_nickel",
+ "ingredient": "immersiveengineering:ingot_nickel",
+ "item_model_index": 0.908,
+ "description": {
+  "translate": "trim_material.alloygear.nickel",
+  "color": "#929789"
+ }
+}

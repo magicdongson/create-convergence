@@ -1,0 +1,9 @@
+{
+ "asset_name": "alloygear_arcane",
+ "ingredient": "irons_spellbooks:arcane_ingot",
+ "item_model_index": 0.916,
+ "description": {
+  "translate": "trim_material.alloygear.arcane",
+  "color": "#F0A1FD"
+ }
+}

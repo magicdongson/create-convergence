@@ -18,8 +18,17 @@ import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.core.Holder;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.common.SimpleTier;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -34,28 +43,51 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.function.Supplier;
 
-/** Armor and tools for the pack's alloys (bronze, brass, constantan), read from alloygear_materials.json. */
+/**
+ * Armor and tools for the pack's alloys (bronze, brass, constantan), read from alloygear_materials.json; alloy set
+ * bonuses and tool perks (alloygear_bonuses.json); molten metals and cast heads for Create Weaponry
+ * (alloygear_casting.json); trim material effects scaled by armour tier (alloygear_trims.json). See DESIGN.md.
+ */
 @Mod(AlloyGear.MODID)
 public final class AlloyGear {
     public static final String MODID = "alloygear";
     static final Logger LOG = LoggerFactory.getLogger("AlloyGear");
     static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, MODID);
     static final DeferredRegister<ArmorMaterial> ARMOR = DeferredRegister.create(Registries.ARMOR_MATERIAL, MODID);
+    static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, MODID);
+    /** Black steel's Rend: -1 armour per level. */
+    static final Holder<MobEffect> RENDED = EFFECTS.register("rended", () -> new MobEffect(MobEffectCategory.HARMFUL, 0x3A2F3F) {}
+            .addAttributeModifier(Attributes.ARMOR, rl("rended"), -1.0, AttributeModifier.Operation.ADD_VALUE));
     static final List<DeferredHolder<Item, ? extends Item>> TOOLS = new ArrayList<>();
     static final List<DeferredHolder<Item, ? extends Item>> ARMORS = new ArrayList<>();
     private static final ArmorItem.Type[] SLOTS = {ArmorItem.Type.HELMET, ArmorItem.Type.CHESTPLATE, ArmorItem.Type.LEGGINGS, ArmorItem.Type.BOOTS};
 
-    public AlloyGear(IEventBus modBus) {
-        JsonObject root;
-        try (var in = AlloyGear.class.getResourceAsStream("/alloygear_materials.json")) {
-            root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+    static ResourceLocation rl(String path) { return ResourceLocation.fromNamespaceAndPath(MODID, path); }
+
+    static JsonObject json(String name) {
+        try (var in = AlloyGear.class.getResourceAsStream("/" + name)) {
+            return JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
         } catch (Exception e) {
-            LOG.error("alloygear_materials.json missing or broken, no gear registered", e);
-            return;
+            throw new IllegalStateException("alloygear: " + name + " missing or broken", e);
         }
+    }
+
+    public AlloyGear(IEventBus modBus) {
+        JsonObject root = json("alloygear_materials.json");
         for (JsonElement el : root.getAsJsonArray("materials")) material(el.getAsJsonObject());
+        Casting.register(modBus, json("alloygear_casting.json"), json("alloygear_fluid_colours.json"));
+        TrimData.load(json("alloygear_trims.json"));
+        AlloyBonuses.load(json("alloygear_bonuses.json"));
         ARMOR.register(modBus);
         ITEMS.register(modBus);
+        EFFECTS.register(modBus);
+        TrimData.ATTRIBUTES.register(modBus);
+        modBus.addListener((EntityAttributeModificationEvent e) -> TrimData.EFFECTS.values().forEach(fx -> {
+            if (fx.holder != null) e.add(EntityType.PLAYER, fx.holder);
+        }));
+        TrimEffects.register();
+        AlloyBonuses.register();
+        if (FMLEnvironment.dist == Dist.CLIENT) AlloyClient.init(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             String tab = e.getTabKey().location().toString();
             if (tab.equals("minecraft:combat")) {
@@ -63,6 +95,8 @@ public final class AlloyGear {
                 ARMORS.forEach(h -> e.accept(h.get()));
             } else if (tab.equals("minecraft:tools_and_utilities")) {
                 TOOLS.stream().filter(h -> !h.getId().getPath().endsWith("_sword")).forEach(h -> e.accept(h.get()));
+            } else if (tab.equals("minecraft:ingredients")) {
+                Casting.HEADS.forEach(h -> e.accept(h.get()));
             }
         });
     }

@@ -1,0 +1,9 @@
+{
+ "asset_name": "alloygear_steel",
+ "ingredient": "immersiveengineering:ingot_steel",
+ "item_model_index": 0.911,
+ "description": {
+  "translate": "trim_material.alloygear.steel",
+  "color": "#6B6B6B"
+ }
+}
