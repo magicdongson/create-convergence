@@ -263,3 +263,24 @@ Open questions for the user:
 4. Mixed stations, or everything through the Mechanical Crafter?
 5. After the Creative Blaze Cake capstone, or alongside it?
 6. If Occultism can't take the ritual, may the Codex move to the Ars Apparatus?
+
+## 2026-12-22 session 3 (Claude): new mods integrated
+- **14 mods added:** Kaleidoscope Cookery, Create Alloyed, Oreganized, Create Weaponry, Cataclysm Weaponery, Advanced Netherite, YDM's Weapon Master, TrimsEffects, MmmMmmMmmMmm, Cosmetic Armor Reworked, Legendary Monsters and Advanced Loot Info (JEI loot tables), plus Blueprint and ACI.
+- **Not added:** Jaden's Nether Expansion. It overlaps BetterNether and needs two more libraries.
+- **EMI:** not used. JEI stays, with Advanced Loot Info for the loot tables.
+- **Generator modules:**
+  - `85b_metals`: one of each metal.
+  - `85c_alloy_gear`: recipes for the alloy gear.
+  - `85d_weaponry`: Create Weaponry.
+  - `85e_cookery`: Kaleidoscope Cookery.
+  - `95b_legendary_biomes`: Legendary Monsters lairs in the pack's biomes.
+  - `96_spawns`: vanilla ×0.85, animals ×1.65, dinos ×1.5.
+  - `97_dishes`: food drops for 23 animals and 11 new foods.
+  - TrimsEffects config: `minecraft/config/trimseffects-config2.json`.
+- **New own mods:**
+  - `alloygear`: bronze, brass and constantan gear. Spec in `res/alloygear_materials.json`; art from `tools/alloygear_art.py`.
+  - `packview`: inventory side panels.
+- **Guides:** `qc_guides.py`, 97 quests in 5 chapters.
+- **Test tools:** test with `tools/test_launch.sh "Test World"` and stop with `tools/test_stop.sh`. These use the lowest view and simulation distance and restore the player's settings afterwards. `tools/test_world.py` makes a fresh world; only use it when worldgen changed.
+- **Not seen in game yet:** the Pack View panels, the alloy gear art, the new quests, and Legendary Monsters lairs in modded biomes.
+- **Known:** Alloy Gear armour icons show no trim overlay.
