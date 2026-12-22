@@ -60,7 +60,17 @@ unless it's marked **PENDING**.
 - **Tyz's Skills = passive only:** spells are off (`use_spells=false`, 0 slots), and all 36 skills are copied to `config/tyzs_skills/custom/skills/` at half strength by `convergence-src/tools/tyz_passive.py <config/tyzs_skills> [scale]`. Backup: `server_settings.cfg.bak-claude`. Not yet confirmed in game that custom/ overrides default/; if the skill tree still shows full values, run the script with the output pointed at default/ instead.
 - The Brass Terminal GUI atlas generator is saved as `convergence-src/brassterminal/gen_gui_atlas.py`.
 
+- **Windows and portability (2026-12-21):**
+  - `convergence-src/pack_paths.py` is the one place for paths; no tool has a machine-specific path any more. `PRISM_DATA` and `ASHEN_SOURCES` override it.
+  - Checked on Windows: `gen/run.py` reproduces all 249 committed data files, `build.sh` builds the three Java mods, and quests generate and validate.
+  - `instance.portable.cfg` passes `-XX:+IgnoreUnrecognizedVMOptions`, because `UseTransparentHugePages` only exists on Linux and stopped Java from starting on Windows.
+- **Quest book repair (2026-12-21):**
+  - FTB Quests ids are signed 64-bit. Generated ids with the top bit set were swapped for random ones on load, so 226 of 481 quests and 10 chapters lost their text, and 267 of 550 dependency links were dropped. `hid()` now clears that bit; ids that already worked are unchanged. `check()` reports out-of-range ids.
+  - 11 quests used items that do not exist (`ftbquests:missing_item` in game). Fixed in `qc_*.py`; the Caster's Tea quest is removed because Iron's no longer has the item. `validate.py` now needs an item model for every quest item.
+  - FTB Quests rewrites the snbt files in its own layout, so compare values, not text, after the game has run.
+
 ## PENDING (in priority order)
+0. See the repaired quest book in game (checked by script only). Regenerating quest art on Windows gives slightly different PNGs for 61 of 90 files; the committed ones were kept, and the reason was not looked into.
 1. **Resource pack bugs the user reported:**
    - GUI textures are broken.
    - Goats are broken. The log shows `Missing sound for event: minecraft:entity.goat.screaming.horn_break` and `minecraft:item.goat_horn.play`, so check the bundle's merged `assets/minecraft/sounds.json` against the source packs (the merge does `dict.update`), and check goat CEM models vs textures. Note `jemcheck.py`'s name guess may miss goat.

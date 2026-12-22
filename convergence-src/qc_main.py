@@ -126,7 +126,7 @@ chapter("electric", "&bIII · Electric Age", "createaddition:electric_motor", "m
     Q("e.alt", "item:createaddition:alternator", None, "Turns stress into FE.\n@card:createaddition:mechanical_crafting/alternator", ["e.spool", "e.rod"], 6, -2.5, size=1.25, sub="Rotation to energy", xp=100),
     Q("e.motor", "item:createaddition:electric_motor", None, "Turns FE into adjustable rotation.\n@card:createaddition:mechanical_crafting/electric_motor", ["e.spool", "e.rod"], 6, -0.5, size=1.25, sub="Energy to rotation", xp=100),
     Q("e.connector", "item:createaddition:connector", None, "Wires link energy blocks. Right-click two connectors with each other.", "e.alt", 8, -2.5),
-    Q("e.accum", "item:createaddition:accumulator", None, "A big internal buffer for FE. Multi-block with a modular accumulator.", "e.connector", 10, -2.5),
+    Q("e.accum", "item:createaddition:modular_accumulator", None, "A big buffer for FE. Place several together to form one larger block.", "e.connector", 10, -2.5),
     Q("e.pei", "item:createaddition:portable_energy_interface", None, "Charges contraptions and vehicles on the move.", "e.accum", 12, -2.5, opt=True),
     Q("e.electrum", "item:createaddition:electrum_ingot", None, "No silver in this pack: gold plus &dCrushed Mithril&r in a heated basin.\n@card:convergence:mixing/electrum_from_mithril",
       ["e.cap", "m.mithril"], 4, 2, size=1.25, sh="hexagon", sub="Gold meets mithril", xp=70),
@@ -136,7 +136,7 @@ chapter("electric", "&bIII · Electric Age", "createaddition:electric_motor", "m
     Q("e.pump", "item:createaddition:electric_pump", None, "Electric fluid pump for places without a shaft.", "e.motor", 8, -0.5, opt=True),
     Q("e.servo", "item:createaddition:servo_motor", None, "Precise rotation for contraptions, set with exact degrees and speed.", "e.motor", 10, -0.5, opt=True),
     Q("e.biomass", "item:createaddition:biomass_pellet", None, "Burn plant waste in a liquid blaze burner, a green way to heat.", "e.cap", 2, 3.5, opt=True),
-    Q("e.lbb", "item:createaddition:liquid_blaze_burner", None, "Runs on oils and bioethanol instead of cakes.", "e.biomass", 4, 3.5, opt=True),
+    Q("e.lbb", "item:createaddition:straw", "Liquid Blaze Burner", "Use a &aStraw&r on a Blaze Burner and it runs on oils and bioethanol instead of cakes.", "e.biomass", 4, 3.5, opt=True),
     Q("e.barbed", "item:createaddition:barbed_wire", None, "Hurts everything that walks into it. Handy at your gate.", "e.wire", 4, -3.5, opt=True),
 ], xp=60, accent=art.BLUE if hasattr(art, "BLUE") else (110, 170, 230), icons=["createaddition:electric_motor", "createaddition:tesla_coil"])
 

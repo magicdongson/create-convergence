@@ -1,13 +1,32 @@
 #!/bin/bash
+# Build custom mods: tools/build.sh <mod>...   Needs JDK 21 or newer. On Windows run it from Git Bash.
+# Paths come from the instance location; set PRISM_DATA if the repo is not inside Prism's instances folder.
 set -e
-P=/home/mathew/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher/libraries
-CP="$P/net/neoforged/neoforge/21.1.268/neoforge-21.1.268-client.jar:$P/net/neoforged/neoforge/21.1.268/neoforge-21.1.268-universal.jar:$P/net/minecraft/client/1.21.1-20240808.144430/client-1.21.1-20240808.144430-srg.jar"
-CP="$CP:/home/mathew/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher/instances/1.21.1(1)/minecraft/mods/create-1.21.1-6.0.10.jar"
-CP="$CP:$(find $P -name '*.jar' ! -name '*installer*' ! -path '*/net/minecraft/client/*' ! -path '*/neoforge/21.1.268/*' ! -path '*fancymodloader*/10.*' ! -path '*fancymodloader*/4.0.44*' | tr '\n' ':')"
+SRC="$(cd "$(dirname "$0")/.." && pwd)"
+INST="$(dirname "$SRC")"
+P="${PRISM_DATA:-$(dirname "$(dirname "$INST")")}/libraries"
+SEP=":"; native() { cat; }
+if command -v cygpath >/dev/null; then
+  SEP=";"; native() { cygpath -m -f -; }
+  SRC="$(cygpath -m "$SRC")"; INST="$(cygpath -m "$INST")"; P="$(cygpath -m "$P")"
+fi
+NF="$P/net/neoforged/neoforge/21.1.268"
+for need in "$NF/neoforge-21.1.268-client.jar" "$INST"/minecraft/mods/create-1.21.1-*.jar; do
+  [ -f "$need" ] || { echo "missing: $need (launch the instance once in Prism first)" >&2; exit 1; }
+done
+# order matters: the patched NeoForge client has to come before the plain Minecraft jar
+CP="$( { printf '%s\n' "$NF"/neoforge-21.1.268-{client,universal}.jar "$P"/net/minecraft/client/1.21.1-*/client-1.21.1-*-srg.jar \
+           "$INST"/minecraft/mods/create-1.21.1-*.jar
+         find "$P" -name '*.jar' ! -name '*installer*' ! -path '*/net/minecraft/client/*' ! -path '*/neoforge/21.1.268/*' \
+           ! -path '*fancymodloader*/10.*' ! -path '*fancymodloader*/4.0.44*'; } | native | tr '\n' "$SEP")"
+ARGS="$(mktemp)"; trap 'rm -f "$ARGS"' EXIT
+cd "$SRC"
 for m in "$@"; do
-  rm -rf $m/classes; mkdir -p $m/classes
-  javac --release 21 -nowarn -encoding UTF-8 -cp "$CP" -d $m/classes $(find $m/src -name '*.java')
-  cp -r $m/res/. $m/classes/
-  (cd $m/classes && jar --create --file ../$m.jar .)
+  rm -rf "$m/classes"; mkdir -p "$m/classes"
+  # argument file: the classpath is longer than Windows allows on a command line
+  { printf -- '-cp "%s"\n' "$CP"; find "$m/src" -name '*.java' | sed 's/.*/"&"/'; } > "$ARGS"
+  javac --release 21 -nowarn -encoding UTF-8 -d "$m/classes" "@$(command -v cygpath >/dev/null && cygpath -m "$ARGS" || echo "$ARGS")"
+  cp -r "$m/res/." "$m/classes/"
+  (cd "$m/classes" && jar --create --file "../$m.jar" .)
   echo "built $m.jar"
 done

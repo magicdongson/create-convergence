@@ -88,7 +88,7 @@ class Gen:
     def file(self, rel, obj):
         p = os.path.join(self.out, rel)
         os.makedirs(os.path.dirname(p), exist_ok=True)
-        with open(p, "w") as f:
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
             json.dump(obj, f, indent=2)
 
     # ------------------------------------------------------------ builders

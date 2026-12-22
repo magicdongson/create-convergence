@@ -6,336 +6,450 @@
 	icon: {
 		id: "create:creative_blaze_cake"
 	}
-	id: "3B1E4CF0E6D77018"
-	images: [{
-		height: 1.8d
-		id: "0A24335E89675FA7"
-		image: "convergence:textures/quests/bn_convergence.png"
-		rotation: 0.0d
-		width: 9.6d
-		x: -4.65d
-		y: -6.78d
-	}]
-	order_index: 6
+	id: "3A3EEC8359CAD962"
+	images: [
+		{
+			height: 1.8d
+			image: "convergence:textures/quests/bn_convergence.png"
+			rotation: 0.0d
+			width: 9.6d
+			x: -4.65d
+			y: -6.78d
+		}
+	]
+	order_index: 7
 	progression_mode: "flexible"
 	quest_links: [ ]
 	quests: [
 		{
+			dependencies: ["0FCDFD097B46F107"]
 			hide_dependency_lines: true
 			id: "56936CA40D84E42C"
-			rewards: [{
-				id: "55A52116BAF89AC1"
-				type: "xp"
-				xp: 60
-			}]
+			rewards: [
+				{
+					id: "4702B61EAC6947D5"
+					type: "xp"
+					xp: 60
+				}
+			]
 			shape: "hexagon"
 			size: 0.75d
-			tasks: [{
-				id: "3A45B1033B97E7DD"
-				item: { count: 1, id: "cataclysm:ancient_metal_ingot" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "3A45B1033B97E7DD"
+					item: {
+						count: 1
+						id: "cataclysm:ancient_metal_ingot"
+					}
+					type: "item"
+				}
+			]
 			x: -3.6d
 			y: -3.5d
 		}
 		{
+			dependencies: ["0FCDFD097B46F107"]
 			hide_dependency_lines: true
-			id: "327492057ABBD3F1"
-			rewards: [{
-				id: "70FD2B3114CA1508"
-				type: "xp"
-				xp: 60
-			}]
+			id: "2756005AB1141990"
+			rewards: [
+				{
+					id: "70FD2B3114CA1508"
+					type: "xp"
+					xp: 60
+				}
+			]
 			shape: "hexagon"
 			size: 0.75d
-			tasks: [{
-				id: "4A8B3E29AC216A84"
-				item: { count: 1, id: "cataclysm:ignitium_ingot" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "4A8B3E29AC216A84"
+					item: {
+						count: 1
+						id: "cataclysm:ignitium_ingot"
+					}
+					type: "item"
+				}
+			]
 			x: -2.1d
 			y: -3.5d
 		}
 		{
+			dependencies: ["0FCDFD097B46F107"]
 			hide_dependency_lines: true
-			id: "2A796FADA355CF74"
-			rewards: [{
-				id: "4F0BC8A138872147"
-				type: "xp"
-				xp: 60
-			}]
+			id: "60D8B61F8DEBF4E8"
+			rewards: [
+				{
+					id: "44226A09B391E8ED"
+					type: "xp"
+					xp: 60
+				}
+			]
 			shape: "hexagon"
 			size: 0.75d
-			tasks: [{
-				id: "114A53D67B0C7E73"
-				item: { count: 1, id: "cataclysm:witherite_ingot" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "6D9AB3B74C9753C5"
+					item: {
+						count: 1
+						id: "cataclysm:witherite_ingot"
+					}
+					type: "item"
+				}
+			]
 			x: -0.6000000000000001d
 			y: -3.5d
 		}
 		{
+			dependencies: ["0FCDFD097B46F107"]
 			hide_dependency_lines: true
-			id: "5127EA86755F32D8"
-			rewards: [{
-				id: "1908A202717102CE"
-				type: "xp"
-				xp: 60
-			}]
+			id: "57ECD224304F6336"
+			rewards: [
+				{
+					id: "1908A202717102CE"
+					type: "xp"
+					xp: 60
+				}
+			]
 			shape: "hexagon"
 			size: 0.75d
-			tasks: [{
-				id: "4A42D59C700E1C88"
-				item: { count: 1, id: "cataclysm:cursium_ingot" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "6CA91D2456BE2D10"
+					item: {
+						count: 1
+						id: "cataclysm:cursium_ingot"
+					}
+					type: "item"
+				}
+			]
 			x: 0.8999999999999999d
 			y: -3.5d
 		}
 		{
+			dependencies: ["0FCDFD097B46F107"]
 			hide_dependency_lines: true
 			id: "748ACA9592E7927E"
-			rewards: [{
-				id: "6D5E31C2FA448E39"
-				type: "xp"
-				xp: 60
-			}]
+			rewards: [
+				{
+					id: "6D5E31C2FA448E39"
+					type: "xp"
+					xp: 60
+				}
+			]
 			shape: "hexagon"
 			size: 0.75d
-			tasks: [{
-				id: "7C5D18F65C199D07"
-				item: { count: 1, id: "cataclysm:black_steel_ingot" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "6E1A2EFC9E91CCA8"
+					item: {
+						count: 1
+						id: "cataclysm:black_steel_ingot"
+					}
+					type: "item"
+				}
+			]
 			x: 2.4d
 			y: -3.5d
 		}
 		{
+			dependencies: ["0FCDFD097B46F107"]
 			hide_dependency_lines: true
-			id: "486DBFD1B435EB1A"
-			rewards: [{
-				id: "61D549D20A5D4F98"
-				type: "xp"
-				xp: 60
-			}]
+			id: "5EE257CD1DB87086"
+			rewards: [
+				{
+					id: "61D549D20A5D4F98"
+					type: "xp"
+					xp: 60
+				}
+			]
 			shape: "hexagon"
 			size: 0.75d
-			tasks: [{
-				id: "183404A0170C5AA4"
-				item: { count: 1, id: "cataclysm:essence_of_the_storm" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "58AAE468E80A6765"
+					item: {
+						count: 1
+						id: "cataclysm:essence_of_the_storm"
+					}
+					type: "item"
+				}
+			]
 			x: 3.9d
 			y: -3.5d
 		}
 		{
+			dependencies: ["0FCDFD097B46F107"]
 			hide_dependency_lines: true
 			id: "250CCCC0D60C101F"
-			rewards: [{
-				id: "66FC86B008ACE483"
-				type: "xp"
-				xp: 60
-			}]
+			rewards: [
+				{
+					id: "66FC86B008ACE483"
+					type: "xp"
+					xp: 60
+				}
+			]
 			shape: "hexagon"
 			size: 0.75d
-			tasks: [{
-				id: "64737CF0BFA93B17"
-				item: { count: 1, id: "cataclysm:abyssal_egg" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "1B50E78DB39F2149"
+					item: {
+						count: 1
+						id: "cataclysm:abyssal_egg"
+					}
+					type: "item"
+				}
+			]
 			x: -3.6d
 			y: -2.0d
 		}
 		{
+			dependencies: ["0FCDFD097B46F107"]
 			hide_dependency_lines: true
 			id: "0FB44C3E2E58FE64"
-			rewards: [{
-				id: "4920134291DA811A"
-				type: "xp"
-				xp: 60
-			}]
+			rewards: [
+				{
+					id: "77299008D99191F9"
+					type: "xp"
+					xp: 60
+				}
+			]
 			shape: "hexagon"
 			size: 0.75d
-			tasks: [{
-				id: "14A0FDCAB99096E8"
-				item: { count: 1, id: "cataclysm:gauntlet_of_guard" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "77D1D5961E0370E2"
+					item: {
+						count: 1
+						id: "cataclysm:gauntlet_of_guard"
+					}
+					type: "item"
+				}
+			]
 			x: -2.1d
 			y: -2.0d
 		}
 		{
+			dependencies: ["0FCDFD097B46F107"]
 			hide_dependency_lines: true
-			id: "03CECC46B371744F"
-			rewards: [{
-				id: "01C660A44E29936F"
-				type: "xp"
-				xp: 60
-			}]
+			id: "64FEDAE0CC580506"
+			rewards: [
+				{
+					id: "01C660A44E29936F"
+					type: "xp"
+					xp: 60
+				}
+			]
 			shape: "hexagon"
 			size: 0.75d
-			tasks: [{
-				id: "6505830122B11201"
-				item: { count: 1, id: "cataclysm:monstrous_horn" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "6505830122B11201"
+					item: {
+						count: 1
+						id: "cataclysm:monstrous_horn"
+					}
+					type: "item"
+				}
+			]
 			x: -0.6000000000000001d
 			y: -2.0d
 		}
 		{
+			dependencies: ["0FCDFD097B46F107"]
 			hide_dependency_lines: true
 			id: "216866376F65C389"
-			rewards: [{
-				id: "27BD1A12E70CBE5A"
-				type: "xp"
-				xp: 60
-			}]
+			rewards: [
+				{
+					id: "0F234D4C3932DE09"
+					type: "xp"
+					xp: 60
+				}
+			]
 			shape: "hexagon"
 			size: 0.75d
-			tasks: [{
-				id: "7E6729C043A3797D"
-				item: { count: 1, id: "cataclysm:void_core" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "797C602AE11E0639"
+					item: {
+						count: 1
+						id: "cataclysm:void_core"
+					}
+					type: "item"
+				}
+			]
 			x: 0.8999999999999999d
 			y: -2.0d
 		}
 		{
+			dependencies: ["0FCDFD097B46F107"]
 			hide_dependency_lines: true
-			id: "68738A3DE60C30A4"
-			rewards: [{
-				id: "110D496408E3A8C9"
-				type: "xp"
-				xp: 60
-			}]
+			id: "4E574D35DFB43BA8"
+			rewards: [
+				{
+					id: "12EE3F4923C5C03D"
+					type: "xp"
+					xp: 60
+				}
+			]
 			shape: "hexagon"
 			size: 0.75d
-			tasks: [{
-				id: "38DA014C4562ABB3"
-				item: { count: 1, id: "irons_spellbooks:divine_soulshard" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "38DA014C4562ABB3"
+					item: {
+						count: 1
+						id: "irons_spellbooks:divine_soulshard"
+					}
+					type: "item"
+				}
+			]
 			x: 2.4d
 			y: -2.0d
 		}
 		{
-			dependencies: [
-				"56936CA40D84E42C"
-				"748ACA9592E7927E"
-				"250CCCC0D60C101F"
-				"0FB44C3E2E58FE64"
-				"216866376F65C389"
-				"2D4183B49C51EC3B"
-				"21D86CC9146A3995"
-				"077905B592676E7F"
-			]
+			dependencies: ["56936CA40D84E42C", "2756005AB1141990", "60D8B61F8DEBF4E8", "57ECD224304F6336", "748ACA9592E7927E", "5EE257CD1DB87086", "250CCCC0D60C101F", "0FB44C3E2E58FE64", "64FEDAE0CC580506", "216866376F65C389", "4E574D35DFB43BA8", "2D4183B49C51EC3B", "21D86CC9146A3995", "077905B592676E7F"]
 			hide_dependency_lines: true
 			id: "369ADDFED79DC092"
-			rewards: [{
-				id: "08A733F4A3AEFADA"
-				type: "xp"
-				xp: 3000
-			}]
+			rewards: [
+				{
+					id: "08A733F4A3AEFADA"
+					type: "xp"
+					xp: 3000
+				}
+			]
 			shape: "gear"
 			size: 2.5d
-			tasks: [{
-				id: "2364F8DDD56560BF"
-				item: { count: 1, id: "create:creative_blaze_cake" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "2364F8DDD56560BF"
+					item: {
+						count: 1
+						id: "create:creative_blaze_cake"
+					}
+					type: "item"
+				}
+			]
 			x: 0.0d
 			y: 0.5d
 		}
 		{
 			dependencies: ["369ADDFED79DC092"]
 			id: "753D5D4E2AE27C77"
-			rewards: [{
-				id: "57E84DAFC66CF437"
-				type: "xp"
-				xp: 600
-			}]
+			rewards: [
+				{
+					id: "6362269818C7EBA4"
+					type: "xp"
+					xp: 600
+				}
+			]
 			size: 1.25d
-			tasks: [{
-				id: "41817D53231DB8C7"
-				item: { count: 1, id: "create:creative_motor" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "41817D53231DB8C7"
+					item: {
+						count: 1
+						id: "create:creative_motor"
+					}
+					type: "item"
+				}
+			]
 			x: 3.5d
 			y: -1.5d
 		}
 		{
 			dependencies: ["369ADDFED79DC092"]
 			id: "65E18D50BEC0CBCB"
-			rewards: [{
-				id: "2BE5FAA0A625722D"
-				type: "xp"
-				xp: 600
-			}]
+			rewards: [
+				{
+					id: "2407373068F83B94"
+					type: "xp"
+					xp: 600
+				}
+			]
 			size: 1.25d
-			tasks: [{
-				id: "2D5978D4A0586796"
-				item: { count: 1, id: "createaddition:creative_energy" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "456AD0A26A8C606D"
+					item: {
+						count: 1
+						id: "createaddition:creative_energy"
+					}
+					type: "item"
+				}
+			]
 			x: 3.5d
 			y: 1.5d
 		}
 		{
 			dependencies: ["369ADDFED79DC092"]
 			id: "1CE04644AA95F4A3"
-			rewards: [{
-				id: "05CA39FDA74E03A9"
-				type: "xp"
-				xp: 600
-			}]
+			rewards: [
+				{
+					id: "05CA39FDA74E03A9"
+					type: "xp"
+					xp: 600
+				}
+			]
 			size: 1.25d
-			tasks: [{
-				id: "092478E2A6ED3784"
-				item: { count: 1, id: "create:creative_fluid_tank" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "092478E2A6ED3784"
+					item: {
+						count: 1
+						id: "create:creative_fluid_tank"
+					}
+					type: "item"
+				}
+			]
 			x: -3.5d
 			y: 2.5d
 		}
 		{
 			dependencies: ["369ADDFED79DC092"]
 			id: "3C55FFE8D69E4C13"
-			rewards: [{
-				id: "6806691B41511610"
-				type: "xp"
-				xp: 600
-			}]
+			rewards: [
+				{
+					id: "6806691B41511610"
+					type: "xp"
+					xp: 600
+				}
+			]
 			size: 1.25d
-			tasks: [{
-				id: "7B695E1D6DCF5984"
-				item: { count: 1, id: "create:creative_crate" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "7B695E1D6DCF5984"
+					item: {
+						count: 1
+						id: "create:creative_crate"
+					}
+					type: "item"
+				}
+			]
 			x: -3.5d
 			y: 4.5d
 		}
 		{
-			dependencies: [
-				"753D5D4E2AE27C77"
-				"65E18D50BEC0CBCB"
-				"1CE04644AA95F4A3"
-				"3C55FFE8D69E4C13"
-			]
+			dependencies: ["753D5D4E2AE27C77", "65E18D50BEC0CBCB", "1CE04644AA95F4A3", "3C55FFE8D69E4C13"]
 			icon: {
 				id: "create:creative_blaze_cake"
 			}
 			id: "0E1C2953255FC04E"
-			rewards: [{
-				id: "74CD9A837C273C85"
-				type: "xp"
-				xp: 1000
-			}]
+			rewards: [
+				{
+					id: "74CD9A837C273C85"
+					type: "xp"
+					xp: 1000
+				}
+			]
 			shape: "gear"
 			size: 1.5d
-			tasks: [{
-				id: "42282E190F59AD0F"
-				type: "checkmark"
-			}]
+			tasks: [
+				{
+					id: "4CAB925826A67917"
+					type: "checkmark"
+				}
+			]
 			x: 3.5d
 			y: 3.5d
 		}

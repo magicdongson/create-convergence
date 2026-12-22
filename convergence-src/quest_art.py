@@ -4,18 +4,17 @@
 Run with `python3 -I`. Output PNGs go to build-data/assets/convergence/textures/quests/.
 Icons are resolved: resource pack -> mod jars (nested too) -> vanilla client jar.
 """
-import io, json, math, os, random, re, zipfile
+import io, json, math, os, random, re, subprocess, sys, zipfile
 from PIL import Image, ImageDraw
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-INST = os.path.dirname(HERE)
-MODS = f"{INST}/minecraft/mods"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pack_paths import CACHE, HERE, INST, MODS, need_vanilla
+
 PACK = f"{INST}/minecraft/resourcepacks/Ashen Bundle (dino magic).zip"
-VAN = os.path.expanduser("~/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher/libraries/com/mojang/"
-                         "minecraft/1.21.1/minecraft-1.21.1-client.jar")
+VAN = need_vanilla()
 BUILD = f"{HERE}/build-data"
 OUT = f"{BUILD}/assets/convergence/textures/quests"
-INV = "/tmp/claude-1000/s/403244371587/scratchpad/inv.json"
+INV = f"{CACHE}/inv.json"  # item/tag index from tools/inventory.py; delete it after changing mods
 UNRESOLVED = {}
 MADE = {}  # name -> (w, h)
 
@@ -425,10 +424,11 @@ def tag_item(tag):
     global _INV
     tag = tag.lstrip("#")
     if _INV is None:
-        try:
-            _INV = json.load(open(INV))["tags"]
-        except Exception:
-            _INV = {}
+        if not os.path.exists(INV):
+            os.makedirs(CACHE, exist_ok=True)
+            subprocess.run([sys.executable, "-I", f"{HERE}/tools/inventory.py", MODS, INV], check=True,
+                           stdout=subprocess.DEVNULL)
+        _INV = json.load(open(INV, encoding="utf-8"))["tags"]
     if tag in DEFAULT_TAGS:
         return DEFAULT_TAGS[tag]
     for k in (f"item#{tag}",):
@@ -469,7 +469,7 @@ def recipe(rid):
     ns, p = _split(rid)
     for path in (f"{BUILD}/data/{ns}/recipe/{p}.json", f"{HERE}/{ns}/res/data/{ns}/recipe/{p}.json"):
         if os.path.exists(path):
-            return json.load(open(path))
+            return json.load(open(path, encoding="utf-8"))
     _build()
     for pre in ("recipe", "recipes"):
         t = DIDX.get(f"data/{ns}/{pre}/{p}.json")
@@ -561,7 +561,7 @@ def card_item(item_id, **kw):
                     p = os.path.join(root, f)
                     m = re.search(r"data/([^/]+)/recipes?/(.+)\.json$", p.replace("\\", "/"))
                     if m:
-                        srcs.append((f"{m.group(1)}:{m.group(2)}", lambda p=p: json.load(open(p)), 0))
+                        srcs.append((f"{m.group(1)}:{m.group(2)}", lambda p=p: json.load(open(p, encoding="utf-8")), 0))
         for n, (zf, zn) in DIDX.items():
             m = re.match(r"data/([^/]+)/recipes?/(.+)\.json$", n)
             if not m:

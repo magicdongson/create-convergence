@@ -2,14 +2,16 @@
 """Validate every item / tag / entity id referenced by the generated data and quests."""
 import glob, io, json, os, re, sys, zipfile
 
-ROOT = "/home/mathew/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher"
-MODS = f"{ROOT}/instances/1.21.1(1)/minecraft/mods"
-VAN = f"{ROOT}/libraries/com/mojang/minecraft/1.21.1/minecraft-1.21.1-client.jar"
-NEO = glob.glob(f"{ROOT}/libraries/net/neoforged/neoforge/21.1.268/*universal*.jar")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pack_paths import MODS, NEOFORGE as NEO, need_vanilla
+
+VAN = need_vanilla()
 BUILD = sys.argv[1]
 QUESTS = sys.argv[2] if len(sys.argv) > 2 else None
 
 items, entities, tags = set(), set(), set()
+models = set()  # ids with an item model; a lang entry alone may be a block or fluid that has no item
+UNREGISTERED = {"irons_spellbooks:arcane_salvage", "irons_spellbooks:casters_tea"}  # leftover assets, no such item
 
 
 def scan(z):
@@ -33,6 +35,7 @@ def scan(z):
         m = re.match(r"assets/([^/]+)/models/item/(.+)\.json$", n)
         if m:
             items.add(f"{m.group(1)}:{m.group(2)}")
+            models.add(f"{m.group(1)}:{m.group(2)}")
         m = re.match(r"data/([^/]+)/tags/(item|items)/(.+)\.json$", n)
         if m:
             tags.add(f"{m.group(1)}:{m.group(3)}")
@@ -72,21 +75,21 @@ def walk(o, where):
 
 
 for p in glob.glob(f"{BUILD}/data/*/recipe/**/*.json", recursive=True):
-    d = json.load(open(p))
+    d = json.load(open(p, encoding="utf-8"))
     if d.get("type") == "createaddition:liquid_burning":
         continue
     walk({k: v for k, v in d.items() if k not in ("type", "category", "transitional_item_meta")},
          os.path.relpath(p, BUILD))
 for p in glob.glob(f"{BUILD}/data/*/tags/item/**/*.json", recursive=True):
-    for v in json.load(open(p))["values"]:
+    for v in json.load(open(p, encoding="utf-8"))["values"]:
         if v["id"] not in items:
             errors.append(f"{os.path.relpath(p, BUILD)}: unknown tag member {v['id']}")
 
 if QUESTS:
-    q = json.load(open(QUESTS))
+    q = json.load(open(QUESTS, encoding="utf-8"))
     for it in q["items"]:
-        if it not in items:
-            errors.append(f"quests: unknown item {it}")
+        if it not in models or it in UNREGISTERED:
+            errors.append(f"quests: no such item {it}")
     for e in q["entities"]:
         if e not in entities:
             errors.append(f"quests: unknown entity {e}")

@@ -22,17 +22,17 @@ def scale(vals, unit):
 
 n = 0
 for f in sorted(glob.glob(os.path.join(root, "default", "skills", "*.json"))):
-    d = json.load(open(f))
+    d = json.load(open(f, encoding="utf-8"))
     for m in d.get("modifiers", []):
         m["values"] = scale(m["values"], m.get("unit"))
     for k, cv in d.get("customValues", {}).items():
         if not KEEP.search(k):
             cv["values"] = scale(cv["values"], cv.get("unit"))
-    json.dump(d, open(os.path.join(root, "custom", "skills", os.path.basename(f)), "w"), indent=2)
+    json.dump(d, open(os.path.join(root, "custom", "skills", os.path.basename(f)), "w", encoding="utf-8", newline="\n"), indent=2)
     n += 1
 cfg = os.path.join(root, "server_settings.cfg")
-s = open(cfg).read()
+s = open(cfg, encoding="utf-8").read()
 s = re.sub(r"(?m)^use_spells = .*$", "use_spells = false", s)
 s = re.sub(r"(?m)^base_spell_slots = .*$", "base_spell_slots = 0", s)
-open(cfg, "w").write(s)
+open(cfg, "w", encoding="utf-8", newline="\n").write(s)
 print(f"{n} skills scaled x{SCALE}; spells disabled")

@@ -8,7 +8,7 @@ Ashen-styled resource bundle. Full technical notes: **HANDOFF.md**. Player overv
    `git clone <repo-url> "Create Convergence"`
 2. In that folder: `cp instance.portable.cfg instance.cfg` (Windows: `copy instance.portable.cfg instance.cfg`)
 3. Download the third-party mods: `python3 tools/fetch_mods.py` (needs Python 3; verifies every file's SHA-1).
-4. Restart Prism; the instance appears. Pick your Java 21 in instance settings if Prism asks. Memory is set to 8 GB.
+4. Restart Prism if the instance does not show up (it only rescans when that folder changes). Pick your Java 21 in instance settings if Prism asks. Memory is set to 8 GB.
 
 Worlds (`minecraft/saves`) are not in the repo. Share a world separately or play on a server.
 
@@ -19,8 +19,12 @@ Worlds (`minecraft/saves`) are not in the repo. Share a world separately or play
 - Recipes/compat: edit `convergence-src/gen/modules/*.py`, then (in `convergence-src`)
   `python3 gen/run.py ../minecraft/mods build-data && python3 validate.py build-data && python3 package.py build-data ../minecraft/mods/convergence-1.0.0.jar`.
 - Quests: `convergence-src/gen_quests.py` (+ `qc_*.py`). Don't edit quests in-game and in the generator at the same time.
-- Custom Java mods: `convergence-src/tools/build.sh <mod>` (needs JDK 21; see HANDOFF.md for its paths).
-- Resource bundle: `build_ashen_bundle.py` needs the source packs from the original machine (see HANDOFF.md);
+- Custom Java mods: `convergence-src/tools/build.sh <mod>` (JDK 21 or newer; on Windows run it from Git Bash). The jar lands in
+  `convergence-src/<mod>/<mod>.jar`; copy it to `minecraft/mods` with the game closed.
+- All tools find the instance and Prism's libraries by themselves (`convergence-src/pack_paths.py`). Launch the instance once
+  first so Prism has downloaded them. If the repo is not inside Prism's instances folder, set `PRISM_DATA`.
+- On Windows use `python` instead of `python3`. The quest generator needs Pillow; if it is a per-user install, leave out `-I`.
+- Resource bundle: `build_ashen_bundle.py` needs the source packs from the original machine (point `ASHEN_SOURCES` at their folder);
   the built zip is committed, so you only need this to change the bundle.
 
 Keep this repository **private**: it contains some third-party mod jars that are not on Modrinth.

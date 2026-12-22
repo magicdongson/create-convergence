@@ -23,6 +23,6 @@ for f in sorted(os.listdir(mdir)):
     before = len(g.written)
     mod.build(g)
     report.append(f"ok   {f}: {len(g.written) - before} recipes")
-json.dump(sorted(g.written), open(os.path.join(out, "recipes_written.json"), "w"), indent=1)
+json.dump(sorted(g.written), open(os.path.join(out, "recipes_written.json"), "w", encoding="utf-8", newline="\n"), indent=1)
 print("\n".join(report))
 print(f"{len(g.written)} recipes total")

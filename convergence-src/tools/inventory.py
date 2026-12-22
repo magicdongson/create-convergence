@@ -61,7 +61,7 @@ for f in sorted(os.listdir(MODS)):
         except Exception as e:
             print("ERR", f, e)
 data["recipe_types"] = dict(data["recipe_types"].most_common())
-json.dump(data, open(OUT, "w"), indent=0)
+json.dump(data, open(OUT, "w", encoding="utf-8", newline="\n"), indent=0)
 ns = collections.Counter(i.split(":")[0] for i in data["items"])
 print("items per namespace:", dict(ns.most_common()))
 print("recipe types:", list(data["recipe_types"].items())[:60])

@@ -5,14 +5,16 @@ Layers selected packs (flattening overlays valid for pack_format 34), merges
 lang/atlas/sounds JSON, generates Ashen-style random variants for Terrain Slabs,
 and fills textures the game log reports missing.
 """
-import io, json, re, sys, zipfile
+import io, json, os, re, sys, zipfile
 from PIL import Image
 
-ROOT = "/home/mathew/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher"
-SRC = f"{ROOT}/instances/1.21.1/minecraft/resourcepacks"
-INST = f"{ROOT}/instances/1.21.1(1)/minecraft"
-MODS = f"{INST}/mods"
-VANILLA = f"{ROOT}/libraries/com/mojang/minecraft/1.21.1/minecraft-1.21.1-client.jar"
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "convergence-src"))
+from pack_paths import INST as INSTANCE, MODS, PRISM, need_vanilla
+
+# Source packs are not in the repo; set ASHEN_SOURCES to the folder that holds them.
+SRC = os.environ.get("ASHEN_SOURCES") or f"{PRISM}/instances/1.21.1/minecraft/resourcepacks"
+INST = f"{INSTANCE}/minecraft"
+VANILLA = need_vanilla()
 OUT = sys.argv[1]
 FMT = 34
 

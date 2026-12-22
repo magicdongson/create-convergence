@@ -16,5 +16,5 @@ for s, f in h.items():
         print("not on Modrinth (commit it):", f); continue
     fl = next(x for x in v["files"] if x["hashes"]["sha1"] == s)
     lock.append({"file": f, "sha1": s, "size": fl["size"], "url": fl["url"], "project": v["project_id"], "version": v["version_number"]})
-json.dump(sorted(lock, key=lambda x: x["file"]), open(os.path.join(root, "mods.lock.json"), "w"), indent=1)
+json.dump(sorted(lock, key=lambda x: x["file"]), open(os.path.join(root, "mods.lock.json"), "w", encoding="utf-8", newline="\n"), indent=1)
 print(len(lock), "mods locked")

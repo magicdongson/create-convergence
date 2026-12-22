@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Print recipes (compact JSON) whose id matches any regex given. Usage: rcp.py REGEX..."""
 import io, json, os, re, sys, zipfile
-MODS = "/home/mathew/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher/instances/1.21.1(1)/minecraft/mods"
-VAN = "/home/mathew/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher/libraries/com/mojang/minecraft/1.21.1/minecraft-1.21.1-client.jar"
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from pack_paths import MODS, need_vanilla
+
+VAN = need_vanilla()
 pats = [re.compile(p) for p in sys.argv[1:]]
 
 

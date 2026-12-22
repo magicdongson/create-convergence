@@ -43,3 +43,4 @@ minecraft/mods/*.disabled
 convergence-src/*/classes/
 convergence-src/*/*.jar
 __pycache__/
+convergence-src/.cache/

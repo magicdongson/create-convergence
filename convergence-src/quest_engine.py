@@ -11,8 +11,10 @@ GROUPS, CH = [], []
 
 
 def hid(key):
-    h = hashlib.sha1(("convergence:" + key).encode()).hexdigest()[:16].upper()
-    return h if h.strip("0") else "1" + h[1:]
+    # FTB Quests ids are signed 64-bit: with the top bit set the game swaps in a random id, which drops the
+    # quest's text and every link to it. Clearing that bit keeps ids stable and in range.
+    n = int(hashlib.sha1(("convergence:" + key).encode()).hexdigest()[:16], 16) & 0x7FFFFFFFFFFFFFFF
+    return f"{n or 1:016X}"
 
 
 class L(int):
@@ -113,8 +115,8 @@ def write_all(OUT, REFS):
             "icon": {"id": "create:creative_blaze_cake"}, "lock_message": "",
             "loot_crate_no_drop": {"boss": 0, "monster": 600, "passive": 4000}, "pause_game": False,
             "progression_mode": "flexible", "show_lock_icons": True, "version": 13}
-    open(f"{OUT}/data.snbt", "w").write(snbt(data) + "\n")
-    open(f"{OUT}/chapter_groups.snbt", "w").write(snbt({"chapter_groups": [{"id": gid[k]} for k, _ in GROUPS]}) + "\n")
+    open(f"{OUT}/data.snbt", "w", encoding="utf-8", newline="\n").write(snbt(data) + "\n")
+    open(f"{OUT}/chapter_groups.snbt", "w", encoding="utf-8", newline="\n").write(snbt({"chapter_groups": [{"id": gid[k]} for k, _ in GROUPS]}) + "\n")
     LANG = {"file.0000000000000001.title": "Create: Convergence"}
     for k, t in GROUPS:
         LANG[f"chapter_group.{gid[k]}.title"] = t
@@ -220,10 +222,10 @@ def write_all(OUT, REFS):
         ch = {"default_hide_dependency_lines": False, "default_quest_shape": c["shape"], "filename": c["key"],
               "group": gid[c["group"]], "icon": {"id": c["icon"]}, "id": cid, "images": images, "order_index": order,
               "progression_mode": "flexible", "quest_links": [], "quests": quests}
-        open(f"{OUT}/chapters/{c['key']}.snbt", "w").write(snbt(ch) + "\n")
+        open(f"{OUT}/chapters/{c['key']}.snbt", "w", encoding="utf-8", newline="\n").write(snbt(ch) + "\n")
         stats.append((c["key"], len(quests)))
-    open(f"{OUT}/lang/en_us.snbt", "w").write(snbt(LANG) + "\n")
-    json.dump({k: sorted(v) for k, v in refs.items()}, open(REFS, "w"), indent=1)
+    open(f"{OUT}/lang/en_us.snbt", "w", encoding="utf-8", newline="\n").write(snbt(LANG) + "\n")
+    json.dump({k: sorted(v) for k, v in refs.items()}, open(REFS, "w", encoding="utf-8", newline="\n"), indent=1)
     return nq, nimg, stats
 
 
@@ -236,7 +238,7 @@ def check(OUT):
     errs = []
     ids, deps = {}, []
     for f in sorted(os.listdir(f"{OUT}/chapters")):
-        s = open(f"{OUT}/chapters/{f}").read()
+        s = open(f"{OUT}/chapters/{f}", encoding="utf-8").read()
         t = strip_strings(s)
         for a, b in ("{}", "[]"):
             if t.count(a) != t.count(b):
@@ -245,12 +247,14 @@ def check(OUT):
             if m.group(1) in ids:
                 errs.append(f"duplicate id {m.group(1)} in {f} and {ids[m.group(1)]}")
             ids[m.group(1)] = f
+            if m.group(1)[0] in "89ABCDEF":
+                errs.append(f"{f}: id {m.group(1)} is out of FTB Quests' range")
         for m in re.finditer(r"dependencies: \[([^\]]*)\]", s):
             deps += [(f, d) for d in re.findall(r'"([0-9A-F]{16})"', m.group(1))]
     for f, d in deps:
         if d not in ids:
             errs.append(f"{f}: dependency {d} does not exist")
-    lang = open(f"{OUT}/lang/en_us.snbt").read()
+    lang = open(f"{OUT}/lang/en_us.snbt", encoding="utf-8").read()
     if strip_strings(lang).count("{") != strip_strings(lang).count("}"):
         errs.append("lang unbalanced")
     # overlap check

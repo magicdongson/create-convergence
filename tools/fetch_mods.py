@@ -5,7 +5,7 @@ import hashlib, json, os, sys, urllib.request
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 mods = os.path.join(root, "minecraft", "mods")
 os.makedirs(mods, exist_ok=True)
-lock = json.load(open(os.path.join(root, "mods.lock.json")))
+lock = json.load(open(os.path.join(root, "mods.lock.json"), encoding="utf-8"))
 bad = 0
 for e in lock:
     p = os.path.join(mods, e["file"])
