@@ -520,12 +520,28 @@
   "version": "neoforge-1.21.1-1.7.2"
  },
  {
+  "file": "createarscompat-1.0.1.jar",
+  "sha1": "1fe5f435e9a03d9477ccd71b431f7da470b07bbf",
+  "size": 5424,
+  "url": "https://cdn.modrinth.com/data/19o1esLS/versions/DARnl85T/createarscompat-1.0.1.jar",
+  "project": "19o1esLS",
+  "version": "1.0.1"
+ },
+ {
   "file": "curios-neoforge-9.6.1+1.21.1.jar",
   "sha1": "0655348ff267e114dff016332ea7ed4527b43284",
   "size": 411934,
   "url": "https://cdn.modrinth.com/data/vvuO3ImH/versions/8lywiRts/curios-neoforge-9.6.1%2B1.21.1.jar",
   "project": "vvuO3ImH",
   "version": "9.6.1+1.21.1"
+ },
+ {
+  "file": "deployer-1.3.0.jar",
+  "sha1": "037cc0516f239a02a2bad0237d51b4582667c8cd",
+  "size": 2147549,
+  "url": "https://cdn.modrinth.com/data/OZhUIuou/versions/sJV60roi/deployer-1.3.0.jar",
+  "project": "OZhUIuou",
+  "version": "1.3.0"
  },
  {
   "file": "diorama-0.15.1+neoforge-1.21.1.jar",
@@ -1086,6 +1102,14 @@
   "url": "https://cdn.modrinth.com/data/hhfNpvRV/versions/yr1z8iQU/THEUNDEADREVAMPED_1.8f_1.21.1%20neoforge.jar",
   "project": "hhfNpvRV",
   "version": "1.8f+1.21.1-neoforge"
+ },
+ {
+  "file": "trading_floor-3.0.16.jar",
+  "sha1": "7be6d8b24f3120fa6a2520c32a2e6c8c4254322c",
+  "size": 214343,
+  "url": "https://cdn.modrinth.com/data/WROfLLvn/versions/K3nIvcWT/trading_floor-3.0.16.jar",
+  "project": "WROfLLvn",
+  "version": "3.0.16"
  },
  {
   "file": "trimeffects-neoforge-mc1.21-2.1.1.jar",
