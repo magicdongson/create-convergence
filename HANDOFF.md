@@ -337,3 +337,15 @@ Open questions for the user:
   - **After cloning, run `sh tools/fetch_external.sh`**: The Ravenous's licence forbids committing its jar.
 - Recommended against: Wan's Skill Tree (keep Tyz's), Create: Progressive Engineering (64x machines; needs Wan's Skill Tree). Undecided: Wan's Mob Variants, an ETF texture pack that overlaps Ashen mobs; run modelcheck first.
 - The `villager-voices` branch was dropped: the port was DMCA'd and its audio is paid content.
+
+### Branches: how to continue (updated 2026-12-22)
+Each branch has its own handoff at its root. Check one out with `git checkout <branch>` and read `HANDOFF-<name>.md`. None is merged into main yet; merge only on the owner's say-so.
+
+| Branch | Read | State |
+|---|---|---|
+| `claude/alloy-trims-6c6fe7` | `HANDOFF-alloy-trims.md`, `convergence-src/alloygear/DESIGN.md` | Alloy set bonuses, tool perks, tiered trim effects, Create Weaponry casting for every metal. In progress. |
+| `claude/crossmod-compat-4ac2af` | `HANDOFF-crossmod-compat.md`, `CROSSMOD_AUDIT.md` | Deployer API, Create: Ars Compat and Trading Floor added and load clean. Create Ars Nouveau is on hold: it breaks the starting spell book, has a dupe loop, and replaces 36 Ars recipes and 183 textures. |
+| `claude/villager-voices-6c2373` | `HANDOFF-villager-voices.md` | Dropped: the port was DMCA'd. Nothing to merge. |
+
+**On main since the last notes:** Create Central Kitchen and both Farmer's Cutting mods were removed (2639453).
+**Testing:** branch tests share the one game instance. Launch one at a time, with `tools/test_launch.sh` / `tools/test_stop.sh`.
