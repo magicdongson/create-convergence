@@ -253,6 +253,12 @@ PENDING:
 - In-game look not done yet: the map icons, the obelisk with shaders, and the dish tooltips.
 
 ## SAVED FOR LAST (do in a new chat, after everything else): final super gear set
+**User direction (2026-12-22), overrides the first-pass design where they differ:**
+- The final armour combines every major mod's final or best armour set.
+- The **foundation is Protection Pixel's best set**. Pick it by stats and recipe cost: the "-AS" sets are the upgraded tier.
+- The worn model must be **dyeable** and a **3D voxel model like Protection Pixel's armour**, not a flat 64x32 armour layer.
+  - Study how Protection Pixel renders its sets (its own model classes plus textures) and build the same kind of model.
+  - Make it dyeable through the vanilla `dyed_color` component, with a tint layer.
 The user wants this done last, in its own chat. The design and preview are in `convergence-src/supergear-design/`:
 - `design.md`: pieces, recipes, stats and the implementation plan (new mod `convergence-src/supergear/` plus `gen/modules/99z_supergear.py`).
 - `preview.png`, `art.py` and `textures/`.
