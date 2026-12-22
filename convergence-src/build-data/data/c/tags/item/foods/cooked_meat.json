@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "wan_ancient_beasts:cooked_ancient_meat",
+      "required": false
+    }
+  ]
+}

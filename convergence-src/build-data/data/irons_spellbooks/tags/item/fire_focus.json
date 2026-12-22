@@ -12,6 +12,10 @@
     {
       "id": "thaumaturge:crystal_ignis",
       "required": false
+    },
+    {
+      "id": "ars_nouveau:fire_essence",
+      "required": false
     }
   ]
 }

@@ -1,0 +1,28 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "undead_revamp2:acidsack"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:slime_ball",
+      "count": 2
+    },
+    {
+      "id": "minecraft:green_dye",
+      "chance": 0.5
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undead_revamp2"
+    }
+  ]
+}

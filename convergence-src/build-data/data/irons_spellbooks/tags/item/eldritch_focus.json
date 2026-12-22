@@ -8,6 +8,14 @@
     {
       "id": "thaumaturge:crystal_vitium",
       "required": false
+    },
+    {
+      "id": "thaumaturge:crystal_perditio",
+      "required": false
+    },
+    {
+      "id": "undead_revamp2:huntereye",
+      "required": false
     }
   ]
 }

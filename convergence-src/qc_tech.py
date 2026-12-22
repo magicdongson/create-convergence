@@ -57,6 +57,12 @@ chapter("extras", "&3Create Extras", "create_connected:brass_gearbox", "tech", "
     Q("v.growl", "item:aeronauticswinds:grow_light", None, "Grow crops in the dark.", "v.green", 12, 2.2, opt=True),
     Q("v.anem", "item:aeronauticswinds:anemometer", None, "Reads wind speed: key for sails and propellers.", "v.sail", 8, 3.7, opt=True),
     Q("v.anchor", "item:aeronauticswinds:anchor", None, "Moor your ship.", "v.sail", 10, 3.7, opt=True),
+    Q("v.hatch", "item:create_dragons_plus:fluid_hatch", None, "Put it on a tank: right-click with a bucket or bottle to fill or empty it.", "v.intro", 0, 4, sub="Create: Dragons Plus"),
+    Q("v.fragile", "item:create_dragons_plus:fragile_fluid_tank", None, "Breaks on impact and splashes its fluid: lava burns, milk clears effects, potions apply to everyone near.", "v.hatch", 2, 4, opt=True),
+    Q("v.freeze", "check", "Bulk freezing", "Blow a fan through &bpowder snow&r. Ice packs down to blue ice, blaze rods become breeze rods, bones become &bfrozen bones&r for Iron's, and string can become &bcold string&r for insulated clothes.",
+      ["v.intro", "a.fan"], -2, 4, icon="minecraft:powder_snow_bucket", xp=40),
+    Q("v.ending", "check", "Bulk ending", "Blow a fan through a &ddragon head&r or &ddragon's breath&r. Cobblestone turns to end stone, apples to chorus fruit, leather to phantom membrane and obsidian to &dvoid stone&r.",
+      "v.freeze", -4, 4, icon="minecraft:dragon_head", xp=60),
 ], xp=30, accent=(100, 180, 200), icons=["create:schematicannon", "create_connected:brass_gearbox"])
 
 art.strip("st_deco", "Build looks", [("framedblocks:framing_saw", "Framing saw"), ("create:copycat_panel", "Copycat"), ("create_thaumaturgy:thaumium_window", "Windows"),
@@ -80,11 +86,10 @@ chapter("home", "&eHome & Decor", "framedblocks:framing_saw", "tech", "FramedBlo
 ], xp=25, accent=(200, 170, 120), icons=["framedblocks:framing_saw", "create:copycat_panel"])
 
 chapter("skills", "&5Skills & Combat", "minecraft:experience_bottle", "tech", "Tyz's Skills, Combat Roll, quality of fight", [
-    Q("k.intro", "check", "Skill points", "&dTyz's Skills&r lets you spend Skill Points (SP) on abilities and spells. Open the Skill Menu from the key (Controls: Tyz's Skills) or the inventory button.\n"
+    Q("k.intro", "check", "Skill points", "&dTyz's Skills&r lets you spend Skill Points (SP) on passive abilities. Magic comes from Iron's, Ars and Thaumaturge, so this pack turns the mod's own spells off and halves its bonuses. Open the Skill Menu from the key (Controls: Tyz's Skills) or the inventory button.\n"
       "You earn XP from play and from Block XP; levels give points.", "w.blockxp", 0, 0, size=1.5, sh="gear", icon="minecraft:experience_bottle", xp=30),
     Q("k.menu", "check", "The Skill Menu", "Tabs: All, Abilities, Combat, Misc and Bookmarks. Hold Shift to see requirements and properties. You can search by name or ID. Some skills lock each other out: check incompatibilities.",
       "k.intro", 2, -1.5, icon="minecraft:book", xp=20),
-    Q("k.spellwheel", "check", "Spell wheel", "Assign unlocked spells to the wheel or to quick-cast slots 1 to 5 with the keybinds.", "k.menu", 4, -1.5, icon="minecraft:enchanted_book", xp=20),
     Q("k.stats", "check", "Statistics", "See session XP, total XP, SP earned and spent, skills unlocked.", "k.menu", 2, -3.2, icon="minecraft:paper", xp=10, opt=True),
     Q("k.sp", "check", "Spend wisely", "Skills can be unassigned and respec'd; permanent ones cannot. Start with mining and survival, then take combat.", "k.intro", 2, 1.5, icon="minecraft:diamond", xp=20),
     Q("k.roll", "check", "Combat Roll", "Roll to dodge attacks. It costs stamina-like cooldown: time it just before a hit. Keybind is in Controls.", "k.intro", 0, 3, icon="minecraft:leather_boots", xp=20, opt=True),

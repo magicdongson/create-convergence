@@ -4,6 +4,14 @@
     {
       "id": "cataclysm:pointed_icicle",
       "required": false
+    },
+    {
+      "id": "thaumaturge:crystal_aqua",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:water_essence",
+      "required": false
     }
   ]
 }

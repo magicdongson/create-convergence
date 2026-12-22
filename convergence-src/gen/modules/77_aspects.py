@@ -1,0 +1,49 @@
+"""Thaumaturge aspects for boss trophies and drops that have no recipe, so they can be scanned, melted and infused."""
+REQUIRES = ["thaumaturge"]
+
+A = {
+    "ars_nouveau:wilden_horn": dict(bestia=10, praecantatio=5), "ars_nouveau:wilden_spike": dict(bestia=5, aversio=10),
+    "ars_nouveau:wilden_wing": dict(bestia=5, volatus=10),
+    "cataclysm:amethyst_crab_meat": dict(bestia=5, victus=10, vitreus=5), "cataclysm:amethyst_crab_shell": dict(vitreus=15, praemunio=15),
+    "cataclysm:athame": dict(aversio=10, aqua=10, metallum=5), "cataclysm:chitin_claw": dict(bestia=5, praemunio=10, aqua=5),
+    "cataclysm:coral_chunk": dict(aqua=10, terra=5), "cataclysm:crystallized_coral_fragments": dict(aqua=10, vitreus=10),
+    "cataclysm:dying_ember": dict(ignis=15, spiritus=5), "cataclysm:burning_ashes": dict(ignis=15, mortuus=5),
+    "cataclysm:essence_of_the_storm": dict(potentia=30, aer=30, aqua=20), "cataclysm:gauntlet_of_guard": dict(praemunio=30, alienis=20, vacuos=20),
+    "cataclysm:infernal_forge": dict(ignis=30, instrumentum=30, metallum=20), "cataclysm:kobolediator_skull": dict(mortuus=15, terra=10),
+    "cataclysm:koboleton_bone": dict(mortuus=5, terra=5), "cataclysm:lacrima": dict(aqua=10, spiritus=10),
+    "cataclysm:lava_power_cell": dict(ignis=20, potentia=20, machina=10), "cataclysm:lionfish": dict(bestia=5, aqua=5, aversio=5),
+    "cataclysm:monstrous_horn": dict(bestia=20, ignis=20, aversio=10), "cataclysm:remnant_skull": dict(mortuus=20, terra=20),
+    "cataclysm:sandstorm_in_a_bottle": dict(aer=25, terra=25, motus=15), "cataclysm:tidal_claws": dict(aqua=30, aversio=20, instrumentum=10),
+    "cataclysm:void_core": dict(vacuos=30, alienis=20, praecantatio=20), "cataclysm:void_jaw": dict(vacuos=10, bestia=5, alienis=5),
+    "cataclysm:ignitium_ingot": dict(metallum=20, ignis=30), "cataclysm:witherite_ingot": dict(metallum=20, mortuus=20, machina=10),
+    "cataclysm:cursium_ingot": dict(metallum=20, spiritus=20, tenebrae=10), "cataclysm:ancient_metal_ingot": dict(metallum=15, terra=10),
+    "cataclysm:black_steel_ingot": dict(metallum=15, gelum=5), "cataclysm:abyssal_egg": dict(aqua=20, alienis=20, victus=10),
+    "ec_ad:sculk_toxin": dict(tenebrae=10, aversio=10), "ec_ad:raptor_talon": dict(bestia=10, aversio=10),
+    "ec_ad:chorus_fossil": dict(alienis=15, bestia=10), "ec_ad:lush_core": dict(herba=20, victus=15),
+    "ec_ad:coral_rib": dict(aqua=15, bestia=10), "ec_ad:obsidian_horn": dict(ignis=10, terra=15, bestia=10),
+    "ec_ad:mossy_claw": dict(herba=10, bestia=10), "irons_spellbooks:divine_soulshard": dict(spiritus=30, lux=20, praecantatio=20),
+    "irons_spellbooks:arcane_essence": dict(praecantatio=5, spiritus=2),
+    "subterrous:raw_wolfram": dict(metallum=15, ordo=5), "subterrous:wolfram_ingot": dict(metallum=15, ordo=5),
+    "undead_revamp2:acidsack": dict(aversio=5, aqua=5, perditio=5), "undead_revamp2:cloogerribs": dict(mortuus=5, bestia=5),
+    "undead_revamp2:heavytooth": dict(mortuus=5, aversio=5), "undead_revamp2:huntereye": dict(sensus=15, tenebrae=5),
+    "undead_revamp2:rawbostrox": dict(metallum=10, exanimis=5), "undead_revamp2:suckermemebrane": dict(bestia=5, victus=5),
+    "undead_revamp2:the_somnolenceextract": dict(spiritus=15, tenebrae=15), "undead_revamp2:devilurchin": dict(aqua=5, aversio=10),
+    "undead_revamp2:beespheromones": dict(sensus=10, bestia=5),
+    "wan_ancient_beasts:toxlacanth": dict(bestia=5, aqua=5, aversio=5), "wan_ancient_beasts:raw_ancient_meat": dict(bestia=5, victus=5),
+    "wan_ancient_beasts:glider_feather": dict(volatus=10, bestia=5), "wan_ancient_beasts:crusher_spike": dict(terra=5, aversio=10),
+    "wan_ancient_beasts:eater_tooth": dict(bestia=10, aversio=5),
+}
+
+
+def build(g):
+    vals = {}
+    for item, asp in A.items():
+        if not g.has(item.split(":")[0]):
+            continue
+        g.need(item)
+        for a in asp:
+            if f"thaumaturge:{a}" not in g.aspects:
+                raise SystemExit(f"{item}: no such aspect {a}")
+        vals[item] = {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": item.split(":")[0]}],
+                      "value": [{"aspect": f"thaumaturge:{a}", "amount": n} for a, n in asp.items()]}
+    g.file("data/thaumaturge/data_maps/item/base_aspects.json", {"values": vals})

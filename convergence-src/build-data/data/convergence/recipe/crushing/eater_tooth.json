@@ -1,0 +1,29 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "wan_ancient_beasts:eater_tooth"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:bone_meal",
+      "count": 5
+    },
+    {
+      "id": "minecraft:quartz",
+      "chance": 0.25
+    }
+  ],
+  "processing_time": 200,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "wan_ancient_beasts"
+    }
+  ]
+}

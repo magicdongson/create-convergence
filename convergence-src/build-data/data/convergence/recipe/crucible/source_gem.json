@@ -1,0 +1,34 @@
+{
+  "type": "thaumaturge:crucible",
+  "catalyst": {
+    "item": "minecraft:amethyst_shard"
+  },
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 5
+    }
+  ],
+  "research": {
+    "entry": "thaumaturge:hedge_alchemy",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "ars_nouveau:source_gem"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ]
+}

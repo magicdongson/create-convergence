@@ -1,0 +1,45 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "natures_spirit:olive_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:cypress_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:red_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:orange_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:yellow_maple_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:aspen_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:cedar_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:fir_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:larch_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:redwood_sapling",
+      "required": false
+    }
+  ]
+}

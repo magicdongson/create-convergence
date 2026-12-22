@@ -2,15 +2,15 @@
 REQUIRES = ["irons_spellbooks", "create"]
 
 FOCUS = {
-    "fire_focus": ["cataclysm:dying_ember", "cataclysm:burning_ashes", "thaumaturge:crystal_ignis"],
-    "ice_focus": ["cataclysm:pointed_icicle"],
-    "lightning_focus": ["subterrous:sparkgel"],
-    "nature_focus": ["ec_ad:lush_core", "ec_ad:mossy_claw", "thaumaturge:crystal_terra"],
-    "ender_focus": ["ec_ad:chorus_fossil", "cataclysm:void_shard"],
-    "blood_focus": ["ec_ad:raptor_talon"],
-    "evocation_focus": ["cataclysm:koboleton_bone", "thaumaturge:crystal_ordo"],
-    "eldritch_focus": ["ec_ad:sculk_toxin", "thaumaturge:crystal_vitium"],
-    "holy_focus": ["cataclysm:blessed_amethyst_crab_meat"],
+    "fire_focus": ["cataclysm:dying_ember", "cataclysm:burning_ashes", "thaumaturge:crystal_ignis", "ars_nouveau:fire_essence"],
+    "ice_focus": ["cataclysm:pointed_icicle", "thaumaturge:crystal_aqua", "ars_nouveau:water_essence"],
+    "lightning_focus": ["subterrous:sparkgel", "thaumaturge:crystal_aer", "ars_nouveau:air_essence"],
+    "nature_focus": ["ec_ad:lush_core", "ec_ad:mossy_claw", "thaumaturge:crystal_terra", "ars_nouveau:earth_essence", "undead_revamp2:acidsack"],
+    "ender_focus": ["ec_ad:chorus_fossil", "cataclysm:void_shard", "cataclysm:void_jaw", "ars_nouveau:manipulation_essence"],
+    "blood_focus": ["ec_ad:raptor_talon", "undead_revamp2:suckermemebrane", "undead_revamp2:cloogerribs"],
+    "evocation_focus": ["cataclysm:koboleton_bone", "thaumaturge:crystal_ordo", "ars_nouveau:conjuration_essence", "wan_ancient_beasts:glider_feather"],
+    "eldritch_focus": ["ec_ad:sculk_toxin", "thaumaturge:crystal_vitium", "thaumaturge:crystal_perditio", "undead_revamp2:huntereye"],
+    "holy_focus": ["cataclysm:blessed_amethyst_crab_meat", "ars_nouveau:abjuration_essence"],
 }
 
 

@@ -15,7 +15,7 @@ DRINKS = {
     "ends_delight:dragon_meat_stew": (2, 1.0), "ends_delight:enderman_gristle_stew": (2, 1.0),
     "oceansdelight:guardian_soup": (4, 1.5), "oceansdelight:bowl_of_guardian_soup": (4, 1.5),
     "lendersdelight:red_coral_stew": (3, 1.0), "lendersdelight:maledictus_heart_stew": (2, 1.0), "ec_ad:coral_stew": (3, 1.0),
-    "create:builders_tea": (6, 3.0), "irons_spellbooks:casters_tea": (6, 3.0),
+    "create:builders_tea": (6, 3.0),
 }
 
 

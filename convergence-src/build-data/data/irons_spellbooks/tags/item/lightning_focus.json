@@ -4,6 +4,14 @@
     {
       "id": "subterrous:sparkgel",
       "required": false
+    },
+    {
+      "id": "thaumaturge:crystal_aer",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:air_essence",
+      "required": false
     }
   ]
 }

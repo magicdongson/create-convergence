@@ -14,6 +14,7 @@ class Gen:
     def __init__(self, mods_dir, out):
         self.mods_dir, self.out = mods_dir, out
         self.written, self.orig_index, self.loaded = {}, {}, set()
+        self.items, self.aspects = set(), set()  # ids with an item model; Thaumaturge aspect ids
         self._scan()
 
     # ------------------------------------------------------------ discovery
@@ -38,6 +39,12 @@ class Gen:
                         pass
                 else:
                     m = re.match(r"data/([^/]+)/recipe/(.+)\.json$", n)
+                    a = re.match(r"assets/([^/]+)/models/item/(.+)\.json$", n)
+                    t = re.match(r"data/([^/]+)/thaumaturge/aspect/(.+)\.json$", n)
+                    if a:
+                        self.items.add(f"{a.group(1)}:{a.group(2)}")
+                    elif t:
+                        self.aspects.add(f"{t.group(1)}:{t.group(2)}")
                     if m:
                         self.orig_index.setdefault(f"{m.group(1)}:{m.group(2)}", z.read(n))
 
@@ -53,6 +60,12 @@ class Gen:
         if rid not in self.orig_index:
             raise SystemExit(f"original recipe missing: {rid}")
         return json.loads(self.orig_index[rid].decode("utf-8-sig"))
+
+    def need(self, *ids):
+        """Stop the build when a mod item id does not exist (typo, or the mod dropped it)."""
+        bad = [i for i in ids if not i.startswith("minecraft:") and i not in self.items]
+        if bad:
+            raise SystemExit(f"no such item: {', '.join(bad)}")
 
     def exists(self, rid):
         return rid in self.orig_index

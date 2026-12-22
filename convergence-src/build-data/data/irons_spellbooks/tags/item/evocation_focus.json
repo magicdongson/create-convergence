@@ -8,6 +8,14 @@
     {
       "id": "thaumaturge:crystal_ordo",
       "required": false
+    },
+    {
+      "id": "ars_nouveau:conjuration_essence",
+      "required": false
+    },
+    {
+      "id": "wan_ancient_beasts:glider_feather",
+      "required": false
     }
   ]
 }

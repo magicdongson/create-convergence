@@ -1,0 +1,69 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "natures_spirit:blue_wisteria_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:pink_wisteria_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:purple_wisteria_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:white_wisteria_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:willow_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:sugi_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:mahogany_sapling",
+      "required": false
+    },
+    {
+      "id": "legendarysurvivaloverhaul:water_plant_seeds",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:joshua_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:palo_verde_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:saxaul_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:ghaf_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:coconut",
+      "required": false
+    },
+    {
+      "id": "legendarysurvivaloverhaul:sun_fern_seeds",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:olive_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:cypress_sapling",
+      "required": false
+    }
+  ]
+}

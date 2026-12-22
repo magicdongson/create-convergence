@@ -98,6 +98,10 @@ chapter("thaum", "&bThaumaturge", "thaumaturge:thaumonomicon", "magic", "Aspects
     Q("tc.ignis", "item:create_thaumaturgy:ignis_burner", None, "A burner fed with magic fire for superheated work.", "tc.turbine", 6, 7, opt=True),
     Q("tc.crusher", "item:create_thaumaturgy:infernal_crusher", None, "Crushes with thaumic force. Ore multiplier on a budget.", "tc.engine", 8, 5.5, opt=True),
     Q("tc.drill", "item:create_thaumaturgy:thaumium_drill", None, "A mechanical drill made of thaumium.", "tc.engine", 8, 7, opt=True),
+    Q("th.exchange", "item:thaumaturge:salis_mundus", "The arcane exchange", "The three schools of magic trade with each other:\n&bSalis Mundus&r becomes Iron's &darcane essence&r in an Ars Imbuement Chamber.\n&dArcane essence&r becomes a &5source gem&r in the same chamber.\nThe &bcrucible&r makes a source gem from amethyst, or arcane essence from lapis.",
+      ["th.crucible", "ar.imbue"], 6, 3, sh="hexagon", xp=80),
+    Q("th.trophies", "check", "Trophies have aspects", "Boss drops, fossils and monster parts now hold aspects. Scan them for research, or melt spares in the crucible: a &cvoid core&r is full of Vacuos, &6ignitium&r of Ignis.",
+      "th.meter", 4, 4.2, icon="cataclysm:void_core", opt=True),
 ], xp=40, accent=(110, 190, 220), icons=["thaumaturge:thaumonomicon", "create_thaumaturgy:thaumic_turbine"])
 
 # ================================================================== IRON'S SPELLS

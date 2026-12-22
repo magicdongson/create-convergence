@@ -1,8 +1,8 @@
 # Create: Convergence (this instance)
 
 ## Installed
-- mods/convergence-1.0.0.jar: data-only progression (73 recipes and tags). It loads after every mod it changes.
-- config/ftbquests/quests/: quest book, 11 chapters and 107 quests (open it with the FTB Quests book or the inventory button).
+- mods/convergence-1.0.0.jar: data-only progression (230 recipes, plus tags, aspects and temperatures). It loads after every mod it changes.
+- config/ftbquests/quests/: quest book, 25 chapters and 488 quests (open it with the FTB Quests book or the inventory button).
 - mods/blockxp.jar: XP for breaking blocks. Edit config/blockxp.json, then run /blockxp reload. /blockxp check shows the block you're looking at.
 - mods/flavorbuffs.jar: foods give effects that fit what they are. Edit config/flavorbuffs.json, then run /flavorbuffs reload. The effects show in food tooltips.
 - mods/create_wizardry, ftb-quests/library/teams (copied from ATM10).
@@ -18,6 +18,13 @@
 - Each school orb needs a boss or beast trophy.
 - Creative Blaze Cake (5x5 mechanical craft) leads to the creative motor, energy, tank and crate.
 
+## How the mods connect
+- Kitchen: Mechanical Arms load pots, stoves and cutting boards (Central Kitchen).
+- Magic: salis mundus, arcane essence and source gems convert between Thaumaturge, Iron's and Ars. Each mod's elements work as Iron's school focuses.
+- Monster drops: crush or fan-wash them into materials, or scan them for Thaumaturge aspects.
+- Climate: engines, burners and nitor warm you, soul braziers cool you, and robes and fossil armor insulate you. Modded saplings follow the seasons.
+- Fans: powder snow freezes, dragon's breath turns things to End materials (Dragons Plus).
+
 ## Rebuild sources
-Generators and mod sources are in convergence-src/: gen_data.py, conv/gen_quests.py, conv/validate.py, tools/build.sh.
+Generators and mod sources are in convergence-src/: gen/run.py, gen_quests.py, validate.py, package.py, tools/build.sh.
 FTB Quests 2101.1.42 reads lang from quests/lang/en_us.snbt (one file).

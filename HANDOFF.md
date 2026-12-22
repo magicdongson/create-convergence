@@ -57,7 +57,7 @@ unless it's marked **PENDING**.
   - Iron's arcane anvil and alchemist cauldron, fossil armor and the creative items all use the Mechanical Crafter.
   - `80_machine_routing.py` moves every remaining shaped recipe for late-metal gear into the Mechanical Crafter: 85 recipes across Cataclysm, Iron's, Thaumaturge, Subterrous, Lender's Delight, LSO and C&A. The list is in `build-data/routing_report.json`. Edit its `LATE`/`SKIP`/`NAMESPACES` to tune it.
   - 198 generated recipes in total, and the game loads clean.
-- **Tyz's Skills = passive only:** spells are off (`use_spells=false`, 0 slots), and all 36 skills are copied to `config/tyzs_skills/custom/skills/` at half strength by `convergence-src/tools/tyz_passive.py <config/tyzs_skills> [scale]`. Backup: `server_settings.cfg.bak-claude`. Not yet confirmed in game that custom/ overrides default/; if the skill tree still shows full values, run the script with the output pointed at default/ instead.
+- **Tyz's Skills = passive only:** spells are off (`use_spells=false`, 0 slots), and all 36 skills are copied to `config/tyzs_skills/custom/skills/` at half strength by `convergence-src/tools/tyz_passive.py <config/tyzs_skills> [scale]`. Backup: `server_settings.cfg.bak-claude`. Custom values override the defaults (see below).
 - The Brass Terminal GUI atlas generator is saved as `convergence-src/brassterminal/gen_gui_atlas.py`.
 
 - **Windows and portability (2026-12-21):**
@@ -69,21 +69,32 @@ unless it's marked **PENDING**.
   - 11 quests used items that do not exist (`ftbquests:missing_item` in game). Fixed in `qc_*.py`; the Caster's Tea quest is removed because Iron's no longer has the item. `validate.py` now needs an item model for every quest item.
   - FTB Quests rewrites the snbt files in its own layout, so compare values, not text, after the game has run.
 
+- **Deeper integration (2026-12-21, checked offline only; see PENDING 0):**
+  - Create: Central Kitchen 2.6.2b and its library Create: Dragons Plus 1.11.9 are in `mods/` and `mods.lock.json`.
+  - `11_ores.py`: Create crushes Nature's Spirit chert ores and Archie's amber ore.
+  - `75_monster_parts.py`: undead, ancient-beast, Cataclysm and Wilden drops are crushed or fan-washed into materials. Bostrox is tagged like other metals, and ancient meat and toxlacanth count as generic meat and fish.
+  - `76_arcane_exchange.py`: salis mundus -> arcane essence -> source gem in the Imbuement Chamber, and both from the Thaumaturge crucible. The chain runs one way, so it cannot be looped for profit. Ars essences, Thaumaturge crystals and monster parts are also Iron's school focuses (`30_irons.py`).
+  - `77_aspects.py`: Thaumaturge aspects for boss trophies, fossils and monster drops that had none.
+  - `78_climate.py`: LSO temperatures for burners, engines, stoves, braziers and nitor; insulation for 20 modded armor sets; Serene Seasons tags for modded saplings and crops; Deployer recipes for insulated string.
+  - `79_dragons_plus.py`: bulk freezing and ending recipes.
+  - Module helpers: `g.need(ids)` stops the build on an item that does not exist, and `g.aspects` lists the valid Thaumaturge aspects.
+- **Tyz's Skills:** `custom/` does override `default/`. Read from the mod's code: `FileManager.readSkills` loads default first, then merges each custom skill over it. The quests no longer advertise its spells, which this pack turns off.
+
 ## PENDING (in priority order)
-0. See the repaired quest book in game (checked by script only). Regenerating quest art on Windows gives slightly different PNGs for 61 of 90 files; the committed ones were kept, and the reason was not looked into.
-1. **Resource pack bugs the user reported:**
+0. **Launch once with the new jar and mods**, in a new world. Check that the log has no recipe, tag or data map errors for `convergence`, then look at the quest book, a Central Kitchen pot loaded by a Mechanical Arm, and an LSO temperature near a lit engine. Quest art regenerated on Windows gives slightly different PNGs for 61 of 90 files; the committed ones were kept, and the reason was not looked into.
+1. **Resource pack bugs the user reported** (causes and fixes are under "Resource bundle fixes"; the GUI fix still needs a look in game):
    - GUI textures are broken.
    - Goats are broken. The log shows `Missing sound for event: minecraft:entity.goat.screaming.horn_break` and `minecraft:item.goat_horn.play`, so check the bundle's merged `assets/minecraft/sounds.json` against the source packs (the merge does `dict.update`), and check goat CEM models vs textures. Note `jemcheck.py`'s name guess may miss goat.
    - Some atmospheric effects are broken: sky, fog, particles. Check the Ashen overlay folders and any `optifine/sky` or `particles` files that need a newer pack format.
    - In every case, fix it in `build_ashen_bundle.py` (never by hand-editing the zip), rebuild, and check `bundle-contents.txt`.
 2. ~~Generator refactor~~ **DONE**: `convergence-src/gen/` — `core.py` (helpers, original-recipe index, mod scan), `modules/NN_area.py` (each has `REQUIRES` + `build(g)`; skipped automatically when a required mod is absent), `static/` (verbatim JSON, e.g. Lithostitched worldgen), `run.py`. Regenerate: `python3 -I gen/run.py ../minecraft/mods build-data && python3 -I validate.py build-data && python3 -I package.py build-data ../minecraft/mods/convergence-1.0.0.jar` (from convergence-src). New `convergence:` recipes get `neoforge:mod_loaded` conditions automatically; overrides of other mods' recipes do not (rerun after changing mods). To support a new mod: add a module. Old monolith kept as `gen_data_legacy.py.txt`.
-3. Compat for new mods **DONE (not yet seen in game)**: `#c:gems/amber` unifies ec_ad/Thaumaturge amber (used by Levitite + Desert Eye); Thaumaturge ores crush in Create, cinnabar→quicksilver basin recipe, clusters wash to nuggets, Thaumaturge crystals added to Iron's focus tags; Ars Imbuement Chamber/Arcane Core need brass, Enchanting Apparatus a precision mechanism, amethyst blocks crush with a source-gem chance; LSO thirst values for 32 Delight/pack drinks+soups, Create mixing for purified water and 7 juices; Wet Backpacks explorer fixed (movement "walk"); Backpacked backpack uses iron plates. No silver exists in the pack, so the mithril→electrum route stays. Still open: Tyz's Skills config review.
+3. Compat for new mods **DONE (not yet seen in game)**: `#c:gems/amber` unifies ec_ad/Thaumaturge amber (used by Levitite + Desert Eye); Thaumaturge ores crush in Create, cinnabar→quicksilver basin recipe, clusters wash to nuggets, Thaumaturge crystals added to Iron's focus tags; Ars Imbuement Chamber/Arcane Core need brass, Enchanting Apparatus a precision mechanism, amethyst blocks crush with a source-gem chance; LSO thirst values for 32 Delight/pack drinks+soups, Create mixing for purified water and 7 juices; Wet Backpacks explorer fixed (movement "walk"); Backpacked backpack uses iron plates. No silver exists in the pack, so the mithril→electrum route stays.
 4. **Quest book overhaul (the user wants it "super comprehensive, ATM10 or better"):**
    - Cover every mod. Use ATM10 syntax: `{image:convergence:textures/quests/x.png width:W height:H align:center}` in descriptions, and an `images:[{image,x,y,width,height,rotation}]` list per chapter for canvas art.
    - Use varied shapes (rsquare, hexagon, diamond, gear, octagon, pentagon), plus `optional`, `hide_dependency_lines` and `{@pagebreak}`.
    - Render the recipe cards and chapter banners with PIL from the real item textures (bundle → mod jars → vanilla; block items as isometric cubes; first frame of animated strips; vanilla `font/ascii.png` for pixel text). Put them in `build-data/assets/convergence/textures/quests/`.
    - Item tasks already open JEI on click.
-5. **Create Central Kitchen** is downloaded (`scratchpad/dl2`, not installed) but needs the library **Create: Dragons Plus** ≥1.11.9, which isn't approved yet. Ask the user before downloading it.
+5. ~~Create Central Kitchen~~ installed, see above. Not yet launched.
 6. A new-world test for Tectonic and region cohesion, and an in-game test of the terminal GUI.
 
 ## Rules learned
@@ -104,7 +115,7 @@ Backup: `build_ashen_bundle.py.bak2`. Fixes are in `build_ashen_bundle.py` (new 
 - Regenerate: `cd convergence-src && python3 -I gen_quests.py ../minecraft/config/ftbquests/quests /tmp/refs.json && python3 -I validate.py build-data /tmp/refs.json && python3 -I package.py "$PWD/build-data" "$PWD/../minecraft/mods/convergence-1.0.0.jar"`.
 - Files: `gen_quests.py` (entry), `quest_engine.py` (DSL `chapter()`/`Q()`, SNBT writer, sanity check, overlap check), `quest_art.py` (icon resolver pack -> mods -> vanilla; recipe cards, strips, banners, dividers), content in `qc_main.py` `qc_magic.py` `qc_world.py` `qc_tech.py`.
 - Desc tokens: `@recipe:<item id>` (auto card from the best recipe, pack overrides first), `@card:<recipe id>`, `@img:<art name>`, `@div`, `---` (= `{@pagebreak}`). Task syntax: `item:id*n`, `kill:entity`, `check`, joined with `+`.
-- Output: 25 chapters, 481 quests, 90 PNGs (25 banners, recipe cards, strips, dividers) in `build-data/assets/convergence/textures/quests/` (stale PNGs are deleted on each run). Needs `build-data/data` recipes for `@card:convergence:*` (regenerated by gen/run.py; same ids).
+- Output: 25 chapters, 488 quests, 91 PNGs (25 banners, recipe cards, strips, dividers) in `build-data/assets/convergence/textures/quests/` (stale PNGs are deleted on each run). Needs `build-data/data` recipes for `@card:convergence:*` (regenerated by gen/run.py; same ids).
 - Unresolved/stand-in icons: `ars_nouveau:archmage_spell_book` (builtin entity model, uses enchanted_book texture), `backpacked:backpack` (entity model, uses bundle texture). Everything else is a real item icon.
 - Not edited: gen/, README. Quest text for Tyz's Skills, Wet Backpacks etc. is general (those mods have no items). Undead Revamped chapter added (`undead`).
 

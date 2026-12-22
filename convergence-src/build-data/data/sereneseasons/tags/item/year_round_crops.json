@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumaturge:sapling_greatwood",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:sapling_silverwood",
+      "required": false
+    }
+  ]
+}

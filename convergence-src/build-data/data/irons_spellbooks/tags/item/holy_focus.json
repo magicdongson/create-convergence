@@ -4,6 +4,10 @@
     {
       "id": "cataclysm:blessed_amethyst_crab_meat",
       "required": false
+    },
+    {
+      "id": "ars_nouveau:abjuration_essence",
+      "required": false
     }
   ]
 }

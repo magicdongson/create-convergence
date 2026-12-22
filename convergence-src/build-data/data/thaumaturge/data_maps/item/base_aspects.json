@@ -1,0 +1,1092 @@
+{
+  "values": {
+    "ars_nouveau:wilden_horn": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ars_nouveau"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 5
+        }
+      ]
+    },
+    "ars_nouveau:wilden_spike": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ars_nouveau"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 10
+        }
+      ]
+    },
+    "ars_nouveau:wilden_wing": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ars_nouveau"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:volatus",
+          "amount": 10
+        }
+      ]
+    },
+    "cataclysm:amethyst_crab_meat": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        }
+      ]
+    },
+    "cataclysm:amethyst_crab_shell": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 15
+        }
+      ]
+    },
+    "cataclysm:athame": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 5
+        }
+      ]
+    },
+    "cataclysm:chitin_claw": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 5
+        }
+      ]
+    },
+    "cataclysm:coral_chunk": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        }
+      ]
+    },
+    "cataclysm:crystallized_coral_fragments": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 10
+        }
+      ]
+    },
+    "cataclysm:dying_ember": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 5
+        }
+      ]
+    },
+    "cataclysm:burning_ashes": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 5
+        }
+      ]
+    },
+    "cataclysm:essence_of_the_storm": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:potentia",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 20
+        }
+      ]
+    },
+    "cataclysm:gauntlet_of_guard": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 20
+        }
+      ]
+    },
+    "cataclysm:infernal_forge": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:instrumentum",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 20
+        }
+      ]
+    },
+    "cataclysm:kobolediator_skull": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 10
+        }
+      ]
+    },
+    "cataclysm:koboleton_bone": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        }
+      ]
+    },
+    "cataclysm:lacrima": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 10
+        }
+      ]
+    },
+    "cataclysm:lava_power_cell": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:potentia",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:machina",
+          "amount": 10
+        }
+      ]
+    },
+    "cataclysm:lionfish": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 5
+        }
+      ]
+    },
+    "cataclysm:monstrous_horn": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 10
+        }
+      ]
+    },
+    "cataclysm:remnant_skull": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 20
+        }
+      ]
+    },
+    "cataclysm:sandstorm_in_a_bottle": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 25
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 25
+        },
+        {
+          "aspect": "thaumaturge:motus",
+          "amount": 15
+        }
+      ]
+    },
+    "cataclysm:tidal_claws": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:instrumentum",
+          "amount": 10
+        }
+      ]
+    },
+    "cataclysm:void_core": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 20
+        }
+      ]
+    },
+    "cataclysm:void_jaw": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 5
+        }
+      ]
+    },
+    "cataclysm:ignitium_ingot": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 30
+        }
+      ]
+    },
+    "cataclysm:witherite_ingot": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:machina",
+          "amount": 10
+        }
+      ]
+    },
+    "cataclysm:cursium_ingot": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:tenebrae",
+          "amount": 10
+        }
+      ]
+    },
+    "cataclysm:ancient_metal_ingot": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 10
+        }
+      ]
+    },
+    "cataclysm:black_steel_ingot": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:gelum",
+          "amount": 5
+        }
+      ]
+    },
+    "cataclysm:abyssal_egg": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 10
+        }
+      ]
+    },
+    "ec_ad:sculk_toxin": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ec_ad"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:tenebrae",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 10
+        }
+      ]
+    },
+    "ec_ad:raptor_talon": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ec_ad"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 10
+        }
+      ]
+    },
+    "ec_ad:chorus_fossil": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ec_ad"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 10
+        }
+      ]
+    },
+    "ec_ad:lush_core": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ec_ad"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 15
+        }
+      ]
+    },
+    "ec_ad:coral_rib": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ec_ad"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 10
+        }
+      ]
+    },
+    "ec_ad:obsidian_horn": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ec_ad"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 10
+        }
+      ]
+    },
+    "ec_ad:mossy_claw": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ec_ad"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 10
+        }
+      ]
+    },
+    "irons_spellbooks:divine_soulshard": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "irons_spellbooks"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:lux",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 20
+        }
+      ]
+    },
+    "irons_spellbooks:arcane_essence": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "irons_spellbooks"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 2
+        }
+      ]
+    },
+    "subterrous:raw_wolfram": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "subterrous"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 5
+        }
+      ]
+    },
+    "subterrous:wolfram_ingot": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "subterrous"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:ordo",
+          "amount": 5
+        }
+      ]
+    },
+    "undead_revamp2:acidsack": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undead_revamp2"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:perditio",
+          "amount": 5
+        }
+      ]
+    },
+    "undead_revamp2:cloogerribs": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undead_revamp2"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        }
+      ]
+    },
+    "undead_revamp2:heavytooth": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undead_revamp2"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 5
+        }
+      ]
+    },
+    "undead_revamp2:huntereye": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undead_revamp2"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:tenebrae",
+          "amount": 5
+        }
+      ]
+    },
+    "undead_revamp2:rawbostrox": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undead_revamp2"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:exanimis",
+          "amount": 5
+        }
+      ]
+    },
+    "undead_revamp2:suckermemebrane": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undead_revamp2"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 5
+        }
+      ]
+    },
+    "undead_revamp2:the_somnolenceextract": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undead_revamp2"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:tenebrae",
+          "amount": 15
+        }
+      ]
+    },
+    "undead_revamp2:devilurchin": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undead_revamp2"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 10
+        }
+      ]
+    },
+    "undead_revamp2:beespheromones": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "undead_revamp2"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        }
+      ]
+    },
+    "wan_ancient_beasts:toxlacanth": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "wan_ancient_beasts"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 5
+        }
+      ]
+    },
+    "wan_ancient_beasts:raw_ancient_meat": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "wan_ancient_beasts"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 5
+        }
+      ]
+    },
+    "wan_ancient_beasts:glider_feather": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "wan_ancient_beasts"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:volatus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        }
+      ]
+    },
+    "wan_ancient_beasts:crusher_spike": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "wan_ancient_beasts"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 10
+        }
+      ]
+    },
+    "wan_ancient_beasts:eater_tooth": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "wan_ancient_beasts"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 5
+        }
+      ]
+    }
+  }
+}

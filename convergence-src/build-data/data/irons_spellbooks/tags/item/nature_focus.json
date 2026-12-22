@@ -12,6 +12,14 @@
     {
       "id": "thaumaturge:crystal_terra",
       "required": false
+    },
+    {
+      "id": "ars_nouveau:earth_essence",
+      "required": false
+    },
+    {
+      "id": "undead_revamp2:acidsack",
+      "required": false
     }
   ]
 }

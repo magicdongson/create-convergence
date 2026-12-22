@@ -8,6 +8,14 @@
     {
       "id": "cataclysm:void_shard",
       "required": false
+    },
+    {
+      "id": "cataclysm:void_jaw",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:manipulation_essence",
+      "required": false
     }
   ]
 }

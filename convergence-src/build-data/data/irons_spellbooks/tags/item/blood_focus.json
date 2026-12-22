@@ -4,6 +4,14 @@
     {
       "id": "ec_ad:raptor_talon",
       "required": false
+    },
+    {
+      "id": "undead_revamp2:suckermemebrane",
+      "required": false
+    },
+    {
+      "id": "undead_revamp2:cloogerribs",
+      "required": false
     }
   ]
 }

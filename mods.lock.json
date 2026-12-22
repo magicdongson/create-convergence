@@ -1,5 +1,13 @@
 [
  {
+  "file": "CreateDragonsPlus-1.11.9.jar",
+  "sha1": "67ffcb61207a7dbc6b1e70f0473ddbacb19d44eb",
+  "size": 1085674,
+  "url": "https://cdn.modrinth.com/data/dzb1a5WV/versions/b0u9vk8C/CreateDragonsPlus-1.11.9.jar",
+  "project": "dzb1a5WV",
+  "version": "1.11.9"
+ },
+ {
   "file": "CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar",
   "sha1": "55c1844b44b0e9aebffddee811429d1d06db2778",
   "size": 1245678,
@@ -350,6 +358,14 @@
   "url": "https://cdn.modrinth.com/data/oWaK0Q19/versions/demX2roU/create-aeronautics-bundled-1.21.1-1.3.3.jar",
   "project": "oWaK0Q19",
   "version": "1.3.3+mc1.21.1"
+ },
+ {
+  "file": "create-central-kitchen-2.6.2b.jar",
+  "sha1": "796355e592455c84c4eee8b7cd998734a9500c0d",
+  "size": 511818,
+  "url": "https://cdn.modrinth.com/data/btq68HMO/versions/qZxkZR8W/create-central-kitchen-2.6.2b.jar",
+  "project": "btq68HMO",
+  "version": "2.6.2b"
  },
  {
   "file": "create_atmospherics-2.1.0.jar",

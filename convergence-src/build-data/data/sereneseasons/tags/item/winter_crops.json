@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "natures_spirit:fir_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:larch_sapling",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:redwood_sapling",
+      "required": false
+    },
+    {
+      "id": "legendarysurvivaloverhaul:ice_fern_seeds",
+      "required": false
+    }
+  ]
+}
