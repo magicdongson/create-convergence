@@ -1,0 +1,655 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "theend"
+	group: "72D36FC47BA7FB60"
+	icon: {
+		id: "betterend:aeternium_ingot"
+	}
+	id: "5B7650F910DA1FB8"
+	images: [
+		{
+			height: 1.805d
+			image: "convergence:textures/quests/bn_theend.png"
+			rotation: 0.0d
+			width: 9.625d
+			x: 4.0d
+			y: -8.327d
+		}
+	]
+	order_index: 26
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["40B8ECEFB9323869"]
+			icon: {
+				id: "minecraft:end_stone"
+			}
+			id: "696545133FDB8076"
+			rewards: [
+				{
+					id: "439DA2A234FA4DD1"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "437E9DF16042B2F2"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["696545133FDB8076"]
+			id: "0832112BE6C886AB"
+			rewards: [
+				{
+					id: "7883BE4B945B810F"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "0F811F560D49A0CA"
+					item: {
+						count: 1
+						id: "betterend:thallasium_raw"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0832112BE6C886AB"]
+			id: "534C7C0B5BEE5766"
+			rewards: [
+				{
+					id: "67C8485BB1030043"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "2F04971CA36F7024"
+					item: {
+						count: 1
+						id: "betterend:thallasium_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["534C7C0B5BEE5766"]
+			id: "7A88057CCF10370F"
+			rewards: [
+				{
+					id: "23833C49B2CE8F87"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "4D63EB13EAF0CAFC"
+					item: {
+						count: 1
+						id: "betterend:end_stone_smelter"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["696545133FDB8076"]
+			id: "44C76FCCF4D0285D"
+			rewards: [
+				{
+					id: "4B5F7E18F05752B7"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "08BF00FDD45027B2"
+					item: {
+						count: 1
+						id: "betterend:ender_dust"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["534C7C0B5BEE5766", "44C76FCCF4D0285D"]
+			id: "1200283F20F961AE"
+			rewards: [
+				{
+					id: "08CA1336E7EF4FA4"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "11850CF50B88DEF8"
+					item: {
+						count: 1
+						id: "betterend:terminite_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1200283F20F961AE", "1CBB110D23B01656"]
+			id: "59CAA1AF50F86D05"
+			rewards: [
+				{
+					id: "7A1C7D412703B35A"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "0A1545AA9A1B40E0"
+					item: {
+						count: 1
+						id: "betterend:terminite_knife"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1200283F20F961AE"]
+			id: "52EF5CB68497B0DC"
+			rewards: [
+				{
+					id: "19D898C429C2776F"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					id: "2F6A1060C9B83561"
+					item: {
+						count: 1
+						id: "betterend:terminite_chestplate"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1200283F20F961AE"]
+			id: "444E9242293C2940"
+			rewards: [
+				{
+					id: "1C64BEDC98E841EE"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3E9D899E18A27400"
+					item: {
+						count: 1
+						id: "betterend:aeternium_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["444E9242293C2940"]
+			id: "25BEE30D09155277"
+			rewards: [
+				{
+					id: "52ED7DEA439AC4F8"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					id: "64D5F0B6C227D434"
+					item: {
+						count: 1
+						id: "betterend:aeternium_anvil"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["25BEE30D09155277"]
+			id: "56707C2817DD701A"
+			rewards: [
+				{
+					id: "177E72CFBA463C3B"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "618ABA826D4531DA"
+					item: {
+						count: 1
+						id: "betterend:aeternium_sword"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["52EF5CB68497B0DC", "25BEE30D09155277"]
+			id: "4E51F5131222D4E3"
+			rewards: [
+				{
+					id: "2EB5C202BF580229"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3E62CE0DB84BF834"
+					item: {
+						count: 1
+						id: "betterend:aeternium_chestplate"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["696545133FDB8076"]
+			id: "0457B637E183C97F"
+			rewards: [
+				{
+					id: "14186C6BAE86B206"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "434A8C8DB3E0CED6"
+					item: {
+						count: 1
+						id: "betterend:amber_gem"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0457B637E183C97F"]
+			id: "717138BB580A6CFB"
+			rewards: [
+				{
+					id: "75DAE9B624DE6620"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "588A3AC53C398254"
+					item: {
+						count: 1
+						id: "betterend:crystal_shards"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["717138BB580A6CFB"]
+			id: "1285862BE76F9E45"
+			rewards: [
+				{
+					id: "0BB6F8F16A2A0256"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "766592FD313A9910"
+					item: {
+						count: 1
+						id: "betterend:infusion_pedestal"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["1285862BE76F9E45", "52EF5CB68497B0DC"]
+			id: "22EBD4C257844D7E"
+			rewards: [
+				{
+					id: "4C407F243A724BA1"
+					type: "xp"
+					xp: 200
+				}
+			]
+			tasks: [
+				{
+					id: "68A42B52B9A86893"
+					item: {
+						count: 1
+						id: "betterend:crystalite_chestplate"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["22EBD4C257844D7E"]
+			id: "3C1A6366041AF7B2"
+			rewards: [
+				{
+					id: "48F40C017A4A99F4"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "6EBF99C0BFBD5AD6"
+					item: {
+						count: 1
+						id: "betterend:elytra_crystalite"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["1285862BE76F9E45"]
+			id: "5257BFEB431C80C9"
+			rewards: [
+				{
+					id: "1FEA9964AA347987"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "522DC59DEEDCFCD1"
+					item: {
+						count: 1
+						id: "betterend:eternal_crystal"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["5257BFEB431C80C9"]
+			icon: {
+				id: "minecraft:end_portal_frame"
+			}
+			id: "075FE3A8D3053882"
+			rewards: [
+				{
+					id: "6E5190B504503252"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "483DEF3BE1524F4B"
+					type: "checkmark"
+				}
+			]
+			x: 4.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["696545133FDB8076"]
+			id: "5B7607B67BE889C5"
+			optional: true
+			rewards: [
+				{
+					id: "36FED3B803E899B8"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "pentagon"
+			tasks: [
+				{
+					entity: "betterend:silk_moth"
+					id: "41781EFCCEAE1B8E"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5B7607B67BE889C5"]
+			id: "74014ED5B3B805FC"
+			optional: true
+			rewards: [
+				{
+					id: "725C5FD3813B8D8A"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "1173258730476DCC"
+					item: {
+						count: 1
+						id: "betterend:silk_fiber"
+					}
+					type: "item"
+				}
+			]
+			x: -4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["696545133FDB8076"]
+			id: "37FE379EC6C82EC9"
+			rewards: [
+				{
+					id: "5FA470A2F653F4E7"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "pentagon"
+			tasks: [
+				{
+					entity: "betterend:end_slime"
+					id: "6A626D90A03B1BFC"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["37FE379EC6C82EC9"]
+			id: "0C635276B886EE89"
+			rewards: [
+				{
+					id: "23302E8EF77BFE1F"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "pentagon"
+			tasks: [
+				{
+					entity: "betterend:shadow_walker"
+					id: "778432F89764C5E2"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: -4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["696545133FDB8076"]
+			id: "660018826A3D16F1"
+			rewards: [
+				{
+					id: "7302C226DD1ED8C2"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "63FE28400ED30127"
+					item: {
+						count: 1
+						id: "betterend:end_fish_cooked"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["660018826A3D16F1"]
+			id: "7E9501144515B778"
+			rewards: [
+				{
+					id: "6095A0E68BB58924"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "0979AA179BE32D5D"
+					item: {
+						count: 1
+						id: "betterend:blossom_berry_jelly"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["7E9501144515B778"]
+			id: "7DFB5AA51BBB834B"
+			optional: true
+			rewards: [
+				{
+					id: "69CF1E999C72A6B1"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "0A4C5D3C05D128DA"
+					item: {
+						count: 1
+						id: "betterend:cave_pumpkin_pie"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["696545133FDB8076"]
+			icon: {
+				id: "minecraft:bell"
+			}
+			id: "0B09D30D74167BCA"
+			rewards: [
+				{
+					id: "251FFF5489D03DD7"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "2DA4A59C227F9C82"
+					type: "checkmark"
+				}
+			]
+			x: -2.0d
+			y: -2.0d
+		}
+	]
+}

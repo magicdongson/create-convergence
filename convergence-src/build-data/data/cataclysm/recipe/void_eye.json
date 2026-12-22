@@ -5,9 +5,12 @@
   "pattern": [
     "PSP",
     "CEC",
-    "PLP"
+    "TLT"
   ],
   "key": {
+    "T": {
+      "item": "betterend:terminite_ingot"
+    },
     "P": {
       "item": "minecraft:purpur_block"
     },

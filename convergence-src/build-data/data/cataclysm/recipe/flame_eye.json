@@ -21,7 +21,7 @@
       "item": "minecraft:ender_eye"
     },
     "S": {
-      "item": "minecraft:soul_sand"
+      "tag": "c:gems/ruby"
     },
     "F": {
       "item": "irons_spellbooks:fire_rune"

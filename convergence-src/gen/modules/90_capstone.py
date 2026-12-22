@@ -1,5 +1,5 @@
 """Convergence capstone: the Creative Blaze Cake (every boss trophy) unlocks creative items."""
-REQUIRES = ["create", "cataclysm", "ec_ad", "irons_spellbooks", "createaddition", "simulated", "aeronautics", "subterrous"]
+REQUIRES = ["create", "cataclysm", "ec_ad", "irons_spellbooks", "createaddition", "simulated", "aeronautics", "subterrous", "betterend"]
 CAKE = "create:creative_blaze_cake"
 
 
@@ -17,4 +17,4 @@ def build(g):
     g.write("convergence:creative_motor", g.mech(["MTM", "TCT", "MTM"], {"M": "createaddition:electric_motor", "T": "createaddition:tesla_coil", "C": CAKE}, "create:creative_motor"))
     g.write("convergence:creative_energy", g.mech(["AXA", "XCX", "AXA"], {"A": "createaddition:modular_accumulator", "X": "createaddition:alternator", "C": CAKE}, "createaddition:creative_energy"))
     g.write("convergence:creative_fluid_tank", g.mech(["TST", "SCS", "TST"], {"T": "create:fluid_tank", "S": "create:spout", "C": CAKE}, "create:creative_fluid_tank"))
-    g.write("convergence:creative_crate", g.mech(["VPV", "PCP", "VPV"], {"V": "create:item_vault", "P": "create:precision_mechanism", "C": CAKE}, "create:creative_crate"))
+    g.write("convergence:creative_crate", g.mech(["VPV", "PCP", "VPV"], {"V": "create:item_vault", "P": "betterend:aeternium_ingot", "C": CAKE}, "create:creative_crate"))

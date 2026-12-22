@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "betterend:blossom_berry",
+      "required": false
+    },
+    {
+      "id": "betterend:shadow_berry_raw",
+      "required": false
+    }
+  ]
+}

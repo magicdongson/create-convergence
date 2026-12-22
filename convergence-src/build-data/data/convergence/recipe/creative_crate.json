@@ -12,7 +12,7 @@
       "item": "create:item_vault"
     },
     "P": {
-      "item": "create:precision_mechanism"
+      "item": "betterend:aeternium_ingot"
     },
     "C": {
       "item": "create:creative_blaze_cake"
@@ -24,6 +24,10 @@
   },
   "show_notification": true,
   "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterend"
+    },
     {
       "type": "neoforge:mod_loaded",
       "modid": "create"

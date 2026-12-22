@@ -2,6 +2,9 @@
 REQUIRES = ["thaumaturge"]
 
 A = {
+    "betterend:thallasium_raw": dict(metallum=15, alienis=5), "betterend:ender_shard": dict(alienis=10, motus=5), "betterend:raw_amber": dict(vinculum=5, vitreus=5),
+    "betterend:crystal_shards": dict(vitreus=10, lux=5), "betterend:silk_fiber": dict(bestia=5, alienis=5), "betterend:gelatine": dict(aqua=5, bestia=5),
+    "betternether:cincinnasite": dict(metallum=10, ignis=5), "betternether:nether_ruby": dict(vitreus=15, ignis=10), "betternether:black_apple": dict(herba=5, tenebrae=5),
     "ars_nouveau:wilden_horn": dict(bestia=10, praecantatio=5), "ars_nouveau:wilden_spike": dict(bestia=5, aversio=10),
     "ars_nouveau:wilden_wing": dict(bestia=5, volatus=10),
     "cataclysm:amethyst_crab_meat": dict(bestia=5, victus=10, vitreus=5), "cataclysm:amethyst_crab_shell": dict(vitreus=15, praemunio=15),

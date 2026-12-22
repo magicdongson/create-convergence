@@ -1,5 +1,21 @@
 [
  {
+  "file": "BetterEnd-21.0.44.jar",
+  "sha1": "a0a42e1e3b9b618e8b3088291f7bfe4b981dc0d6",
+  "size": 97869041,
+  "url": "https://cdn.modrinth.com/data/IcERKldh/versions/mwFBZOkD/BetterEnd-21.0.44.jar",
+  "project": "IcERKldh",
+  "version": "21.0.44"
+ },
+ {
+  "file": "BetterNether-21.0.35.jar",
+  "sha1": "438f848bd621527ca3a0130de251da1918d97a94",
+  "size": 26794067,
+  "url": "https://cdn.modrinth.com/data/fxX3RlL5/versions/l6gxiMBY/BetterNether-21.0.35.jar",
+  "project": "fxX3RlL5",
+  "version": "21.0.35"
+ },
+ {
   "file": "CreateDragonsPlus-1.11.9.jar",
   "sha1": "67ffcb61207a7dbc6b1e70f0473ddbacb19d44eb",
   "size": 1085674,
@@ -280,6 +296,14 @@
   "version": "21.0.68+neoforge-1.21.1"
  },
  {
+  "file": "bclib-21.0.35.jar",
+  "sha1": "80c9cd2365d85b65dc32a751a17a8e15cfe12795",
+  "size": 2178266,
+  "url": "https://cdn.modrinth.com/data/7bdKEtKC/versions/wuRioe9d/bclib-21.0.35.jar",
+  "project": "7bdKEtKC",
+  "version": "21.0.35"
+ },
+ {
   "file": "betterdays-1.21.1-3.3.6.3-NEOFORGE.jar",
   "sha1": "0beeb796055f8abdebb9304fe26b655068a52a9c",
   "size": 585998,
@@ -470,6 +494,22 @@
   "url": "https://cdn.modrinth.com/data/BVzZfTc1/versions/B3V6gc0V/entity_texture_features-7.2.11-1.21-neoforge.jar",
   "project": "BVzZfTc1",
   "version": "7.2.11-neoforge-1.21"
+ },
+ {
+  "file": "farmers-cutting-betterend-1.21.1-2.0-neoforge.jar",
+  "sha1": "80013d45c490f2a651ae4f1bee905f1c7b3e9c03",
+  "size": 51361,
+  "url": "https://cdn.modrinth.com/data/ROV8mPB1/versions/U0Wr75eo/farmers-cutting-betterend-1.21.1-2.0-neoforge.jar",
+  "project": "ROV8mPB1",
+  "version": "1.21.1-2.0-neoforge+mod"
+ },
+ {
+  "file": "farmers-cutting-betternether-1.21.1-1.0-neoforge.jar",
+  "sha1": "c00858b385a3f4dc01522fa105165b5b005d1f73",
+  "size": 38654,
+  "url": "https://cdn.modrinth.com/data/RFzQi5Io/versions/9k5240yQ/farmers-cutting-betternether-1.21.1-1.0-neoforge.jar",
+  "project": "RFzQi5Io",
+  "version": "1.21.1-1.0-neoforge+mod"
  },
  {
   "file": "ferritecore-7.0.3-neoforge.jar",
@@ -854,6 +894,22 @@
   "url": "https://cdn.modrinth.com/data/lgqEhwGc/versions/BKMRfQ4P/wetbackpacks.jar",
   "project": "lgqEhwGc",
   "version": "1.0.3"
+ },
+ {
+  "file": "worldweaver-21.0.37.jar",
+  "sha1": "66d66327379a911099df1ba82ea00438cc221499",
+  "size": 2238915,
+  "url": "https://cdn.modrinth.com/data/R8uGDQpB/versions/Vo5Z2GLO/worldweaver-21.0.37.jar",
+  "project": "R8uGDQpB",
+  "version": "21.0.37"
+ },
+ {
+  "file": "wunderlib-21.0.12.jar",
+  "sha1": "ad7ce5c8c3c413617376cdbaad3e1dbbb6024fad",
+  "size": 378847,
+  "url": "https://cdn.modrinth.com/data/HZmhgdJk/versions/irPnAejT/wunderlib-21.0.12.jar",
+  "project": "HZmhgdJk",
+  "version": "21.0.12"
  },
  {
   "file": "yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar",

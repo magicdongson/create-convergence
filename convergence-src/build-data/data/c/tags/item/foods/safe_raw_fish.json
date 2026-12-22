@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "betterend:end_fish_raw",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "type": "create:crushing",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "betterend:thallasium_ore"
+    }
+  ],
+  "results": [
+    {
+      "id": "betterend:thallasium_raw",
+      "count": 3
+    },
+    {
+      "id": "betterend:thallasium_raw",
+      "chance": 0.75
+    },
+    {
+      "id": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "id": "minecraft:end_stone",
+      "chance": 0.125
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterend"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

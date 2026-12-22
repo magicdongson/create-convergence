@@ -8,6 +8,10 @@
     {
       "id": "thaumaturge:amber",
       "required": false
+    },
+    {
+      "id": "betterend:amber_gem",
+      "required": false
     }
   ]
 }

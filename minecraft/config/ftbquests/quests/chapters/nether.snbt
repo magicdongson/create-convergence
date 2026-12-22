@@ -1,0 +1,542 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "nether"
+	group: "72D36FC47BA7FB60"
+	icon: {
+		id: "betternether:nether_ruby"
+	}
+	id: "4358EDE6251BED8D"
+	images: [
+		{
+			height: 1.805d
+			image: "convergence:textures/quests/bn_nether.png"
+			rotation: 0.0d
+			width: 9.625d
+			x: 2.0d
+			y: -9.577d
+		}
+	]
+	order_index: 25
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["172F9B1FCC60B647"]
+			icon: {
+				id: "minecraft:netherrack"
+			}
+			id: "40B8ECEFB9323869"
+			rewards: [
+				{
+					id: "71983FA4115797B3"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "730E427524A17B42"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["40B8ECEFB9323869"]
+			id: "4DECD8569AF35FBA"
+			rewards: [
+				{
+					id: "6B4BB874D9EDD793"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4AB109984CCD47DA"
+					item: {
+						count: 1
+						id: "betternether:cincinnasite"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4DECD8569AF35FBA"]
+			id: "4FA44E235839C2C6"
+			rewards: [
+				{
+					id: "65C5EAB18D7864F7"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "1BEC7A1F61CDF32E"
+					item: {
+						count: 1
+						id: "betternether:cincinnasite_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4FA44E235839C2C6"]
+			id: "2BEB05366CFC0CFB"
+			rewards: [
+				{
+					id: "7A02EF1B423446B3"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "787BD82F4FFCE259"
+					item: {
+						count: 1
+						id: "betternether:cincinnasite_forge"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["4FA44E235839C2C6"]
+			id: "5223AEA920E570E1"
+			optional: true
+			rewards: [
+				{
+					id: "788196A878C88B7F"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "4FFF98735861727A"
+					item: {
+						count: 1
+						id: "betternether:cincinnasite_lantern"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["4FA44E235839C2C6"]
+			id: "34CDD784351AF7E9"
+			rewards: [
+				{
+					id: "77321060CF6C42B0"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "203A9E1EFC23D8BF"
+					item: {
+						count: 1
+						id: "betternether:cincinnasite_chestplate"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4FA44E235839C2C6"]
+			id: "46468A233042B191"
+			rewards: [
+				{
+					id: "5F0670EE9A932AF4"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "34FBA951A5624DE8"
+					item: {
+						count: 1
+						id: "betternether:cincinnasite_pickaxe"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["46468A233042B191"]
+			id: "6E04B085F09B9397"
+			optional: true
+			rewards: [
+				{
+					id: "1C1064242C85F9A9"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3EBE3697FF7F01DD"
+					item: {
+						count: 1
+						id: "betternether:cincinnasite_pickaxe_diamond"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["4FA44E235839C2C6", "1CBB110D23B01656"]
+			id: "513A3CF1B917585F"
+			rewards: [
+				{
+					id: "2F8D5CB38A4F98B2"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "3801BADB3ED660D1"
+					item: {
+						count: 1
+						id: "betternether:cincinnasite_knife"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4DECD8569AF35FBA"]
+			id: "7469DE99C92669B9"
+			rewards: [
+				{
+					id: "46CEE4BE2693A8FE"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "6FDE87126E4AD6A5"
+					item: {
+						count: 1
+						id: "betternether:nether_ruby"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7469DE99C92669B9"]
+			id: "51B70D6CC4D3A43A"
+			rewards: [
+				{
+					id: "162F9936F3E58E90"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "54E64DEE9E65C470"
+					item: {
+						count: 1
+						id: "betternether:nether_ruby_chestplate"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["38E2F42AF05730EB"]
+			id: "0DCC86363B5F8970"
+			rewards: [
+				{
+					id: "6928D676B24BBAB3"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "3B6BA372086095C4"
+					item: {
+						count: 1
+						id: "betternether:flaming_ruby_upgrade_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["51B70D6CC4D3A43A", "0DCC86363B5F8970"]
+			id: "59D0079FB0F48CAF"
+			rewards: [
+				{
+					id: "677F8D1230C57633"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "21F1C9E8FBD119DD"
+					item: {
+						count: 1
+						id: "betternether:flaming_ruby_chestplate"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["40B8ECEFB9323869"]
+			icon: {
+				id: "minecraft:nether_bricks"
+			}
+			id: "38E2F42AF05730EB"
+			rewards: [
+				{
+					id: "4EFB7CECC3FD1A9F"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "77ADD73CF89145D1"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["40B8ECEFB9323869"]
+			id: "52AF09987077565F"
+			rewards: [
+				{
+					id: "01EE851469785838"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "7914B59FDE207B70"
+					item: {
+						count: 1
+						id: "betternether:black_apple"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["52AF09987077565F"]
+			id: "593BDF35E2AE53CF"
+			rewards: [
+				{
+					id: "691107FE90618FD1"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "4858F84A24918275"
+					item: {
+						count: 1
+						id: "betternether:agave_medicine"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["593BDF35E2AE53CF"]
+			id: "41BF25AB6995E2F2"
+			rewards: [
+				{
+					id: "11E4BDF57DFF3F48"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "61027E6E8FFC8030"
+					item: {
+						count: 1
+						id: "betternether:herbal_medicine"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["52AF09987077565F"]
+			id: "33FB9E6060F3E9D3"
+			optional: true
+			rewards: [
+				{
+					id: "2E1EDD77E16A1737"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "73921B7F525010A4"
+					item: {
+						count: 1
+						id: "betternether:stalagnate_bowl_mushroom"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["40B8ECEFB9323869"]
+			id: "2A822E864140E4BF"
+			rewards: [
+				{
+					id: "4E020E4BADF39661"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "pentagon"
+			tasks: [
+				{
+					entity: "betternether:naga"
+					id: "710DBEDAAD0F8011"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["40B8ECEFB9323869"]
+			id: "4A709B9B1BA625C2"
+			optional: true
+			rewards: [
+				{
+					id: "2A5FE00F793BED3B"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "pentagon"
+			tasks: [
+				{
+					entity: "betternether:hydrogen_jellyfish"
+					id: "4D14D2B5B1DF1714"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4A709B9B1BA625C2"]
+			id: "0A8D54637A6D94F1"
+			optional: true
+			rewards: [
+				{
+					id: "41D14C38AF53C4AB"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "pentagon"
+			tasks: [
+				{
+					entity: "betternether:flying_pig"
+					id: "446B48AA8F46F1CD"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: -2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["2A822E864140E4BF"]
+			id: "19B72E9AE9A88477"
+			optional: true
+			rewards: [
+				{
+					id: "529E76B0D3C23243"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "pentagon"
+			tasks: [
+				{
+					entity: "betternether:jungle_skeleton"
+					id: "4324F9565FEE5FAF"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: -4.0d
+			y: 0.0d
+		}
+	]
+}

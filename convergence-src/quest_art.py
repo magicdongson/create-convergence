@@ -415,6 +415,7 @@ DEFAULT_TAGS = {
     "c:nuggets/iron": "minecraft:iron_nugget", "c:nuggets/gold": "minecraft:gold_nugget",
     "c:stones": "minecraft:stone", "c:cobblestones": "minecraft:cobblestone", "c:glass_blocks": "minecraft:glass",
     "c:rods/wooden": "minecraft:stick", "c:leathers": "minecraft:leather", "c:strings": "minecraft:string",
+    "c:gems/ruby": "betternether:nether_ruby", "c:dusts/ender_pearl": "betterend:ender_dust",
     "c:ingots/netherite": "minecraft:netherite_ingot", "c:ingots/mithril": "irons_spellbooks:mithril_ingot",
 }
 _INV = None

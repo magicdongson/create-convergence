@@ -1,4 +1,10 @@
 {
+"aeronautics betterend": [
+1,
+[
+"cataclysm:void_eye"
+]
+],
 "aeronautics cataclysm": [
 1,
 [
@@ -95,6 +101,76 @@
 1,
 [
 "backpacked:backpack"
+]
+],
+"bclib betterend": [
+25,
+[
+"betterend:aeternium_axe_head",
+"betterend:aeternium_forged_plate",
+"betterend:aeternium_hammer_head"
+]
+],
+"betterend cataclysm": [
+1,
+[
+"cataclysm:void_eye"
+]
+],
+"betterend create": [
+9,
+[
+"cataclysm:void_eye",
+"betterend:raw_amber",
+"betterend:ender_shard"
+]
+],
+"betterend ec_ad": [
+1,
+[
+"cataclysm:void_eye"
+]
+],
+"betterend farmersdelight": [
+76,
+[
+"minecraft:blue_dye",
+"minecraft:magenta_dye",
+"minecraft:cyan_dye"
+]
+],
+"betternether cataclysm": [
+1,
+[
+"cataclysm:flame_eye"
+]
+],
+"betternether create": [
+3,
+[
+"cataclysm:flame_eye",
+"betternether:cincinnasite",
+"betternether:nether_ruby"
+]
+],
+"betternether ec_ad": [
+1,
+[
+"cataclysm:flame_eye"
+]
+],
+"betternether farmersdelight": [
+51,
+[
+"betternether:anchor_tree_stripped_bark",
+"betternether:anchor_tree_planks",
+"betternether:anchor_tree_planks"
+]
+],
+"betternether irons_spellbooks": [
+1,
+[
+"cataclysm:flame_eye"
 ]
 ],
 "brassterminal create": [

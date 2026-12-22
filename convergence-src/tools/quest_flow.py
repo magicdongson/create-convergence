@@ -77,7 +77,7 @@ def alts(x):
 
 OUT = ("result", "results", "output", "outputs")
 SKIP = {"type", "category", "group", "neoforge:conditions", "show_notification", "pattern", "conditions", "experience",
-        "processing_time", "heat_requirement", "transitional_item", *OUT}
+        "processing_time", "heat_requirement", "transitional_item", "allowedTools", "anvilLevel", *OUT}
 
 
 def outs(d):
@@ -132,7 +132,7 @@ json.dump({k: [n, [x[2] for x in sorted(ex)[:3]]] for k, (n, ex) in sorted(pairs
           open("mod_links.json", "w", encoding="utf-8", newline="\n"), indent=0)
 
 with contextlib.redirect_stdout(io.StringIO()):
-    import quest_engine as E, qc_main, qc_magic, qc_world, qc_tech  # noqa
+    import quest_engine as E, qc_main, qc_magic, qc_world, qc_tech, qc_dims  # noqa
 Q, item = {}, {}
 for c in E.CH:
     for q in c["quests"]:

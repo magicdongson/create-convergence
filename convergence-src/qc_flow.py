@@ -15,6 +15,8 @@ NODES = {  # region, top to bottom: colour, quests
     "Flight and weather": ((100, 195, 230), "k.assembler k.bearing k.prop k.gyro k.levitite k.envelope k.burner k.wheel k.steer k.sail v.sail v.anem v.green"),
     "Bosses": ((230, 75, 75), "g.intro boss.desert.kill boss.abyss.kill boss.mech.kill boss.storm.kill boss.cursed.kill boss.flame.kill boss.monstrous.kill boss.void.kill boss.deadking boss.firelord x.helm x.cursed x.forge x.gauntlet x.elytra x.annihilator x.lender x.leviathan"),
     "The end": (GOLD, "c.cake c.motor c.energy c.tank c.crate c.done"),
+    "The new Nether": ((225, 100, 150), "bn.intro bn.cinc bn.ingot bn.forge bn.armor bn.pick bn.knife bn.ruby bn.rubyarmor bn.city bn.template bn.flame bn.apple bn.herbal bn.naga"),
+    "The new End": ((170, 170, 245), "be.intro be.raw be.thal be.dust be.smelter be.term be.tarmor be.knife be.aet be.anvil be.aarmor be.sword be.amber be.crystal be.pedestal be.cryst be.elytra be.eternal be.portal be.slime be.walker be.village"),
     "Fossils and caves": ((225, 205, 130), "f.amber f.claw f.core f.coral f.horn f.talon f.toxin f.chorus f.wolfarmor f.armor f.lushmace f.archie f.glider f.crusher u.raw u.tools u.citrine u.arkose u.bulwark"),
     "Survival": ((120, 205, 110), "w.start w.blockxp k.menu l.intro l.canteen l.purifier l.purified l.thermo l.snow l.desert l.sew l.coat l.heater l.cooler l.herbs l.medkit l.heart p.pack p.token p.skins p.augment n.intro n.coconut n.chert n.horse n.cart"),
     "Farm and kitchen": ((165, 215, 60), "x.board x.stove x.pot x.stew x.pie x.rice x.tomato x.rich x.ocean x.nether x.end x.dragon x.slicer x.sprinkler x.arm x.roost x.vacuum"),
@@ -152,7 +154,7 @@ def build():
     x = {k: col[k] * COL + (1.2 if col[k] == col["c.cake"] else 2.4 if col[k] > col["c.cake"] else 0) for k in y}
     y = {k: round(v * 4) / 4 if isinstance(k, str) else v for k, v in y.items()}
     x0, y0 = -2.0, min(y.values()) - 2.0
-    W, H = int((max(x.values()) + 2.5 - x0) * U), int((max(y.values()) + 3.6 - y0) * U)
+    W, H = int((max(x.values()) + 2.5 - x0) * U), int((max(y.values()) + 4.4 - y0) * U)
     im = art.Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = art.ImageDraw.Draw(im)
     px = lambda k: ((x[k] - x0) * U, (y[k] - y0) * U)
@@ -186,10 +188,12 @@ def build():
             tw, ty = art.text_w(w, big), int(cy + r + 5 + i * 10 * big)
             d.rectangle((cx - tw / 2 - 3, ty - 2, cx + tw / 2 + 2, ty + 8 * big), fill=(22, 20, 24, 225))
             art.text_c(im, int(cx), ty, w, tuple(min(255, int(v * 0.5 + 128)) for v in c), big)
-    lx = 24
+    lx, ly = 24, H - 62
     for g, (c, _) in NODES.items():  # what the colours mean
-        d.rectangle((lx, H - 34, lx + 16, H - 18), fill=shade(c, 1), outline=(20, 18, 16, 255))
-        art.text(im, lx + 24, H - 34, g, art.CREAM, 2)
+        if lx + 24 + art.text_w(g, 2) > W - 12:
+            lx, ly = 24, ly + 30
+        d.rectangle((lx, ly, lx + 16, ly + 16), fill=shade(c, 1), outline=(20, 18, 16, 255))
+        art.text(im, lx + 24, ly, g, art.CREAM, 2)
         lx += 24 + art.text_w(g, 2) + 40
     art._save(im, "flowchart")
 

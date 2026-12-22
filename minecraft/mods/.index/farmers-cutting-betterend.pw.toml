@@ -1,0 +1,19 @@
+filename = 'farmers-cutting-betterend-1.21.1-2.0-neoforge.jar'
+name = "Farmer's Cutting: BetterEnd"
+side = 'both'
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '1.21.1-2.0-neoforge+mod'
+
+[download]
+hash = '234c455ac8b01b71297e6a4b6cc328978f07fa069cf803cbf3e1f115fa79dd65d609b123ebf52efce5b15bd42907f9045da045342719b4bc139191f769f65073'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/ROV8mPB1/versions/U0Wr75eo/farmers-cutting-betterend-1.21.1-2.0-neoforge.jar'
+
+[update.modrinth]
+mod-id = 'ROV8mPB1'
+version = 'U0Wr75eo'

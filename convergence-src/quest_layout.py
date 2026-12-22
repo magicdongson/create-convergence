@@ -124,7 +124,7 @@ def _job(a):
 if __name__ == "__main__":
     from concurrent.futures import ProcessPoolExecutor
     import quest_engine as E
-    import qc_main, qc_magic, qc_world, qc_tech  # noqa
+    import qc_main, qc_magic, qc_world, qc_tech, qc_dims  # noqa
     apply(E.CH)
     bad = {r[0] for r in report(E.CH)} | {o[0] for o in E.overlaps()}
     print("tangled before:", report(E.CH))

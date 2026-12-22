@@ -1,0 +1,62 @@
+"""Quest chapters for the Nether and End overhauls: BetterNether, BetterEnd and their Farmer's Delight cutting add-ons."""
+from quest_engine import *  # noqa
+N, X = "betternether:", "betterend:"
+
+art.strip("st_nether", "Nether gear", [(N + "cincinnasite_chestplate", "Cincinnasite"), (N + "nether_ruby_chestplate", "Ruby"), (N + "flaming_ruby_chestplate", "Flaming")], (235, 95, 60))
+chapter("nether", "&cThe Deep Nether", N + "nether_ruby", "world", "BetterNether: new biomes, ruby and cincinnasite", [
+    Q("bn.intro", "check", "A Living Nether", "The Nether now has jungles, swamps, bone reefs, grasslands and fungus woods, with ruined cities buried in the rock. Bring water: heat still counts down there.\n@img:st_nether",
+      "a.casing", 0, 0, size=1.5, sh="gear", icon="minecraft:netherrack", xp=40),
+    Q("bn.cinc", f"item:{N}cincinnasite", None, "The Nether's own metal ore. Crushing Wheels give about twice as much.\n@card:convergence:crushing/cincinnasite_ore", "bn.intro", 2, 0, size=1.25, sh="hexagon", xp=40),
+    Q("bn.ingot", f"item:{N}cincinnasite_ingot", None, "Smelt it into ingots for tools, lanterns and a whole set of blocks.", "bn.cinc", 4, 0),
+    Q("bn.forge", f"item:{N}cincinnasite_forge", None, "A faster furnace for ores.", "bn.ingot", 6, -1),
+    Q("bn.lantern", f"item:{N}cincinnasite_lantern", None, "A warm light that suits brass builds.", "bn.ingot", 6, 1, opt=True),
+    Q("bn.armor", f"item:{N}cincinnasite_chestplate", "Cincinnasite Armor", "A good set before diamond.", "bn.ingot", 4, 2, xp=60),
+    Q("bn.pick", f"item:{N}cincinnasite_pickaxe", None, "Made with a nether reed for a handle.", "bn.ingot", 4, -2, xp=60),
+    Q("bn.diamond", f"item:{N}cincinnasite_pickaxe_diamond", "Diamond-tipped Pick", "Cincinnasite tools take a diamond tip at the smithing table.", "bn.pick", 6, -3, opt=True),
+    Q("bn.knife", f"item:{N}cincinnasite_knife", None, "A Farmer's Delight knife. Nether woods and plants can be cut on the board too.", ["bn.ingot", "x.board"], 8, 0, sub="Farmer's Cutting"),
+    Q("bn.ruby", f"item:{N}nether_ruby", None, "Deep red gems. The eye that leads to &6Ignis&r needs two.\n@card:convergence:crushing/nether_ruby_ore", "bn.cinc", 2, -3, size=1.25, sh="hexagon", xp=60),
+    Q("bn.rubyarmor", f"item:{N}nether_ruby_chestplate", "Ruby Armor", "Stronger than cincinnasite, and the base for flaming ruby.", "bn.ruby", 2, -5, xp=80),
+    Q("bn.template", f"item:{N}flaming_ruby_upgrade_smithing_template", "Flaming Template", "Search the libraries and wither towers.", "bn.city", 0, -5, xp=80),
+    Q("bn.flame", f"item:{N}flaming_ruby_chestplate", "Flaming Ruby Armor", "Upgrade ruby armor with the template and a Sculk Catalyst.", ["bn.rubyarmor", "bn.template"], 0, -7, size=1.5, sh="gear", xp=200),
+    Q("bn.city", "check", "Nether Cities", "Whole cities hide inside the rock. Chests hold templates, ruby gear and black apples.", "bn.intro", 0, -3, icon="minecraft:nether_bricks", xp=60),
+    Q("bn.apple", f"item:{N}black_apple", None, "Grows in the wild, and turns up in chests.", "bn.intro", 0, 2),
+    Q("bn.agave", f"item:{N}agave_medicine", None, "A simple cure from agave leaves.", "bn.apple", 2, 3),
+    Q("bn.herbal", f"item:{N}herbal_medicine", None, "Agave, black apple, mushroom and nether wart in a stalagnate bowl.", "bn.agave", 4, 4, xp=40),
+    Q("bn.bowl", f"item:{N}stalagnate_bowl_mushroom", "Stalagnate Stew", "A bowl of Nether mushrooms.", "bn.apple", 0, 4, opt=True),
+    Q("bn.naga", f"kill:{N}naga", None, "A serpent of the swamps. It spits a poison that withers.", "bn.intro", -2, 0, xp=60),
+    Q("bn.jelly", f"kill:{N}hydrogen_jellyfish", None, "It floats, and it explodes. Use a bow.", "bn.intro", -2, 2, opt=True),
+    Q("bn.pig", f"kill:{N}flying_pig", None, "A bat-winged pig. Drops pork.", "bn.jelly", -2, 4, opt=True),
+    Q("bn.skel", f"kill:{N}jungle_skeleton", None, "Hunts in the Nether jungle.", "bn.naga", -4, 0, opt=True),
+], xp=30, accent=(235, 95, 60), icons=[N + "nether_ruby", N + "cincinnasite_ingot"])
+
+art.strip("st_end", "End metals", [(X + "thallasium_ingot", "Thallasium"), (X + "terminite_ingot", "Terminite"), (X + "aeternium_ingot", "Aeternium")], (170, 110, 230))
+chapter("theend", "&5The Far End", X + "aeternium_ingot", "world", "BetterEnd: new islands, three metals and infusion", [
+    Q("be.intro", "check", "A New End", "The outer islands now hold glowing forests, crystal mountains, sulphur springs and lakes. Fly: an airship or an elytra makes this much easier.\n@img:st_end",
+      "bn.intro", 0, 0, size=1.5, sh="gear", icon="minecraft:end_stone", xp=80),
+    Q("be.raw", f"item:{X}thallasium_raw", None, "Mined from End stone. Crushing Wheels give about twice as much.\n@card:convergence:crushing/thallasium_ore", "be.intro", 2, 0, xp=50),
+    Q("be.thal", f"item:{X}thallasium_ingot", None, "The first End metal.", "be.raw", 4, 0),
+    Q("be.smelter", f"item:{X}end_stone_smelter", None, "Melts two things into an alloy. A heated Mechanical Mixer does the same job.", "be.thal", 4, -2),
+    Q("be.dust", f"item:{X}ender_dust", None, "Ground ender pearls or ender shards.", "be.intro", 2, 2),
+    Q("be.term", f"item:{X}terminite_ingot", None, "Iron or thallasium with ender dust. The &5Void Eye&r needs two.\n@card:convergence:mixing/terminite_from_thallasium", ["be.thal", "be.dust"], 6, 0, size=1.25, sh="hexagon", xp=80),
+    Q("be.knife", f"item:{X}terminite_knife", None, "A Farmer's Delight knife. End woods and plants can be cut on the board too.", ["be.term", "x.board"], 6, 2, sub="Farmer's Cutting"),
+    Q("be.tarmor", f"item:{X}terminite_chestplate", "Terminite Armor", "Hammer ingots into plates on an anvil, then craft the armor.", "be.term", 6, -2, xp=100),
+    Q("be.aet", f"item:{X}aeternium_ingot", None, "Terminite and netherite. Mix it over a &6superheated&r burner. Four go into the &6Creative Crate&r.\n@card:convergence:mixing/aeternium", "be.term", 8, 0, size=1.5, sh="gear", xp=200),
+    Q("be.anvil", f"item:{X}aeternium_anvil", None, "The strongest anvil, needed to shape aeternium.", "be.aet", 10, 0, xp=100),
+    Q("be.sword", f"item:{X}aeternium_sword", None, "Built from a forged blade and a handle.", "be.anvil", 12, 0, xp=150),
+    Q("be.aarmor", f"item:{X}aeternium_chestplate", "Aeternium Armor", "The best armor in the End.", ["be.tarmor", "be.anvil"], 10, -2, size=1.25, sh="gear", xp=250),
+    Q("be.amber", f"item:{X}amber_gem", None, "Counts as &6amber&r anywhere in the pack, so it also makes Levitite and the Desert Eye.", "be.intro", 0, -2),
+    Q("be.crystal", f"item:{X}crystal_shards", None, "Break aurora crystals in the caves.", "be.amber", 0, -4),
+    Q("be.pedestal", f"item:{X}infusion_pedestal", None, "Put it in a ring of eight pedestals to infuse gear and books.", "be.crystal", 2, -4, xp=80),
+    Q("be.cryst", f"item:{X}crystalite_chestplate", "Crystalite Armor", "Terminite armor infused with crystal.", ["be.pedestal", "be.tarmor"], 4, -4, xp=200),
+    Q("be.elytra", f"item:{X}elytra_crystalite", "Crystalite Elytra", "Wings and armor in one.", "be.cryst", 6, -4, size=1.25, sh="gear", xp=250),
+    Q("be.eternal", f"item:{X}eternal_crystal", None, "These wake an Eternal Portal: one for each of its pedestals.", "be.pedestal", 2, -6, xp=150),
+    Q("be.portal", "check", "The Eternal Portal", "Find the great ruined ring and place the crystals on its pedestals.", "be.eternal", 4, -6, icon="minecraft:end_portal_frame", xp=150),
+    Q("be.moth", f"kill:{X}silk_moth", None, "Lives in the Blossoming Spires. Its silk is useful.", "be.intro", -2, 0, opt=True),
+    Q("be.silk", f"item:{X}silk_fiber", None, "Dropped by silk moths, or taken from their hives.", "be.moth", -4, 0, opt=True),
+    Q("be.slime", f"kill:{X}end_slime", None, "Slime balls, far from any swamp.", "be.intro", -2, 2),
+    Q("be.walker", f"kill:{X}shadow_walker", None, "Stalks the shadow forest.", "be.slime", -4, 2, xp=60),
+    Q("be.fish", f"item:{X}end_fish_cooked", None, "Raw End fish also works in Farmer's Delight pots.", "be.intro", 0, 2.5),
+    Q("be.jelly", f"item:{X}blossom_berry_jelly", None, "Gelatine and sugar with blossom berries.", "be.fish", 0, 4.5),
+    Q("be.pie", f"item:{X}cave_pumpkin_pie", None, "A pie from the End's caves.", "be.jelly", 2, 4.5, opt=True),
+    Q("be.village", "check", "End Villages", "Small villages and libraries dot the islands. Their chests hold upgrade templates.", "be.intro", -2, -2, icon="minecraft:bell", xp=60),
+], xp=40, accent=(170, 110, 230), icons=[X + "aeternium_ingot", X + "amber_gem"])

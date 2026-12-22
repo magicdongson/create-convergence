@@ -1,6 +1,8 @@
 """How to get things that mods hand out in code, so no recipe or loot table shows it. Taken from the mods' own tooltips and
 research texts. HINTS: quest key -> text for the book. BASE: items tools/quest_flow.py may treat as obtainable."""
 HINTS = {
+    "bn.pick": "&eNether Reeds&r grow in the Nether's jungle, grasslands, swamps and bone reefs.",
+    "bn.agave": "&eAgave Leaves&r come from agave plants in the Nether.",
     "ar.starby": "The charm needs a &eStarbuncle Token&r: give a wild Starbuncle a Gold Nugget.",
     "ar.whirli": "The charm needs a &eWhirlisprig Token&r: grow a tree near a wild Whirlisprig.",
     "ar.drygmy": "The charm needs a &eDrygmy Token&r: give a Drygmy a Wilden Horn.",
@@ -34,7 +36,7 @@ NEEDS = {
 }
 # needed quests in the same chapter whose line would run through other quests; the text above names them instead
 SAID = {("e.alt", "e.rod"), ("e.tesla", "e.spool"), ("tc.assembler", "th.workbench"), ("tc.ignis", "th.tube")}
-BASE = {"ars_nouveau:starbuncle_shards", "ars_nouveau:whirlisprig_shards", "ars_nouveau:drygmy_shard", "ars_nouveau:wixie_shards",
+BASE = {"betternether:nether_reed_stem", "betternether:agave_leaf", "ars_nouveau:starbuncle_shards", "ars_nouveau:whirlisprig_shards", "ars_nouveau:drygmy_shard", "ars_nouveau:wixie_shards",
         "ars_nouveau:wilden_tribute", "ars_nouveau:bookwyrm_charm", "thaumaturge:arcane_workbench", "thaumaturge:golem_press",
         "thaumaturge:golem_builder", "thaumaturge:void_seed", "thaumaturge:rare_earth"}
 # their loot entries are side finds, or the quest text already covers them

@@ -2,14 +2,21 @@
  "boss.cursed.eye": [
   "c.trophy.black_steel_ingot"
  ],
+ "boss.flame.eye": [
+  "bn.ruby"
+ ],
  "boss.monstrous.eye": [
   "c.trophy.witherite_ingot"
+ ],
+ "boss.void.eye": [
+  "be.term"
  ],
  "c.cake": [
   "b.cake",
   "f.core"
  ],
  "c.crate": [
+  "be.aet",
   "b.vault"
  ],
  "c.energy": [
