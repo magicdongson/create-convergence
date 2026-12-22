@@ -1,0 +1,23 @@
+{
+ "name": "Greatwood Wood",
+ "id": "convergence:wood_thaumaturge_greatwood",
+ "description": "thaumaturge wood set",
+ "color": "#8A6A40",
+ "includes": [
+  "item:thaumaturge:button_greatwood",
+  "item:thaumaturge:door_greatwood",
+  "item:thaumaturge:fence_gate_greatwood",
+  "item:thaumaturge:fence_greatwood",
+  "item:thaumaturge:greatwood",
+  "item:thaumaturge:leaves_greatwood",
+  "item:thaumaturge:log_greatwood",
+  "item:thaumaturge:plank_greatwood",
+  "item:thaumaturge:pressure_plate_greatwood",
+  "item:thaumaturge:sapling_greatwood",
+  "item:thaumaturge:slab_greatwood",
+  "item:thaumaturge:stairs_greatwood",
+  "item:thaumaturge:stripped_greatwood",
+  "item:thaumaturge:stripped_log_greatwood",
+  "item:thaumaturge:trapdoor_greatwood"
+ ]
+}

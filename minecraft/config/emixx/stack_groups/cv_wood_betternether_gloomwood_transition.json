@@ -1,0 +1,10 @@
+{
+ "name": "Gloomwood Transition Wood",
+ "id": "convergence:wood_betternether_gloomwood_transition",
+ "description": "betternether wood set",
+ "color": "#8A6A40",
+ "includes": [
+  "item:betternether:gloomwood_transition_log",
+  "item:betternether:gloomwood_transition_planks"
+ ]
+}

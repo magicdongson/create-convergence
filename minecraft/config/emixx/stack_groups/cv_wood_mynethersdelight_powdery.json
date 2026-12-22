@@ -1,0 +1,24 @@
+{
+ "name": "Powdery Wood",
+ "id": "convergence:wood_mynethersdelight_powdery",
+ "description": "mynethersdelight wood set",
+ "color": "#8A6A40",
+ "includes": [
+  "item:mynethersdelight:powdery_block",
+  "item:mynethersdelight:powdery_button",
+  "item:mynethersdelight:powdery_door",
+  "item:mynethersdelight:powdery_fence",
+  "item:mynethersdelight:powdery_fence_gate",
+  "item:mynethersdelight:powdery_hanging_sign",
+  "item:mynethersdelight:powdery_mosaic",
+  "item:mynethersdelight:powdery_mosaic_slab",
+  "item:mynethersdelight:powdery_mosaic_stairs",
+  "item:mynethersdelight:powdery_planks",
+  "item:mynethersdelight:powdery_pressure_plate",
+  "item:mynethersdelight:powdery_sign",
+  "item:mynethersdelight:powdery_slab",
+  "item:mynethersdelight:powdery_stairs",
+  "item:mynethersdelight:powdery_trapdoor",
+  "item:mynethersdelight:stripped_powdery_block"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "name": "Mushroom Fir Wood",
+ "id": "convergence:wood_betternether_mushroom_fir",
+ "description": "betternether wood set",
+ "color": "#8A6A40",
+ "includes": [
+  "item:betternether:mushroom_fir_bark",
+  "item:betternether:mushroom_fir_barrel",
+  "item:betternether:mushroom_fir_boat",
+  "item:betternether:mushroom_fir_bookshelf",
+  "item:betternether:mushroom_fir_button",
+  "item:betternether:mushroom_fir_chest",
+  "item:betternether:mushroom_fir_chest_boat",
+  "item:betternether:mushroom_fir_chiseled_bookshelf",
+  "item:betternether:mushroom_fir_composter",
+  "item:betternether:mushroom_fir_crafting_table",
+  "item:betternether:mushroom_fir_door",
+  "item:betternether:mushroom_fir_fence",
+  "item:betternether:mushroom_fir_hanging_sign",
+  "item:betternether:mushroom_fir_ladder",
+  "item:betternether:mushroom_fir_log",
+  "item:betternether:mushroom_fir_planks",
+  "item:betternether:mushroom_fir_sapling",
+  "item:betternether:mushroom_fir_sign",
+  "item:betternether:mushroom_fir_slab",
+  "item:betternether:mushroom_fir_stairs",
+  "item:betternether:mushroom_fir_stem",
+  "item:betternether:mushroom_fir_trapdoor"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "name": "Potions",
+ "id": "convergence:potions",
+ "description": "Every drinkable potion",
+ "color": "#C060E0",
+ "includes": [
+  "item:minecraft:potion"
+ ]
+}

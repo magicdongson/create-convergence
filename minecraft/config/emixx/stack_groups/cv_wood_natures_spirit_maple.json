@@ -1,0 +1,25 @@
+{
+ "name": "Maple Wood",
+ "id": "convergence:wood_natures_spirit_maple",
+ "description": "natures_spirit wood set",
+ "color": "#8A6A40",
+ "includes": [
+  "item:natures_spirit:maple_boat",
+  "item:natures_spirit:maple_button",
+  "item:natures_spirit:maple_chest_boat",
+  "item:natures_spirit:maple_door",
+  "item:natures_spirit:maple_fence",
+  "item:natures_spirit:maple_fence_gate",
+  "item:natures_spirit:maple_hanging_sign",
+  "item:natures_spirit:maple_log",
+  "item:natures_spirit:maple_planks",
+  "item:natures_spirit:maple_pressure_plate",
+  "item:natures_spirit:maple_sign",
+  "item:natures_spirit:maple_slab",
+  "item:natures_spirit:maple_stairs",
+  "item:natures_spirit:maple_trapdoor",
+  "item:natures_spirit:maple_wood",
+  "item:natures_spirit:stripped_maple_log",
+  "item:natures_spirit:stripped_maple_wood"
+ ]
+}

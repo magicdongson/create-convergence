@@ -1,0 +1,21 @@
+{
+ "name": "Archwood Wood",
+ "id": "convergence:wood_ars_nouveau_archwood",
+ "description": "ars_nouveau wood set",
+ "color": "#8A6A40",
+ "includes": [
+  "item:ars_nouveau:archwood_boat",
+  "item:ars_nouveau:archwood_button",
+  "item:ars_nouveau:archwood_chest",
+  "item:ars_nouveau:archwood_door",
+  "item:ars_nouveau:archwood_fence",
+  "item:ars_nouveau:archwood_fence_gate",
+  "item:ars_nouveau:archwood_hanging_sign",
+  "item:ars_nouveau:archwood_planks",
+  "item:ars_nouveau:archwood_pressure_plate",
+  "item:ars_nouveau:archwood_sign",
+  "item:ars_nouveau:archwood_slab",
+  "item:ars_nouveau:archwood_stairs",
+  "item:ars_nouveau:archwood_trapdoor"
+ ]
+}

@@ -795,6 +795,37 @@ for p, data in list(files.items()):
             except json.JSONDecodeError:
                 log.append(f"WARN unparseable json {p}")
 
+# Dead model overrides: Ashen's item models (netherite_sword, diamond_sword, soul_torch) carry custom_model_data overrides
+# that point at models of mods we do not run (incendium:item/*), and the game logs "Unable to load model" for each one.
+# Keep an override only if its model is in the bundle, the vanilla jar or a mod jar (nested jarjar jars included).
+_known_models = {n for n in files if "/models/" in n} | {n for n in VAN_NAMES if "/models/" in n}
+for _label, _z in _jars():
+    _known_models.update(n for n in _z.namelist() if "/models/" in n and n.endswith(".json"))
+_dead = 0
+for p in [p for p in files if re.match(r"assets/[^/]+/models/.+\.json$", p)]:
+    try:
+        d = loads(files[p])
+    except Exception:
+        continue
+    if not isinstance(d, dict) or not isinstance(d.get("overrides"), list):
+        continue
+    keep = []
+    for o in d["overrides"]:
+        m = o.get("model", "") if isinstance(o, dict) else ""
+        ns, _, path = m.partition(":") if ":" in m else ("minecraft", "", m)
+        if m and f"assets/{ns}/models/{path}.json" not in _known_models:
+            log.append(f"dead override dropped {p}: {m}")
+            _dead += 1
+            continue
+        keep.append(o)
+    if len(keep) != len(d["overrides"]):
+        if keep:
+            d["overrides"] = keep
+        else:
+            del d["overrides"]
+        files[p] = json.dumps(d, indent=1).encode()
+log.append(f"dead model overrides: {_dead} dropped")
+
 # ---------------------------------------------------------------- write
 meta = {"pack": {"pack_format": FMT, "supported_formats": [34, 34],
                  "description": "Ashen bundle for dino magic 1.21.1 (+FA, compat, terrain slabs)"}}

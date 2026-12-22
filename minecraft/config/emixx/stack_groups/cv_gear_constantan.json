@@ -1,0 +1,17 @@
+{
+ "name": "Constantan Gear",
+ "id": "convergence:gear_constantan",
+ "description": "constantan tools and armour",
+ "color": "#C07050",
+ "includes": [
+  "item:alloygear:constantan_axe",
+  "item:alloygear:constantan_boots",
+  "item:alloygear:constantan_chestplate",
+  "item:alloygear:constantan_helmet",
+  "item:alloygear:constantan_hoe",
+  "item:alloygear:constantan_leggings",
+  "item:alloygear:constantan_pickaxe",
+  "item:alloygear:constantan_shovel",
+  "item:alloygear:constantan_sword"
+ ]
+}

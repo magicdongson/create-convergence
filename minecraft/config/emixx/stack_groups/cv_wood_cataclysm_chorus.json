@@ -1,0 +1,14 @@
+{
+ "name": "Chorus Wood",
+ "id": "convergence:wood_cataclysm_chorus",
+ "description": "cataclysm wood set",
+ "color": "#8A6A40",
+ "includes": [
+  "item:cataclysm:chorus_fence",
+  "item:cataclysm:chorus_planks",
+  "item:cataclysm:chorus_slab",
+  "item:cataclysm:chorus_stairs",
+  "item:cataclysm:chorus_stem",
+  "item:cataclysm:chorus_trapdoor"
+ ]
+}

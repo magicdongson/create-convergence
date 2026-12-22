@@ -1,0 +1,33 @@
+{
+ "name": "Buttons",
+ "id": "convergence:buttons",
+ "description": "",
+ "color": "#909090",
+ "includes": [
+  "item:betterend:azure_jadestone_button",
+  "item:betterend:flavolite_button",
+  "item:betterend:sandy_jadestone_button",
+  "item:betterend:sulphuric_rock_button",
+  "item:betterend:umbralith_button",
+  "item:betterend:violecite_button",
+  "item:betterend:virid_jadestone_button",
+  "item:betternether:bone_button",
+  "item:betternether:cincinnasite_button",
+  "item:minecraft:acacia_button",
+  "item:minecraft:bamboo_button",
+  "item:minecraft:birch_button",
+  "item:minecraft:cherry_button",
+  "item:minecraft:crimson_button",
+  "item:minecraft:dark_oak_button",
+  "item:minecraft:jungle_button",
+  "item:minecraft:mangrove_button",
+  "item:minecraft:oak_button",
+  "item:minecraft:polished_blackstone_button",
+  "item:minecraft:spruce_button",
+  "item:minecraft:stone_button",
+  "item:minecraft:warped_button",
+  "item:occultism:otherplanks_button",
+  "item:occultism:otherstone_button",
+  "item:oreganized:sturdy_button"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "name": "Tipped Arrows",
+ "id": "convergence:tipped_arrows",
+ "description": "",
+ "color": "#9070B0",
+ "includes": [
+  "item:minecraft:tipped_arrow"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "name": "Raw Ores",
+ "id": "convergence:raw_materials",
+ "description": "",
+ "color": "#A08060",
+ "includes": [
+  "item:cgs:raw_lead",
+  "item:create:raw_zinc",
+  "item:immersiveengineering:raw_aluminum",
+  "item:immersiveengineering:raw_lead",
+  "item:immersiveengineering:raw_nickel",
+  "item:immersiveengineering:raw_silver",
+  "item:immersiveengineering:raw_uranium",
+  "item:irons_spellbooks:raw_mithril",
+  "item:minecraft:raw_copper",
+  "item:minecraft:raw_gold",
+  "item:minecraft:raw_iron",
+  "item:occultism:raw_iesnium",
+  "item:occultism:raw_silver",
+  "item:oreganized:raw_lead",
+  "item:oreganized:raw_silver",
+  "item:subterrous:raw_wolfram",
+  "item:thaumaturge:raw_cinnabar",
+  "item:upfall:raw_nimbusite"
+ ]
+}

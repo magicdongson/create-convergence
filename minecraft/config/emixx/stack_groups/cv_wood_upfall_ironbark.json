@@ -1,0 +1,23 @@
+{
+ "name": "Ironbark Wood",
+ "id": "convergence:wood_upfall_ironbark",
+ "description": "upfall wood set",
+ "color": "#8A6A40",
+ "includes": [
+  "item:upfall:ironbark_button",
+  "item:upfall:ironbark_door",
+  "item:upfall:ironbark_fence",
+  "item:upfall:ironbark_fence_gate",
+  "item:upfall:ironbark_leaves",
+  "item:upfall:ironbark_log",
+  "item:upfall:ironbark_planks",
+  "item:upfall:ironbark_pressure_plate",
+  "item:upfall:ironbark_sapling",
+  "item:upfall:ironbark_slab",
+  "item:upfall:ironbark_stairs",
+  "item:upfall:ironbark_trapdoor",
+  "item:upfall:ironbark_wood",
+  "item:upfall:stripped_ironbark_log",
+  "item:upfall:stripped_ironbark_wood"
+ ]
+}

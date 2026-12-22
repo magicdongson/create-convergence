@@ -1,0 +1,17 @@
+{
+ "name": "Bronze Gear",
+ "id": "convergence:gear_bronze",
+ "description": "bronze tools and armour",
+ "color": "#C08040",
+ "includes": [
+  "item:alloygear:bronze_axe",
+  "item:alloygear:bronze_boots",
+  "item:alloygear:bronze_chestplate",
+  "item:alloygear:bronze_helmet",
+  "item:alloygear:bronze_hoe",
+  "item:alloygear:bronze_leggings",
+  "item:alloygear:bronze_pickaxe",
+  "item:alloygear:bronze_shovel",
+  "item:alloygear:bronze_sword"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "name": "Rods",
+ "id": "convergence:rods",
+ "description": "",
+ "color": "#A0A0A0",
+ "includes": [
+  "item:createaddition:brass_rod",
+  "item:createaddition:copper_rod",
+  "item:createaddition:electrum_rod",
+  "item:createaddition:gold_rod",
+  "item:createaddition:iron_rod",
+  "item:immersiveengineering:stick_aluminum",
+  "item:immersiveengineering:stick_iron",
+  "item:immersiveengineering:stick_netherite",
+  "item:immersiveengineering:stick_steel",
+  "item:immersiveengineering:stick_treated",
+  "item:minecraft:blaze_rod",
+  "item:minecraft:breeze_rod",
+  "item:minecraft:stick",
+  "item:subterrous:wolfram_rod"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "name": "Tenanea Wood",
+ "id": "convergence:wood_betterend_tenanea",
+ "description": "betterend wood set",
+ "color": "#8A6A40",
+ "includes": [
+  "item:betterend:tenanea_bark",
+  "item:betterend:tenanea_barrel",
+  "item:betterend:tenanea_boat",
+  "item:betterend:tenanea_bookshelf",
+  "item:betterend:tenanea_button",
+  "item:betterend:tenanea_chest",
+  "item:betterend:tenanea_chest_boat",
+  "item:betterend:tenanea_chiseled_bookshelf",
+  "item:betterend:tenanea_composter",
+  "item:betterend:tenanea_crafting_table",
+  "item:betterend:tenanea_door",
+  "item:betterend:tenanea_fence",
+  "item:betterend:tenanea_hanging_sign",
+  "item:betterend:tenanea_ladder",
+  "item:betterend:tenanea_leaves",
+  "item:betterend:tenanea_log",
+  "item:betterend:tenanea_planks",
+  "item:betterend:tenanea_sapling",
+  "item:betterend:tenanea_sign",
+  "item:betterend:tenanea_slab",
+  "item:betterend:tenanea_stairs",
+  "item:betterend:tenanea_trapdoor"
+ ]
+}

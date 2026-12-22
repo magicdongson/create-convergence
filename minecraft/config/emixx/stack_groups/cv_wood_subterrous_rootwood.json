@@ -1,0 +1,23 @@
+{
+ "name": "Rootwood Wood",
+ "id": "convergence:wood_subterrous_rootwood",
+ "description": "subterrous wood set",
+ "color": "#8A6A40",
+ "includes": [
+  "item:subterrous:rootwood_boat",
+  "item:subterrous:rootwood_button",
+  "item:subterrous:rootwood_chest_boat",
+  "item:subterrous:rootwood_door",
+  "item:subterrous:rootwood_fence",
+  "item:subterrous:rootwood_fence_gate",
+  "item:subterrous:rootwood_hanging_sign",
+  "item:subterrous:rootwood_log",
+  "item:subterrous:rootwood_planks",
+  "item:subterrous:rootwood_pressure_plate",
+  "item:subterrous:rootwood_sign",
+  "item:subterrous:rootwood_slab",
+  "item:subterrous:rootwood_stairs",
+  "item:subterrous:rootwood_trapdoor",
+  "item:subterrous:stripped_rootwood_log"
+ ]
+}

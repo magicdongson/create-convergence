@@ -1,0 +1,23 @@
+{
+ "name": "Skyreach Wood",
+ "id": "convergence:wood_upfall_skyreach",
+ "description": "upfall wood set",
+ "color": "#8A6A40",
+ "includes": [
+  "item:upfall:skyreach_button",
+  "item:upfall:skyreach_door",
+  "item:upfall:skyreach_fence",
+  "item:upfall:skyreach_fence_gate",
+  "item:upfall:skyreach_leaves",
+  "item:upfall:skyreach_log",
+  "item:upfall:skyreach_planks",
+  "item:upfall:skyreach_pressure_plate",
+  "item:upfall:skyreach_sapling",
+  "item:upfall:skyreach_slab",
+  "item:upfall:skyreach_stairs",
+  "item:upfall:skyreach_trapdoor",
+  "item:upfall:skyreach_wood",
+  "item:upfall:stripped_skyreach_log",
+  "item:upfall:stripped_skyreach_wood"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "name": "Wires",
+ "id": "convergence:wires",
+ "description": "",
+ "color": "#C08050",
+ "includes": [
+  "item:createaddition:copper_wire",
+  "item:createaddition:electrum_wire",
+  "item:createaddition:gold_wire",
+  "item:createaddition:iron_wire",
+  "item:immersiveengineering:wire_aluminum",
+  "item:immersiveengineering:wire_copper",
+  "item:immersiveengineering:wire_electrum",
+  "item:immersiveengineering:wire_lead",
+  "item:immersiveengineering:wire_steel"
+ ]
+}

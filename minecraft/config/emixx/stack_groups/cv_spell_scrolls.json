@@ -1,0 +1,9 @@
+{
+ "name": "Spell Scrolls",
+ "id": "convergence:spell_scrolls",
+ "description": "Iron's Spells 'n Spellbooks scrolls",
+ "color": "#5080E0",
+ "includes": [
+  "item:irons_spellbooks:scroll"
+ ]
+}

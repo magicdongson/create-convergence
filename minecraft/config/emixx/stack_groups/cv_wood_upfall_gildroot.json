@@ -1,0 +1,23 @@
+{
+ "name": "Gildroot Wood",
+ "id": "convergence:wood_upfall_gildroot",
+ "description": "upfall wood set",
+ "color": "#8A6A40",
+ "includes": [
+  "item:upfall:gildroot_button",
+  "item:upfall:gildroot_door",
+  "item:upfall:gildroot_fence",
+  "item:upfall:gildroot_fence_gate",
+  "item:upfall:gildroot_leaves",
+  "item:upfall:gildroot_log",
+  "item:upfall:gildroot_planks",
+  "item:upfall:gildroot_pressure_plate",
+  "item:upfall:gildroot_sapling",
+  "item:upfall:gildroot_slab",
+  "item:upfall:gildroot_stairs",
+  "item:upfall:gildroot_trapdoor",
+  "item:upfall:gildroot_wood",
+  "item:upfall:stripped_gildroot_log",
+  "item:upfall:stripped_gildroot_wood"
+ ]
+}

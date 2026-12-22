@@ -1,0 +1,25 @@
+{
+ "name": "Virid Wood",
+ "id": "convergence:wood_subterrous_virid",
+ "description": "subterrous wood set",
+ "color": "#8A6A40",
+ "includes": [
+  "item:subterrous:stripped_virid_log",
+  "item:subterrous:stripped_virid_wood",
+  "item:subterrous:virid_boat",
+  "item:subterrous:virid_button",
+  "item:subterrous:virid_chest_boat",
+  "item:subterrous:virid_door",
+  "item:subterrous:virid_fence",
+  "item:subterrous:virid_fence_gate",
+  "item:subterrous:virid_hanging_sign",
+  "item:subterrous:virid_log",
+  "item:subterrous:virid_planks",
+  "item:subterrous:virid_pressure_plate",
+  "item:subterrous:virid_sign",
+  "item:subterrous:virid_slab",
+  "item:subterrous:virid_stairs",
+  "item:subterrous:virid_trapdoor",
+  "item:subterrous:virid_wood"
+ ]
+}

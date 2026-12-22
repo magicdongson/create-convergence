@@ -1,0 +1,9 @@
+{
+ "name": "Lingering Potions",
+ "id": "convergence:lingering_potions",
+ "description": "",
+ "color": "#8040C0",
+ "includes": [
+  "item:minecraft:lingering_potion"
+ ]
+}

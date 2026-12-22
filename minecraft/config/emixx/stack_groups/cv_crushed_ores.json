@@ -1,0 +1,13 @@
+{
+ "name": "Crushed Ores",
+ "id": "convergence:crushed_ores",
+ "description": "Create crushed raw ores",
+ "color": "#A09070",
+ "includes": [
+  "item:create:crushed_raw_copper",
+  "item:create:crushed_raw_gold",
+  "item:create:crushed_raw_iron",
+  "item:create:crushed_raw_quicksilver",
+  "item:create:crushed_raw_zinc"
+ ]
+}

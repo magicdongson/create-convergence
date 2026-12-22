@@ -1,0 +1,11 @@
+{
+ "name": "Woven Wood",
+ "id": "convergence:wood_upfall_woven",
+ "description": "upfall wood set",
+ "color": "#8A6A40",
+ "includes": [
+  "item:upfall:woven_planks",
+  "item:upfall:woven_slab",
+  "item:upfall:woven_stairs"
+ ]
+}

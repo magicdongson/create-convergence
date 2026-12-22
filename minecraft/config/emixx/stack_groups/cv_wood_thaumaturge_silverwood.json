@@ -1,0 +1,23 @@
+{
+ "name": "Silverwood Wood",
+ "id": "convergence:wood_thaumaturge_silverwood",
+ "description": "thaumaturge wood set",
+ "color": "#8A6A40",
+ "includes": [
+  "item:thaumaturge:button_silverwood",
+  "item:thaumaturge:door_silverwood",
+  "item:thaumaturge:fence_gate_silverwood",
+  "item:thaumaturge:fence_silverwood",
+  "item:thaumaturge:leaves_silverwood",
+  "item:thaumaturge:log_silverwood",
+  "item:thaumaturge:plank_silverwood",
+  "item:thaumaturge:pressure_plate_silverwood",
+  "item:thaumaturge:sapling_silverwood",
+  "item:thaumaturge:silverwood",
+  "item:thaumaturge:slab_silverwood",
+  "item:thaumaturge:stairs_silverwood",
+  "item:thaumaturge:stripped_log_silverwood",
+  "item:thaumaturge:stripped_silverwood",
+  "item:thaumaturge:trapdoor_silverwood"
+ ]
+}

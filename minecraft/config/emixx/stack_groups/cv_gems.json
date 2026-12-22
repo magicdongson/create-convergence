@@ -1,0 +1,22 @@
+{
+ "name": "Gems",
+ "id": "convergence:gems",
+ "description": "",
+ "color": "#60D0D0",
+ "includes": [
+  "item:ars_nouveau:source_gem",
+  "item:betterend:amber_gem",
+  "item:betternether:nether_ruby",
+  "item:ec_ad:amber",
+  "item:minecraft:amethyst_shard",
+  "item:minecraft:diamond",
+  "item:minecraft:emerald",
+  "item:minecraft:lapis_lazuli",
+  "item:minecraft:prismarine_crystals",
+  "item:minecraft:quartz",
+  "item:occultism:spirit_attuned_gem",
+  "item:subterrous:citrine_shard",
+  "item:thaumaturge:amber",
+  "item:thaumaturge:quicksilver"
+ ]
+}

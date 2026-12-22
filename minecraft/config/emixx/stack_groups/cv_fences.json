@@ -1,0 +1,29 @@
+{
+ "name": "Fences",
+ "id": "convergence:fences",
+ "description": "",
+ "color": "#7A6040",
+ "includes": [
+  "item:alloyed:steel_mesh_fence",
+  "item:farmersdelight:rope_fence",
+  "item:framedblocks:framed_fence",
+  "item:immersiveengineering:alu_fence",
+  "item:immersiveengineering:steel_fence",
+  "item:immersiveengineering:treated_fence",
+  "item:minecraft:acacia_fence",
+  "item:minecraft:bamboo_fence",
+  "item:minecraft:birch_fence",
+  "item:minecraft:cherry_fence",
+  "item:minecraft:crimson_fence",
+  "item:minecraft:dark_oak_fence",
+  "item:minecraft:jungle_fence",
+  "item:minecraft:mangrove_fence",
+  "item:minecraft:nether_brick_fence",
+  "item:minecraft:oak_fence",
+  "item:minecraft:spruce_fence",
+  "item:minecraft:warped_fence",
+  "item:occultism:otherplanks_fence",
+  "item:oreganized:dark_grimstone_spyre_fence",
+  "item:oreganized:pale_grimstone_spyre_fence"
+ ]
+}

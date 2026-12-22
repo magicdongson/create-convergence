@@ -1,0 +1,17 @@
+{
+ "name": "Brass Gear",
+ "id": "convergence:gear_brass",
+ "description": "brass tools and armour",
+ "color": "#D0B040",
+ "includes": [
+  "item:alloygear:brass_axe",
+  "item:alloygear:brass_boots",
+  "item:alloygear:brass_chestplate",
+  "item:alloygear:brass_helmet",
+  "item:alloygear:brass_hoe",
+  "item:alloygear:brass_leggings",
+  "item:alloygear:brass_pickaxe",
+  "item:alloygear:brass_shovel",
+  "item:alloygear:brass_sword"
+ ]
+}

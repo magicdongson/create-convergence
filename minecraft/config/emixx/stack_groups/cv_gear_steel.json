@@ -1,0 +1,20 @@
+{
+ "name": "Steel Gear",
+ "id": "convergence:gear_steel",
+ "description": "steel tools and armour",
+ "color": "#8090A0",
+ "includes": [
+  "item:alloyed:steel_axe",
+  "item:alloyed:steel_boots",
+  "item:alloyed:steel_chestplate",
+  "item:alloyed:steel_helmet",
+  "item:alloyed:steel_hoe",
+  "item:alloyed:steel_horse_armor",
+  "item:alloyed:steel_knife",
+  "item:alloyed:steel_leggings",
+  "item:alloyed:steel_pickaxe",
+  "item:alloyed:steel_shovel",
+  "item:alloyed:steel_spear",
+  "item:alloyed:steel_sword"
+ ]
+}

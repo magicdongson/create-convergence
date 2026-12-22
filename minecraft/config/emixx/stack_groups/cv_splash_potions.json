@@ -1,0 +1,9 @@
+{
+ "name": "Splash Potions",
+ "id": "convergence:splash_potions",
+ "description": "",
+ "color": "#A050D0",
+ "includes": [
+  "item:minecraft:splash_potion"
+ ]
+}

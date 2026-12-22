@@ -1,0 +1,9 @@
+{
+ "name": "Enchanted Books",
+ "id": "convergence:enchanted_books",
+ "description": "",
+ "color": "#E0C040",
+ "includes": [
+  "item:minecraft:enchanted_book"
+ ]
+}
