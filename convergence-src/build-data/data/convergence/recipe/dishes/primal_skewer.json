@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "wan_ancient_beasts:cooked_ancient_meat"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "tag": "c:crops/onion"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "flavorbuffs:primal_skewer"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "flavorbuffs"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "wan_ancient_beasts"
+    }
+  ]
+}

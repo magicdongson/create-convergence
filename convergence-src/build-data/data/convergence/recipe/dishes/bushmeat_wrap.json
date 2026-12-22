@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "naturalist:cooked_bushmeat"
+    },
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "tag": "c:crops/cabbage"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "flavorbuffs:bushmeat_wrap"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "flavorbuffs"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "naturalist"
+    }
+  ]
+}

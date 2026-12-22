@@ -62,19 +62,44 @@ public final class FlavorBuffs {
         modBus.addListener((net.neoforged.fml.event.config.ModConfigEvent e) -> {
             if (e.getConfig().getSpec() == Spec.SPEC && !(e instanceof net.neoforged.fml.event.config.ModConfigEvent.Unloading)) config = Config.fromSpec();
         });
+        Dishes.register(modBus);
         if (FMLEnvironment.dist.isClient()) FlavorBuffsClient.init(container);
         NeoForge.EVENT_BUS.addListener(FlavorBuffs::onEat);
         NeoForge.EVENT_BUS.addListener(FlavorBuffs::onCommands);
-        NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent e) -> config.cache.clear());
+        NeoForge.EVENT_BUS.addListener(FlavorBuffs::onServerStarted);
+        NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent e) -> { config.cache.clear(); Depth.clear(); });
         if (FMLEnvironment.dist.isClient()) NeoForge.EVENT_BUS.addListener(FlavorBuffs::onTooltip);
     }
 
     record Eff(Holder<MobEffect> effect, int seconds, int amplifier, double chance) {
-        int ticks(FoodProperties food, Config c) {
+        int ticks(FoodProperties food, Config c, Tier t) {
             double scale = 1.0;
             if (c.scaleWithNutrition) scale = Math.max(0.5, Math.min(c.maxScale, 0.5 + food.nutrition() / 8.0));
-            return (int) Math.round(seconds * 20 * scale);
+            return (int) Math.round(seconds * 20 * scale * t.duration);
         }
+    }
+
+    /**
+     * What processing does to a food's flavor. Raw is weaker, one step is the base; from two steps a food gets EITHER a
+     * longer effect OR a stronger one (which one is fixed per food), and only foods four or more steps deep get both.
+     */
+    record Tier(int depth, double duration, int bonusAmp, String label) {
+        static Tier of(int depth, String id) {
+            boolean stronger = (id.hashCode() & 1) == 1;
+            return switch (Math.min(depth, 4)) {
+                case 0 -> new Tier(0, 0.75, 0, "raw");
+                case 1 -> new Tier(1, 1.0, 0, "");
+                case 2 -> stronger ? new Tier(2, 0.75, 1, "stronger") : new Tier(2, 1.5, 0, "longer");
+                case 3 -> stronger ? new Tier(3, 1.0, 1, "stronger") : new Tier(3, 2.0, 0, "longer");
+                default -> new Tier(depth, 2.0, 1, "stronger and longer");
+            };
+        }
+    }
+
+    static Tier tierFor(ItemStack stack, net.minecraft.world.level.Level level) {
+        if (!config.depthScaling || level == null) return Tier.of(1, "");
+        int d = Depth.of(stack.getItem(), level.getRecipeManager(), level.registryAccess());
+        return Tier.of(d, BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
     }
 
     // ------------------------------------------------------------------ events
@@ -85,9 +110,12 @@ public final class FlavorBuffs {
         ItemStack stack = e.getItem();
         FoodProperties food = stack.get(DataComponents.FOOD);
         if (food == null) return;
-        for (Eff eff : c.effectsFor(stack)) {
+        List<Eff> effs = c.effectsFor(stack);
+        if (effs.isEmpty()) return;
+        Tier tier = tierFor(stack, player.level());
+        for (Eff eff : effs) {
             if (eff.chance < 1.0 && player.getRandom().nextDouble() >= eff.chance) continue;
-            player.addEffect(new MobEffectInstance(eff.effect, eff.ticks(food, c), eff.amplifier, false, true, true));
+            player.addEffect(new MobEffectInstance(eff.effect, eff.ticks(food, c, tier), eff.amplifier + tier.bonusAmp, false, true, true));
         }
     }
 
@@ -102,16 +130,42 @@ public final class FlavorBuffs {
         List<Component> tip = e.getToolTip();
         int at = Math.min(1, tip.size());
         List<Component> add = new ArrayList<>();
-        add.add(Component.literal("Flavor:").withStyle(ChatFormatting.GOLD));
+        Tier tier = tierFor(stack, e.getEntity() == null ? null : e.getEntity().level());
+        String head = "Flavor:";
+        if (c.depthScaling && e.getEntity() != null)
+            head = tier.depth == 0 ? "Flavor (raw, weaker):" : tier.depth == 1 ? "Flavor (1 step):"
+                    : "Flavor (" + tier.depth + (tier.depth >= Depth.MAX ? "+" : "") + " steps, " + tier.label + "):";
+        add.add(Component.literal(head).withStyle(ChatFormatting.GOLD));
         for (Eff eff : effs) {
-            int t = eff.ticks(food, c) / 20;
+            int t = eff.ticks(food, c, tier) / 20;
+            int amp = eff.amplifier + tier.bonusAmp;
             MutableComponent line = Component.literal(" ").append(Component.translatable(eff.effect.value().getDescriptionId()));
-            if (eff.amplifier > 0) line.append(" ").append(Component.translatable("enchantment.level." + (eff.amplifier + 1)));
+            if (amp > 0) line.append(" ").append(Component.translatable("enchantment.level." + (amp + 1)));
             line.append(String.format(" (%d:%02d)", t / 60, t % 60));
             if (eff.chance < 1.0) line.append(" " + Math.round(eff.chance * 100) + "%");
             add.add(line.withStyle(eff.effect.value().getCategory().getTooltipFormatting()));
         }
         tip.addAll(at, add);
+    }
+
+    /** One log line: how deep the pack's foods are, with samples, so the scaling can be checked without playing. */
+    private static void onServerStarted(net.neoforged.neoforge.event.server.ServerStartedEvent e) {
+        var level = e.getServer().overworld();
+        int[] hist = new int[Depth.MAX + 1];
+        List<String> samples = new ArrayList<>();
+        Set<String> want = Set.of("minecraft:beef", "minecraft:cooked_beef", "minecraft:bread", "minecraft:cake", "minecraft:rabbit_stew",
+                "farmersdelight:beef_stew", "farmersdelight:hamburger", "naturalist:cooked_mammoth_meat",
+                "flavorbuffs:mammoth_pot_roast", "flavorbuffs:megafauna_platter", "flavorbuffs:hunters_stew", "flavorbuffs:mammoth_jerky");
+        for (Item it : BuiltInRegistries.ITEM) {
+            if (!it.components().has(DataComponents.FOOD)) continue;
+            int d = Depth.of(it, level.getRecipeManager(), level.registryAccess());
+            hist[d]++;
+            String id = BuiltInRegistries.ITEM.getKey(it).toString();
+            if (want.contains(id)) samples.add(id + "=" + d + "(" + Tier.of(d, id).label + ")");
+        }
+        StringBuilder h = new StringBuilder();
+        for (int i = 0; i <= Depth.MAX; i++) h.append(i).append(i == Depth.MAX ? "+" : "").append(':').append(hist[i]).append(' ');
+        LOG.info("Food processing depth (steps:foods) {}| {}", h, String.join(", ", samples));
     }
 
     private static void onCommands(RegisterCommandsEvent e) {
@@ -152,13 +206,14 @@ public final class FlavorBuffs {
     }
 
     static final class Config {
-        boolean enabled = true, showTooltips = true, scaleWithNutrition = true;
+        boolean enabled = true, showTooltips = true, scaleWithNutrition = true, depthScaling = true;
         double maxScale = 2.0;
         int maxEffectsPerFood = 2;
         final Set<String> exclude = new HashSet<>();
         final List<String> excludeKeywords = new ArrayList<>();
         final List<Rule> rules = new ArrayList<>();
         final Map<Item, List<Eff>> cache = new ConcurrentHashMap<>();
+        final Map<String, Rule> dishRules = new LinkedHashMap<>();
 
         List<Eff> effectsFor(ItemStack stack) {
             return cache.computeIfAbsent(stack.getItem(), it -> compute(stack));
@@ -173,6 +228,8 @@ public final class FlavorBuffs {
             Map<Holder<MobEffect>, Eff> out = new LinkedHashMap<>();
             // Exact-item rules take over completely.
             for (Rule r : rules) if (r.items.contains(id)) r.effects.forEach(e -> out.merge(e.effect, e, FlavorBuffs::stronger));
+            // this mod's own dishes carry their flavor in flavorbuffs_foods.json (a config 'items=' rule still wins)
+            if (out.isEmpty() && dishRules.containsKey(id)) dishRules.get(id).effects.forEach(e -> out.merge(e.effect, e, FlavorBuffs::stronger));
             if (out.isEmpty()) {
                 for (Rule r : rules) {
                     if (out.size() >= maxEffectsPerFood) break;
@@ -191,6 +248,7 @@ public final class FlavorBuffs {
             c.enabled = Spec.ENABLED.get();
             c.showTooltips = Spec.TOOLTIPS.get();
             c.scaleWithNutrition = Spec.SCALE.get();
+            c.depthScaling = Spec.DEPTH.get();
             c.maxScale = Spec.MAX_SCALE.get();
             c.maxEffectsPerFood = Spec.MAX_EFFECTS.get();
             Spec.EXCLUDE.get().forEach(x -> c.exclude.add(x.trim()));
@@ -199,7 +257,11 @@ public final class FlavorBuffs {
                 Rule r = parse(line);
                 if (r != null && !r.effects.isEmpty()) c.rules.add(r);
             }
-            LOG.info("Loaded {} flavor rules", c.rules.size());
+            Dishes.EFFECTS.forEach((id, effs) -> {
+                Rule r = parse(id + " | effects=" + String.join(",", effs));
+                if (r != null && !r.effects.isEmpty()) c.dishRules.put(id, r);
+            });
+            LOG.info("Loaded {} flavor rules, {} dishes", c.rules.size(), c.dishRules.size());
             return c;
         }
 

@@ -13,6 +13,9 @@
 	# Default: 2.0
 	# Range: 0.5 ~ 10.0
 	maxDurationScale = 2.0
+	#Scale effects by processing depth (crafting steps from raw): raw x0.75 time; 1 step base;
+	#2-3 steps longer OR stronger (fixed per food); 4+ steps both.
+	depthScaling = true
 
 [rules]
 	#Foods that never get flavor effects.
