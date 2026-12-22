@@ -290,3 +290,36 @@ Open questions for the user:
 - **Test tools:** test with `tools/test_launch.sh "Test World"` and stop with `tools/test_stop.sh`. These use the lowest view and simulation distance and restore the player's settings afterwards. `tools/test_world.py` makes a fresh world; only use it when worldgen changed.
 - **Not seen in game yet:** the Pack View panels, the alloy gear art, the new quests, and Legendary Monsters lairs in modded biomes.
 - **Known:** Alloy Gear armour icons show no trim overlay.
+
+## 2026-12-22 session 4: where things stand (for whoever picks this up)
+
+**Pushed on main:**
+- EMI with its addons replaces Advanced Loot Info; JEI stays installed underneath.
+- Kaleidoscope addons: Nether, Chinese Food, Compat, Contraption. Kaleidoscope End needs `kaleidoscope_lib`, which isn't on Modrinth, so it's left out.
+- `gen/modules/00b_tag_repairs.py`.
+- Translucent-particle glow fix in `tools/patch_shader_ids.py` (sea foam no longer glows at night).
+- Ashen dead-override drop.
+- EMIxx groups: `tools/emixx_groups.py` writes `config/emixx` (103 groups).
+- Backlog with request triage: `TASKS.md`.
+
+**Uncommitted on main (in progress, check `git status`):**
+- `85e_cookery.py` ADDON tags (ham, hoglin hide, eggplant unified).
+- EMI clean-up files in `convergence-src/build-data/assets/emi/` plus `gen/hidden_items.json`; they need `package.py` to reach the jar.
+- A background agent is making **Kaleidoscope the only kitchen**:
+  - FD and addon station recipes move to KC pot, stockpot, wok and chopping board.
+  - FD stations are hidden; one item per crop, with KC's item preferred.
+  - FD wild crops that duplicate KC's are turned off (worldgen, so it needs a fresh test world).
+  - KC guide quests are updated.
+  - If it's unfinished, carry on from that spec; it only writes scratch output.
+- A background agent is building **texture fixes** in `minecraft/resourcepacks/Convergence Fixes/` via `convergence-src/tools/fix_art.py`:
+  - Thaumaturge crystals made pixel-style, eldritch and obsidian blocks cleaned up, a solid obelisk model, amber ore made amber-coloured.
+  - The pack must be listed in options.txt above the Ashen bundle.
+- Next on main once those land: run gen, validate and gen_quests, then package, one test launch in a fresh world, commit, push.
+
+**Branches (each has its own `HANDOFF-<branch>.md`):**
+- `villager-voices`: Villager News port extended to all friendly mobs, original synthesised voices (no cloning of the original actor), config and browser screen.
+- `alloy-trims`: alloy set bonuses and tool perks, Create Weaponry casting for every metal tool, trim-material effects scaled by armour tier. Design is in `convergence-src/alloygear/DESIGN.md`.
+- `crossmod-compat`: audit of Create, Ars, Thaumaturge, Iron's and Cataclysm compat. It researches first (`CROSSMOD_AUDIT.md`), then waits for approval before implementing.
+- Rules for all three: one game launch at a time on the shared instance; never merge into main without the owner's say-so.
+
+**Still saved for last:** the final super armour, in its own chat. It combines every major mod's best set on Protection Pixel's best set, with a dyeable 3D voxel model; see "SAVED FOR LAST" above.
