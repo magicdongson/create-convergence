@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "cataclysm:blessed_amethyst_crab_meat",
+      "required": false
+    }
+  ]
+}

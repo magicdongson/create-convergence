@@ -1,0 +1,13 @@
+[spellbook]
+	#How imported Iron's glyphs appear in supported Ars spellbook browsers.
+	#grouped: a separate library with one entry per spell and a level chooser.
+	#flat: individual available levels in the ordinary glyph palette.
+	#hidden: hide imported glyph browsing on this client.
+	#Does not erase knowledge, alter saved spells, or disable casting.
+	#This does not control the spells of an Iron's spellbook you wear or hold: see hide_irons_spell_bar_in_ars_books.
+	iron_glyph_display_mode = "grouped"
+	#Hide Iron's Spellbooks' spell bar (the row of spells from the Iron's spellbook you wear in the
+	#Curios spellbook slot) while an Ars Nouveau spell book editor, its glyph library, or its radial menu is open.
+	#Only this client's screen changes: Iron's spells, its spell wheel and its casting keys work exactly as before
+	#once the Ars screen closes. Everywhere else Iron's own spellBarDisplay client setting decides.
+	hide_irons_spell_bar_in_ars_books = true

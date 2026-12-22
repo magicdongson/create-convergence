@@ -1,0 +1,10 @@
+{
+  "block.brassterminal.storage_terminal": "Storage Terminal",
+  "block.brassterminal.crafting_terminal": "Crafting Terminal",
+  "block.brassterminal.storage_link": "Storage Link",
+  "brassterminal.configuration.title": "Brass Terminal",
+  "brassterminal.configuration.network": "Network",
+  "brassterminal.configuration.range": "Range",
+  "brassterminal.configuration.maxInventories": "Max inventories",
+  "brassterminal.configuration.refreshTicks": "Refresh interval (ticks)"
+}

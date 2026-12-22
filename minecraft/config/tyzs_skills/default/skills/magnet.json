@@ -1,0 +1,32 @@
+{
+  "active": true,
+  "id": "magnet",
+  "type": "IMMUTABLE",
+  "category": "misc",
+  "icon": "tyzs_skills:textures/gui/skills/magnet.png",
+  "displayName": "skill.tyzs_skills.magnet.displayName",
+  "description": "skill.tyzs_skills.magnet.description",
+  "config": {
+    "tags": [
+      "sneak_prevention"
+    ],
+    "item_blacklist": []
+  },
+  "prices": [
+    9,
+    13,
+    20,
+    29
+  ],
+  "customValues": {
+    "block_radius": {
+      "values": [
+        3.0,
+        5.0,
+        7.0,
+        10.0
+      ],
+      "unit": "skill.tyzs_skills.unit.block_radius"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "SLS"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:soul_lantern"
+    },
+    "S": {
+      "item": "minecraft:netherite_scrap"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "irons_artifice:soulfire_coin_modifier"
+  },
+  "show_notification": false
+}

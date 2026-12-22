@@ -1,0 +1,41 @@
+{
+  "active": true,
+  "id": "divine_salvation",
+  "type": "IMMUTABLE",
+  "category": "misc",
+  "icon": "tyzs_skills:textures/gui/skills/divine_salvation.png",
+  "displayName": "skill.tyzs_skills.divine_salvation.displayName",
+  "description": "skill.tyzs_skills.divine_salvation.description",
+  "config": {
+    "tags": [
+      "consumable"
+    ]
+  },
+  "prices": [
+    9,
+    9
+  ],
+  "customValues": {
+    "repulse_power": {
+      "values": [
+        5.0,
+        5.0
+      ],
+      "unit": "skill.tyzs_skills.unit.power"
+    },
+    "repulse_radius": {
+      "values": [
+        7.0,
+        7.0
+      ],
+      "unit": "skill.tyzs_skills.unit.block_radius"
+    },
+    "reprieve_duration": {
+      "values": [
+        5.0,
+        5.0
+      ],
+      "unit": "skill.tyzs_skills.unit.seconds"
+    }
+  }
+}

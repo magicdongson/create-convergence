@@ -1,0 +1,44 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "equipment",
+  "pattern": [
+    "OWO",
+    "OOO",
+    "OOO"
+  ],
+  "key": {
+    "O": {
+      "item": "ec_ad:obsidian_horn"
+    },
+    "W": {
+      "item": "subterrous:wolfram_chestplate"
+    }
+  },
+  "result": {
+    "components": {
+      "minecraft:attribute_modifiers": {
+        "modifiers": [
+          {
+            "type": "minecraft:generic.armor",
+            "amount": 6.0,
+            "id": "minecraft:armor.chestplate",
+            "operation": "add_value",
+            "slot": "chest"
+          },
+          {
+            "type": "minecraft:generic.armor_toughness",
+            "amount": 0.0,
+            "id": "minecraft:armor.chestplate",
+            "operation": "add_value",
+            "slot": "chest"
+          }
+        ]
+      },
+      "minecraft:max_damage": 530
+    },
+    "count": 1,
+    "id": "ec_ad:obsidiceratops_chestplate"
+  },
+  "show_notification": false
+}

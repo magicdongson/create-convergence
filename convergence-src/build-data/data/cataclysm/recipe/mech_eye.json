@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "RCR",
+    "PEP",
+    "RWR"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "C": {
+      "item": "createaddition:capacitor"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "W": {
+      "item": "subterrous:wolfram_ingot"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "cataclysm:mech_eye"
+  },
+  "show_notification": true
+}

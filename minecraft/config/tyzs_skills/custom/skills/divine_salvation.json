@@ -1,0 +1,17 @@
+{
+  "id": "divine_salvation",
+  "customValues": {
+    "repulse_power": {
+      "values": [
+        2.5,
+        2.5
+      ]
+    },
+    "repulse_radius": {
+      "values": [
+        4.0,
+        4.0
+      ]
+    }
+  }
+}

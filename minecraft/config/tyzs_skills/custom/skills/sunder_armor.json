@@ -1,0 +1,23 @@
+{
+  "id": "sunder_armor",
+  "customValues": {
+    "damage_percentage": {
+      "values": [
+        10.0,
+        20.0,
+        30.0,
+        40.0,
+        50.0
+      ]
+    },
+    "success_probability": {
+      "values": [
+        1.5,
+        3.0,
+        4.5,
+        6.0,
+        7.5
+      ]
+    }
+  }
+}

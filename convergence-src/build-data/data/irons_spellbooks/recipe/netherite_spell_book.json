@@ -1,0 +1,40 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "TNT",
+    "BRB",
+    "TLT"
+  ],
+  "key": {
+    "B": {
+      "item": "irons_spellbooks:blood_vial"
+    },
+    "L": {
+      "item": "irons_spellbooks:lightning_bottle"
+    },
+    "N": {
+      "tag": "c:ingots/netherite"
+    },
+    "R": {
+      "item": "irons_spellbooks:ruined_book"
+    },
+    "T": {
+      "item": "irons_spellbooks:magic_cloth"
+    }
+  },
+  "result": {
+    "components": {
+      "irons_spellbooks:spell_container": {
+        "data": [],
+        "maxSpells": 12,
+        "mustEquip": true,
+        "spellWheel": true
+      }
+    },
+    "count": 1,
+    "id": "irons_spellbooks:netherite_spell_book"
+  },
+  "show_notification": false
+}

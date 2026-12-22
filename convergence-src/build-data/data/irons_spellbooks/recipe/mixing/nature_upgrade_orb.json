@@ -1,0 +1,28 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "irons_spellbooks:upgrade_orb"
+    },
+    {
+      "item": "irons_spellbooks:nature_rune"
+    },
+    {
+      "item": "irons_spellbooks:nature_rune"
+    },
+    {
+      "item": "irons_spellbooks:nature_rune"
+    },
+    {
+      "item": "irons_spellbooks:nature_rune"
+    },
+    {
+      "item": "ec_ad:lush_core"
+    }
+  ],
+  "results": [
+    {
+      "id": "irons_spellbooks:nature_upgrade_orb"
+    }
+  ]
+}

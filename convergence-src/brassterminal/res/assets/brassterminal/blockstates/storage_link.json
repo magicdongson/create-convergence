@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "brassterminal:block/storage_link"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "active": true,
+  "id": "sneak_speed",
+  "type": "GENERIC",
+  "category": "abilities",
+  "icon": "tyzs_skills:textures/gui/skills/sneak_speed.png",
+  "displayName": "skill.tyzs_skills.sneak_speed.displayName",
+  "description": "skill.tyzs_skills.sneak_speed.description",
+  "prices": [
+    5,
+    6,
+    8,
+    10,
+    13
+  ],
+  "modifiers": [
+    {
+      "attribute": "minecraft:player.sneaking_speed",
+      "operation": "ADD_MULTIPLIED_BASE",
+      "values": [
+        20.0,
+        40.0,
+        60.0,
+        80.0,
+        100.0
+      ],
+      "unit": "skill.tyzs_skills.unit.percentage"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "equipment",
+  "pattern": [
+    " XS",
+    "X S",
+    " #S"
+  ],
+  "key": {
+    "#": {
+      "item": "cataclysm:black_steel_ingot"
+    },
+    "X": {
+      "item": "cataclysm:cursium_ingot"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "id": "cataclysm:cursed_bow"
+  },
+  "show_notification": false
+}

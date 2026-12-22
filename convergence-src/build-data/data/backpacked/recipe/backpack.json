@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": {
+      "tag": "c:strings"
+    },
+    "L": {
+      "tag": "c:leathers"
+    },
+    "S": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "LLL",
+    "SIS",
+    "LLL"
+  ],
+  "result": {
+    "count": 1,
+    "id": "backpacked:backpack"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "block_reach",
+  "modifiers": [
+    {
+      "attribute": "minecraft:player.block_interaction_range",
+      "values": [
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ]
+    }
+  ]
+}

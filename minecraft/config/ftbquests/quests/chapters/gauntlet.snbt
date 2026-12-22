@@ -1,0 +1,402 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "gauntlet"
+	group: "51396F7FD6A4C7B7"
+	icon: {
+		id: "cataclysm:flame_eye"
+	}
+	id: "643E5053229E1F43"
+	images: [{
+		height: 1.8d
+		id: "6B542133EB9F65CB"
+		image: "convergence:textures/quests/bn_gauntlet.png"
+		rotation: 0.0d
+		width: 9.6d
+		x: 1.2d
+		y: -7.53d
+	}]
+	order_index: 5
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "cataclysm:flame_eye"
+			}
+			id: "20CB88DED0BBA52D"
+			rewards: [{
+				id: "32C11302327B46E3"
+				type: "xp"
+				xp: 60
+			}]
+			shape: "octagon"
+			size: 1.5d
+			tasks: [{
+				id: "3831E590A98B78DA"
+				type: "checkmark"
+			}]
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0CC3D5212C0C2D4F"]
+			id: "6B84A3B0FCC54719"
+			rewards: [{
+				id: "6EE6F1492FCF82C0"
+				type: "xp"
+				xp: 150
+			}]
+			tasks: [{
+				id: "6635A1C75CE9A0D8"
+				item: { count: 1, id: "cataclysm:desert_eye" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6B84A3B0FCC54719"]
+			id: "69B8E4B2236A49D8"
+			rewards: [{
+				id: "55E44DF019DEE8F2"
+				type: "xp"
+				xp: 500
+			}]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [{
+				entity: "cataclysm:ancient_remnant"
+				id: "53DC36420A8D0564"
+				type: "kill"
+				value: 1L
+			}]
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["3B0229F7CF3337D5"]
+			id: "05A6DA090313E42C"
+			rewards: [{
+				id: "536E78DC479B1A9D"
+				type: "xp"
+				xp: 150
+			}]
+			tasks: [{
+				id: "75D0F7529A2E6641"
+				item: { count: 1, id: "cataclysm:abyss_eye" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -2.5d
+		}
+		{
+			id: "454A309D49211E60"
+			rewards: [{
+				id: "7AAB13E1C97A742E"
+				type: "xp"
+				xp: 500
+			}]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [{
+				entity: "cataclysm:the_leviathan"
+				id: "4E37950171E014CE"
+				type: "kill"
+				value: 1L
+			}]
+			x: 2.5d
+			y: -4.0d
+		}
+		{
+			id: "6E48C250B09BD3C4"
+			rewards: [{
+				id: "765FA07153AC4CA0"
+				type: "xp"
+				xp: 150
+			}]
+			tasks: [{
+				id: "5855CBAFFA78F74A"
+				item: { count: 1, id: "cataclysm:mech_eye" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["6E48C250B09BD3C4"]
+			id: "6D4B4CDA68228254"
+			rewards: [{
+				id: "598FAA5542E95D35"
+				type: "xp"
+				xp: 500
+			}]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [{
+				entity: "cataclysm:the_harbinger"
+				id: "343818281BDAECDC"
+				type: "kill"
+				value: 1L
+			}]
+			x: 2.5d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"2DA03CC23B2D2120"
+				"3B0229F7CF3337D5"
+			]
+			id: "25D373693D200F76"
+			rewards: [{
+				id: "0F6B0EEFAAE2F6F8"
+				type: "xp"
+				xp: 150
+			}]
+			tasks: [{
+				id: "5EEA4AAD3A373096"
+				item: { count: 1, id: "cataclysm:storm_eye" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: -2.5d
+		}
+		{
+			id: "08BB7B13DF5C9B5B"
+			rewards: [{
+				id: "6CF2839833940BBD"
+				type: "xp"
+				xp: 500
+			}]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [{
+				entity: "cataclysm:scylla"
+				id: "6EB13C6F57FB1D7D"
+				type: "kill"
+				value: 1L
+			}]
+			x: 5.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["297DB299F9D89536"]
+			id: "3EF0E73EB3586821"
+			rewards: [{
+				id: "6D48B2F0A6A19EB6"
+				type: "xp"
+				xp: 150
+			}]
+			tasks: [{
+				id: "4823F7CC1D065D5D"
+				item: { count: 1, id: "cataclysm:cursed_eye" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["3EF0E73EB3586821"]
+			id: "6FBCCF455B07C385"
+			rewards: [{
+				id: "392403BDA1C86010"
+				type: "xp"
+				xp: 500
+			}]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [{
+				entity: "cataclysm:maledictus"
+				id: "5FDCF51F146C2973"
+				type: "kill"
+				value: 1L
+			}]
+			x: 5.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["172A7F4ED221BC39"]
+			id: "7D10D6C9390500D6"
+			rewards: [{
+				id: "252FD431684FC7A7"
+				type: "xp"
+				xp: 150
+			}]
+			tasks: [{
+				id: "316BA40C9332C12E"
+				item: { count: 1, id: "cataclysm:flame_eye" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["7D10D6C9390500D6"]
+			id: "710BCD3AE9693621"
+			rewards: [{
+				id: "024538D27BE57BE8"
+				type: "xp"
+				xp: 500
+			}]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [{
+				entity: "cataclysm:ignis"
+				id: "7ADC66B75F0F9983"
+				type: "kill"
+				value: 1L
+			}]
+			x: 7.5d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"172A7F4ED221BC39"
+				"6D4B4CDA68228254"
+			]
+			id: "517AB87596DDED19"
+			rewards: [{
+				id: "7F0EDAA925A324AB"
+				type: "xp"
+				xp: 150
+			}]
+			tasks: [{
+				id: "67BF428B814F84D7"
+				item: { count: 1, id: "cataclysm:monstrous_eye" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 2.5d
+		}
+		{
+			id: "0A740C385AC698FB"
+			rewards: [{
+				id: "718BBB90E7A232EE"
+				type: "xp"
+				xp: 500
+			}]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [{
+				entity: "cataclysm:netherite_monstrosity"
+				id: "30BE35A1390F159B"
+				type: "kill"
+				value: 1L
+			}]
+			x: 7.5d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"21D86CC9146A3995"
+				"01C297EA10F39949"
+			]
+			id: "72C14EE0B12094FB"
+			rewards: [{
+				id: "0E526264DA7D6451"
+				type: "xp"
+				xp: 150
+			}]
+			tasks: [{
+				id: "377F7D883F43FE49"
+				item: { count: 1, id: "cataclysm:void_eye" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			id: "0BDEBAA10D9FF828"
+			rewards: [{
+				id: "723CA3AD3EC031F7"
+				type: "xp"
+				xp: 500
+			}]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [{
+				entity: "cataclysm:ender_guardian"
+				id: "1F4542260FF55E94"
+				type: "kill"
+				value: 1L
+			}]
+			x: 10.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["6D5C5742C4D89DE7"]
+			id: "1A48625C5C436191"
+			rewards: [{
+				id: "74EF5138049A0A9D"
+				type: "xp"
+				xp: 450
+			}]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [{
+				entity: "irons_spellbooks:dead_king"
+				id: "50618E310DB75D7C"
+				type: "kill"
+				value: 1L
+			}]
+			x: 12.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["6561233A630DDBD8"]
+			id: "619FF40D5B268A02"
+			rewards: [{
+				id: "6DE66E33DDD21367"
+				type: "xp"
+				xp: 450
+			}]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [{
+				entity: "irons_spellbooks:fire_boss"
+				id: "683C883C0A29D6BB"
+				type: "kill"
+				value: 1L
+			}]
+			x: 12.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["1A48625C5C436191"]
+			id: "1B7EC48221CC1E67"
+			optional: true
+			rewards: [{
+				id: "5DA82B628EAF73D1"
+				type: "xp"
+				xp: 150
+			}]
+			shape: "pentagon"
+			tasks: [{
+				entity: "irons_spellbooks:necromancer"
+				id: "360CB6D6FB352AA2"
+				type: "kill"
+				value: 1L
+			}]
+			x: 15.0d
+			y: -2.5d
+		}
+		{
+			id: "77E83E34A789B9A3"
+			optional: true
+			rewards: [{
+				id: "491A3B4C9790E327"
+				type: "xp"
+				xp: 150
+			}]
+			shape: "pentagon"
+			tasks: [{
+				entity: "irons_spellbooks:cryomancer"
+				id: "66C78725100C30A1"
+				type: "kill"
+				value: 1L
+			}]
+			x: 15.0d
+			y: 2.5d
+		}
+	]
+}

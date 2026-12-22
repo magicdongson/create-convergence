@@ -1,0 +1,32 @@
+{
+  "active": true,
+  "id": "twist_of_fate",
+  "type": "IMMUTABLE",
+  "category": "misc",
+  "icon": "tyzs_skills:textures/gui/skills/twist_of_fate.png",
+  "displayName": "skill.tyzs_skills.twist_of_fate.displayName",
+  "description": "skill.tyzs_skills.twist_of_fate.description",
+  "config": {
+    "item_blacklist": [],
+    "container_blacklist": []
+  },
+  "prices": [
+    6,
+    8,
+    11,
+    15,
+    20
+  ],
+  "customValues": {
+    "loot_multiplier": {
+      "values": [
+        10.0,
+        20.0,
+        30.0,
+        40.0,
+        50.0
+      ],
+      "unit": "skill.tyzs_skills.unit.percentage"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SXS",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "item": "irons_spellbooks:mithril_ingot"
+    },
+    "S": {
+      "item": "minecraft:chain"
+    },
+    "X": {
+      "item": "irons_spellbooks:mithril_scrap"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "irons_spellbooks:concentration_amulet"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,652 @@
+#!/usr/bin/env python3
+"""Build one merged resource pack for the 1.21.1(1) instance.
+
+Layers selected packs (flattening overlays valid for pack_format 34), merges
+lang/atlas/sounds JSON, generates Ashen-style random variants for Terrain Slabs,
+and fills textures the game log reports missing.
+"""
+import io, json, re, sys, zipfile
+from PIL import Image
+
+ROOT = "/home/mathew/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher"
+SRC = f"{ROOT}/instances/1.21.1/minecraft/resourcepacks"
+INST = f"{ROOT}/instances/1.21.1(1)/minecraft"
+MODS = f"{INST}/mods"
+VANILLA = f"{ROOT}/libraries/com/mojang/minecraft/1.21.1/minecraft-1.21.1-client.jar"
+OUT = sys.argv[1]
+FMT = 34
+
+# lowest priority first
+PACKS = [
+    "Ashen_16x (1).zip",
+    "bushy-leaves-1-6-5.zip",
+    "Ashen_Autumn_Forest.zip",
+    "Ashen + Nature's Spirit 1.21.1.zip",
+    "Ashen - Curios Compat.zip",
+    "Farmer's Delight Refabricated Ashen Compat (1).zip",
+    "FreshAnimations_v1.11.2_1.20+.zip",
+    "FA+All_Extensions-v1.10.1.zip",
+    "Ashen_Custom_Mobs.zip",
+    "Ashen_Custom_Mobs_x_Fresh_Animations.zip",
+    "Torrezx-Blaze_rework.zip",
+    "§6Effect Icons Recrafted§8.zip",
+]
+
+MERGE_RE = re.compile(r"^assets/[^/]+/(lang/[^/]+\.json|atlases/[^/]+\.json|sounds\.json)$")
+JUNK = re.compile(r"(Thumbs\.db|\.DS_Store|desktop\.ini)$", re.I)
+
+files: dict[str, bytes] = {}
+history: dict[str, list[tuple[str, bytes]]] = {}  # path -> every (pack, data) that supplied it, lowest priority first
+CURRENT = [""]
+jem_src: dict[str, str] = {}  # CEM model path -> pack that supplied it
+log = []
+
+
+def loads(b):
+    return json.loads(b.decode("utf-8-sig"))
+
+
+def put(path, data):
+    if JUNK.search(path):
+        return
+    if MERGE_RE.match(path) and path in files:
+        try:
+            old, new = loads(files[path]), loads(data)
+            if path.split("/")[2] == "atlases":
+                old.setdefault("sources", []).extend(new.get("sources", []))
+            else:
+                old.update(new)
+            files[path] = json.dumps(old, ensure_ascii=False, indent=1).encode()
+            return
+        except Exception:
+            pass
+    files[path] = data
+    if path.endswith(".jem"):
+        jem_src[path] = CURRENT[0]
+    if path.endswith(".png") and "/textures/entity/" in path:
+        history.setdefault(path, []).append((CURRENT[0], data))
+
+
+def overlay_dirs(meta):
+    out = []
+    for e in (meta.get("overlays") or {}).get("entries", []):
+        f = e.get("formats")
+        if isinstance(f, int):
+            lo = hi = f
+        elif isinstance(f, list):
+            lo, hi = f
+        elif isinstance(f, dict):
+            lo, hi = f.get("min_inclusive", 0), f.get("max_inclusive", 9999)
+        else:
+            lo, hi = e.get("min_format", [0])[0], e.get("max_format", [9999])[0]
+        if lo <= FMT <= hi:
+            out.append(e["directory"])
+    return out
+
+
+for name in PACKS:
+    z = zipfile.ZipFile(f"{SRC}/{name}")
+    try:
+        meta = loads(z.read("pack.mcmeta"))
+    except Exception:
+        meta = {}
+    dirs = [""] + [d + "/" for d in overlay_dirs(meta)]
+    CURRENT[0] = name
+    n = 0
+    for d in dirs:
+        for info in z.infolist():
+            p = info.filename
+            if info.is_dir() or not p.startswith(d + "assets/"):
+                continue
+            put(p[len(d):], z.read(info))
+            n += 1
+    log.append(f"{name}: {n} files, overlays {dirs[1:]}")
+
+# ---------------------------------------------------------------- entity layout repair
+# Packs disagree on entity texture layouts (e.g. Fresh Animations ships 64x64 cows, Ashen Custom Mobs' cow model
+# expects Ashen's 64x32 one). For every entity texture, find the layout the final model needs (the bundle's CEM
+# model textureSize, else vanilla 1.21.1) and, if the winning texture doesn't fit, fall back to the highest-priority
+# version from any pack that does, or to vanilla.
+import struct
+
+CEM_FOR = {"red_mooshroom": "mooshroom", "brown_mooshroom": "mooshroom", "magmacube": "magma_cube",
+           "spider_eyes": "spider", "trident_riptide": "trident_riptide"}
+
+
+def png_size(b):
+    return struct.unpack(">II", b[16:24])
+
+
+def needed_ratio(path):
+    stem = path.rsplit("/", 1)[1][:-4]
+    parent = path.split("/textures/entity/", 1)[1].split("/")[0]
+    for name in (CEM_FOR.get(stem), stem, parent if stem.startswith(parent) else None):
+        if not name:
+            continue
+        jem = f"assets/minecraft/optifine/cem/{name}.jem"
+        if jem in files:
+            try:
+                ts = loads(files[jem])["textureSize"]
+                return ts[0] / ts[1], f"{name}.jem", jem_src.get(jem, "")
+            except Exception:
+                pass
+    vp = path if path.startswith("assets/minecraft/") else None
+    if vp and vp in VAN_NAMES:
+        w, h = png_size(VAN_JAR.read(vp))
+        return w / h, "vanilla", ""
+    return None, None, ""
+
+
+VAN_JAR = zipfile.ZipFile(VANILLA)
+VAN_NAMES = set(VAN_JAR.namelist())
+for path in sorted(history):
+    if path not in VAN_NAMES or "/entity/banner/" in path or "/entity/shield/" in path:  # only textures 1.21.1 loads; patterns are not mobs
+        continue
+    want, why, model_pack = needed_ratio(path)
+    if want is None:
+        continue
+    w, h = png_size(files[path])
+    if abs(w / h - want) < 0.01:
+        continue
+    # Prefer the model's own pack, then Ashen packs (the bundle's art style), then plain priority order.
+    cands = list(reversed(history[path][:-1]))
+    cands.sort(key=lambda c: 0 if c[0] == model_pack else 1 if c[0].startswith("Ashen") else 2)
+    for pack, data in cands:
+        a, b = png_size(data)
+        if abs(a / b - want) < 0.01:
+            files[path] = data
+            log.append(f"layout fix {path}: {w}x{h} -> {a}x{b} from {pack} (needed by {why})")
+            break
+    else:
+        if path in VAN_NAMES and why == "vanilla":
+            files[path] = VAN_JAR.read(path)
+            log.append(f"layout fix {path}: {w}x{h} -> vanilla (no pack fits)")
+        else:
+            log.append(f"layout UNFIXED {path}: {w}x{h}, needs ratio {want:.2f} ({why})")
+
+# CEM models whose texture (after the repair above) has a different layout are dropped; the entity falls back to its
+# base model (e.g. cow_baby.jem -> cow.jem) or vanilla.
+for jem in sorted(p for p in files if re.match(r"assets/minecraft/optifine/cem/[a-z0-9_]+\.jem$", p)):
+    name = jem.rsplit("/", 1)[1][:-4]
+    try:
+        j = loads(files[jem])
+        ts = j["textureSize"]
+    except Exception:
+        continue
+    if j.get("texture"):
+        continue  # model names its own texture
+    base = re.sub(r"_(baby)$", "", name)
+    tex = next((t for t in (f"assets/minecraft/textures/entity/{base}/{base}.png", f"assets/minecraft/textures/entity/{base}.png")
+                if t in files and t in VAN_NAMES), None)
+    if not tex:
+        continue
+    w, h = png_size(files[tex])
+    if abs(w / h - ts[0] / ts[1]) > 0.01:
+        del files[jem]
+        log.append(f"dropped {name}.jem: expects {ts[0]}x{ts[1]} layout, texture is {w}x{h}")
+
+# ---------------------------------------------------------------- resolution
+van = zipfile.ZipFile(VANILLA)
+TS = zipfile.ZipFile(f"{MODS}/terrain_slabs-neoforge-3.1.2.jar")
+TS_NAMES = set(TS.namelist())
+vnames = set(van.namelist())
+
+
+def nid(t):
+    return t if ":" in t else "minecraft:" + t
+
+
+def rpath(rid, kind, ext=".json"):
+    ns, p = nid(rid).split(":", 1)
+    return f"assets/{ns}/{kind}/{p}{ext}"
+
+
+def read_json(path, vanilla_only=False):
+    if not vanilla_only and path in files:
+        return loads(files[path])
+    if path in vnames:
+        return loads(van.read(path))
+    if not vanilla_only and path in TS_NAMES:
+        return loads(TS.read(path))
+    return None
+
+
+def model_textures(mid, vanilla_only=False, depth=0):
+    m = read_json(rpath(mid, "models"), vanilla_only)
+    if m is None or depth > 20:
+        return {}
+    tex = {}
+    if "parent" in m:
+        tex.update(model_textures(m["parent"], vanilla_only, depth + 1))
+    tex.update(m.get("textures", {}))
+    # resolve #refs
+    for _ in range(10):
+        for k, v in list(tex.items()):
+            if isinstance(v, str) and v.startswith("#"):
+                tex[k] = tex.get(v[1:], v)
+    return {k: nid(v) for k, v in tex.items() if isinstance(v, str) and not v.startswith("#")}
+
+
+def parse_key(k):
+    return dict(x.split("=") for x in k.split(",") if x) if k else {}
+
+
+def match_key(variants, props):
+    best, score = None, -1
+    for k in variants:
+        kp = parse_key(k)
+        if all(props.get(a) == b for a, b in kp.items()) and len(kp) > score:
+            best, score = k, len(kp)
+    return best
+
+
+def as_list(v):
+    return v if isinstance(v, list) else [v]
+
+
+SOURCE_ALIAS = {
+    "coarse": "coarse_dirt", "path": "dirt_path", "endstone": "end_stone",
+    "moss": "moss_block", "grass": "grass_block", "snow": "snow_block",
+}
+
+
+def source_block(slab_name):
+    if slab_name.endswith("_on_top"):
+        b = slab_name[: -len("_on_top")]
+        return "snow" if b == "snow" else b
+    b = slab_name[: -len("_slab")] if slab_name.endswith("_slab") else slab_name
+    b = b.removeprefix("terrain_")
+    return SOURCE_ALIAS.get(b, b)
+
+
+# textures renamed by Mojang that Terrain Slabs still points at
+RENAMED = {"minecraft:block/grass": "minecraft:block/short_grass"}
+
+# ---------------------------------------------------------- terrain slabs
+ts = zipfile.ZipFile(f"{MODS}/terrain_slabs-neoforge-3.1.2.jar")
+gen_models = gen_states = 0
+for p in ts.namelist():
+    m = re.match(r"assets/terrain_slabs/blockstates/(.+)\.json$", p)
+    if not m:
+        continue
+    slab = m.group(1)
+    src = source_block(slab)
+    a_bs = read_json(f"assets/minecraft/blockstates/{src}.json")
+    v_bs = read_json(f"assets/minecraft/blockstates/{src}.json", vanilla_only=True)
+    if not a_bs or not v_bs or "variants" not in a_bs or "variants" not in v_bs:
+        continue
+    state = loads(ts.read(p))
+    if "variants" not in state:
+        continue
+    changed = False
+    new_variants = {}
+    for key, entries in state["variants"].items():
+        props = parse_key(key)
+        ak, vk = match_key(a_bs["variants"], props), match_key(v_bs["variants"], props)
+        if ak is None or vk is None:
+            new_variants[key] = entries
+            continue
+        a_list = as_list(a_bs["variants"][ak])
+        v_tex = model_textures(as_list(v_bs["variants"][vk])[0]["model"], vanilla_only=True)
+        out = []
+        for e in as_list(entries):
+            mid = nid(e["model"])
+            if mid.startswith("minecraft:block/"):
+                # full (double) block: reuse Ashen's own variant list
+                for av in a_list:
+                    ne = {"model": av["model"]}
+                    for r in ("x", "y"):
+                        if av.get(r):
+                            ne[r] = av[r]
+                    if av.get("weight", 1) != 1:
+                        ne["weight"] = av["weight"]
+                    out.append(ne)
+                continue
+            base_tex = {k: RENAMED.get(v, v) for k, v in model_textures(mid).items()}
+            for i, av in enumerate(a_list):
+                a_tex = model_textures(av["model"])
+                subst = {v_tex[k]: a_tex[k] for k in v_tex if k in a_tex and v_tex[k] != a_tex[k]}
+                new_tex = {k: subst.get(v, v) for k, v in base_tex.items()}
+                if new_tex != base_tex:
+                    vname = f"block/ashen/{slab}/{mid.rsplit('/', 1)[1]}_{i}"
+                    path = f"assets/terrain_slabs/models/{vname}.json"
+                    if path not in files:
+                        files[path] = json.dumps({"parent": mid, "textures": new_tex}, indent=1).encode()
+                        gen_models += 1
+                    ne = {"model": f"terrain_slabs:{vname}"}
+                else:
+                    ne = {"model": mid}
+                y = (e.get("y", 0) + av.get("y", 0)) % 360
+                if y:
+                    ne["y"] = y
+                if e.get("x"):
+                    ne["x"] = e["x"]
+                if e.get("uvlock"):
+                    ne["uvlock"] = True
+                if av.get("weight", 1) != 1:
+                    ne["weight"] = av["weight"]
+                out.append(ne)
+        # dedupe while keeping order
+        seen, ded = set(), []
+        for o in out:
+            s = json.dumps(o, sort_keys=True)
+            if s not in seen:
+                seen.add(s)
+                ded.append(o)
+        if len(ded) > 1 or json.dumps(ded) != json.dumps(as_list(entries)):
+            changed = True
+        new_variants[key] = ded
+    if changed:
+        files[p] = json.dumps({"variants": new_variants}, indent=1).encode()
+        gen_states += 1
+log.append(f"terrain_slabs: {gen_states} blockstates, {gen_models} variant models")
+
+
+# ---------------------------------------------------------- missing textures
+def jar_read(jar, path):
+    with zipfile.ZipFile(f"{MODS}/{jar}") as z:
+        return z.read(path)
+
+
+def ensure(path, data, why):
+    if path not in files:
+        files[path] = data
+        log.append(f"filled {path} ({why})")
+
+
+aces = "aces_spell_utils-1.2.7.5-1.21.1.jar"
+ensure("assets/aces_spell_utils/textures/item/scroll_ritual.png",
+       jar_read(aces, "assets/aces_spell_utils/textures/item/ritual_scroll.png"), "renamed ritual_scroll")
+for s in ("hydro", "ritual"):
+    ensure(f"assets/discerning_the_eldritch/textures/item/affinity_ring_{s}.png",
+           jar_read(aces, f"assets/aces_spell_utils/textures/item/affinity_ring_{s}.png"), "copied from aces")
+
+ns = "natures_spirit-neoforge-1.21.1-2.4.3.jar"
+
+
+def img(b):
+    return Image.open(io.BytesIO(b)).convert("RGBA")
+
+
+def ns_tex(name):
+    p = f"assets/natures_spirit/textures/block/{name}.png"
+    return files.get(p) or jar_read(ns, p)
+
+
+fir, frosty_fir, larch = img(ns_tex("fir_leaves")), img(ns_tex("frosty_fir_leaves")), img(ns_tex("larch_leaves"))
+frost = larch.copy()
+if fir.size == frosty_fir.size == larch.size:
+    fp, ffp, out = fir.load(), frosty_fir.load(), frost.load()
+    for y in range(larch.size[1]):
+        for x in range(larch.size[0]):
+            if ffp[x, y] != fp[x, y] and ffp[x, y][3] > 0:
+                out[x, y] = ffp[x, y]
+else:  # fallback: lighten
+    frost = Image.blend(larch, Image.new("RGBA", larch.size, (235, 245, 255, 255)), 0.35)
+    frost.putalpha(larch.getchannel("A"))
+buf = io.BytesIO()
+frost.save(buf, "PNG")
+ensure("assets/natures_spirit/textures/block/frosty_larch_leaves.png", buf.getvalue(), "frost mask from fir")
+
+if "assets/farmersdelight/textures/block/tray_pie_leftover.png" not in files:
+    log.append("WARN tray_pie_leftover still missing")
+
+# ---------------------------------------------------------------- GUI nine-slice size repair
+# Some packs (Ashen) ship 1.21.2+ style GUI sprites whose pixel size / nine-slice metadata differ from 1.21.1's. Vanilla
+# 1.21.1 code draws these sprites at a FIXED size (e.g. slider handle 8x20, system toast 160x32), so a nine-slice with
+# 20 px borders drawn 8 px wide (or a 64 px tall toast sprite drawn 32 px tall) renders as garbage. For every GUI
+# sprite with nine_slice scaling, no animation, and a png size different from vanilla 1.21.1's same path, shrink the
+# image to vanilla's size by keeping its corner/edge pixels (cropping the stretchable middle) and rewrite the mcmeta.
+def shrink_axis(S, a, b):
+    """New (a', b') border sizes with a' + b' <= S - 1: the game rejects nine-slices without a centre slice."""
+    if a + b < S:
+        return a, b
+    if b < (S - 1) // 2:
+        return S - 1 - b, b  # keep the (small) far border, shorten the near one
+    return (S - 1) // 2, S - 1 - (S - 1) // 2
+
+
+def borders(bd):
+    if isinstance(bd, int):
+        return bd, bd, bd, bd
+    return bd["left"], bd["top"], bd["right"], bd["bottom"]
+
+
+for mp in sorted(p for p in files if p.startswith("assets/minecraft/textures/gui/sprites/") and p.endswith(".png.mcmeta")):
+    png = mp[:-7]
+    if png not in files or png not in VAN_NAMES:
+        continue
+    try:
+        meta_j = loads(files[mp])
+    except Exception:
+        continue
+    sc = (meta_j.get("gui") or {}).get("scaling")
+    if not sc or sc.get("type") != "nine_slice" or meta_j.get("animation"):
+        continue
+    vw, vh = png_size(VAN_JAR.read(png))
+    w, h = png_size(files[png])
+    if (w, h) == (vw, vh) or (sc["width"], sc["height"]) == (vw, vh):
+        continue
+    if vw > w or vh > h:
+        continue  # only shrinking is handled; a larger vanilla size would need synthesised pixels
+    l, t, r, b = borders(sc["border"])
+    nl, nr = shrink_axis(vw, min(l, w), min(r, w))
+    nt, nb = shrink_axis(vh, min(t, h), min(b, h))
+    src = Image.open(io.BytesIO(files[png])).convert("RGBA")
+    dst = Image.new("RGBA", (vw, vh))
+    # 3x3 resample: borders copied 1:1, middle row/column stretched (nearest) to whatever room is left
+    sx = [(0, nl), (nl, w - nr), (w - nr, w)]
+    dx = [(0, nl), (nl, vw - nr), (vw - nr, vw)]
+    sy = [(0, nt), (nt, h - nb), (h - nb, h)]
+    dy = [(0, nt), (nt, vh - nb), (vh - nb, vh)]
+    for i in range(3):
+        for j in range(3):
+            (a0, a1), (b0, b1), (c0, c1), (d0, d1) = sx[i], dx[i], sy[j], dy[j]
+            if a1 <= a0 or b1 <= b0 or c1 <= c0 or d1 <= d0:
+                continue
+            piece = src.crop((a0, c0, a1, c1))
+            if piece.size != (b1 - b0, d1 - d0):
+                piece = piece.resize((b1 - b0, d1 - d0), Image.NEAREST)
+            dst.paste(piece, (b0, d0))
+    out = io.BytesIO()
+    dst.save(out, "PNG")
+    files[png] = out.getvalue()
+    sc.update({"width": vw, "height": vh, "border": {"left": nl, "top": nt, "right": nr, "bottom": nb}})
+    files[mp] = json.dumps(meta_j, indent=1).encode()
+    log.append(f"gui nine-slice fix {png.split('sprites/')[1]}: {w}x{h} -> {vw}x{vh}, border L{nl} T{nt} R{nr} B{nb} (vanilla draws it at that size)")
+
+# ================================================================ ASHENIFY (generated Ashen look for mod blocks)
+# Mod BLOCK textures that no source pack themes are recoloured to match Ashen_16x. The transform was FITTED from
+# 939 vanilla->Ashen block pairs (Ashen is hand-drawn, so this is a statistical match, not a pixel copy):
+#   * luminance: Ashen is darker and flatter. Per-texture mean luma  L_mean' = 0.77*L_mean + 0.038 ; the pixel
+#     deviations around the mean are scaled x0.90 (Ashen keeps ~89% of the within-texture contrast).
+#   * saturation: x0.80 median (warm hues lose more: R-B spread fits 0.53x+0.02) -> chroma scaled by SAT (0.70 after HSV-level re-check; the lower luma raises HSV saturation), red-vs-blue
+#     axis damped further by WARM_DAMP, which gives Ashen's muted grey-brown cast.
+#   * palette: Ashen textures use ~8 distinct colours vs ~14 in vanilla -> each texture (whole strip) is median-cut
+#     quantised to PALETTE_K colours after the colour transform.
+#   * edges: Ashen's border/interior luma difference equals vanilla's (-0.017 both), so no extra edge rule is added.
+# Alpha is copied untouched; animation strips keep their frames (palette shared across the strip) and .mcmeta.
+# Tune: ASHEN_STRENGTH (0..1 blend with the original), ASHEN_INCLUDE/EXCLUDE, SAT/CONTRAST/PALETTE_K below.
+import os
+ASHEN_ON = True
+ASHEN_STRENGTH = 1.0           # 0 = leave textures alone, 1 = full Ashen transform
+ASHEN_INCLUDE: list[str] = []  # non-empty = ONLY these namespaces
+ASHEN_EXCLUDE = {              # functional / data / tinted / library textures that must keep their exact pixels
+    "minecraft", "ftbquests", "jei", "iris", "sodium", "embeddium", "rubidium", "oculus", "emi", "rei", "xaeros_minimap",
+    "moonlight", "framedblocks", "sereneseasons", "delicate_dyes", "rustling_leaves", "backpacked", "icys-better-horses",
+}
+LUM_A, LUM_B, CONTRAST, SAT, WARM_DAMP, PALETTE_K = 0.77, 0.05, 0.90, 0.70, 0.85, 8  # re-tuned so mean HSV sat/val match Ashen (0.33/0.45)
+MAX_SIDE = 64                  # skip anything wider than this (big/odd data sheets)
+SKIP_NAME = re.compile(r"(leaves|leaf|grass|foliage|vine|moss_carpet|_tint|tint_|water|ctm|connected|overlay|mask|glow|emissive|"
+                       r"(^|[_/])(e|n|s|lit|on_e)$|_(e|n|s)$|lightmap|particle|border|frame_data|_mcm|sheet|atlas)", re.I)
+ashen_log: dict[str, int] = {}
+ashen_skip: dict[str, int] = {}
+
+
+def _jars():
+    import glob
+    def walk(z, label):
+        yield label, z
+        for n in z.namelist():
+            if n.endswith(".jar") and "META-INF/jarjar" in n:
+                try:
+                    yield from walk(zipfile.ZipFile(io.BytesIO(z.read(n))), f"{label}!{n}")
+                except Exception:
+                    pass
+    for j in sorted(glob.glob(f"{MODS}/*.jar")):
+        yield from walk(zipfile.ZipFile(j), os.path.basename(j))
+
+
+def _tinted_textures(jars):
+    """Texture ids used by any model face that has tintindex (biome/colour tinted -> grayscale masks, must not be recoloured)."""
+    models = {}
+    for _, z in jars:
+        for n in z.namelist():
+            m = re.match(r"assets/([^/]+)/models/(block|item)/(.+)\.json$", n)
+            if m and f"{m[1]}:{m[2]}/{m[3]}" not in models:
+                try:
+                    models[f"{m[1]}:{m[2]}/{m[3]}"] = loads(z.read(n))
+                except Exception:
+                    pass
+    for n in VAN_NAMES:
+        m = re.match(r"assets/minecraft/models/(block|item)/(.+)\.json$", n)
+        if m and f"minecraft:{m[1]}/{m[2]}" not in models:
+            try:
+                models[f"minecraft:{m[1]}/{m[2]}"] = loads(VAN_JAR.read(n))
+            except Exception:
+                pass
+    tinted = set()
+    for mid, md in models.items():
+        texs, faces, cur, d = {}, [], md, 0
+        while cur is not None and d < 12:
+            for k, v in (cur.get("textures") or {}).items():
+                texs.setdefault(k, v)
+            for e in cur.get("elements") or []:
+                for f in (e.get("faces") or {}).values():
+                    if isinstance(f, dict) and "tintindex" in f and isinstance(f.get("texture"), str):
+                        faces.append(f["texture"])
+            par = cur.get("parent")
+            cur = models.get(par if ":" in (par or "") else f"minecraft:{par}") if par else None
+            d += 1
+        for t in faces:
+            for _ in range(8):
+                if t.startswith("#"):
+                    t = texs.get(t[1:], "")
+                else:
+                    break
+            if t and not t.startswith("#"):
+                tinted.add(t if ":" in t else f"minecraft:{t}")
+    return tinted
+
+
+def ashenify_png(data, mcm):
+    im = Image.open(io.BytesIO(data))
+    im.load()
+    rgba = im.convert("RGBA")
+    w, h = rgba.size
+    if w % 16 or h % 16 or w > MAX_SIDE or (h > w and h % w) or (h < w):
+        return None
+    arr = np.asarray(rgba, dtype=np.float64) / 255.0
+    rgb, al = arr[..., :3], arr[..., 3]
+    op = al > 0.02
+    if op.sum() < 16:
+        return None
+    frames = max(1, h // w) if h > w else 1
+    out = rgb.copy()
+    fh = h // frames
+    for f in range(frames):  # luma mean is graded per frame so animated frames keep their relative changes
+        sl = slice(f * fh, (f + 1) * fh)
+        px, m = rgb[sl], op[sl]
+        if m.sum() == 0:
+            continue
+        L = px @ np.array([.299, .587, .114])
+        mean = L[m].mean()
+        newL = (LUM_A * mean + LUM_B) + CONTRAST * (L - mean)
+        c = px - L[..., None]
+        c = c * SAT
+        d = (c[..., 0] - c[..., 2]) * (1 - WARM_DAMP) / 2  # damp the red-vs-blue axis -> grey-brown cast
+        c[..., 0] -= d
+        c[..., 2] += d
+        out[sl] = np.clip(newL[..., None] + c, 0, 1)
+    # shared-palette quantisation over opaque pixels
+    k = min(32, PALETTE_K * int(np.ceil(frames ** 0.5)))
+    flat = (out[op] * 255 + 0.5).astype(np.uint8)
+    if len(np.unique(flat, axis=0)) > k:
+        side = int(np.ceil(np.sqrt(len(flat))))
+        pad = np.zeros((side * side, 3), np.uint8)
+        pad[:len(flat)] = flat
+        q = Image.fromarray(pad.reshape(side, side, 3), "RGB").quantize(colors=k, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+        pal = np.array(q.getpalette()[:k * 3], np.uint8).reshape(-1, 3)
+        idx = np.asarray(q).reshape(-1)[:len(flat)]
+        out[op] = pal[idx] / 255.0
+    final = rgb * (1 - ASHEN_STRENGTH) + out * ASHEN_STRENGTH
+    res = np.zeros((h, w, 4), np.uint8)
+    res[..., :3] = (np.clip(final, 0, 1) * 255 + 0.5).astype(np.uint8)
+    res[~op, :3] = np.asarray(rgba)[..., :3][~op]  # near-transparent pixels keep their colour
+    res[..., 3] = np.asarray(rgba)[..., 3]          # alpha exactly preserved
+    o = io.BytesIO()
+    Image.fromarray(res, "RGBA").save(o, "PNG", optimize=True)
+    return o.getvalue()
+
+
+if ASHEN_ON and ASHEN_STRENGTH > 0:
+    import numpy as np
+    _jl = list(_jars())
+    _tint = _tinted_textures(_jl)
+    for _label, _z in _jl:
+        for _n in _z.namelist():
+            _m = re.match(r"assets/([^/]+)/textures/(blocks?)/(.+)\.png$", _n)
+            if not _m:
+                continue
+            _ns, _rel = _m[1], _m[3]
+            if _ns in ASHEN_EXCLUDE or (ASHEN_INCLUDE and _ns not in ASHEN_INCLUDE):
+                continue
+            if _n in files:  # already provided by a source pack (or an earlier jar / generated step)
+                continue
+            _tid = f"{_ns}:{_m[2]}/{_rel}"
+            if SKIP_NAME.search(_rel) or _tid in _tint or f"{_ns}:block/{_rel}" in _tint:
+                ashen_skip[_ns] = ashen_skip.get(_ns, 0) + 1
+                continue
+            try:
+                _d = ashenify_png(_z.read(_n), None)
+            except Exception as _e:
+                _d = None
+            if _d is None:
+                ashen_skip[_ns] = ashen_skip.get(_ns, 0) + 1
+                continue
+            files[_n] = _d
+            if _n + ".mcmeta" in _z.namelist() and _n + ".mcmeta" not in files:
+                files[_n + ".mcmeta"] = _z.read(_n + ".mcmeta")
+            ashen_log[_ns] = ashen_log.get(_ns, 0) + 1
+    log.append(f"ashenify: {sum(ashen_log.values())} textures recoloured (strength {ASHEN_STRENGTH}), {sum(ashen_skip.values())} skipped (tinted/data/odd size)")
+    for _ns, _c in sorted(ashen_log.items(), key=lambda t: -t[1]):
+        log.append(f"ashenify {_ns}: {_c} recoloured, {ashen_skip.get(_ns, 0)} skipped")
+    log.append("ashenify excluded namespaces: " + ", ".join(sorted(ASHEN_EXCLUDE)))
+
+# repair JSON with trailing junk from source packs
+for p, data in list(files.items()):
+    if p.endswith((".json", ".mcmeta")):
+        txt = data.decode("utf-8-sig", errors="replace")
+        try:
+            json.loads(txt)
+        except json.JSONDecodeError:
+            try:
+                obj, _ = json.JSONDecoder().raw_decode(txt.lstrip())
+                files[p] = json.dumps(obj, indent=1).encode()
+                log.append(f"repaired json {p}")
+            except json.JSONDecodeError:
+                log.append(f"WARN unparseable json {p}")
+
+# ---------------------------------------------------------------- write
+meta = {"pack": {"pack_format": FMT, "supported_formats": [34, 34],
+                 "description": "Ashen bundle for dino magic 1.21.1 (+FA, compat, terrain slabs)"}}
+with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+    z.writestr("pack.mcmeta", json.dumps(meta, indent=2))
+    with zipfile.ZipFile(f"{SRC}/Ashen_16x (1).zip") as a:
+        if "pack.png" in a.namelist():
+            z.writestr("pack.png", a.read("pack.png"))
+    for p in sorted(files):
+        z.writestr(p, files[p])
+    z.writestr("bundle-contents.txt", "\n".join(PACKS + [""] + log) + "\n")
+print("\n".join(log))
+print(f"total files: {len(files)}")

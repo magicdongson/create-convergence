@@ -1,0 +1,36 @@
+# Models settings
+[models]
+# Model rendering mode: AUTO, QUEUED, or IMMEDIATE.
+# AUTO uses queued batching by default and switches to immediate rendering when a shaderpack is active.
+# Set to IMMEDIATE if you have compatibility issues with shaders or other mods.
+batcher = "auto"
+
+# Effects settings
+[effects]
+# Enables screen shake effects.
+# Disable this if you find camera shake distracting.
+screen_shake = true
+
+# Allows custom lighting effects, such as biome atmosphere fog.
+custom_fog = true
+
+# Allows custom lighting effects, such as biome atmosphere lighting.
+custom_lighting = true
+
+# Allows mods to use post-processing effects (bloom, colored lights, etc.).
+# Disable this if you run into shader conflicts or performance issues.
+post_processing = true
+
+# Particle settings
+[particles]
+# Particle rendering mode: AUTO, INSTANCED, or COMPATIBILITY.
+# AUTO uses instancing by default and switches to vanilla pipeline when a shaderpack is active.
+renderer = "auto"
+
+# Maximum render distance of particles in blocks
+# Range: 0..10000
+max_render_distance = 96
+
+# Maximum possible amount of particles
+# Range: 1..100000
+max_particles = 10000

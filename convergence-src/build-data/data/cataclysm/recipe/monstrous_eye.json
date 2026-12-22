@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "MHM",
+    "NEN",
+    "MWM"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:magma_block"
+    },
+    "H": {
+      "item": "ec_ad:obsidian_horn"
+    },
+    "N": {
+      "item": "minecraft:netherite_scrap"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "W": {
+      "item": "cataclysm:witherite_ingot"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "cataclysm:monstrous_eye"
+  },
+  "show_notification": true
+}

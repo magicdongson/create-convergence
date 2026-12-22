@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "cataclysm:dying_ember",
+      "required": false
+    },
+    {
+      "id": "cataclysm:burning_ashes",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:crystal_ignis",
+      "required": false
+    }
+  ]
+}

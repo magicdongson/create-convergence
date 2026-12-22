@@ -1,0 +1,14 @@
+{
+  "id": "venomous_attack",
+  "customValues": {
+    "success_probability": {
+      "values": [
+        1.5,
+        4.0,
+        7.0,
+        12.5,
+        20.0
+      ]
+    }
+  }
+}

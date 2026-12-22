@@ -1,0 +1,19 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "equipment",
+  "pattern": [
+    " R ",
+    " RR",
+    "R  "
+  ],
+  "key": {
+    "R": {
+      "item": "cataclysm:ancient_metal_ingot"
+    }
+  },
+  "result": {
+    "id": "cataclysm:ancient_spear"
+  },
+  "show_notification": false
+}

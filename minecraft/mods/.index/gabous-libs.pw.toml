@@ -1,0 +1,19 @@
+filename = 'gaboulibs-neoforge-1.9.jar'
+name = "Gabou's Libs"
+side = 'both'
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = 'NeoForge-1.9'
+
+[download]
+hash = 'e18e4c4afa44be12a1a59d7c0f10d75ccfd34e5b69de9b63ca10ae38e64a063fdd9527ebe87f8ce822dfbb971778839bf55a2baccdc1629cf5660860560c4e02'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/N8aGZtvj/versions/wnGOTFh4/gaboulibs-neoforge-1.9.jar'
+
+[update.modrinth]
+mod-id = 'N8aGZtvj'
+version = 'wnGOTFh4'

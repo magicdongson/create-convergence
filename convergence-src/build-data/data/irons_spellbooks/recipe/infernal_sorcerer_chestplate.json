@@ -1,0 +1,37 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "P P",
+    "WAW",
+    " D "
+  ],
+  "key": {
+    "A": {
+      "item": "irons_spellbooks:pyromancer_chestplate"
+    },
+    "D": {
+      "item": "irons_spellbooks:divine_soulshard"
+    },
+    "P": {
+      "tag": "c:ingots/pyrium"
+    },
+    "W": {
+      "item": "irons_spellbooks:mithril_weave"
+    }
+  },
+  "result": {
+    "components": {
+      "irons_spellbooks:spell_container": {
+        "data": [],
+        "maxSpells": 1,
+        "mustEquip": true,
+        "spellWheel": true
+      }
+    },
+    "count": 1,
+    "id": "irons_spellbooks:infernal_sorcerer_chestplate"
+  },
+  "show_notification": false
+}

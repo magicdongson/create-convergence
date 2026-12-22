@@ -1,0 +1,14 @@
+{
+  "id": "critical_hit",
+  "customValues": {
+    "success_probability": {
+      "values": [
+        2.5,
+        5.0,
+        7.5,
+        10.0,
+        12.5
+      ]
+    }
+  }
+}

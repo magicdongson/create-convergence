@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "cataclysm:koboleton_bone",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:crystal_ordo",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "electric"
+	group: "51396F7FD6A4C7B7"
+	icon: {
+		id: "createaddition:electric_motor"
+	}
+	id: "7917AE30405B57D8"
+	images: [{
+		height: 1.8d
+		id: "7230A1F796B05C06"
+		image: "convergence:textures/quests/bn_electric.png"
+		rotation: 0.0d
+		width: 9.6d
+		x: 1.2d
+		y: -6.9d
+	}]
+	order_index: 2
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			id: "552B4829487AB4FE"
+			rewards: [{
+				id: "00C0EB5208005C82"
+				type: "xp"
+				xp: 70
+			}]
+			size: 1.25d
+			tasks: [{
+				id: "1E7F349638D96F12"
+				item: { count: 1, id: "createaddition:rolling_mill" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["552B4829487AB4FE"]
+			id: "48C81290ADE2BFDD"
+			rewards: [{
+				id: "76A8EB04F48096CB"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "04450B6DE4438647"
+				item: { count: 1, id: "createaddition:copper_wire" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			id: "6B5271BF38DD83DC"
+			rewards: [{
+				id: "04CE766F1F4486B1"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "2CDE7C9FBFEF96DF"
+				item: { count: 1, id: "createaddition:copper_spool" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["552B4829487AB4FE"]
+			id: "786788C91D75E2AC"
+			rewards: [{
+				id: "6D69B2FE29A30B30"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "1A475FD4B2C7CBFD"
+				item: { count: 1, id: "createaddition:capacitor" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["552B4829487AB4FE"]
+			id: "1CEE7CAF72CFB484"
+			rewards: [{
+				id: "2E17EFE5ED3B5000"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "196604A995464AC0"
+				item: { count: 1, id: "subterrous:wolfram_rod" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"6B5271BF38DD83DC"
+				"1CEE7CAF72CFB484"
+			]
+			id: "38AA36E8038AAC46"
+			rewards: [{
+				id: "716AB5E0C8394325"
+				type: "xp"
+				xp: 100
+			}]
+			size: 1.25d
+			tasks: [{
+				id: "4425859DD859ED79"
+				item: { count: 1, id: "createaddition:alternator" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"6B5271BF38DD83DC"
+				"1CEE7CAF72CFB484"
+			]
+			id: "4336E19ADA7883F8"
+			rewards: [{
+				id: "2B39FB9DA851F6AB"
+				type: "xp"
+				xp: 100
+			}]
+			size: 1.25d
+			tasks: [{
+				id: "19B593726BCA2105"
+				item: { count: 1, id: "createaddition:electric_motor" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -0.5d
+		}
+		{
+			id: "7254B4535159E7C6"
+			rewards: [{
+				id: "7789AA051F1F401D"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "36B75DA90B42C299"
+				item: { count: 1, id: "createaddition:connector" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: -2.5d
+		}
+		{
+			id: "24C54E224D7ADD67"
+			rewards: [{
+				id: "518CB0F9AF7D36BA"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "737CC65DAA39E022"
+				item: { components: { "ftbquests:missing_item": "createaddition:accumulator" }, count: 1, id: "ftbquests:missing_item" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["24C54E224D7ADD67"]
+			id: "6CEC5B6E9694280B"
+			optional: true
+			rewards: [{
+				id: "38D0B4FA3A7B712C"
+				type: "xp"
+				xp: 60
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "1868E690FA1690CC"
+				item: { count: 1, id: "createaddition:portable_energy_interface" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["16CFB14C03316BB0"]
+			id: "2D4183B49C51EC3B"
+			rewards: [{
+				id: "140DF2C919F9AD20"
+				type: "xp"
+				xp: 70
+			}]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [{
+				id: "081DC740D65A2D94"
+				item: { count: 1, id: "createaddition:electrum_ingot" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2D4183B49C51EC3B"]
+			id: "619FCC022071EEA9"
+			rewards: [{
+				id: "22AEB546B6F590E5"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "15D3FE7381479A18"
+				item: { count: 1, id: "createaddition:electrum_wire" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2DA03CC23B2D2120"]
+			id: "15FDD99E1A467316"
+			rewards: [{
+				id: "24067C1BAC5F10E1"
+				type: "xp"
+				xp: 120
+			}]
+			size: 1.25d
+			tasks: [{
+				id: "2D43414C4B4B6F46"
+				item: { count: 1, id: "createaddition:tesla_coil" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4336E19ADA7883F8"]
+			id: "733EF19F2158AA14"
+			optional: true
+			rewards: [{
+				id: "189413A402897BA4"
+				type: "xp"
+				xp: 60
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "7C3AF77EC8344B1D"
+				item: { count: 1, id: "createaddition:electric_pump" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: -0.5d
+		}
+		{
+			dependencies: ["4336E19ADA7883F8"]
+			id: "3F4F347EB852E0D4"
+			optional: true
+			rewards: [{
+				id: "6488E6C05397BBDF"
+				type: "xp"
+				xp: 60
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "45D41322E944C3B5"
+				item: { count: 1, id: "createaddition:servo_motor" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: -0.5d
+		}
+		{
+			id: "688527B6AB7D0607"
+			optional: true
+			rewards: [{
+				id: "3486F3AA17379B63"
+				type: "xp"
+				xp: 60
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "694AD620F3F1A3BE"
+				item: { count: 1, id: "createaddition:biomass_pellet" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 3.5d
+		}
+		{
+			id: "5AC5D4FB6E213DA0"
+			optional: true
+			rewards: [{
+				id: "22E42B659518F148"
+				type: "xp"
+				xp: 60
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "6A894A3720C5509D"
+				item: { components: { "ftbquests:missing_item": "createaddition:liquid_blaze_burner" }, count: 1, id: "ftbquests:missing_item" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 3.5d
+		}
+		{
+			id: "32E377D4EB2E7FAC"
+			optional: true
+			rewards: [{
+				id: "5DBCC60C5BD9E7BE"
+				type: "xp"
+				xp: 60
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "7ACE1B00D667E053"
+				item: { count: 1, id: "createaddition:barbed_wire" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -3.5d
+		}
+	]
+}

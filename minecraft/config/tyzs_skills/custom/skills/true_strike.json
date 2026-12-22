@@ -1,0 +1,12 @@
+{
+  "id": "true_strike",
+  "customValues": {
+    "success_probability": {
+      "values": [
+        1.5,
+        3.0,
+        4.5
+      ]
+    }
+  }
+}

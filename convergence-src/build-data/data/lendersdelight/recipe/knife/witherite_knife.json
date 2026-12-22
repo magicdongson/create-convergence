@@ -1,0 +1,22 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "building",
+  "pattern": [
+    "   ",
+    " B ",
+    "A  "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:stick"
+    },
+    "B": {
+      "item": "cataclysm:witherite_ingot"
+    }
+  },
+  "result": {
+    "id": "lendersdelight:witherite_knife"
+  },
+  "show_notification": false
+}

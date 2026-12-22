@@ -1,0 +1,21 @@
+{
+  "id": "recoil",
+  "customValues": {
+    "repulse_speed": {
+      "values": [
+        0.625,
+        0.875,
+        1.125,
+        1.375
+      ]
+    },
+    "durability_penalty": {
+      "values": [
+        -1.0,
+        -2.5,
+        -4.0,
+        -5.5
+      ]
+    }
+  }
+}

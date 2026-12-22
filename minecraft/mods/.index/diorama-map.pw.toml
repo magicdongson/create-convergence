@@ -1,0 +1,19 @@
+filename = 'diorama-0.15.1+neoforge-1.21.1.jar'
+name = 'Diorama'
+side = 'client'
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '0.15.1+neoforge-1.21.1'
+
+[download]
+hash = '9bf379b525ba713366e6467e7205531a89843ef5b97e4e1bcc06c2180ba51f6dda2c80e660013b91c442fbc21eee29df893c0891a791da92639a4533e6f628cc'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/kwpTgbCk/versions/SsfWJEVF/diorama-0.15.1%2Bneoforge-1.21.1.jar'
+
+[update.modrinth]
+mod-id = 'kwpTgbCk'
+version = 'SsfWJEVF'

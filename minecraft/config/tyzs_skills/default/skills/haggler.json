@@ -1,0 +1,35 @@
+{
+  "active": true,
+  "id": "haggler",
+  "type": "IMMUTABLE",
+  "category": "misc",
+  "icon": "tyzs_skills:textures/gui/skills/haggler.png",
+  "displayName": "skill.tyzs_skills.haggler.displayName",
+  "description": "skill.tyzs_skills.haggler.description",
+  "prices": [
+    2,
+    3,
+    5,
+    8
+  ],
+  "customValues": {
+    "villager_speed": {
+      "values": [
+        0.0,
+        5.0,
+        5.0,
+        10.0
+      ],
+      "unit": "skill.tyzs_skills.unit.percentage"
+    },
+    "block_radius": {
+      "values": [
+        10.0,
+        15.0,
+        20.0,
+        25.0
+      ],
+      "unit": "skill.tyzs_skills.unit.block_radius"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "active": true,
+  "id": "spare_parts",
+  "type": "IMMUTABLE",
+  "category": "misc",
+  "icon": "tyzs_skills:textures/gui/skills/spare_parts.png",
+  "displayName": "skill.tyzs_skills.spare_parts.displayName",
+  "description": "skill.tyzs_skills.spare_parts.description",
+  "config": {
+    "product_blacklist": [],
+    "ingredient_blacklist": []
+  },
+  "prices": [
+    7,
+    9,
+    13,
+    18,
+    23
+  ],
+  "customValues": {
+    "refund_chance": {
+      "values": [
+        4.0,
+        8.0,
+        12.0,
+        16.0,
+        20.0
+      ],
+      "unit": "skill.tyzs_skills.unit.percentage"
+    },
+    "max_materials": {
+      "values": [
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        3.0
+      ],
+      "unit": "skill.tyzs_skills.unit.item"
+    }
+  }
+}

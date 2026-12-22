@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "equipment",
+  "pattern": [
+    "III",
+    "#B#",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "tag": "minecraft:planks"
+    },
+    "B": {
+      "item": "subterrous:wolfram_block"
+    },
+    "I": {
+      "item": "subterrous:wolfram_ingot"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "subterrous:bulwark"
+  },
+  "show_notification": false
+}

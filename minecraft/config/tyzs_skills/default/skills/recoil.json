@@ -1,0 +1,41 @@
+{
+  "active": true,
+  "id": "recoil",
+  "type": "IMMUTABLE",
+  "category": "misc",
+  "icon": "tyzs_skills:textures/gui/skills/recoil.png",
+  "displayName": "skill.tyzs_skills.recoil.displayName",
+  "description": "skill.tyzs_skills.recoil.description",
+  "config": {
+    "tags": [
+      "sneak_prevention"
+    ],
+    "item_blacklist": []
+  },
+  "prices": [
+    8,
+    12,
+    18,
+    25
+  ],
+  "customValues": {
+    "repulse_speed": {
+      "values": [
+        1.25,
+        1.75,
+        2.25,
+        2.75
+      ],
+      "unit": "skill.tyzs_skills.unit.power"
+    },
+    "durability_penalty": {
+      "values": [
+        -2.0,
+        -5.0,
+        -8.0,
+        -11.0
+      ],
+      "unit": "skill.tyzs_skills.unit.durability"
+    }
+  }
+}

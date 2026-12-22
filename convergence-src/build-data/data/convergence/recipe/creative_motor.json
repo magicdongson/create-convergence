@@ -1,0 +1,36 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "MTM",
+    "TCT",
+    "MTM"
+  ],
+  "key": {
+    "M": {
+      "item": "createaddition:electric_motor"
+    },
+    "T": {
+      "item": "createaddition:tesla_coil"
+    },
+    "C": {
+      "item": "create:creative_blaze_cake"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create:creative_motor"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    }
+  ]
+}

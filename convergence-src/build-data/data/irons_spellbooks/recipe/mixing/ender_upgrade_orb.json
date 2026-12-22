@@ -1,0 +1,28 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "irons_spellbooks:upgrade_orb"
+    },
+    {
+      "item": "irons_spellbooks:ender_rune"
+    },
+    {
+      "item": "irons_spellbooks:ender_rune"
+    },
+    {
+      "item": "irons_spellbooks:ender_rune"
+    },
+    {
+      "item": "irons_spellbooks:ender_rune"
+    },
+    {
+      "item": "cataclysm:void_core"
+    }
+  ],
+  "results": [
+    {
+      "id": "irons_spellbooks:ender_upgrade_orb"
+    }
+  ]
+}

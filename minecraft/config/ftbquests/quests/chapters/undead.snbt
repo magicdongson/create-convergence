@@ -1,0 +1,526 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "undead"
+	group: "72D36FC47BA7FB60"
+	icon: {
+		id: "undead_revamp2:bostroxingot"
+	}
+	id: "03DA4465E436D103"
+	images: [{
+		height: 1.8d
+		id: "6E07B32FE58B2225"
+		image: "convergence:textures/quests/bn_undead.png"
+		rotation: 0.0d
+		width: 9.6d
+		x: -2.8d
+		y: -8.1d
+	}]
+	order_index: 7
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "undead_revamp2:bostroxingot"
+			}
+			id: "60FA0A3F5407F109"
+			rewards: [{
+				id: "4D23591872C8C4C5"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "67FF7D4DE15C5E3A"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "2E640B248242E8CB"
+			rewards: [{
+				id: "41FA544DD2E8F8F5"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "pentagon"
+			tasks: [{
+				entity: "undead_revamp2:thehunter"
+				id: "099DDFBC5155BD42"
+				type: "kill"
+				value: 1L
+			}]
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			id: "73CA306FF7DBDB77"
+			rewards: [{
+				id: "6B42266B7CAA3679"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "hexagon"
+			tasks: [{
+				id: "78BCCC9CB2FDB42F"
+				item: { count: 1, id: "undead_revamp2:huntereye" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			id: "78B135C03FFA26C5"
+			rewards: [{
+				id: "0D4A5102A9C7EA57"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "pentagon"
+			tasks: [{
+				entity: "undead_revamp2:thespitter"
+				id: "15129254823DB25E"
+				type: "kill"
+				value: 1L
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "7424EC42DA6EA2A8"
+			optional: true
+			rewards: [{
+				id: "7B803C4D09262027"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "5B6774F051B8BE79"
+				item: { count: 1, id: "undead_revamp2:acidsack" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "7241BCEE470B97BF"
+			rewards: [{
+				id: "61BFD350B24600D1"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "pentagon"
+			tasks: [{
+				entity: "undead_revamp2:theheavy"
+				id: "410D245D66161D20"
+				type: "kill"
+				value: 1L
+			}]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7241BCEE470B97BF"]
+			id: "2B7A684855FB6CA4"
+			rewards: [{
+				id: "5B8ECA194076CA67"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "hexagon"
+			tasks: [{
+				id: "2018A4059DCE3B59"
+				item: { count: 1, id: "undead_revamp2:heavytooth" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			id: "11677BAE0BE0130A"
+			rewards: [{
+				id: "417969C302B29AEA"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "24938DA582D18915"
+				item: { count: 1, id: "undead_revamp2:toothmace" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			id: "65428325773671E0"
+			rewards: [{
+				id: "698D81B19834B6DC"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "pentagon"
+			tasks: [{
+				entity: "undead_revamp2:thelurker"
+				id: "296E97CDC2CE28C7"
+				type: "kill"
+				value: 1L
+			}]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			id: "664309DB168F2464"
+			rewards: [{
+				id: "36F76216E13E38A1"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "pentagon"
+			tasks: [{
+				entity: "undead_revamp2:thesmoker"
+				id: "089761D79F71E88A"
+				type: "kill"
+				value: 1L
+			}]
+			x: 0.0d
+			y: -2.5d
+		}
+		{
+			id: "1C46391DA2D28186"
+			optional: true
+			rewards: [{
+				id: "3FC454AA5AF070F8"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "5DCC0758778EDD4D"
+				item: { count: 1, id: "undead_revamp2:sleepingsmokebomb" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -4.0d
+		}
+		{
+			id: "3739BE7928302175"
+			optional: true
+			rewards: [{
+				id: "35ABFEA88706BF7F"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "pentagon"
+			tasks: [{
+				entity: "undead_revamp2:theswarmer"
+				id: "76F4A07456BA490A"
+				type: "kill"
+				value: 1L
+			}]
+			x: 4.0d
+			y: -3.5d
+		}
+		{
+			id: "3C4E75AFA65BFFC0"
+			optional: true
+			rewards: [{
+				id: "765704C8DA50F5AA"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "pentagon"
+			tasks: [{
+				entity: "undead_revamp2:thepregnant"
+				id: "62DD2DF24BAB849C"
+				type: "kill"
+				value: 1L
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			id: "2AFCF3A0F885359C"
+			rewards: [{
+				id: "493E77D96DC49674"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "290EEF490529A737"
+				item: { count: 1, id: "undead_revamp2:bonedagger" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			id: "70495E6176CB7400"
+			rewards: [{
+				id: "26606E26D5435E4B"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "hexagon"
+			tasks: [{
+				id: "07CF5913CFAF6B83"
+				item: { count: 1, id: "undead_revamp2:bostroxore" }
+				type: "item"
+			}]
+			x: -4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["70495E6176CB7400"]
+			id: "6E810B80455AFCD7"
+			rewards: [{
+				id: "52EA78D99D08C598"
+				type: "xp"
+				xp: 30
+			}]
+			size: 1.25d
+			tasks: [{
+				id: "6BE48EFFC9E956EA"
+				item: { count: 1, id: "undead_revamp2:bostroxingot" }
+				type: "item"
+			}]
+			x: -4.0d
+			y: -1.5d
+		}
+		{
+			id: "415D822E57EA4509"
+			rewards: [{
+				id: "587A39F6D2B86B18"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "5D87EB9C61CA782A"
+				item: { count: 1, id: "undead_revamp2:bostroxsword" }
+				type: "item"
+			}]
+			x: -6.0d
+			y: -1.5d
+		}
+		{
+			id: "2C1547CAD81D8CE4"
+			rewards: [{
+				id: "7B47C4DF54F879D3"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "46CDA67E5297D29B"
+				item: { count: 1, id: "undead_revamp2:bostroxset_chestplate" }
+				type: "item"
+			}]
+			x: -6.0d
+			y: -3.0d
+		}
+		{
+			id: "6A6C6193C298D9DC"
+			optional: true
+			rewards: [{
+				id: "0490BDEF0F190071"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "pentagon"
+			tasks: [{
+				entity: "undead_revamp2:clogger"
+				id: "790BBA87544CB751"
+				type: "kill"
+				value: 1L
+			}]
+			x: -2.0d
+			y: 2.5d
+		}
+		{
+			id: "411C3F7A20393CAE"
+			optional: true
+			rewards: [{
+				id: "0FA3528C10FA92F7"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "63F1CB00B14BA1B6"
+				item: { count: 1, id: "undead_revamp2:cloggerarmor_chestplate" }
+				type: "item"
+			}]
+			x: -4.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["7241BCEE470B97BF"]
+			hide_until_deps_visible: true
+			id: "4456DEF2CFD4AC71"
+			rewards: [{
+				id: "581493EB24AAE273"
+				type: "xp"
+				xp: 250
+			}]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [{
+				entity: "undead_revamp2:theimmortal"
+				id: "0EA559597E9564AB"
+				type: "kill"
+				value: 1L
+			}]
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["4456DEF2CFD4AC71"]
+			hide_until_deps_visible: true
+			id: "33EE403D10D7AB83"
+			rewards: [{
+				id: "69BEDF63228B0D2B"
+				type: "xp"
+				xp: 250
+			}]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [{
+				entity: "undead_revamp2:thesomnolence"
+				id: "42C3BEF8A68D2709"
+				type: "kill"
+				value: 1L
+			}]
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			id: "1C8E4800EB93349A"
+			rewards: [{
+				id: "0E77260C64FC7515"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "hexagon"
+			tasks: [{
+				id: "7F57701DA080C629"
+				item: { count: 1, id: "undead_revamp2:the_somnolenceextract" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 4.0d
+		}
+		{
+			hide_until_deps_visible: true
+			id: "2D7767D5E55DE74A"
+			rewards: [{
+				id: "06DA7BFA2A300AA2"
+				type: "xp"
+				xp: 250
+			}]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [{
+				entity: "undead_revamp2:thehorrors"
+				id: "70F6B990DDF6BD84"
+				type: "kill"
+				value: 1L
+			}]
+			x: 8.0d
+			y: 5.5d
+		}
+		{
+			dependencies: ["2D7767D5E55DE74A"]
+			id: "34168CFA153DE3C7"
+			rewards: [{
+				id: "4DD4B9BEDD5CDFFE"
+				type: "xp"
+				xp: 150
+			}]
+			shape: "gear"
+			size: 1.25d
+			tasks: [{
+				id: "699E42AC92CA6AF5"
+				item: { count: 1, id: "undead_revamp2:primodialarmour_chestplate" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 5.5d
+		}
+		{
+			dependencies: ["2D7767D5E55DE74A"]
+			id: "51E0076F3FF43B5C"
+			optional: true
+			rewards: [{
+				id: "06B42D6CD293BF4C"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "05A951DFB28A45AC"
+				item: { count: 1, id: "undead_revamp2:chainsword" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 7.0d
+		}
+		{
+			id: "2AA154E410661257"
+			optional: true
+			rewards: [{
+				id: "12DB03BD46F372D5"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "pentagon"
+			tasks: [{
+				entity: "undead_revamp2:the_moonflower"
+				id: "375E3C62B11A31CF"
+				type: "kill"
+				value: 1L
+			}]
+			x: 2.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["2AA154E410661257"]
+			id: "4D26BDABDA689905"
+			optional: true
+			rewards: [{
+				id: "4900E1A5CF3A1878"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "pentagon"
+			tasks: [{
+				entity: "undead_revamp2:thewolf"
+				id: "6FEDA74A568640EE"
+				type: "kill"
+				value: 1L
+			}]
+			x: 4.0d
+			y: -4.7d
+		}
+		{
+			dependencies: ["4D26BDABDA689905"]
+			id: "7F914D7A77252241"
+			optional: true
+			rewards: [{
+				id: "1A76A1C03F0F9433"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "pentagon"
+			tasks: [{
+				entity: "undead_revamp2:thebeartamer"
+				id: "4A1D65358D4AF942"
+				type: "kill"
+				value: 1L
+			}]
+			x: 6.0d
+			y: -4.7d
+		}
+	]
+}

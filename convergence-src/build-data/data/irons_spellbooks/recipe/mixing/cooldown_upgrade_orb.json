@@ -1,0 +1,28 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "irons_spellbooks:upgrade_orb"
+    },
+    {
+      "item": "irons_spellbooks:cooldown_rune"
+    },
+    {
+      "item": "irons_spellbooks:cooldown_rune"
+    },
+    {
+      "item": "irons_spellbooks:cooldown_rune"
+    },
+    {
+      "item": "irons_spellbooks:cooldown_rune"
+    },
+    {
+      "item": "cataclysm:sandstorm_in_a_bottle"
+    }
+  ],
+  "results": [
+    {
+      "id": "irons_spellbooks:cooldown_upgrade_orb"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "  M",
+    "VI ",
+    "WV "
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:ice"
+    },
+    "M": {
+      "tag": "c:ingots/mithril"
+    },
+    "V": {
+      "item": "irons_spellbooks:ice_venom_vial"
+    },
+    "W": {
+      "item": "irons_spellbooks:weapon_parts"
+    }
+  },
+  "result": {
+    "components": {
+      "irons_spellbooks:spell_container": {
+        "data": [
+          {
+            "id": "irons_spellbooks:frostbite",
+            "index": 0,
+            "level": 3,
+            "locked": true
+          }
+        ],
+        "maxSpells": 1,
+        "mustEquip": false,
+        "spellWheel": true
+      }
+    },
+    "count": 1,
+    "id": "irons_spellbooks:boreal_blade"
+  },
+  "show_notification": false
+}

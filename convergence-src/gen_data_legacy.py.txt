@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+"""Create: Convergence — data generator (recipes + tags) for the 1.21.1(1) instance.
+
+Writes a data tree into OUT/data. Overrides of other mods' recipes are derived from the
+original JSON read out of the mod jars, so every untouched field stays as the author wrote it.
+"""
+import copy, io, json, os, re, sys, zipfile
+
+MODS = "/home/mathew/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher/instances/1.21.1(1)/minecraft/mods"
+OUT = sys.argv[1]
+NS = "convergence"
+written = {}
+
+
+# ------------------------------------------------------------------ helpers
+def _index():
+    idx = {}
+
+    def scan(z):
+        for n in z.namelist():
+            if n.endswith(".jar"):
+                try:
+                    scan(zipfile.ZipFile(io.BytesIO(z.read(n))))
+                except Exception:
+                    pass
+            m = re.match(r"data/([^/]+)/recipe/(.+)\.json$", n)
+            if m:
+                idx.setdefault(f"{m.group(1)}:{m.group(2)}", z.read(n))
+
+    for f in sorted(os.listdir(MODS)):
+        if f.endswith(".jar") and not f.startswith("convergence"):
+            scan(zipfile.ZipFile(os.path.join(MODS, f)))
+    return idx
+
+
+ORIG = _index()
+
+
+def orig(rid):
+    if rid not in ORIG:
+        raise SystemExit(f"original recipe missing: {rid}")
+    return json.loads(ORIG[rid].decode("utf-8-sig"))
+
+
+def write(rid, obj):
+    ns, path = rid.split(":", 1)
+    if rid in written:
+        raise SystemExit(f"duplicate recipe id {rid}")
+    written[rid] = obj
+    p = os.path.join(OUT, "data", ns, "recipe", path + ".json")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    json.dump(obj, open(p, "w"), indent=2)
+
+
+def tag(kind, tid, values):
+    ns, path = tid.split(":", 1)
+    p = os.path.join(OUT, "data", ns, "tags", kind, path + ".json")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    json.dump({"replace": False, "values": [{"id": v, "required": False} for v in values]}, open(p, "w"), indent=2)
+
+
+def I(x):  # ingredient
+    return {"tag": x[1:]} if x.startswith("#") else {"item": x}
+
+
+def shaped(pattern, key, result, count=1):
+    return {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": pattern,
+            "key": {k: I(v) for k, v in key.items()}, "result": {"count": count, "id": result}}
+
+
+def mech(pattern, key, result, count=1):
+    width = max(len(r) for r in pattern)
+    pattern = [r.ljust(width) for r in pattern]
+    return {"type": "create:mechanical_crafting", "accept_mirrored": False, "category": "misc",
+            "pattern": pattern, "key": {k: I(v) for k, v in key.items()},
+            "result": {"count": count, "id": result}, "show_notification": True}
+
+
+def res(item, count=1, chance=None):
+    r = {"id": item}
+    if count != 1:
+        r["count"] = count
+    if chance is not None:
+        r["chance"] = chance
+    return r
+
+
+def replace_key(rid, letter, new):
+    r = orig(rid)
+    if letter not in r["key"]:
+        raise SystemExit(f"{rid}: key {letter} absent")
+    r["key"][letter] = I(new)
+    write(rid, r)
+
+
+# ================================================================== A. FIXES
+# Crafts & Additions' electrum recipe needs c:ingots/silver, which no mod here provides.
+# Mithril is the pack's "magic silver": gold + crushed mithril alloys into electrum.
+write(f"{NS}:mixing/electrum_from_mithril", {
+    "type": "create:mixing", "heat_requirement": "heated",
+    "ingredients": [I("#c:ingots/gold"), I("#c:ingots/gold"), I("create_wizardry:crushed_mithril")],
+    "results": [res("createaddition:electrum_ingot", 3)]})
+
+# ================================================================== B. CREATE SPINE / ORE PROCESSING
+write(f"{NS}:crushing/raw_wolfram", {
+    "type": "create:crushing", "processing_time": 300, "ingredients": [I("subterrous:raw_wolfram")],
+    "results": [res("subterrous:wolfram_nugget", 12), res("subterrous:wolfram_nugget", 6, 0.5),
+                res("create:experience_nugget", 1, 0.75)]})
+write(f"{NS}:crushing/wolfram_ore", {
+    "type": "create:crushing", "processing_time": 350, "ingredients": [I("subterrous:wolfram_ore")],
+    "results": [res("subterrous:raw_wolfram"), res("subterrous:raw_wolfram", 1, 0.75),
+                res("create:experience_nugget", 1, 0.75), res("minecraft:cobblestone", 1, 0.125)]})
+write(f"{NS}:crushing/deepslate_wolfram_ore", {
+    "type": "create:crushing", "processing_time": 450, "ingredients": [I("subterrous:deepslate_wolfram_ore")],
+    "results": [res("subterrous:raw_wolfram", 2), res("subterrous:raw_wolfram", 1, 0.25),
+                res("create:experience_nugget", 1, 0.75), res("minecraft:cobbled_deepslate", 1, 0.125)]})
+write(f"{NS}:rolling/wolfram_rod", {
+    "type": "createaddition:rolling", "ingredients": [I("subterrous:wolfram_ingot")],
+    "results": [res("subterrous:wolfram_rod", 2)]})
+
+# Precision Mechanism: tungsten pins instead of iron nuggets (Subterrous mining becomes the brass gate).
+r = orig("create:sequenced_assembly/precision_mechanism")
+step = r["sequence"][2]
+assert step["ingredients"][1] == {"tag": "c:nuggets/iron"}, step
+step["ingredients"][1] = I("subterrous:wolfram_nugget")
+write("create:sequenced_assembly/precision_mechanism", r)
+
+# ================================================================== C. ELECTRIC AGE
+replace_key("createaddition:mechanical_crafting/alternator", "R", "subterrous:wolfram_rod")
+replace_key("createaddition:mechanical_crafting/electric_motor", "R", "subterrous:wolfram_rod")
+replace_key("createaddition:mechanical_crafting/tesla_coil", "E", "irons_spellbooks:energized_core")
+
+# ================================================================== D. ARCANE ENGINEERING
+replace_key("irons_spellbooks:arcane_anvil", "D", "create:precision_mechanism")
+replace_key("irons_spellbooks:alchemist_cauldron", "C", "create:fluid_tank")
+r = orig("irons_spellbooks:scroll_forge")
+assert r["pattern"] == ["DDD", " O ", "OOO"], r["pattern"]
+r["pattern"] = ["DDD", " B ", "OOO"]
+r["key"]["B"] = I("create:brass_casing")
+write("irons_spellbooks:scroll_forge", r)
+
+# Rune focus tags: other mods' drops become valid rune materials (additive, never removes).
+FOCUS = {
+    "fire_focus": ["cataclysm:dying_ember", "cataclysm:burning_ashes"],
+    "ice_focus": ["cataclysm:pointed_icicle"],
+    "lightning_focus": ["subterrous:sparkgel"],
+    "nature_focus": ["ec_ad:lush_core", "ec_ad:mossy_claw"],
+    "ender_focus": ["ec_ad:chorus_fossil", "cataclysm:void_shard"],
+    "blood_focus": ["ec_ad:raptor_talon"],
+    "evocation_focus": ["cataclysm:koboleton_bone"],
+    "eldritch_focus": ["ec_ad:sculk_toxin"],
+    "holy_focus": ["cataclysm:blessed_amethyst_crab_meat"],
+}
+for t, vals in FOCUS.items():
+    tag("item", f"irons_spellbooks:{t}", vals)
+
+# School upgrade orbs: one rune is replaced by a boss/beast trophy -> spell power follows boss progression.
+ORB = {
+    "fire": "cataclysm:ignitium_ingot",          # Ignis
+    "lightning": "cataclysm:essence_of_the_storm",  # Scylla
+    "ice": "cataclysm:black_steel_ingot",        # Frosted Prison draugr
+    "blood": "cataclysm:cursium_ingot",          # Maledictus
+    "evocation": "cataclysm:witherite_ingot",    # The Harbinger
+    "ender": "cataclysm:void_core",              # Ender Golem (Ruined Citadel)
+    "holy": "cataclysm:lacrima",                 # Sunken City / ocean mobs
+    "nature": "ec_ad:lush_core",                 # Lushsaur
+    "protection": "cataclysm:ancient_metal_ingot",  # Cursed Pyramid
+    "cooldown": "cataclysm:sandstorm_in_a_bottle",  # Ancient Remnant
+    "mana": "cataclysm:amethyst_crab_shell",     # Amethyst Crab
+}
+for school, trophy in ORB.items():
+    rid = f"irons_spellbooks:{school}_upgrade_orb"
+    r = orig(rid)
+    pat = r["pattern"]
+    rune_key = [k for k, v in r["key"].items() if "rune" in v.get("item", "")]
+    assert len(rune_key) == 1 and pat[0] == rune_key[0] * 3, (rid, pat, r["key"])
+    rk = rune_key[0]
+    r["pattern"] = [rk + "T" + rk] + pat[1:]
+    r["key"]["T"] = I(trophy)
+    write(rid, r)
+    mid = f"irons_spellbooks:mixing/{school}_upgrade_orb"  # Create: Wizardry's basin version
+    if mid in ORIG:
+        m = orig(mid)
+        m["ingredients"].append(I(trophy))
+        write(mid, m)
+
+# ================================================================== E. SKYWARD
+r = orig("simulated:sequenced_assembly/gyroscopic_mechanism")
+step = r["sequence"][2]
+assert step["ingredients"][1] == {"tag": "c:nuggets/brass"}, step
+step["ingredients"][1] = I("irons_spellbooks:arcane_essence")
+write("simulated:sequenced_assembly/gyroscopic_mechanism", r)
+
+r = orig("aeronautics:mixing/levitite_blend")
+r["ingredients"].insert(0, I("ec_ad:amber"))
+write("aeronautics:mixing/levitite_blend", r)
+
+# ================================================================== F. FOSSIL ARMOR = wolfram armor upgrades
+SHAPES = {"helmet": ["OOO", "OWO"], "chestplate": ["OWO", "OOO", "OOO"],
+          "leggings": ["OOO", "OWO", "O O"], "boots": ["OWO", "O O"]}
+for dino in ["therimoss", "lushsaur", "coralosaur", "sculksaur", "obsidiceratops", "chorusoatl"]:
+    for piece, pat in SHAPES.items():
+        rid = f"ec_ad:{dino}_{piece}"
+        r = orig(rid)
+        assert list(r["key"]) == ["O"], (rid, r["key"])
+        r["pattern"] = pat
+        r["key"]["W"] = I(f"subterrous:wolfram_{piece}")
+        write(rid, r)
+
+# ================================================================== G. BOSS EYES (Create mechanical crafting)
+EYES = {
+    "desert_eye": (["SAS", "GEG", "SPS"], {"S": "minecraft:chiseled_sandstone", "A": "ec_ad:amber",
+                    "G": "#c:ingots/gold", "E": "minecraft:ender_eye", "P": "create:precision_mechanism"}),
+    "abyss_eye": (["CRC", "LEL", "CRC"], {"C": "minecraft:crying_obsidian", "R": "ec_ad:coral_rib",
+                   "L": "cataclysm:lacrima", "E": "minecraft:ender_eye"}),
+    "mech_eye": (["RCR", "PEP", "RWR"], {"R": "minecraft:redstone_block", "C": "createaddition:capacitor",
+                  "P": "create:precision_mechanism", "E": "minecraft:ender_eye", "W": "subterrous:wolfram_ingot"}),
+    "storm_eye": (["PZP", "RER", "PCP"], {"P": "minecraft:prismarine_shard", "Z": "irons_spellbooks:energized_core",
+                   "R": "ec_ad:coral_rib", "E": "minecraft:ender_eye", "C": "minecraft:prismarine_crystals"}),
+    "cursed_eye": (["GBG", "TET", "GAG"], {"G": "#c:ingots/gold", "B": "cataclysm:black_steel_ingot",
+                    "T": "ec_ad:raptor_talon", "E": "minecraft:ender_eye", "A": "irons_spellbooks:arcane_essence"}),
+    "flame_eye": (["BHB", "NEN", "SFS"], {"B": "minecraft:blaze_powder", "H": "ec_ad:obsidian_horn",
+                   "N": "minecraft:netherite_scrap", "E": "minecraft:ender_eye", "S": "minecraft:soul_sand",
+                   "F": "irons_spellbooks:fire_rune"}),
+    "monstrous_eye": (["MHM", "NEN", "MWM"], {"M": "minecraft:magma_block", "H": "ec_ad:obsidian_horn",
+                       "N": "minecraft:netherite_scrap", "E": "minecraft:ender_eye", "W": "cataclysm:witherite_ingot"}),
+    "void_eye": (["PSP", "CEC", "PLP"], {"P": "minecraft:purpur_block", "S": "minecraft:shulker_shell",
+                  "C": "ec_ad:chorus_fossil", "E": "minecraft:ender_eye", "L": "aeronautics:levitite"}),
+}
+for eye, (pat, key) in EYES.items():
+    orig(f"cataclysm:{eye}")  # must exist so the override replaces it
+    write(f"cataclysm:{eye}", mech(pat, key, f"cataclysm:{eye}"))
+
+# ================================================================== H. CONVERGENCE (capstone)
+write(f"{NS}:mechanical_crafting/creative_blaze_cake", mech(
+    ["AIWCB", "SLGFV", "TPKPO", "RMDEU", "HNYXZ"],
+    {"A": "cataclysm:ancient_metal_ingot", "I": "cataclysm:ignitium_ingot", "W": "cataclysm:witherite_ingot",
+     "C": "cataclysm:cursium_ingot", "B": "cataclysm:black_steel_ingot",
+     "S": "cataclysm:essence_of_the_storm", "L": "cataclysm:abyssal_egg", "G": "cataclysm:gauntlet_of_guard",
+     "F": "cataclysm:monstrous_horn", "V": "cataclysm:void_core",
+     "T": "ec_ad:raptor_talon", "P": "create:precision_mechanism", "K": "create:blaze_cake",
+     "O": "ec_ad:obsidian_horn",
+     "R": "ec_ad:coral_rib", "M": "irons_spellbooks:divine_soulshard", "D": "irons_spellbooks:upgrade_orb",
+     "E": "irons_spellbooks:energized_core", "U": "ec_ad:chorus_fossil",
+     "H": "ec_ad:lush_core", "N": "createaddition:electrum_ingot", "Y": "simulated:gyroscopic_mechanism",
+     "X": "aeronautics:levitite", "Z": "subterrous:wolfram_block"},
+    "create:creative_blaze_cake"))
+CAKE = "create:creative_blaze_cake"
+write(f"{NS}:creative_motor", shaped(["MTM", "TCT", "MTM"],
+      {"M": "createaddition:electric_motor", "T": "createaddition:tesla_coil", "C": CAKE}, "create:creative_motor"))
+write(f"{NS}:creative_energy", shaped(["AXA", "XCX", "AXA"],
+      {"A": "createaddition:modular_accumulator", "X": "createaddition:alternator", "C": CAKE}, "createaddition:creative_energy"))
+write(f"{NS}:creative_fluid_tank", shaped(["TST", "SCS", "TST"],
+      {"T": "create:fluid_tank", "S": "create:spout", "C": CAKE}, "create:creative_fluid_tank"))
+write(f"{NS}:creative_crate", shaped(["VPV", "PCP", "VPV"],
+      {"V": "create:item_vault", "P": "create:precision_mechanism", "C": CAKE}, "create:creative_crate"))
+
+json.dump(sorted(written), open(os.path.join(OUT, "recipes_written.json"), "w"), indent=1)
+print(f"{len(written)} recipes written")

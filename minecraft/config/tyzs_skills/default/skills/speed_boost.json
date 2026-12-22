@@ -1,0 +1,30 @@
+{
+  "active": true,
+  "id": "speed_boost",
+  "type": "GENERIC",
+  "category": "abilities",
+  "icon": "tyzs_skills:textures/gui/skills/speed_boost.png",
+  "displayName": "skill.tyzs_skills.speed_boost.displayName",
+  "description": "skill.tyzs_skills.speed_boost.description",
+  "prices": [
+    7,
+    9,
+    12,
+    16,
+    20
+  ],
+  "modifiers": [
+    {
+      "attribute": "minecraft:generic.movement_speed",
+      "operation": "ADD_MULTIPLIED_BASE",
+      "values": [
+        15.0,
+        30.0,
+        45.0,
+        60.0,
+        75.0
+      ],
+      "unit": "skill.tyzs_skills.unit.percentage"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    " IM",
+    " MI",
+    "M  "
+  ],
+  "key": {
+    "I": {
+      "item": "irons_spellbooks:arcane_ingot"
+    },
+    "M": {
+      "tag": "c:ingots/mithril"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "irons_spellbooks:weapon_parts"
+  },
+  "show_notification": false
+}

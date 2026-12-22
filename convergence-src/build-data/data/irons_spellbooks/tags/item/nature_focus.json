@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ec_ad:lush_core",
+      "required": false
+    },
+    {
+      "id": "ec_ad:mossy_claw",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:crystal_terra",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "equipment",
+  "pattern": [
+    " WW",
+    "EZW",
+    "GE "
+  ],
+  "key": {
+    "E": {
+      "tag": "c:ingots/electrum"
+    },
+    "G": {
+      "tag": "c:dusts/diamond"
+    },
+    "W": {
+      "tag": "c:wires/electrum"
+    },
+    "Z": {
+      "tag": "c:plates/zinc"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createaddition:electrum_amulet"
+  },
+  "show_notification": false
+}

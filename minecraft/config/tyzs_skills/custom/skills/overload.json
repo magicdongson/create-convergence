@@ -1,0 +1,12 @@
+{
+  "id": "overload",
+  "modifiers": [
+    {
+      "attribute": "tyzs_skills:extra_spell_slots",
+      "values": [
+        1.0,
+        1.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "CRC",
+    "LEL",
+    "CRC"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:crying_obsidian"
+    },
+    "R": {
+      "item": "ec_ad:coral_rib"
+    },
+    "L": {
+      "item": "cataclysm:lacrima"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "cataclysm:abyss_eye"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,14 @@
+{
+  "id": "oxygen_boost",
+  "modifiers": [
+    {
+      "attribute": "minecraft:generic.oxygen_bonus",
+      "values": [
+        12.5,
+        25.0,
+        37.5,
+        50.0
+      ]
+    }
+  ]
+}

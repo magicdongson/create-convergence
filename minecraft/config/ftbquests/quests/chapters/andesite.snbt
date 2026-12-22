@@ -1,0 +1,350 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "andesite"
+	group: "51396F7FD6A4C7B7"
+	icon: {
+		id: "create:andesite_alloy"
+	}
+	id: "389A69AC5D10DDEA"
+	images: [{
+		height: 1.8d
+		id: "3E6050F605EE2B95"
+		image: "convergence:textures/quests/bn_andesite.png"
+		rotation: 0.0d
+		width: 9.6d
+		x: 0.2d
+		y: -5.9d
+	}]
+	order_index: 0
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			id: "53D86D3344753DA7"
+			rewards: [{
+				id: "1B90F09123F5E285"
+				type: "xp"
+				xp: 75
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "672C4F8E62764A4F"
+				item: { count: 1, id: "create:andesite_alloy" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["53D86D3344753DA7"]
+			id: "6047F7D97963D9E7"
+			rewards: [{
+				id: "15B4E782E58DCCC2"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "05F1CDEDF0591F89"
+				item: { count: 1, id: "create:wrench" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["53D86D3344753DA7"]
+			id: "44872F05C24D1A27"
+			rewards: [{
+				id: "38A15D027DF94B73"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "7C030453F3C71867"
+				item: { count: 1, id: "create:goggles" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["53D86D3344753DA7"]
+			id: "4F8A08223D96EF1E"
+			rewards: [{
+				id: "18F3963B9E82EC68"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "3CF74932A2160C28"
+				item: { count: 1, id: "create:cogwheel" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4F8A08223D96EF1E"]
+			id: "1A0CF4860AE34E49"
+			rewards: [{
+				id: "3C2CFE954446901A"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "4C5DCF1D5F753045"
+				item: { count: 1, id: "create:water_wheel" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "125A8D0CD54D938D"
+			optional: true
+			rewards: [{
+				id: "6F9FDDB9005325C6"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "23C6FE7417178262"
+				item: { count: 1, id: "create:windmill_bearing" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["4F8A08223D96EF1E"]
+			id: "78B39425CAA68539"
+			optional: true
+			rewards: [{
+				id: "32435E702C85A05E"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "679B1EEE50794B76"
+				item: { count: 1, id: "create:hand_crank" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -2.5d
+		}
+		{
+			id: "3EFC042F7D90033E"
+			rewards: [{
+				id: "28B5198B28DEDB6C"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "0753A13369721F91"
+				item: { count: 1, id: "create:mechanical_press" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["3EFC042F7D90033E"]
+			id: "370B4A0D6BF936A2"
+			rewards: [{
+				id: "2B79534F796C94C2"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "65845BA52E44D232"
+				item: { count: 1, id: "create:iron_sheet" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: -2.0d
+		}
+		{
+			id: "66015D29E3642A17"
+			rewards: [{
+				id: "242E994420912517"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "511A442D2D05139B"
+				item: { count: 1, id: "create:millstone" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			id: "724CA22E0FCD7929"
+			rewards: [{
+				id: "534DF28DE019D1F7"
+				type: "xp"
+				xp: 60
+			}]
+			size: 1.25d
+			tasks: [{
+				id: "7D2613A609B6EBBF"
+				item: { count: 1, id: "create:crushing_wheel" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			id: "151CF5FB826B866A"
+			rewards: [{
+				id: "3CBAF6AA0ED63649"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "368A6F46196172FD"
+				item: { count: 1, id: "create:encased_fan" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			id: "127007DC915BBB12"
+			rewards: [{
+				id: "0B22417CF4180E9D"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "298CA7506EACF325"
+				item: { count: 1, id: "create:mechanical_drill" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 2.5d
+		}
+		{
+			id: "0B9A211B99A086C5"
+			optional: true
+			rewards: [{
+				id: "521A2DBCBE45EC4F"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "297F7A09AE41FB14"
+				item: { count: 1, id: "create:mechanical_saw" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["151CF5FB826B866A"]
+			id: "6E8F3E07CE1FAA1B"
+			rewards: [{
+				id: "0785718AA35F1856"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "4358DB3A08253207"
+				item: { count: 1, id: "create:depot" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6E8F3E07CE1FAA1B"]
+			id: "6CE28C7AA7D3941B"
+			rewards: [{
+				id: "2177561A771BAD9C"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "43B486B7CCC3FFC6"
+				item: { count: 1, id: "create:belt_connector" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["6E8F3E07CE1FAA1B"]
+			id: "0C652C75B7DDE1E4"
+			rewards: [{
+				id: "17844A8EEB257F69"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "56662DEDA98E1385"
+				item: { count: 1, id: "create:chute" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["53D86D3344753DA7"]
+			id: "172F9B1FCC60B647"
+			optional: true
+			rewards: [{
+				id: "39501354A4BAB252"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "48E91DBA86951172"
+				item: { count: 1, id: "create:andesite_casing" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["724CA22E0FCD7929"]
+			id: "49879773410EA0CA"
+			rewards: [{
+				id: "50431344E45C427E"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "hexagon"
+			tasks: [{
+				id: "30F553CBAFB33B02"
+				item: { count: 1, id: "create:zinc_ingot" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["724CA22E0FCD7929"]
+			id: "4F911E12E64B6202"
+			rewards: [{
+				id: "00C1217B83D6EBF0"
+				type: "xp"
+				xp: 90
+			}]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [{
+				id: "7C850FF2283101E8"
+				item: { count: 1, id: "subterrous:wolfram_ingot" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 1.0d
+		}
+	]
+}

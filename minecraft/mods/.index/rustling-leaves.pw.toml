@@ -1,0 +1,22 @@
+filename = 'rustling_leaves-neoforge-1.21.1-2.9.3.jar'
+name = 'Rustling Leaves'
+side = 'both'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '2.9.3-neoforge'
+
+[download]
+hash = '62ccf81f293d360d8e3e10eff819d001c07ffd86be86815b1e456865b7af79fb22bb9305361f9125b7b11d899a1cff9233d089b437b30940e56a4f2669859f19'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/Iawrz1d2/versions/na1uZwnr/rustling_leaves-neoforge-1.21.1-2.9.3.jar'
+
+[update.modrinth]
+mod-id = 'Iawrz1d2'
+version = 'na1uZwnr'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'e0bNACJD'
+type = 'OPTIONAL'

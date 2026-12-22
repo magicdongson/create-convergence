@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    " P ",
+    " CP",
+    "N  "
+  ],
+  "key": {
+    "C": {
+      "item": "irons_spellbooks:magic_cloth"
+    },
+    "N": {
+      "tag": "c:ingots/netherite"
+    },
+    "P": {
+      "tag": "c:ingots/pyrium"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "irons_spellbooks:pyrium_staff"
+  },
+  "show_notification": false
+}

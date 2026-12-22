@@ -1,0 +1,15 @@
+{
+  "id": "resistance",
+  "customValues": {
+    "damage_resistance": {
+      "values": [
+        3.5,
+        7.5,
+        10.0,
+        15.0,
+        17.5,
+        22.5
+      ]
+    }
+  }
+}

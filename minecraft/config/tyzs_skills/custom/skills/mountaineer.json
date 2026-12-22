@@ -1,0 +1,17 @@
+{
+  "id": "mountaineer",
+  "modifiers": [
+    {
+      "attribute": "tyzs_skills:climb_speed",
+      "values": [
+        12.5,
+        25.0,
+        37.5,
+        50.0,
+        62.5,
+        75.0,
+        87.5
+      ]
+    }
+  ]
+}

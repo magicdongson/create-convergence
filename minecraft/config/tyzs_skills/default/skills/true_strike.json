@@ -1,0 +1,27 @@
+{
+  "active": true,
+  "id": "true_strike",
+  "type": "IMMUTABLE",
+  "category": "combat",
+  "icon": "tyzs_skills:textures/gui/skills/true_strike.png",
+  "displayName": "skill.tyzs_skills.true_strike.displayName",
+  "description": "skill.tyzs_skills.true_strike.description",
+  "config": {
+    "entity_blacklist": []
+  },
+  "prices": [
+    10,
+    18,
+    32
+  ],
+  "customValues": {
+    "success_probability": {
+      "values": [
+        3.0,
+        6.0,
+        9.0
+      ],
+      "unit": "skill.tyzs_skills.unit.percentage"
+    }
+  }
+}

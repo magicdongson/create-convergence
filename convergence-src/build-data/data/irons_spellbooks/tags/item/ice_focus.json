@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "cataclysm:pointed_icicle",
+      "required": false
+    }
+  ]
+}

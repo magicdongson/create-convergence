@@ -1,0 +1,24 @@
+{
+  "active": true,
+  "id": "overload",
+  "type": "GENERIC",
+  "category": "abilities",
+  "icon": "tyzs_skills:textures/gui/skills/overload.png",
+  "displayName": "skill.tyzs_skills.overload.displayName",
+  "description": "skill.tyzs_skills.overload.description",
+  "prices": [
+    8,
+    17
+  ],
+  "modifiers": [
+    {
+      "attribute": "tyzs_skills:extra_spell_slots",
+      "operation": "ADD_VALUE",
+      "values": [
+        1.0,
+        2.0
+      ],
+      "unit": "skill.tyzs_skills.unit.spell_slot"
+    }
+  ]
+}

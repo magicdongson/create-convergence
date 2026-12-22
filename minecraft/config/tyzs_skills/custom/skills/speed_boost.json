@@ -1,0 +1,15 @@
+{
+  "id": "speed_boost",
+  "modifiers": [
+    {
+      "attribute": "minecraft:generic.movement_speed",
+      "values": [
+        7.5,
+        15.0,
+        22.5,
+        30.0,
+        37.5
+      ]
+    }
+  ]
+}

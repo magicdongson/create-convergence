@@ -1,0 +1,23 @@
+"""Subterrous wolfram becomes Create's precision metal (the Brass Age gate)."""
+REQUIRES = ["create", "subterrous"]
+
+
+def build(g):
+    r = g.res
+    g.write("convergence:crushing/raw_wolfram", {"type": "create:crushing", "processing_time": 300,
+        "ingredients": [g.I("subterrous:raw_wolfram")],
+        "results": [r("subterrous:wolfram_nugget", 12), r("subterrous:wolfram_nugget", 6, 0.5), r("create:experience_nugget", 1, 0.75)]})
+    g.write("convergence:crushing/wolfram_ore", {"type": "create:crushing", "processing_time": 350,
+        "ingredients": [g.I("subterrous:wolfram_ore")],
+        "results": [r("subterrous:raw_wolfram"), r("subterrous:raw_wolfram", 1, 0.75), r("create:experience_nugget", 1, 0.75), r("minecraft:cobblestone", 1, 0.125)]})
+    g.write("convergence:crushing/deepslate_wolfram_ore", {"type": "create:crushing", "processing_time": 450,
+        "ingredients": [g.I("subterrous:deepslate_wolfram_ore")],
+        "results": [r("subterrous:raw_wolfram", 2), r("subterrous:raw_wolfram", 1, 0.25), r("create:experience_nugget", 1, 0.75), r("minecraft:cobbled_deepslate", 1, 0.125)]})
+    if g.has("createaddition"):
+        g.write("convergence:rolling/wolfram_rod", {"type": "createaddition:rolling",
+            "ingredients": [g.I("subterrous:wolfram_ingot")], "results": [r("subterrous:wolfram_rod", 2)]})
+    p = g.orig("create:sequenced_assembly/precision_mechanism")
+    step = p["sequence"][2]
+    assert step["ingredients"][1] == {"tag": "c:nuggets/iron"}, step
+    step["ingredients"][1] = g.I("subterrous:wolfram_nugget")
+    g.write("create:sequenced_assembly/precision_mechanism", p)

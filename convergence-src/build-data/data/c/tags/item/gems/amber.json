@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ec_ad:amber",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:amber",
+      "required": false
+    }
+  ]
+}

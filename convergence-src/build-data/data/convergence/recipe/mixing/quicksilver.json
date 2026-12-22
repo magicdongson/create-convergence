@@ -1,0 +1,33 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "thaumaturge:raw_cinnabar"
+    },
+    {
+      "item": "thaumaturge:raw_cinnabar"
+    }
+  ],
+  "results": [
+    {
+      "id": "thaumaturge:quicksilver",
+      "count": 2
+    },
+    {
+      "id": "thaumaturge:nugget_quicksilver",
+      "count": 3,
+      "chance": 0.5
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "VPV",
+    "PCP",
+    "VPV"
+  ],
+  "key": {
+    "V": {
+      "item": "create:item_vault"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "C": {
+      "item": "create:creative_blaze_cake"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create:creative_crate"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

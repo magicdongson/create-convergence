@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "GEG",
+    "SPS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:chiseled_sandstone"
+    },
+    "A": {
+      "tag": "c:gems/amber"
+    },
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "cataclysm:desert_eye"
+  },
+  "show_notification": true
+}

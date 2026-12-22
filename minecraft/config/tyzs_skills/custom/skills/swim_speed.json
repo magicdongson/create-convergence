@@ -1,0 +1,15 @@
+{
+  "id": "swim_speed",
+  "modifiers": [
+    {
+      "attribute": "neoforge:swim_speed",
+      "values": [
+        7.5,
+        15.0,
+        22.5,
+        30.0,
+        37.5
+      ]
+    }
+  ]
+}

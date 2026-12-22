@@ -1,0 +1,19 @@
+filename = 'naturaltemperature-1.2.6-NEOFORGE-MC-1.21.1.jar'
+name = 'Natural Temperature'
+side = 'server'
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '1.2.6'
+
+[download]
+hash = 'bce1d9a842576ed76e1303a2e852688e7358903a38d34e73c899492c2a0328b12c8903462f0e9507e471b81f04b1cc09de067900aa24765fa7809977245084c2'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/QZt2fevq/versions/rUGFoz5V/naturaltemperature-1.2.6-NEOFORGE-MC-1.21.1.jar'
+
+[update.modrinth]
+mod-id = 'QZt2fevq'
+version = 'rUGFoz5V'

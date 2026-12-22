@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "DTD",
+    " M "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:crafting_table"
+    },
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "T": {
+      "item": "brassterminal:storage_terminal"
+    },
+    "M": {
+      "item": "create:mechanical_crafter"
+    }
+  },
+  "result": {
+    "id": "brassterminal:crafting_terminal",
+    "count": 1
+  }
+}

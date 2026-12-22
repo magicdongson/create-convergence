@@ -1,0 +1,31 @@
+{
+  "active": true,
+  "id": "critical_hit",
+  "type": "IMMUTABLE",
+  "category": "combat",
+  "icon": "tyzs_skills:textures/gui/skills/critical_hit.png",
+  "displayName": "skill.tyzs_skills.critical_hit.displayName",
+  "description": "skill.tyzs_skills.critical_hit.description",
+  "config": {
+    "entity_blacklist": []
+  },
+  "prices": [
+    5,
+    6,
+    8,
+    10,
+    13
+  ],
+  "customValues": {
+    "success_probability": {
+      "values": [
+        5.0,
+        10.0,
+        15.0,
+        20.0,
+        25.0
+      ],
+      "unit": "skill.tyzs_skills.unit.percentage"
+    }
+  }
+}

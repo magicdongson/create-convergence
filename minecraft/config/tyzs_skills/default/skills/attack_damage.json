@@ -1,0 +1,26 @@
+{
+  "active": true,
+  "id": "attack_damage",
+  "type": "GENERIC",
+  "category": "abilities",
+  "icon": "tyzs_skills:textures/gui/skills/attack_damage.png",
+  "displayName": "skill.tyzs_skills.attack_damage.displayName",
+  "description": "skill.tyzs_skills.attack_damage.description",
+  "prices": [
+    7,
+    12,
+    20
+  ],
+  "modifiers": [
+    {
+      "attribute": "minecraft:generic.attack_damage",
+      "operation": "ADD_VALUE",
+      "values": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "unit": "skill.tyzs_skills.unit.damage"
+    }
+  ]
+}

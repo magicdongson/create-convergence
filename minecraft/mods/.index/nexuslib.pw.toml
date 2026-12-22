@@ -1,0 +1,19 @@
+filename = 'nexuslib-neoforge-1.21.1-1.2.3.jar'
+name = 'NexusLib'
+side = 'both'
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '1.2.3'
+
+[download]
+hash = '17870e244c8b3ef3218a77feebc598e9d3e6d6ee575f5964445e258b4bb794b1a132ed9ba0e226267cbcd6a812f017a08fb804cfdb48cf3743477725fcd47d9d'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/bgDhVmqz/versions/tkZxhDrY/nexuslib-neoforge-1.21.1-1.2.3.jar'
+
+[update.modrinth]
+mod-id = 'bgDhVmqz'
+version = 'tkZxhDrY'

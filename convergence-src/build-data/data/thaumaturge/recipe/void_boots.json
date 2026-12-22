@@ -1,0 +1,19 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "equipment",
+  "pattern": [
+    "I I",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/void_metal"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumaturge:void_boots"
+  },
+  "show_notification": false
+}

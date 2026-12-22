@@ -1,0 +1,19 @@
+filename = 'astemirlib_re-1.21.1-forge-1.5.1-SNAPSHOT.jar'
+name = 'Astemir Re Lib'
+side = ''
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = 'NeoForge-1.21.1-1.5.1-SNAPSHOT'
+
+[download]
+hash = '1f5b017b73c9b2e376357b0422236ba2e95c93d318bc672117dcb328c1378b444e0518fe084b672ba80164d1fb70522190aaa35bdd70c621ab6d19295d915ee6'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/xMZpvyiF/versions/7IuH40OY/astemirlib_re-1.21.1-forge-1.5.1-SNAPSHOT.jar'
+
+[update.modrinth]
+mod-id = 'xMZpvyiF'
+version = '7IuH40OY'

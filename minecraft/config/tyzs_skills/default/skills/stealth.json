@@ -1,0 +1,28 @@
+{
+  "active": true,
+  "id": "stealth",
+  "type": "IMMUTABLE",
+  "category": "combat",
+  "icon": "tyzs_skills:textures/gui/skills/stealth.png",
+  "displayName": "skill.tyzs_skills.stealth.displayName",
+  "description": "skill.tyzs_skills.stealth.description",
+  "prices": [
+    6,
+    7,
+    10,
+    13,
+    16
+  ],
+  "customValues": {
+    "range_reduction": {
+      "values": [
+        10.0,
+        20.0,
+        30.0,
+        40.0,
+        50.0
+      ],
+      "unit": "skill.tyzs_skills.unit.percentage"
+    }
+  }
+}

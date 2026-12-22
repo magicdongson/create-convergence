@@ -1,0 +1,23 @@
+filename = 'GPUBooster-1.3.2-1.21.1-neo.jar'
+name = 'GPUBooster'
+side = 'client'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21', '1.21.1' ]
+x-prismlauncher-release-type = 'Beta'
+x-prismlauncher-version-number = '1.3.2-1.21-1.21.1-neo'
+
+[download]
+hash = '7d6aa3e33431e52c96a928a72c7fac76f0abf17381181b38454b6a171a596c22883282f82f46c1a09e72027357436ea0bf90133a93be64072b9d13d1c41bff24'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/5CTSrY8X/versions/jJBnRYkf/GPUBooster-1.3.2-1.21.1-neo.jar'
+
+[update.modrinth]
+mod-id = '5CTSrY8X'
+version = 'jJBnRYkf'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'CYQ7VYrM'
+type = 'REQUIRED'
+version = 'Ljldqqcx'

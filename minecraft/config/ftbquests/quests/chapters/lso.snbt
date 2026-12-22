@@ -1,0 +1,445 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "lso"
+	group: "72D36FC47BA7FB60"
+	icon: {
+		id: "legendarysurvivaloverhaul:canteen"
+	}
+	id: "6B33F5DBF07D5208"
+	images: [{
+		height: 1.8d
+		id: "7A1ABCFC04B65E8D"
+		image: "convergence:textures/quests/bn_lso.png"
+		rotation: 0.0d
+		width: 9.6d
+		x: -1.8d
+		y: -9.03d
+	}]
+	order_index: 0
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["19626B2036B559BC"]
+			icon: {
+				id: "legendarysurvivaloverhaul:canteen"
+			}
+			id: "6F65DCEBE64D4BCB"
+			rewards: [{
+				id: "21C81D0FF0DC0681"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "4EC1903B3430A1F6"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6F65DCEBE64D4BCB"]
+			id: "471106DA07E96435"
+			rewards: [{
+				id: "58E23F72A7C5B97D"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "70936CCA529F53A6"
+				item: { components: { "ftbquests:missing_item": "legendarysurvivaloverhaul:canteen_empty" }, count: 1, id: "ftbquests:missing_item" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["471106DA07E96435"]
+			id: "6DFA91A022709224"
+			optional: true
+			rewards: [{
+				id: "69F3817411BD9C74"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "516F2E9C77CD9E10"
+				item: { components: { "ftbquests:missing_item": "legendarysurvivaloverhaul:large_canteen_empty" }, count: 1, id: "ftbquests:missing_item" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["471106DA07E96435"]
+			id: "53B6CC501F0F1A30"
+			rewards: [{
+				id: "2E8DFC2F9379CA03"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "78383629AE7203A7"
+				item: { count: 1, id: "legendarysurvivaloverhaul:water_purifier" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -3.5d
+		}
+		{
+			id: "3457802BFB35725E"
+			rewards: [{
+				id: "350EAF010D7922E9"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [{
+				id: "2931B69A68E9A21F"
+				item: { count: 1, id: "legendarysurvivaloverhaul:purified_water_bottle" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["3457802BFB35725E"]
+			id: "415A4D0185AD4247"
+			optional: true
+			rewards: [{
+				id: "75E5D6350CA2BAC4"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "154423436F96065D"
+				item: { count: 1, id: "legendarysurvivaloverhaul:apple_juice" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: -3.5d
+		}
+		{
+			dependencies: ["6F65DCEBE64D4BCB"]
+			id: "1AA3AFCD705170E5"
+			rewards: [{
+				id: "3EC230B8F124091C"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "31457E155E48F3B0"
+				item: { count: 1, id: "legendarysurvivaloverhaul:thermometer" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1AA3AFCD705170E5"]
+			id: "34995272F2F70852"
+			rewards: [{
+				id: "2CF06F3AE6EEBAF1"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "49B81570327645E0"
+				item: { count: 1, id: "legendarysurvivaloverhaul:snow_chestplate" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1AA3AFCD705170E5"]
+			id: "6354E0F482B6676A"
+			rewards: [{
+				id: "3F5AE0B34629F7F1"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "420BED4ED493E77D"
+				item: { count: 1, id: "legendarysurvivaloverhaul:desert_chestplate" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			id: "573A45A379CC504A"
+			rewards: [{
+				id: "5FA86D9503F98725"
+				type: "xp"
+				xp: 40
+			}]
+			size: 1.25d
+			tasks: [{
+				id: "3DAEEE168D1F45F7"
+				item: { count: 1, id: "legendarysurvivaloverhaul:sewing_table" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.7d
+		}
+		{
+			dependencies: ["573A45A379CC504A"]
+			id: "38DDF59170B8FD46"
+			rewards: [{
+				id: "6C53003C5D644B81"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "7EA4603DCB80A854"
+				item: { count: 1, id: "legendarysurvivaloverhaul:thermal_coat_1" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 0.7d
+		}
+		{
+			dependencies: ["1AA3AFCD705170E5"]
+			id: "0053EF6447B80DE2"
+			rewards: [{
+				id: "354E61B30494CC17"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "6FA2CA532CD69EF1"
+				item: { count: 1, id: "legendarysurvivaloverhaul:heater" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			id: "30F8C7C4A9A87BE2"
+			rewards: [{
+				id: "7AA129164BF2866A"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "00F7B26C1F711F76"
+				item: { count: 1, id: "legendarysurvivaloverhaul:cooler" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			id: "7070B6861F1C6C3D"
+			optional: true
+			rewards: [{
+				id: "6DC194E813A8A407"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "1CEF113A2EE3F85B"
+				item: { count: 1, id: "legendarysurvivaloverhaul:thermal_resistance_ring" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 0.7d
+		}
+		{
+			dependencies: ["573A45A379CC504A"]
+			id: "43D70EE793A1BA3E"
+			optional: true
+			rewards: [{
+				id: "02C58FC94B797499"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "7DFB5FE74444681F"
+				item: { count: 1, id: "legendarysurvivaloverhaul:warm_string" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 2.2d
+		}
+		{
+			dependencies: ["6F65DCEBE64D4BCB"]
+			id: "02BD5F794C0BD647"
+			rewards: [{
+				id: "192DAFBABA01A0B3"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "2F19916EB4215829"
+				item: { count: 1, id: "legendarysurvivaloverhaul:first_aid_supplies" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["02BD5F794C0BD647"]
+			id: "6A74849F6EFBB49E"
+			rewards: [{
+				id: "1F8AAF6583151A2E"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "49F253636DACBC21"
+				item: { count: 1, id: "legendarysurvivaloverhaul:bandage" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -4.0d
+		}
+		{
+			id: "0D11BE5C8300F054"
+			optional: true
+			rewards: [{
+				id: "67B99F6550936513"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "6E157334FAB87BB3"
+				item: { count: 1, id: "legendarysurvivaloverhaul:medkit" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -5.5d
+		}
+		{
+			dependencies: ["02BD5F794C0BD647"]
+			id: "1A20281BC4DE54DB"
+			rewards: [{
+				id: "257566A3577A4BAF"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "43C71C86114B37DD"
+				item: { count: 1, id: "legendarysurvivaloverhaul:healing_herbs" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["0D11BE5C8300F054"]
+			id: "351D1A2029983DE3"
+			rewards: [{
+				id: "2AFE134A6B331CA7"
+				type: "xp"
+				xp: 80
+			}]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [{
+				id: "45B0CACCB901B5AB"
+				item: { count: 1, id: "legendarysurvivaloverhaul:heart_container" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: -5.5d
+		}
+		{
+			id: "2DA585786AF5F347"
+			optional: true
+			rewards: [{
+				id: "6FC38564A487AD6F"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "3C1300B3FD871CBD"
+				item: { count: 1, id: "legendarysurvivaloverhaul:sun_fern_seeds" }
+				type: "item"
+			}]
+			x: -4.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["6F65DCEBE64D4BCB"]
+			id: "2C6DFF84CFCC572C"
+			rewards: [{
+				id: "3204319E275FBCDB"
+				type: "xp"
+				xp: 30
+			}]
+			size: 1.25d
+			tasks: [{
+				id: "705B1DEF3042813D"
+				item: { count: 1, id: "sereneseasons:calendar" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2C6DFF84CFCC572C"]
+			id: "5F25B9E11714974D"
+			optional: true
+			rewards: [{
+				id: "23E4B36753D6BD63"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "1DAF440B1CC7297B"
+				item: { count: 1, id: "sereneseasons:season_sensor" }
+				type: "item"
+			}]
+			x: -4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2C6DFF84CFCC572C"]
+			id: "752CFFF7EA27B134"
+			optional: true
+			rewards: [{
+				id: "485B995659E00CC4"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "059DDAA8A98B646F"
+				item: { count: 1, id: "legendarysurvivaloverhaul:seasonal_calendar" }
+				type: "item"
+			}]
+			x: -4.0d
+			y: 1.5d
+		}
+		{
+			id: "11D5FDDFD47BCFA3"
+			optional: true
+			rewards: [{
+				id: "4E07AB94E9BC3896"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "0A427C8A9983C7A9"
+				item: { count: 1, id: "legendarysurvivaloverhaul:nether_chalice" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: -1.5d
+		}
+	]
+}

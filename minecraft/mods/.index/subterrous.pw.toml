@@ -1,0 +1,27 @@
+filename = 'subterrous-neoforge-1.21.1-1.0.0.jar'
+name = 'Subterrous'
+side = 'both'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '1.0.0'
+
+[download]
+hash = '2b76be185e6ba038faa0a701e2c68afb876b8e86591715ed899d412ba63a21cf9f92ce71c10f63c6dfc6af428456b918345a18b952fe6ed74442c61a253a1693'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/ljHsmMQM/versions/oKPVDKmh/subterrous-neoforge-1.21.1-1.0.0.jar'
+
+[update.modrinth]
+mod-id = 'ljHsmMQM'
+version = 'oKPVDKmh'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'XaDC71GB'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'bgDhVmqz'
+type = 'REQUIRED'
+version = 'tkZxhDrY'

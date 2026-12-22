@@ -1,0 +1,38 @@
+{
+  "active": true,
+  "id": "rage",
+  "type": "IMMUTABLE",
+  "category": "combat",
+  "icon": "tyzs_skills:textures/gui/skills/rage.png",
+  "displayName": "skill.tyzs_skills.rage.displayName",
+  "description": "skill.tyzs_skills.rage.description",
+  "prices": [
+    4,
+    5,
+    7,
+    10,
+    13
+  ],
+  "customValues": {
+    "damage_buff": {
+      "values": [
+        10.0,
+        20.0,
+        30.0,
+        40.0,
+        50.0
+      ],
+      "unit": "skill.tyzs_skills.unit.percentage_damage"
+    },
+    "health_threshold": {
+      "values": [
+        10.0,
+        10.0,
+        20.0,
+        20.0,
+        30.0
+      ],
+      "unit": "skill.tyzs_skills.unit.percentage"
+    }
+  }
+}

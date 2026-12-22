@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": {
+      "item": "irons_spellbooks:upgrade_orb"
+    },
+    "R": {
+      "item": "irons_spellbooks:cooldown_rune"
+    },
+    "T": {
+      "item": "cataclysm:sandstorm_in_a_bottle"
+    }
+  },
+  "pattern": [
+    "RTR",
+    "ROR",
+    "RRR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_spellbooks:cooldown_upgrade_orb"
+  }
+}

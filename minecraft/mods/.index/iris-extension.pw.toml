@@ -1,0 +1,34 @@
+filename = 'IrisExtension-fabric-1.0.2-mc1.21.1.jar'
+name = 'Iris Extension'
+side = 'both'
+x-prismlauncher-loaders = [ 'neoforge', 'fabric' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '1.0.2+1.21.1-fabric-neoforge'
+
+[download]
+hash = '12771bb47b081ae0e8ccb988422c59331a2ea88a806bf23f69405c80855477d9ba64c64dccba8619311fa3001dc952d2f4745f217950fd705348411d71120a6e'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/ReJLtXi4/versions/SvQyLW8H/IrisExtension-fabric-1.0.2-mc1.21.1.jar'
+
+[update.modrinth]
+mod-id = 'ReJLtXi4'
+version = 'SvQyLW8H'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'P7dR8mSH'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'Aqlf1Shp'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'YL57xq9U'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'u58R1TMW'
+type = 'REQUIRED'

@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="brassterminal"
+version="1.0.0"
+displayName="Brass Terminal"
+authors="Generated for this instance"
+description='''A Create-styled storage network: Storage Links connect Item Vaults, chests and barrels to a Storage Terminal or Crafting Terminal with search, sorting and a network-refilling crafting grid.'''
+
+[[dependencies.brassterminal]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.brassterminal]]
+modId="create"
+type="required"
+versionRange="[6.0,)"
+ordering="AFTER"
+side="BOTH"

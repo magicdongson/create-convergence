@@ -1,0 +1,30 @@
+{
+  "active": true,
+  "id": "swim_speed",
+  "type": "GENERIC",
+  "category": "abilities",
+  "icon": "tyzs_skills:textures/gui/skills/swim_speed.png",
+  "displayName": "skill.tyzs_skills.swim_speed.displayName",
+  "description": "skill.tyzs_skills.swim_speed.description",
+  "prices": [
+    3,
+    4,
+    6,
+    8,
+    10
+  ],
+  "modifiers": [
+    {
+      "attribute": "neoforge:swim_speed",
+      "operation": "ADD_MULTIPLIED_BASE",
+      "values": [
+        15.0,
+        30.0,
+        45.0,
+        60.0,
+        75.0
+      ],
+      "unit": "skill.tyzs_skills.unit.percentage"
+    }
+  ]
+}

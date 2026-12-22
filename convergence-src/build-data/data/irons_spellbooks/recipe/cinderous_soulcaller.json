@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "CNC",
+    "CEC",
+    "CNC"
+  ],
+  "key": {
+    "C": {
+      "item": "irons_spellbooks:cinder_essence"
+    },
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "N": {
+      "item": "minecraft:netherite_scrap"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "irons_spellbooks:cinderous_soulcaller"
+  },
+  "show_notification": false
+}

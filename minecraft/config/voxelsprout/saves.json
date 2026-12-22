@@ -1,0 +1,32 @@
+{
+  "New World": {
+    "last": "sp:New World",
+    "saves": {
+      "sp:New World": {
+        "id": "7634441a-b6ef-4a02-9ad8-dfb7d3ffe829",
+        "seed": -8733562184733414014,
+        "firstSeen": 1797761737
+      }
+    }
+  },
+  "New World (1)": {
+    "last": "sp:New World (1)",
+    "saves": {
+      "sp:New World (1)": {
+        "id": "4738a9b2-a07c-4d1b-912e-178d0171844e",
+        "seed": 1199633788593890119,
+        "firstSeen": 1797761805
+      }
+    }
+  },
+  "New World (2)": {
+    "last": "sp:New World (2)",
+    "saves": {
+      "sp:New World (2)": {
+        "id": "6f6b250e-dd0e-4b0a-9db9-c415cb3e444c",
+        "seed": 1367665003132085200,
+        "firstSeen": 1797910308
+      }
+    }
+  }
+}

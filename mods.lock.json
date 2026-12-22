@@ -1,0 +1,826 @@
+[
+ {
+  "file": "CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar",
+  "sha1": "55c1844b44b0e9aebffddee811429d1d06db2778",
+  "size": 1245678,
+  "url": "https://cdn.modrinth.com/data/OsZiaDHq/versions/Z1K0Wxbf/CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar",
+  "project": "OsZiaDHq",
+  "version": "2.13.59"
+ },
+ {
+  "file": "FarmersDelight-1.21.1-1.3.4.jar",
+  "sha1": "27675ddfcb8cc37e6ea1ab6c15051c7949d94657",
+  "size": 3160490,
+  "url": "https://cdn.modrinth.com/data/R2OftAxM/versions/XTVZDOol/FarmersDelight-1.21.1-1.3.4.jar",
+  "project": "R2OftAxM",
+  "version": "1.21.1-1.3.4"
+ },
+ {
+  "file": "FramedBlocks-10.6.3.jar",
+  "sha1": "4e3d28804fdc2c0be4d71d444f18b85d2c863b01",
+  "size": 4306766,
+  "url": "https://cdn.modrinth.com/data/wbgfS34j/versions/5g0Yxvfb/FramedBlocks-10.6.3.jar",
+  "project": "wbgfS34j",
+  "version": "10.6.3"
+ },
+ {
+  "file": "GPUBooster-1.3.2-1.21.1-neo.jar",
+  "sha1": "3d16b4cb582edeff01e1e94a60092a2042b7044d",
+  "size": 84231,
+  "url": "https://cdn.modrinth.com/data/5CTSrY8X/versions/jJBnRYkf/GPUBooster-1.3.2-1.21.1-neo.jar",
+  "project": "5CTSrY8X",
+  "version": "1.3.2-1.21-1.21.1-neo"
+ },
+ {
+  "file": "GlitchCore-neoforge-1.21.1-2.1.0.2.jar",
+  "sha1": "e3d4bb80a06f619be989ab529d0cd4e33e076943",
+  "size": 90717,
+  "url": "https://cdn.modrinth.com/data/s3dmwKy5/versions/S2TfWrZR/GlitchCore-neoforge-1.21.1-2.1.0.2.jar",
+  "project": "s3dmwKy5",
+  "version": "2.1.0.2"
+ },
+ {
+  "file": "InventoryParticles-5.1.0+1.21.1+neoforge.jar",
+  "sha1": "0818b043cdce56ec1af7f021fb279d1f91bdefea",
+  "size": 2424438,
+  "url": "https://cdn.modrinth.com/data/XYnKrsxH/versions/K05mnsBI/InventoryParticles-5.1.0%2B1.21.1%2Bneoforge.jar",
+  "project": "XYnKrsxH",
+  "version": "5.1.0+1.21.1+neoforge"
+ },
+ {
+  "file": "ItemPhysic_NEOFORGE_v1.8.17_mc1.21.1.jar",
+  "sha1": "1e79f5b43efa5a46f37dd8fc5f640b1df7916d49",
+  "size": 54627,
+  "url": "https://cdn.modrinth.com/data/aT8BzaOj/versions/rYw9JKpB/ItemPhysic_NEOFORGE_v1.8.17_mc1.21.1.jar",
+  "project": "aT8BzaOj",
+  "version": "1.8.17"
+ },
+ {
+  "file": "Jade-1.21.1-NeoForge-15.11.0.jar",
+  "sha1": "10a85359f85e38b8e6fcbff4717c5c2a7c9494bf",
+  "size": 738061,
+  "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/j3kLnyzH/Jade-1.21.1-NeoForge-15.11.0.jar",
+  "project": "nvQzSEkH",
+  "version": "15.11.0+neoforge"
+ },
+ {
+  "file": "L_Ender's Cataclysm 1.21.1-3.33.jar",
+  "sha1": "f0310277167c82fd16a5c2bab220b5c5c262f133",
+  "size": 73375667,
+  "url": "https://cdn.modrinth.com/data/46KJle7n/versions/PsPYpoCC/L_Ender%27s%20Cataclysm%201.21.1-3.33.jar",
+  "project": "46KJle7n",
+  "version": "3.33"
+ },
+ {
+  "file": "MossyLib-2.2.0+1.21.1+neoforge.jar",
+  "sha1": "8f7e18bb9b16fe10e276a63d3956817f0689b4d9",
+  "size": 230541,
+  "url": "https://cdn.modrinth.com/data/ffLDUGbm/versions/CzbKyvW0/MossyLib-2.2.0%2B1.21.1%2Bneoforge.jar",
+  "project": "ffLDUGbm",
+  "version": "2.2.0+1.21.1+neoforge"
+ },
+ {
+  "file": "MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+  "sha1": "6dae57f4f50f7808d2ed9a18f6cd1c0d4640c6bc",
+  "size": 73938,
+  "url": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/9I21YYxf/MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+  "project": "aC3cM3Vq",
+  "version": "1.21-2.26.1-neoforge"
+ },
+ {
+  "file": "MyNethersDelight-1.21.1-1.10.4.1.jar",
+  "sha1": "9c54439d65e77c7b4b711831138f81f3a849ff35",
+  "size": 905059,
+  "url": "https://cdn.modrinth.com/data/O53VhQoZ/versions/SGFJBL5q/MyNethersDelight-1.21.1-1.10.4.1.jar",
+  "project": "O53VhQoZ",
+  "version": "1.10.4.1"
+ },
+ {
+  "file": "NeoForge-Version-Serene Seasons Plus-1.21.1-5.2.4.1.jar",
+  "sha1": "2cd61738024e66de8efb5cebe1382e74014b863b",
+  "size": 433547,
+  "url": "https://cdn.modrinth.com/data/4Al4H3t9/versions/UbZsqCLP/NeoForge-Version-Serene%20Seasons%20Plus-1.21.1-5.2.4.1.jar",
+  "project": "4Al4H3t9",
+  "version": "NeoForge-1.21.1-5.2.4.1"
+ },
+ {
+  "file": "ParticleEffects-2.0.1+1.21.1+neoforge.jar",
+  "sha1": "b445dfe405ed539557413a4027ad9434cbd0c8b7",
+  "size": 336889,
+  "url": "https://cdn.modrinth.com/data/PLAGcSFJ/versions/d4gnhlYh/ParticleEffects-2.0.1%2B1.21.1%2Bneoforge.jar",
+  "project": "PLAGcSFJ",
+  "version": "2.0.1+1.21.1+neoforge"
+ },
+ {
+  "file": "SereneSeasons-neoforge-1.21.1-10.1.0.9.jar",
+  "sha1": "6b98eb4e64344bb8aba424187ed08bf04e59dccf",
+  "size": 163020,
+  "url": "https://cdn.modrinth.com/data/e0bNACJD/versions/pHEgQQUE/SereneSeasons-neoforge-1.21.1-10.1.0.9.jar",
+  "project": "e0bNACJD",
+  "version": "10.1.0.9"
+ },
+ {
+  "file": "StreamsReflowing-1.21.1-neoforge-2.17.5.jar",
+  "sha1": "2f378b6569ce216126eec41dde35b4eaa8122e52",
+  "size": 3540813,
+  "url": "https://cdn.modrinth.com/data/oLS8HdJ1/versions/9Phpmmh2/StreamsReflowing-1.21.1-neoforge-2.17.5.jar",
+  "project": "oLS8HdJ1",
+  "version": "2.17.5"
+ },
+ {
+  "file": "SubtleEffects-neoforge-1.21.1-1.15.3.jar",
+  "sha1": "886b352836f2453ed73e6b7b3142fdf34a6cdd72",
+  "size": 3477966,
+  "url": "https://cdn.modrinth.com/data/4q8UOK1d/versions/1Cj3QYAu/SubtleEffects-neoforge-1.21.1-1.15.3.jar",
+  "project": "4q8UOK1d",
+  "version": "1.15.3"
+ },
+ {
+  "file": "Toadlib-1.3.2-1.21-1.21.1.jar",
+  "sha1": "6fae32263601a99da3e60e2a04dec70bc7c37d6a",
+  "size": 472577,
+  "url": "https://cdn.modrinth.com/data/CYQ7VYrM/versions/Ljldqqcx/Toadlib-1.3.2-1.21-1.21.1.jar",
+  "project": "CYQ7VYrM",
+  "version": "1.3.2-1.21-1.21.1-neo"
+ },
+ {
+  "file": "TravelersTitles-1.21.1-NeoForge-5.1.3.jar",
+  "sha1": "166cba4d367c6dd103d1d5dcab7a31174bec799e",
+  "size": 235345,
+  "url": "https://cdn.modrinth.com/data/JtifUr64/versions/2y01mBUy/TravelersTitles-1.21.1-NeoForge-5.1.3.jar",
+  "project": "JtifUr64",
+  "version": "1.21.1-NeoForge-5.1.3"
+ },
+ {
+  "file": "TreeChop-1.21.1-neoforge-0.19.3.jar",
+  "sha1": "7bf7c1bde0f574e3fb9077115a2d4f59e534486c",
+  "size": 517750,
+  "url": "https://cdn.modrinth.com/data/gHoB7SHO/versions/iLXWmfax/TreeChop-1.21.1-neoforge-0.19.3.jar",
+  "project": "gHoB7SHO",
+  "version": "0.19.3"
+ },
+ {
+  "file": "Tyz's skills 7.0.1 - 1.21.1.jar",
+  "sha1": "f6b7ad426ec8f8462ddd220046c297dec02b96ba",
+  "size": 880879,
+  "url": "https://cdn.modrinth.com/data/4rKNK5O2/versions/j08xyzaG/Tyz%27s%20skills%207.0.1%20-%201.21.1.jar",
+  "project": "4rKNK5O2",
+  "version": "7.0.1"
+ },
+ {
+  "file": "Voxy World Gen V2-neoforge-1.21.1-2.4.2.jar",
+  "sha1": "1e9483ed7b46e1f997637a4f064f38a15680c8b7",
+  "size": 247336,
+  "url": "https://cdn.modrinth.com/data/xT0lnNE9/versions/PzNUZlWw/Voxy%20World%20Gen%20V2-neoforge-1.21.1-2.4.2.jar",
+  "project": "xT0lnNE9",
+  "version": "2.4.2"
+ },
+ {
+  "file": "YungsApi-1.21.1-NeoForge-5.1.9.jar",
+  "sha1": "2c4b740c8ad27bbcb2a21b85b64f011b809aed91",
+  "size": 413763,
+  "url": "https://cdn.modrinth.com/data/Ua7DFN59/versions/2prKITKh/YungsApi-1.21.1-NeoForge-5.1.9.jar",
+  "project": "Ua7DFN59",
+  "version": "1.21.1-NeoForge-5.1.9"
+ },
+ {
+  "file": "aces_spell_utils-1.2.7.5-1.21.1.jar",
+  "sha1": "1890b948a0e4456b8d4df6c501170be03130759a",
+  "size": 401499,
+  "url": "https://cdn.modrinth.com/data/7Jy4rK9m/versions/TqHb6wO4/aces_spell_utils-1.2.7.5-1.21.1.jar",
+  "project": "7Jy4rK9m",
+  "version": "1.2.7.5-1.21.1"
+ },
+ {
+  "file": "ancient_remnants-1.5.2+1.21.1-neoforge.jar",
+  "sha1": "febbd4abcd8dc099f105802f6edb5bbaef0e79d6",
+  "size": 9637271,
+  "url": "https://cdn.modrinth.com/data/qYtXvlBc/versions/R7lHZHzN/ancient_remnants-1.5.2%2B1.21.1-neoforge.jar",
+  "project": "qYtXvlBc",
+  "version": "1.5.2"
+ },
+ {
+  "file": "architectury-13.0.12-neoforge.jar",
+  "sha1": "646dace27624ac08ad8d229fe15f6601a8b7fbb2",
+  "size": 584731,
+  "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar",
+  "project": "lhGA9TYQ",
+  "version": "13.0.12+neoforge"
+ },
+ {
+  "file": "ars_creo-1.21.1-5.4.0.jar",
+  "sha1": "22a6afd4fbe76354acc9c1ba076c89a94d120d94",
+  "size": 95973,
+  "url": "https://cdn.modrinth.com/data/fZ324GMc/versions/LqOllHms/ars_creo-1.21.1-5.4.0.jar",
+  "project": "fZ324GMc",
+  "version": "5.4.0"
+ },
+ {
+  "file": "ars_nouveau-1.21.1-5.14.0.jar",
+  "sha1": "34172009aa3bdef9449e863c4223fdbe947a891d",
+  "size": 19964709,
+  "url": "https://cdn.modrinth.com/data/TKB6INcv/versions/QdnXYimH/ars_nouveau-1.21.1-5.14.0.jar",
+  "project": "TKB6INcv",
+  "version": "5.14.0"
+ },
+ {
+  "file": "asphodel_api-1.4.5+1.21.1-neoforge.jar",
+  "sha1": "099d4cc6630c69da11e18067c27892157ab55714",
+  "size": 442372,
+  "url": "https://cdn.modrinth.com/data/ZLBHdIxU/versions/KYLjBbZ2/asphodel_api-1.4.5%2B1.21.1-neoforge.jar",
+  "project": "ZLBHdIxU",
+  "version": "1.4.5+1.21.1-neoforge"
+ },
+ {
+  "file": "astemirlib_re-1.21.1-forge-1.5.1-SNAPSHOT.jar",
+  "sha1": "4deabd06aba13f80ead0415949c1423d4cff4498",
+  "size": 2003936,
+  "url": "https://cdn.modrinth.com/data/xMZpvyiF/versions/7IuH40OY/astemirlib_re-1.21.1-forge-1.5.1-SNAPSHOT.jar",
+  "project": "xMZpvyiF",
+  "version": "NeoForge-1.21.1-1.5.1-SNAPSHOT"
+ },
+ {
+  "file": "azurelib-neo-1.21.1-3.2.12.jar",
+  "sha1": "b3e275ce3194d06837aabb1b8082b29b9ab7950b",
+  "size": 1432687,
+  "url": "https://cdn.modrinth.com/data/7zlUOZvb/versions/TXjQNJzx/azurelib-neo-1.21.1-3.2.12.jar",
+  "project": "7zlUOZvb",
+  "version": "3.2.12"
+ },
+ {
+  "file": "backpacked-shells-1.0.1.jar",
+  "sha1": "b0f86dab13807ebff19ab081e8bf76c9945803bf",
+  "size": 19098,
+  "url": "https://cdn.modrinth.com/data/TKAMHvcV/versions/wqD0NoTo/backpacked-shells-1.0.1.jar",
+  "project": "TKAMHvcV",
+  "version": "1.0.1"
+ },
+ {
+  "file": "backpacked-world-of-color-3.0.3.jar",
+  "sha1": "4c96e24c452b28eb9f4cbe9e45f27b588d48cc08",
+  "size": 59054,
+  "url": "https://cdn.modrinth.com/data/A7BK3BVe/versions/GRuoSNmc/backpacked-world-of-color-3.0.3.jar",
+  "project": "A7BK3BVe",
+  "version": "3.0.3"
+ },
+ {
+  "file": "balm-neoforge-1.21.1-21.0.68.jar",
+  "sha1": "be8a1146d9d551edb115096c3045711360775fb0",
+  "size": 786009,
+  "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/b9HO7oBA/balm-neoforge-1.21.1-21.0.68.jar",
+  "project": "MBAkmtvl",
+  "version": "21.0.68+neoforge-1.21.1"
+ },
+ {
+  "file": "betterdays-1.21.1-3.3.6.3-NEOFORGE.jar",
+  "sha1": "0beeb796055f8abdebb9304fe26b655068a52a9c",
+  "size": 585998,
+  "url": "https://cdn.modrinth.com/data/tPLE214j/versions/Ho93yCC3/betterdays-1.21.1-3.3.6.3-NEOFORGE.jar",
+  "project": "tPLE214j",
+  "version": "1.21.1-3.3.6.3-NEOFORGE"
+ },
+ {
+  "file": "blurperfected-neoforge-5.3.2-rev.3+1.21.1.jar",
+  "sha1": "3403460ff79c2bc3244c266adaea4e920372b3f5",
+  "size": 161058,
+  "url": "https://cdn.modrinth.com/data/Dt7yoh6Y/versions/n07pqaR3/blurperfected-neoforge-5.3.2-rev.3%2B1.21.1.jar",
+  "project": "Dt7yoh6Y",
+  "version": "5.3.2-rev.3+1.21.1"
+ },
+ {
+  "file": "cloth-config-15.0.166-neoforge.jar",
+  "sha1": "f884a24fd4ff2f6ad94bc6524e5a03611f4eeb28",
+  "size": 1164704,
+  "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/hKRoaPL6/cloth-config-15.0.166-neoforge.jar",
+  "project": "9s6osm5g",
+  "version": "15.0.166+neoforge"
+ },
+ {
+  "file": "collective-1.21.1-9.5.jar",
+  "sha1": "186f7766e8fff22d244df471f46ec982c5a3e36e",
+  "size": 1800241,
+  "url": "https://cdn.modrinth.com/data/e0M1UDsY/versions/mxarh29p/collective-1.21.1-9.5.jar",
+  "project": "e0M1UDsY",
+  "version": "1.21.1-9.5-fabric+forge+neo"
+ },
+ {
+  "file": "combat_roll-neoforge-2.0.6+1.21.1.jar",
+  "sha1": "8b9676996e2b49520ac29d92e6068089c5f40baa",
+  "size": 193381,
+  "url": "https://cdn.modrinth.com/data/wGKYL7st/versions/FT7t1n1a/combat_roll-neoforge-2.0.6%2B1.21.1.jar",
+  "project": "wGKYL7st",
+  "version": "2.0.6+1.21.1-neoforge"
+ },
+ {
+  "file": "configurable-3.5.3+1.21.1-neoforge.jar",
+  "sha1": "694e68c671dacf418c8ed7ab543f62c80fdd0f95",
+  "size": 159048,
+  "url": "https://cdn.modrinth.com/data/lGffrQ3O/versions/lycKbfGw/configurable-3.5.3%2B1.21.1-neoforge.jar",
+  "project": "lGffrQ3O",
+  "version": "3.5.3"
+ },
+ {
+  "file": "connector-2.0.0-beta.17+1.21.1-full.jar",
+  "sha1": "15e652d3628b1bcb644b93576fcab154496f770a",
+  "size": 4573244,
+  "url": "https://cdn.modrinth.com/data/u58R1TMW/versions/IITF0PRC/connector-2.0.0-beta.17%2B1.21.1-full.jar",
+  "project": "u58R1TMW",
+  "version": "2.0.0-beta.17+1.21.1"
+ },
+ {
+  "file": "continuity-3.0.0+1.21.neoforge.jar",
+  "sha1": "0aecd2d043ac25299254623fafdd9129ab2ba9c2",
+  "size": 1014626,
+  "url": "https://cdn.modrinth.com/data/1IjD5062/versions/eXGUs5sy/continuity-3.0.0%2B1.21.neoforge.jar",
+  "project": "1IjD5062",
+  "version": "3.0.0+1.21.neoforge"
+ },
+ {
+  "file": "create-1.21.1-6.0.10.jar",
+  "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+  "size": 19123767,
+  "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+  "project": "LNytGWDc",
+  "version": "6.0.10+mc1.21.1"
+ },
+ {
+  "file": "create-aeronautics-bundled-1.21.1-1.3.3.jar",
+  "sha1": "fc2757dad6ac888fc7624865d8ad2d2e02fad8f3",
+  "size": 33133981,
+  "url": "https://cdn.modrinth.com/data/oWaK0Q19/versions/demX2roU/create-aeronautics-bundled-1.21.1-1.3.3.jar",
+  "project": "oWaK0Q19",
+  "version": "1.3.3+mc1.21.1"
+ },
+ {
+  "file": "create_atmospherics-2.1.0.jar",
+  "sha1": "416209b01586a2d228db539287988395d096c43f",
+  "size": 14681956,
+  "url": "https://cdn.modrinth.com/data/vh6aSn2S/versions/Nj0cQOVx/create_atmospherics-2.1.0.jar",
+  "project": "vh6aSn2S",
+  "version": "2.1.0"
+ },
+ {
+  "file": "create_connected-1.3.4-mc1.21.1.jar",
+  "sha1": "62d5040bc2411dda50b09187d721388255b285a1",
+  "size": 6806594,
+  "url": "https://cdn.modrinth.com/data/Vg5TIO6d/versions/nu0SRAzo/create_connected-1.3.4-mc1.21.1.jar",
+  "project": "Vg5TIO6d",
+  "version": "1.3.4-mc1.21.1"
+ },
+ {
+  "file": "create_wizardry-1.21.1-0.5.1-pre1.jar",
+  "sha1": "5aa96dd49136ea855ccdf441b606cc26fd88b927",
+  "size": 653145,
+  "url": "https://cdn.modrinth.com/data/OeGdeWEj/versions/K1xkNKKf/create_wizardry-1.21.1-0.5.1-pre1.jar",
+  "project": "OeGdeWEj",
+  "version": "1.21.1-0.5.1-pre1"
+ },
+ {
+  "file": "createaddition-1.7.2.jar",
+  "sha1": "8e7158d3144b1ee97e58092fe006675b0e09f6d8",
+  "size": 1772844,
+  "url": "https://cdn.modrinth.com/data/kU1G12Nn/versions/hsjVajlP/createaddition-1.7.2.jar",
+  "project": "kU1G12Nn",
+  "version": "neoforge-1.21.1-1.7.2"
+ },
+ {
+  "file": "curios-neoforge-9.6.1+1.21.1.jar",
+  "sha1": "0655348ff267e114dff016332ea7ed4527b43284",
+  "size": 411934,
+  "url": "https://cdn.modrinth.com/data/vvuO3ImH/versions/8lywiRts/curios-neoforge-9.6.1%2B1.21.1.jar",
+  "project": "vvuO3ImH",
+  "version": "9.6.1+1.21.1"
+ },
+ {
+  "file": "diorama-0.15.1+neoforge-1.21.1.jar",
+  "sha1": "352ed70ccfb521bc2d380b091c357a8a24949255",
+  "size": 2055310,
+  "url": "https://cdn.modrinth.com/data/kwpTgbCk/versions/SsfWJEVF/diorama-0.15.1%2Bneoforge-1.21.1.jar",
+  "project": "kwpTgbCk",
+  "version": "0.15.1+neoforge-1.21.1"
+ },
+ {
+  "file": "dioramaframed-neoforge-1.21.1-0.1.0.jar",
+  "sha1": "88a7a01e9aceceff7ba6734dabe7c09a4df96142",
+  "size": 120493,
+  "url": "https://cdn.modrinth.com/data/NSsApNCB/versions/MtT6sK6J/dioramaframed-neoforge-1.21.1-0.1.0.jar",
+  "project": "NSsApNCB",
+  "version": "0.1.0"
+ },
+ {
+  "file": "ec_ad-neoforge-1.21.1-1.0.10.jar",
+  "sha1": "c3eb74c1c72869f0dad4d0e7bb24cdeda4a4c628",
+  "size": 8760579,
+  "url": "https://cdn.modrinth.com/data/RQU6eQq9/versions/KRv9a1y2/ec_ad-neoforge-1.21.1-1.0.10.jar",
+  "project": "RQU6eQq9",
+  "version": "1.0.10"
+ },
+ {
+  "file": "enchantmentlevelcapindicator-1.21.1-2.0.jar",
+  "sha1": "9c7dfdeb33c4d031ba013249ff816e8648ebc681",
+  "size": 39677,
+  "url": "https://cdn.modrinth.com/data/82BWabBj/versions/m6uY5lhx/enchantmentlevelcapindicator-1.21.1-2.0.jar",
+  "project": "82BWabBj",
+  "version": "1.21.1-2.0-fabric+forge+neo"
+ },
+ {
+  "file": "ends_delight-2.6.1+neoforge.1.21.1.jar",
+  "sha1": "0613a535d82b7a3d51d0caf0e04b082cb4c062e9",
+  "size": 258124,
+  "url": "https://cdn.modrinth.com/data/yHN0njMr/versions/YTApg6Hl/ends_delight-2.6.1%2Bneoforge.1.21.1.jar",
+  "project": "yHN0njMr",
+  "version": "2.6.1+neoforge.1.21.1"
+ },
+ {
+  "file": "entity_model_features-3.3.17-1.21-neoforge.jar",
+  "sha1": "bbca9976182ba16331d49017c81d98465b229c41",
+  "size": 678933,
+  "url": "https://cdn.modrinth.com/data/4I1XuqiY/versions/u8G9bycc/entity_model_features-3.3.17-1.21-neoforge.jar",
+  "project": "4I1XuqiY",
+  "version": "3.3.17-neoforge-1.21"
+ },
+ {
+  "file": "entity_texture_features-7.2.11-1.21-neoforge.jar",
+  "sha1": "15d53d4f525d06661f62f1070c7b7d9d0b14b63c",
+  "size": 837144,
+  "url": "https://cdn.modrinth.com/data/BVzZfTc1/versions/B3V6gc0V/entity_texture_features-7.2.11-1.21-neoforge.jar",
+  "project": "BVzZfTc1",
+  "version": "7.2.11-neoforge-1.21"
+ },
+ {
+  "file": "forgified-fabric-api-0.116.14+2.3.0+1.21.1.jar",
+  "sha1": "f03504497d29c72a4a7747515d7aa06bbc78c93d",
+  "size": 5592346,
+  "url": "https://cdn.modrinth.com/data/Aqlf1Shp/versions/dAxle9F7/forgified-fabric-api-0.116.14%2B2.3.0%2B1.21.1.jar",
+  "project": "Aqlf1Shp",
+  "version": "0.116.14+2.3.0+1.21.1"
+ },
+ {
+  "file": "fragmentum-5.6.0+1.21.1-neoforge.jar",
+  "sha1": "f45259ce47f103f353420f20d78b863e49cd0ffb",
+  "size": 8066262,
+  "url": "https://cdn.modrinth.com/data/49C5QgTK/versions/7eF6sqOL/fragmentum-5.6.0%2B1.21.1-neoforge.jar",
+  "project": "49C5QgTK",
+  "version": "5.6.0"
+ },
+ {
+  "file": "fzzy_config-0.7.7+fix1+1.21+neoforge.jar",
+  "sha1": "aa04a2ddbce2f50b21d667d2f3e589f9e043e472",
+  "size": 2392720,
+  "url": "https://cdn.modrinth.com/data/hYykXjDp/versions/jRuOkBAG/fzzy_config-0.7.7%2Bfix1%2B1.21%2Bneoforge.jar",
+  "project": "hYykXjDp",
+  "version": "0.7.7+fix1+1.21+neoforge"
+ },
+ {
+  "file": "gaboulibs-neoforge-1.9.jar",
+  "sha1": "aa39c5645c0479dbd7a485432e9694c78ad6082a",
+  "size": 31997,
+  "url": "https://cdn.modrinth.com/data/N8aGZtvj/versions/wnGOTFh4/gaboulibs-neoforge-1.9.jar",
+  "project": "N8aGZtvj",
+  "version": "NeoForge-1.9"
+ },
+ {
+  "file": "geckolib-neoforge-1.21.1-4.9.6.jar",
+  "sha1": "56a92ca535021e7ebcc55c51617500d708416ca0",
+  "size": 639024,
+  "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/k7D9pAsm/geckolib-neoforge-1.21.1-4.9.6.jar",
+  "project": "8BmcQJ2H",
+  "version": "4.9.6"
+ },
+ {
+  "file": "icys-better-horses-2.1.8-neo-1.21.1.jar",
+  "sha1": "5f99273b490a8e7f1626780819d72fcff5fef60e",
+  "size": 4090700,
+  "url": "https://cdn.modrinth.com/data/XlUm5I57/versions/hIDmOrOO/icys-better-horses-2.1.8-neo-1.21.1.jar",
+  "project": "XlUm5I57",
+  "version": "2.1.8"
+ },
+ {
+  "file": "immersiveoverlays-1.8.9+1.21.1-neoforge.jar",
+  "sha1": "e07fd59daf370d532741f76f609b47a87417156a",
+  "size": 600204,
+  "url": "https://cdn.modrinth.com/data/PKoLkD98/versions/RHNCVivh/immersiveoverlays-1.8.9%2B1.21.1-neoforge.jar",
+  "project": "PKoLkD98",
+  "version": "1.8.9+1.21.1-neoforge"
+ },
+ {
+  "file": "inventoryessentials-neoforge-1.21.1-21.1.20.jar",
+  "sha1": "7a3d6c52ae45491581a97bf09053cd0bd14d4a82",
+  "size": 201140,
+  "url": "https://cdn.modrinth.com/data/Boon8xwi/versions/B2gBjJSj/inventoryessentials-neoforge-1.21.1-21.1.20.jar",
+  "project": "Boon8xwi",
+  "version": "21.1.20+neoforge-1.21.1"
+ },
+ {
+  "file": "iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
+  "sha1": "1bd129cf7bce65d6b1c0543045f0620c98a0f885",
+  "size": 2540723,
+  "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/KduFYu4t/iris-neoforge-1.8.14-beta.1%2Bmc1.21.1.jar",
+  "project": "YL57xq9U",
+  "version": "1.8.14-beta.1+1.21.1-neoforge"
+ },
+ {
+  "file": "irons_artifice-1.21.1-1.2.0.jar",
+  "sha1": "0f287c29b59a08c5bcb43139b23dbd9087ce2f21",
+  "size": 1612273,
+  "url": "https://cdn.modrinth.com/data/yOy4oSzi/versions/ulTMIOdu/irons_artifice-1.21.1-1.2.0.jar",
+  "project": "yOy4oSzi",
+  "version": "1.21.1-1.2.0"
+ },
+ {
+  "file": "irons_lib-1.21.1-2.5.0.jar",
+  "sha1": "bff0d76b0b48ad39f55ffadd560e49f59fef644d",
+  "size": 515870,
+  "url": "https://cdn.modrinth.com/data/9nfaJPtX/versions/UhUo5Pkj/irons_lib-1.21.1-2.5.0.jar",
+  "project": "9nfaJPtX",
+  "version": "1.21.1-2.5.0"
+ },
+ {
+  "file": "irons_spellbooks-1.21.1-3.16.5.jar",
+  "sha1": "c64909cff66a7ed2ea5e932ca5e65d6cdcf6ad6c",
+  "size": 14079219,
+  "url": "https://cdn.modrinth.com/data/s4OWxYQQ/versions/ZRR0xe46/irons_spellbooks-1.21.1-3.16.5.jar",
+  "project": "s4OWxYQQ",
+  "version": "1.21.1-3.16.5"
+ },
+ {
+  "file": "jei-1.21.1-neoforge-19.76.1.484.jar",
+  "sha1": "fddcd847175d82282d6f406c9efa3ff1a95b71de",
+  "size": 7104181,
+  "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/Eynzc0hl/jei-1.21.1-neoforge-19.76.1.484.jar",
+  "project": "u6dRKJwZ",
+  "version": "19.76.1.484"
+ },
+ {
+  "file": "kleeslabs-neoforge-1.21.1-21.1.11.jar",
+  "sha1": "5ecf68d5989a7f8eb4551dbe4f821eadb08c5416",
+  "size": 310304,
+  "url": "https://cdn.modrinth.com/data/7uh75ruZ/versions/p2xTwdDd/kleeslabs-neoforge-1.21.1-21.1.11.jar",
+  "project": "7uh75ruZ",
+  "version": "21.1.11+neoforge-1.21.1"
+ },
+ {
+  "file": "kotlinforforge-5.13.0-all.jar",
+  "sha1": "b1d5563f4e3db9ec4a4a2b371560aa171d6de237",
+  "size": 7364729,
+  "url": "https://cdn.modrinth.com/data/ordsPcFz/versions/9ZlVvei8/kotlinforforge-5.13.0-all.jar",
+  "project": "ordsPcFz",
+  "version": "5.13.0"
+ },
+ {
+  "file": "legendarysurvivaloverhaul-1.21.1-2.4.7.2.jar",
+  "sha1": "4b81bd13ba47f378d43829565cd0418165a15e7f",
+  "size": 3916894,
+  "url": "https://cdn.modrinth.com/data/TQr3t8Sb/versions/AZzEduN3/legendarysurvivaloverhaul-1.21.1-2.4.7.2.jar",
+  "project": "TQr3t8Sb",
+  "version": "1.21.1-2.4.7.2"
+ },
+ {
+  "file": "lendersdelight-1.21.1-1.0.10d.jar",
+  "sha1": "594b0d94dad95f9f7d5e199024fab64c8b083166",
+  "size": 265656,
+  "url": "https://cdn.modrinth.com/data/a48R8AGk/versions/57Kh7lwK/lendersdelight-1.21.1-1.0.10d.jar",
+  "project": "a48R8AGk",
+  "version": "1.21.1-1.0.10d"
+ },
+ {
+  "file": "lionfishapi-3.1.jar",
+  "sha1": "353ca00ed118eb67cf11085abbbd699884722326",
+  "size": 91596,
+  "url": "https://cdn.modrinth.com/data/FoVacERa/versions/fTRMVgyZ/lionfishapi-3.1.jar",
+  "project": "FoVacERa",
+  "version": "3.1"
+ },
+ {
+  "file": "lithostitched-1.8.1-neoforge-21.1.jar",
+  "sha1": "88cdded5b617e19b4d2676948b5550699de23578",
+  "size": 1023751,
+  "url": "https://cdn.modrinth.com/data/XaDC71GB/versions/cZu4cHY3/lithostitched-1.8.1-neoforge-21.1.jar",
+  "project": "XaDC71GB",
+  "version": "1.8.1-neoforge-21.1"
+ },
+ {
+  "file": "luminous-loot-0.1.jar",
+  "sha1": "9af261f9e82df7f32d8159879f7bf8745069c326",
+  "size": 2669340,
+  "url": "https://cdn.modrinth.com/data/awpf4dXe/versions/wTuMKnJQ/luminous-loot-0.1.jar",
+  "project": "awpf4dXe",
+  "version": "0.1+mod"
+ },
+ {
+  "file": "mezz_config-1.21.1-neoforge-0.7.6-standalone.jar",
+  "sha1": "1253984011719f6b2f34836b68c0fd0bfbba96dd",
+  "size": 347841,
+  "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/SRjy4ICI/mezz_config-1.21.1-neoforge-0.7.6-standalone.jar",
+  "project": "7tEfOcA7",
+  "version": "0.7.6"
+ },
+ {
+  "file": "midnightlib-neoforge-1.10.1+1.21.1.jar",
+  "sha1": "eb26850cc237b58cc7ff8802673f5058b2f1c5f1",
+  "size": 65542,
+  "url": "https://cdn.modrinth.com/data/codAaoxh/versions/BnYxyl21/midnightlib-neoforge-1.10.1%2B1.21.1.jar",
+  "project": "codAaoxh",
+  "version": "1.10.1+1.21.1-neoforge"
+ },
+ {
+  "file": "modonomicon-1.21.1-neoforge-1.123.4.jar",
+  "sha1": "ec054e7d3db758b2e6e97d08a6e88868a39bf022",
+  "size": 2434121,
+  "url": "https://cdn.modrinth.com/data/692GClaE/versions/gzucPsJw/modonomicon-1.21.1-neoforge-1.123.4.jar",
+  "project": "692GClaE",
+  "version": "1.21.1-1.123.4"
+ },
+ {
+  "file": "moonlight-1.21.1-3.9.6-neoforge.jar",
+  "sha1": "4b60db30bca9e3d032146256ba7553834997ec32",
+  "size": 2394413,
+  "url": "https://cdn.modrinth.com/data/twkfQtEc/versions/RPo9xKin/moonlight-1.21.1-3.9.6-neoforge.jar",
+  "project": "twkfQtEc",
+  "version": "1.21.1-3.9.6"
+ },
+ {
+  "file": "natures_spirit-neoforge-1.21.1-2.4.3.jar",
+  "sha1": "d6f9193ca1889c682c24c8bc47611a9d134807cb",
+  "size": 18891395,
+  "url": "https://cdn.modrinth.com/data/WBvnqHfV/versions/s7iUNnAb/natures_spirit-neoforge-1.21.1-2.4.3.jar",
+  "project": "WBvnqHfV",
+  "version": "2.4.3"
+ },
+ {
+  "file": "neruina-3.3.5+1.21.1-neoforge.jar",
+  "sha1": "f8556c45619b21b95741f340b0eaea48f26b4a6b",
+  "size": 852856,
+  "url": "https://cdn.modrinth.com/data/1s5x833P/versions/zGwTcpmb/neruina-3.3.5%2B1.21.1-neoforge.jar",
+  "project": "1s5x833P",
+  "version": "3.3.5"
+ },
+ {
+  "file": "nexuslib-neoforge-1.21.1-1.2.3.jar",
+  "sha1": "fa6521f634b33cee86c3bf8ac47f8f81c5a42b5e",
+  "size": 182964,
+  "url": "https://cdn.modrinth.com/data/bgDhVmqz/versions/tkZxhDrY/nexuslib-neoforge-1.21.1-1.2.3.jar",
+  "project": "bgDhVmqz",
+  "version": "1.2.3"
+ },
+ {
+  "file": "obscure_tooltips-neoforge-1.21.1-4.2.5.jar",
+  "sha1": "35469a3b86c85e2e535b559280e3a140d1acdc74",
+  "size": 448989,
+  "url": "https://cdn.modrinth.com/data/5vetjDBY/versions/Yo2oNdw1/obscure_tooltips-neoforge-1.21.1-4.2.5.jar",
+  "project": "5vetjDBY",
+  "version": "4.2.5"
+ },
+ {
+  "file": "oceansdelight-neoforge-1.0.4-1.21.1.jar",
+  "sha1": "2246edd8fc1bbf60422f5099854c1de0b2a439c9",
+  "size": 117108,
+  "url": "https://cdn.modrinth.com/data/DGiq4ZSW/versions/ja5Qg1xw/oceansdelight-neoforge-1.0.4-1.21.1.jar",
+  "project": "DGiq4ZSW",
+  "version": "1.0.4"
+ },
+ {
+  "file": "packetfixer-3.3.1-1.20.5-1.21.X-merged.jar",
+  "sha1": "a8bb6e25807682e72c23bf4065f3cd5f6373ece3",
+  "size": 46623,
+  "url": "https://cdn.modrinth.com/data/c7m1mi73/versions/2C41Q8WX/packetfixer-3.3.1-1.20.5-1.21.X-merged.jar",
+  "project": "c7m1mi73",
+  "version": "3.3.1"
+ },
+ {
+  "file": "particular-1.21.1-NeoForge-1.6.3.jar",
+  "sha1": "969f211007ccf9474a3e148aefb6b1df4f178e8b",
+  "size": 408066,
+  "url": "https://cdn.modrinth.com/data/pYFUU6cq/versions/uxteaTuj/particular-1.21.1-NeoForge-1.6.3.jar",
+  "project": "pYFUU6cq",
+  "version": "1.6.3"
+ },
+ {
+  "file": "player-animation-lib-forge-2.0.4+1.21.1.jar",
+  "sha1": "05be8ddcc78532b9a5520c718edc6c971cd0057c",
+  "size": 203149,
+  "url": "https://cdn.modrinth.com/data/gedNE4y2/versions/HJZB6bmA/player-animation-lib-forge-2.0.4%2B1.21.1.jar",
+  "project": "gedNE4y2",
+  "version": "2.0.4+1.21.1-forge"
+ },
+ {
+  "file": "roxy-1.21.1-NeoForge-0.4.2.1.jar",
+  "sha1": "708a946046f3a95154166b87c4f08c576bf216fb",
+  "size": 2778857,
+  "url": "https://cdn.modrinth.com/data/Ap78bKTp/versions/JJlkgYxJ/roxy-1.21.1-NeoForge-0.4.2.1.jar",
+  "project": "Ap78bKTp",
+  "version": "0.4.2.1-neoforge+mc1.21.1"
+ },
+ {
+  "file": "rustling_leaves-neoforge-1.21.1-2.9.3.jar",
+  "sha1": "771305d3132edd16092be24ef004a3645ae1484b",
+  "size": 709225,
+  "url": "https://cdn.modrinth.com/data/Iawrz1d2/versions/na1uZwnr/rustling_leaves-neoforge-1.21.1-2.9.3.jar",
+  "project": "Iawrz1d2",
+  "version": "2.9.3-neoforge"
+ },
+ {
+  "file": "sable-neoforge-1.21.1-2.0.7.jar",
+  "sha1": "862dac46490b223a6fa1b3034a4689161a02a44c",
+  "size": 13035732,
+  "url": "https://cdn.modrinth.com/data/T9PomCSv/versions/vmXpTRHT/sable-neoforge-1.21.1-2.0.7.jar",
+  "project": "T9PomCSv",
+  "version": "2.0.7+mc1.21.1"
+ },
+ {
+  "file": "sliceanddice-4.3.4-neoforge.jar",
+  "sha1": "bfcb12d13465caf6743f200fbd755b72705011e4",
+  "size": 1356389,
+  "url": "https://cdn.modrinth.com/data/GmjmRQ0A/versions/D6mQaFRW/sliceanddice-4.3.4-neoforge.jar",
+  "project": "GmjmRQ0A",
+  "version": "4.3.4"
+ },
+ {
+  "file": "smarterfarmers-1.21-2.2.4-neoforge.jar",
+  "sha1": "49e58b648cfe1e5d6623b1b2c3ce5aca0b8c08df",
+  "size": 65924,
+  "url": "https://cdn.modrinth.com/data/Bh6ZOMvp/versions/odppGdXf/smarterfarmers-1.21-2.2.4-neoforge.jar",
+  "project": "Bh6ZOMvp",
+  "version": "1.21-2.2.4"
+ },
+ {
+  "file": "sodium-neoforge-0.8.15+mc1.21.1.jar",
+  "sha1": "68c5a80d9b4d9a11ff585862cc2ad4b5d44f1d2e",
+  "size": 1298426,
+  "url": "https://cdn.modrinth.com/data/AANobbMI/versions/npJ9iftz/sodium-neoforge-0.8.15%2Bmc1.21.1.jar",
+  "project": "AANobbMI",
+  "version": "mc1.21.1-0.8.15-neoforge"
+ },
+ {
+  "file": "sorted-neoforge-0.4.0+1.21.1.jar",
+  "sha1": "dcb6b7007c1a8625028d7e9ba4ece675102676f0",
+  "size": 6762581,
+  "url": "https://cdn.modrinth.com/data/vtsGVHan/versions/d1nxZTgD/sorted-neoforge-0.4.0%2B1.21.1.jar",
+  "project": "vtsGVHan",
+  "version": "0.4.0+1.21.1"
+ },
+ {
+  "file": "subterrous-neoforge-1.21.1-1.0.0.jar",
+  "sha1": "a9d3e05d5956d18edfe47642dd5fbfdc69171ec2",
+  "size": 74080637,
+  "url": "https://cdn.modrinth.com/data/ljHsmMQM/versions/oKPVDKmh/subterrous-neoforge-1.21.1-1.0.0.jar",
+  "project": "ljHsmMQM",
+  "version": "1.0.0"
+ },
+ {
+  "file": "tectonic-3.0.28-neoforge-21.1.jar",
+  "sha1": "db15156eec4320c2997c4dd4948119472de01224",
+  "size": 451757,
+  "url": "https://cdn.modrinth.com/data/lWDHr9jE/versions/n4iyW7aB/tectonic-3.0.28-neoforge-21.1.jar",
+  "project": "lWDHr9jE",
+  "version": "3.0.28-neoforge-21.1"
+ },
+ {
+  "file": "terrain_slabs-neoforge-3.1.2.jar",
+  "sha1": "e29950d38f3eef292ba22c7bfa86c6dae11395df",
+  "size": 371794,
+  "url": "https://cdn.modrinth.com/data/SJu6sklj/versions/1dYKrrP8/terrain_slabs-neoforge-3.1.2.jar",
+  "project": "SJu6sklj",
+  "version": "3.1.2"
+ },
+ {
+  "file": "theundeadrevamped-1.8f-1.21.1-neoforge.jar",
+  "sha1": "23d485f3de791cdae11c310aacf8016ae19ecb3a",
+  "size": 7473761,
+  "url": "https://cdn.modrinth.com/data/hhfNpvRV/versions/yr1z8iQU/THEUNDEADREVAMPED_1.8f_1.21.1%20neoforge.jar",
+  "project": "hhfNpvRV",
+  "version": "1.8f+1.21.1-neoforge"
+ },
+ {
+  "file": "voxy-0.2.16-beta+1.21.11.jar",
+  "sha1": "280a55279e0860d29146d908cd8a0246a12e2537",
+  "size": 12620254,
+  "url": "https://cdn.modrinth.com/data/fxxUqruK/versions/H3w2nVdU/voxy-0.2.16-beta%2B1.21.11.jar",
+  "project": "fxxUqruK",
+  "version": "0.2.16-beta"
+ },
+ {
+  "file": "wab-1.21.1-1.3.2.jar",
+  "sha1": "67feffa9d6b8a74c4cac1e3858653fcbf33f69c8",
+  "size": 9094536,
+  "url": "https://cdn.modrinth.com/data/nWC3kyL3/versions/PY7QH8HR/wab-1.21.1-1.3.2.jar",
+  "project": "nWC3kyL3",
+  "version": "1.3.2"
+ },
+ {
+  "file": "wetbackpacks.jar",
+  "sha1": "25fca11b890174d3fcaebe0b3a1cb84a2e1d76f4",
+  "size": 53418,
+  "url": "https://cdn.modrinth.com/data/lgqEhwGc/versions/BKMRfQ4P/wetbackpacks.jar",
+  "project": "lgqEhwGc",
+  "version": "1.0.3"
+ },
+ {
+  "file": "yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar",
+  "sha1": "fe270c9f6e0a8142cf316944087f5109cef08bbb",
+  "size": 1118651,
+  "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/7TVdVtxF/yet_another_config_lib_v3-3.8.2%2B1.21.1-neoforge.jar",
+  "project": "1eAoo2KR",
+  "version": "3.8.2+1.21.1-neoforge"
+ }
+]

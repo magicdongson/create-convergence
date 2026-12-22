@@ -1,0 +1,25 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "equipment",
+  "pattern": [
+    "#Z#",
+    "ZXZ",
+    "#Z#"
+  ],
+  "key": {
+    "#": {
+      "item": "cataclysm:black_steel_nugget"
+    },
+    "X": {
+      "item": "cataclysm:black_steel_ingot"
+    },
+    "Z": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "id": "cataclysm:black_steel_targe"
+  },
+  "show_notification": false
+}

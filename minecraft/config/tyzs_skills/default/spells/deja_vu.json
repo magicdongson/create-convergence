@@ -1,0 +1,42 @@
+{
+  "active": true,
+  "id": "deja_vu",
+  "price": 35,
+  "icon": "tyzs_skills:textures/gui/spells/deja_vu.png",
+  "displayName": "spell.tyzs_skills.deja_vu.displayName",
+  "description": "spell.tyzs_skills.deja_vu.description",
+  "properties": [
+    {
+      "key": "cooldown",
+      "prices": [
+        2,
+        4,
+        7
+      ],
+      "baseValue": 150.0,
+      "values": [
+        120.0,
+        100.0,
+        80.0
+      ],
+      "displayName": "property.tyzs_skills.global.cooldown.displayName",
+      "description": "property.tyzs_skills.global.cooldown.description",
+      "unit": "skill.tyzs_skills.unit.seconds"
+    },
+    {
+      "key": "teleportation_delay",
+      "prices": [
+        4,
+        11
+      ],
+      "baseValue": 5.0,
+      "values": [
+        10.0,
+        15.0
+      ],
+      "displayName": "property.tyzs_skills.global.teleportation_delay.displayName",
+      "description": "property.tyzs_skills.global.teleportation_delay.description",
+      "unit": "skill.tyzs_skills.unit.seconds"
+    }
+  ]
+}

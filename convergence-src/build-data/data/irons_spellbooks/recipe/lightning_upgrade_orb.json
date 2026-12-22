@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": {
+      "item": "irons_spellbooks:upgrade_orb"
+    },
+    "R": {
+      "item": "irons_spellbooks:lightning_rune"
+    },
+    "T": {
+      "item": "cataclysm:essence_of_the_storm"
+    }
+  },
+  "pattern": [
+    "RTR",
+    "ROR",
+    "RRR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_spellbooks:lightning_upgrade_orb"
+  }
+}

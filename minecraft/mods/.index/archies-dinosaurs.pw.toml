@@ -1,0 +1,23 @@
+filename = 'ec_ad-neoforge-1.21.1-1.0.10.jar'
+name = "Archie's Dinosaurs"
+side = 'both'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '1.0.10'
+
+[download]
+hash = 'f3be63f0b408cf699b27dd99a74c1175567cb7abf09bf43048d3519c4423601f61b13196028aa117a690cb4e865955f4aeed399acbd22d632e8a1021e5553412'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/RQU6eQq9/versions/KRv9a1y2/ec_ad-neoforge-1.21.1-1.0.10.jar'
+
+[update.modrinth]
+mod-id = 'RQU6eQq9'
+version = 'KRv9a1y2'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'xMZpvyiF'
+type = 'REQUIRED'
+version = '7IuH40OY'

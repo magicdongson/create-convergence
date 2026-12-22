@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "redstone",
+  "pattern": [
+    "DDW",
+    "RS ",
+    "DDW"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:cobbled_deepslate"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "subterrous:sparkgel"
+    },
+    "W": {
+      "item": "subterrous:wolfram_ingot"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "subterrous:redstone_bore"
+  },
+  "show_notification": false
+}

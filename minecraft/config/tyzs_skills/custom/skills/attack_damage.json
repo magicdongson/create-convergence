@@ -1,0 +1,13 @@
+{
+  "id": "attack_damage",
+  "modifiers": [
+    {
+      "attribute": "minecraft:generic.attack_damage",
+      "values": [
+        0.5,
+        1.0,
+        1.5
+      ]
+    }
+  ]
+}

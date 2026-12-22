@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ec_ad:chorus_fossil",
+      "required": false
+    },
+    {
+      "id": "cataclysm:void_shard",
+      "required": false
+    }
+  ]
+}

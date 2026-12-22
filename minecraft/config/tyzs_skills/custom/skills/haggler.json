@@ -1,0 +1,21 @@
+{
+  "id": "haggler",
+  "customValues": {
+    "villager_speed": {
+      "values": [
+        0.0,
+        2.5,
+        2.5,
+        5.0
+      ]
+    },
+    "block_radius": {
+      "values": [
+        5.0,
+        8.0,
+        10.0,
+        13.0
+      ]
+    }
+  }
+}

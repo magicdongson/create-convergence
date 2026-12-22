@@ -1,0 +1,34 @@
+filename = 'irons_spellbooks-1.21.1-3.16.5.jar'
+name = "Iron's Spells 'n Spellbooks"
+side = 'both'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '1.21.1-3.16.5'
+
+[download]
+hash = 'fc8eb198ee072765719ad520a45324ebc35df22b6323d689ae814a033953dd7ed378da713605fc698ac2962cead56f58f3bf5d0e1f0e86604c6fa429fdb7ffec'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/s4OWxYQQ/versions/ZRR0xe46/irons_spellbooks-1.21.1-3.16.5.jar'
+
+[update.modrinth]
+mod-id = 's4OWxYQQ'
+version = 'ZRR0xe46'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'vvuO3ImH'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'gedNE4y2'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = '9nfaJPtX'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = '8BmcQJ2H'
+type = 'REQUIRED'

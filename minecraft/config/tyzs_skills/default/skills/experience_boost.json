@@ -1,0 +1,28 @@
+{
+  "active": true,
+  "id": "experience_boost",
+  "type": "IMMUTABLE",
+  "category": "misc",
+  "icon": "tyzs_skills:textures/gui/skills/experience_boost.png",
+  "displayName": "skill.tyzs_skills.experience_boost.displayName",
+  "description": "skill.tyzs_skills.experience_boost.description",
+  "prices": [
+    8,
+    10,
+    14,
+    18,
+    23
+  ],
+  "customValues": {
+    "bonus_percentage": {
+      "values": [
+        20.0,
+        40.0,
+        60.0,
+        80.0,
+        100.0
+      ],
+      "unit": "skill.tyzs_skills.unit.percentage"
+    }
+  }
+}

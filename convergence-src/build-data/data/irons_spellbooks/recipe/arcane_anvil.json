@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    " D ",
+    "SVS"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_block"
+    },
+    "D": {
+      "item": "create:precision_mechanism"
+    },
+    "S": {
+      "item": "minecraft:polished_deepslate"
+    },
+    "V": {
+      "item": "minecraft:anvil"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "irons_spellbooks:arcane_anvil"
+  },
+  "show_notification": false
+}

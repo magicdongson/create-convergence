@@ -1,0 +1,36 @@
+{
+  "type": "create:crushing",
+  "processing_time": 350,
+  "ingredients": [
+    {
+      "item": "subterrous:wolfram_ore"
+    }
+  ],
+  "results": [
+    {
+      "id": "subterrous:raw_wolfram"
+    },
+    {
+      "id": "subterrous:raw_wolfram",
+      "chance": 0.75
+    },
+    {
+      "id": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "id": "minecraft:cobblestone",
+      "chance": 0.125
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "subterrous"
+    }
+  ]
+}

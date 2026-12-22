@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="flavorbuffs"
+version="1.0.0"
+displayName="Flavor Buffs"
+authors="Generated for this instance"
+description='''Foods grant fitting potion effects (fish: water breathing, chili: fire resistance...), works on modded foods by keywords and tags. config/flavorbuffs.json, /flavorbuffs reload.'''
+
+[[dependencies.flavorbuffs]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.flavorbuffs]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

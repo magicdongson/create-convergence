@@ -1,0 +1,19 @@
+filename = 'sorted-neoforge-0.4.0+1.21.1.jar'
+name = 'Sorted - Inventory & Chest Sorting, Quick Stack'
+side = 'client'
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '0.4.0+1.21.1'
+
+[download]
+hash = '930b32129843a33507ee9670b94500ea95792721e8f8ceed636e6ca9c0aa4dd2b5727ad4d48f446dfbe53441a958fa0f50faec5cf90147fc06adae9bfe32f400'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/vtsGVHan/versions/d1nxZTgD/sorted-neoforge-0.4.0%2B1.21.1.jar'
+
+[update.modrinth]
+mod-id = 'vtsGVHan'
+version = 'd1nxZTgD'

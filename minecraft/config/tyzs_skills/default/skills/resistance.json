@@ -1,0 +1,30 @@
+{
+  "active": true,
+  "id": "resistance",
+  "type": "IMMUTABLE",
+  "category": "combat",
+  "icon": "tyzs_skills:textures/gui/skills/resistance.png",
+  "displayName": "skill.tyzs_skills.resistance.displayName",
+  "description": "skill.tyzs_skills.resistance.description",
+  "prices": [
+    8,
+    10,
+    12,
+    16,
+    20,
+    24
+  ],
+  "customValues": {
+    "damage_resistance": {
+      "values": [
+        7.0,
+        15.0,
+        20.0,
+        30.0,
+        35.0,
+        45.0
+      ],
+      "unit": "skill.tyzs_skills.unit.percentage"
+    }
+  }
+}

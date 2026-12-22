@@ -1,0 +1,28 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "irons_spellbooks:upgrade_orb"
+    },
+    {
+      "item": "irons_spellbooks:protection_rune"
+    },
+    {
+      "item": "irons_spellbooks:protection_rune"
+    },
+    {
+      "item": "irons_spellbooks:protection_rune"
+    },
+    {
+      "item": "irons_spellbooks:protection_rune"
+    },
+    {
+      "item": "cataclysm:ancient_metal_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "irons_spellbooks:protection_upgrade_orb"
+    }
+  ]
+}

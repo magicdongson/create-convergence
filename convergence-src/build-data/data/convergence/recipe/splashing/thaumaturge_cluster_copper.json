@@ -1,0 +1,29 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "thaumaturge:cluster_copper"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:copper_nugget",
+      "count": 18
+    },
+    {
+      "id": "create:copper_nugget",
+      "count": 4,
+      "chance": 0.5
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "PZP",
+    "RER",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:prismarine_shard"
+    },
+    "Z": {
+      "item": "irons_spellbooks:energized_core"
+    },
+    "R": {
+      "item": "ec_ad:coral_rib"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "C": {
+      "item": "minecraft:prismarine_crystals"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "cataclysm:storm_eye"
+  },
+  "show_notification": true
+}

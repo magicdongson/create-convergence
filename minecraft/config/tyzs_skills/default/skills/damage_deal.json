@@ -1,0 +1,31 @@
+{
+  "active": true,
+  "id": "damage_deal",
+  "type": "IMMUTABLE",
+  "category": "combat",
+  "icon": "tyzs_skills:textures/gui/skills/damage_deal.png",
+  "displayName": "skill.tyzs_skills.damage_deal.displayName",
+  "description": "skill.tyzs_skills.damage_deal.description",
+  "config": {
+    "entity_blacklist": []
+  },
+  "prices": [
+    6,
+    7,
+    10,
+    13,
+    16
+  ],
+  "customValues": {
+    "success_probability": {
+      "values": [
+        3.0,
+        7.0,
+        11.0,
+        15.0,
+        20.0
+      ],
+      "unit": "skill.tyzs_skills.unit.percentage"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "irons_spellbooks:upgrade_orb"
+    },
+    {
+      "item": "irons_spellbooks:blood_rune"
+    },
+    {
+      "item": "irons_spellbooks:blood_rune"
+    },
+    {
+      "item": "irons_spellbooks:blood_rune"
+    },
+    {
+      "item": "irons_spellbooks:blood_rune"
+    },
+    {
+      "item": "cataclysm:cursium_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "irons_spellbooks:blood_upgrade_orb"
+    }
+  ]
+}

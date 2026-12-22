@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "MCM",
+    "CMC",
+    "MCM"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:chain"
+    },
+    "M": {
+      "tag": "c:ingots/mithril"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "irons_spellbooks:mithril_weave"
+  },
+  "show_notification": false
+}

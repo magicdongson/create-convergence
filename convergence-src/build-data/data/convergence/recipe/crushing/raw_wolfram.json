@@ -1,0 +1,34 @@
+{
+  "type": "create:crushing",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "subterrous:raw_wolfram"
+    }
+  ],
+  "results": [
+    {
+      "id": "subterrous:wolfram_nugget",
+      "count": 12
+    },
+    {
+      "id": "subterrous:wolfram_nugget",
+      "count": 6,
+      "chance": 0.5
+    },
+    {
+      "id": "create:experience_nugget",
+      "chance": 0.75
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "subterrous"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": {
+      "item": "irons_spellbooks:upgrade_orb"
+    },
+    "R": {
+      "item": "irons_spellbooks:ender_rune"
+    },
+    "T": {
+      "item": "cataclysm:void_core"
+    }
+  },
+  "pattern": [
+    "RTR",
+    "ROR",
+    "RRR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_spellbooks:ender_upgrade_orb"
+  }
+}

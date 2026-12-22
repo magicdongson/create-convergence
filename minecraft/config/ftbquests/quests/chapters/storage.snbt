@@ -1,0 +1,213 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "storage"
+	group: ""
+	icon: {
+		id: "brassterminal:storage_terminal"
+	}
+	id: "153D9B8ACB654C8F"
+	images: [{
+		height: 1.8d
+		id: "1337E35A938C27AE"
+		image: "convergence:textures/quests/bn_storage.png"
+		rotation: 0.0d
+		width: 9.6d
+		x: 0.2d
+		y: -6.6d
+	}]
+	order_index: 0
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "brassterminal:storage_terminal"
+			}
+			id: "134719628B3D3603"
+			rewards: [{
+				id: "40C764BEB1CCBB8E"
+				type: "xp"
+				xp: 60
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "09DEEFBD9C6D7BB5"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["76BFF81E1592C807"]
+			id: "4AC4AFDC257FB3EA"
+			rewards: [{
+				id: "2E90B7000E80460B"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "1B714078F530FFC2"
+				item: { count: 1, id: "brassterminal:storage_link" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			id: "2CCAF1AA698659DC"
+			rewards: [{
+				id: "4398F36B5D8DD86C"
+				type: "xp"
+				xp: 200
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "6131411B7BD02D9A"
+				item: { count: 1, id: "brassterminal:storage_terminal" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			id: "2A3F83CB55B82ACE"
+			rewards: [{
+				id: "172A67453D0BDF6C"
+				type: "xp"
+				xp: 150
+			}]
+			size: 1.25d
+			tasks: [{
+				id: "0806684BA9BA324E"
+				item: { count: 1, id: "brassterminal:crafting_terminal" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			icon: {
+				id: "minecraft:chest"
+			}
+			id: "65345ECB1F4817C7"
+			rewards: [{
+				id: "56877D7F02833D05"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "5123A84CA973CC4B"
+				type: "checkmark"
+			}]
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			icon: {
+				id: "backpacked:backpack"
+			}
+			id: "580308F792A96CD3"
+			optional: true
+			rewards: [{
+				id: "34145FA3E08C70A2"
+				type: "xp"
+				xp: 10
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "18E0533398985BFE"
+				type: "checkmark"
+			}]
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			id: "79A6F0EAC355828C"
+			optional: true
+			rewards: [{
+				id: "3FA15E6E11510B31"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "699EB747F89C56C0"
+				item: { count: 1, id: "minecraft:barrel" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -3.2d
+		}
+		{
+			id: "06CDD858194E7B44"
+			optional: true
+			rewards: [{
+				id: "5700FCFF4C31CB9C"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "41954DD1A1610036"
+				item: { count: 1, id: "create:item_vault" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -3.2d
+		}
+		{
+			id: "5A56694C9CAFFEE7"
+			optional: true
+			rewards: [{
+				id: "1958B2A38C20C3DE"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "7645D8F1A8492A24"
+				item: { count: 1, id: "create:packager" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.5d
+		}
+		{
+			id: "6F56948A75C12DA3"
+			optional: true
+			rewards: [{
+				id: "3EAC6E673C5AA5F3"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "06B3E73B34C0330E"
+				item: { count: 1, id: "create:package_frogport" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 0.5d
+		}
+		{
+			id: "480E1C24C547579A"
+			optional: true
+			rewards: [{
+				id: "087572545786C71D"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "5609AEB2786F56C5"
+				item: { count: 1, id: "create:stock_ticker" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 0.5d
+		}
+	]
+}

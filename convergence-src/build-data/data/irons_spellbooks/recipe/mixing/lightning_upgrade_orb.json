@@ -1,0 +1,28 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "irons_spellbooks:upgrade_orb"
+    },
+    {
+      "item": "irons_spellbooks:lightning_rune"
+    },
+    {
+      "item": "irons_spellbooks:lightning_rune"
+    },
+    {
+      "item": "irons_spellbooks:lightning_rune"
+    },
+    {
+      "item": "irons_spellbooks:lightning_rune"
+    },
+    {
+      "item": "cataclysm:essence_of_the_storm"
+    }
+  ],
+  "results": [
+    {
+      "id": "irons_spellbooks:lightning_upgrade_orb"
+    }
+  ]
+}

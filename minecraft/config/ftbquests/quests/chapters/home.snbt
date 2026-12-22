@@ -1,0 +1,251 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "home"
+	group: ""
+	icon: {
+		id: "framedblocks:framing_saw"
+	}
+	id: "3F19D4321B4CEE7F"
+	images: [{
+		height: 1.8d
+		id: "5919256F2835782A"
+		image: "convergence:textures/quests/bn_home.png"
+		rotation: 0.0d
+		width: 9.6d
+		x: -3.8d
+		y: -4.9d
+	}]
+	order_index: 2
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["172F9B1FCC60B647"]
+			id: "28085EAF0CD8990E"
+			rewards: [{
+				id: "6734CADCC3301714"
+				type: "xp"
+				xp: 30
+			}]
+			size: 1.25d
+			tasks: [{
+				id: "640920C8AFE27650"
+				item: { count: 1, id: "framedblocks:framing_saw" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["28085EAF0CD8990E"]
+			id: "7924F91D34C6A139"
+			optional: true
+			rewards: [{
+				id: "507B2A7ECC102146"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "406D79F6BA710757"
+				item: { count: 1, id: "framedblocks:powered_framing_saw" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["28085EAF0CD8990E"]
+			id: "22B3E177912E6EA3"
+			optional: true
+			rewards: [{
+				id: "4C59225C137ECD47"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "4E453F0066EEB329"
+				item: { count: 1, id: "framedblocks:phantom_paste" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["28085EAF0CD8990E"]
+			id: "0916C56C20DA2939"
+			rewards: [{
+				id: "49F8A60DF15FD99A"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "123D6421C721970B"
+				item: { count: 1, id: "framedblocks:framed_cube" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["28085EAF0CD8990E"]
+			id: "0EF7A8154161AF95"
+			rewards: [{
+				id: "2EF3CF5EB089E4F3"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "201C977EA09B4DC1"
+				item: { count: 1, id: "create:copycat_panel" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			id: "03558A9790336B9E"
+			rewards: [{
+				id: "61EA88C40E7D801A"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "458A4FE995954D01"
+				item: { count: 1, id: "create_connected:copycat_board" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			id: "094610D3FC6065E5"
+			optional: true
+			rewards: [{
+				id: "15F15842B0B9F4AB"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "72A0E38AA22125A7"
+				item: { count: 1, id: "create_connected:copycat_beam" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			id: "3683941CCB985B56"
+			optional: true
+			rewards: [{
+				id: "216B849A4FCF94E1"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "01DC44CDEB72751E"
+				item: { count: 1, id: "create_thaumaturgy:thaumium_window" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			id: "4EFD5587C196C86D"
+			optional: true
+			rewards: [{
+				id: "68C55A46ED1A5BBF"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "5583D87A4FFC8B74"
+				item: { count: 1, id: "create_thaumaturgy:arcane_lantern" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["28085EAF0CD8990E"]
+			icon: {
+				id: "minecraft:stone_slab"
+			}
+			id: "5EFECD2136F96BBF"
+			optional: true
+			rewards: [{
+				id: "2C69B0CBB1BCE052"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "7A972E5CFC23B12A"
+				type: "checkmark"
+			}]
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5EFECD2136F96BBF"]
+			icon: {
+				id: "minecraft:item_frame"
+			}
+			id: "0BA92CE40D760349"
+			optional: true
+			rewards: [{
+				id: "6C7C64FD1D06718D"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "6690CF4072F23C5C"
+				type: "checkmark"
+			}]
+			x: -4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5EFECD2136F96BBF"]
+			id: "2A1DE5FF4D9E7A27"
+			optional: true
+			rewards: [{
+				id: "0F81BA6BC39874E6"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "795A81A35500B3BE"
+				item: { count: 1, id: "farmersdelight:canvas_rug" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2A1DE5FF4D9E7A27"]
+			id: "19A92024A0C29340"
+			optional: true
+			rewards: [{
+				id: "6E8D5CAA7A347888"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "46D84F3906C67301"
+				item: { count: 1, id: "farmersdelight:tatami" }
+				type: "item"
+			}]
+			x: -4.0d
+			y: 2.0d
+		}
+	]
+}

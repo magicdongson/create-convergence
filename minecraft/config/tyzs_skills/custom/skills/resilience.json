@@ -1,0 +1,18 @@
+{
+  "id": "resilience",
+  "customValues": {
+    "effect_time_reduction": {
+      "values": [
+        7.5,
+        12.5,
+        17.5,
+        22.5,
+        27.5,
+        32.5,
+        37.5,
+        42.5,
+        47.5
+      ]
+    }
+  }
+}

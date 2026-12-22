@@ -1,0 +1,31 @@
+{
+  "active": true,
+  "id": "nutrition",
+  "type": "IMMUTABLE",
+  "category": "misc",
+  "icon": "tyzs_skills:textures/gui/skills/nutrition.png",
+  "displayName": "skill.tyzs_skills.nutrition.displayName",
+  "description": "skill.tyzs_skills.nutrition.description",
+  "config": {
+    "food_blacklist": []
+  },
+  "prices": [
+    5,
+    6,
+    8,
+    10,
+    13
+  ],
+  "customValues": {
+    "nutrition_bonus": {
+      "values": [
+        5.0,
+        10.0,
+        15.0,
+        20.0,
+        25.0
+      ],
+      "unit": "skill.tyzs_skills.unit.percentage"
+    }
+  }
+}

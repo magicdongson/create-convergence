@@ -1,0 +1,12 @@
+{
+  "id": "jinxed",
+  "customValues": {
+    "success_probability": {
+      "values": [
+        1.5,
+        2.5,
+        3.5
+      ]
+    }
+  }
+}

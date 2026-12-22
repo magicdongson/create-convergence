@@ -1,0 +1,22 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    " # ",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "X": {
+      "item": "cataclysm:black_steel_ingot"
+    }
+  },
+  "result": {
+    "id": "cataclysm:black_steel_pickaxe"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,22 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "M ",
+    " X"
+  ],
+  "key": {
+    "M": {
+      "item": "irons_spellbooks:permafrost_shard"
+    },
+    "X": {
+      "item": "irons_spellbooks:mithril_scrap"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "irons_spellbooks:frostward_ring"
+  },
+  "show_notification": false
+}

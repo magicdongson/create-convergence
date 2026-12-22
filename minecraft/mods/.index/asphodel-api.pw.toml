@@ -1,0 +1,22 @@
+filename = 'asphodel_api-1.4.5+1.21.1-neoforge.jar'
+name = 'Asphodel API'
+side = 'both'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '1.4.5+1.21.1-neoforge'
+
+[download]
+hash = '05a1e061873107843a8351307d6813b27780796983ea7cc4f811794f2416494cb640ee12d904274df39711c431b823a2c716bdb55cffa91064313cbe827af2df'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/ZLBHdIxU/versions/KYLjBbZ2/asphodel_api-1.4.5%2B1.21.1-neoforge.jar'
+
+[update.modrinth]
+mod-id = 'ZLBHdIxU'
+version = 'KYLjBbZ2'
+
+[[x-prismlauncher-dependencies]]
+addonId = '1eAoo2KR'
+type = 'REQUIRED'

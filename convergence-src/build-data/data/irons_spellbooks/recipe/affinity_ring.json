@@ -1,0 +1,22 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "M ",
+    " X"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:bucket"
+    },
+    "X": {
+      "item": "irons_spellbooks:mithril_scrap"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "irons_spellbooks:affinity_ring"
+  },
+  "show_notification": false
+}

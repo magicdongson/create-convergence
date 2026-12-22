@@ -1,0 +1,40 @@
+{
+  "active": true,
+  "id": "retreat",
+  "price": 23,
+  "icon": "tyzs_skills:textures/gui/spells/retreat.png",
+  "displayName": "spell.tyzs_skills.retreat.displayName",
+  "description": "spell.tyzs_skills.retreat.description",
+  "properties": [
+    {
+      "key": "cooldown",
+      "prices": [
+        3,
+        9
+      ],
+      "baseValue": 480.0,
+      "values": [
+        300.0,
+        120.0
+      ],
+      "displayName": "property.tyzs_skills.global.cooldown.displayName",
+      "description": "property.tyzs_skills.global.cooldown.description",
+      "unit": "skill.tyzs_skills.unit.seconds"
+    },
+    {
+      "key": "teleportation_delay",
+      "prices": [
+        3,
+        8
+      ],
+      "baseValue": 12.0,
+      "values": [
+        8.0,
+        4.0
+      ],
+      "displayName": "property.tyzs_skills.global.teleportation_delay.displayName",
+      "description": "property.tyzs_skills.global.teleportation_delay.description",
+      "unit": "skill.tyzs_skills.unit.seconds"
+    }
+  ]
+}

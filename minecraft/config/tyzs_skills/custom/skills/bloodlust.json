@@ -1,0 +1,13 @@
+{
+  "id": "bloodlust",
+  "customValues": {
+    "health_percentage": {
+      "values": [
+        1.5,
+        3.5,
+        5.5,
+        7.5
+      ]
+    }
+  }
+}

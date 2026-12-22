@@ -1,0 +1,269 @@
+"""Engine for the Convergence quest book: DSL (chapter/Q), SNBT writer, sanity checks. Content lives in qc_*.py."""
+import hashlib, json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import quest_art as art
+
+refs = {"items": set(), "entities": set()}
+GROUPS, CH = [], []
+
+
+def hid(key):
+    h = hashlib.sha1(("convergence:" + key).encode()).hexdigest()[:16].upper()
+    return h if h.strip("0") else "1" + h[1:]
+
+
+class L(int):
+    pass
+
+
+def snbt(v, ind=0):
+    t = "\t"
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, L):
+        return f"{int(v)}L"
+    if isinstance(v, float):
+        return f"{v}d"
+    if isinstance(v, int):
+        return str(v)
+    if isinstance(v, str):
+        return json.dumps(v, ensure_ascii=False)
+    if isinstance(v, list):
+        if not v:
+            return "[ ]"
+        if all(isinstance(x, str) for x in v):
+            return "[" + ", ".join(snbt(x) for x in v) + "]"
+        return "[\n" + "\n".join(t * (ind + 1) + snbt(x, ind + 1) for x in v) + "\n" + t * ind + "]"
+    if isinstance(v, dict):
+        body = "\n".join(f"{t * (ind + 1)}{k}: {snbt(x, ind + 1)}" for k, x in v.items())
+        return "{\n" + body + "\n" + t * ind + "}"
+    raise TypeError(v)
+
+
+def group(key, title):
+    GROUPS.append((key, title))
+
+
+def chapter(key, title, icon, grp, subtitle, quests, xp=25, shape="rsquare", accent=art.BRASS, icons=None, extra_images=()):
+    CH.append(dict(key=key, title=title, icon=icon, group=grp, subtitle=subtitle, quests=quests, xp=xp, shape=shape,
+                   accent=accent, icons=icons or [icon, icon], extra_images=list(extra_images)))
+
+
+def Q(key, task, title=None, desc="", deps=(), x=0.0, y=0.0, size=1.0, sh=None, xp=None, sub=None, opt=False,
+      hide=False, hvis=False, rw=None, icon=None, scale=None):
+    return dict(key=key, task=task, title=title, desc=desc, deps=[deps] if isinstance(deps, str) else list(deps),
+                x=float(x), y=float(y), size=float(size), sh=sh, xp=xp, sub=sub, opt=opt, hide=hide, hvis=hvis,
+                rw=rw, icon=icon, scale=scale)
+
+
+def strip_codes(s):
+    return re.sub(r"&[0-9a-fk-or]", "", s)
+
+
+def nice(rid):
+    return rid.split(":")[1].replace("_", " ").title()
+
+
+def expand_desc(d):
+    out = []
+    lines = d if isinstance(d, list) else d.split("\n")
+    for ln in lines:
+        if ln == "---":
+            out.append("{@pagebreak}")
+        elif ln.startswith("@card:"):
+            r = art.card_recipe(ln[6:])
+            if r:
+                out += [art.tag(r[0]), ""]
+        elif ln.startswith("@recipe:"):
+            r = art.card_item(ln[8:])
+            if r:
+                out += [art.tag(r[0]), ""]
+        elif ln.startswith("@img:"):
+            out += [art.tag(ln[5:]), ""]
+        elif ln.startswith("@div"):
+            out.append(art.tag("div_" + (ln[5:] or "brass")))
+        else:
+            out.append(ln)
+    return out
+
+
+# ------------------------------------------------------------------ output
+def write_all(OUT, REFS):
+    os.makedirs(f"{OUT}/chapters", exist_ok=True)
+    os.makedirs(f"{OUT}/lang", exist_ok=True)
+    for f in os.listdir(f"{OUT}/chapters"):
+        if f.endswith(".snbt"):
+            os.remove(f"{OUT}/chapters/{f}")
+    art.divider("div_brass", art.BRASS)
+    art.divider("div_magic", (170, 110, 220))
+    art.divider("div_green", (110, 190, 100))
+    alias = {}
+    for c in CH:
+        for q in c["quests"]:
+            if q["key"] in alias:
+                raise SystemExit("duplicate quest key " + q["key"])
+            alias[q["key"]] = hid("q/" + q["key"])
+    gid = {k: hid("group/" + k) for k, _ in GROUPS}
+    data = {"default_autoclaim_rewards": "disabled", "default_consume_items": False, "default_quest_disable_jei": False,
+            "default_quest_shape": "circle", "default_reward_team": False, "detection_delay": 20, "disable_gui": False,
+            "drop_loot_crates": False, "emergency_items_cooldown": 300, "grid_scale": 0.5,
+            "icon": {"id": "create:creative_blaze_cake"}, "lock_message": "",
+            "loot_crate_no_drop": {"boss": 0, "monster": 600, "passive": 4000}, "pause_game": False,
+            "progression_mode": "flexible", "show_lock_icons": True, "version": 13}
+    open(f"{OUT}/data.snbt", "w").write(snbt(data) + "\n")
+    open(f"{OUT}/chapter_groups.snbt", "w").write(snbt({"chapter_groups": [{"id": gid[k]} for k, _ in GROUPS]}) + "\n")
+    LANG = {"file.0000000000000001.title": "Create: Convergence"}
+    for k, t in GROUPS:
+        LANG[f"chapter_group.{gid[k]}.title"] = t
+    nq = nimg = 0
+    stats = []
+    for order, c in enumerate(CH):
+        cid = hid("c/" + c["key"])
+        LANG[f"chapter.{cid}.title"] = c["title"]
+        LANG[f"chapter.{cid}.chapter_subtitle"] = [c["subtitle"]]
+        refs["items"].add(c["icon"])
+        quests = []
+        for q in c["quests"]:
+            qid = alias[q["key"]]
+            tasks = []
+            kinds = set()
+            for i, spec in enumerate(q["task"].split("+")):
+                kind, _, arg = spec.partition(":")
+                kinds.add(kind)
+                n = 1
+                if "*" in arg:
+                    arg, n = arg.split("*")
+                    n = int(n)
+                tid = hid(f"t/{q['key']}/{i}")
+                if kind == "item":
+                    tasks.append({"id": tid, "item": {"count": n, "id": arg}, "type": "item"})
+                    refs["items"].add(arg)
+                elif kind == "kill":
+                    tasks.append({"entity": arg, "id": tid, "type": "kill", "value": L(n)})
+                    refs["entities"].add(arg)
+                elif kind == "check":
+                    tasks.append({"id": tid, "type": "checkmark"})
+                else:
+                    raise SystemExit("bad task " + spec)
+            kind = q["task"].split(":")[0]
+            e = {}
+            deps = []
+            for d in q["deps"]:
+                if d not in alias:
+                    raise SystemExit(f"{q['key']}: unknown dependency {d}")
+                deps.append(alias[d])
+            if deps:
+                e["dependencies"] = deps
+            if q["hide"]:
+                e["hide_dependency_lines"] = True
+            if q["hvis"]:
+                e["hide_until_deps_visible"] = True
+            icon = q["icon"] or (c["icon"] if kind == "check" else None)
+            if icon:
+                e["icon"] = {"id": icon}
+                refs["items"].add(icon)
+            if q["scale"]:
+                e["icon_scale"] = float(q["scale"])
+            e["id"] = qid
+            if q["opt"]:
+                e["optional"] = True
+            xp = q["xp"] if q["xp"] is not None else c["xp"] * (3 if q["size"] >= 1.5 else 1)
+            rewards = []
+            if xp:
+                rewards.append({"id": hid("r/" + q["key"]), "type": "xp", "xp": int(xp)})
+            for j, (rid, cnt) in enumerate(q["rw"] or []):
+                rewards.append({"id": hid(f"r/{q['key']}/{j}"), "item": {"count": cnt, "id": rid}, "type": "item"})
+                refs["items"].add(rid)
+            if rewards:
+                e["rewards"] = rewards
+            shape = q["sh"]
+            if not shape:
+                if kind == "kill":
+                    shape = "octagon" if q["size"] >= 1.25 else "pentagon"
+                elif q["opt"]:
+                    shape = "diamond"
+                elif q["size"] >= 1.5:
+                    shape = "gear"
+            if shape:
+                e["shape"] = shape
+            if q["size"] != 1.0:
+                e["size"] = q["size"]
+            e["tasks"] = tasks
+            e["x"], e["y"] = q["x"], q["y"]
+            quests.append(e)
+            title = q["title"]
+            if title is None and kind in ("item", "kill"):
+                title = nice(q["task"].split(":", 1)[1].split("*")[0].split("+")[0])
+            if title:
+                LANG[f"quest.{qid}.title"] = title
+            if q["sub"]:
+                LANG[f"quest.{qid}.quest_subtitle"] = q["sub"]
+            if q["desc"]:
+                LANG[f"quest.{qid}.quest_desc"] = expand_desc(q["desc"])
+            nq += 1
+        # banner above the quests
+        xs = [q["x"] for q in c["quests"]]
+        ys = [q["y"] - q["size"] / 2 for q in c["quests"]]
+        bn = "bn_" + c["key"]
+        art.banner(bn, strip_codes(c["title"]).replace("\u00b7", "-"), strip_codes(c["subtitle"]).replace("\u00b7", "-"), c["icons"], c["accent"])
+        bw = 9.6
+        images = [{"height": round(bw * 96 / 512, 3), "image": f"convergence:textures/quests/{bn}.png", "rotation": 0.0,
+                   "width": bw, "x": round((min(xs) + max(xs)) / 2 - bw / 2, 2), "y": round(min(ys) - 2.9, 2)}]
+        for name, ix, iy, iw in c["extra_images"]:
+            nw, nh = art.MADE[name]
+            images.append({"height": round(iw * nh / nw, 3), "image": f"convergence:textures/quests/{name}.png",
+                           "rotation": 0.0, "width": float(iw), "x": float(ix), "y": float(iy)})
+        nimg += len(images)
+        ch = {"default_hide_dependency_lines": False, "default_quest_shape": c["shape"], "filename": c["key"],
+              "group": gid[c["group"]], "icon": {"id": c["icon"]}, "id": cid, "images": images, "order_index": order,
+              "progression_mode": "flexible", "quest_links": [], "quests": quests}
+        open(f"{OUT}/chapters/{c['key']}.snbt", "w").write(snbt(ch) + "\n")
+        stats.append((c["key"], len(quests)))
+    open(f"{OUT}/lang/en_us.snbt", "w").write(snbt(LANG) + "\n")
+    json.dump({k: sorted(v) for k, v in refs.items()}, open(REFS, "w"), indent=1)
+    return nq, nimg, stats
+
+
+# ------------------------------------------------------------------ sanity
+def strip_strings(s):
+    return re.sub(r'"(?:[^"\\]|\\.)*"', '""', s)
+
+
+def check(OUT):
+    errs = []
+    ids, deps = {}, []
+    for f in sorted(os.listdir(f"{OUT}/chapters")):
+        s = open(f"{OUT}/chapters/{f}").read()
+        t = strip_strings(s)
+        for a, b in ("{}", "[]"):
+            if t.count(a) != t.count(b):
+                errs.append(f"{f}: unbalanced {a}{b}")
+        for m in re.finditer(r'\bid: "([0-9A-F]{16})"', s):
+            if m.group(1) in ids:
+                errs.append(f"duplicate id {m.group(1)} in {f} and {ids[m.group(1)]}")
+            ids[m.group(1)] = f
+        for m in re.finditer(r"dependencies: \[([^\]]*)\]", s):
+            deps += [(f, d) for d in re.findall(r'"([0-9A-F]{16})"', m.group(1))]
+    for f, d in deps:
+        if d not in ids:
+            errs.append(f"{f}: dependency {d} does not exist")
+    lang = open(f"{OUT}/lang/en_us.snbt").read()
+    if strip_strings(lang).count("{") != strip_strings(lang).count("}"):
+        errs.append("lang unbalanced")
+    # overlap check
+    return errs, len(ids), len(deps)
+
+
+def overlaps():
+    out = []
+    for c in CH:
+        qs = c["quests"]
+        for i, a in enumerate(qs):
+            for b in qs[i + 1:]:
+                lim = (a["size"] + b["size"]) / 2 * 0.95
+                if abs(a["x"] - b["x"]) < lim and abs(a["y"] - b["y"]) < lim:
+                    out.append((c["key"], a["key"], b["key"]))
+    return out

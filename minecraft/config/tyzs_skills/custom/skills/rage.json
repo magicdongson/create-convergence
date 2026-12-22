@@ -1,0 +1,14 @@
+{
+  "id": "rage",
+  "customValues": {
+    "damage_buff": {
+      "values": [
+        5.0,
+        10.0,
+        15.0,
+        20.0,
+        25.0
+      ]
+    }
+  }
+}

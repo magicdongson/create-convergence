@@ -1,0 +1,22 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "building",
+  "pattern": [
+    "   ",
+    " B ",
+    "A  "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:stick"
+    },
+    "B": {
+      "item": "cataclysm:black_steel_ingot"
+    }
+  },
+  "result": {
+    "id": "lendersdelight:black_steel_knife"
+  },
+  "show_notification": false
+}

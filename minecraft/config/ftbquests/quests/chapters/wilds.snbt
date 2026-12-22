@@ -1,0 +1,261 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "wilds"
+	group: "72D36FC47BA7FB60"
+	icon: {
+		id: "natures_spirit:coconut"
+	}
+	id: "26E35687559C390F"
+	images: [{
+		height: 1.8d
+		id: "040C76E80F934347"
+		image: "convergence:textures/quests/bn_wilds.png"
+		rotation: 0.0d
+		width: 9.6d
+		x: -2.8d
+		y: -5.4d
+	}]
+	order_index: 5
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["071B553232C99598"]
+			icon: {
+				id: "minecraft:compass"
+			}
+			id: "503DFCC21343A506"
+			rewards: [{
+				id: "360D483FF79365A9"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "4FC807FAB5CCEAE4"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "02987D9A5DDAAEF4"
+			rewards: [{
+				id: "60D00D6DE578DA7B"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "245B880794964165"
+				item: { count: 1, id: "natures_spirit:coconut" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			id: "6F1B9F1C973B28EF"
+			rewards: [{
+				id: "2D368294745B7B11"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "5B5BF0349B594068"
+				item: { count: 1, id: "natures_spirit:cattail" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			id: "3150DBC042103053"
+			rewards: [{
+				id: "6D31182B2B1EB2C2"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "1B797BFC364674C1"
+				item: { count: 1, id: "natures_spirit:flaxen_fern" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["3150DBC042103053"]
+			id: "62D036CA8B57C027"
+			optional: true
+			rewards: [{
+				id: "5DA52E4EF63E68A8"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "3DE1510BBB4981B8"
+				item: { count: 1, id: "natures_spirit:hibiscus" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			id: "3EFA1784AF752EC2"
+			optional: true
+			rewards: [{
+				id: "37DF5F7FF8DC7BE4"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "0B60AA31396F5BE0"
+				item: { count: 1, id: "natures_spirit:blue_paper_lantern" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			id: "23C8CC244C7A4CF6"
+			rewards: [{
+				id: "047CB3161F72FF28"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "77E02CF09084D67C"
+				item: { count: 1, id: "natures_spirit:chert" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["23C8CC244C7A4CF6"]
+			id: "088EB0D2CC38BAFF"
+			optional: true
+			rewards: [{
+				id: "0CF7B5045AFA1058"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "559D5A20239FF7E6"
+				item: { count: 1, id: "natures_spirit:coconut_thatch" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			id: "4EFE4884D2DF9C1C"
+			optional: true
+			rewards: [{
+				id: "49BAE7F619870A13"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "24255D0B5679ADF9"
+				item: { components: { "ftbquests:missing_item": "natures_spirit:cheese_cauldron" }, count: 1, id: "ftbquests:missing_item" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			id: "06C9C611EE01737D"
+			rewards: [{
+				id: "706E1BCE288448FA"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "30C3417CB07D45C9"
+				item: { count: 1, id: "icys-better-horses:upgraded_saddle" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["06C9C611EE01737D"]
+			id: "0444A22B00055904"
+			optional: true
+			rewards: [{
+				id: "2495D19A905D6BBC"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "64ADAB9F922AC7CD"
+				item: { components: { "ftbquests:missing_item": "icys-better-horses:hearthlight" }, count: 1, id: "ftbquests:missing_item" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["06C9C611EE01737D"]
+			id: "2E4CDC196B65D181"
+			optional: true
+			rewards: [{
+				id: "087E3230578C885C"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "1DDAC20E5DCE378F"
+				item: { count: 1, id: "icys-better-horses:horse_cart_gear" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			id: "7B96DF67F3F671AB"
+			optional: true
+			rewards: [{
+				id: "39C6D8F4830ECC49"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "4B5239FD310BFEEB"
+				item: { count: 1, id: "minecraft:iron_axe" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			icon: {
+				id: "minecraft:map"
+			}
+			id: "5DDD3A2F984979FF"
+			optional: true
+			rewards: [{
+				id: "7A8EA72E4EE97AA5"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "5115B249A490A061"
+				type: "checkmark"
+			}]
+			x: -2.0d
+			y: -2.0d
+		}
+	]
+}

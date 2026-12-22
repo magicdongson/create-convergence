@@ -1,0 +1,14 @@
+#Brass Terminal storage network.
+[network]
+	#How far (in blocks, from the terminal) a network may reach through Storage Links.
+	# Default: 64
+	# Range: 4 ~ 256
+	range = 64
+	#Most inventories one terminal can use.
+	# Default: 256
+	# Range: 1 ~ 4096
+	maxInventories = 256
+	#How often (ticks) an open terminal rescans the network and refreshes its view.
+	# Default: 10
+	# Range: 2 ~ 200
+	refreshTicks = 10

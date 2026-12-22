@@ -1,0 +1,125 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "AIWCB",
+    "SLGFV",
+    "TPKPO",
+    "RMDEU",
+    "HNYXZ"
+  ],
+  "key": {
+    "A": {
+      "item": "cataclysm:ancient_metal_ingot"
+    },
+    "I": {
+      "item": "cataclysm:ignitium_ingot"
+    },
+    "W": {
+      "item": "cataclysm:witherite_ingot"
+    },
+    "C": {
+      "item": "cataclysm:cursium_ingot"
+    },
+    "B": {
+      "item": "cataclysm:black_steel_ingot"
+    },
+    "S": {
+      "item": "cataclysm:essence_of_the_storm"
+    },
+    "L": {
+      "item": "cataclysm:abyssal_egg"
+    },
+    "G": {
+      "item": "cataclysm:gauntlet_of_guard"
+    },
+    "F": {
+      "item": "cataclysm:monstrous_horn"
+    },
+    "V": {
+      "item": "cataclysm:void_core"
+    },
+    "T": {
+      "item": "ec_ad:raptor_talon"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "K": {
+      "item": "create:blaze_cake"
+    },
+    "O": {
+      "item": "ec_ad:obsidian_horn"
+    },
+    "R": {
+      "item": "ec_ad:coral_rib"
+    },
+    "M": {
+      "item": "irons_spellbooks:divine_soulshard"
+    },
+    "D": {
+      "item": "irons_spellbooks:upgrade_orb"
+    },
+    "E": {
+      "item": "irons_spellbooks:energized_core"
+    },
+    "U": {
+      "item": "ec_ad:chorus_fossil"
+    },
+    "H": {
+      "item": "ec_ad:lush_core"
+    },
+    "N": {
+      "item": "createaddition:electrum_ingot"
+    },
+    "Y": {
+      "item": "simulated:gyroscopic_mechanism"
+    },
+    "X": {
+      "item": "aeronautics:levitite"
+    },
+    "Z": {
+      "item": "subterrous:wolfram_block"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create:creative_blaze_cake"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aeronautics"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ec_ad"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "simulated"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "subterrous"
+    }
+  ]
+}

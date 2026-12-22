@@ -1,0 +1,225 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "wizardry"
+	group: "6FC36446A3A235C3"
+	icon: {
+		id: "create_wizardry:arcane_casing"
+	}
+	id: "6DA9D23D0A2D7F8E"
+	images: [{
+		height: 1.8d
+		id: "7D7E2BA90A39F03B"
+		image: "convergence:textures/quests/bn_wizardry.png"
+		rotation: 0.0d
+		width: 9.6d
+		x: -1.8d
+		y: -4.9d
+	}]
+	order_index: 3
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"297DB299F9D89536"
+				"09D6189A49791EE2"
+			]
+			id: "041430291F05BBBC"
+			rewards: [{
+				id: "001F3A2ADFCB5ADC"
+				type: "xp"
+				xp: 50
+			}]
+			size: 1.25d
+			tasks: [{
+				id: "22AEAFD0D2B492AA"
+				item: { count: 1, id: "create_wizardry:arcane_casing" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "6CB2431ECF68A4EE"
+			rewards: [{
+				id: "507D6DAD1F4B0BEE"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "69AAA0672371F169"
+				item: { count: 1, id: "create_wizardry:arcane_pipe" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["6CB2431ECF68A4EE"]
+			id: "63ED816F9FD5501F"
+			rewards: [{
+				id: "7EF93D34D619B6F0"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "5E6659880C9D5119"
+				item: { count: 1, id: "create_wizardry:arcane_pump" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			id: "3A4DFBE0CEB7D002"
+			rewards: [{
+				id: "2C8DE7A885B0DC54"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "2BA6FF200C2972C0"
+				item: { count: 1, id: "create_wizardry:mana_siphon" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["6CB2431ECF68A4EE"]
+			id: "65BDAE4239DCFBB7"
+			optional: true
+			rewards: [{
+				id: "0629DF98A2BD54ED"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "0060A2369E1AE428"
+				item: { count: 1, id: "create_wizardry:mana_bucket" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			id: "57F92CC5E1EDF296"
+			rewards: [{
+				id: "1C913D052121C3D0"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "hexagon"
+			tasks: [{
+				id: "377C3EFBCC123A1F"
+				item: { count: 1, id: "create_wizardry:crushed_mithril" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["57F92CC5E1EDF296"]
+			id: "5092633214948136"
+			optional: true
+			rewards: [{
+				id: "61B2EA978CDFC36A"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "17A6351E0697ACB9"
+				item: { count: 1, id: "create_wizardry:mithril_nugget" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["57F92CC5E1EDF296"]
+			id: "12BC2BB9912EB58F"
+			rewards: [{
+				id: "1B5FC642E5ED7A53"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "097827482E31013C"
+				item: { count: 1, id: "create_wizardry:arcane_sheet" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["12BC2BB9912EB58F"]
+			id: "4C4DA255B43CA750"
+			rewards: [{
+				id: "36F3C1E6C35F09EC"
+				type: "xp"
+				xp: 70
+			}]
+			size: 1.25d
+			tasks: [{
+				id: "360D16F4186496C2"
+				item: { count: 1, id: "create_wizardry:blaze_caster" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["12BC2BB9912EB58F"]
+			id: "5FB321702A240B99"
+			rewards: [{
+				id: "054D350E7F96692D"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "2D06929C8340FF1C"
+				item: { count: 1, id: "create_wizardry:channeler" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			id: "0E70F7A70118F549"
+			optional: true
+			rewards: [{
+				id: "2E4616054E579ACE"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "6A9ED1E8615921B0"
+				item: { count: 1, id: "create_wizardry:casters_scone" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			id: "2FF24D651370F91C"
+			optional: true
+			rewards: [{
+				id: "41719B184F244DF4"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "0FC17D44AD3184CF"
+				item: { count: 1, id: "create_wizardry:arcane_block" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 2.0d
+		}
+	]
+}

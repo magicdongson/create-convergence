@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "MI ",
+    "IRI",
+    " IM"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:plates/gold"
+    },
+    "M": {
+      "item": "irons_artifice:mechanical_components"
+    },
+    "R": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "irons_artifice:clockwork_components"
+  },
+  "show_notification": false
+}

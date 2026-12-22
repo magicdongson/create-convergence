@@ -1,0 +1,252 @@
+package dev.convergence.flavorbuffs;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.mojang.brigadier.Command;
+import net.minecraft.ChatFormatting;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.TagsUpdatedEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.io.Reader;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * Flavor Buffs: foods grant potion effects that fit what they are made of (fish → water breathing, chili → fire resistance...).
+ * Works on modded foods through keywords in the item id and food tags. Config: config/flavorbuffs.json, /flavorbuffs reload.
+ */
+@Mod(FlavorBuffs.MODID)
+public final class FlavorBuffs {
+    public static final String MODID = "flavorbuffs";
+    static final Logger LOG = LoggerFactory.getLogger("FlavorBuffs");
+    static volatile Config config = new Config();
+
+    public FlavorBuffs(IEventBus modBus, net.neoforged.fml.ModContainer container) {
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, Spec.SPEC);
+        modBus.addListener((net.neoforged.fml.event.config.ModConfigEvent e) -> {
+            if (e.getConfig().getSpec() == Spec.SPEC && !(e instanceof net.neoforged.fml.event.config.ModConfigEvent.Unloading)) config = Config.fromSpec();
+        });
+        if (FMLEnvironment.dist.isClient()) FlavorBuffsClient.init(container);
+        NeoForge.EVENT_BUS.addListener(FlavorBuffs::onEat);
+        NeoForge.EVENT_BUS.addListener(FlavorBuffs::onCommands);
+        NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent e) -> config.cache.clear());
+        if (FMLEnvironment.dist.isClient()) NeoForge.EVENT_BUS.addListener(FlavorBuffs::onTooltip);
+    }
+
+    record Eff(Holder<MobEffect> effect, int seconds, int amplifier, double chance) {
+        int ticks(FoodProperties food, Config c) {
+            double scale = 1.0;
+            if (c.scaleWithNutrition) scale = Math.max(0.5, Math.min(c.maxScale, 0.5 + food.nutrition() / 8.0));
+            return (int) Math.round(seconds * 20 * scale);
+        }
+    }
+
+    // ------------------------------------------------------------------ events
+    private static void onEat(LivingEntityUseItemEvent.Finish e) {
+        if (!(e.getEntity() instanceof ServerPlayer player)) return;
+        Config c = config;
+        if (!c.enabled) return;
+        ItemStack stack = e.getItem();
+        FoodProperties food = stack.get(DataComponents.FOOD);
+        if (food == null) return;
+        for (Eff eff : c.effectsFor(stack)) {
+            if (eff.chance < 1.0 && player.getRandom().nextDouble() >= eff.chance) continue;
+            player.addEffect(new MobEffectInstance(eff.effect, eff.ticks(food, c), eff.amplifier, false, true, true));
+        }
+    }
+
+    private static void onTooltip(ItemTooltipEvent e) {
+        Config c = config;
+        if (!c.enabled || !c.showTooltips) return;
+        ItemStack stack = e.getItemStack();
+        FoodProperties food = stack.get(DataComponents.FOOD);
+        if (food == null) return;
+        List<Eff> effs = c.effectsFor(stack);
+        if (effs.isEmpty()) return;
+        List<Component> tip = e.getToolTip();
+        int at = Math.min(1, tip.size());
+        List<Component> add = new ArrayList<>();
+        add.add(Component.literal("Flavor:").withStyle(ChatFormatting.GOLD));
+        for (Eff eff : effs) {
+            int t = eff.ticks(food, c) / 20;
+            MutableComponent line = Component.literal(" ").append(Component.translatable(eff.effect.value().getDescriptionId()));
+            if (eff.amplifier > 0) line.append(" ").append(Component.translatable("enchantment.level." + (eff.amplifier + 1)));
+            line.append(String.format(" (%d:%02d)", t / 60, t % 60));
+            if (eff.chance < 1.0) line.append(" " + Math.round(eff.chance * 100) + "%");
+            add.add(line.withStyle(eff.effect.value().getCategory().getTooltipFormatting()));
+        }
+        tip.addAll(at, add);
+    }
+
+    private static void onCommands(RegisterCommandsEvent e) {
+        e.getDispatcher().register(Commands.literal(MODID)
+                .requires(s -> s.hasPermission(2))
+                .then(Commands.literal("reload").executes(ctx -> {
+                    config = Config.fromSpec();
+                    ctx.getSource().sendSuccess(() -> Component.literal("[Flavor Buffs] reloaded: " + config.rules.size() + " rules"), true);
+                    return Command.SINGLE_SUCCESS;
+                })));
+    }
+
+    // ------------------------------------------------------------------ config
+    static final class Rule {
+        String name = "";
+        final Set<String> items = new HashSet<>();
+        final List<TagKey<Item>> tags = new ArrayList<>();
+        final List<String> keywords = new ArrayList<>();
+        final List<String> requireKeywords = new ArrayList<>();
+        final List<Eff> effects = new ArrayList<>();
+
+        boolean matches(ItemStack stack, String id, List<String> tokens) {
+            if (items.contains(id)) return true;
+            if (!requireKeywords.isEmpty() && requireKeywords.stream().noneMatch(k -> hit(tokens, k))) return false;
+            for (TagKey<Item> t : tags) if (stack.is(t)) return true;
+            for (String k : keywords) if (hit(tokens, k)) return true;
+            return false;
+        }
+
+        /** Token match: exact token; for keywords of 4+ letters also as a token prefix/suffix (catfish, blueberries). */
+        static boolean hit(List<String> tokens, String k) {
+            for (String t : tokens) {
+                if (t.equals(k)) return true;
+                if (k.length() >= 4 && (t.endsWith(k) || t.startsWith(k))) return true;
+            }
+            return false;
+        }
+    }
+
+    static final class Config {
+        boolean enabled = true, showTooltips = true, scaleWithNutrition = true;
+        double maxScale = 2.0;
+        int maxEffectsPerFood = 2;
+        final Set<String> exclude = new HashSet<>();
+        final List<String> excludeKeywords = new ArrayList<>();
+        final List<Rule> rules = new ArrayList<>();
+        final Map<Item, List<Eff>> cache = new ConcurrentHashMap<>();
+
+        List<Eff> effectsFor(ItemStack stack) {
+            return cache.computeIfAbsent(stack.getItem(), it -> compute(stack));
+        }
+
+        private List<Eff> compute(ItemStack stack) {
+            ResourceLocation key = BuiltInRegistries.ITEM.getKey(stack.getItem());
+            String id = key.toString();
+            if (exclude.contains(id)) return List.of();
+            List<String> tokens = List.of(key.getPath().split("[_/]"));
+            for (String k : excludeKeywords) if (Rule.hit(tokens, k)) return List.of();
+            Map<Holder<MobEffect>, Eff> out = new LinkedHashMap<>();
+            // Exact-item rules take over completely.
+            for (Rule r : rules) if (r.items.contains(id)) r.effects.forEach(e -> out.merge(e.effect, e, FlavorBuffs::stronger));
+            if (out.isEmpty()) {
+                for (Rule r : rules) {
+                    if (out.size() >= maxEffectsPerFood) break;
+                    if (!r.matches(stack, id, tokens)) continue;
+                    for (Eff e : r.effects) {
+                        if (out.size() >= maxEffectsPerFood && !out.containsKey(e.effect)) break;
+                        out.merge(e.effect, e, FlavorBuffs::stronger);
+                    }
+                }
+            }
+            return List.copyOf(out.values());
+        }
+
+        static Config fromSpec() {
+            Config c = new Config();
+            c.enabled = Spec.ENABLED.get();
+            c.showTooltips = Spec.TOOLTIPS.get();
+            c.scaleWithNutrition = Spec.SCALE.get();
+            c.maxScale = Spec.MAX_SCALE.get();
+            c.maxEffectsPerFood = Spec.MAX_EFFECTS.get();
+            Spec.EXCLUDE.get().forEach(x -> c.exclude.add(x.trim()));
+            Spec.EXCLUDE_KEYWORDS.get().forEach(x -> c.excludeKeywords.add(x.trim().toLowerCase()));
+            for (String line : Spec.RULES.get()) {
+                Rule r = parse(line);
+                if (r != null && !r.effects.isEmpty()) c.rules.add(r);
+            }
+            LOG.info("Loaded {} flavor rules", c.rules.size());
+            return c;
+        }
+
+        static Rule parse(String line) {
+            Rule r = new Rule();
+            String[] parts = line.split("\\|");
+            r.name = parts[0].trim();
+            for (int i = 1; i < parts.length; i++) {
+                String[] kv = parts[i].split("=", 2);
+                if (kv.length < 2) continue;
+                String key = kv[0].trim().toLowerCase();
+                for (String v : kv[1].split(",")) {
+                    v = v.trim();
+                    if (v.isEmpty()) continue;
+                    try {
+                        switch (key) {
+                            case "keywords" -> r.keywords.add(v.toLowerCase());
+                            case "require" -> r.requireKeywords.add(v.toLowerCase());
+                            case "items" -> r.items.add(ResourceLocation.parse(v).toString());
+                            case "tags" -> r.tags.add(TagKey.create(Registries.ITEM, ResourceLocation.parse(v.startsWith("#") ? v.substring(1) : v)));
+                            case "effects" -> {
+                                String[] e = v.split(":");
+                                int n = e.length;
+                                // effect id may be namespaced: ns:path:seconds[:amp[:chance]]
+                                boolean ns = n >= 3 && !e[1].matches("\\d+");
+                                String id = ns ? e[0] + ":" + e[1] : e[0];
+                                int k = ns ? 2 : 1;
+                                Optional<Holder.Reference<MobEffect>> h = BuiltInRegistries.MOB_EFFECT.getHolder(ResourceLocation.parse(id));
+                                if (h.isEmpty()) { LOG.warn("Rule '{}': unknown effect {}", r.name, id); continue; }
+                                int sec = n > k ? Integer.parseInt(e[k]) : 30;
+                                int amp = n > k + 1 ? Integer.parseInt(e[k + 1]) : 0;
+                                double ch = n > k + 2 ? Double.parseDouble(e[k + 2]) : 1.0;
+                                r.effects.add(new Eff(h.get(), sec, amp, ch));
+                            }
+                            default -> LOG.warn("Rule '{}': unknown key '{}'", r.name, key);
+                        }
+                    } catch (Exception ex) {
+                        LOG.warn("Rule '{}': bad value '{}' for {}", r.name, v, key);
+                    }
+                }
+            }
+            return r;
+        }
+    }
+
+    static Eff stronger(Eff a, Eff b) {
+        if (a.amplifier != b.amplifier) return a.amplifier > b.amplifier ? a : b;
+        return a.seconds >= b.seconds ? a : b;
+    }
+}

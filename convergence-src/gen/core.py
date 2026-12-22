@@ -1,0 +1,141 @@
+"""Create: Convergence generator core: shared helpers for every compat module.
+
+A module is a file in modules/ named NN_area.py that defines:
+    REQUIRES = ["modid", ...]   # module is skipped unless every listed mod is installed
+    def build(g): ...           # g is the Gen instance below
+Modules run in file-name order. Add a module to support a new mod; nothing else needs changing.
+"""
+import io, json, os, re, tomllib, zipfile
+
+INFRA = {"minecraft", "c", "neoforge", "convergence", "forge"}
+
+
+class Gen:
+    def __init__(self, mods_dir, out):
+        self.mods_dir, self.out = mods_dir, out
+        self.written, self.orig_index, self.loaded = {}, {}, set()
+        self._scan()
+
+    # ------------------------------------------------------------ discovery
+    def _scan(self):
+        def scan(z):
+            for n in z.namelist():
+                if n.endswith(".jar"):
+                    try:
+                        scan(zipfile.ZipFile(io.BytesIO(z.read(n))))
+                    except Exception:
+                        pass
+                elif n in ("META-INF/neoforge.mods.toml", "META-INF/mods.toml"):
+                    try:
+                        for m in tomllib.loads(z.read(n).decode("utf-8", "replace")).get("mods", []):
+                            self.loaded.add(m["modId"])
+                    except Exception:
+                        pass
+                elif n == "fabric.mod.json":
+                    try:
+                        self.loaded.add(json.loads(z.read(n), strict=False)["id"])
+                    except Exception:
+                        pass
+                else:
+                    m = re.match(r"data/([^/]+)/recipe/(.+)\.json$", n)
+                    if m:
+                        self.orig_index.setdefault(f"{m.group(1)}:{m.group(2)}", z.read(n))
+
+        for f in sorted(os.listdir(self.mods_dir)):
+            if f.endswith(".jar") and not f.startswith("convergence"):
+                scan(zipfile.ZipFile(os.path.join(self.mods_dir, f)))
+
+    def has(self, *mods):
+        return all(m in self.loaded for m in mods)
+
+    # ------------------------------------------------------------ recipes
+    def orig(self, rid):
+        if rid not in self.orig_index:
+            raise SystemExit(f"original recipe missing: {rid}")
+        return json.loads(self.orig_index[rid].decode("utf-8-sig"))
+
+    def exists(self, rid):
+        return rid in self.orig_index
+
+    @staticmethod
+    def mods_in(obj):
+        found = set()
+        for s in re.findall(r'"([a-z0-9_.-]+):[a-z0-9_/.-]+"', json.dumps(obj)):
+            if s not in INFRA:
+                found.add(s)
+        return found
+
+    def write(self, rid, obj):
+        """Write a recipe. New convergence: recipes get mod_loaded conditions for every mod they mention, so they
+        disappear cleanly if a mod is removed. In-place overrides of another mod's recipe get none (a failed condition
+        would delete the recipe instead of falling back to the original); rerun the generator after changing mods."""
+        if rid in self.written:
+            raise SystemExit(f"duplicate recipe id {rid}")
+        ns, path = rid.split(":", 1)
+        obj = dict(obj)
+        if ns == "convergence":
+            conds = [{"type": "neoforge:mod_loaded", "modid": m} for m in sorted(self.mods_in(obj))]
+            if conds:
+                obj["neoforge:conditions"] = conds
+        self.written[rid] = obj
+        self.file(f"data/{ns}/recipe/{path}.json", obj)
+
+    def tag(self, kind, tid, values):
+        ns, path = tid.split(":", 1)
+        self.file(f"data/{ns}/tags/{kind}/{path}.json",
+                  {"replace": False, "values": [{"id": v, "required": False} for v in values]})
+
+    def file(self, rel, obj):
+        p = os.path.join(self.out, rel)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w") as f:
+            json.dump(obj, f, indent=2)
+
+    # ------------------------------------------------------------ builders
+    @staticmethod
+    def I(x):
+        return {"tag": x[1:]} if x.startswith("#") else {"item": x}
+
+    def shaped(self, pattern, key, result, count=1):
+        return {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": pattern,
+                "key": {k: self.I(v) for k, v in key.items()}, "result": {"count": count, "id": result}}
+
+    def mech(self, pattern, key, result, count=1):
+        w = max(len(r) for r in pattern)
+        return {"type": "create:mechanical_crafting", "accept_mirrored": False, "category": "misc",
+                "pattern": [r.ljust(w) for r in pattern], "key": {k: self.I(v) for k, v in key.items()},
+                "result": {"count": count, "id": result}, "show_notification": True}
+
+    @staticmethod
+    def res(item, count=1, chance=None):
+        r = {"id": item}
+        if count != 1:
+            r["count"] = count
+        if chance is not None:
+            r["chance"] = chance
+        return r
+
+    @staticmethod
+    def mechify(r):
+        """Turn a shaped crafting recipe (dict) into a Create Mechanical Crafting recipe with the same grid."""
+        assert r["type"] == "minecraft:crafting_shaped", r["type"]
+        w = max(len(x) for x in r["pattern"])
+        return {"type": "create:mechanical_crafting", "accept_mirrored": True, "category": r.get("category", "misc"),
+                "pattern": [x.ljust(w) for x in r["pattern"]], "key": r["key"], "result": r["result"],
+                "show_notification": False}
+
+    def disable(self, rid):
+        """Remove another mod's recipe (it is replaced by a machine route elsewhere)."""
+        self.written[rid] = None
+        ns, path = rid.split(":", 1)
+        self.file(f"data/{ns}/recipe/{path}.json", {"neoforge:conditions": [{"type": "neoforge:false"}],
+                  "type": "minecraft:crafting_shapeless", "ingredients": [{"item": "minecraft:barrier"}],
+                  "result": {"id": "minecraft:barrier"}})
+
+    def replace_key(self, rid, letter, new):
+        r = self.orig(rid)
+        if letter not in r["key"]:
+            raise SystemExit(f"{rid}: key {letter} absent")
+        r["key"][letter] = self.I(new)
+        self.write(rid, r)
+        return r

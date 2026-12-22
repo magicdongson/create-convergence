@@ -1,0 +1,14 @@
+{
+  "id": "deep_rest",
+  "customValues": {
+    "food_recovery": {
+      "values": [
+        6.0,
+        12.5,
+        19.0,
+        25.0,
+        32.0
+      ]
+    }
+  }
+}

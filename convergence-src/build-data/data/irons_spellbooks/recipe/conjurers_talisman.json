@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SXS",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:skeleton_skull"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "X": {
+      "item": "irons_spellbooks:mithril_scrap"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "irons_spellbooks:conjurers_talisman"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,29 @@
+{
+  "active": true,
+  "id": "bloodlust",
+  "type": "IMMUTABLE",
+  "category": "combat",
+  "icon": "tyzs_skills:textures/gui/skills/bloodlust.png",
+  "displayName": "skill.tyzs_skills.bloodlust.displayName",
+  "description": "skill.tyzs_skills.bloodlust.description",
+  "config": {
+    "entity_blacklist": []
+  },
+  "prices": [
+    6,
+    9,
+    14,
+    20
+  ],
+  "customValues": {
+    "health_percentage": {
+      "values": [
+        3.0,
+        7.0,
+        11.0,
+        15.0
+      ],
+      "unit": "skill.tyzs_skills.unit.percentage"
+    }
+  }
+}

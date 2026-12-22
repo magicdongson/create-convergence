@@ -1,0 +1,36 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "AXA",
+    "XCX",
+    "AXA"
+  ],
+  "key": {
+    "A": {
+      "item": "createaddition:modular_accumulator"
+    },
+    "X": {
+      "item": "createaddition:alternator"
+    },
+    "C": {
+      "item": "create:creative_blaze_cake"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "createaddition:creative_energy"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    }
+  ]
+}

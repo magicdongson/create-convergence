@@ -1,0 +1,22 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "equipment",
+  "pattern": [
+    "X",
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "X": {
+      "item": "cataclysm:black_steel_ingot"
+    }
+  },
+  "result": {
+    "id": "cataclysm:black_steel_shovel"
+  },
+  "show_notification": false
+}

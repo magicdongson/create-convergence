@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "PSP",
+    "CEC",
+    "PLP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:purpur_block"
+    },
+    "S": {
+      "item": "minecraft:shulker_shell"
+    },
+    "C": {
+      "item": "ec_ad:chorus_fossil"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "L": {
+      "item": "aeronautics:levitite"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "cataclysm:void_eye"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,31 @@
+{
+  "active": true,
+  "id": "void_link",
+  "price": 32,
+  "icon": "tyzs_skills:textures/gui/spells/void_link.png",
+  "displayName": "spell.tyzs_skills.void_link.displayName",
+  "description": "spell.tyzs_skills.void_link.description",
+  "properties": [
+    {
+      "key": "cooldown",
+      "prices": [
+        2,
+        3,
+        4,
+        6,
+        8
+      ],
+      "baseValue": 120.0,
+      "values": [
+        90.0,
+        60.0,
+        45.0,
+        30.0,
+        15.0
+      ],
+      "displayName": "property.tyzs_skills.global.cooldown.displayName",
+      "description": "property.tyzs_skills.global.cooldown.description",
+      "unit": "skill.tyzs_skills.unit.seconds"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "nutrition",
+  "customValues": {
+    "nutrition_bonus": {
+      "values": [
+        2.5,
+        5.0,
+        7.5,
+        10.0,
+        12.5
+      ]
+    }
+  }
+}

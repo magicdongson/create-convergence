@@ -1,0 +1,32 @@
+{
+  "passes": {
+    "astemirlib_re:gltf_mesh": {
+      "enabled": true,
+      "priority": 45
+    },
+    "astemirlib_re:world_mesh": {
+      "enabled": true,
+      "priority": 50
+    },
+    "astemirlib_re:colored_light": {
+      "enabled": true,
+      "priority": 100
+    },
+    "astemirlib_re:trails": {
+      "enabled": true,
+      "priority": 120
+    },
+    "astemirlib_re:bloom": {
+      "enabled": true,
+      "priority": 150
+    },
+    "astemirlib_re:distortion": {
+      "enabled": true,
+      "priority": 250
+    },
+    "astemirlib_re:screen_fx": {
+      "enabled": true,
+      "priority": 400
+    }
+  }
+}

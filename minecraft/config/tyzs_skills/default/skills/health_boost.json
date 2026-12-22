@@ -1,0 +1,40 @@
+{
+  "active": true,
+  "id": "health_boost",
+  "type": "GENERIC",
+  "category": "abilities",
+  "icon": "tyzs_skills:textures/gui/skills/health_boost.png",
+  "displayName": "skill.tyzs_skills.health_boost.displayName",
+  "description": "skill.tyzs_skills.health_boost.description",
+  "prices": [
+    4,
+    5,
+    6,
+    8,
+    10,
+    12,
+    15,
+    17,
+    20,
+    23
+  ],
+  "modifiers": [
+    {
+      "attribute": "minecraft:generic.max_health",
+      "operation": "ADD_VALUE",
+      "values": [
+        2.0,
+        4.0,
+        6.0,
+        8.0,
+        10.0,
+        12.0,
+        14.0,
+        16.0,
+        18.0,
+        20.0
+      ],
+      "unit": "skill.tyzs_skills.unit.half_hearts"
+    }
+  ]
+}

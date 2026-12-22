@@ -1,0 +1,29 @@
+#Block XP: experience for breaking blocks, vanilla or modded. '/blockxp check' shows what the block you look at gives.
+[general]
+	#Master switch.
+	enabled = true
+	#Only give XP when the block is mined with a tool that harvests it.
+	requireCorrectTool = true
+	#Give XP when mining with Silk Touch.
+	allowSilkTouch = false
+	#Blocks placed by players give no XP (stops place-and-break farming).
+	ignorePlayerPlaced = true
+	#Add XP on top of blocks that already drop XP (coal, diamond, sculk...). Off = they keep vanilla XP only.
+	stackWithExisting = false
+
+#Blocks with no rule give hardness x xpPerHardness XP on average (fractions roll as a chance), capped at maxXp.
+[hardnessFallback]
+	enabled = true
+	# Default: 0.04
+	# Range: 0.0 ~ 10.0
+	xpPerHardness = 0.04
+	# Default: 3.0
+	# Range: 0.0 ~ 1000.0
+	maxXp = 3.0
+
+[rules]
+	#Blocks or #tags that never give XP.
+	blacklist = ["#minecraft:leaves", "minecraft:short_grass", "minecraft:tall_grass", "minecraft:snow", "minecraft:torch"]
+	#One rule per line: 'match = min-max @chance'. match = block id, #tag, or modid:* (whole mod).
+	#First match wins, checked as: exact ids, then tags, then whole-mod rules. @chance is optional (0-1).
+	rules = ["minecraft:ancient_debris = 6-10", "minecraft:reinforced_deepslate = 25", "minecraft:budding_amethyst = 3-5", "minecraft:amethyst_cluster = 1-2", "minecraft:crying_obsidian = 2-4", "minecraft:suspicious_sand = 1-3", "minecraft:suspicious_gravel = 1-3", "minecraft:trial_spawner = 15-25", "minecraft:vault = 5-10", "#c:ores = 1-4", "#c:budding_blocks = 2-4", "#c:clusters = 1-2", "#c:obsidians = 1-2", "#minecraft:logs = 0-1 @0.15", "#minecraft:crops = 0-1 @0.05", "#minecraft:base_stone_overworld = 1 @0.04", "#minecraft:base_stone_nether = 1 @0.05", "#c:end_stones = 1 @0.08", "#c:storage_blocks = 0", "#c:glass_blocks = 0"]

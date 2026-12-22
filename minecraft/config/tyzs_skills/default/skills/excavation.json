@@ -1,0 +1,50 @@
+{
+  "active": true,
+  "id": "excavation",
+  "type": "GENERIC",
+  "category": "abilities",
+  "icon": "tyzs_skills:textures/gui/skills/excavation.png",
+  "displayName": "skill.tyzs_skills.excavation.displayName",
+  "description": "skill.tyzs_skills.excavation.description",
+  "prices": [
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    5,
+    6,
+    7,
+    7,
+    8,
+    9,
+    9,
+    10,
+    11
+  ],
+  "modifiers": [
+    {
+      "attribute": "minecraft:player.block_break_speed",
+      "operation": "ADD_MULTIPLIED_BASE",
+      "values": [
+        10.0,
+        20.0,
+        30.0,
+        40.0,
+        50.0,
+        60.0,
+        70.0,
+        80.0,
+        90.0,
+        100.0,
+        110.0,
+        120.0,
+        130.0,
+        140.0,
+        150.0
+      ],
+      "unit": "skill.tyzs_skills.unit.percentage"
+    }
+  ]
+}

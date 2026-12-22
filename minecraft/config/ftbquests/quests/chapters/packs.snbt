@@ -1,0 +1,225 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "packs"
+	group: "72D36FC47BA7FB60"
+	icon: {
+		id: "backpacked:backpack"
+	}
+	id: "1C303CE0F9514388"
+	images: [{
+		height: 1.8d
+		id: "36BE35C837808E32"
+		image: "convergence:textures/quests/bn_packs.png"
+		rotation: 0.0d
+		width: 9.6d
+		x: -2.8d
+		y: -4.9d
+	}]
+	order_index: 1
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			id: "057D872EB7A79DD5"
+			rewards: [{
+				id: "1E78BD767F50B4BF"
+				type: "xp"
+				xp: 50
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "6C53DE2084A55D53"
+				item: { count: 1, id: "backpacked:backpack" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["057D872EB7A79DD5"]
+			id: "5C76E16E57809E13"
+			rewards: [{
+				id: "4A4F96BC13837614"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "461D8A5D0FDE5CE1"
+				item: { count: 1, id: "backpacked:oak_backpack_shelf" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			id: "66C95A438A125183"
+			optional: true
+			rewards: [{
+				id: "2196EFA9C3E702B4"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "33821431870CB8AA"
+				item: { count: 1, id: "backpacked:backpack_dock" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["057D872EB7A79DD5"]
+			id: "404495C1566651DA"
+			rewards: [{
+				id: "3A4B2FE38383CABB"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "hexagon"
+			tasks: [{
+				id: "425DA408FF39E3B9"
+				item: { count: 1, id: "backpacked:unlock_token" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["404495C1566651DA"]
+			icon: {
+				id: "backpacked:unlock_token"
+			}
+			id: "1D6E5D1315F09A3D"
+			rewards: [{
+				id: "6F32FA5ECA70A697"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "2601AEA39BAD4152"
+				type: "checkmark"
+			}]
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["057D872EB7A79DD5"]
+			icon: {
+				id: "minecraft:crafting_table"
+			}
+			id: "629A81A96D2EC30A"
+			rewards: [{
+				id: "4C11CE6100EF40B3"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "0C526DB95D81E4F3"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1D6E5D1315F09A3D"]
+			icon: {
+				id: "minecraft:red_dye"
+			}
+			id: "3B48A04AFCDC08A3"
+			optional: true
+			rewards: [{
+				id: "689B95BEAB8C0A6D"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "7BD8C07B6CDACE76"
+				type: "checkmark"
+			}]
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["1D6E5D1315F09A3D"]
+			icon: {
+				id: "minecraft:nautilus_shell"
+			}
+			id: "68B2C18531377E1C"
+			optional: true
+			rewards: [{
+				id: "7A78E1CD7EE4D3A0"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "055206FBC48011FC"
+				type: "checkmark"
+			}]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["1D6E5D1315F09A3D"]
+			icon: {
+				id: "minecraft:fishing_rod"
+			}
+			id: "0F1F51E4727EB6CE"
+			optional: true
+			rewards: [{
+				id: "6FEB4E90EF8443E8"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "5B31FB6F280DD2CB"
+				type: "checkmark"
+			}]
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["057D872EB7A79DD5"]
+			id: "1251E9662F9E2B1C"
+			optional: true
+			rewards: [{
+				id: "5BE840A74F52B872"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "01F86425E23C771A"
+				item: { count: 1, id: "create:item_vault" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["057D872EB7A79DD5"]
+			icon: {
+				id: "minecraft:emerald"
+			}
+			id: "28F7E184A1E46DB8"
+			optional: true
+			rewards: [{
+				id: "4BBBB0BA9E8F3E36"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "26EE3A9CDCC89D91"
+				type: "checkmark"
+			}]
+			x: -2.0d
+			y: 2.0d
+		}
+	]
+}

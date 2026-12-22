@@ -1,0 +1,14 @@
+{
+  "id": "swift_learn",
+  "modifiers": [
+    {
+      "attribute": "tyzs_skills:skill_xp_multiplier",
+      "values": [
+        7.5,
+        15.0,
+        22.5,
+        30.0
+      ]
+    }
+  ]
+}

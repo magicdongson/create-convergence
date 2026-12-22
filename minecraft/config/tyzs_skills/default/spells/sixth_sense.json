@@ -1,0 +1,63 @@
+{
+  "active": true,
+  "id": "sixth_sense",
+  "price": 26,
+  "icon": "tyzs_skills:textures/gui/spells/sixth_sense.png",
+  "displayName": "spell.tyzs_skills.sixth_sense.displayName",
+  "description": "spell.tyzs_skills.sixth_sense.description",
+  "properties": [
+    {
+      "key": "cooldown",
+      "prices": [
+        4,
+        13
+      ],
+      "baseValue": 45.0,
+      "values": [
+        35.0,
+        25.0
+      ],
+      "displayName": "property.tyzs_skills.global.cooldown.displayName",
+      "description": "property.tyzs_skills.global.cooldown.description",
+      "unit": "skill.tyzs_skills.unit.seconds"
+    },
+    {
+      "key": "effect_duration",
+      "prices": [
+        2,
+        4,
+        7
+      ],
+      "baseValue": 4.0,
+      "values": [
+        6.0,
+        8.0,
+        10.0
+      ],
+      "displayName": "property.tyzs_skills.sixth_sense.glow_duration.displayName",
+      "description": "property.tyzs_skills.sixth_sense.glow_duration.description",
+      "unit": "skill.tyzs_skills.unit.seconds"
+    },
+    {
+      "key": "block_radius",
+      "prices": [
+        4,
+        5,
+        6,
+        8,
+        10
+      ],
+      "baseValue": 10.0,
+      "values": [
+        13.0,
+        16.0,
+        19.0,
+        22.0,
+        25.0
+      ],
+      "displayName": "property.tyzs_skills.sixth_sense.radius.displayName",
+      "description": "property.tyzs_skills.sixth_sense.radius.description",
+      "unit": "skill.tyzs_skills.unit.block_radius"
+    }
+  ]
+}

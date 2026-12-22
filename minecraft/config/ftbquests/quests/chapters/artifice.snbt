@@ -1,0 +1,259 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "artifice"
+	group: "6FC36446A3A235C3"
+	icon: {
+		id: "irons_artifice:clockwork_rifle"
+	}
+	id: "35067F1FFF22B55E"
+	images: [{
+		height: 1.8d
+		id: "14A22071195912C3"
+		image: "convergence:textures/quests/bn_artifice.png"
+		rotation: 0.0d
+		width: 9.6d
+		x: 0.2d
+		y: -6.4d
+	}]
+	order_index: 4
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["76BFF81E1592C807"]
+			id: "011E8F22A483B70C"
+			rewards: [{
+				id: "088179003C79E67F"
+				type: "xp"
+				xp: 40
+			}]
+			size: 1.25d
+			tasks: [{
+				id: "36D0D30786F05DBA"
+				item: { count: 1, id: "irons_artifice:simple_mechanical_components" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "6EF5DBED7B850783"
+			rewards: [{
+				id: "0E89AFA67954CCD3"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "4167AFD3A17C0E07"
+				item: { count: 1, id: "irons_artifice:blackpowder" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["6EF5DBED7B850783"]
+			id: "0F33AA358C18C1D5"
+			rewards: [{
+				id: "589AD97AEC7D86E6"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "43A32CC613DD328B"
+				item: { count: 1, id: "irons_artifice:bullet" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			id: "350551741D244AA2"
+			optional: true
+			rewards: [{
+				id: "6500480DF5867F55"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "05C9EBE3755052C7"
+				item: { count: 1, id: "irons_artifice:bullet_box" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			id: "21014A964071C370"
+			rewards: [{
+				id: "0D8226D86C21A41F"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "78832C240A4751D9"
+				item: { count: 1, id: "irons_artifice:flintlock" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			id: "17BA77D61D72BED8"
+			rewards: [{
+				id: "707A7E9F199C7449"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "55F41148F73BC9AD"
+				item: { count: 1, id: "irons_artifice:musket" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			id: "7CE98D5CE3E6BBE9"
+			rewards: [{
+				id: "5C68664F240BF653"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "4DD8D7D10FA887E6"
+				item: { count: 1, id: "irons_artifice:six_shooter" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["17BA77D61D72BED8"]
+			id: "6DDC4D8BC17E9F34"
+			optional: true
+			rewards: [{
+				id: "09BB38B1B219BD6D"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "3B3E95504BBF3932"
+				item: { count: 1, id: "irons_artifice:blunderbuss" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			id: "662A51D1CD8A3D6A"
+			rewards: [{
+				id: "6391EA8473009381"
+				type: "xp"
+				xp: 40
+			}]
+			size: 1.25d
+			tasks: [{
+				id: "49A6B1336B85EF8A"
+				item: { count: 1, id: "irons_artifice:mechanical_components" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["662A51D1CD8A3D6A"]
+			id: "5A4E04C80D6DDCFD"
+			rewards: [{
+				id: "11CA948BD91808A1"
+				type: "xp"
+				xp: 100
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "2B066C0458A98D78"
+				item: { count: 1, id: "irons_artifice:clockwork_rifle" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			id: "6EB5970DFA25459E"
+			optional: true
+			rewards: [{
+				id: "634C4508473DE454"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "1C37196A231F7FD4"
+				item: { count: 1, id: "irons_artifice:lead_core_modifier" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			id: "6265C07A0625C24F"
+			optional: true
+			rewards: [{
+				id: "6399BBDEFBAF42FE"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "260020617E9AB1F9"
+				item: { count: 1, id: "irons_artifice:cowboy_hat" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["17BA77D61D72BED8"]
+			id: "3BD5165DC7511F7B"
+			optional: true
+			rewards: [{
+				id: "70349E002852C066"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "pentagon"
+			tasks: [{
+				entity: "irons_artifice:gunslinger"
+				id: "22EB54FA741B1BE1"
+				type: "kill"
+				value: 1L
+			}]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3BD5165DC7511F7B"]
+			hide_until_deps_visible: true
+			id: "65FB264A82571D73"
+			rewards: [{
+				id: "62E3007822975293"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [{
+				entity: "irons_artifice:illificer"
+				id: "3374C926ACD54D2D"
+				type: "kill"
+				value: 1L
+			}]
+			x: 10.0d
+			y: 0.0d
+		}
+	]
+}

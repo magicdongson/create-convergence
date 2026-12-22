@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "TST",
+    "SCS",
+    "TST"
+  ],
+  "key": {
+    "T": {
+      "item": "create:fluid_tank"
+    },
+    "S": {
+      "item": "create:spout"
+    },
+    "C": {
+      "item": "create:creative_blaze_cake"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create:creative_fluid_tank"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

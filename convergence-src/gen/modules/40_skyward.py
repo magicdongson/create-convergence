@@ -1,0 +1,13 @@
+"""Skyward: gyroscopes need arcane essence; levitite needs amber (either mod's)."""
+REQUIRES = ["simulated", "aeronautics", "irons_spellbooks"]
+
+
+def build(g):
+    r = g.orig("simulated:sequenced_assembly/gyroscopic_mechanism")
+    step = r["sequence"][2]
+    assert step["ingredients"][1] == {"tag": "c:nuggets/brass"}, step
+    step["ingredients"][1] = g.I("irons_spellbooks:arcane_essence")
+    g.write("simulated:sequenced_assembly/gyroscopic_mechanism", r)
+    r = g.orig("aeronautics:mixing/levitite_blend")
+    r["ingredients"].insert(0, g.I("#c:gems/amber"))
+    g.write("aeronautics:mixing/levitite_blend", r)

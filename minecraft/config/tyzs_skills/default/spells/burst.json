@@ -1,0 +1,48 @@
+{
+  "active": true,
+  "id": "burst",
+  "price": 35,
+  "icon": "tyzs_skills:textures/gui/spells/burst.png",
+  "displayName": "spell.tyzs_skills.burst.displayName",
+  "description": "spell.tyzs_skills.burst.description",
+  "properties": [
+    {
+      "key": "cooldown",
+      "prices": [
+        3,
+        5,
+        8,
+        11
+      ],
+      "baseValue": 12.0,
+      "values": [
+        10.0,
+        8.0,
+        6.0,
+        4.0
+      ],
+      "displayName": "property.tyzs_skills.global.cooldown.displayName",
+      "description": "property.tyzs_skills.global.cooldown.description",
+      "unit": "skill.tyzs_skills.unit.seconds"
+    },
+    {
+      "key": "burst_speed",
+      "prices": [
+        3,
+        4,
+        6,
+        8
+      ],
+      "baseValue": 1.0,
+      "values": [
+        1.25,
+        1.5,
+        1.75,
+        2.0
+      ],
+      "displayName": "property.tyzs_skills.burst.speed.displayName",
+      "description": "property.tyzs_skills.burst.speed.description",
+      "unit": "skill.tyzs_skills.unit.power"
+    }
+  ]
+}

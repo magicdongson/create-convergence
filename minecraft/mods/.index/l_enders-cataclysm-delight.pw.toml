@@ -1,0 +1,26 @@
+filename = 'lendersdelight-1.21.1-1.0.10d.jar'
+name = "L_Ender 's Cataclysm Delight"
+side = 'both'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '1.21.1-1.0.10d'
+
+[download]
+hash = '81dc0b89dac1eba8419904f625f8bdf7dffa848066b869eb46ec12225ea684fde59eb8bb2f4f3ffc2394549bde21c5f86fdaf44f30cfd68d7a6fedc793bcf6d8'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/a48R8AGk/versions/57Kh7lwK/lendersdelight-1.21.1-1.0.10d.jar'
+
+[update.modrinth]
+mod-id = 'a48R8AGk'
+version = '57Kh7lwK'
+
+[[x-prismlauncher-dependencies]]
+addonId = 'R2OftAxM'
+type = 'REQUIRED'
+
+[[x-prismlauncher-dependencies]]
+addonId = '46KJle7n'
+type = 'REQUIRED'

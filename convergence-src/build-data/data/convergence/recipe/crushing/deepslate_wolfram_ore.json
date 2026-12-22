@@ -1,0 +1,37 @@
+{
+  "type": "create:crushing",
+  "processing_time": 450,
+  "ingredients": [
+    {
+      "item": "subterrous:deepslate_wolfram_ore"
+    }
+  ],
+  "results": [
+    {
+      "id": "subterrous:raw_wolfram",
+      "count": 2
+    },
+    {
+      "id": "subterrous:raw_wolfram",
+      "chance": 0.25
+    },
+    {
+      "id": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "id": "minecraft:cobbled_deepslate",
+      "chance": 0.125
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "subterrous"
+    }
+  ]
+}

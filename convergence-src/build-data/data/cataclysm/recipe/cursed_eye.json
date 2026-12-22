@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "GBG",
+    "TET",
+    "GAG"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "B": {
+      "item": "cataclysm:black_steel_ingot"
+    },
+    "T": {
+      "item": "ec_ad:raptor_talon"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "A": {
+      "item": "irons_spellbooks:arcane_essence"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "cataclysm:cursed_eye"
+  },
+  "show_notification": true
+}

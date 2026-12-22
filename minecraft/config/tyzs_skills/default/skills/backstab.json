@@ -1,0 +1,31 @@
+{
+  "active": true,
+  "id": "backstab",
+  "type": "IMMUTABLE",
+  "category": "combat",
+  "icon": "tyzs_skills:textures/gui/skills/backstab.png",
+  "displayName": "skill.tyzs_skills.backstab.displayName",
+  "description": "skill.tyzs_skills.backstab.description",
+  "config": {
+    "entity_blacklist": []
+  },
+  "prices": [
+    3,
+    4,
+    6,
+    8,
+    11
+  ],
+  "customValues": {
+    "damage_buff": {
+      "values": [
+        5.0,
+        10.0,
+        15.0,
+        20.0,
+        25.0
+      ],
+      "unit": "skill.tyzs_skills.unit.percentage"
+    }
+  }
+}

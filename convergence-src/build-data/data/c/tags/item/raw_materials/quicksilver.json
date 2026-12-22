@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumaturge:raw_cinnabar",
+      "required": false
+    }
+  ]
+}

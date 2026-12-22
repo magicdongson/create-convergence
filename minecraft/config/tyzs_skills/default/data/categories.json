@@ -1,0 +1,35 @@
+{
+  "behavior": "MERGE",
+  "categories": [
+    {
+      "id": "all",
+      "displayName": "gui.tyzs_skills.Tab.all",
+      "icon": "tyzs_skills:textures/gui/icons/all_icon.png",
+      "order": 0
+    },
+    {
+      "id": "abilities",
+      "displayName": "gui.tyzs_skills.Tab.abilities",
+      "icon": "minecraft:textures/item/iron_boots.png",
+      "order": 1
+    },
+    {
+      "id": "combat",
+      "displayName": "gui.tyzs_skills.Tab.fight",
+      "icon": "minecraft:textures/item/netherite_sword.png",
+      "order": 2
+    },
+    {
+      "id": "misc",
+      "displayName": "gui.tyzs_skills.Tab.misc",
+      "icon": "minecraft:textures/item/water_bucket.png",
+      "order": 3
+    },
+    {
+      "id": "bookmarks",
+      "displayName": "gui.tyzs_skills.Tab.bookmarks",
+      "icon": "tyzs_skills:textures/gui/icons/bookmark_icon.png",
+      "order": 4
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ec_ad:sculk_toxin",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:crystal_vitium",
+      "required": false
+    }
+  ]
+}

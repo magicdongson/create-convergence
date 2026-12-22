@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="blockxp"
+version="1.0.0"
+displayName="Block XP"
+authors="Generated for this instance"
+description='''Configurable experience for breaking any block, vanilla or modded. config/blockxp.json, /blockxp reload, /blockxp check.'''
+
+[[dependencies.blockxp]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.blockxp]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

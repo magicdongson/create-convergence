@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "###",
+    "#E#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:nether_brick"
+    },
+    "E": {
+      "item": "cataclysm:ignitium_ingot"
+    }
+  },
+  "result": {
+    "id": "cataclysm:blazing_grips",
+    "count": 1
+  },
+  "show_notification": false
+}

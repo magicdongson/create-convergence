@@ -1,0 +1,457 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "fossils"
+	group: "72D36FC47BA7FB60"
+	icon: {
+		id: "ec_ad:amber"
+	}
+	id: "6122C7595DF67052"
+	images: [{
+		height: 1.8d
+		id: "05E4A897CEAA7623"
+		image: "convergence:textures/quests/bn_fossils.png"
+		rotation: 0.0d
+		width: 9.6d
+		x: -4.8d
+		y: -7.9d
+	}]
+	order_index: 2
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["7BDE115051602118"]
+			id: "0CC3D5212C0C2D4F"
+			rewards: [{
+				id: "588DB7BD18E2287A"
+				type: "xp"
+				xp: 50
+			}]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [{
+				id: "04115E55F75805BE"
+				item: { count: 1, id: "ec_ad:amber" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0CC3D5212C0C2D4F"]
+			id: "240C2DCB0175DC27"
+			rewards: [{
+				id: "320632F93CF27296"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "625AC76B0111080A"
+				item: { count: 1, id: "ec_ad:mossy_claw" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["0CC3D5212C0C2D4F"]
+			id: "1637DD122849A011"
+			rewards: [{
+				id: "72CC36928E468384"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "13F4D5DA515C423B"
+				item: { count: 1, id: "ec_ad:lush_core" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["0CC3D5212C0C2D4F"]
+			id: "3B0229F7CF3337D5"
+			rewards: [{
+				id: "62A0189F0F69473C"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "0B82534F1CAB5092"
+				item: { count: 1, id: "ec_ad:coral_rib" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["0CC3D5212C0C2D4F"]
+			id: "172A7F4ED221BC39"
+			rewards: [{
+				id: "32B9D46846662450"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "254EA851CABC32BA"
+				item: { count: 1, id: "ec_ad:obsidian_horn" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0CC3D5212C0C2D4F"]
+			id: "71C1F771F502806E"
+			rewards: [{
+				id: "34AAD7498AFD3A65"
+				type: "xp"
+				xp: 60
+			}]
+			tasks: [{
+				id: "56BB47CEE691FBFC"
+				item: { count: 1, id: "ec_ad:raptor_talon" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			id: "27B45E0AC2ED13CE"
+			rewards: [{
+				id: "287065FE06A89DF3"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "2A68A90D1E233D0F"
+				item: { count: 1, id: "ec_ad:sculk_toxin" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["0CC3D5212C0C2D4F"]
+			id: "01C297EA10F39949"
+			rewards: [{
+				id: "66908FA6E82A49C9"
+				type: "xp"
+				xp: 80
+			}]
+			tasks: [{
+				id: "0658B2CD2E6F8CE9"
+				item: { count: 1, id: "ec_ad:chorus_fossil" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["0CC3D5212C0C2D4F"]
+			id: "66F2347F564ABFDA"
+			rewards: [{
+				id: "17F3F0E04B745C79"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "7C05987FEDA69F00"
+				item: { count: 1, id: "ec_ad:guidebook" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			id: "1E8ED49FD695E857"
+			rewards: [{
+				id: "11EF5CEC2E1C0B4C"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "785C3E31ED001E39"
+				item: { count: 1, id: "subterrous:wolfram_chestplate" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["1E8ED49FD695E857"]
+			id: "3DAA1C9FCA47F127"
+			rewards: [{
+				id: "0998CEAE1F486E38"
+				type: "xp"
+				xp: 100
+			}]
+			size: 1.25d
+			tasks: [{
+				id: "41418B944E58F477"
+				item: { components: { "minecraft:attribute_modifiers": { modifiers: [ { amount: 8.0d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.armor" }, { amount: 0.0d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.armor_toughness" }, { amount: 0.10000000149011612d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.knockback_resistance" } ] }, "minecraft:max_damage": 530 }, count: 1, id: "ec_ad:lushsaur_chestplate" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"1E8ED49FD695E857"
+				"3B0229F7CF3337D5"
+			]
+			id: "218532C22CE499DA"
+			optional: true
+			rewards: [{
+				id: "4B314991188E9131"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "45AC323E32B47952"
+				item: { components: { "minecraft:attribute_modifiers": { modifiers: [ { amount: 5.0d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.armor" }, { amount: 0.0d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.armor_toughness" }, { amount: 0.10000000149011612d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.knockback_resistance" } ] }, "minecraft:max_damage": 530 }, count: 1, id: "ec_ad:coralosaur_chestplate" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"1E8ED49FD695E857"
+				"172A7F4ED221BC39"
+			]
+			id: "2DE75639A203A909"
+			optional: true
+			rewards: [{
+				id: "245CDAD8E9193732"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "10700C9606A8CB7F"
+				item: { components: { "minecraft:attribute_modifiers": { modifiers: [ { amount: 6.0d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.armor" }, { amount: 0.0d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.armor_toughness" } ] }, "minecraft:max_damage": 530 }, count: 1, id: "ec_ad:obsidiceratops_chestplate" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["1E8ED49FD695E857"]
+			id: "17BA161BA56E3783"
+			optional: true
+			rewards: [{
+				id: "31F851A9C206F947"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "1607C00B1FDAD167"
+				item: { components: { "minecraft:attribute_modifiers": { modifiers: [ { amount: 6.0d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.armor" }, { amount: 0.0d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.armor_toughness" } ] }, "minecraft:max_damage": 530 }, count: 1, id: "ec_ad:sculksaur_chestplate" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"1E8ED49FD695E857"
+				"01C297EA10F39949"
+			]
+			id: "44BF7BD440887E1C"
+			optional: true
+			rewards: [{
+				id: "69279CECC58C018E"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "4E5A263DABF39349"
+				item: { components: { "minecraft:attribute_modifiers": { modifiers: [ { amount: 6.0d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.armor" }, { amount: 0.0d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.armor_toughness" } ] }, "minecraft:max_damage": 530 }, count: 1, id: "ec_ad:chorusoatl_chestplate" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["1E8ED49FD695E857"]
+			id: "2E23DDAF2388A854"
+			optional: true
+			rewards: [{
+				id: "104F58C036119156"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "38BA6440D3BE0681"
+				item: { components: { "minecraft:attribute_modifiers": { modifiers: [ { amount: 6.0d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.armor" }, { amount: 0.0d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.armor_toughness" }, { amount: 0.10000000149011612d, id: "minecraft:armor.chestplate", operation: "add_value", slot: "chest", type: "minecraft:generic.knockback_resistance" } ] }, "minecraft:max_damage": 530 }, count: 1, id: "ec_ad:therimoss_chestplate" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			id: "602684549F649C1E"
+			optional: true
+			rewards: [{
+				id: "2DBFBAF6F370206B"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "7F3E20FA48D4374D"
+				item: { components: { "minecraft:attribute_modifiers": { modifiers: [ { amount: 10.0d, id: "minecraft:base_attack_damage", operation: "add_value", slot: "mainhand", type: "minecraft:generic.attack_damage" }, { amount: -3.0d, id: "minecraft:base_attack_speed", operation: "add_value", slot: "mainhand", type: "minecraft:generic.attack_speed" } ] }, "minecraft:max_damage": 2048 }, count: 1, id: "ec_ad:lush_mace" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["3B0229F7CF3337D5"]
+			id: "1066AB4F584A3062"
+			optional: true
+			rewards: [{
+				id: "50A3D774222C1C78"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "3436EBD5763AAAC9"
+				item: { count: 1, id: "ec_ad:rib_bow" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -0.2d
+		}
+		{
+			dependencies: ["0CC3D5212C0C2D4F"]
+			id: "0C0ECFBE70FD9066"
+			optional: true
+			rewards: [{
+				id: "0B27BF7648894D61"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "0A6F38E1E9AF7BCC"
+				item: { count: 1, id: "ec_ad:lush_totem" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			id: "1CE218CF107E63ED"
+			optional: true
+			rewards: [{
+				id: "1346C8BBB3995426"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "pentagon"
+			tasks: [{
+				entity: "ec_ad:lushsaur"
+				id: "15A19DA36DAC06C3"
+				type: "kill"
+				value: 1L
+			}]
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["0CC3D5212C0C2D4F"]
+			id: "05E46B3312367519"
+			rewards: [{
+				id: "0FF9BE9F751D1002"
+				type: "xp"
+				xp: 40
+			}]
+			tasks: [{
+				id: "34DC0F1DE4F7CE44"
+				item: { count: 1, id: "wan_ancient_beasts:hang_glider" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0CC3D5212C0C2D4F"]
+			id: "4C4DC592B7BF7472"
+			rewards: [{
+				id: "3C5B4563AA2FDCB9"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "pentagon"
+			tasks: [{
+				entity: "wan_ancient_beasts:toxlacanth"
+				id: "60490499AAD803E4"
+				type: "kill"
+				value: 1L
+			}]
+			x: -2.0d
+			y: -2.0d
+		}
+		{
+			id: "2973EEDDD92628B5"
+			optional: true
+			rewards: [{
+				id: "7450732EF6095950"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "pentagon"
+			tasks: [{
+				entity: "wan_ancient_beasts:crusher"
+				id: "2BD7129DBCE9297C"
+				type: "kill"
+				value: 1L
+			}]
+			x: -4.0d
+			y: 2.0d
+		}
+		{
+			id: "03B1E79C0CED12EC"
+			optional: true
+			rewards: [{
+				id: "4A4B01B8A0C05C3D"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "77D4ABDBD06456AC"
+				item: { count: 1, id: "wan_ancient_beasts:cooked_ancient_meat" }
+				type: "item"
+			}]
+			x: -6.0d
+			y: 2.0d
+		}
+		{
+			id: "22972D6FF05E89D4"
+			optional: true
+			rewards: [{
+				id: "714CFED0840BEE22"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			tasks: [{
+				id: "76749A072EBEA09F"
+				item: { count: 1, id: "wan_ancient_beasts:reinforced_shield" }
+				type: "item"
+			}]
+			x: -4.0d
+			y: 3.5d
+		}
+	]
+}

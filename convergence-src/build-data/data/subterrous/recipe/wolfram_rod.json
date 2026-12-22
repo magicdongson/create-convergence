@@ -1,0 +1,20 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "#",
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "subterrous:wolfram_nugget"
+    }
+  },
+  "result": {
+    "count": 3,
+    "id": "subterrous:wolfram_rod"
+  },
+  "show_notification": false
+}

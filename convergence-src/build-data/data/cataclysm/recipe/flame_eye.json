@@ -1,0 +1,35 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "BHB",
+    "NEN",
+    "SFS"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:blaze_powder"
+    },
+    "H": {
+      "item": "ec_ad:obsidian_horn"
+    },
+    "N": {
+      "item": "minecraft:netherite_scrap"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "S": {
+      "item": "minecraft:soul_sand"
+    },
+    "F": {
+      "item": "irons_spellbooks:fire_rune"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "cataclysm:flame_eye"
+  },
+  "show_notification": true
+}
