@@ -66,9 +66,9 @@
 	# Range: 0.0 ~ 2.0
 	fogDensity = 1.0
 	#Players and creatures breathe out little clouds of vapour in cold air.
-	enableColdBreath = true
+	enableColdBreath = false
 	#Frost creeps in from the edges of the screen when you stand out in bitter cold.
-	enableFrostVignette = true
+	enableFrostVignette = false
 	#Heavy rain, snow and dust thicken the air: the far hills fade into grey rain, a blizzard
 	#turns into a whiteout and a sandstorm into an orange-brown murk.
 	stormHaze = true

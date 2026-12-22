@@ -9,11 +9,14 @@
   "results": [
     {
       "id": "minecraft:amethyst_shard",
-      "count": 3
+      "count": 2
+    },
+    {
+      "id": "ars_nouveau:source_gem"
     },
     {
       "id": "ars_nouveau:source_gem",
-      "chance": 0.25
+      "chance": 0.5
     }
   ],
   "neoforge:conditions": [

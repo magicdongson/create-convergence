@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "create_thaumaturgy:feature",
+      "feature": "decorative_blocks"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "minecraft:wooden_doors"
+      },
+      "subtracted": {
+        "item": "thaumaturge:door_silverwood"
+      }
+    },
+    {
+      "item": "thaumaturge:plate_void"
+    }
+  ],
+  "result": {
+    "id": "create_thaumaturgy:void_door",
+    "count": 1
+  }
+}

@@ -29,7 +29,7 @@
 	[core.misc]
 		# What information the compass returns when player is using it or in an item frame.
 		#Allowed Values: FULL, HORIZONTAL, NONE
-		"Compass Info Mode" = "FULL"
+		"Compass Info Mode" = "NONE"
 		# If enabled, use on a filled map will show destination coordinates.
 		"Show Coordinate On Filled Map" = true
 		# If enabled, information like position and direction will be hidden from the debug screen (F3).

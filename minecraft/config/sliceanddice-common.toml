@@ -7,7 +7,7 @@
 	jei_show_converted_recipes = false
 
 [basin_cooking]
-	enabled = true
+	enabled = false
 	replace_fluid_containers = true
 	#Allowed Values: NONE, HEATED, SUPERHEATED
 	heat_condition = "HEATED"

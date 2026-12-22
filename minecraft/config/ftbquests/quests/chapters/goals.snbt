@@ -1,0 +1,1140 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "goals"
+	group: "75A280F0B5214E12"
+	icon: {
+		id: "minecraft:nether_star"
+	}
+	id: "15394776BF6D79E1"
+	images: [
+		{
+			height: 1.805d
+			image: "convergence:textures/quests/bn_goals.png"
+			rotation: 0.0d
+			width: 9.625d
+			x: 16.875d
+			y: -1.177d
+		}
+		{
+			height: 77.107d
+			image: "convergence:textures/quests/goals.png"
+			rotation: 0.0d
+			width: 40.483d
+			x: 17.35d
+			y: 33.046d
+		}
+	]
+	order_index: 1
+	progression_mode: "flexible"
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "1FD6971AE5C0EAE5"
+			linked_quest: "06C9C611EE01737D"
+			x: 2.3000000000000003d
+			y: 9.05d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "7152A07C5ADFE1D7"
+			linked_quest: "7495D14D8863DBCA"
+			x: 5.4d
+			y: 9.05d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "40ABE888A434A663"
+			linked_quest: "1AD2606BDDA9CADE"
+			x: 8.5d
+			y: 9.05d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "7096B5E2894FE6E3"
+			linked_quest: "285A88F7457B52A8"
+			x: 11.600000000000001d
+			y: 9.05d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0367BB4764472DC3"
+			linked_quest: "5EBBA2A05BD06C00"
+			x: 20.0d
+			y: 9.05d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "063BEBCDC77A965D"
+			linked_quest: "1BD687F8C6C0A90F"
+			x: 23.1d
+			y: 9.05d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "4B6AE521B31D2566"
+			linked_quest: "6F1F99C3B7B9A126"
+			x: 26.2d
+			y: 9.05d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "12CA87516CBB67B9"
+			linked_quest: "3C1A6366041AF7B2"
+			x: 29.3d
+			y: 9.05d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1206337E0B5A9B07"
+			linked_quest: "0318A22C36972B7B"
+			x: 32.4d
+			y: 9.05d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "583FC637D3DD7FC9"
+			linked_quest: "629A81A96D2EC30A"
+			x: 2.3000000000000003d
+			y: 14.95d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3B4C163260A50BE8"
+			linked_quest: "4BB85F84E9F6DC6D"
+			x: 5.4d
+			y: 14.95d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "253C6C9F2DF371D8"
+			linked_quest: "58EEEDA2E9C451AC"
+			x: 8.5d
+			y: 14.95d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "21A53369746D21F6"
+			linked_quest: "0BA01A02061C1495"
+			x: 11.600000000000001d
+			y: 14.95d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "2280559F191FBF12"
+			linked_quest: "2BBCE6C9BD5497B0"
+			x: 14.700000000000001d
+			y: 14.95d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5BC4B2398572C266"
+			linked_quest: "40B8ECEFB9323869"
+			x: 20.0d
+			y: 14.95d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "394DCFB8C8DA92E1"
+			linked_quest: "696545133FDB8076"
+			x: 23.1d
+			y: 14.95d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1E8B153789E0C53A"
+			linked_quest: "075FE3A8D3053882"
+			x: 26.2d
+			y: 14.95d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6DA24A63F9FC69CB"
+			linked_quest: "6C94015CA18F6178"
+			x: 29.3d
+			y: 14.95d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "53A3CA5D09950757"
+			linked_quest: "4A97EDF9FD5E73B3"
+			x: 32.4d
+			y: 14.95d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5C94F945C8C062E5"
+			linked_quest: "2F73BD20B90BF920"
+			x: 2.3000000000000003d
+			y: 23.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "2269CCB70C8441B4"
+			linked_quest: "690EFC4E9B1BF8BD"
+			x: 5.4d
+			y: 23.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1DCCBE738FE23224"
+			linked_quest: "1C59219F03421FF8"
+			x: 8.5d
+			y: 23.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0D4D32CA1590169D"
+			linked_quest: "129897151367A9CD"
+			x: 11.600000000000001d
+			y: 23.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6345D47EE88F2F26"
+			linked_quest: "7070B6861F1C6C3D"
+			x: 14.700000000000001d
+			y: 23.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "61C4CBD46D4E641C"
+			linked_quest: "080D8BEB2D487DB5"
+			x: 20.0d
+			y: 23.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "05373A8B0A85738D"
+			linked_quest: "5BBE0BB8FCB3B21C"
+			x: 23.1d
+			y: 23.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "21BAE040531D6987"
+			linked_quest: "04AF98BC5E2CBE85"
+			x: 26.2d
+			y: 23.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "47F23DB1EBE56512"
+			linked_quest: "5109268D07A608AF"
+			x: 29.3d
+			y: 23.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "09581052AC19620D"
+			linked_quest: "6604EEC3D5F938BB"
+			x: 32.4d
+			y: 23.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "10DAC1396D23BB0D"
+			linked_quest: "1357DEF76A6CF2A4"
+			x: 2.3000000000000003d
+			y: 29.15d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "7D580514615CF434"
+			linked_quest: "07CFDDE4181E6937"
+			x: 5.4d
+			y: 29.15d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "385E3285FD88DE6C"
+			linked_quest: "22972D6FF05E89D4"
+			x: 8.5d
+			y: 29.15d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "65B887B57364C8E2"
+			linked_quest: "351D1A2029983DE3"
+			x: 11.600000000000001d
+			y: 29.15d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5DF2ABC08C7781AE"
+			linked_quest: "774E94A30B078565"
+			x: 14.700000000000001d
+			y: 29.15d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5BC436B3579DC7B3"
+			linked_quest: "43AAB140AF110519"
+			x: 20.0d
+			y: 29.15d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "2EA79DDCA0357F05"
+			linked_quest: "63B3272DFE767DE2"
+			x: 23.1d
+			y: 29.15d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1A7557A8C4AD6CF7"
+			linked_quest: "32E377D4EB2E7FAC"
+			x: 26.2d
+			y: 29.15d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "33043C6AABA0F51A"
+			linked_quest: "4D3A14E0FB018D7D"
+			x: 29.3d
+			y: 29.15d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "59634E862532CD74"
+			linked_quest: "057D872EB7A79DD5"
+			x: 2.3000000000000003d
+			y: 37.45d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "15C531FE25C54057"
+			linked_quest: "404495C1566651DA"
+			x: 5.4d
+			y: 37.45d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "10AACBA10DE37B4D"
+			linked_quest: "2E4CDC196B65D181"
+			x: 8.5d
+			y: 37.45d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "13D5162B190D82E3"
+			linked_quest: "285A88F7457B52A8"
+			x: 11.600000000000001d
+			y: 37.45d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "389C7BCFF5C7437B"
+			linked_quest: "17BFC59148D34EB5"
+			x: 20.0d
+			y: 37.45d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "656CC5E390162B29"
+			linked_quest: "5B344697FA1331D1"
+			x: 23.1d
+			y: 37.45d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "44A078D83ADE9EE2"
+			linked_quest: "5C39981404C8EE52"
+			x: 26.2d
+			y: 37.45d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "52F9A19F6AE11DFC"
+			linked_quest: "268D2D57B1DCCCD5"
+			x: 29.3d
+			y: 37.45d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "55939120285E7F14"
+			linked_quest: "0B06AF67E3C23D55"
+			x: 32.4d
+			y: 37.45d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "68CEC4F653AE2ED5"
+			linked_quest: "5825D9A3D05CED6F"
+			x: 2.3000000000000003d
+			y: 43.35d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "62D4CC3BD4F1714B"
+			linked_quest: "724CA22E0FCD7929"
+			x: 5.4d
+			y: 43.35d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "79F3A5A48A5AF786"
+			linked_quest: "2074E7500F8B6175"
+			x: 8.5d
+			y: 43.35d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "589FFB599E15988A"
+			linked_quest: "21252A8720956CBD"
+			x: 11.600000000000001d
+			y: 43.35d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0D6F33DFC796A9A6"
+			linked_quest: "73550AB828DF088B"
+			x: 14.700000000000001d
+			y: 43.35d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6B3921C40998E4DE"
+			linked_quest: "157111DD62180DC8"
+			x: 20.0d
+			y: 43.35d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "38DD2FA42C40A9FB"
+			linked_quest: "74063FBB39FA5E5D"
+			x: 23.1d
+			y: 43.35d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "57083A1A4A162984"
+			linked_quest: "325DCD22006ACC67"
+			x: 26.2d
+			y: 43.35d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "55367096FB32C6F3"
+			linked_quest: "67E128B39C706D81"
+			x: 29.3d
+			y: 43.35d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "369D82D57428A737"
+			linked_quest: "31792DDFF15CDBB7"
+			x: 32.4d
+			y: 43.35d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "166A79A02E4F6479"
+			linked_quest: "0916C56C20DA2939"
+			x: 2.3000000000000003d
+			y: 49.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "188A8900140F8293"
+			linked_quest: "3EFA1784AF752EC2"
+			x: 5.4d
+			y: 49.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "47F509380FB18540"
+			linked_quest: "24504A000ECB754D"
+			x: 8.5d
+			y: 49.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "36C97D181E62D43D"
+			linked_quest: "166422862C6F7587"
+			x: 11.600000000000001d
+			y: 49.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "7AAC0EDA84D54834"
+			linked_quest: "13080394B14B1A83"
+			x: 14.700000000000001d
+			y: 49.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "33BDA5CCB302F56D"
+			linked_quest: "587B51FBF16B2A68"
+			x: 20.0d
+			y: 49.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "560E6E7A2A1961A3"
+			linked_quest: "06C9C611EE01737D"
+			x: 23.1d
+			y: 49.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "2FBD8764F10B0E6E"
+			linked_quest: "17B3CE8FCC343DFE"
+			x: 26.2d
+			y: 49.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1A8756751C0C3E27"
+			linked_quest: "72C689407DE3184E"
+			x: 29.3d
+			y: 49.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0D977B082F3F25A0"
+			linked_quest: "35AA2906FB6D2ACD"
+			x: 32.4d
+			y: 49.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6FDCCB8721324FE9"
+			linked_quest: "34CDD784351AF7E9"
+			x: 2.3000000000000003d
+			y: 57.550000000000004d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6E9A292903AB0A87"
+			linked_quest: "3CECCD607A7B079F"
+			x: 5.4d
+			y: 57.550000000000004d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6B17C1E0F66D5CB9"
+			linked_quest: "4D4026BBC60BD679"
+			x: 8.5d
+			y: 57.550000000000004d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "078EB139FC52AE86"
+			linked_quest: "65201CF1B15235C1"
+			x: 11.600000000000001d
+			y: 57.550000000000004d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0E591B597302AEFF"
+			linked_quest: "0D859B6324899D20"
+			x: 14.700000000000001d
+			y: 57.550000000000004d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3BF4D86E476B7A91"
+			linked_quest: "2D13A153809873E8"
+			x: 20.0d
+			y: 57.550000000000004d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3605D622D3BB4600"
+			linked_quest: "09B98DBF1EEE6CCC"
+			x: 23.1d
+			y: 57.550000000000004d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5376FE772A730D7C"
+			linked_quest: "6D5C5742C4D89DE7"
+			x: 26.2d
+			y: 57.550000000000004d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "709346DAB31BAD7B"
+			linked_quest: "059841E3F2717C30"
+			x: 29.3d
+			y: 57.550000000000004d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5CFE99AB3CB8ACCE"
+			linked_quest: "24AB97A1B0F28634"
+			x: 32.4d
+			y: 57.550000000000004d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1EE66C3FED81A6DB"
+			linked_quest: "3EDFE80013F43BC8"
+			x: 2.3000000000000003d
+			y: 63.45d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "054EB4E316414AE8"
+			linked_quest: "53FF22A7950A8E13"
+			x: 5.4d
+			y: 63.45d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "412A8718E7D83650"
+			linked_quest: "1285862BE76F9E45"
+			x: 8.5d
+			y: 63.45d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "50DEC001BEB3A96B"
+			linked_quest: "26A47D27F61A7C9B"
+			x: 11.600000000000001d
+			y: 63.45d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "19D6E5523E3A5246"
+			linked_quest: "3FB7E8C032DFC950"
+			x: 14.700000000000001d
+			y: 63.45d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "540FBF87B6F0ACED"
+			linked_quest: "6C9CCAD3EFF1CA4D"
+			x: 20.0d
+			y: 63.45d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "002A89BFF7C00B4A"
+			linked_quest: "1A48625C5C436191"
+			x: 23.1d
+			y: 63.45d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "62D6134A0BD841B3"
+			linked_quest: "0FCDFD097B46F107"
+			x: 26.2d
+			y: 63.45d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "13C568D475AD9AFE"
+			linked_quest: "50322B861B4D2A8D"
+			x: 29.3d
+			y: 63.45d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "11CF64CA931ACBF8"
+			linked_quest: "5AB81E181C9CC905"
+			x: 32.4d
+			y: 63.45d
+			shape: "octagon"
+			size: 1.0d
+		}
+	]
+	quests: [
+		{
+			icon: {
+				id: "minecraft:compass"
+			}
+			id: "57A931A9A67A0FBB"
+			optional: true
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "6FAFCA64ED185790"
+					type: "checkmark"
+				}
+			]
+			x: 1.35d
+			y: 1.4d
+		}
+		{
+			icon: {
+				id: "minecraft:leather_boots"
+			}
+			id: "4498B6DACE078CD0"
+			optional: true
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "5E97E992A0DA5766"
+					type: "checkmark"
+				}
+			]
+			x: 1.35d
+			y: 7.15d
+		}
+		{
+			icon: {
+				id: "minecraft:feather"
+			}
+			id: "21F41D69C3F2B537"
+			optional: true
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "4B458B797D738667"
+					type: "checkmark"
+				}
+			]
+			x: 19.05d
+			y: 7.15d
+		}
+		{
+			icon: {
+				id: "minecraft:lantern"
+			}
+			id: "7652BD6BF5BB06C2"
+			optional: true
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "26F94C13D5410718"
+					type: "checkmark"
+				}
+			]
+			x: 1.35d
+			y: 13.049999999999999d
+		}
+		{
+			icon: {
+				id: "minecraft:ender_eye"
+			}
+			id: "3B09179DBE7F9733"
+			optional: true
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "5ED0D640AF9DC5B5"
+					type: "checkmark"
+				}
+			]
+			x: 19.05d
+			y: 13.049999999999999d
+		}
+		{
+			icon: {
+				id: "minecraft:snowball"
+			}
+			id: "57FB0830B6CF73C1"
+			optional: true
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3FD4704A1715A503"
+					type: "checkmark"
+				}
+			]
+			x: 1.35d
+			y: 21.35d
+		}
+		{
+			icon: {
+				id: "minecraft:bread"
+			}
+			id: "1E210493B54758EC"
+			optional: true
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "2AF10166207FE961"
+					type: "checkmark"
+				}
+			]
+			x: 19.05d
+			y: 21.35d
+		}
+		{
+			icon: {
+				id: "minecraft:totem_of_undying"
+			}
+			id: "58BA7056456674C9"
+			optional: true
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "42A2F659E9B7777C"
+					type: "checkmark"
+				}
+			]
+			x: 1.35d
+			y: 27.25d
+		}
+		{
+			icon: {
+				id: "minecraft:rotten_flesh"
+			}
+			id: "3E66B9B3AE35EA16"
+			optional: true
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "00863D214355DBE9"
+					type: "checkmark"
+				}
+			]
+			x: 19.05d
+			y: 27.25d
+		}
+		{
+			icon: {
+				id: "minecraft:bundle"
+			}
+			id: "508603F2DD1A3053"
+			optional: true
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "306D76BFB0C6F7CD"
+					type: "checkmark"
+				}
+			]
+			x: 1.35d
+			y: 35.550000000000004d
+		}
+		{
+			icon: {
+				id: "minecraft:barrel"
+			}
+			id: "56A64407E0505195"
+			optional: true
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "662F8C641B19873F"
+					type: "checkmark"
+				}
+			]
+			x: 19.05d
+			y: 35.550000000000004d
+		}
+		{
+			icon: {
+				id: "minecraft:raw_iron"
+			}
+			id: "04BD9B7AD151FDA4"
+			optional: true
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "5CDEDE47ED01E435"
+					type: "checkmark"
+				}
+			]
+			x: 1.35d
+			y: 41.45d
+		}
+		{
+			icon: {
+				id: "minecraft:redstone"
+			}
+			id: "1678187E736F75DF"
+			optional: true
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "2CA7CAB30E2FB04B"
+					type: "checkmark"
+				}
+			]
+			x: 19.05d
+			y: 41.45d
+		}
+		{
+			icon: {
+				id: "minecraft:brick_stairs"
+			}
+			id: "49DE04EBD348F441"
+			optional: true
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "17525AFD608B52AC"
+					type: "checkmark"
+				}
+			]
+			x: 1.35d
+			y: 47.35d
+		}
+		{
+			icon: {
+				id: "minecraft:lead"
+			}
+			id: "2706F0C1A1B3512F"
+			optional: true
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "42BAFD3C33B11472"
+					type: "checkmark"
+				}
+			]
+			x: 19.05d
+			y: 47.35d
+		}
+		{
+			icon: {
+				id: "minecraft:iron_chestplate"
+			}
+			id: "17A2BA0782956A60"
+			optional: true
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "49EC412F2F39959F"
+					type: "checkmark"
+				}
+			]
+			x: 1.35d
+			y: 55.650000000000006d
+		}
+		{
+			icon: {
+				id: "minecraft:blaze_powder"
+			}
+			id: "16BE3F7A5F917305"
+			optional: true
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "7A1BA8867B2E14C7"
+					type: "checkmark"
+				}
+			]
+			x: 19.05d
+			y: 55.650000000000006d
+		}
+		{
+			icon: {
+				id: "minecraft:enchanted_book"
+			}
+			id: "59FA706225BD586E"
+			optional: true
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "5BF12B27A3B3FFF5"
+					type: "checkmark"
+				}
+			]
+			x: 1.35d
+			y: 61.550000000000004d
+		}
+		{
+			icon: {
+				id: "minecraft:netherite_sword"
+			}
+			id: "6AB7FE4BAC9DA739"
+			optional: true
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3D1D835904A413D8"
+					type: "checkmark"
+				}
+			]
+			x: 19.05d
+			y: 61.550000000000004d
+		}
+	]
+}

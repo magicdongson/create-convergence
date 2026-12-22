@@ -1,0 +1,26 @@
+{
+  "type": "create:crushing",
+  "processing_time": 300,
+  "ingredients": [
+    {
+      "item": "thaumaturge:ore_cinnabar"
+    }
+  ],
+  "results": [
+    {
+      "id": "thaumaturge:raw_cinnabar"
+    },
+    {
+      "id": "thaumaturge:raw_cinnabar",
+      "chance": 0.75
+    },
+    {
+      "id": "create:experience_nugget",
+      "chance": 0.75
+    },
+    {
+      "id": "minecraft:cobblestone",
+      "chance": 0.125
+    }
+  ]
+}

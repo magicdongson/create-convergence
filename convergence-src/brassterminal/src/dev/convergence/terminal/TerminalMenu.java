@@ -41,6 +41,8 @@ public class TerminalMenu extends AbstractContainerMenu {
     private StorageNetwork network;
     private int ticks, lastHash = Integer.MIN_VALUE;
     private boolean forceSync = true;
+    /** The grid the shown result was made for. */
+    private final ItemStack[] seen = new ItemStack[9];
     /** Client copy of the network contents. */
     public List<StorageNetwork.Entry> entries = new ArrayList<>();
     public int revision;
@@ -56,6 +58,7 @@ public class TerminalMenu extends AbstractContainerMenu {
 
     private TerminalMenu(int id, Inventory inv, BlockPos pos, TerminalBlockEntity be, boolean client) {
         super(BrassTerminal.TERMINAL_MENU.get(), id);
+        java.util.Arrays.fill(seen, ItemStack.EMPTY);
         this.player = inv.player;
         this.level = player.level();
         this.pos = pos;
@@ -94,6 +97,7 @@ public class TerminalMenu extends AbstractContainerMenu {
 
     @Override
     public void broadcastChanges() {
+        if (crafting && player instanceof ServerPlayer && gridMoved()) updateResult();
         super.broadcastChanges();
         if (!(player instanceof ServerPlayer sp)) return;
         if (++ticks >= BrassTerminal.Config.REFRESH_TICKS.get() || forceSync) {
@@ -155,6 +159,23 @@ public class TerminalMenu extends AbstractContainerMenu {
         broadcastChanges();
     }
 
+    /** The grid belongs to the block, so another player can change it while this menu is open. */
+    private boolean gridMoved() {
+        boolean moved = false;
+        for (int i = 0; i < 9; i++) {
+            ItemStack now = craftSlots.getItem(i);
+            if (ItemStack.isSameItemSameComponents(now, seen[i])) continue;
+            seen[i] = now.copyWithCount(1);
+            moved = true;
+        }
+        return moved;
+    }
+
+    @Override
+    public boolean canTakeItemForPickAll(ItemStack stack, Slot slot) {
+        return slot.container != result && super.canTakeItemForPickAll(stack, slot);
+    }
+
     @Override
     public void slotsChanged(Container c) {
         if (c == craftSlots && crafting) updateResult();
@@ -179,6 +200,12 @@ public class TerminalMenu extends AbstractContainerMenu {
     private final class NetworkResultSlot extends ResultSlot {
         NetworkResultSlot(Player p, TransientCraftingContainer grid, Container res, int idx, int x, int y) {
             super(p, grid, res, idx, x, y);
+        }
+
+        @Override
+        public boolean mayPickup(Player p) {
+            if (p instanceof ServerPlayer && gridMoved()) updateResult(); // never hand out a result for a grid that is gone
+            return hasItem() && super.mayPickup(p);
         }
 
         @Override
@@ -210,6 +237,7 @@ public class TerminalMenu extends AbstractContainerMenu {
             else slot.setChanged();
             if (stack.getCount() == copy.getCount()) return ItemStack.EMPTY;
             slot.onTake(p, stack);
+            if (!stack.isEmpty()) p.drop(stack, false); // no room left: drop the rest, as a crafting table does
             return copy;
         }
         // Grid or player inventory → network (falls back to the player inventory for grid items).

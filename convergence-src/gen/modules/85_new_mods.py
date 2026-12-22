@@ -36,7 +36,7 @@ def build(g):
              "item.upfall.smithing_template.levitite_upgrade.additions_slot_description": "Add Sky Levitite Ingot",
              "item.upfall.smithing_template.levitite_upgrade.ingredients": "Sky Levitite Ingot",
              "message.upfall.incantation.no_piece": "Place a Sky Levitite piece on the Quantum Pedestal first"}
-    g.file("assets/upfall/lang/en_us.json", lang)
+    g.lang("upfall", lang)
 
     # ---- Enchantment Industry: Iron's tables sit inside its machines
     g.replace_key(E + "crafting/printer", "=", "irons_spellbooks:inscription_table")

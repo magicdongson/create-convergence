@@ -36,7 +36,7 @@ chapter("lso", "&aLegendary Survival", LSO + "canteen", "world", "Thirst, temper
     Q("l.herbs", "item:" + LSO + "healing_herbs", None, "A plant for healing, found in meadows.", "l.aid", -2, -2.5),
     Q("l.heart", "item:" + LSO + "heart_container", None, "Increases your max health.", "l.medkit", -2, -5.5, size=1.25, sh="hexagon", xp=80),
     Q("l.sun", "item:" + LSO + "sun_fern_seeds", None, "Sun ferns grow in hot places and ice ferns in the cold; both make potions.", "l.herbs", -4, -2.5, opt=True),
-    Q("l.cal", "item:sereneseasons:calendar", "Season calendar", "Shows the date and the season: crops die in winter unless planted in a greenhouse. Serene Seasons plus LSO makes the year matter.", "l.intro", -2, 0, size=1.25, xp=30),
+    Q("l.cal", "item:sereneseasons:calendar", "Season calendar", "Shows the date and the season. Crops slow down or stop out of season, unless you keep them warm in a glass greenhouse with a Greenhouse Radiator. The cold is hard on you too.", "l.intro", -2, 0, size=1.25, xp=30),
     Q("l.sensor", "item:sereneseasons:season_sensor", None, "Redstone output by season: automate greenhouses and heaters.", "l.cal", -4, 0, opt=True),
     Q("l.cal2", "item:" + LSO + "seasonal_calendar", None, "A calendar item for your bag.", "l.cal", -4, 1.5, opt=True),
     Q("l.chalice", "item:" + LSO + "nether_chalice", None, "Collects steam and heat from the Nether: needed in the Nether.", "l.coat", 10, -1.5, opt=True),

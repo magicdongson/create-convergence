@@ -158,7 +158,7 @@ _q.append(Q("web.quiet", "check", "Mods without a tech tree", [
     "&6World&r: Tectonic, Terrain Slabs, YUNG's structures, Streams Reflowing, Traveler's Titles, TreeChop",
     "&6Combat and levels&r: Tyz's Skills, Combat Roll, Block XP",
     "&6Handy&r: JEI, Jade, Mouse Tweaks, Klee Slabs, Sorted, Better Days",
-    "&6Looks&r: Iris, Particular, Subtle Effects, Rustling Leaves, Item Physic, Diorama"],
+    "&6Looks&r: Iris, Subtle Effects, Rustling Leaves, Item Physic, Diorama"],
     (), 0.95, _y, sh="gear", size=1.25, xp=0, icon="minecraft:map", opt=True))
 _im.append((wheel(), WIDTH + 1.5, -1, 27))
 chapter("web", "&bMod Map", "create:display_link", "guide", "Every mod's path, and how they link", _q,

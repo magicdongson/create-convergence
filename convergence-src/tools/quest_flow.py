@@ -69,6 +69,7 @@ def alts(x):
     if isinstance(x, str): return expand(x[1:]) if x.startswith("#") else ({x} if ":" in x else set())
     if isinstance(x, list): return set().union(*map(alts, x))
     if isinstance(x, dict):
+        if x.get("type") == "neoforge:difference": return alts(x["base"]) - alts(x["subtracted"])
         if isinstance(x.get("tag"), str): return expand(x["tag"].lstrip("#"))
         for k in ("item", "id", "items", "ingredient", "children", "base"):
             if k in x: return alts(x[k])
@@ -76,7 +77,7 @@ def alts(x):
 
 
 OUT = ("result", "results", "output", "outputs")
-SKIP = {"type", "required_school", "category", "group", "neoforge:conditions", "show_notification", "pattern", "conditions", "experience",
+SKIP = {"type", "requirement", "required_school", "category", "group", "neoforge:conditions", "show_notification", "pattern", "conditions", "experience",
         "processing_time", "heat_requirement", "transitional_item", "allowedTools", "anvilLevel", *OUT}
 
 

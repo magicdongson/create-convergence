@@ -15,5 +15,7 @@
   "upgrade.upfall.levitite_upgrade": "Sky Levitite Upgrade",
   "item.upfall.smithing_template.levitite_upgrade.additions_slot_description": "Add Sky Levitite Ingot",
   "item.upfall.smithing_template.levitite_upgrade.ingredients": "Sky Levitite Ingot",
-  "message.upfall.incantation.no_piece": "Place a Sky Levitite piece on the Quantum Pedestal first"
+  "message.upfall.incantation.no_piece": "Place a Sky Levitite piece on the Quantum Pedestal first",
+  "block.upfall.pedestal": "Upfall Pedestal",
+  "block.upfall.rope": "Sky Rope"
 }

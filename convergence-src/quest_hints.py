@@ -40,7 +40,7 @@ NEEDS = {
 }
 # needed quests in the same chapter whose line would run through other quests; the text above names them instead
 SAID = {("e.alt", "e.rod"), ("e.tesla", "e.spool"), ("tc.assembler", "th.workbench"), ("tc.ignis", "th.tube")}
-BASE = {"ars_nouveau:frostaya_pod", "ars_nouveau:bombegranate_pod", "farmers_spell:amethyst_beetroot", "ars_nouveau:mendosteen_pod", "ars_nouveau:bastion_pod", "ars_nouveau:sourceberry_bush", "betternether:nether_reed_stem", "betternether:agave_leaf", "ars_nouveau:starbuncle_shards", "ars_nouveau:whirlisprig_shards", "ars_nouveau:drygmy_shard", "ars_nouveau:wixie_shards",
+BASE = {"ec_ad:chorusoatl_egg", "ec_ad:obsidiceratops_egg", "ars_nouveau:frostaya_pod", "ars_nouveau:bombegranate_pod", "farmers_spell:amethyst_beetroot", "ars_nouveau:mendosteen_pod", "ars_nouveau:bastion_pod", "ars_nouveau:sourceberry_bush", "betternether:nether_reed_stem", "betternether:agave_leaf", "ars_nouveau:starbuncle_shards", "ars_nouveau:whirlisprig_shards", "ars_nouveau:drygmy_shard", "ars_nouveau:wixie_shards",
         "ars_nouveau:wilden_tribute", "ars_nouveau:bookwyrm_charm", "thaumaturge:arcane_workbench", "thaumaturge:golem_press",
         "thaumaturge:golem_builder", "thaumaturge:void_seed", "thaumaturge:rare_earth"}
 # their loot entries are side finds, or the quest text already covers them

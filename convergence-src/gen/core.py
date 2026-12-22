@@ -102,6 +102,12 @@ class Gen:
         self.file(f"data/{ns}/tags/{kind}/{path}.json",
                   {"replace": False, "values": [{"id": v, "required": False} for v in have]})
 
+    def lang(self, ns, names):
+        """Rename things of another mod. Several modules may rename in the same mod."""
+        self.langs = getattr(self, "langs", {})
+        self.langs.setdefault(ns, {}).update(names)
+        self.file(f"assets/{ns}/lang/en_us.json", self.langs[ns])
+
     def loot(self, name, target, table):
         """Add our loot table `table` to another mod's loot table `target`."""
         self.file(f"data/convergence/loot_modifiers/{name}.json", {"type": "neoforge:add_table", "table": table,

@@ -32,6 +32,8 @@ for c in E.CH:
 
 import qc_flow  # noqa
 print("flowchart: %d crossing lines, starts at %s, %d arrows" % qc_flow.build())
+import qc_goals  # noqa
+print("wishes: %d cards, %d links" % qc_goals.build())
 quest_layout.apply(E.CH)
 nq, nimg, stats = E.write_all(OUT, REFS)
 # drop stale PNGs that no quest references

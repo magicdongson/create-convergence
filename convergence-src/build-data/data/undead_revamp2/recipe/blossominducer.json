@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "undead_revamp2:devilurchin"
+    },
+    {
+      "item": "minecraft:cherry_log"
+    }
+  ],
+  "result": {
+    "id": "undead_revamp2:cherryblossominducer",
+    "count": 1
+  }
+}

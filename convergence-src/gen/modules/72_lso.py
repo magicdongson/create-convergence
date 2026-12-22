@@ -41,4 +41,4 @@ def build(g):
                              "minecraft:glow_berries": "glow_berries_juice", "minecraft:pumpkin": "pumpkin_juice"}.items():
             g.write(f"convergence:mixing/{juice}", {"type": "create:mixing",
                 "ingredients": [g.I(fruit), g.I(fruit), g.I("legendarysurvivaloverhaul:purified_water_bottle")],
-                "results": [g.res(f"legendarysurvivaloverhaul:{juice}")]})
+                "results": [g.res("farmersdelight:melon_juice" if juice == "melon_juice" and g.has("farmersdelight") else f"legendarysurvivaloverhaul:{juice}")]})

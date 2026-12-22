@@ -373,7 +373,7 @@
 	daysPerSeason = 6
 	#Long summer days and short winter ones: the sun is up for about 14.5 hours at midsummer
 	#and 9.5 at midwinter, instead of 12 all year.
-	seasonalDayLength = true
+	seasonalDayLength = false
 	#Automatically synchronize with Serene Seasons, Ecliptic Seasons, Homeostatic Seasons, or Forge Seasons when installed.
 	preferExternalSeasons = true
 	#Block distance along Z axis for Northern/Southern hemisphere inversion.
@@ -407,7 +407,7 @@
 
 [heat_and_steam]
 	#Enable player thermal comfort, cold breath condensation, and freezing risk.
-	enablePlayerTemperatureEffects = true
+	enablePlayerTemperatureEffects = false
 	#Damage entities that stand in scalding (steaming) or very hot water. The chilling effect of hot fluids still applies while this is off.
 	enableScaldingDamage = true
 	#Let the Nether's heat and the End's cold wear a player down and hurt them as a heatwave or a deep freeze does. Off, only the weather, hot or cold water and fire do: nobody is burnt or frozen just for being in the Nether or the End.

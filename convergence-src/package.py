@@ -5,7 +5,8 @@ BUILD, OUT = sys.argv[1], sys.argv[2]
 AFTER = ["create", "createaddition", "create_wizardry", "irons_spellbooks", "cataclysm", "ec_ad", "subterrous", "simulated",
          "aeronautics", "ftbquests", "lithostitched", "tectonic", "natures_spirit", "ars_nouveau", "thaumaturge",
          "create_thaumaturgy", "legendarysurvivaloverhaul", "backpacked", "farmersdelight", "brassterminal", "undead_revamp2",
-         "upfall", "create_enchantment_industry", "arsdelight", "farmers_spell", "naturalist", "betterend", "betternether", "icys_better_horses"]
+         "upfall", "create_enchantment_industry", "arsdelight", "farmers_spell", "naturalist", "betterend", "betternether", "icys_better_horses",
+         "terrain_slabs", "sereneseasons", "aeronauticswinds"]
 toml = '''modLoader="lowcodefml"
 loaderVersion="[4,)"
 license="MIT"

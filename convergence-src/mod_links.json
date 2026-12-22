@@ -89,6 +89,12 @@
 "arsdelight:wilden_spike_powder"
 ]
 ],
+"ars_nouveau brassterminal": [
+1,
+[
+"ars_nouveau:storage_lectern"
+]
+],
 "ars_nouveau create": [
 15,
 [
@@ -155,7 +161,7 @@
 ]
 ],
 "bclib betterend": [
-25,
+24,
 [
 "betterend:aeternium_axe_head",
 "betterend:aeternium_forged_plate",
@@ -197,8 +203,9 @@
 ]
 ],
 "betternether cataclysm": [
-1,
+2,
 [
+"betternether:obsidian_tile",
 "cataclysm:flame_eye"
 ]
 ],
@@ -345,7 +352,7 @@
 ]
 ],
 "create createaddition": [
-62,
+61,
 [
 "cataclysm:mech_eye",
 "createaddition:electrum_ingot",
@@ -376,11 +383,11 @@
 ]
 ],
 "create farmersdelight": [
-23,
+24,
 [
+"farmersdelight:melon_juice",
 "farmersdelight:milk_bottle",
-"farmersdelight:rotten_tomato",
-"create_integrated_farming:fishing_net"
+"farmersdelight:rotten_tomato"
 ]
 ],
 "create framedblocks": [
@@ -485,11 +492,11 @@
 ]
 ],
 "create thaumaturge": [
-154,
+144,
 [
-"create:experience_nugget",
-"create:experience_nugget",
-"create:experience_nugget"
+"thaumaturge:nugget_quicksilver",
+"create:copper_nugget",
+"minecraft:gold_nugget"
 ]
 ],
 "create undead_revamp2": [
@@ -559,9 +566,9 @@
 "create_thaumaturgy thaumaturge": [
 131,
 [
+"create_thaumaturgy:void_door",
 "create_thaumaturgy:arcane_assembler",
-"create_thaumaturgy:arcane_formula",
-"create_thaumaturgy:arcane_projector"
+"create_thaumaturgy:arcane_formula"
 ]
 ],
 "create_wizardry createaddition": [
@@ -640,6 +647,12 @@
 "farmers_spell:dragonskin_aspic"
 ]
 ],
+"farmersdelight legendarysurvivaloverhaul": [
+1,
+[
+"farmersdelight:melon_juice"
+]
+],
 "farmersdelight lendersdelight": [
 31,
 [
@@ -689,6 +702,12 @@
 "legendarysurvivaloverhaul:snow_boots",
 "legendarysurvivaloverhaul:snow_chestplate",
 "legendarysurvivaloverhaul:snow_helmet"
+]
+],
+"legendarysurvivaloverhaul sereneseasons": [
+1,
+[
+"legendarysurvivaloverhaul:seasonal_calendar"
 ]
 ],
 "offroad simulated": [

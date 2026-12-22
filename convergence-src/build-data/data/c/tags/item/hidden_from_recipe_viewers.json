@@ -1,0 +1,945 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "legendarysurvivaloverhaul:sponge",
+      "required": false
+    },
+    {
+      "id": "legendarysurvivaloverhaul:melon_juice",
+      "required": false
+    },
+    {
+      "id": "betternether:basalt_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:netherrack_slab",
+      "required": false
+    },
+    {
+      "id": "betterend:end_stone_slab",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_ap_magic_sword",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_ap_sword",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_chromatic_aberration",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_curio",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_dome",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_gun",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_imbue_curio",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_imbue_staff",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_impact_frame_blue",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_impact_frame_green",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_impact_frame_purple",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_impact_frame_red",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_impact_frame_white",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_impact_frame_white_aberration",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_loot_bag",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_passive_ability_spellbook",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_ribbon",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_roar",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_roar_ring",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_sheath",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_staff",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_trail",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_unqiue_ability_spellbook",
+      "required": false
+    },
+    {
+      "id": "aeronautics:black_envelope_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "aeronautics:blue_envelope_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "aeronautics:brown_envelope_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "aeronautics:cyan_envelope_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "aeronautics:gray_envelope_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "aeronautics:green_envelope_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "aeronautics:light_blue_envelope_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "aeronautics:light_gray_envelope_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "aeronautics:lime_envelope_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "aeronautics:magenta_envelope_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "aeronautics:orange_envelope_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "aeronautics:pink_envelope_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "aeronautics:purple_envelope_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "aeronautics:red_envelope_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "aeronautics:white_envelope_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "aeronautics:yellow_envelope_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "aeronauticswinds:anchor",
+      "required": false
+    },
+    {
+      "id": "aeronauticswinds:creative_greenhouse_radiator",
+      "required": false
+    },
+    {
+      "id": "aeronauticswinds:heavy_anchor",
+      "required": false
+    },
+    {
+      "id": "aeronauticswinds:light_anchor",
+      "required": false
+    },
+    {
+      "id": "aeronauticswinds:tab_spacer",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:alakarkinos_hat",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:blank_glyph",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:creative_source_jar",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:debug",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:drygmy_stone",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:mage_block",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:portal",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:whirlisprig_flower",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:wixie_cauldron",
+      "required": false
+    },
+    {
+      "id": "bountifulfares:rootwood_pickets",
+      "required": false
+    },
+    {
+      "id": "bountifulfares:rootwood_trellis",
+      "required": false
+    },
+    {
+      "id": "bountifulfares:virid_pickets",
+      "required": false
+    },
+    {
+      "id": "bountifulfares:virid_trellis",
+      "required": false
+    },
+    {
+      "id": "cataclysm:boss_respawner",
+      "required": false
+    },
+    {
+      "id": "cataclysm:chain_of_soul_binding",
+      "required": false
+    },
+    {
+      "id": "cataclysm:enderite_block",
+      "required": false
+    },
+    {
+      "id": "cataclysm:enderite_ingot",
+      "required": false
+    },
+    {
+      "id": "cataclysm:lionfish_spike",
+      "required": false
+    },
+    {
+      "id": "cataclysm:obsidian_fence",
+      "required": false
+    },
+    {
+      "id": "caverns_and_chasms:chiseled_wolfram_bricks",
+      "required": false
+    },
+    {
+      "id": "caverns_and_chasms:wolfram_brick_slab",
+      "required": false
+    },
+    {
+      "id": "caverns_and_chasms:wolfram_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "caverns_and_chasms:wolfram_brick_wall",
+      "required": false
+    },
+    {
+      "id": "caverns_and_chasms:wolfram_bricks",
+      "required": false
+    },
+    {
+      "id": "create:andesite_encased_cogwheel",
+      "required": false
+    },
+    {
+      "id": "create:andesite_encased_large_cogwheel",
+      "required": false
+    },
+    {
+      "id": "create:andesite_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "create:brass_encased_cogwheel",
+      "required": false
+    },
+    {
+      "id": "create:brass_encased_large_cogwheel",
+      "required": false
+    },
+    {
+      "id": "create:brass_encased_shaft",
+      "required": false
+    },
+    {
+      "id": "create:chromatic_compound",
+      "required": false
+    },
+    {
+      "id": "create:copper_backtank_placeable",
+      "required": false
+    },
+    {
+      "id": "create:crushed_raw_aluminum",
+      "required": false
+    },
+    {
+      "id": "create:crushed_raw_lead",
+      "required": false
+    },
+    {
+      "id": "create:crushed_raw_nickel",
+      "required": false
+    },
+    {
+      "id": "create:crushed_raw_osmium",
+      "required": false
+    },
+    {
+      "id": "create:crushed_raw_platinum",
+      "required": false
+    },
+    {
+      "id": "create:crushed_raw_silver",
+      "required": false
+    },
+    {
+      "id": "create:crushed_raw_tin",
+      "required": false
+    },
+    {
+      "id": "create:crushed_raw_uranium",
+      "required": false
+    },
+    {
+      "id": "create:handheld_worldshaper",
+      "required": false
+    },
+    {
+      "id": "create:netherite_backtank_placeable",
+      "required": false
+    },
+    {
+      "id": "create:refined_radiance",
+      "required": false
+    },
+    {
+      "id": "create:refined_radiance_casing",
+      "required": false
+    },
+    {
+      "id": "create:shadow_steel",
+      "required": false
+    },
+    {
+      "id": "create_connected:andesite_encased_cross_connector",
+      "required": false
+    },
+    {
+      "id": "create_connected:brass_encased_cross_connector",
+      "required": false
+    },
+    {
+      "id": "create_connected:creative_fluid_vessel",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:blurple_inventory_node",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:blurple_ledger",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:blurple_marlstone",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:blurple_marlstone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:blurple_marlstone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:blurple_marlstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:blurple_marlstone_bricks",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:blurple_marlstone_slab",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:blurple_marlstone_stairs",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:blurple_marlstone_wall",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:canary_inventory_node",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:canary_ledger",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:canary_marlstone",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:canary_marlstone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:canary_marlstone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:canary_marlstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:canary_marlstone_bricks",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:canary_marlstone_slab",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:canary_marlstone_stairs",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:canary_marlstone_wall",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:coral_inventory_node",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:coral_ledger",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:coral_marlstone",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:coral_marlstone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:coral_marlstone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:coral_marlstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:coral_marlstone_bricks",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:coral_marlstone_slab",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:coral_marlstone_stairs",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:coral_marlstone_wall",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:lavender_inventory_node",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:lavender_ledger",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:lavender_marlstone",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:lavender_marlstone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:lavender_marlstone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:lavender_marlstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:lavender_marlstone_bricks",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:lavender_marlstone_slab",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:lavender_marlstone_stairs",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:lavender_marlstone_wall",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:rose_inventory_node",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:rose_ledger",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:rose_marlstone",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:rose_marlstone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:rose_marlstone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:rose_marlstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:rose_marlstone_bricks",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:rose_marlstone_slab",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:rose_marlstone_stairs",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:rose_marlstone_wall",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sacramento_inventory_node",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sacramento_ledger",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sacramento_marlstone",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sacramento_marlstone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sacramento_marlstone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sacramento_marlstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sacramento_marlstone_bricks",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sacramento_marlstone_slab",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sacramento_marlstone_stairs",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sacramento_marlstone_wall",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sangria_inventory_node",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sangria_ledger",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sangria_marlstone",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sangria_marlstone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sangria_marlstone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sangria_marlstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sangria_marlstone_bricks",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sangria_marlstone_slab",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sangria_marlstone_stairs",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sangria_marlstone_wall",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sky_inventory_node",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sky_ledger",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sky_marlstone",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sky_marlstone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sky_marlstone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sky_marlstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sky_marlstone_bricks",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sky_marlstone_slab",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sky_marlstone_stairs",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:sky_marlstone_wall",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:umber_inventory_node",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:umber_ledger",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:umber_marlstone",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:umber_marlstone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:umber_marlstone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:umber_marlstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:umber_marlstone_bricks",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:umber_marlstone_slab",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:umber_marlstone_stairs",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:umber_marlstone_wall",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:wasabi_inventory_node",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:wasabi_ledger",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:wasabi_marlstone",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:wasabi_marlstone_brick_slab",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:wasabi_marlstone_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:wasabi_marlstone_brick_wall",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:wasabi_marlstone_bricks",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:wasabi_marlstone_slab",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:wasabi_marlstone_stairs",
+      "required": false
+    },
+    {
+      "id": "delicate_dyes:wasabi_marlstone_wall",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:debug_pumpkin_pie",
+      "required": false
+    },
+    {
+      "id": "ftblibrary:icon_item",
+      "required": false
+    },
+    {
+      "id": "ftbquests:barrier",
+      "required": false
+    },
+    {
+      "id": "ftbquests:custom_icon",
+      "required": false
+    },
+    {
+      "id": "ftbquests:detector",
+      "required": false
+    },
+    {
+      "id": "ftbquests:lootcrate",
+      "required": false
+    },
+    {
+      "id": "ftbquests:missing_item",
+      "required": false
+    },
+    {
+      "id": "ftbquests:stage_barrier",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:claymore",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:gold_crown",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:wimpy_spell_book",
+      "required": false
+    },
+    {
+      "id": "legendarysurvivaloverhaul:shield_container",
+      "required": false
+    },
+    {
+      "id": "moonlight:spawn_box",
+      "required": false
+    },
+    {
+      "id": "nomansland:trimmed_rootwood_planks",
+      "required": false
+    },
+    {
+      "id": "nomansland:trimmed_virid_planks",
+      "required": false
+    },
+    {
+      "id": "sereneseasons:ss_icon",
+      "required": false
+    },
+    {
+      "id": "simulated:creative_physics_staff",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:cluster_lead",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:cluster_silver",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:cluster_tin",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:creative_flux_sponge",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:creative_node_placer",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:eldritch_pillar",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:jar_creative",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:thaumonomicon_cheat",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:wand_cap_silver_inert",
+      "required": false
+    },
+    {
+      "id": "undead_revamp2:boulderthrow",
+      "required": false
+    },
+    {
+      "id": "undead_revamp2:coffinbreadstage_2",
+      "required": false
+    },
+    {
+      "id": "undead_revamp2:coffinbreadstage_3",
+      "required": false
+    },
+    {
+      "id": "undead_revamp2:coffinbreadstage_4",
+      "required": false
+    },
+    {
+      "id": "undead_revamp2:customicon",
+      "required": false
+    },
+    {
+      "id": "undead_revamp2:customicontwo",
+      "required": false
+    },
+    {
+      "id": "undead_revamp2:honniethrow",
+      "required": false
+    },
+    {
+      "id": "undead_revamp2:pregnantnecc",
+      "required": false
+    },
+    {
+      "id": "undead_revamp2:spitternecc",
+      "required": false
+    },
+    {
+      "id": "undead_revamp2:windtext",
+      "required": false
+    },
+    {
+      "id": "undead_revamp2:woodennestharvest_1",
+      "required": false
+    },
+    {
+      "id": "undead_revamp2:woodennestharvest_2",
+      "required": false
+    }
+  ]
+}

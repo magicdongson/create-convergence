@@ -7,7 +7,8 @@ def build(g):
     ores = {"cinnabar": ("thaumaturge:raw_cinnabar", 1), "amber": ("thaumaturge:amber", 2), "quartz": ("minecraft:quartz", 2)}
     for ore, (drop, n) in ores.items():
         for stone, rest in (("ore", "minecraft:cobblestone"), ("deepslate_ore", "minecraft:cobbled_deepslate")):
-            g.write(f"convergence:crushing/thaumaturge_{stone}_{ore}", {"type": "create:crushing", "processing_time": 300,
+            other = f"create_thaumaturgy:crushing/{stone}_{ore}"  # that add-on crushes them too: replace its recipe, not double it
+            g.write(other if g.exists(other) else f"convergence:crushing/thaumaturge_{stone}_{ore}", {"type": "create:crushing", "processing_time": 300,
                 "ingredients": [g.I(f"thaumaturge:{stone}_{ore}")],
                 "results": [r(drop, n + (stone == "deepslate_ore")), r(drop, 1, 0.75), r("create:experience_nugget", 1, 0.75), r(rest, 1, 0.125)]})
     # Cinnabar -> quicksilver in a heated basin (alternative to the Thaumaturge smelter route).

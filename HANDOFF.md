@@ -131,6 +131,15 @@ unless it's marked **PENDING**.
 - Farmer's Spell 1.0.7.1 ships four broken bottle-filling recipes (`neoforge:fluid`); ours replace them. The build stops if an update fixes them, and that block can then go.
 - Known, happens now and then: quitting can hang on "Saving worlds". Seen once in many closes on 2026-12-21. A thread dump showed `ChunkMap.processUnloads` re-queuing `scheduleUnload` without end, which looks like quitting while a chunk is still generating (Voxy World Gen keeps generating in the background). Three repeats closed normally.
 - Quest pictures use the icons from the Ashen pack, so redraw and commit them after changing that pack.
+- **Pack polish after Vazkii's "How I Design Modpacks" (2026-12-22):**
+  - `tools/pack_audit.py [names|clashes|loops|looks]` finds same-name items, recipes that fight over the same ingredients, item-multiplying loops, and missing textures. Run it after adding a mod. The clashes it still lists are harmless: BCLib already prefers the BetterEnd/BetterNether wood variants, and FramedBlocks and crystal blocks differ by data the tool cannot see.
+  - `86_polish.py` holds the fixes: clashes, twins, renames (`g.lang`), exploits, and what leaves JEI (`gen/hidden_items.json`, with a reason per item, goes into `c:hidden_from_recipe_viewers`).
+  - One system per job, set in `config/`: LSO owns body temperature (Atmospherics' is off), Atmospherics owns crop seasons (Serene's are off), Slice & Dice basin cooking is off, doubled particles are off. The Ars Storage Lectern needs Storage Links.
+  - The Undead Revamped spawns only in the Overworld; its spawn entries used to fill the Nether's and the End's lists too.
+  - Exploits closed: crucible iron and gold nuggets, Drygmy boss trophies, dinosaur egg trades, BetterEnd alloying bonus metal, electrum without mithril, and a two-player dupe in the Crafting Terminal. Not audited: villager trades and other code-only behaviour.
+  - `qc_goals.py` is the "What Do You Want to Do?" page: wishes that link to quests. Add a line to `WISHES` to add one.
+  - Removed as duplicates, on request: Particular, Inventory Particles, Particle Effects, Inventory Essentials. Subtle Effects draws the waterfalls now, Atmospherics the fireflies; Mouse Tweaks and Sorted cover the inventory. MossyLib is left over and nothing needs it.
+  - `options.txt` in git carries the default keybinds (J opens the quest book). It is also each player's live file, so commit only key lines.
 - `g.tag()` merges when several modules add to one tag (it used to overwrite).
 - Checked with a temporary datapack: The Upfall generates, its structures and biomes can be located, and all the new recipes are registered. Not tried by hand yet: walking The Upfall, its gravity next to airships, the Blaze machines, the arcane pot, animal spawning balance.
 - Run `gen_quests.py` with the game CLOSED: the game writes its own copy of the quest files when it exits, which undoes a book generated while it was open.

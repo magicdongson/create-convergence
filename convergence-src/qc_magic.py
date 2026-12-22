@@ -11,7 +11,7 @@ art.strip("st_familiars", "Helper creatures", [
     ("ars_nouveau:starbuncle_charm", "Starbuncle"), ("ars_nouveau:whirlisprig_charm", "Whirlisprig"), ("ars_nouveau:drygmy_charm", "Drygmy"),
     ("ars_nouveau:wixie_charm", "Wixie"), ("ars_nouveau:bookwyrm_charm", "Bookwyrm")], PUR)
 chapter("ars", "&dArs Nouveau", "ars_nouveau:archmage_spell_book", "magic", "Source magic, glyphs, familiars (+ Ars Creo, Ars 'n Spells)", [
-    Q("ar.gem", "item:ars_nouveau:source_gem", None, "Source is the mana of Ars Nouveau. Crushing an &bAmethyst Block&r in Create has a chance to drop a Source Gem; you also find them in amethyst geodes.\n"
+    Q("ar.gem", "item:ars_nouveau:source_gem", None, "Source is the mana of Ars Nouveau. Crushing an &bAmethyst Block&r in Create turns part of it into Source Gems; you also find them in amethyst geodes.\n"
       "@card:convergence:crushing/amethyst_block_source\n@img:st_ars", "a.crush", 0, 0, size=1.25, sh="hexagon", sub="Crystallised mana", xp=30),
     Q("ar.notebook", "item:ars_nouveau:worn_notebook", None, "Ars' in-game guidebook. Keep it handy: every glyph and ritual is described in it.", "ar.gem", 0, -2.5),
     Q("ar.jar", "item:ars_nouveau:source_jar", None, "Stores Source. Place a jar next to sources and links and your machines will draw from it.", "ar.gem", 2, 1.5),
@@ -40,7 +40,7 @@ chapter("ars", "&dArs Nouveau", "ars_nouveau:archmage_spell_book", "magic", "Sou
     Q("ar.whirli", "item:ars_nouveau:whirlisprig_charm", None, "Tends and bonemeals crops, and makes Sourceberry fields.", "ar.starby", 12, 0.5, opt=True),
     Q("ar.drygmy", "item:ars_nouveau:drygmy_charm", None, "Produces Source gems when fed by a Drygmy stone and nearby mobs.", "ar.starby", 12, 2, opt=True),
     Q("ar.wixie", "item:ars_nouveau:wixie_charm", None, "Crafts potions and items from a Wixie Cauldron.", "ar.starby", 14, 0.5, opt=True),
-    Q("ar.bookwyrm", "item:ars_nouveau:bookwyrm_charm", None, "Helps with storage lecterns: a sorting and retrieval system.", "ar.starby", 14, 2, opt=True),
+    Q("ar.bookwyrm", "item:ars_nouveau:bookwyrm_charm", None, "Looks after a Storage Lectern: a magic way to sort and fetch items. The lectern needs a Storage Link from the Brass Terminal.", "ar.starby", 14, 2, opt=True),
     Q("ar.dominion", "item:ars_nouveau:dominion_wand", None, "Bind and command your familiars and storage.", "ar.starby", 14, -1.5),
     Q("ar.ritual", "item:ars_nouveau:ritual_brazier", None, "Rituals alter weather, summon creatures, give flight. Check the notebook for ingredients.", "ar.apparatus", 10, -3.2),
     Q("ar.flight", "item:ars_nouveau:ritual_flight", None, "A ritual for gliding over the world without an airship. Lasts a while.", "ar.ritual", 12, -3.2, opt=True),
@@ -67,7 +67,7 @@ chapter("thaum", "&bThaumaturge", "thaumaturge:thaumonomicon", "magic", "Aspects
     Q("th.goggles", "item:thaumaturge:goggles_revealing", None, "Reveals aura and nodes at a glance.", "th.meter", 4, 3),
     Q("th.meter", "item:thaumaturge:thaumometer", None, "Scan blocks and creatures to learn their aspects.", "th.book", 2, 1.5),
     Q("th.ore", "item:thaumaturge:ore_cinnabar", "Cinnabar and Amber ores", "Thaumaturge's ores &bcrush in Create&r: Cinnabar, Amber and Quartz give extra drops plus experience nuggets. Native clusters wash into nuggets.\n"
-      "@card:convergence:crushing/thaumaturge_ore_cinnabar", "a.crush", 0, 3, sh="hexagon", xp=40),
+      "@card:create_thaumaturgy:crushing/ore_cinnabar", "a.crush", 0, 3, sh="hexagon", xp=40),
     Q("th.quick", "item:thaumaturge:quicksilver", None, "Two raw cinnabar in a heated basin make quicksilver.\n@card:convergence:mixing/quicksilver", ["th.ore", "b.basin"], 2, 3, xp=40),
     Q("th.amber", "item:thaumaturge:amber", None, "Also usable for Levitite and the Desert Eye. Unified with Archie's amber.", "th.ore", 2, 4.5, opt=True),
     Q("th.table", "item:thaumaturge:table_wood*2", "Research Table", "Place two Thaumaturge &eTables&r side by side and use &eScribing Tools&r on one. Combine aspects into theories here; it needs ink and paper.", "th.scribe", 4, -1.5),
@@ -144,7 +144,7 @@ chapter("spells", "&5Spellcraft: Iron's Spells", "irons_spellbooks:upgrade_orb",
 
 # ================================================================== CREATE: WIZARDRY
 chapter("wizardry", "&dCreate: Wizardry", "create_wizardry:arcane_casing", "magic", "Mana pipes, mithril, casters", [
-    Q("wz.casing", "item:create_wizardry:arcane_casing", None, "The casing of Create: Wizardry. Made from arcane essence and brass.", ["m.essence", "b.casing"], 0, 0, size=1.25, xp=50),
+    Q("wz.casing", "item:create_wizardry:arcane_casing", "Wizardry Casing", "The casing of Create: Wizardry: a lapis block with an Arcane Ingot pressed into it, by hand or with a Deployer.", ["m.essence", "b.casing"], 0, 0, size=1.25, xp=50),
     Q("wz.pipe", "item:create_wizardry:arcane_pipe", None, "Mana pipes: a pipe system for mana potions, bottles and buckets.", "wz.casing", 2, -1.5),
     Q("wz.pump", "item:create_wizardry:arcane_pump", None, "Pumps mana through pipes.", "wz.pipe", 4, -1.5),
     Q("wz.siphon", "item:create_wizardry:mana_siphon", None, "Draws mana from nearby sources into your factory.", ["wz.pump", "wz.sheet"], 6, -1.5),
