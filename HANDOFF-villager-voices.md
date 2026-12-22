@@ -3,10 +3,10 @@
 Last updated 2026-12-22.
 
 ## Current state
-**Blocked on a decision. No code, audio or jar exists yet.**
-- Villager News assets can't go in the repo.
-- The link-only route is gone too, because the port has been taken down; see "Update 2026-12-22" below.
-- Waiting on the user to approve route (a), the original-only voice mod.
+**DROPPED by the user on 2026-12-22.**
+- No code, audio or jar was made; nothing was downloaded.
+- This file records the licence and takedown findings, in case the idea comes back.
+- If it does, start from route (a) below; the port can't be used.
 
 ## What was checked
 Source: https://github.com/Luporion/villager-news-addon-neoforge-port. It is a fork of AKIRA-MEDIA's NeoForge port, which comes from MarcYohannTheScripter's Fabric port of the Bedrock add-on.
