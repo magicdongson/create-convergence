@@ -317,7 +317,7 @@
 ]
 ],
 "betterend create": [
-30,
+9,
 [
 "cataclysm:void_eye",
 "betterend:raw_amber",
@@ -332,28 +332,12 @@
 "betterend:amber_gem"
 ]
 ],
-"betterend farmersdelight": [
-20,
-[
-"betterend:dragon_tree_stripped_bark",
-"betterend:dragon_tree_stripped_log",
-"betterend:end_lotus_stripped_bark"
-]
-],
 "betterend immersiveengineering": [
 7,
 [
 "betterend:raw_amber",
 "betterend:ender_shard",
 "betterend:thallasium_raw"
-]
-],
-"betterend kaleidoscope_cookery": [
-15,
-[
-"minecraft:blue_dye",
-"minecraft:magenta_dye",
-"minecraft:cyan_dye"
 ]
 ],
 "betterend occultism": [
@@ -384,7 +368,7 @@
 ]
 ],
 "betternether create": [
-17,
+3,
 [
 "cataclysm:flame_eye",
 "betternether:cincinnasite",
@@ -395,14 +379,6 @@
 1,
 [
 "cataclysm:flame_eye"
-]
-],
-"betternether farmersdelight": [
-14,
-[
-"betternether:anchor_tree_stripped_bark",
-"betternether:anchor_tree_stripped_log",
-"betternether:mushroom_fir_stripped_bark"
 ]
 ],
 "betternether immersiveengineering": [
@@ -419,11 +395,11 @@
 ]
 ],
 "betternether kaleidoscope_cookery": [
-7,
+6,
 [
-"minecraft:gray_dye",
 "kaleidoscope_nether:black_apple_salad",
-"kaleidoscope_nether:ruby_steak"
+"kaleidoscope_nether:ruby_steak",
+"kaleidoscope_nether:nether_reed_stew"
 ]
 ],
 "betternether kaleidoscope_nether": [
@@ -668,11 +644,11 @@
 ]
 ],
 "create farmersdelight": [
-81,
+47,
 [
-"betterend:dragon_tree_stripped_bark",
-"betterend:dragon_tree_stripped_log",
-"betterend:end_lotus_stripped_bark"
+"farmersdelight:tree_bark",
+"farmersdelight:tree_bark",
+"farmersdelight:straw"
 ]
 ],
 "create framedblocks": [

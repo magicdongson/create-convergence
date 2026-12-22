@@ -74,7 +74,7 @@ MODS = {
     "kitchen": ("One kitchen", "kaleidoscope_cookery:stockpot", FOOD, ["farmersdelight", "mynethersdelight", "ends_delight", "oceansdelight", "lendersdelight"],
                 ["x.knife", "x.stove", "x.pot", "x.ocean", "x.nether", "x.lender"],
                 "Kaleidoscope's stations cook every Delight dish, from the first stove to meals made of boss meat. Kaleidoscope Contraption puts the kitchen on a train."),
-    "farming": ("Slice & Dice, Farming", "sliceanddice:slicer", FOOD, ["sliceanddice", "create_integrated_farming", "create_central_kitchen"], ["x.slicer", "x.sprinkler", "x.arm", "x.roost", "x.net"],
+    "farming": ("Slice & Dice, Farming", "sliceanddice:slicer", FOOD, ["sliceanddice", "create_integrated_farming"], ["x.slicer", "x.sprinkler", "x.arm", "x.roost", "x.net"],
                 "Automatic slicing, watering, egg roosts and fishing nets, all driven by Create."),
     "castforge": ("Cast and Forge", "create_wt:iron_pickaxe_head", TECH, ["create_wt", "advancednetherite", "cataclysm_weaponery"], ["cw.tiny", "cw.molten", "cw.head", "cw.tool", "an.iron", "an.armor"],
                   "Create Weaponry casts metal tools in Create Spouts. Advanced Netherite adds four tiers above netherite, and Cataclysm Weaponery makes Ignitium tools."),
