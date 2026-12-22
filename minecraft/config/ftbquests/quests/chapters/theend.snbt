@@ -22,7 +22,7 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["40B8ECEFB9323869"]
+			dependencies: ["40B8ECEFB9323869", "302381D31118380A"]
 			icon: {
 				id: "minecraft:end_stone"
 			}
@@ -44,6 +44,29 @@
 			]
 			x: 0.0d
 			y: 0.0d
+		}
+		{
+			dependencies: ["4336E19ADA7883F8"]
+			id: "302381D31118380A"
+			rewards: [
+				{
+					id: "220C9902CF31D7FF"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [
+				{
+					entity: "minecraft:ender_dragon"
+					id: "565628AFD8AB86A6"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: -2.0d
+			y: -4.0d
 		}
 		{
 			dependencies: ["696545133FDB8076"]

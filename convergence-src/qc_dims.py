@@ -17,7 +17,7 @@ chapter("nether", "&cThe Deep Nether", N + "nether_ruby", "world", "BetterNether
     Q("bn.ruby", f"item:{N}nether_ruby", None, "Deep red gems. The eye that leads to &6Ignis&r needs two.\n@card:convergence:crushing/nether_ruby_ore", "bn.cinc", 2, -3, size=1.25, sh="hexagon", xp=60),
     Q("bn.rubyarmor", f"item:{N}nether_ruby_chestplate", "Ruby Armor", "Stronger than cincinnasite, and the base for flaming ruby.", "bn.ruby", 2, -5, xp=80),
     Q("bn.template", f"item:{N}flaming_ruby_upgrade_smithing_template", "Flaming Template", "Search the libraries and wither towers.", "bn.city", 0, -5, xp=80),
-    Q("bn.flame", f"item:{N}flaming_ruby_chestplate", "Flaming Ruby Armor", "Upgrade ruby armor with the template and a Sculk Catalyst.", ["bn.rubyarmor", "bn.template"], 0, -7, size=1.5, sh="gear", xp=200),
+    Q("bn.flame", f"item:{N}flaming_ruby_chestplate", "Flaming Ruby Armor", "Upgrade ruby armor with the template and a netherite ingot.", ["bn.rubyarmor", "bn.template"], 0, -7, size=1.5, sh="gear", xp=200),
     Q("bn.city", "check", "Nether Cities", "Whole cities hide inside the rock. Chests hold templates, ruby gear and black apples.", "bn.intro", 0, -3, icon="minecraft:nether_bricks", xp=60),
     Q("bn.apple", f"item:{N}black_apple", None, "Grows in the wild, and turns up in chests.", "bn.intro", 0, 2),
     Q("bn.agave", f"item:{N}agave_medicine", None, "A simple cure from agave leaves.", "bn.apple", 2, 3),
@@ -32,7 +32,9 @@ chapter("nether", "&cThe Deep Nether", N + "nether_ruby", "world", "BetterNether
 art.strip("st_end", "End metals", [(X + "thallasium_ingot", "Thallasium"), (X + "terminite_ingot", "Terminite"), (X + "aeternium_ingot", "Aeternium")], (170, 110, 230))
 chapter("theend", "&5The Far End", X + "aeternium_ingot", "world", "BetterEnd: new islands, three metals and infusion", [
     Q("be.intro", "check", "A New End", "The outer islands now hold glowing forests, crystal mountains, sulphur springs and lakes. Fly: an airship or an elytra makes this much easier.\n@img:st_end",
-      "bn.intro", 0, 0, size=1.5, sh="gear", icon="minecraft:end_stone", xp=80),
+      ["bn.intro", "be.dragon"], 0, 0, size=1.5, sh="gear", icon="minecraft:end_stone", xp=80),
+    Q("be.dragon", "kill:minecraft:ender_dragon", "The Ender Dragon", "Kill the dragon to open the gateways to the outer islands, where BetterEnd's lands are. Come with Electric Age gear.",
+      "e.motor", -2, -4, size=1.25, xp=200),
     Q("be.raw", f"item:{X}thallasium_raw", None, "Mined from End stone. Crushing Wheels give about twice as much.\n@card:convergence:crushing/thallasium_ore", "be.intro", 2, 0, xp=50),
     Q("be.thal", f"item:{X}thallasium_ingot", None, "The first End metal.", "be.raw", 4, 0),
     Q("be.smelter", f"item:{X}end_stone_smelter", None, "Melts two things into an alloy. A heated Mechanical Mixer does the same job.", "be.thal", 4, -2),

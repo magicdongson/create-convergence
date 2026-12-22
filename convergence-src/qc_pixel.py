@@ -34,7 +34,7 @@ chapter("pixel", "&6Protection Pixel", P + "powerengine", "tech", "Steam-powered
       ["pp.plate", "b.sturdy"], 7.5, 2, opt=True, xp=60),
     Q("pp.lining", f"item:{P}chestplatelining+item:{P}leggingslining", "Linings", "Steel armor from Immersive Engineering, a Precision Mechanism and blaze powder. Every suit chestplate and pair of leggings starts from one.\n" + card("chestplatelingingloot", "Chestplate Lining"),
       ["pp.intro", "b.precision"], 2.5, 2, xp=80),
-    Q("pp.helm", f"item:{P}closed_helmet", "Suit Helmets", "Any helmet starts from a &6Steel Helmet&r. Closed can shrug off fire and helps you breathe while you swim. Night Demon sees in the dark, Plague clears bad effects, and Hunter marks what your arrows hit. Those three take &cparts of the undead&r: Somnolence Extract, an Acid Sack and Hunter Eyes. "
+    Q("pp.helm", f"item:{P}closed_helmet", "Suit Helmets", "Any helmet starts from a &6Steel Helmet&r. Closed can shrug off fire and helps you breathe while you swim. Night Demon sees in the dark, Plague clears bad effects, and Hunter marks what your arrows hit. Those three take &cparts of the undead&r: a Heavy Tooth, an Acid Sack and Hunter Eyes. "
       "Hammer, Lancer and Blood Prisoner are made for fighting.\n" + card("closedloot", "Closed Helmet"), ["pp.intro", "b.crafter"], 0, 2, xp=80),
     Q("pp.chest", f"item:{P}breaker_chestplate", "Suit Chestplates", "Breaker adds 3 damage to every hit. Pioneer digs faster, Worker-Hornet reaches farther, Typhoon swings faster and Falconnest sends out drones. "
       "Hellsnake, Magnetic Storm, Wings of Prism and Float Shield are there to try too.\n" + card("breakerloot", "Breaker Chestplate"), ["pp.lining", "b.crafter"], 5, 2, xp=80),

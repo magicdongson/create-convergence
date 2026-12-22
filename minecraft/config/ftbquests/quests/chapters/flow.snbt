@@ -17,12 +17,12 @@
 			y: -2.427d
 		}
 		{
-			height: 315.045d
+			height: 323.256d
 			image: "convergence:textures/quests/flowchart.png"
 			rotation: 0.0d
 			width: 124.385d
 			x: 52.308d
-			y: 134.019d
+			y: 137.538d
 		}
 	]
 	order_index: 37
@@ -1499,7 +1499,7 @@
 			hide_dependency_lines: true
 			id: "2F992E8A668D1A9D"
 			linked_quest: "297DB299F9D89536"
-			x: 20.0d
+			x: 19.5d
 			y: 103.0d
 			shape: "hexagon"
 			size: 1.25d
@@ -1508,7 +1508,7 @@
 			hide_dependency_lines: true
 			id: "17E76AA5EBF725A5"
 			linked_quest: "60AA154D81B6B011"
-			x: 18.25d
+			x: 17.75d
 			y: 106.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -1517,7 +1517,7 @@
 			hide_dependency_lines: true
 			id: "44B29908740FB233"
 			linked_quest: "6D5C5742C4D89DE7"
-			x: 20.0d
+			x: 19.75d
 			y: 108.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -1535,7 +1535,7 @@
 			hide_dependency_lines: true
 			id: "14C97887534D492A"
 			linked_quest: "6DE0222BE0AAE2A3"
-			x: 18.0d
+			x: 18.25d
 			y: 114.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -1562,7 +1562,7 @@
 			hide_dependency_lines: true
 			id: "0C57803C57FD1012"
 			linked_quest: "5CBFD5B6D4020BB5"
-			x: 25.0d
+			x: 24.5d
 			y: 106.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -1571,7 +1571,7 @@
 			hide_dependency_lines: true
 			id: "0B846755B6C99EA2"
 			linked_quest: "16CFB14C03316BB0"
-			x: 15.0d
+			x: 14.5d
 			y: 106.0d
 			shape: "hexagon"
 			size: 1.0d
@@ -1607,7 +1607,7 @@
 			hide_dependency_lines: true
 			id: "7D2CB76E337C2F04"
 			linked_quest: "2DA03CC23B2D2120"
-			x: 21.5d
+			x: 21.25d
 			y: 106.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -1616,7 +1616,7 @@
 			hide_dependency_lines: true
 			id: "5A473815391AE113"
 			linked_quest: "077905B592676E7F"
-			x: 11.75d
+			x: 11.5d
 			y: 111.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -1643,7 +1643,7 @@
 			hide_dependency_lines: true
 			id: "26BDA6B12B044CB4"
 			linked_quest: "2DF1C4B6400C331E"
-			x: 8.25d
+			x: 8.0d
 			y: 117.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1679,7 +1679,7 @@
 			hide_dependency_lines: true
 			id: "42652AF36992C8C9"
 			linked_quest: "58BE1FA0C1AF755B"
-			x: 17.0d
+			x: 16.75d
 			y: 120.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -3209,7 +3209,7 @@
 			hide_dependency_lines: true
 			id: "5A1E537EAD386077"
 			linked_quest: "0FCDFD097B46F107"
-			x: 53.25d
+			x: 57.25d
 			y: 210.25d
 			shape: "octagon"
 			size: 1.75d
@@ -3218,8 +3218,8 @@
 			hide_dependency_lines: true
 			id: "0DDC363E3A5FD981"
 			linked_quest: "2CE189831C64C7FD"
-			x: 59.25d
-			y: 217.0d
+			x: 47.75d
+			y: 228.5d
 			shape: "octagon"
 			size: 1.0d
 		}
@@ -3227,8 +3227,8 @@
 			hide_dependency_lines: true
 			id: "00E893ED1B21AD94"
 			linked_quest: "3881A7F23416C082"
-			x: 55.0d
-			y: 214.0d
+			x: 54.25d
+			y: 217.0d
 			shape: "octagon"
 			size: 1.0d
 		}
@@ -3236,7 +3236,7 @@
 			hide_dependency_lines: true
 			id: "4A55F8B46B9CFD7A"
 			linked_quest: "6D4B4CDA68228254"
-			x: 48.5d
+			x: 56.75d
 			y: 214.0d
 			shape: "octagon"
 			size: 1.0d
@@ -3245,8 +3245,8 @@
 			hide_dependency_lines: true
 			id: "0DB344F392C76D8F"
 			linked_quest: "53FCE9D4E524CFC2"
-			x: 62.75d
-			y: 217.0d
+			x: 52.25d
+			y: 222.75d
 			shape: "octagon"
 			size: 1.0d
 		}
@@ -3254,8 +3254,8 @@
 			hide_dependency_lines: true
 			id: "0823D77A03D30F90"
 			linked_quest: "4CE08654E1AE6C91"
-			x: 51.75d
-			y: 214.0d
+			x: 55.75d
+			y: 219.75d
 			shape: "octagon"
 			size: 1.0d
 		}
@@ -3263,8 +3263,8 @@
 			hide_dependency_lines: true
 			id: "773E136275E341B5"
 			linked_quest: "710BCD3AE9693621"
-			x: 45.25d
-			y: 214.0d
+			x: 50.75d
+			y: 219.75d
 			shape: "octagon"
 			size: 1.0d
 		}
@@ -3272,8 +3272,8 @@
 			hide_dependency_lines: true
 			id: "4D2603DF9A058B15"
 			linked_quest: "77619181B6CF1C65"
-			x: 48.5d
-			y: 217.0d
+			x: 48.75d
+			y: 231.5d
 			shape: "octagon"
 			size: 1.0d
 		}
@@ -3281,8 +3281,8 @@
 			hide_dependency_lines: true
 			id: "772CBB1DF0CF1A76"
 			linked_quest: "0BDEBAA10D9FF828"
-			x: 58.25d
-			y: 214.0d
+			x: 48.0d
+			y: 225.5d
 			shape: "octagon"
 			size: 1.0d
 		}
@@ -3290,8 +3290,8 @@
 			hide_dependency_lines: true
 			id: "658537CB7DB180E8"
 			linked_quest: "1A48625C5C436191"
-			x: 57.0d
-			y: 210.25d
+			x: 51.25d
+			y: 225.5d
 			shape: "octagon"
 			size: 1.0d
 		}
@@ -3299,521 +3299,557 @@
 			hide_dependency_lines: true
 			id: "3DF955A0762FF39F"
 			linked_quest: "50322B861B4D2A8D"
-			x: 60.25d
+			x: 54.5d
+			y: 225.5d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5176519C8AE3556E"
+			linked_quest: "2D5A232E635CAEB0"
+			x: 57.5d
+			y: 217.0d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "52298B7003D03133"
+			linked_quest: "1B45AB533D87EAE4"
+			x: 60.75d
 			y: 210.25d
 			shape: "octagon"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "64280E11284A32A5"
-			linked_quest: "65201CF1B15235C1"
-			x: 42.0d
-			y: 217.0d
-			shape: "rsquare"
-			size: 1.0d
-		}
-		{
-			hide_dependency_lines: true
-			id: "57F625250EBB1054"
-			linked_quest: "47F633D743ECE3F1"
-			x: 53.75d
-			y: 219.75d
-			shape: "rsquare"
-			size: 1.0d
-		}
-		{
-			hide_dependency_lines: true
-			id: "57F1A98110F5F72C"
-			linked_quest: "70323B9CAA67A395"
-			x: 47.25d
-			y: 219.75d
-			shape: "rsquare"
-			size: 1.0d
-		}
-		{
-			hide_dependency_lines: true
-			id: "3F69EA56B1A06125"
-			linked_quest: "0013639E611052ED"
+			id: "4BD34628DCC6B110"
+			linked_quest: "06DA636815DA29B4"
 			x: 58.0d
-			y: 219.75d
-			shape: "rsquare"
+			y: 225.5d
+			shape: "hexagon"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "1514E8705CCD41BA"
-			linked_quest: "0318A22C36972B7B"
-			x: 42.0d
-			y: 219.75d
-			shape: "rsquare"
-			size: 1.0d
-		}
-		{
-			hide_dependency_lines: true
-			id: "7A7381696FE87ADA"
-			linked_quest: "528C8234B36592F7"
-			x: 50.5d
-			y: 219.75d
-			shape: "rsquare"
-			size: 1.0d
-		}
-		{
-			hide_dependency_lines: true
-			id: "30A45A8A1E8CF33B"
-			linked_quest: "3D2EAFA837BF180F"
-			x: 45.25d
-			y: 217.0d
-			shape: "rsquare"
-			size: 1.0d
-		}
-		{
-			hide_dependency_lines: true
-			id: "156EF0C690F7C4BA"
-			linked_quest: "0CD85A226C73B79B"
-			x: 50.5d
+			id: "3034FDB4755168D1"
+			linked_quest: "65201CF1B15235C1"
+			x: 45.75d
 			y: 222.75d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "00499B64CC742666"
-			linked_quest: "696545133FDB8076"
-			x: 88.5d
-			y: 209.75d
-			shape: "gear"
-			size: 1.0d
-		}
-		{
-			hide_dependency_lines: true
-			id: "7FEA2DAFEA6BEA74"
-			linked_quest: "0832112BE6C886AB"
-			x: 81.75d
-			y: 212.75d
+			id: "0BD6361282BEFB7F"
+			linked_quest: "47F633D743ECE3F1"
+			x: 55.5d
+			y: 222.75d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "3E5ED67987B66F8A"
-			linked_quest: "534C7C0B5BEE5766"
-			x: 83.5d
+			id: "4AEC0E47124F61E4"
+			linked_quest: "70323B9CAA67A395"
+			x: 49.0d
+			y: 234.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0AB04EE93ED9E333"
+			linked_quest: "0013639E611052ED"
+			x: 51.0d
+			y: 228.5d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "200C1C79FE8E323D"
+			linked_quest: "0318A22C36972B7B"
+			x: 43.75d
+			y: 225.5d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "2FBF631B7EC3F708"
+			linked_quest: "528C8234B36592F7"
+			x: 59.0d
+			y: 222.75d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "7946F926E1552E43"
+			linked_quest: "3D2EAFA837BF180F"
+			x: 49.0d
+			y: 222.75d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6B4C0E326F2CFA58"
+			linked_quest: "0CD85A226C73B79B"
+			x: 44.25d
+			y: 228.5d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "124DBD89D21A054B"
+			linked_quest: "302381D31118380A"
+			x: 88.75d
+			y: 209.75d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "181B4022337CE864"
+			linked_quest: "696545133FDB8076"
+			x: 88.5d
+			y: 212.75d
+			shape: "gear"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "01CBDDCB73546720"
+			linked_quest: "0832112BE6C886AB"
+			x: 81.75d
 			y: 215.75d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "2BFB046D48ABD84D"
+			id: "10AC27B638779374"
+			linked_quest: "534C7C0B5BEE5766"
+			x: 83.5d
+			y: 218.5d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6375322F626225B4"
 			linked_quest: "44C76FCCF4D0285D"
 			x: 85.0d
-			y: 212.75d
+			y: 215.75d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "74EB051B83AB169F"
+			id: "77663C046B22551A"
 			linked_quest: "7A88057CCF10370F"
 			x: 82.5d
-			y: 218.5d
+			y: 221.5d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "6D5A48D003B1D706"
+			id: "059CC791C4AA0881"
 			linked_quest: "1200283F20F961AE"
 			x: 85.75d
-			y: 218.5d
+			y: 221.5d
 			shape: "hexagon"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "047B3204F9DAFA45"
+			id: "38671D2B4055A33C"
 			linked_quest: "52EF5CB68497B0DC"
 			x: 81.0d
-			y: 221.5d
-			shape: "rsquare"
-			size: 1.0d
-		}
-		{
-			hide_dependency_lines: true
-			id: "019DD49DD1436F6F"
-			linked_quest: "59CAA1AF50F86D05"
-			x: 87.75d
-			y: 221.5d
-			shape: "rsquare"
-			size: 1.0d
-		}
-		{
-			hide_dependency_lines: true
-			id: "192F82480B790152"
-			linked_quest: "444E9242293C2940"
-			x: 84.5d
-			y: 221.5d
-			shape: "gear"
-			size: 1.0d
-		}
-		{
-			hide_dependency_lines: true
-			id: "1B6E3F935C6B7371"
-			linked_quest: "25BEE30D09155277"
-			x: 83.0d
 			y: 224.25d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "218453CA1D42783A"
-			linked_quest: "4E51F5131222D4E3"
-			x: 80.5d
-			y: 227.25d
+			id: "1DC2D9E33726F192"
+			linked_quest: "59CAA1AF50F86D05"
+			x: 87.75d
+			y: 224.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6DB2D8C574C29282"
+			linked_quest: "444E9242293C2940"
+			x: 84.25d
+			y: 224.25d
 			shape: "gear"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "7951EB3EBF3D5F0E"
-			linked_quest: "56707C2817DD701A"
-			x: 84.0d
+			id: "719D56D10F005368"
+			linked_quest: "25BEE30D09155277"
+			x: 83.0d
 			y: 227.25d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "559767E79517A7A8"
-			linked_quest: "0457B637E183C97F"
-			x: 88.25d
-			y: 212.75d
+			id: "3CC41DC28DB05762"
+			linked_quest: "4E51F5131222D4E3"
+			x: 80.5d
+			y: 230.25d
+			shape: "gear"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "51ABAB5C5211BAB9"
+			linked_quest: "56707C2817DD701A"
+			x: 83.75d
+			y: 230.25d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "6F71F7805C8F0156"
-			linked_quest: "717138BB580A6CFB"
-			x: 89.0d
+			id: "5CC522230DA00AC5"
+			linked_quest: "0457B637E183C97F"
+			x: 88.25d
 			y: 215.75d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "2F63E0F0C233E646"
-			linked_quest: "1285862BE76F9E45"
-			x: 90.5d
+			id: "42AE687E7B786B49"
+			linked_quest: "717138BB580A6CFB"
+			x: 89.0d
 			y: 218.5d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "186ABDC5BE1FFEE9"
-			linked_quest: "22EBD4C257844D7E"
-			x: 86.25d
-			y: 224.25d
-			shape: "rsquare"
-			size: 1.0d
-		}
-		{
-			hide_dependency_lines: true
-			id: "0529C44832EF4399"
-			linked_quest: "3C1A6366041AF7B2"
-			x: 87.25d
-			y: 227.25d
-			shape: "gear"
-			size: 1.0d
-		}
-		{
-			hide_dependency_lines: true
-			id: "76DC3A1672DC0CCF"
-			linked_quest: "5257BFEB431C80C9"
-			x: 92.0d
+			id: "085AB1D12271FCD3"
+			linked_quest: "1285862BE76F9E45"
+			x: 90.25d
 			y: 221.5d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "775C9F9DE635705B"
-			linked_quest: "075FE3A8D3053882"
-			x: 92.0d
+			id: "4B303751C401F836"
+			linked_quest: "22EBD4C257844D7E"
+			x: 86.25d
+			y: 227.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "7753F0A6DC9B9508"
+			linked_quest: "3C1A6366041AF7B2"
+			x: 87.0d
+			y: 230.25d
+			shape: "gear"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "03518FBD92AC6CE2"
+			linked_quest: "5257BFEB431C80C9"
+			x: 91.75d
 			y: 224.25d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "2C10F035ABF32600"
-			linked_quest: "37FE379EC6C82EC9"
-			x: 91.5d
-			y: 212.75d
-			shape: "octagon"
+			id: "4CA7A9A895E14963"
+			linked_quest: "075FE3A8D3053882"
+			x: 92.0d
+			y: 227.25d
+			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "727A132EDB246159"
-			linked_quest: "0C635276B886EE89"
-			x: 92.25d
+			id: "63C6D11C76063D3F"
+			linked_quest: "37FE379EC6C82EC9"
+			x: 91.75d
 			y: 215.75d
 			shape: "octagon"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "5F5DF34AEA5313F5"
+			id: "75CA805EBDC54386"
+			linked_quest: "0C635276B886EE89"
+			x: 92.25d
+			y: 218.5d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0E6BC83D8AD3B67A"
 			linked_quest: "0B09D30D74167BCA"
-			x: 94.75d
-			y: 212.75d
+			x: 95.0d
+			y: 215.75d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "682184F2F2E6B456"
+			id: "531681573458575B"
 			linked_quest: "369ADDFED79DC092"
 			x: 52.25d
-			y: 239.5d
+			y: 246.5d
 			shape: "gear"
 			size: 3.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "7C3DA4CA3ABD9E55"
+			id: "208A25E4D71A156B"
 			linked_quest: "753D5D4E2AE27C77"
 			x: 47.25d
-			y: 244.0d
+			y: 251.0d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "48A981D1F2B4A255"
+			id: "460AC097F5E797C1"
 			linked_quest: "65E18D50BEC0CBCB"
 			x: 50.75d
-			y: 244.0d
+			y: 251.0d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "19F0664C46D959B8"
+			id: "2E5B3F591FD7FE05"
 			linked_quest: "1CE04644AA95F4A3"
 			x: 54.0d
-			y: 244.0d
+			y: 251.0d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "1941C856ACBC78A5"
+			id: "0C5115A21DD6CF10"
 			linked_quest: "3C55FFE8D69E4C13"
 			x: 57.25d
-			y: 244.0d
+			y: 251.0d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "15D3DAF9CBE5A6AA"
+			id: "06F444CD8F4DF1C0"
 			linked_quest: "0E1C2953255FC04E"
 			x: 52.25d
-			y: 247.25d
+			y: 254.25d
 			shape: "gear"
 			size: 1.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "2DF53B895E4197F0"
+			id: "20735A4306ACAA12"
 			linked_quest: "6C94015CA18F6178"
 			x: 92.5d
-			y: 238.5d
+			y: 245.5d
 			shape: "hexagon"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "1194F1700098EB28"
+			id: "1AC8AC7338E472BF"
 			linked_quest: "21D893A7F541CEC7"
 			x: 92.0d
-			y: 241.5d
+			y: 248.5d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "6052EF183D7866E2"
+			id: "587F27ACE012C697"
 			linked_quest: "4A97EDF9FD5E73B3"
 			x: 91.0d
-			y: 244.75d
+			y: 251.75d
 			shape: "gear"
 			size: 1.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "0B78C8CAF75B4FD7"
+			id: "5954189266A12025"
 			linked_quest: "666C0303D396804D"
 			x: 95.25d
-			y: 248.5d
+			y: 255.5d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "0F6502BE5888C7B4"
+			id: "4A6C2F1FC206260D"
 			linked_quest: "1B01EAEF624D01D4"
 			x: 88.75d
-			y: 248.5d
+			y: 255.5d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "0E2879FE25A1CD81"
+			id: "4BF60A28754C3F2D"
 			linked_quest: "7D580D9F77E9060E"
 			x: 92.0d
-			y: 248.5d
+			y: 255.5d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "7739102FF62FFF58"
+			id: "174B46A6DEBBBF07"
 			linked_quest: "3E6A9E9172576F43"
 			x: 95.75d
-			y: 251.5d
+			y: 258.5d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "186315CAEF80666D"
+			id: "306A4941E01D8CF8"
 			linked_quest: "4D6934AC886FE694"
 			x: 92.5d
-			y: 251.5d
+			y: 258.5d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "48A65CFC24C120B9"
+			id: "6661845D6AD3756B"
 			linked_quest: "356F190E99EC4793"
 			x: 92.5d
-			y: 254.25d
+			y: 261.25d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "751CAB6944C41B80"
+			id: "3DAB54A6809B11F4"
 			linked_quest: "16DF6D2CA092380A"
 			x: 85.5d
-			y: 248.5d
+			y: 255.5d
 			shape: "hexagon"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "3EB393B2B695493B"
+			id: "153D33655857DF28"
 			linked_quest: "4CB1BD4414C8D9A9"
 			x: 89.0d
-			y: 251.5d
+			y: 258.5d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "753E11DE3ABD8722"
+			id: "3EB74DA5362EC42B"
 			linked_quest: "0D859B6324899D20"
 			x: 88.5d
-			y: 254.25d
+			y: 261.25d
 			shape: "gear"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "2F9F414806367CB5"
+			id: "17C01C75F67E8C14"
 			linked_quest: "5DD30C7EC4A30F63"
 			x: 85.0d
-			y: 251.5d
+			y: 258.5d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "063564F71C9687C3"
+			id: "6718AF9701C49C5B"
 			linked_quest: "040CCA2FAA810C63"
 			x: 85.25d
-			y: 254.25d
+			y: 261.25d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "5B6375D6FB001A85"
+			id: "698A73620E99F8D9"
 			linked_quest: "474EC0C8140D13AB"
 			x: 81.5d
-			y: 251.5d
+			y: 258.5d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "40B14A2E17054A15"
+			id: "4E3E69B38037C359"
 			linked_quest: "3FB1E7E12812F617"
 			x: 82.0d
-			y: 254.25d
+			y: 261.25d
 			shape: "hexagon"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "721863549C8E9712"
+			id: "630018FF06459671"
 			linked_quest: "4AD499317B6BE8A6"
 			x: 86.5d
-			y: 257.25d
+			y: 264.25d
 			shape: "gear"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "07EE63FDC1BA6527"
+			id: "0AF33C402A32F1E0"
 			linked_quest: "189B671495A0535D"
 			x: 83.0d
-			y: 257.25d
+			y: 264.25d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "59722971067D5525"
+			id: "36ADE4DB73521407"
 			linked_quest: "2D5EBDE9E96DCA76"
 			x: 79.75d
-			y: 257.25d
+			y: 264.25d
 			shape: "rsquare"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "48F877692188CB4B"
+			id: "6804A38B599CA7D6"
 			linked_quest: "5AB81E181C9CC905"
 			x: 80.5d
-			y: 260.5d
+			y: 267.5d
 			shape: "gear"
 			size: 1.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "24F0AAEE261BBFB8"
+			id: "02315A53983D5755"
 			linked_quest: "1BEF3037AEB78C7C"
 			x: 80.75d
-			y: 264.25d
+			y: 271.25d
 			shape: "rsquare"
 			size: 1.0d
 		}

@@ -293,45 +293,45 @@
 	chapter.57D2434C71843A49.chapter_subtitle: ["L_Ender's Cataclysm + Iron's bosses"]
 	quest.0FCDFD097B46F107.title: "The Gauntlet"
 	quest.0FCDFD097B46F107.quest_subtitle: "Eight eyes, eight bosses"
-	quest.0FCDFD097B46F107.quest_desc: ["{image:convergence:textures/quests/st_eyes.png width:194 height:41 align:center}", "", "Each &cCataclysm&r eye points to its boss structure and is built in a &6Mechanical Crafter&r from fossil, arcane and electric parts.", "Order is flexible, but each eye's ingredients pull you through a different mod. JEI shows every pattern. Bring food, a spare bed, and a backpack."]
-	quest.6B84A3B0FCC54719.title: "Ancient Remnant: the Eye"
-	quest.6B84A3B0FCC54719.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_desert_eye.png width:194 height:107 align:center}", ""]
-	quest.2CE189831C64C7FD.title: "Defeat Ancient Remnant"
-	quest.2CE189831C64C7FD.quest_desc: ["Ancient Metal and the &eSandstorm in a Bottle&r (Cooldown orb)."]
-	quest.20BE713A3F6C9E53.title: "The Leviathan: the Eye"
-	quest.20BE713A3F6C9E53.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_abyss_eye.png width:194 height:107 align:center}", ""]
-	quest.3881A7F23416C082.title: "Defeat The Leviathan"
-	quest.3881A7F23416C082.quest_desc: ["Abyssal Egg and Tidal Claws. Lacrima from ocean mobs powers the Holy orb."]
+	quest.0FCDFD097B46F107.quest_desc: ["{image:convergence:textures/quests/st_eyes.png width:194 height:41 align:center}", "", "Each &cCataclysm&r eye points to its boss structure and is built in a &6Mechanical Crafter&r from fossil, arcane and electric parts.", "The bosses come from easiest to hardest: each eye quest opens after the boss before it. JEI shows every pattern. Bring food, a spare bed, and a backpack."]
 	quest.6E48C250B09BD3C4.title: "The Harbinger: the Eye"
 	quest.6E48C250B09BD3C4.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_mech_eye.png width:194 height:107 align:center}", ""]
 	quest.6D4B4CDA68228254.title: "Defeat The Harbinger"
 	quest.6D4B4CDA68228254.quest_desc: ["&8Witherite&r: the Evocation orb, the Mechanical Fusion Anvil, the Monstrous Eye."]
-	quest.1A5F7938B2C2CE08.title: "Scylla: the Eye"
-	quest.1A5F7938B2C2CE08.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_storm_eye.png width:194 height:107 align:center}", ""]
-	quest.53FCE9D4E524CFC2.title: "Defeat Scylla"
-	quest.53FCE9D4E524CFC2.quest_desc: ["&eEssence of the Storm&r: the Lightning orb."]
-	quest.3EF0E73EB3586821.title: "Maledictus: the Eye"
-	quest.3EF0E73EB3586821.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_cursed_eye.png width:194 height:107 align:center}", ""]
-	quest.4CE08654E1AE6C91.title: "Defeat Maledictus"
-	quest.4CE08654E1AE6C91.quest_desc: ["&4Cursium&r: the Blood orb. Draugr in the Frosted Prison drop Black Steel (Ice orb)."]
+	quest.20BE713A3F6C9E53.title: "The Leviathan: the Eye"
+	quest.20BE713A3F6C9E53.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_abyss_eye.png width:194 height:107 align:center}", ""]
+	quest.3881A7F23416C082.title: "Defeat The Leviathan"
+	quest.3881A7F23416C082.quest_desc: ["Abyssal Egg and Tidal Claws. Lacrima from ocean mobs powers the Holy orb."]
 	quest.7D10D6C9390500D6.title: "Ignis: the Eye"
 	quest.7D10D6C9390500D6.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_flame_eye.png width:194 height:107 align:center}", ""]
 	quest.710BCD3AE9693621.title: "Defeat Ignis"
 	quest.710BCD3AE9693621.quest_desc: ["&6Ignitium&r: the Fire orb and Ignitium gear."]
-	quest.69C8374C1A840BF8.title: "Netherite Monstrosity: the Eye"
-	quest.69C8374C1A840BF8.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_monstrous_eye.png width:194 height:107 align:center}", ""]
-	quest.77619181B6CF1C65.title: "Defeat Netherite Monstrosity"
-	quest.77619181B6CF1C65.quest_desc: ["Monstrous Horn and the Infernal Forge."]
+	quest.3EF0E73EB3586821.title: "Maledictus: the Eye"
+	quest.3EF0E73EB3586821.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_cursed_eye.png width:194 height:107 align:center}", ""]
+	quest.4CE08654E1AE6C91.title: "Defeat Maledictus"
+	quest.4CE08654E1AE6C91.quest_desc: ["&4Cursium&r: the Blood orb. Draugr in the Frosted Prison drop Black Steel (Ice orb)."]
+	quest.1A5F7938B2C2CE08.title: "Scylla: the Eye"
+	quest.1A5F7938B2C2CE08.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_storm_eye.png width:194 height:107 align:center}", ""]
+	quest.53FCE9D4E524CFC2.title: "Defeat Scylla"
+	quest.53FCE9D4E524CFC2.quest_desc: ["&eEssence of the Storm&r: the Lightning orb."]
 	quest.7888A1DC6C90FB07.title: "Ender Guardian: the Eye"
 	quest.7888A1DC6C90FB07.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_void_eye.png width:194 height:107 align:center}", ""]
 	quest.0BDEBAA10D9FF828.title: "Defeat Ender Guardian"
 	quest.0BDEBAA10D9FF828.quest_desc: ["Gauntlet of Guard. Ender Golems in the Ruined Citadel drop the &5Void Core&r (Ender orb)."]
+	quest.6B84A3B0FCC54719.title: "Ancient Remnant: the Eye"
+	quest.6B84A3B0FCC54719.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_desert_eye.png width:194 height:107 align:center}", ""]
+	quest.2CE189831C64C7FD.title: "Defeat Ancient Remnant"
+	quest.2CE189831C64C7FD.quest_desc: ["Ancient Metal and the &eSandstorm in a Bottle&r (Cooldown orb)."]
+	quest.69C8374C1A840BF8.title: "Netherite Monstrosity: the Eye"
+	quest.69C8374C1A840BF8.quest_desc: ["Craft in a Mechanical Crafter, then throw it to find the structure.", "{image:convergence:textures/quests/rc_cataclysm_monstrous_eye.png width:194 height:107 align:center}", ""]
+	quest.77619181B6CF1C65.title: "Defeat Netherite Monstrosity"
+	quest.77619181B6CF1C65.quest_desc: ["Monstrous Horn and the Infernal Forge. The hardest of them all."]
 	quest.1A48625C5C436191.title: "Defeat the Dead King"
 	quest.1A48625C5C436191.quest_subtitle: "Iron's Spells"
-	quest.1A48625C5C436191.quest_desc: ["Guardian of the Catacombs. Drops the Blood Staff and Necronomicon."]
+	quest.1A48625C5C436191.quest_desc: ["Guardian of the Catacombs, with 1000 health. Come after Scylla. Drops the Blood Staff and Necronomicon."]
 	quest.50322B861B4D2A8D.title: "Defeat the Tyros Fire Lord"
 	quest.50322B861B4D2A8D.quest_subtitle: "Iron's Spells"
-	quest.50322B861B4D2A8D.quest_desc: ["Drops the &6Divine Soulshard&r needed for Convergence."]
+	quest.50322B861B4D2A8D.quest_desc: ["A spell-casting fire boss with 1000 health. Come after Ignis and Scylla; Ignitium armor helps. Drops the &6Divine Soulshard&r needed for Convergence."]
 	quest.7FF27CA14535F1DA.title: "Necromancer"
 	quest.7FF27CA14535F1DA.quest_desc: ["Roams near the Dead King's lands. Drops arcane salvage."]
 	quest.77E83E34A789B9A3.title: "Cryomancer"
@@ -413,7 +413,11 @@
 	quest.094793F48DBB5B72.title: "Apprentice Spell Book"
 	quest.094793F48DBB5B72.quest_desc: ["More glyph slots. Craft with Source gems and gold."]
 	quest.5758A92019C85E2A.title: "Archmage Spell Book"
-	quest.5758A92019C85E2A.quest_desc: ["The pinnacle book, built with a dragon-grade apparatus ritual.", "", "&6Where to get it&r: Needs a &eWilden Tribute&r, dropped by the Wilden Chimera. Summon it with the Ritual of Summon Wilden."]
+	quest.5758A92019C85E2A.quest_desc: ["The pinnacle book, built with a dragon-grade apparatus ritual. It needs the Chimera's tribute and a Nether Star.", "", "&6Where to get it&r: Needs a &eWilden Tribute&r, dropped by the Wilden Chimera. Summon it with the Ritual of Summon Wilden."]
+	quest.2D5A232E635CAEB0.title: "Wilden Chimera"
+	quest.2D5A232E635CAEB0.quest_desc: ["A 1000-health boss. Augment a &dSummon Wilden&r ritual with a Wilden Spike, Horn and Wing to call it. It resists cold. Drops the &dWilden Tribute&r for the Archmage book."]
+	quest.1B45AB533D87EAE4.title: "The Wither"
+	quest.1B45AB533D87EAE4.quest_desc: ["Soul sand and three wither skeleton skulls. Fight it underground or far from home. Its &bNether Star&r goes into the Archmage book."]
 	quest.4F78323FF8E4D730.title: "Spell power thread"
 	quest.4F78323FF8E4D730.quest_desc: ["Slot threads in armour with the Alteration Table to get perks: spell power, mana capacity, undying and more."]
 	quest.120C72CBA376FFF5.title: "Alteration Table"
@@ -497,6 +501,14 @@
 	quest.1E68CABE54A2D531.quest_desc: ["Foci store spell-like effects for your wand or staff."]
 	quest.4D77A6B3CCFD103A.title: "Eldritch Guardian"
 	quest.4D77A6B3CCFD103A.quest_desc: ["Found in eldritch obelisks. Drops alien curios, &cdangerous&r but good XP."]
+	quest.56069BB9AFDA088A.title: "Cultist Leader"
+	quest.56069BB9AFDA088A.quest_desc: ["Leads the Crimson cultists at their obelisk camps. Weak alone, but never alone."]
+	quest.086B91E10447223D.title: "Eldritch Warden"
+	quest.086B91E10447223D.quest_desc: ["The first guard of the Outer Lands labyrinth."]
+	quest.7487DAAE0DD0CD80.title: "Eldritch Golem"
+	quest.7487DAAE0DD0CD80.quest_desc: ["A stone construct deeper in the labyrinth. Slow, and hits hard."]
+	quest.06DA636815DA29B4.title: "Eldritch Hierophant"
+	quest.06DA636815DA29B4.quest_desc: ["The master of the labyrinth, and Thaumaturge's last boss. Its spells hit far harder than its staff. Come after Scylla."]
 	quest.72F2C8E0211D41E1.title: "Taint Crawler"
 	quest.72F2C8E0211D41E1.quest_desc: ["Taint spreads when a flux rift opens. Clear it with purifying tools and fight crawlers."]
 	quest.43170CAE236060C6.title: "Thaumium Plating"
@@ -569,8 +581,6 @@
 	quest.18000ACFC1615F9B.quest_desc: ["Needs 1 &dCooldown Rune&r stack, an upgrade orb and &6ancient metal ingot&r.", ""]
 	quest.40EE75F5D8ED6523.title: "&9Protection orb"
 	quest.40EE75F5D8ED6523.quest_desc: ["Needs 1 &dProtection Rune&r stack, an upgrade orb and &6abyssal egg&r.", ""]
-	quest.01A2236829F9A75E.title: "Fire Lord"
-	quest.01A2236829F9A75E.quest_desc: ["Spell-casting boss of the Nether fortress. Divine Soulshard drop."]
 	quest.1769DD8DA5CDE4CF.title: "Catacombs Zombie"
 	quest.1769DD8DA5CDE4CF.quest_desc: ["Undead patrol the Catacombs. Good for blood and bone focus."]
 	quest.232693CF2F899973.title: "Apothecarist"
@@ -731,7 +741,7 @@
 	quest.66F2347F564ABFDA.title: "Dinosaur Guidebook"
 	quest.66F2347F564ABFDA.quest_desc: ["Archie trades it for a book: all species, drops and habitats."]
 	quest.1E8ED49FD695E857.title: "Wolfram Armor"
-	quest.1E8ED49FD695E857.quest_desc: ["Every fossil armor piece is crafted around the matching &bwolfram&r piece.", "{image:convergence:textures/quests/st_armor.png width:194 height:91 align:center}", ""]
+	quest.1E8ED49FD695E857.quest_desc: ["As strong as netherite, and each piece takes Precision Mechanisms. Every fossil armor piece is crafted around the matching &bwolfram&r piece.", "{image:convergence:textures/quests/st_armor.png width:194 height:91 align:center}", ""]
 	quest.3CECCD607A7B079F.title: "Fossil Armor"
 	quest.3CECCD607A7B079F.quest_subtitle: "Wolfram, upgraded"
 	quest.3CECCD607A7B079F.quest_desc: ["Ring a wolfram piece with the dinosaur's drop. Each set has its own ability.", "{image:convergence:textures/quests/rc_ec_ad_lushsaur_chestplate.png width:194 height:107 align:center}", ""]
@@ -810,7 +820,7 @@
 	quest.29D4E9AF02693A44.title: "Wolfram Nugget"
 	quest.29D4E9AF02693A44.quest_desc: ["Precision Mechanism pins."]
 	quest.449B9A75C4E39244.title: "Wolfram Tools"
-	quest.449B9A75C4E39244.quest_desc: ["Between iron and diamond."]
+	quest.449B9A75C4E39244.quest_desc: ["As strong as netherite. Made in a Mechanical Crafter, with a Precision Mechanism in each."]
 	quest.1C4E79176CC86681.title: "Wolfram Rod"
 	quest.1C4E79176CC86681.quest_desc: ["Rolled in the Rolling Mill: Alternator and Motor cores.", "{image:convergence:textures/quests/rc_convergence_rolling_wolfram_rod.png width:194 height:93 align:center}", ""]
 	quest.2D40C1C926695A09.title: "Sparkgel"
@@ -828,6 +838,8 @@
 	quest.59F385FC5DF05B59.quest_desc: ["A guard of the deep ruins."]
 	quest.110A0B0BB3386C30.title: "Miasmer"
 	quest.110A0B0BB3386C30.quest_desc: ["A gas-hurling cave monster."]
+	quest.7FD15B3ED654D0B6.title: "Warden"
+	quest.7FD15B3ED654D0B6.quest_desc: ["Sleeps under the Deep Dark's ancient cities. It hits for 30: sneak past, or bring your best armor."]
 	quest.200FA9C1B602F63D.title: "Gray Inventory Node"
 	quest.200FA9C1B602F63D.quest_desc: ["Subterrous inventory nodes: colourful pass-through storage."]
 	chapter.26E35687559C390F.title: "&2The Wilds"
@@ -856,6 +868,8 @@
 	quest.0444A22B00055904.quest_desc: ["A horse lantern for night riding."]
 	quest.2E4CDC196B65D181.title: "Horse Cart Gear"
 	quest.2E4CDC196B65D181.quest_desc: ["Pull a cart behind your horse."]
+	quest.12D02BB70330CC17.title: "Elder Guardian"
+	quest.12D02BB70330CC17.quest_desc: ["Three guard each ocean monument. They tire you with Mining Fatigue: bring milk."]
 	quest.7B96DF67F3F671AB.title: "TreeChop"
 	quest.7B96DF67F3F671AB.quest_desc: ["Chop a log and the whole tree falls (sneak to chop one log). Great for big redwoods."]
 	quest.5DDD3A2F984979FF.title: "Biome titles"
@@ -972,11 +986,11 @@
 	quest.415D822E57EA4509.title: "Bostroxsword"
 	quest.415D822E57EA4509.quest_desc: ["A strong sword of Bostrox."]
 	quest.6B620EC0DCDC158C.title: "Bostrox armor"
-	quest.6B620EC0DCDC158C.quest_desc: ["Sturdier than iron, lighter than diamond."]
+	quest.6B620EC0DCDC158C.quest_desc: ["Heavy armor, but brittle: it wears out fast. Made in a Mechanical Crafter with a Precision Mechanism."]
 	quest.1D6C7054657F37F2.title: "Clogger"
 	quest.1D6C7054657F37F2.quest_desc: ["Smaller armored undead."]
 	quest.3DDE38D8CBC81E01.title: "Cloggerarmor Chestplate"
-	quest.3DDE38D8CBC81E01.quest_desc: ["Armour made from clogger remains."]
+	quest.3DDE38D8CBC81E01.quest_desc: ["Upgrade netherite armor with a clogger template and a diamond."]
 	quest.4456DEF2CFD4AC71.title: "Theimmortal"
 	quest.4456DEF2CFD4AC71.quest_desc: ["A near-unkillable foe. Come prepared."]
 	quest.3E251123B756A20D.title: "Thesomnolence"
@@ -1159,7 +1173,7 @@
 	quest.0DCC86363B5F8970.title: "Flaming Template"
 	quest.0DCC86363B5F8970.quest_desc: ["Search the libraries and wither towers.", "", "&6Where to get it&r: Found in library chests, wither tower bonus chests, wither tower chests."]
 	quest.59D0079FB0F48CAF.title: "Flaming Ruby Armor"
-	quest.59D0079FB0F48CAF.quest_desc: ["Upgrade ruby armor with the template and a Sculk Catalyst."]
+	quest.59D0079FB0F48CAF.quest_desc: ["Upgrade ruby armor with the template and a netherite ingot."]
 	quest.38E2F42AF05730EB.title: "Nether Cities"
 	quest.38E2F42AF05730EB.quest_desc: ["Whole cities hide inside the rock. Chests hold templates, ruby gear and black apples."]
 	quest.52AF09987077565F.title: "Black Apple"
@@ -1182,6 +1196,8 @@
 	chapter.5B7650F910DA1FB8.chapter_subtitle: ["BetterEnd: new islands, three metals and infusion"]
 	quest.696545133FDB8076.title: "A New End"
 	quest.696545133FDB8076.quest_desc: ["The outer islands now hold glowing forests, crystal mountains, sulphur springs and lakes. Fly: an airship or an elytra makes this much easier.", "{image:convergence:textures/quests/st_end.png width:194 height:91 align:center}", ""]
+	quest.302381D31118380A.title: "The Ender Dragon"
+	quest.302381D31118380A.quest_desc: ["Kill the dragon to open the gateways to the outer islands, where BetterEnd's lands are. Come with Electric Age gear."]
 	quest.0832112BE6C886AB.title: "Thallasium Raw"
 	quest.0832112BE6C886AB.quest_desc: ["Mined from End stone. Crushing Wheels give about twice as much.", "{image:convergence:textures/quests/rc_convergence_crushing_thallasium_ore.png width:194 height:150 align:center}", ""]
 	quest.534C7C0B5BEE5766.title: "Thallasium Ingot"
@@ -1549,7 +1565,7 @@
 	quest.621AF9E2CE0EFF2C.title: "Linings"
 	quest.621AF9E2CE0EFF2C.quest_desc: ["Steel armor from Immersive Engineering, a Precision Mechanism and blaze powder. Every suit chestplate and pair of leggings starts from one.", "{image:convergence:textures/quests/rc_protection_pixel_chestplatelingingloot.png width:194 height:107 align:center}", ""]
 	quest.139E12B0AA4703EB.title: "Suit Helmets"
-	quest.139E12B0AA4703EB.quest_desc: ["Any helmet starts from a &6Steel Helmet&r. Closed can shrug off fire and helps you breathe while you swim. Night Demon sees in the dark, Plague clears bad effects, and Hunter marks what your arrows hit. Those three take &cparts of the undead&r: Somnolence Extract, an Acid Sack and Hunter Eyes. Hammer, Lancer and Blood Prisoner are made for fighting.", "{image:convergence:textures/quests/rc_protection_pixel_closedloot.png width:194 height:105 align:center}", ""]
+	quest.139E12B0AA4703EB.quest_desc: ["Any helmet starts from a &6Steel Helmet&r. Closed can shrug off fire and helps you breathe while you swim. Night Demon sees in the dark, Plague clears bad effects, and Hunter marks what your arrows hit. Those three take &cparts of the undead&r: a Heavy Tooth, an Acid Sack and Hunter Eyes. Hammer, Lancer and Blood Prisoner are made for fighting.", "{image:convergence:textures/quests/rc_protection_pixel_closedloot.png width:194 height:105 align:center}", ""]
 	quest.48B1B365FBD6AC4A.title: "Suit Chestplates"
 	quest.48B1B365FBD6AC4A.quest_desc: ["Breaker adds 3 damage to every hit. Pioneer digs faster, Worker-Hornet reaches farther, Typhoon swings faster and Falconnest sends out drones. Hellsnake, Magnetic Storm, Wings of Prism and Float Shield are there to try too.", "{image:convergence:textures/quests/rc_protection_pixel_breakerloot.png width:194 height:105 align:center}", ""]
 	quest.3E5A97C73BEE2407.title: "Suit Leggings"
@@ -1617,11 +1633,11 @@
 	chapter.2A2AC211BE09032B.title: "&bMod Map"
 	chapter.2A2AC211BE09032B.chapter_subtitle: ["Every mod's path, and how they link"]
 	quest.4B7D184FD3EE6EA3.title: "Create"
-	quest.4B7D184FD3EE6EA3.quest_desc: ["The spine of the pack. Every other mod's machines, gear or materials pass through it, and it ends in the Creative Blaze Cake.", "", "&6Progression&r: Andesite Alloy > Mechanical Press > Brass Ingot > Precision Mechanism > Mechanical Crafter > Creative Blaze Cake", "{@pagebreak}", "&6Shares recipes with&r", "&eIron's Spells&r: 292, such as Cursed Eye", "&eImmersive Eng.&r: 197, such as Thermometer", "&eThaumaturge&r: 149, such as Nugget Quicksilver", "&eCreate Add-ons&r: 116, such as Shear Pin", "&eAeronautics&r: 75, such as Levitite Blend", "&eProtection Pixel&r: 73, such as Flarerod", "&eCrafts \\& Additions&r: 71, such as Laser Gatling", "&eCreate: Thaumaturgy&r: 67, such as Arcane Assembler", "&eGunsmithing&r: 54, such as Flintlock", "&eCataclysm&r: 46, such as Abyss Eye", "&eFramedBlocks&r: 44, such as Framed Centered Slab", "&eSubterrous&r: 43, such as Mech Eye", "&eCreate: Wizardry&r: 42, such as Electrum Ingot", "&eWeather \\& Seasons&r: 35, such as Mast Ring", "&eFarmer's Delight family&r: 34, such as Chorus Flower Pie", "&eArchie's Fossils&r: 32, such as Abyss Eye", "&eIron's Artifice&r: 30, such as Flintlock", "&eArs Nouveau&r: 18, such as Starbuncle Wheel", "&eFarmer's Spell&r: 17, such as Amethyst Beetroot Seeds", "&eEnchantment Ind.&r: 16, such as Printer", "&eSurvival Overhaul&r: 13, such as Cold String", "&eThe Upfall&r: 12, such as Experience Nugget", "&eOccultism&r: 11, such as Experience Nugget", "&eUndead Revamped&r: 11, such as Bone", "&eBetterEnd&r: 9, such as Void Eye", "&eNature's Spirit&r: 8, such as Experience Nugget", "&eSlice \\& Dice, Farming&r: 6, such as Fishing Net", "&eNaturalist&r: 6, such as Bone Meal", "&eWan's Ancient Beasts&r: 4, such as Bone Meal", "&eBetterNether&r: 3, such as Flame Eye", "&eBrass Terminal&r: 3, such as Crafting Terminal", "&eArs Flavors \\& Delight&r: 2, such as Wilden Horn Powder", "&eBackpacked&r: 2, such as Backpack"]
+	quest.4B7D184FD3EE6EA3.quest_desc: ["The spine of the pack. Every other mod's machines, gear or materials pass through it, and it ends in the Creative Blaze Cake.", "", "&6Progression&r: Andesite Alloy > Mechanical Press > Brass Ingot > Precision Mechanism > Mechanical Crafter > Creative Blaze Cake", "{@pagebreak}", "&6Shares recipes with&r", "&eIron's Spells&r: 259, such as Cursed Eye", "&eImmersive Eng.&r: 195, such as Thermometer", "&eThaumaturge&r: 148, such as Nugget Quicksilver", "&eCreate Add-ons&r: 116, such as Shear Pin", "&eAeronautics&r: 74, such as Levitite Blend", "&eProtection Pixel&r: 73, such as Flarerod", "&eCrafts \\& Additions&r: 71, such as Laser Gatling", "&eCreate: Thaumaturgy&r: 67, such as Arcane Assembler", "&eGunsmithing&r: 54, such as Flintlock", "&eCataclysm&r: 46, such as Abyss Eye", "&eFramedBlocks&r: 44, such as Framed Centered Slab", "&eSubterrous&r: 43, such as Mech Eye", "&eCreate: Wizardry&r: 42, such as Electrum Ingot", "&eWeather \\& Seasons&r: 35, such as Mast Ring", "&eFarmer's Delight family&r: 34, such as Chorus Flower Pie", "&eArchie's Fossils&r: 32, such as Abyss Eye", "&eIron's Artifice&r: 30, such as Flintlock", "&eArs Nouveau&r: 18, such as Starbuncle Wheel", "&eFarmer's Spell&r: 17, such as Amethyst Beetroot Seeds", "&eEnchantment Ind.&r: 16, such as Printer", "&eUndead Revamped&r: 14, such as Bone", "&eSurvival Overhaul&r: 13, such as Cold String", "&eThe Upfall&r: 12, such as Experience Nugget", "&eOccultism&r: 10, such as Experience Nugget", "&eBetterEnd&r: 9, such as Void Eye", "&eNature's Spirit&r: 8, such as Experience Nugget", "&eSlice \\& Dice, Farming&r: 6, such as Fishing Net", "&eNaturalist&r: 6, such as Bone Meal", "&eWan's Ancient Beasts&r: 4, such as Bone Meal", "&eBetterNether&r: 3, such as Flame Eye", "&eBrass Terminal&r: 3, such as Crafting Terminal", "&eArs Flavors \\& Delight&r: 2, such as Wilden Horn Powder", "&eBackpacked&r: 2, such as Backpack"]
 	quest.7F30D47B98C38CAD.title: "Crafts \\& Additions"
 	quest.7F30D47B98C38CAD.quest_desc: ["The power plant. Its alternators run Immersive Engineering, and the Mechanical Eye needs its parts.", "", "&6Progression&r: Rolling Mill > Capacitor > Alternator > Electric Motor > Tesla Coil", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 71, such as Laser Gatling", "&eImmersive Eng.&r: 50, such as Modular Accumulator", "&eOccultism&r: 4, such as Diamond Grit", "&eSubterrous&r: 4, such as Mech Eye", "&eCataclysm&r: 2, such as Laser Gatling", "&eIron's Artifice&r: 2, such as Toolupgrade Revolver Magazine", "&eCreate: Wizardry&r: 1, such as Electrum Ingot", "&eIron's Spells&r: 1, such as Tesla Coil", "&eNaturalist&r: 1, such as Earmuffs", "&eThaumaturge&r: 1, such as Vis Generator"]
 	quest.5E75F180508E108C.title: "Immersive Eng."
-	quest.5E75F180508E108C.quest_desc: ["Heavy industry. Create moves its goods and makes its power, and its steel goes back into engines, guns and armor.", "", "&6Progression&r: Hammer > Coal Coke > Ingot Steel > Crusher > Arc Furnace > Excavator", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 197, such as Thermometer", "&eOccultism&r: 63, such as Dust Aluminum", "&eCrafts \\& Additions&r: 50, such as Modular Accumulator", "&eGunsmithing&r: 23, such as Gatling", "&eProtection Pixel&r: 17, such as Alloyarmorplate", "&eThaumaturge&r: 14, such as Cobbled Deepslate", "&eIron's Artifice&r: 13, such as Revolver", "&eFarmer's Delight family&r: 12, such as Rice", "&eBetterEnd&r: 7, such as Raw Amber", "&eSubterrous&r: 7, such as Cobbled Deepslate", "&eUndead Revamped&r: 6, such as Bostroxingot", "&eThe Upfall&r: 4, such as Cobbled Duskslate", "&eIron's Spells&r: 3, such as Railgun", "&eArs Nouveau&r: 2, such as Storage Stabilizer Tier2", "&eBetterNether&r: 2, such as Cincinnasite", "&eWeather \\& Seasons&r: 1, such as Thermometer", "&eBackpacked&r: 1, such as Satchel", "&eCataclysm&r: 1, such as Mechanical Fusion Anvil", "&eCreate: Wizardry&r: 1, such as Silver Ring", "&eArchie's Fossils&r: 1, such as Amber", "&eNaturalist&r: 1, such as Earmuffs", "&eWan's Ancient Beasts&r: 1, such as Hammer Helmet"]
+	quest.5E75F180508E108C.quest_desc: ["Heavy industry. Create moves its goods and makes its power, and its steel goes back into engines, guns and armor.", "", "&6Progression&r: Hammer > Coal Coke > Ingot Steel > Crusher > Arc Furnace > Excavator", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 195, such as Thermometer", "&eOccultism&r: 63, such as Dust Aluminum", "&eCrafts \\& Additions&r: 50, such as Modular Accumulator", "&eGunsmithing&r: 23, such as Gatling", "&eProtection Pixel&r: 17, such as Alloyarmorplate", "&eThaumaturge&r: 14, such as Cobbled Deepslate", "&eIron's Artifice&r: 13, such as Revolver", "&eFarmer's Delight family&r: 12, such as Rice", "&eBetterEnd&r: 7, such as Raw Amber", "&eSubterrous&r: 7, such as Cobbled Deepslate", "&eUndead Revamped&r: 6, such as Bostroxingot", "&eThe Upfall&r: 4, such as Cobbled Duskslate", "&eIron's Spells&r: 3, such as Railgun", "&eArs Nouveau&r: 2, such as Storage Stabilizer Tier2", "&eBetterNether&r: 2, such as Cincinnasite", "&eWeather \\& Seasons&r: 1, such as Thermometer", "&eBackpacked&r: 1, such as Satchel", "&eCataclysm&r: 1, such as Mechanical Fusion Anvil", "&eCreate: Wizardry&r: 1, such as Silver Ring", "&eArchie's Fossils&r: 1, such as Amber", "&eNaturalist&r: 1, such as Earmuffs", "&eWan's Ancient Beasts&r: 1, such as Hammer Helmet"]
 	quest.0E6957CC54E206BE.title: "Protection Pixel"
 	quest.0E6957CC54E206BE.quest_desc: ["Steam armor. Precision parts from Create over linings of Immersive Engineering steel.", "", "&6Progression&r: Combustion Reactor > Linings > Suit Helmets > The Alloy Tier > The Tosaki Set", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 73, such as Flarerod", "&eImmersive Eng.&r: 17, such as Alloyarmorplate", "&eUndead Revamped&r: 4, such as Bloodprisoner Helmet", "&eWan's Ancient Beasts&r: 2, such as Hammer Helmet", "&eIron's Artifice&r: 1, such as Pneumaticgrenade"]
 	quest.06E115DA31E02CFA.title: "Gunsmithing"
@@ -1629,7 +1645,7 @@
 	quest.3A0251142792961A.title: "Subterrous"
 	quest.3A0251142792961A.quest_desc: ["Wolfram from deep underground. Precision Mechanisms, alternators and fossil armor all need it.", "", "&6Progression&r: Raw Wolfram > Wolfram > Wolfram Rod > Wolfram Tools", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 43, such as Mech Eye", "&eArchie's Fossils&r: 24, such as Chorusoatl Boots", "&eImmersive Eng.&r: 7, such as Cobbled Deepslate", "&eCrafts \\& Additions&r: 4, such as Mech Eye", "&eCataclysm&r: 1, such as Mech Eye", "&eIron's Artifice&r: 1, such as Spiral Tip Modifier"]
 	quest.6D87FCCA0D8A0F7A.title: "Aeronautics"
-	quest.6D87FCCA0D8A0F7A.quest_desc: ["Airships and vehicles. Gyroscopes take Arcane Essence, Levitite takes amber, and Levitite makes the Void Eye.", "", "&6Progression&r: Physics Assembler > Gyroscopic Mechanism > Propeller Bearing > Levitite > White Envelope > Mounted Potato Cannon", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 75, such as Levitite Blend", "&eThe Upfall&r: 2, such as Levitite", "&eArs Nouveau&r: 1, such as Belt Of Levitation", "&eBetterEnd&r: 1, such as Void Eye", "&eCataclysm&r: 1, such as Void Eye", "&eCreate Add-ons&r: 1, such as Levitite Fragile Fluid Tank", "&eArchie's Fossils&r: 1, such as Void Eye", "&eIron's Artifice&r: 1, such as Antigravity Powder Modifier", "&eIron's Spells&r: 1, such as Andesite Alloy"]
+	quest.6D87FCCA0D8A0F7A.quest_desc: ["Airships and vehicles. Gyroscopes take Arcane Essence, Levitite takes amber, and Levitite makes the Void Eye.", "", "&6Progression&r: Physics Assembler > Gyroscopic Mechanism > Propeller Bearing > Levitite > White Envelope > Mounted Potato Cannon", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 74, such as Levitite Blend", "&eThe Upfall&r: 2, such as Levitite", "&eArs Nouveau&r: 1, such as Belt Of Levitation", "&eBetterEnd&r: 1, such as Void Eye", "&eCataclysm&r: 1, such as Void Eye", "&eCreate Add-ons&r: 1, such as Levitite Fragile Fluid Tank", "&eArchie's Fossils&r: 1, such as Void Eye", "&eIron's Artifice&r: 1, such as Antigravity Powder Modifier", "&eIron's Spells&r: 1, such as Andesite Alloy"]
 	quest.20FE7E2D2D66656E.title: "Weather \\& Seasons"
 	quest.20FE7E2D2D66656E.quest_desc: ["Create: Atmospherics and Serene Seasons. Weather moves ships, and seasons change crops and body temperature.", "", "&6Progression&r: Seasons \\& survival > Create Atmospherics > Anemometer > Greenhouse Radiator > Anchor Winch", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 35, such as Mast Ring", "&eImmersive Eng.&r: 1, such as Thermometer", "&eSurvival Overhaul&r: 1, such as Seasonal Calendar"]
 	quest.045C6EA9D24F04B0.title: "Create Add-ons"
@@ -1639,9 +1655,9 @@
 	quest.7A7DA53260DD3D86.title: "Brass Terminal"
 	quest.7A7DA53260DD3D86.quest_desc: ["One screen for every vault and chest. Built from brass sheets and Precision Mechanisms.", "", "&6Progression&r: Item Vault > Storage Link > Storage Terminal > Crafting Terminal", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 3, such as Crafting Terminal", "&eOccultism&r: 2, such as Storage Controller Base", "&eArs Nouveau&r: 1, such as Storage Lectern"]
 	quest.5242B0525EC2D026.title: "Iron's Spells"
-	quest.5242B0525EC2D026.quest_desc: ["The main magic mod. Its runes, essence and mithril feed Create machines and boss eyes, and boss trophies make its school orbs.", "", "&6Progression&r: Arcane Essence > First Spell Book > Mithril Ingot > Upgrade Orb > School orbs > Defeat the Dead King", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 292, such as Cursed Eye", "&eFarmer's Spell&r: 47, such as Amethyst Tequila", "&eCreate: Wizardry&r: 35, such as Arcane Block", "&eCataclysm&r: 23, such as Cursed Eye", "&eFarmer's Delight family&r: 13, such as Blood Tofu", "&eArs Nouveau&r: 11, such as Mana Infusion", "&eArchie's Fossils&r: 5, such as Cursed Eye", "&eImmersive Eng.&r: 3, such as Railgun", "&eCreate Add-ons&r: 2, such as Frozen Bone", "&eEnchantment Ind.&r: 2, such as Printer", "&eIron's Artifice&r: 2, such as Bloodletting Tip Modifier", "&eOccultism&r: 2, such as Greater Conjurers Talisman", "&eThaumaturge&r: 2, such as Arcane Essence", "&eBetterNether&r: 1, such as Flame Eye", "&eGunsmithing&r: 1, such as Blazegun", "&eCrafts \\& Additions&r: 1, such as Tesla Coil", "&eAeronautics&r: 1, such as Andesite Alloy"]
+	quest.5242B0525EC2D026.quest_desc: ["The main magic mod. Its runes, essence and mithril feed Create machines and boss eyes, and boss trophies make its school orbs.", "", "&6Progression&r: Arcane Essence > First Spell Book > Mithril Ingot > Upgrade Orb > School orbs > Defeat the Dead King", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 259, such as Cursed Eye", "&eFarmer's Spell&r: 47, such as Amethyst Tequila", "&eCreate: Wizardry&r: 34, such as Arcane Block", "&eCataclysm&r: 23, such as Cursed Eye", "&eFarmer's Delight family&r: 13, such as Blood Tofu", "&eArs Nouveau&r: 11, such as Mana Infusion", "&eArchie's Fossils&r: 5, such as Cursed Eye", "&eImmersive Eng.&r: 3, such as Railgun", "&eCreate Add-ons&r: 2, such as Frozen Bone", "&eEnchantment Ind.&r: 2, such as Printer", "&eIron's Artifice&r: 2, such as Bloodletting Tip Modifier", "&eOccultism&r: 2, such as Greater Conjurers Talisman", "&eThaumaturge&r: 2, such as Arcane Essence", "&eBetterNether&r: 1, such as Flame Eye", "&eGunsmithing&r: 1, such as Blazegun", "&eCrafts \\& Additions&r: 1, such as Tesla Coil", "&eAeronautics&r: 1, such as Andesite Alloy"]
 	quest.46533E83214C9AF6.title: "Create: Wizardry"
-	quest.46533E83214C9AF6.quest_desc: ["Mana as a fluid, and machines that cast spells. Its crushed mithril can stand in for silver in electrum.", "", "&6Progression&r: Wizardry Casing > Arcane Pipe > Crushed Mithril > Arcane Sheet > Blaze Caster", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 42, such as Electrum Ingot", "&eIron's Spells&r: 35, such as Arcane Block", "&eCrafts \\& Additions&r: 1, such as Electrum Ingot", "&eImmersive Eng.&r: 1, such as Silver Ring"]
+	quest.46533E83214C9AF6.quest_desc: ["Mana as a fluid, and machines that cast spells. Its crushed mithril can stand in for silver in electrum.", "", "&6Progression&r: Wizardry Casing > Arcane Pipe > Crushed Mithril > Arcane Sheet > Blaze Caster", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 42, such as Electrum Ingot", "&eIron's Spells&r: 34, such as Arcane Block", "&eCrafts \\& Additions&r: 1, such as Electrum Ingot", "&eImmersive Eng.&r: 1, such as Silver Ring"]
 	quest.6EE0436CE3D04AF7.title: "Iron's Artifice"
 	quest.6EE0436CE3D04AF7.quest_desc: ["Guns that work with magic. Powder is mixed and parts are pressed in Create.", "", "&6Progression&r: Blackpowder > Simple Mechanical Components > Flintlock > Mechanical Components > Clockwork Rifle", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 30, such as Flintlock", "&eGunsmithing&r: 13, such as Flintlock", "&eImmersive Eng.&r: 13, such as Revolver", "&eUndead Revamped&r: 3, such as Seeking Powder Modifier", "&eCrafts \\& Additions&r: 2, such as Toolupgrade Revolver Magazine", "&eIron's Spells&r: 2, such as Bloodletting Tip Modifier", "&eAeronautics&r: 1, such as Antigravity Powder Modifier", "&eArs Nouveau&r: 1, such as Basic Spell Turret", "&eProtection Pixel&r: 1, such as Pneumaticgrenade", "&eSubterrous&r: 1, such as Spiral Tip Modifier"]
 	quest.411C7419741DB683.title: "Ars Nouveau"
@@ -1651,9 +1667,9 @@
 	quest.263BD099DD0FB10A.title: "Farmer's Spell"
 	quest.263BD099DD0FB10A.quest_desc: ["Iron's Spells in the kitchen: an arcane pot, helpful Foodgeists, mithril knives and a school of Gluttony.", "", "&6Progression&r: Alchemist Pot > Foodgeist Seasoning > Foodgeist Cheese > Mithril Cheese > Mithril Knife > Upgrade Orb Gluttony", "{@pagebreak}", "&6Shares recipes with&r", "&eIron's Spells&r: 47, such as Amethyst Tequila", "&eFarmer's Delight family&r: 24, such as Blood Tofu", "&eCreate&r: 17, such as Amethyst Beetroot Seeds"]
 	quest.30A4BD1663C12079.title: "Occultism"
-	quest.30A4BD1663C12079.quest_desc: ["Spirits that work for you. Their storage takes Brass Terminal links, and a fan with soul fire makes their stone.", "", "&6Progression&r: Datura > Chalk White > Bind a Foliot > Iesnium Ingot > Storage Controller > Unbound Marid", "{@pagebreak}", "&6Shares recipes with&r", "&eImmersive Eng.&r: 63, such as Dust Aluminum", "&eCreate&r: 11, such as Experience Nugget", "&eCrafts \\& Additions&r: 4, such as Diamond Grit", "&eArs Nouveau&r: 3, such as Spirit Attuned Gem", "&eBetterEnd&r: 3, such as Ender Dust", "&eBrass Terminal&r: 2, such as Storage Controller Base", "&eIron's Spells&r: 2, such as Greater Conjurers Talisman", "&eThaumaturge&r: 2, such as Familiar Ring", "&eBackpacked&r: 1, such as Satchel", "&eBetterNether&r: 1, such as Nether Ruby", "&eArchie's Fossils&r: 1, such as Amber Gem"]
+	quest.30A4BD1663C12079.quest_desc: ["Spirits that work for you. Their storage takes Brass Terminal links, and a fan with soul fire makes their stone.", "", "&6Progression&r: Datura > Chalk White > Bind a Foliot > Iesnium Ingot > Storage Controller > Unbound Marid", "{@pagebreak}", "&6Shares recipes with&r", "&eImmersive Eng.&r: 63, such as Dust Aluminum", "&eCreate&r: 10, such as Experience Nugget", "&eCrafts \\& Additions&r: 4, such as Diamond Grit", "&eArs Nouveau&r: 3, such as Spirit Attuned Gem", "&eBetterEnd&r: 3, such as Ender Dust", "&eBrass Terminal&r: 2, such as Storage Controller Base", "&eIron's Spells&r: 2, such as Greater Conjurers Talisman", "&eThaumaturge&r: 2, such as Familiar Ring", "&eBackpacked&r: 1, such as Satchel", "&eBetterNether&r: 1, such as Nether Ruby", "&eArchie's Fossils&r: 1, such as Amber Gem"]
 	quest.1E1DC5EC59E96B96.title: "Thaumaturge"
-	quest.1E1DC5EC59E96B96.quest_desc: ["Research and aspects. Its ores crush in Create, and its crucible turns one mod's magic into another's.", "", "&6Progression&r: Thaumonomicon > Research Table > Crucible > Ingot Thaumium > Infusion Matrix > Golem Builder", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 149, such as Nugget Quicksilver", "&eCreate: Thaumaturgy&r: 131, such as Void Door", "&eImmersive Eng.&r: 14, such as Cobbled Deepslate", "&eArs Nouveau&r: 2, such as Source Gem", "&eIron's Spells&r: 2, such as Arcane Essence", "&eOccultism&r: 2, such as Familiar Ring", "&eBetterEnd&r: 1, such as Amber Gem", "&eCrafts \\& Additions&r: 1, such as Vis Generator", "&eArchie's Fossils&r: 1, such as Amber Gem"]
+	quest.1E1DC5EC59E96B96.quest_desc: ["Research and aspects. Its ores crush in Create, and its crucible turns one mod's magic into another's.", "", "&6Progression&r: Thaumonomicon > Research Table > Crucible > Ingot Thaumium > Infusion Matrix > Golem Builder", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 148, such as Nugget Quicksilver", "&eCreate: Thaumaturgy&r: 131, such as Void Door", "&eImmersive Eng.&r: 14, such as Cobbled Deepslate", "&eArs Nouveau&r: 2, such as Source Gem", "&eIron's Spells&r: 2, such as Arcane Essence", "&eOccultism&r: 2, such as Familiar Ring", "&eBetterEnd&r: 1, such as Amber Gem", "&eCrafts \\& Additions&r: 1, such as Vis Generator", "&eArchie's Fossils&r: 1, such as Amber Gem"]
 	quest.60EF444852B529AC.title: "Create: Thaumaturgy"
 	quest.60EF444852B529AC.quest_desc: ["Machines that run on Thaumaturge metal and Create rotation.", "", "&6Progression&r: Thaumium Plating > Arcane Casing > Arcane Assembler > Difference Engine > Infernal Crusher", "{@pagebreak}", "&6Shares recipes with&r", "&eThaumaturge&r: 131, such as Void Door", "&eCreate&r: 67, such as Arcane Assembler"]
 	quest.43DAE4DA9A2062AD.title: "Cataclysm"
@@ -1661,19 +1677,19 @@
 	quest.7CE2817FBB3B25D8.title: "Archie's Fossils"
 	quest.7CE2817FBB3B25D8.quest_desc: ["Fossils, ancient beasts and their armor. Fossils go into boss eyes, and the armor builds on wolfram.", "", "&6Progression&r: Amber > Mossy Claw > Wolfram Armor > Fossil Armor > Lush Mace", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 32, such as Abyss Eye", "&eSubterrous&r: 24, such as Chorusoatl Boots", "&eCataclysm&r: 6, such as Abyss Eye", "&eIron's Spells&r: 5, such as Cursed Eye", "&eBetterEnd&r: 3, such as Void Eye", "&eAeronautics&r: 1, such as Void Eye", "&eBetterNether&r: 1, such as Flame Eye", "&eImmersive Eng.&r: 1, such as Amber", "&eOccultism&r: 1, such as Amber Gem", "&eThaumaturge&r: 1, such as Amber Gem"]
 	quest.5FA23A8CA47A7665.title: "Undead Revamped"
-	quest.5FA23A8CA47A7665.quest_desc: ["Harder nights and the Bostrox metal. Monster parts wash and crush into useful materials.", "", "&6Progression&r: A worse night > Heavytooth > Bostrox ore > Bostroxingot > Bostrox armor > Primordial armor", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 11, such as Bone", "&eImmersive Eng.&r: 6, such as Bostroxingot", "&eProtection Pixel&r: 4, such as Bloodprisoner Helmet", "&eIron's Artifice&r: 3, such as Seeking Powder Modifier"]
+	quest.5FA23A8CA47A7665.quest_desc: ["Harder nights and the Bostrox metal. Monster parts wash and crush into useful materials.", "", "&6Progression&r: A worse night > Heavytooth > Bostrox ore > Bostroxingot > Bostrox armor > Primordial armor", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 14, such as Bone", "&eImmersive Eng.&r: 6, such as Bostroxingot", "&eProtection Pixel&r: 4, such as Bloodprisoner Helmet", "&eIron's Artifice&r: 3, such as Seeking Powder Modifier"]
 	quest.4691EE37590E775D.title: "BetterNether"
 	quest.4691EE37590E775D.quest_desc: ["New Nether biomes, metal and gems. Its rubies go into the Flame Eye, and its ores crush in Create.", "", "&6Progression&r: Cincinnasite > Cincinnasite Ingot > Nether Ruby > Ruby Armor > Flaming Template > Flaming Ruby Armor", "{@pagebreak}", "&6Shares recipes with&r", "&eFarmer's Delight family&r: 51, such as Anchor Tree Stripped Bark", "&eCreate&r: 3, such as Flame Eye", "&eCataclysm&r: 2, such as Obsidian Tile", "&eImmersive Eng.&r: 2, such as Cincinnasite", "&eArchie's Fossils&r: 1, such as Flame Eye", "&eIron's Spells&r: 1, such as Flame Eye", "&eOccultism&r: 1, such as Nether Ruby"]
 	quest.0D3F34BB95F78017.title: "BetterEnd"
 	quest.0D3F34BB95F78017.quest_desc: ["New End islands and three metals. Create mixes the alloys, Terminite makes the Void Eye and Aeternium the Creative Crate.", "", "&6Progression&r: Thallasium Raw > Terminite Ingot > Aeternium Ingot > Aeternium Armor > Crystalite Armor > Eternal Crystal", "{@pagebreak}", "&6Shares recipes with&r", "&eFarmer's Delight family&r: 76, such as Blue Dye", "&eCreate&r: 9, such as Void Eye", "&eImmersive Eng.&r: 7, such as Raw Amber", "&eArchie's Fossils&r: 3, such as Void Eye", "&eOccultism&r: 3, such as Ender Dust", "&eAeronautics&r: 1, such as Void Eye", "&eCataclysm&r: 1, such as Void Eye", "&eThaumaturge&r: 1, such as Amber Gem", "&eThe Upfall&r: 1, such as Halo Frame"]
 	quest.01BCF1B2CBA8857A.title: "The Upfall"
-	quest.01BCF1B2CBA8857A.quest_desc: ["A dimension above the clouds. Levitite and Aeternium open the way, and Create crushes and mixes its two metals.", "", "&6Progression&r: Skyward Key > Fall Upward > Nimbusite Ingot > Levitite Ingot > Sky Levitite Armor > Fold Warden", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 12, such as Experience Nugget", "&eImmersive Eng.&r: 4, such as Cobbled Duskslate", "&eAeronautics&r: 2, such as Levitite", "&eArs Nouveau&r: 1, such as Source Gem", "&eBetterEnd&r: 1, such as Halo Frame"]
+	quest.01BCF1B2CBA8857A.quest_desc: ["A dimension above the clouds. Levitite and Aeternium open the way, and Create crushes and mixes its two metals.", "", "&6Progression&r: Skyward Key > Fall Upward > Nimbusite Ingot > Levitite Ingot > Sky Levitite Armor > Fold Warden", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 12, such as Experience Nugget", "&eImmersive Eng.&r: 4, such as Cobbled Duskslate", "&eAeronautics&r: 2, such as Levitite", "&eArs Nouveau&r: 1, such as Source Gem", "&eBetterEnd&r: 1, such as Halo Frame", "&eFarmer's Delight family&r: 1, such as Cloudgrazer Stew"]
 	quest.70FC4C881D622288.title: "Wan's Ancient Beasts"
-	quest.70FC4C881D622288.quest_desc: ["Wild bosses that roam the world. Their teeth and spikes crush in Create.", "", "&6Progression&r: Hang Glider > Toxlacanth > Crusher > Cooked Ancient Meat > Reinforced Shield", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 4, such as Bone Meal", "&eProtection Pixel&r: 2, such as Hammer Helmet", "&eImmersive Eng.&r: 1, such as Hammer Helmet"]
+	quest.70FC4C881D622288.quest_desc: ["Wild bosses that roam the world. Their teeth and spikes crush in Create.", "", "&6Progression&r: Hang Glider > Toxlacanth > Crusher > Cooked Ancient Meat > Reinforced Shield", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 4, such as Bone Meal", "&eFarmer's Delight family&r: 3, such as Primal Stew", "&eProtection Pixel&r: 2, such as Hammer Helmet", "&eImmersive Eng.&r: 1, such as Hammer Helmet"]
 	quest.7BF462DA3CD6D140.title: "Survival Overhaul"
 	quest.7BF462DA3CD6D140.quest_desc: ["Thirst and temperature. Create purifies water and mixes juice, and cold string comes from Bulk Freezing.", "", "&6Progression&r: Canteen > Purified Water Bottle > Thermometer > Thermal Coat 1 > Heart Container", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 13, such as Cold String", "&eNaturalist&r: 4, such as Snow Boots", "&eCreate Add-ons&r: 1, such as Cold String", "&eFarmer's Delight family&r: 1, such as Melon Juice", "&eWeather \\& Seasons&r: 1, such as Seasonal Calendar"]
 	quest.285606D3832E0377.title: "Naturalist"
-	quest.285606D3832E0377.quest_desc: ["47 animals. Their meat goes in any pot, fur makes snow gear, and Create washes hides and grinds antlers.", "", "&6Progression&r: Wild Neighbours > Capture Net > Antler > Cooked Venison > Fur > Scorpion Poison Gland", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 6, such as Bone Meal", "&eSurvival Overhaul&r: 4, such as Snow Boots", "&eCrafts \\& Additions&r: 1, such as Earmuffs", "&eImmersive Eng.&r: 1, such as Earmuffs"]
+	quest.285606D3832E0377.quest_desc: ["47 animals. Their meat goes in any pot, fur makes snow gear, and Create washes hides and grinds antlers.", "", "&6Progression&r: Wild Neighbours > Capture Net > Antler > Cooked Venison > Fur > Scorpion Poison Gland", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 6, such as Bone Meal", "&eFarmer's Delight family&r: 5, such as Clam Chowder", "&eSurvival Overhaul&r: 4, such as Snow Boots", "&eCrafts \\& Additions&r: 1, such as Earmuffs", "&eImmersive Eng.&r: 1, such as Earmuffs"]
 	quest.372B78901294B8D5.title: "Nature's Spirit"
 	quest.372B78901294B8D5.quest_desc: ["New biomes and woods. Ores found in chert crush in Create like any other.", "", "&6Progression&r: Exploring > Coconut > Cattail > Chert > Blue Paper Lantern", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 8, such as Experience Nugget"]
 	quest.70572507C75A4A32.title: "Icy's Better Horses"
@@ -1681,7 +1697,7 @@
 	quest.4D7A94EA94BA6828.title: "Backpacked"
 	quest.4D7A94EA94BA6828.quest_desc: ["Bags with looks to unlock. The bag needs pressed iron sheets, and slot tokens turn up in dungeon chests.", "", "&6Progression&r: Backpack > Oak Backpack Shelf > Backpack Dock > Unlock Token > Challenges", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 2, such as Backpack", "&eImmersive Eng.&r: 1, such as Satchel", "&eOccultism&r: 1, such as Satchel"]
 	quest.3C57D3FE36A4479B.title: "Farmer's Delight family"
-	quest.3C57D3FE36A4479B.quest_desc: ["Cooking, from the first stove to meals made of boss meat. Central Kitchen lets Mechanical Arms load the pots.", "", "&6Progression&r: Iron Knife > Stove > Cooking Pot > Guardian Soup > Nether Bricks Stove > Ignitium Knife", "{@pagebreak}", "&6Shares recipes with&r", "&eBetterEnd&r: 76, such as Blue Dye", "&eArs Flavors \\& Delight&r: 56, such as Enchanters Knife", "&eBetterNether&r: 51, such as Anchor Tree Stripped Bark", "&eArs Nouveau&r: 45, such as Enchanters Knife", "&eCataclysm&r: 45, such as Coral And Void", "&eCreate&r: 34, such as Chorus Flower Pie", "&eFarmer's Spell&r: 24, such as Blood Tofu", "&eIron's Spells&r: 13, such as Blood Tofu", "&eImmersive Eng.&r: 12, such as Rice", "&eSlice \\& Dice, Farming&r: 3, such as Fishing Net", "&eEnchantment Ind.&r: 1, such as Experience Cake Slice", "&eSurvival Overhaul&r: 1, such as Melon Juice"]
+	quest.3C57D3FE36A4479B.quest_desc: ["Cooking, from the first stove to meals made of boss meat. Central Kitchen lets Mechanical Arms load the pots.", "", "&6Progression&r: Iron Knife > Stove > Cooking Pot > Guardian Soup > Nether Bricks Stove > Ignitium Knife", "{@pagebreak}", "&6Shares recipes with&r", "&eBetterEnd&r: 76, such as Blue Dye", "&eArs Flavors \\& Delight&r: 56, such as Enchanters Knife", "&eBetterNether&r: 51, such as Anchor Tree Stripped Bark", "&eArs Nouveau&r: 45, such as Enchanters Knife", "&eCataclysm&r: 45, such as Coral And Void", "&eCreate&r: 34, such as Chorus Flower Pie", "&eFarmer's Spell&r: 24, such as Blood Tofu", "&eIron's Spells&r: 13, such as Blood Tofu", "&eImmersive Eng.&r: 12, such as Rice", "&eNaturalist&r: 5, such as Clam Chowder", "&eSlice \\& Dice, Farming&r: 3, such as Fishing Net", "&eWan's Ancient Beasts&r: 3, such as Primal Stew", "&eEnchantment Ind.&r: 1, such as Experience Cake Slice", "&eSurvival Overhaul&r: 1, such as Melon Juice", "&eThe Upfall&r: 1, such as Cloudgrazer Stew"]
 	quest.5A39BEF50B1FB451.title: "Slice \\& Dice, Farming"
 	quest.5A39BEF50B1FB451.quest_desc: ["Automatic slicing, watering, egg roosts and fishing nets, all driven by Create.", "", "&6Progression&r: Slicer > Sprinkler > Central Kitchen > Roost > Fishing Net", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 6, such as Fishing Net", "&eFarmer's Delight family&r: 3, such as Fishing Net"]
 	quest.0874C8872CF38315.title: "FramedBlocks"

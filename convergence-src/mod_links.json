@@ -532,7 +532,7 @@
 ]
 ],
 "create immersiveengineering": [
-197,
+195,
 [
 "aeronauticswinds:thermometer",
 "cataclysm:mechanical_fusion_anvil",
@@ -548,7 +548,7 @@
 ]
 ],
 "create irons_spellbooks": [
-292,
+259,
 [
 "cataclysm:cursed_eye",
 "cataclysm:flame_eye",
@@ -595,7 +595,7 @@
 ]
 ],
 "create occultism": [
-11,
+10,
 [
 "create:experience_nugget",
 "occultism:iesnium_dust",
@@ -625,7 +625,7 @@
 ]
 ],
 "create simulated": [
-38,
+37,
 [
 "create:andesite_alloy",
 "aeronautics:gyroscopic_propeller_bearing",
@@ -649,7 +649,7 @@
 ]
 ],
 "create thaumaturge": [
-149,
+148,
 [
 "thaumaturge:nugget_quicksilver",
 "create:copper_nugget",
@@ -657,7 +657,7 @@
 ]
 ],
 "create undead_revamp2": [
-11,
+14,
 [
 "minecraft:bone",
 "minecraft:bone_meal",
@@ -742,7 +742,7 @@
 ]
 ],
 "create_wizardry irons_spellbooks": [
-35,
+34,
 [
 "create_wizardry:arcane_block",
 "create_wizardry:arcane_casing",
@@ -863,6 +863,14 @@
 "farmers_spell:amethyst_tequila"
 ]
 ],
+"farmersdelight flavorbuffs": [
+9,
+[
+"flavorbuffs:clam_chowder",
+"flavorbuffs:cloudgrazer_stew",
+"flavorbuffs:hunters_stew"
+]
+],
 "farmersdelight immersiveengineering": [
 12,
 [
@@ -901,6 +909,14 @@
 "mynethersdelight:burnt_roll"
 ]
 ],
+"farmersdelight naturalist": [
+5,
+[
+"flavorbuffs:clam_chowder",
+"flavorbuffs:hunters_stew",
+"flavorbuffs:mammoth_pot_roast"
+]
+],
 "farmersdelight oceansdelight": [
 14,
 [
@@ -913,6 +929,43 @@
 1,
 [
 "sliceanddice:fertilizer"
+]
+],
+"farmersdelight upfall": [
+1,
+[
+"flavorbuffs:cloudgrazer_stew"
+]
+],
+"farmersdelight wan_ancient_beasts": [
+3,
+[
+"flavorbuffs:primal_stew",
+"flavorbuffs:primal_skewer",
+"flavorbuffs:toxlacanth_roll"
+]
+],
+"flavorbuffs naturalist": [
+9,
+[
+"flavorbuffs:clam_chowder",
+"flavorbuffs:hunters_stew",
+"flavorbuffs:mammoth_pot_roast"
+]
+],
+"flavorbuffs upfall": [
+2,
+[
+"flavorbuffs:cloudgrazer_stew",
+"flavorbuffs:skygrazer_skewer"
+]
+],
+"flavorbuffs wan_ancient_beasts": [
+3,
+[
+"flavorbuffs:primal_stew",
+"flavorbuffs:primal_skewer",
+"flavorbuffs:toxlacanth_roll"
 ]
 ],
 "immersiveengineering irons_artifice": [

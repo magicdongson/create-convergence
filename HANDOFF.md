@@ -238,9 +238,16 @@ Done and pushed:
 - **Recipe clutter**: `gen/modules/98_dedupe.py` disables 61 duplicate routes and fixes Cataclysm's azure seastone wall. The audit files are in the scratchpad: `duplicates_report.md` and `disable_proposal.json`.
 - **Map icons**: `gen/modules/99_map_icons.py` builds Xaero-format radar icons for 44 GeckoLib mobs; Diorama reads that format. Each icon is the head face cut from the geo plus the texture (Ashen version first). Mobs with vanilla-style models already get faces from Diorama itself.
 PENDING:
-- **Progression fixes** from the boss/gear audit, covering quest order and gear recipe gating. The agent that was applying them may not have finished. If `git status` shows edits in `convergence-src/qc_*.py` or `gen/modules`, review them, regenerate, run `tools/quest_flow.py` and commit. The full plan is in the report's Q1-Q13 and R1-R12. Key points:
-  - Chain the Cataclysm bosses mech → abyss → flame/cursed → storm → void → desert → monstrous.
-  - Move Iron's Dead King and Tyros after the Cataclysm bosses and merge the duplicate Tyros quest.
-  - Add quests for Wilden Chimera, the Wither, the Ender Dragon and the Hierophant.
-  - Gate gear: Wolfram gear needs a precision mechanism, Clogger armour upgrades from netherite, Flaming Ruby armour needs netherite, and nightdemonloot uses heavytooth.
+- **Progression fixes DONE**:
+  - Quests:
+    - The Cataclysm eye quests are chained easiest to hardest.
+    - Dead King and Tyros come after the storm boss, and the duplicate Tyros quest is gone.
+    - New boss quests: Wilden Chimera, Wither, Ender Dragon, the Thaumaturge chain to the Hierophant, Warden and Elder Guardian (779 quests).
+  - Gear recipes:
+    - Wolfram and Bostrox gear needs a Mechanical Crafter and Precision Mechanism.
+    - Clogger armour upgrades from netherite.
+    - Flaming Ruby armour and weapons need a netherite ingot.
+    - nightdemonloot uses heavytooth.
+  - Skipped on purpose: R5, R6, R8, R9, R10, R11, R12.
+- Known upstream log noise: 4 `botanypots:farmers_spell/*` parse errors.
 - In-game look not done yet: the map icons, the obelisk with shaders, and the dish tooltips.

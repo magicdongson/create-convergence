@@ -13,7 +13,7 @@
 			image: "convergence:textures/quests/bn_thaum.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: 7.0d
+			x: 9.5d
 			y: -9.327d
 		}
 	]
@@ -593,6 +593,98 @@
 				}
 			]
 			x: 14.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["4D77A6B3CCFD103A"]
+			id: "56069BB9AFDA088A"
+			optional: true
+			rewards: [
+				{
+					id: "60C4AE52B1ED631E"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "pentagon"
+			tasks: [
+				{
+					entity: "thaumaturge:cultist_leader"
+					id: "1125E86722C41CA6"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 16.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["4D77A6B3CCFD103A"]
+			id: "086B91E10447223D"
+			rewards: [
+				{
+					id: "1F62B711DEB67475"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [
+				{
+					entity: "thaumaturge:eldritch_warden"
+					id: "7E434695ED0CF904"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 16.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["086B91E10447223D"]
+			id: "7487DAAE0DD0CD80"
+			rewards: [
+				{
+					id: "3EAEC07AA8A8A1ED"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [
+				{
+					entity: "thaumaturge:eldritch_golem"
+					id: "6E55E73F8FE5BE65"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 18.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["7487DAAE0DD0CD80", "53FCE9D4E524CFC2"]
+			id: "06DA636815DA29B4"
+			rewards: [
+				{
+					id: "0239E1B7A5E8B81A"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					entity: "thaumaturge:eldritch_hierophant"
+					id: "696121C7C2B80A23"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 20.0d
 			y: -1.0d
 		}
 		{

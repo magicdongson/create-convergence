@@ -417,7 +417,7 @@
 			y: -0.5d
 		}
 		{
-			dependencies: ["0B3099B0342E7F1F"]
+			dependencies: ["0B3099B0342E7F1F", "6D2CB4BD44D77D43"]
 			id: "6B620EC0DCDC158C"
 			rewards: [
 				{

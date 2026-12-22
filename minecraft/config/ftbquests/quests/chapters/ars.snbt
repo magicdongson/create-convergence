@@ -428,7 +428,7 @@
 			y: -5.5d
 		}
 		{
-			dependencies: ["094793F48DBB5B72"]
+			dependencies: ["094793F48DBB5B72", "2D5A232E635CAEB0", "1B45AB533D87EAE4"]
 			id: "5758A92019C85E2A"
 			rewards: [
 				{
@@ -450,6 +450,52 @@
 				}
 			]
 			x: 5.0d
+			y: -7.5d
+		}
+		{
+			dependencies: ["094793F48DBB5B72", "6D4B4CDA68228254"]
+			id: "2D5A232E635CAEB0"
+			rewards: [
+				{
+					id: "1CF6BB46CBD5196B"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [
+				{
+					entity: "ars_nouveau:wilden_boss"
+					id: "3BE46A6BA0213FA5"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 3.0d
+			y: -7.5d
+		}
+		{
+			dependencies: ["094793F48DBB5B72"]
+			id: "1B45AB533D87EAE4"
+			rewards: [
+				{
+					id: "04CF32E17F225E74"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [
+				{
+					entity: "minecraft:wither"
+					id: "23ED2E571981564B"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 7.0d
 			y: -7.5d
 		}
 		{

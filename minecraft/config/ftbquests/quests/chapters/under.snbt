@@ -13,7 +13,7 @@
 			image: "convergence:textures/quests/bn_under.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: 3.0d
+			x: 2.0d
 			y: -5.327d
 		}
 	]
@@ -70,7 +70,7 @@
 			y: -1.5d
 		}
 		{
-			dependencies: ["24C6D6AA746D1250", "22CAC358C7949E9E"]
+			dependencies: ["24C6D6AA746D1250", "6D2CB4BD44D77D43"]
 			id: "449B9A75C4E39244"
 			rewards: [
 				{
@@ -279,6 +279,29 @@
 			]
 			x: 6.0d
 			y: 3.0d
+		}
+		{
+			dependencies: ["24C6D6AA746D1250"]
+			id: "7FD15B3ED654D0B6"
+			optional: true
+			rewards: [
+				{
+					id: "378AB11E4604F883"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "pentagon"
+			tasks: [
+				{
+					entity: "minecraft:warden"
+					id: "5B97ACC59EBAAC44"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: -2.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["0CC8092E4C4ECB43"]

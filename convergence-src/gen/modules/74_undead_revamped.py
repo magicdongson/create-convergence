@@ -28,3 +28,16 @@ def build(g):
     else:
         r["placement"].insert(0, {"type": "minecraft:count", "count": 5})
     g.file(f, r)
+    # Clogger armor (20 armor, toughness 3.2) was golden armor plus one diamond: it now upgrades netherite armor.
+    for piece, rid in (("boots", "clogbootsupgrade"), ("chestplate", "clogchestupgrade"), ("helmet", "cloghelupgrade"), ("leggings", "cloglegupgrade")):
+        r = g.orig("undead_revamp2:" + rid)
+        assert r["base"] == {"item": f"minecraft:golden_{piece}"}, r
+        r["base"] = {"item": f"minecraft:netherite_{piece}"}
+        g.write("undead_revamp2:" + rid, r)
+    # Bostrox armor has 23 armor from plain ore: Mechanical Crafter and a Precision Mechanism, like wolfram.
+    if g.has("create"):
+        for rid, pattern in (("bostroxhel", ["aaa", "aPa"]), ("bostroxchest", ["aPa", "aaa", "aaa"]), ("bostroxboots", ["aPa", "a a"])):
+            r = g.mechify(g.orig("undead_revamp2:" + rid))
+            r["pattern"] = pattern
+            r["key"]["P"] = g.I("create:precision_mechanism")
+            g.write("undead_revamp2:" + rid, r)

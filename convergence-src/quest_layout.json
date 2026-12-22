@@ -347,86 +347,6 @@
 8,
 -3.5
 ],
-"boss.abyss.eye": [
-0,
--1.5
-],
-"boss.abyss.kill": [
-0,
--3.5
-],
-"boss.cryo": [
-13,
-4.5
-],
-"boss.cursed.eye": [
-0,
-4.5
-],
-"boss.cursed.kill": [
-2,
-6.5
-],
-"boss.deadking": [
-13,
--2.5
-],
-"boss.desert.eye": [
--2.0,
-0.0
-],
-"boss.desert.kill": [
--2,
-2.0
-],
-"boss.firelord": [
-11,
-4.5
-],
-"boss.flame.eye": [
-7,
--1.5
-],
-"boss.flame.kill": [
-9,
--1.5
-],
-"boss.mech.eye": [
-1,
-2.5
-],
-"boss.mech.kill": [
-2,
-4.5
-],
-"boss.monstrous.eye": [
-4,
-2.5
-],
-"boss.monstrous.kill": [
-6,
-2.5
-],
-"boss.necro": [
-15,
--2.5
-],
-"boss.storm.eye": [
-3,
--2.5
-],
-"boss.storm.kill": [
-3,
--4.5
-],
-"boss.void.eye": [
-4,
-0.5
-],
-"boss.void.kill": [
-6,
-0.5
-],
 "c.cake": [
 -4.6,
 2.5
@@ -811,10 +731,6 @@
 8.0,
 -1.5
 ],
-"g.intro": [
-0,
-0.5
-],
 "ia.blunder": [
 8,
 2.5
@@ -1018,10 +934,6 @@
 "s.elixir": [
 3,
 -2.7
-],
-"s.fireboss": [
-10,
--4.5
 ],
 "s.ice": [
 -3,

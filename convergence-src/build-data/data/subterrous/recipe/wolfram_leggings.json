@@ -4,12 +4,15 @@
   "category": "equipment",
   "pattern": [
     "###",
-    "# #",
-    "# #"
+    "#P#",
+    "#P#"
   ],
   "key": {
     "#": {
       "item": "subterrous:wolfram_ingot"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
     }
   },
   "result": {

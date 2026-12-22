@@ -24,7 +24,6 @@
   "e.accum"
  ],
  "c.motor": [
-  "e.motor",
   "e.tesla"
  ],
  "c.tank": [
@@ -151,9 +150,6 @@
  ],
  "tc.drill": [
   "a.drill"
- ],
- "u.tools": [
-  "a.wolfram"
  ],
  "v.cannon": [
   "b.precision"

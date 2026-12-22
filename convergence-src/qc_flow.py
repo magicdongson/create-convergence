@@ -39,8 +39,8 @@ NODES = {  # section: colour, quests
     'Flight and weather': ((100, 195, 230), 'k.assembler k.bearing k.prop k.gyro k.levitite k.envelope k.burner k.wheel k.steer k.sail v.sail v.anem v.green'),
     'Enchanting': ((175, 235, 90), 'ei.grind ei.xp ei.hatch ei.lantern ei.printer ei.template ei.upgrade ei.enchanter ei.forger ei.cake'),
     'The new Nether': ((225, 100, 150), 'bn.intro bn.cinc bn.ingot bn.forge bn.armor bn.pick bn.knife bn.ruby bn.rubyarmor bn.city bn.template bn.flame bn.apple bn.herbal bn.naga'),
-    'Bosses': ((230, 75, 75), 'g.intro boss.desert.kill boss.abyss.kill boss.mech.kill boss.storm.kill boss.cursed.kill boss.flame.kill boss.monstrous.kill boss.void.kill boss.deadking boss.firelord x.helm x.cursed x.forge x.gauntlet x.elytra x.annihilator x.lender x.leviathan'),
-    'The new End': ((170, 170, 245), 'be.intro be.raw be.thal be.dust be.smelter be.term be.tarmor be.knife be.aet be.anvil be.aarmor be.sword be.amber be.crystal be.pedestal be.cryst be.elytra be.eternal be.portal be.slime be.walker be.village'),
+    'Bosses': ((230, 75, 75), 'g.intro boss.desert.kill boss.abyss.kill boss.mech.kill boss.storm.kill boss.cursed.kill boss.flame.kill boss.monstrous.kill boss.void.kill boss.deadking boss.firelord ar.chimera ar.wither th.hierophant x.helm x.cursed x.forge x.gauntlet x.elytra x.annihilator x.lender x.leviathan'),
+    'The new End': ((170, 170, 245), 'be.dragon be.intro be.raw be.thal be.dust be.smelter be.term be.tarmor be.knife be.aet be.anvil be.aarmor be.sword be.amber be.crystal be.pedestal be.cryst be.elytra be.eternal be.portal be.slime be.walker be.village'),
     'The end': ((255, 220, 110), 'c.cake c.motor c.energy c.tank c.crate c.done'),
     'The Upfall': ((150, 215, 255), 'uf.key uf.frame uf.enter uf.source uf.hamlet uf.kairite uf.mask uf.watch uf.glass uf.nimb uf.ntemp uf.narmor uf.compass uf.sceptre uf.shard uf.lev uf.larmor uf.quantum uf.fold uf.warden uf.heart'),
 }

@@ -13,8 +13,9 @@
 - Electrum = 2 gold + crushed mithril, mixed with heat.
 - Arcane Anvil, Scroll Forge and Alchemist Cauldron need Create parts.
 - Gyroscopic Mechanism needs arcane essence. Levitite needs amber.
-- Fossil armor is crafted from wolfram armor.
-- The 8 Cataclysm eyes are made in a Mechanical Crafter.
+- Fossil armor is crafted from wolfram armor. Wolfram and Bostrox gear need Precision Mechanisms.
+- Clogger armor upgrades netherite armor; flaming ruby gear takes a netherite ingot.
+- The 8 Cataclysm eyes are made in a Mechanical Crafter. The quest book orders the bosses from easiest to hardest: Harbinger, Leviathan, Ignis and Maledictus, Scylla, Ender Guardian, Ancient Remnant, Netherite Monstrosity.
 - Each school orb needs a boss or beast trophy.
 - Creative Blaze Cake (5x5 mechanical craft) leads to the creative motor, energy, tank and crate.
 

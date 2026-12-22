@@ -24,3 +24,15 @@ def build(g):
     assert step["ingredients"][1] == {"tag": "c:nuggets/iron"}, step
     step["ingredients"][1] = g.I("subterrous:wolfram_nugget")
     g.write("create:sequenced_assembly/precision_mechanism", p)
+    # Wolfram gear matches netherite (20 armor, toughness 3, sword 8), so it waits for the Brass Age:
+    # every piece takes Precision Mechanisms (two in the chestplate and leggings).
+    gear = {"helmet": ["###", "#P#"], "chestplate": ["#P#", "###", "###", " P "], "leggings": ["###", "#P#", "#P#"],
+            "boots": ["#P#", "# #"], "sword": ["#", "#", "P", "@"], "axe": ["##", "#@", "P@"], "pickaxe": ["###", "P@ ", " @ "]}
+    for piece, pattern in gear.items():
+        rid = f"subterrous:wolfram_{piece}"
+        r = g.mechify(g.orig(rid))
+        w = max(len(x) for x in pattern)
+        r["pattern"] = [x.ljust(w) for x in pattern]
+        r["key"]["P"] = g.I("create:precision_mechanism")
+        assert set("".join(pattern)) - {" "} <= set(r["key"]), (rid, r["key"])
+        g.write(rid, r)

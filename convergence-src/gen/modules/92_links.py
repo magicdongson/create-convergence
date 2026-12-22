@@ -11,7 +11,7 @@ SWAPS = [
     (PP + "hunterloot", MC + "amethyst_shard", UR + "huntereye"),
     (PP + "plagueloot", "#c:ingots/brass", UR + "acidsack"),
     (PP + "bloodprisonerloot", MC + "glass_pane", UR + "suckermemebrane"),
-    (PP + "nightdemonloot", MC + "quartz", UR + "the_somnolenceextract"),
+    (PP + "nightdemonloot", MC + "quartz", UR + "heavytooth"),  # not the Somnolence extract: a boss drop in iron-tier armor
     (PP + "hammerloot", MC + "redstone", "wan_ancient_beasts:crusher_spike"),
     (PP + "wingloot", MC + "phantom_membrane", "wan_ancient_beasts:glider_feather"),
     (PP + "jetloot", CR + "andesite_alloy", "#c:plates/hop_graphite"),  # a rocket nozzle

@@ -45,3 +45,10 @@ def build(g):
     # the Farmer's Delight pots take the new fish and berries
     g.tag("item", "c:foods/safe_raw_fish", ["betterend:end_fish_raw"])
     g.tag("item", "c:foods/berry", ["betterend:blossom_berry", "betterend:shadow_berry_raw", "upfall:cloudberry", "farmers_spell:goodberry"])
+    # Flaming ruby armor and weapons (20 armor, knockback resistance 0.3) took one Sculk Catalyst: now a netherite ingot.
+    for piece in ("helmet", "chestplate", "leggings", "boots", "sword", "axe"):
+        rid = f"betternether:flaming_ruby_{piece}"
+        r = g.orig(rid)
+        assert r["addition"] == {"item": "minecraft:sculk_catalyst"}, r
+        r["addition"] = g.I("#c:ingots/netherite")
+        g.write(rid, r)

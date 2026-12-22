@@ -72,7 +72,8 @@ def _class_pairs(z, ns):
 
 
 def build(g):
-    jars = [zipfile.ZipFile(os.path.join(g.mods_dir, f)) for f in sorted(os.listdir(g.mods_dir)) if f.endswith(".jar")]
+    # skip our own jar: it holds the icons this module made last time
+    jars = [zipfile.ZipFile(os.path.join(g.mods_dir, f)) for f in sorted(os.listdir(g.mods_dir)) if f.endswith(".jar") and not f.startswith("convergence-")]
     bundle = zipfile.ZipFile(BUNDLE) if os.path.exists(BUNDLE) else None
     eggs, geos, texs, have = set(), {}, {}, set()
     for z in jars:

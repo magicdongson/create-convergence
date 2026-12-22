@@ -31,7 +31,11 @@ chapter("ars", "&dArs Nouveau", "ars_nouveau:archmage_spell_book", "magic", "Sou
     Q("ar.relay", "item:ars_nouveau:relay", None, "Moves Source between jars and machines. Splitters and deposits fine-tune.", ["ar.core", "ar.jar"], 8, 0.5),
     Q("ar.sorcerer", "item:ars_nouveau:sorcerer_robes", None, "Sorcerer robes: more mana and regen. Enchant the threads at the apparatus.", "ar.apparatus", 8, -4.2, opt=True),
     Q("ar.apprentice", "item:ars_nouveau:apprentice_spell_book", None, "More glyph slots. Craft with Source gems and gold.", "ar.apparatus", 10, -1.5),
-    Q("ar.archmage", "item:ars_nouveau:archmage_spell_book", None, "The pinnacle book, built with a dragon-grade apparatus ritual.", "ar.apprentice", 12, -1.5, size=1.5, sh="hexagon", xp=150),
+    Q("ar.archmage", "item:ars_nouveau:archmage_spell_book", None, "The pinnacle book, built with a dragon-grade apparatus ritual. It needs the Chimera's tribute and a Nether Star.", ["ar.apprentice", "ar.chimera", "ar.wither"], 12, -1.5, size=1.5, sh="hexagon", xp=150),
+    Q("ar.chimera", "kill:ars_nouveau:wilden_boss", "Wilden Chimera", "A 1000-health boss. Augment a &dSummon Wilden&r ritual with a Wilden Spike, Horn and Wing to call it. It resists cold. Drops the &dWilden Tribute&r for the Archmage book.",
+      ["ar.apprentice", "boss.mech.kill"], 3, -7.5, size=1.25, xp=300),
+    Q("ar.wither", "kill:minecraft:wither", "The Wither", "Soul sand and three wither skeleton skulls. Fight it underground or far from home. Its &bNether Star&r goes into the Archmage book.",
+      "ar.apprentice", 7, -7.5, size=1.25, xp=200),
     Q("ar.thread", "item:ars_nouveau:thread_spellpower", "Spell power thread", "Slot threads in armour with the Alteration Table to get perks: spell power, mana capacity, undying and more.",
       "ar.imbue", 8, 2, opt=True),
     Q("ar.alter", "item:ars_nouveau:alteration_table", None, "Swap threads onto armour here.", ["ar.thread", "ar.table"], 10, 2, opt=True),
@@ -87,6 +91,11 @@ chapter("thaum", "&bThaumaturge", "thaumaturge:thaumonomicon", "magic", "Aspects
     Q("th.grapple", "item:thaumaturge:grapple_gun", None, "A swinging hook for exploring: perfect for cliffs and caverns.", "th.workbench", 4, -3.5, opt=True),
     Q("th.focus", "item:thaumaturge:focus_pouch", None, "Foci store spell-like effects for your wand or staff.", "th.workbench", 6, -3.5, opt=True),
     Q("th.eldritch", "kill:thaumaturge:eldritch_guardian", "Eldritch Guardian", "Found in eldritch obelisks. Drops alien curios, &cdangerous&r but good XP.", "th.matrix", 12, -1.5, size=1.25, opt=True),
+    Q("th.praetor", "kill:thaumaturge:cultist_leader", None, "Leads the Crimson cultists at their obelisk camps. Weak alone, but never alone.", "th.eldritch", 16, 1, opt=True),
+    Q("th.ewarden", "kill:thaumaturge:eldritch_warden", None, "The first guard of the Outer Lands labyrinth.", "th.eldritch", 16, -1, size=1.25, xp=200),
+    Q("th.egolem", "kill:thaumaturge:eldritch_golem", None, "A stone construct deeper in the labyrinth. Slow, and hits hard.", "th.ewarden", 18, -1, size=1.25, xp=200),
+    Q("th.hierophant", "kill:thaumaturge:eldritch_hierophant", None, "The master of the labyrinth, and Thaumaturge's last boss. Its spells hit far harder than its staff. Come after Scylla.",
+      ["th.egolem", "boss.storm.kill"], 20, -1, size=1.5, sh="hexagon", xp=400),
     Q("th.taint", "kill:thaumaturge:taint_crawler", None, "Taint spreads when a flux rift opens. Clear it with purifying tools and fight crawlers.", "th.thaumium", 12, 3, opt=True),
     # ---- Create: Thaumaturgy
     Q("tc.plating", "item:create_thaumaturgy:thaumium_plating", None, "Create meets Thaumcraft: architectural thaumium blocks for your factory.\n@img:st_thaumcreate",
@@ -134,7 +143,6 @@ for i, (sch, trophy, nm) in enumerate(SCH):
     qs.append(Q(f"s.orb.{sch}", f"item:irons_spellbooks:{sch}_upgrade_orb", f"{nm} orb".replace("&", "&"), f"Needs 1 &d{sch.title()} Rune&r stack, an upgrade orb and &6{trophy.split(':')[1].replace('_', ' ')}&r.\n"
                 + (f"@recipe:irons_spellbooks:{sch}_upgrade_orb" if i < 3 else ""), "s.orbs", 8.5 + (i % 5) * 1.8, -2 + (i // 5) * 2.6, xp=120))
 qs += [
-    Q("s.fireboss", "kill:irons_spellbooks:fire_boss", "Fire Lord", "Spell-casting boss of the Nether fortress. Divine Soulshard drop.", ["s.orb.fire"], 10, -4.2, size=1.25, hvis=True),
     Q("s.catacombs", "kill:irons_spellbooks:catacombs_zombie", None, "Undead patrol the Catacombs. Good for blood and bone focus.", "s.orb.blood", 14, -4.2, opt=True),
     Q("s.apoth", "kill:irons_spellbooks:apothecarist", None, "Wandering potion makers carry brews and ink.", "s.ink", 6, -3.8, opt=True),
     Q("s.pyromancer", "kill:irons_spellbooks:pyromancer", None, "A fire mage. Drops their armour.", "s.pyro", -2, 5, opt=True),

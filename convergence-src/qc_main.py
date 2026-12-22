@@ -191,28 +191,32 @@ chapter("sky", "&3V · Skyward", "aeronautics:propeller_bearing", "main", "Creat
 ], xp=100, accent=(90, 190, 220), icons=["aeronautics:propeller_bearing", "aeronautics:levitite"])
 
 # ================================================================== VI GAUNTLET
+# Easiest to hardest: each eye quest depends on the kill before it.
 BOSS = [
-    ("desert", "cataclysm:desert_eye", "cataclysm:ancient_remnant", "Ancient Remnant", "Ancient Metal and the &eSandstorm in a Bottle&r (Cooldown orb).", ["b.crafter", "f.amber"], 0, 0),
-    ("abyss", "cataclysm:abyss_eye", "cataclysm:the_leviathan", "The Leviathan", "Abyssal Egg and Tidal Claws. Lacrima from ocean mobs powers the Holy orb.", ["b.crafter", "f.coral"], 2.5, -2.5),
-    ("mech", "cataclysm:mech_eye", "cataclysm:the_harbinger", "The Harbinger", "&8Witherite&r: the Evocation orb, the Mechanical Fusion Anvil, the Monstrous Eye.", ["e.cap"], 2.5, 2.5),
-    ("storm", "cataclysm:storm_eye", "cataclysm:scylla", "Scylla", "&eEssence of the Storm&r: the Lightning orb.", ["m.core", "f.coral"], 5, -2.5),
-    ("cursed", "cataclysm:cursed_eye", "cataclysm:maledictus", "Maledictus", "&4Cursium&r: the Blood orb. Draugr in the Frosted Prison drop Black Steel (Ice orb).", ["f.talon", "m.essence"], 5, 2.5),
-    ("flame", "cataclysm:flame_eye", "cataclysm:ignis", "Ignis", "&6Ignitium&r: the Fire orb and Ignitium gear.", ["f.horn", "m.rune"], 7.5, -2.5),
-    ("monstrous", "cataclysm:monstrous_eye", "cataclysm:netherite_monstrosity", "Netherite Monstrosity", "Monstrous Horn and the Infernal Forge.", ["f.horn", "boss.mech.kill"], 7.5, 2.5),
-    ("void", "cataclysm:void_eye", "cataclysm:ender_guardian", "Ender Guardian", "Gauntlet of Guard. Ender Golems in the Ruined Citadel drop the &5Void Core&r (Ender orb).", ["k.levitite", "f.chorus"], 10, 0),
+    ("mech", "cataclysm:mech_eye", "cataclysm:the_harbinger", "The Harbinger", "&8Witherite&r: the Evocation orb, the Mechanical Fusion Anvil, the Monstrous Eye.", ["e.cap"], -1, -2),
+    ("abyss", "cataclysm:abyss_eye", "cataclysm:the_leviathan", "The Leviathan", "Abyssal Egg and Tidal Claws. Lacrima from ocean mobs powers the Holy orb.", ["boss.mech.kill", "b.crafter", "f.coral"], 3, -2),
+    ("flame", "cataclysm:flame_eye", "cataclysm:ignis", "Ignis", "&6Ignitium&r: the Fire orb and Ignitium gear.", ["boss.abyss.kill", "f.horn", "m.rune"], 7, -4),
+    ("cursed", "cataclysm:cursed_eye", "cataclysm:maledictus", "Maledictus", "&4Cursium&r: the Blood orb. Draugr in the Frosted Prison drop Black Steel (Ice orb).", ["boss.abyss.kill", "f.talon", "m.essence"], 7, 0),
+    ("storm", "cataclysm:storm_eye", "cataclysm:scylla", "Scylla", "&eEssence of the Storm&r: the Lightning orb.", ["boss.flame.kill", "boss.cursed.kill", "m.core", "f.coral"], 11, -2),
+    ("void", "cataclysm:void_eye", "cataclysm:ender_guardian", "Ender Guardian", "Gauntlet of Guard. Ender Golems in the Ruined Citadel drop the &5Void Core&r (Ender orb).", ["boss.storm.kill", "k.levitite", "f.chorus"], 13, 2.5),
+    ("desert", "cataclysm:desert_eye", "cataclysm:ancient_remnant", "Ancient Remnant", "Ancient Metal and the &eSandstorm in a Bottle&r (Cooldown orb).", ["boss.void.kill", "b.crafter", "f.amber"], 9, 2.5),
+    ("monstrous", "cataclysm:monstrous_eye", "cataclysm:netherite_monstrosity", "Netherite Monstrosity", "Monstrous Horn and the Infernal Forge. The hardest of them all.", ["boss.desert.kill", "f.horn"], 5, 2.5),
 ]
 art.strip("st_eyes", "Eight eyes", [(b[1], b[3].replace("The ", "")) for b in BOSS[:7]])
 qs = [Q("g.intro", "check", "The Gauntlet", "@img:st_eyes\nEach &cCataclysm&r eye points to its boss structure and is built in a &6Mechanical Crafter&r from fossil, arcane and electric parts.\n"
-        "Order is flexible, but each eye's ingredients pull you through a different mod. JEI shows every pattern. Bring food, a spare bed, and a backpack.",
+        "The bosses come from easiest to hardest: each eye quest opens after the boss before it. JEI shows every pattern. Bring food, a spare bed, and a backpack.",
         "b.crafter", -3, 0, size=1.5, sh="octagon", icon="cataclysm:flame_eye", sub="Eight eyes, eight bosses", xp=60)]
-for key, eye, ent, name, trophy, extra, x, y in BOSS:
+# the kill sits beside its eye, on the side the chain runs: right on the top rows, left on the bottom row
+for i, (key, eye, ent, name, trophy, extra, x, y) in enumerate(BOSS):
     qs.append(Q(f"boss.{key}.eye", f"item:{eye}", f"{name}: the Eye", "Craft in a Mechanical Crafter, then throw it to find the structure.\n" + f"@card:{eye}",
-                ["g.intro"] + extra, x, y, xp=150))
-    qs.append(Q(f"boss.{key}.kill", f"kill:{ent}", f"Defeat {name}", trophy, f"boss.{key}.eye", x, y + (1.5 if y >= 0 else -1.5), size=1.25, xp=500))
-qs.append(Q("boss.deadking", "kill:irons_spellbooks:dead_king", "Defeat the Dead King", "Guardian of the Catacombs. Drops the Blood Staff and Necronomicon.", "m.book", 12.5, -2.5, size=1.25, sub="Iron's Spells", xp=450))
-qs.append(Q("boss.firelord", "kill:irons_spellbooks:fire_boss", "Defeat the Tyros Fire Lord", "Drops the &6Divine Soulshard&r needed for Convergence.", "m.anvil", 12.5, 2.5, size=1.25, sub="Iron's Spells", xp=450))
-qs.append(Q("boss.necro", "kill:irons_spellbooks:necromancer", "Necromancer", "Roams near the Dead King's lands. Drops arcane salvage.", "boss.deadking", 15, -2.5, opt=True))
-qs.append(Q("boss.cryo", "kill:irons_spellbooks:cryomancer", "Cryomancer", "A frost mage in snowy fortresses; good for Ice focus.", "boss.firelord", 15, 2.5, opt=True))
+                (["g.intro"] if i == 0 else []) + extra, x, y, xp=150))
+    qs.append(Q(f"boss.{key}.kill", f"kill:{ent}", f"Defeat {name}", trophy, f"boss.{key}.eye", x + (2 if y < 1 else -2), y, size=1.25, xp=500))
+qs.append(Q("boss.deadking", "kill:irons_spellbooks:dead_king", "Defeat the Dead King", "Guardian of the Catacombs, with 1000 health. Come after Scylla. Drops the Blood Staff and Necronomicon.",
+            ["m.book", "boss.storm.kill"], 15, -4, size=1.25, sub="Iron's Spells", xp=450))
+qs.append(Q("boss.firelord", "kill:irons_spellbooks:fire_boss", "Defeat the Tyros Fire Lord", "A spell-casting fire boss with 1000 health. Come after Ignis and Scylla; Ignitium armor helps. Drops the &6Divine Soulshard&r needed for Convergence.",
+            ["m.anvil", "boss.storm.kill"], 15, 0, size=1.25, sub="Iron's Spells", xp=450))
+qs.append(Q("boss.necro", "kill:irons_spellbooks:necromancer", "Necromancer", "Roams near the Dead King's lands. Drops arcane salvage.", "boss.deadking", 17, -4, opt=True))
+qs.append(Q("boss.cryo", "kill:irons_spellbooks:cryomancer", "Cryomancer", "A frost mage in snowy fortresses; good for Ice focus.", "boss.firelord", 17, 0, opt=True))
 chapter("gauntlet", "&cVI · The Boss Gauntlet", "cataclysm:flame_eye", "main", "L_Ender's Cataclysm + Iron's bosses", qs, xp=150,
         accent=(220, 80, 60), icons=["cataclysm:flame_eye", "cataclysm:void_eye"])
 

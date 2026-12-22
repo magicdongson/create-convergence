@@ -311,6 +311,29 @@
 		}
 		{
 			dependencies: ["7F2D78FC593D45CB"]
+			id: "12D02BB70330CC17"
+			optional: true
+			rewards: [
+				{
+					id: "23B4FF4D661240A5"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "pentagon"
+			tasks: [
+				{
+					entity: "minecraft:elder_guardian"
+					id: "729A4A06D421A939"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7F2D78FC593D45CB"]
 			id: "7B96DF67F3F671AB"
 			optional: true
 			rewards: [

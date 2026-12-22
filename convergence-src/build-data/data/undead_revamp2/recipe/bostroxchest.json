@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "aPa",
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "undead_revamp2:bostroxingot"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "result": {
+    "id": "undead_revamp2:bostroxset_chestplate",
+    "count": 1
+  },
+  "show_notification": false
+}

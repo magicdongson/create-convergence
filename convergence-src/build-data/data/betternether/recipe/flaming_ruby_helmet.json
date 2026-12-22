@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "tag": "c:ingots/netherite"
+  },
+  "base": {
+    "item": "betternether:nether_ruby_helmet"
+  },
+  "result": {
+    "count": 1,
+    "id": "betternether:flaming_ruby_helmet"
+  },
+  "template": {
+    "item": "betternether:flaming_ruby_upgrade_smithing_template"
+  }
+}
