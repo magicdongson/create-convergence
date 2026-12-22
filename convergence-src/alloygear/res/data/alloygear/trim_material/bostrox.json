@@ -1,0 +1,9 @@
+{
+ "asset_name": "alloygear_bostrox",
+ "ingredient": "undead_revamp2:bostroxingot",
+ "item_model_index": 0.924,
+ "description": {
+  "translate": "trim_material.alloygear.bostrox",
+  "color": "#6F6264"
+ }
+}

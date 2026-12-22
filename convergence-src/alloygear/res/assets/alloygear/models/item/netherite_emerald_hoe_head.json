@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "alloygear:item/netherite_emerald_hoe_head"
+ }
+}

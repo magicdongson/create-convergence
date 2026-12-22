@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "alloygear:bronze_pickaxe_head"
+    },
+    {
+      "item": "create_wt:handle"
+    }
+  ],
+  "result": {
+    "id": "alloygear:bronze_pickaxe"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloygear"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_wt"
+    }
+  ]
+}

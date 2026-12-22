@@ -1,0 +1,32 @@
+{
+ "_doc": "Alloy families: which items belong (regex on item id), and the bonus text shown in tooltips. The mechanics are in AlloyBonuses.java (numbers in its constants). See DESIGN.md section 2.",
+ "families": {
+  "bronze": {"name": "Bronze", "items": "^alloygear:bronze_.*",
+   "two": "-20% damage taken while in water", "four": "Bell toll: a hit of 4+ damage knocks nearby hostiles away (8 s)",
+   "tool": "Work-hardened: mining in a row builds speed, hitting the same target builds damage"},
+  "brass": {"name": "Brass", "items": "^alloygear:brass_.*",
+   "two": "+5% movement speed", "four": "Flywheel: after 3 s of sprinting, the next hit deals +50% and knocks back",
+   "tool": "Precise: drops go into your inventory; crits ignore 25% of armour"},
+  "constantan": {"name": "Constantan", "items": "^alloygear:constantan_.*",
+   "two": "+1.5 thermal resistance (body temperature stays normal)", "four": "Thermocouple: fire or frost damage charges your next hit (+4)",
+   "tool": "Hot-cut: +30% damage to burning or freezing targets; smelts what it mines"},
+  "steel": {"name": "Steel", "items": "^alloyed:steel_(helmet|chestplate|leggings|boots|sword|pickaxe|axe|shovel|hoe)$|^immersiveengineering:(armor_steel_.*|(sword|pickaxe|axe|shovel|hoe)_steel)$|^cgs:steel_.*",
+   "two": "Armour wears 25% slower", "four": "Plated: damage above 8 from one hit is reduced by 30%",
+   "tool": "Heavy: swords and axes disable shields; pickaxes mine hard blocks 50% faster"},
+  "electrum": {"name": "Electrum", "items": "^oreganized:electrum_(helmet|chestplate|leggings|boots)$",
+   "two": "Lightning heals you instead of hurting", "four": "Conductor: +15% speed in thunderstorms; lightning gives Speed II and Absorption II"},
+  "thaumium": {"name": "Thaumium", "items": "^thaumaturge:thaumium_.*",
+   "two": "+50 max mana", "four": "+15% mana regeneration, +10% spell power",
+   "tool": "Attuned: hits deal +2 damage that ignores armour"},
+  "void_metal": {"name": "Void Metal", "items": "^thaumaturge:void_(helm|chest|legs|boots|robe_helm|robe_chest|robe_legs)$",
+   "four": "Hunger of the void: at night, melee hits heal 1 HP"},
+  "terminite": {"name": "Terminite", "items": "^betterend:terminite_.*",
+   "two": "-50% ender pearl damage", "four": "Phase-step: 30% chance to negate a projectile and blink aside (6 s)",
+   "tool": "+1 block reach"},
+  "aeternium": {"name": "Aeternium", "items": "^betterend:aeternium_.*",
+   "two": "Immune to levitation", "four": "Void anchor: falling into the void returns you to spawn (10 min)",
+   "tool": "Everlasting: repairs 1 durability every 10 s"},
+  "black_steel": {"name": "Black Steel", "items": "^cataclysm:black_steel_.*",
+   "tool": "Rend: each hit strips 1 armour from the target for 5 s (max 5)"}
+ }
+}

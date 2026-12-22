@@ -12,74 +12,19 @@
 
 {
 
-  // Convergence balance (2026-12-22): effects need a full set of four trimmed pieces, the trim MATERIAL sets the level,
-  // and cheap materials give nothing. Common patterns give utility effects; strong ones sit on rare patterns.
-  // Pattern rarity: common sentry/dune/coast/wild; rare eye (stronghold), vex (mansion), spire (end city), silence (ancient city).
-  "effects": {
-    "sentry": ["night_vision"],
-    "dune": ["speed"],
-    "coast": ["water_breathing"],
-    "wild": ["hero_of_the_village"],
-    "ward": ["absorption"],
-    "eye": ["regeneration"],
-    "vex": ["invisibility"],
-    "tide": ["conduit_power"],
-    "snout": ["fire_resistance"],
-    "rib": ["haste"],
-    "spire": ["strength"],
-    "wayfinder": ["slow_falling"],
-    "shaper": ["luck"],
-    "silence": ["resistance"],
-    "raiser": ["health_boost"],
-    "host": ["glowing"],
-    "flow": ["jump_boost"],
-    "bolt": ["dolphins_grace"],
-    "thaumaturge:arcane": ["luck"],
-    "thaumaturge:occult": ["night_vision"],
-    "wan_ancient_beasts:sniff": ["haste"],
-    "wan_ancient_beasts:spike": ["fire_resistance"]
-  },
+  // Convergence (2026-12-22): trim effects now come from Alloy Gear (convergence-src/alloygear/DESIGN.md): the trim
+  // MATERIAL picks the effect, the armour tier its strength, per piece. This mod is switched off here so nothing
+  // stacks: no pattern effects, every material level 0. The jar can be removed.
+  "effects": {},
 
-  // Materials not listed below (Thaumaturge's essentia crystals): level I with all four pieces only.
-  "matchingEffectLevels": [0, 0, 0, 1],
+  "matchingEffectLevels": [0, 0, 0, 0],
 
-  // Level by trim material, needs "materialEffectLevelsMinimumMatching" pieces. 0 = no effect, 1 = level I, 2 = level II.
-  // Cheap: copper, iron, redstone, lapis, quartz, lead, brass. Mid: gold, amethyst, emerald, silver, electrum, thaumium.
-  // Rare: diamond, void metal, ancient metal (I); netherite and Cataclysm boss metals (II).
-  "materialEffectLevels": {
-    "copper": 0,
-    "iron": 0,
-    "redstone": 0,
-    "lapis": 0,
-    "quartz": 0,
-    "oreganized:lead": 0,
-    "thaumaturge:brass": 0,
-    "gold": 1,
-    "amethyst": 1,
-    "emerald": 1,
-    "oreganized:silver": 1,
-    "oreganized:electrum": 1,
-    "thaumaturge:thaumium": 1,
-    "diamond": 1,
-    "thaumaturge:void_metal": 1,
-    "cataclysm:ancient_metal": 1,
-    "netherite": 2,
-    "cataclysm:ignitium": 2,
-    "cataclysm:witherite": 2,
-    "cataclysm:cursium": 2
-  },
+  "materialEffectLevels": {},
 
   "materialEffectLevelsMinimumMatching": 4,
 
-  // Boss metals carry their boss's element whatever the pattern.
-  "materialEffectOverrides": {
-    "resin": ["night_vision"],
-    "cataclysm:ignitium": ["fire_resistance"],
-    "cataclysm:witherite": ["resistance"],
-    "cataclysm:cursium": ["regeneration"]
-  },
+  "materialEffectOverrides": {},
 
-  // Off: this pack already has strong mobs and bosses.
   "applyToMobs": false,
 
   "absorptionStunSeconds": 12.0

@@ -1,0 +1,9 @@
+{
+ "asset_name": "alloygear_mithril",
+ "ingredient": "irons_spellbooks:mithril_ingot",
+ "item_model_index": 0.914,
+ "description": {
+  "translate": "trim_material.alloygear.mithril",
+  "color": "#BDF3F3"
+ }
+}

@@ -4,6 +4,7 @@
 set -e
 SRC="$(cd "$(dirname "$0")/.." && pwd)"
 INST="$(dirname "$SRC")"
+MODS="${PACK_MODS:-$INST/minecraft/mods}"  # in a git worktree: the live instance's mods folder
 P="${PRISM_DATA:-$(dirname "$(dirname "$INST")")}/libraries"
 SEP=":"; native() { cat; }
 if command -v cygpath >/dev/null; then
@@ -11,12 +12,12 @@ if command -v cygpath >/dev/null; then
   SRC="$(cygpath -m "$SRC")"; INST="$(cygpath -m "$INST")"; P="$(cygpath -m "$P")"
 fi
 NF="$P/net/neoforged/neoforge/21.1.268"
-for need in "$NF/neoforge-21.1.268-client.jar" "$INST"/minecraft/mods/create-1.21.1-*.jar; do
+for need in "$NF/neoforge-21.1.268-client.jar" "$MODS"/create-1.21.1-*.jar; do
   [ -f "$need" ] || { echo "missing: $need (launch the instance once in Prism first)" >&2; exit 1; }
 done
 # order matters: the patched NeoForge client has to come before the plain Minecraft jar
 CP="$( { printf '%s\n' "$NF"/neoforge-21.1.268-{client,universal}.jar "$P"/net/minecraft/client/1.21.1-*/client-1.21.1-*-srg.jar \
-           "$INST"/minecraft/mods/create-1.21.1-*.jar
+           "$MODS"/create-1.21.1-*.jar
          find "$P" -name '*.jar' ! -name '*installer*' ! -path '*/net/minecraft/client/*' ! -path '*/neoforge/21.1.268/*' \
            ! -path '*fancymodloader*/10.*' ! -path '*fancymodloader*/4.0.44*'; } | native | tr '\n' "$SEP")"
 ARGS="$(mktemp)"; trap 'rm -f "$ARGS"' EXIT
@@ -25,7 +26,7 @@ for m in "$@"; do
   rm -rf "$m/classes"; mkdir -p "$m/classes"
   # argument file: the classpath is longer than Windows allows on a command line
   # optional "$m/deps": globs of mod jars (in minecraft/mods) this mod compiles against
-  XCP=""; [ -f "$m/deps" ] && while read -r g; do [ -n "$g" ] && for j in "$INST"/minecraft/mods/$g; do XCP="$XCP$j$SEP"; done; done < "$m/deps"
+  XCP=""; [ -f "$m/deps" ] && while read -r g; do [ -n "$g" ] && for j in "$MODS"/$g; do XCP="$XCP$j$SEP"; done; done < "$m/deps"
   { printf -- '-cp "%s"\n' "$XCP$CP"; find "$m/src" -name '*.java' | sed 's/.*/"&"/'; } > "$ARGS"
   javac --release 21 -nowarn -encoding UTF-8 -d "$m/classes" "@$(command -v cygpath >/dev/null && cygpath -m "$ARGS" || echo "$ARGS")"
   cp -r "$m/res/." "$m/classes/"

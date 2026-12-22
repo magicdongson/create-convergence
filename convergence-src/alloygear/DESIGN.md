@@ -62,14 +62,15 @@ turns its `enableVanillaRecipeOverwrite` on, so iron/gold/diamond/netherite tool
   wolfram, thaumium, void metal, cincinnasite, black steel, levitite, nimbusite, bostrox, thallasium, terminite,
   aeternium, and the four Advanced Netherite alloys. Brass, steel, iron, gold, netherite and diamond use Create
   Weaponry's own.
-- **Heat by tier:** heated for bronze, constantan, silver, electrum, thaumium, cincinnasite, levitite, thallasium,
-  bostrox; **superheated** for wolfram (tungsten's melting point), void metal, black steel, nimbusite, terminite,
+- **Heat by tier:** heated for bronze, constantan, silver, electrum, thaumium, cincinnasite, thallasium,
+  bostrox; **superheated** for wolfram (tungsten's melting point), void metal, black steel, nimbusite, levitite, terminite,
   aeternium and the Advanced Netherite alloys.
 - **Heads:** new head items (`alloygear:<metal>_<tool>_head`) for metals without any; BetterEnd's own head items are
   cast directly (BetterEnd then assembles them as usual); Create Weaponry's brass and steel heads now also make the
   Alloy Gear brass tools and the IE steel tools (IE: plus a treated stick, so it does not clash with Alloyed's).
 - **Upgrade gear is upgrade-cast:** electrum (an Oreganized diamond upgrade) spouts 100 mB molten electrum onto a diamond
-  head; the Advanced Netherite alloys spout 100 mB onto a netherite head. So casting never skips a tier.
+  head; the Advanced Netherite alloys and nimbusite spout 100 mB onto a netherite head, levitite onto a nimbusite head.
+  Their assembly also takes the smithing template the smithing route needs. So casting never skips a tier or a cost.
 - **Gates kept:** tools whose recipe needs a Precision Mechanism (wolfram, bostrox, black steel, per `80_machine_routing`)
   need it in the assembly too; thaumium and void tools are assembled in the Arcane Workbench with the same vis.
 - **Not cast (special methods):** Cataclysm Weaponery ignitium and Legendary Monsters enderitium tools (boss drops),

@@ -1,0 +1,28 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "alloygear:nimbusite_axe_head"
+    },
+    {
+      "type": "fluid_stack",
+      "amount": 100,
+      "fluid": "alloygear:molten_levitite"
+    }
+  ],
+  "results": [
+    {
+      "id": "alloygear:levitite_axe_head"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloygear"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

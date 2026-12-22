@@ -1,0 +1,9 @@
+{
+ "asset_name": "alloygear_netherite_gold",
+ "ingredient": "advancednetherite:netherite_gold_ingot",
+ "item_model_index": 0.931,
+ "description": {
+  "translate": "trim_material.alloygear.netherite_gold",
+  "color": "#E0940D"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "asset_name": "alloygear_molten_metal",
+ "ingredient": "legendary_monsters:molten_metal_ingot",
+ "item_model_index": 0.927,
+ "description": {
+  "translate": "trim_material.alloygear.molten_metal",
+  "color": "#949DA0"
+ }
+}

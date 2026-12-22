@@ -29,7 +29,7 @@ def scan(z):
             except Exception:
                 continue
             for k in lang:
-                mm = re.match(r"(item|block|entity)\.([a-z0-9_.-]+)\.([a-z0-9_/]+)$", k)
+                mm = re.match(r"(item|block|entity|fluid_type)\.([a-z0-9_.-]+)\.([a-z0-9_/]+)$", k)
                 if mm:
                     (entities if mm.group(1) == "entity" else items).add(f"{mm.group(2)}:{mm.group(3)}")
         m = re.match(r"assets/([^/]+)/models/item/(.+)\.json$", n)

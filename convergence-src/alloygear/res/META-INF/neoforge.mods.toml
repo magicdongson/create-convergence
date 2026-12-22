@@ -7,7 +7,7 @@ modId="alloygear"
 version="1.0.0"
 displayName="Alloy Gear"
 authors="Generated for this instance"
-description='''Armor and tools for the pack's alloys: bronze (Create: Alloyed), brass (Create) and constantan (Immersive Engineering). Stats come from alloygear_materials.json; recipes come from the Convergence data mod.'''
+description='''Armor and tools for the pack's alloys: bronze (Create: Alloyed), brass (Create) and constantan (Immersive Engineering); alloy set bonuses and tool perks; molten metals and cast heads for Create Weaponry; trim material effects scaled by armour tier. See DESIGN.md.'''
 
 [[dependencies.alloygear]]
 modId="neoforge"

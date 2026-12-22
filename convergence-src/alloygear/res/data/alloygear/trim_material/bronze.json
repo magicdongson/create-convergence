@@ -1,0 +1,9 @@
+{
+ "asset_name": "alloygear_bronze",
+ "ingredient": "alloyed:bronze_ingot",
+ "item_model_index": 0.906,
+ "description": {
+  "translate": "trim_material.alloygear.bronze",
+  "color": "#89592C"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "asset_name": "alloygear_quicksilver",
+ "ingredient": "thaumaturge:quicksilver",
+ "item_model_index": 0.913,
+ "description": {
+  "translate": "trim_material.alloygear.quicksilver",
+  "color": "#EBEBFF"
+ }
+}

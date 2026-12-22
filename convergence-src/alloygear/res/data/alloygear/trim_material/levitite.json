@@ -1,0 +1,9 @@
+{
+ "asset_name": "alloygear_levitite",
+ "ingredient": "upfall:levitite_ingot",
+ "item_model_index": 0.918,
+ "description": {
+  "translate": "trim_material.alloygear.levitite",
+  "color": "#DAFBFD"
+ }
+}

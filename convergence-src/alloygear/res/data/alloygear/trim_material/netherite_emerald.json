@@ -1,0 +1,9 @@
+{
+ "asset_name": "alloygear_netherite_emerald",
+ "ingredient": "advancednetherite:netherite_emerald_ingot",
+ "item_model_index": 0.932,
+ "description": {
+  "translate": "trim_material.alloygear.netherite_emerald",
+  "color": "#009529"
+ }
+}
