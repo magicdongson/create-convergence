@@ -166,6 +166,41 @@ for path in sorted(history):
         else:
             log.append(f"layout UNFIXED {path}: {w}x{h}, needs ratio {want:.2f} ({why})")
 
+# ---------------------------------------------------------------- Ashen Custom Mobs texture match
+# Ashen Custom Mobs' models (sheep, husk...) map onto Ashen's own vanilla-layout textures, but name none, so they use the
+# default path. Fresh Animations ships a texture of the SAME size there with a different layout (its eyes are separate
+# model parts, so the face is drawn without eyes), and it outranks Ashen. The ratio check above cannot see that, and the
+# result was eyeless sheep. When the winning model is an Ashen Custom Mobs one and its texture came from a Fresh
+# Animations pack, use Ashen's texture, and drop the Fresh Animations random variants of it (same layout problem).
+ACM_PACKS = {"Ashen_Custom_Mobs.zip", "Ashen_Custom_Mobs_x_Fresh_Animations.zip"}
+for jem, src in sorted(jem_src.items()):
+    if src not in ACM_PACKS or jem not in files:
+        continue
+    name = jem.rsplit("/", 1)[1][:-4]
+    try:
+        if loads(files[jem]).get("texture"):
+            continue
+    except Exception:
+        continue
+    for tex in (f"assets/minecraft/textures/entity/{name}/{name}.png", f"assets/minecraft/textures/entity/{name}.png",
+                f"assets/minecraft/textures/entity/zombie/{name}.png", f"assets/minecraft/textures/entity/skeleton/{name}.png"):
+        hist = history.get(tex)
+        if not hist or not hist[-1][0].startswith(("FreshAnimations", "FA+")):
+            continue
+        ashen = next((d for pk, d in reversed(hist) if pk.startswith("Ashen")), None)
+        if ashen is None:
+            continue
+        files[tex] = ashen
+        rnd = tex.replace("/textures/entity/", "/optifine/random/entity/")[:-4]
+        gone = [f for f in list(files) if re.fullmatch(re.escape(rnd) + r"[0-9]+\.png", f)
+                and all(pk.startswith(("FreshAnimations", "FA+")) for pk, _ in history.get(f, [("?", b"")]))]
+        for f in gone:
+            del files[f]
+        if gone and rnd + ".properties" in files:
+            del files[rnd + ".properties"]
+        log.append(f"ACM texture match {tex}: Ashen's texture for {src} {name}.jem (was Fresh Animations'), dropped {len(gone)} FA variants")
+        break
+
 # CEM models whose texture (after the repair above) has a different layout are dropped; the entity falls back to its
 # base model (e.g. cow_baby.jem -> cow.jem) or vanilla.
 for jem in sorted(p for p in files if re.match(r"assets/minecraft/optifine/cem/[a-z0-9_]+\.jem$", p)):
