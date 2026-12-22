@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.convergence.shaderfixes.mixin",
+  "plugin": "dev.convergence.shaderfixes.mixin.Plugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ThaumaturgeLateQueueMixin"],
+  "injectors": {"defaultRequire": 1}
+}

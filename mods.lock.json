@@ -336,6 +336,14 @@
   "version": "5.3.2-rev.3+1.21.1"
  },
  {
+  "file": "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+  "sha1": "469497c209e77742a85020845a361851f14d99e2",
+  "size": 3717706,
+  "url": "https://cdn.modrinth.com/data/COlSi5iR/versions/VACgDPOc/c2me-neoforge-mc1.21.1-0.4.0-alpha.0.124.jar",
+  "project": "COlSi5iR",
+  "version": "0.4.0-alpha.0.124+1.21.1"
+ },
+ {
   "file": "cloth-config-15.0.166-neoforge.jar",
   "sha1": "f884a24fd4ff2f6ad94bc6524e5a03611f4eeb28",
   "size": 1164704,

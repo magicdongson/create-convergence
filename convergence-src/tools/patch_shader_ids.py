@@ -58,16 +58,39 @@ def main():
     missing = set(extra) - {int(re.match(r"^block\.(\d+)=", l)[1]) for l in lines if re.match(r"^block\.(\d+)=", l)}
     if missing:
         sys.exit(f"block ids not found in {name}: {sorted(missing)}")
+    # Emissive ores: Eclipse lights every bright pixel with >5-15% saturation, so pale stone, snow overlays and
+    # Ashen's faintly tinted greys glow along with the ore. Require real colour (>=20-35% saturation) for ore glow.
+    ORE_GATE = "smoothstep(0.20, 0.35, RgbToHsv(%s).y)"
+    patches = {}
+    for it in zin.infolist():
+        f = it.filename
+        if not f.endswith((".glsl", ".fsh", ".vsh", ".gsh")):
+            continue
+        src = zin.read(f).decode("utf-8", "replace")
+        new = src
+        new = new.replace("EMISSIVE *= getEmission(Albedo.rgb);", "EMISSIVE *= getEmission(Albedo.rgb) * (data_in.blockID == 502 ? " + ORE_GATE % "Albedo.rgb" + " : 1.0);")
+        new = new.replace("SpecularTex.a *= getEmission(Albedo.rgb);", "SpecularTex.a *= getEmission(Albedo.rgb) * " + ORE_GATE % "Albedo.rgb" + ";")
+        new = new.replace("EMISSIVE *= getPhotonicsEmission(albedo);\n\t\t\t\tEMISSIVE = clamp", "EMISSIVE *= getPhotonicsEmission(albedo) * " + ORE_GATE % "albedo" + ";\n\t\t\t\tEMISSIVE = clamp")
+        if "data_in.blockID" not in src:  # voxel/voxy programs name it plain blockID
+            new = new.replace("(data_in.blockID == 502 ?", "(blockID == 502 ?")
+        if new != src:
+            patches[f] = new
     tmp = DST + ".tmp"
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
         for it in zin.infolist():
-            data = "\n".join(lines).encode("utf-8") if it.filename == name else zin.read(it.filename)
+            if it.filename == name:
+                data = "\n".join(lines).encode("utf-8")
+            elif it.filename in patches:
+                data = patches[it.filename].encode("utf-8")
+            else:
+                data = zin.read(it.filename)
             zout.writestr(it, data)
     os.replace(tmp, DST)
     if os.path.exists(SRC + ".txt") and not os.path.exists(DST + ".txt"):
         shutil.copy(SRC + ".txt", DST + ".txt")
     for n, v in sorted(added.items()):
         print(f"block.{n}: +{len(v)} ids" + (f" ({', '.join(v[:6])}{' ...' if len(v) > 6 else ''})" if len(v) else ""))
+    print("emissive-ore gate patched in:", ", ".join(os.path.basename(f) for f in sorted(patches)) or "NOTHING (check Eclipse version)")
     print("wrote", DST)
 
 

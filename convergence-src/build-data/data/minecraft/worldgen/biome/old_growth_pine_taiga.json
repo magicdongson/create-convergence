@@ -215,5 +215,5 @@
     "water_creature": []
   },
   "temperature": 0.3,
-  "creature_spawn_probability": 0.2
+  "creature_spawn_probability": 0.3
 }

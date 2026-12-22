@@ -710,6 +710,38 @@ if ASHEN_ON and ASHEN_STRENGTH > 0:
     if os.environ.get("ASHEN_DEBUG"):
         json.dump(decisions, open(os.environ["ASHEN_DEBUG"], "w"))
     log.append(f"ashenify: {sum(ashen_log.values())} textures recoloured (strength {ASHEN_STRENGTH}), {sum(ashen_skip.values())} skipped (tinted/data/odd size)")
+
+# Obsidian family match: Ashen paints vanilla obsidian blue (hue ~234), while every mod draws its obsidian purple (~264), so
+# a Thaumaturge tile or Cataclysm brick next to plain obsidian looks like a different stone. Rotate the plain modded obsidian
+# textures onto the hue and saturation of the bundle's own obsidian.png. Variants that are meant to differ keep their colour.
+OBSIDIAN_KEEP = re.compile(r"(blue_|crying|weeping|glass|mossy|_on$|_e$|glow)", re.I)
+if ASHEN_ON and "assets/minecraft/textures/block/obsidian.png" in files:
+    import colorsys
+    import numpy as np
+    def _hsv_mean(b):
+        a = np.asarray(Image.open(io.BytesIO(b)).convert("RGBA"), np.float64) / 255.0
+        o = a[..., 3] > 0.1
+        return a, o, colorsys.rgb_to_hsv(*a[..., :3][o].mean(0))
+    _, _, (_th, _ts, _) = _hsv_mean(files["assets/minecraft/textures/block/obsidian.png"])
+    _obs = 0
+    for _n in [n for n in files if re.match(r"assets/(?!minecraft/)[^/]+/textures/(blocks?|item)/.*obsidian[^/]*\.png$", n)]:
+        _stem = _n.rsplit("/", 1)[1][:-4]
+        if OBSIDIAN_KEEP.search(_stem):
+            continue
+        a, o, (h, s_, v) = _hsv_mean(files[_n])
+        if not (0.62 < h < 0.82):  # only purples; anything else was drawn on purpose
+            continue
+        rgb = a[..., :3]
+        mx, mn = rgb.max(-1), rgb.min(-1)
+        hsv = np.stack(np.vectorize(colorsys.rgb_to_hsv)(rgb[..., 0], rgb[..., 1], rgb[..., 2]), -1)
+        hsv[..., 0] = (hsv[..., 0] + (_th - h)) % 1.0
+        hsv[..., 1] = np.clip(hsv[..., 1] * (_ts / max(s_, 1e-3)), 0, 1)
+        new = np.stack(np.vectorize(colorsys.hsv_to_rgb)(hsv[..., 0], hsv[..., 1], hsv[..., 2]), -1)
+        res = np.asarray(Image.open(io.BytesIO(files[_n])).convert("RGBA")).copy()
+        res[o, :3] = (np.clip(new[o], 0, 1) * 255 + 0.5).astype(np.uint8)
+        _b = io.BytesIO(); Image.fromarray(res, "RGBA").save(_b, "PNG", optimize=True)
+        files[_n] = _b.getvalue(); _obs += 1
+    log.append(f"obsidian match: {_obs} modded obsidian textures moved to Ashen's obsidian hue")
     for _ns, _c in sorted(ashen_log.items(), key=lambda t: -t[1]):
         log.append(f"ashenify {_ns}: {_c} recoloured, {ashen_skip.get(_ns, 0)} skipped")
     log.append("ashenify excluded namespaces: " + ", ".join(sorted(ASHEN_EXCLUDE)))

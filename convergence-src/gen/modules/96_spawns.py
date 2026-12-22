@@ -2,12 +2,13 @@
 animals share, and its animals fill the shared creature cap, so cow/sheep/pig/chicken were ~20% of the animals that spawned
 (world 'New World (3)': 74 farm animals vs ~300 Naturalist ones in 512 chunks).
 This module (a) adds a second set of weighted vanilla farm-animal entries to every biome that already has them, honouring
-Naturalist's deliberate removals (farm animals in savanna and swamp, pigs in forests), and (b) doubles
+Naturalist's deliberate removals (farm animals in savanna and swamp, pigs in forests), and (b) raises
 creature_spawn_probability (default 0.1 = chance of an animal group per chunk at generation) for those biomes by shipping
 a copy of the biome with only that field changed. Edit WEIGHTS / PROB below. Only NEW chunks are affected."""
 import glob, io, json, os, re, zipfile
 REQUIRES = []
-PROB = 0.2
+PROB = 0.2      # farm-animal biomes: at least this (vanilla default 0.1)
+BOOST = 1.5     # then every overworld biome with animals gets 1.5x its chance of an animal group per chunk
 # entity: (weight, min, max, excluded tags)
 WEIGHTS = {
     "minecraft:sheep": (24, 2, 4, ["minecraft:is_savanna", "c:is_swamp"]),
@@ -70,11 +71,19 @@ def build(g):
         g.file(f"data/convergence/neoforge/biome_modifier/spawn_{name}.json", {
             "type": "neoforge:add_spawns", "biomes": f"#convergence:farm_homes/{name}",
             "spawners": {"type": ent, "weight": w, "minCount": lo, "maxCount": hi}})
-    # higher chance of an animal group per chunk at generation: ship the biome with only the probability changed
-    for b in sorted(homes):
-        d = dict(biomes[b])
-        if d.get("creature_spawn_probability", 0.1) >= PROB:
+    # higher chance of an animal group per chunk at generation: ship the biome with only the probability changed.
+    # Farm-animal biomes start from at least PROB; every overworld biome with animals is then raised by BOOST.
+    for b in sorted(biomes):
+        d = biomes[b]
+        if not d.get("spawners", {}).get("creature") or any(s in b for s in SKIP_DIMS):
             continue
-        d["creature_spawn_probability"] = PROB
+        base = d.get("creature_spawn_probability", 0.1)
+        if b in homes:
+            base = max(base, PROB)
+        new = round(min(0.9, base * BOOST), 4)
+        if new <= d.get("creature_spawn_probability", 0.1):
+            continue
+        d = dict(d)
+        d["creature_spawn_probability"] = new
         ns, path = b.split(":", 1)
         g.file(f"data/{ns}/worldgen/biome/{path}.json", d)

@@ -40,6 +40,7 @@ minecraft/mods/*.jar
 !minecraft/mods/protection_pixel-2.2.1-neoforge-1.21.1.jar
 !minecraft/mods/thaumaturge-1.21.1-NeoForge-1.1.1.jar
 !minecraft/mods/thinoutline.jar
+!minecraft/mods/shaderfixes.jar
 minecraft/mods/*.disabled
 # build outputs
 convergence-src/*/classes/
