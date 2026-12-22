@@ -124,7 +124,7 @@ unless it's marked **PENDING**.
 - `g.loot(name, target, table)` adds one of our loot tables to another mod's.
 - Mod Map (`qc_web.py`): one row per mod, made of quest links to the real quests, plus a wheel of shared recipes. To add a mod, add a row to `MODS`. FTB Quests places chapter pictures by their centre and draws their size at 6/7 of the grid step; `quest_engine.picture()` converts, so give it top-left corners in grid units.
 - Run `gen_quests.py` with the game CLOSED: the game writes its own copy of the quest files when it exits, which undoes a book generated while it was open.
-- Not yet seen in game: the new drops, and the Mod Map after its pictures were lined up.
+- The Mod Map is confirmed in game. Not yet seen in game: the new drops.
 
 ## Rain and weather
 - Create Atmospherics replaces vanilla weather with its own regions. With `rainOnlyBeneathClouds = true` (common config), `/weather rain` shows nothing; use `/atmospherics weather rain 600 world`, and `/atmospherics weather reset world` to hand it back. Setting it to false gives plain vanilla rain instead, without the regional storms.
