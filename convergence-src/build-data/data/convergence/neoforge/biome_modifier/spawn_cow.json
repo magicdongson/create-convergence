@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#convergence:farm_homes/cow",
+  "spawners": {
+    "type": "minecraft:cow",
+    "weight": 16,
+    "minCount": 2,
+    "maxCount": 4
+  }
+}

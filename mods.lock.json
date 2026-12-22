@@ -96,6 +96,14 @@
   "version": "3.33"
  },
  {
+  "file": "LivingWind-NeoForge-1.21.1-v1.5.1.jar",
+  "sha1": "d4411eb1743e20a9e359fd47b16600c26ddc7e3b",
+  "size": 20913676,
+  "url": "https://cdn.modrinth.com/data/gP8Rl27v/versions/CS0av63P/LivingWind-NeoForge-1.21.1-v1.5.1.jar",
+  "project": "gP8Rl27v",
+  "version": "v1.5.1-NeoForge-1.21.1"
+ },
+ {
   "file": "MossyLib-2.2.0+1.21.1+neoforge.jar",
   "sha1": "8f7e18bb9b16fe10e276a63d3956817f0689b4d9",
   "size": 230541,

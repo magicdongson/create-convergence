@@ -244,7 +244,7 @@
 
 [compatibility]
 	#Render Aeronautics 3D volumetric clouds when Iris shaders are active.
-	renderCloudsWithShaders = true
+	renderCloudsWithShaders = false
 	#Feed regional rain, storms, and thunderstorms into client weather gradients for Iris shaders.
 	syncRegionalWeatherToShaderGradients = true
 	#Move vanilla clouds in 2D along physical wind direction and speed when vanilla clouds are active.

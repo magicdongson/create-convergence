@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#convergence:farm_homes/chicken",
+  "spawners": {
+    "type": "minecraft:chicken",
+    "weight": 20,
+    "minCount": 2,
+    "maxCount": 4
+  }
+}

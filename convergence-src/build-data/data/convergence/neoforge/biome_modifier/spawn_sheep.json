@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#convergence:farm_homes/sheep",
+  "spawners": {
+    "type": "minecraft:sheep",
+    "weight": 24,
+    "minCount": 2,
+    "maxCount": 4
+  }
+}

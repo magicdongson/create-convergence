@@ -46,3 +46,9 @@ convergence-src/*/classes/
 convergence-src/*/*.jar
 __pycache__/
 convergence-src/.cache/
+
+# runtime output the game rewrites
+minecraft/.mixin.out/
+minecraft/config/ars_nouveau/search_index/
+!minecraft/mods/weatherglass-0.6.2-1.21.1-neoforge.jar
+!minecraft/mods/livinghorizons-neoforge-1.14.3-1.21.1.jar

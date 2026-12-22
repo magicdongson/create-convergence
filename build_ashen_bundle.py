@@ -65,7 +65,7 @@ def put(path, data):
     files[path] = data
     if path.endswith(".jem"):
         jem_src[path] = CURRENT[0]
-    if path.endswith(".png") and "/textures/entity/" in path:
+    if path.endswith(".png") and ("/textures/entity/" in path or "/optifine/random/entity/" in path):
         history.setdefault(path, []).append((CURRENT[0], data))
 
 
@@ -186,6 +186,61 @@ for jem in sorted(p for p in files if re.match(r"assets/minecraft/optifine/cem/[
     if abs(w / h - ts[0] / ts[1]) > 0.01:
         del files[jem]
         log.append(f"dropped {name}.jem: expects {ts[0]}x{ts[1]} layout, texture is {w}x{h}")
+
+
+# ---------------------------------------------------------------- ETF random-variant size repair
+# ETF swaps in optifine/random/entity/<mob>/<name>N.png for the base texture <name>.png but the CEM model keeps ONE
+# textureSize. A 1.21.5 style 64x64 variant (Fresh Animations extensions ship pig2-4, cow2, enderman2 ...) on a 64x32
+# model samples the wrong texels: most faces land on transparent pixels and vanish, leaving a head cube plus loose
+# planes. So every variant must have the base texture's aspect ratio. Fix order: same path from another pack that fits
+# (e.g. Ashen's own 64x32 overlay version), else a copy of the base texture itself (variant becomes identical).
+RANDOM_RE = re.compile(r"^assets/minecraft/optifine/random/entity/(.+?)/([a-z0-9_]+?)(\d+)\.png$")
+
+
+def served_entity_tex(rel):
+    p = "assets/minecraft/textures/entity/" + rel
+    if p in files:
+        return files[p]
+    return VAN_JAR.read(p) if p in VAN_NAMES else None
+
+
+variant_fixed = variant_copied = 0
+for path in sorted(p for p in files if RANDOM_RE.match(p)):
+    m = RANDOM_RE.match(path)
+    base = next((b for b in (served_entity_tex(f"{m[1]}/{m[2]}.png"), served_entity_tex(f"{m[2]}.png")) if b), None)
+    if base is None:
+        continue
+    bw, bh = png_size(base)
+    w, h = png_size(files[path])
+    if abs(w / h - bw / bh) < 0.01:
+        continue
+    for pack, data in reversed(history.get(path, [])[:-1]):
+        a, b = png_size(data)
+        if abs(a / b - bw / bh) < 0.01:
+            files[path] = data
+            variant_fixed += 1
+            log.append(f"variant fix {path}: {w}x{h} -> {a}x{b} from {pack}")
+            break
+    else:
+        files[path] = base
+        variant_copied += 1
+        log.append(f"variant fix {path}: {w}x{h} -> copy of base {bw}x{bh} (no pack version fits)")
+log.append(f"variant repair: {variant_fixed} taken from another pack, {variant_copied} replaced by the base texture")
+
+
+# ---------------------------------------------------------------- cloud texture repair
+# Ashen's environment/clouds.png is a 1.21.2+ style soft, speckled mask (57% of texels non-zero, partial alpha). 1.21.1 /
+# mod cloud renderers (Create Atmospherics draws vanilla clouds under Eclipse) turn EVERY texel with alpha >= 10 into a
+# separate 12 px cube, so the sky fills with hundreds of lone grey squares. 1.21.1 needs vanilla's coherent mask: opaque
+# (alpha 255) blobs, transparent elsewhere. Any bundle clouds.png that is not strictly binary-alpha or not vanilla-sized
+# is replaced by vanilla's.
+CLOUDS = "assets/minecraft/textures/environment/clouds.png"
+if CLOUDS in files:
+    _im = Image.open(io.BytesIO(files[CLOUDS])).convert("RGBA")
+    _alpha = set(_im.getchannel("A").getdata())
+    if not _alpha <= {0, 255} or png_size(files[CLOUDS]) != png_size(VAN_JAR.read(CLOUDS)):
+        files[CLOUDS] = VAN_JAR.read(CLOUDS)
+        log.append(f"cloud fix: {CLOUDS} had soft alpha ({len(_alpha)} levels) -> vanilla binary clouds.png")
 
 # ---------------------------------------------------------------- resolution
 van = zipfile.ZipFile(VANILLA)
@@ -473,14 +528,31 @@ import os
 ASHEN_ON = True
 ASHEN_STRENGTH = 1.0           # 0 = leave textures alone, 1 = full Ashen transform
 ASHEN_INCLUDE: list[str] = []  # non-empty = ONLY these namespaces
+ASHEN_VANILLA = True           # also recolour vanilla 1.21.1 block textures that no source pack provides
 ASHEN_EXCLUDE = {              # functional / data / tinted / library textures that must keep their exact pixels
     "minecraft", "ftbquests", "jei", "iris", "sodium", "embeddium", "rubidium", "oculus", "emi", "rei", "xaeros_minimap",
     "moonlight", "framedblocks", "sereneseasons", "delicate_dyes", "rustling_leaves", "backpacked", "icys-better-horses",
 }
 LUM_A, LUM_B, CONTRAST, SAT, WARM_DAMP, PALETTE_K = 0.77, 0.05, 0.90, 0.70, 0.85, 8  # re-tuned so mean HSV sat/val match Ashen (0.33/0.45)
 MAX_SIDE = 64                  # skip anything wider than this (big/odd data sheets)
-SKIP_NAME = re.compile(r"(leaves|leaf|grass|foliage|vine|moss_carpet|_tint|tint_|water|ctm|connected|overlay|mask|glow|emissive|"
-                       r"(^|[_/])(e|n|s|lit|on_e)$|_(e|n|s)$|lightmap|particle|border|frame_data|_mcm|sheet|atlas)", re.I)
+# Name filters. Each fragment is anchored so it hits what it is meant to (a layer, a tint mask, a fluid, a leaf/plant) and not
+# real blocks that merely contain the letters: "sheetmetal" is not a texture sheet, "waterwheel" is not water,
+# "glowing_pillar" is a visible block (only a "_glow" LAYER is skipped), and ore overlays ("ore_amber_overlay": the coloured
+# ore blobs drawn over a stone, the thing you actually look at) ARE recoloured. Other overlays stay (tint/quoin masks).
+SKIP_NAME = re.compile(r"(leaves|leaf|grass|foliage|vine|moss_carpet|_tint|tint_|ctm|connected|mask|emissive|lightmap|particle|border|frame_data|_mcm|atlas|"
+                       r"(^|[_/])water($|_still|_flow|_overlay)|(^|[_/])(cold|hot|quickened)_water|water_plant|"
+                       r"(^|[_/])glow($|_)|_glow($|_)|"
+                       r"(^|[_/])sheet$|"
+                       r"(^|[_/])(e|n|s|lit|on_e)$|_(e|n|s)$)", re.I)
+OVERLAY = re.compile(r"(?<![a-z])overlay(?![a-z])")
+ORE_NAME = re.compile(r"(^|[_/])ores?($|[_/])")
+
+
+def skip_by_name(rel):
+    """Name filter: SKIP_NAME, plus overlays unless they are ore overlays."""
+    return bool(SKIP_NAME.search(rel)) or (bool(OVERLAY.search(rel)) and not ORE_NAME.search(rel))
+
+
 ashen_log: dict[str, int] = {}
 ashen_skip: dict[str, int] = {}
 
@@ -594,32 +666,49 @@ def ashenify_png(data, mcm):
 if ASHEN_ON and ASHEN_STRENGTH > 0:
     import numpy as np
     _jl = list(_jars())
-    _tint = _tinted_textures(_jl)
+    # vanilla block textures are a source too: 1.21.1 has blocks Ashen never redrew (ASHEN_VANILLA), but only those NO
+    # source pack provides (`_n in files` below) -- the Ashen art always wins where it exists.
+    if ASHEN_VANILLA:
+        _jl.append(("vanilla", VAN_JAR))
+    _tint = _tinted_textures([j for j in _jl if j[0] != "vanilla"])
+    decisions: dict[str, str] = {}   # texture path -> "ok" | skip reason (dumped when ASHEN_DEBUG is set)
     for _label, _z in _jl:
         for _n in _z.namelist():
             _m = re.match(r"assets/([^/]+)/textures/(blocks?)/(.+)\.png$", _n)
             if not _m:
                 continue
             _ns, _rel = _m[1], _m[3]
-            if _ns in ASHEN_EXCLUDE or (ASHEN_INCLUDE and _ns not in ASHEN_INCLUDE):
+            if _ns in ASHEN_EXCLUDE and not (_ns == "minecraft" and ASHEN_VANILLA):
+                continue
+            if ASHEN_INCLUDE and _ns not in ASHEN_INCLUDE:
                 continue
             if _n in files:  # already provided by a source pack (or an earlier jar / generated step)
                 continue
             _tid = f"{_ns}:{_m[2]}/{_rel}"
-            if SKIP_NAME.search(_rel) or _tid in _tint or f"{_ns}:block/{_rel}" in _tint:
+            _why = None
+            if skip_by_name(_rel):
+                _why = "name"
+            elif _tid in _tint or f"{_ns}:block/{_rel}" in _tint:
+                _why = "tinted"
+            _d = None
+            if _why is None:
+                try:
+                    _d = ashenify_png(_z.read(_n), None)
+                except Exception as _e:
+                    _d = None
+                if _d is None:
+                    _why = "size/format"
+            if _why:
+                decisions[_n] = _why
                 ashen_skip[_ns] = ashen_skip.get(_ns, 0) + 1
                 continue
-            try:
-                _d = ashenify_png(_z.read(_n), None)
-            except Exception as _e:
-                _d = None
-            if _d is None:
-                ashen_skip[_ns] = ashen_skip.get(_ns, 0) + 1
-                continue
+            decisions[_n] = "ok"
             files[_n] = _d
             if _n + ".mcmeta" in _z.namelist() and _n + ".mcmeta" not in files:
                 files[_n + ".mcmeta"] = _z.read(_n + ".mcmeta")
             ashen_log[_ns] = ashen_log.get(_ns, 0) + 1
+    if os.environ.get("ASHEN_DEBUG"):
+        json.dump(decisions, open(os.environ["ASHEN_DEBUG"], "w"))
     log.append(f"ashenify: {sum(ashen_log.values())} textures recoloured (strength {ASHEN_STRENGTH}), {sum(ashen_skip.values())} skipped (tinted/data/odd size)")
     for _ns, _c in sorted(ashen_log.items(), key=lambda t: -t[1]):
         log.append(f"ashenify {_ns}: {_c} recoloured, {ashen_skip.get(_ns, 0)} skipped")

@@ -57,14 +57,6 @@
     "painting": true,
     "chiseled_bookshelf": true
   },
-  "ars_nouveau": {
-    "mob_jar": true
-  },
-  "sorted": {
-    "remembered_contents": true,
-    "remembered_contents.items": 6,
-    "remembered_contents.seen": true
-  },
   "treechop": {
     "plugin": true,
     "show_tree_block_counts": true,
@@ -112,6 +104,9 @@
     "display.deconstruction_tables": "GOGGLES",
     "machine_icon": true
   },
+  "immersiveengineering": {
+    "multiblock_icon": true
+  },
   "jade": {
     "coordinates.rel": false,
     "registry_name.special": false,
@@ -123,7 +118,25 @@
     "block_properties": false,
     "mod_name": true
   },
+  "occultism": {
+    "foliot": true,
+    "sacrificial": true
+  },
   "balm": {
     "jade": true
+  },
+  "ars_nouveau": {
+    "mob_jar": true
+  },
+  "sorted": {
+    "remembered_contents": true,
+    "remembered_contents.items": 6,
+    "remembered_contents.seen": true
+  },
+  "betternether": {
+    "plant_growth": true
+  },
+  "betterend": {
+    "plant_growth": true
   }
 }

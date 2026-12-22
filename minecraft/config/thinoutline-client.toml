@@ -1,0 +1,5 @@
+#Thickness of the block outline and other default lines, in pixels on a 1080p-high screen.
+#It scales with screen height. Vanilla uses 2.5 and scales with width.
+# Default: 1.0
+# Range: 0.25 ~ 10.0
+thickness = 1.0
