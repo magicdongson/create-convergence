@@ -13,6 +13,7 @@ public final class Plugin implements IMixinConfigPlugin {
     @Override public String getRefMapperConfig() { return null; }
     @Override public boolean shouldApplyMixin(String target, String mixin) {
         if (mixin.endsWith("ThaumaturgeLateQueueMixin")) return LoadingModList.get().getModFileById("thaumaturge") != null;
+        if (mixin.endsWith("BclibAutoFixMixin")) return LoadingModList.get().getModFileById("bclib") != null;
         return true;
     }
     @Override public void acceptTargets(Set<String> mine, Set<String> others) {}
