@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "pack_format": 34,
+    "description": "Convergence Fixes: pixel-art repairs above the Ashen bundle (tools/fix_art.py)"
+  }
+}

@@ -4,6 +4,6 @@
   "package": "dev.convergence.shaderfixes.mixin",
   "plugin": "dev.convergence.shaderfixes.mixin.Plugin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["ThaumaturgeLateQueueMixin", "BclibAutoFixMixin"],
+  "client": ["ThaumaturgeLateQueueMixin", "ThaumaturgeObeliskMixin", "BclibAutoFixMixin"],
   "injectors": {"defaultRequire": 1}
 }

@@ -7,7 +7,7 @@ modId="shaderfixes"
 version="1.0.0"
 displayName="Shader Fixes"
 authors="Generated for this instance"
-description='''Small fixes for mods that draw effects in ways shader packs cannot see. Thaumaturge's Eldritch Obelisk starfield is drawn after the world into a framebuffer without the shader pack's depth, so it showed through leaves and blocks; with a shader pack on, this draws it as an end-portal surface, which shader packs depth-test like any block.'''
+description='''Small fixes for mods that draw effects in ways shader packs cannot see. Thaumaturge's Eldritch Obelisk starfield is drawn after the world into a framebuffer without the shader pack's depth, so it showed through leaves and blocks; with a shader pack on, this draws it as an end-portal surface, which shader packs depth-test like any block. The obelisk itself no longer draws that starfield: the Convergence Fixes resource pack gives it opaque sides.'''
 
 [[dependencies.shaderfixes]]
 modId="neoforge"

@@ -48,7 +48,7 @@ mouseSensitivity:0.5
 damageTiltStrength:1.0
 highContrast:false
 narratorHotkey:true
-resourcePacks:["vanilla","fabric","generated/fragmentum_layer","mod_resources","file/Ashen Bundle (dino magic).zip","subterrous:st_vanilla_asset_override","moonlight:merged_pack","mod/livinghorizons:resourcepacks/living_world"]
+resourcePacks:["vanilla","fabric","generated/fragmentum_layer","mod_resources","file/Ashen Bundle (dino magic).zip","subterrous:st_vanilla_asset_override","moonlight:merged_pack","mod/livinghorizons:resourcepacks/living_world","file/Convergence Fixes"]
 incompatibleResourcePacks:[]
 lastServer:
 lang:en_us
@@ -203,8 +203,8 @@ key_key.immersiveoverlays.settings:key.keyboard.unknown
 key_keybinds.combat_roll.roll:key.keyboard.r
 key_key.ponder.ponder:key.keyboard.w
 key_ec_ad.mount_special_attack:key.mouse.right
-key_ec_ad.armor:key.keyboard.semicolon
 key_ec_ad.mount_primary_attack:key.mouse.left
+key_ec_ad.armor:key.keyboard.semicolon
 key_key.diorama.open_map:key.keyboard.m
 key_key.diorama.new_waypoint:key.keyboard.b:ALT
 key_key.diorama.waypoints:key.keyboard.m:ALT
@@ -246,6 +246,8 @@ key_key.occultism.familiar.beholder_familiar:key.keyboard.unknown
 key_key.occultism.familiar.fairy_familiar:key.keyboard.unknown
 key_key.occultism.familiar.mummy_familiar:key.keyboard.unknown
 key_key.occultism.familiar.beaver_familiar:key.keyboard.unknown
+key_cos.key.opencosarmorinventory:key.keyboard.unknown
+key_key.weaponmaster_ydm.opengui:key.keyboard.unknown
 key_treechop.key.toggle_chopping:key.keyboard.unknown
 key_treechop.key.cycle_sneak_behavior:key.keyboard.unknown
 key_treechop.key.open_settings_overlay:key.keyboard.unknown
@@ -360,6 +362,10 @@ key_key.create_thaumaturgy.aura_view_mode:key.keyboard.u
 key_key.create_thaumaturgy.aura_view_mark:key.keyboard.i:ALT
 key_key.create_thaumaturgy.flux_signs:key.keyboard.o
 key_key.lendersdelight.open_stat:key.keyboard.l:ALT
+key_key.legendary_monsters.fiery_boots_ability:key.keyboard.x
+key_key.legendary_monsters.mossy_chestplate_ability:key.keyboard.r
+key_key.legendary_monsters.roar_ability:key.keyboard.r
+key_key.legendary_monsters.helmet_ability:key.keyboard.c
 key_key.irons_spellbooks.spell_wheel:key.keyboard.grave.accent
 key_key.irons_spellbooks.spell_wheel_toggle:key.keyboard.unknown
 key_key.irons_spellbooks.spellbook_cast:key.keyboard.v
@@ -379,6 +385,7 @@ key_key.irons_spellbooks.spell_quick_cast_12:key.keyboard.unknown
 key_key.irons_spellbooks.spell_quick_cast_13:key.keyboard.unknown
 key_key.irons_spellbooks.spell_quick_cast_14:key.keyboard.unknown
 key_key.irons_spellbooks.spell_quick_cast_15:key.keyboard.unknown
+key_key.kaleidoscope_contraption.remove_block:key.keyboard.r
 key_key.wan_ancient_beasts.special_ability:key.keyboard.apostrophe
 key_key.tyzs_skills.open_menu:key.keyboard.i
 key_key.tyzs_skills.open_wheel:key.keyboard.unknown
@@ -406,4 +413,3 @@ modelPart_right_sleeve:true
 modelPart_left_pants_leg:true
 modelPart_right_pants_leg:true
 modelPart_hat:true
-key_key.weaponmaster_ydm.opengui:key.keyboard.unknown
