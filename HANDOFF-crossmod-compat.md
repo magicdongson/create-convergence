@@ -4,8 +4,15 @@ Branch `claude/crossmod-compat-4ac2af`. Last updated 2026-12-22.
 
 ## Current state
 - Phase 1 (research) is done. The full report is in `CROSSMOD_AUDIT.md` (commit 833f8c8).
-- Phase 2 (implementation) has **not started**. It waits for the user to pick items from the audit's §6.
-- Nothing downloaded, installed or changed in `minecraft/` or `convergence-src/`.
+- **The user approved audit items 1, 3, 7 and 9** (2026-12-22).
+- **Downloaded into the scratchpad,** sha1 and sha512 checked against Modrinth, jars read:
+  - Create: Deployer API 1.3.0
+  - Create: Ars Compat 1.0.1
+  - Create Ars Nouveau 1.20.6
+  - Create: Trading Floor 3.0.16
+- **Added to the branch** (`mods.lock.json` + `minecraft/mods/.index/*.pw.toml`): items 1, 3 and 9 only. Restore the jars with `tools/fetch_mods.py`.
+- **Item 7 (Create Ars Nouveau) is ON HOLD.** Its jar has real problems (see Known issues), so it waits for the user's decision.
+- **Test launch pending:** another session's launch was running, and one launch is allowed at a time.
 
 ## Findings so far (details in CROSSMOD_AUDIT.md)
 - **Base mods:** Create 6.0.10, Ars 5.14.0, Iron's 3.16.5 and Cataclysm 3.33 are the latest 1.21.1 NeoForge versions. Thaumaturge 1.1.1's latest version can't be checked: it is not on Modrinth, and cfwidget found no CurseForge slug.
@@ -56,6 +63,15 @@ Recommended picks are items 1-6, 8 and 10 of audit §6.
 3. Install Create: Trading Floor later? It needs a villager-trade exploit audit first.
 
 ## Known issues
+- **Create Ars Nouveau 1.20.6 (`createarscompact`), read from the jar:**
+  - It replaces 36 Ars Nouveau recipes, mostly gold to brass. That overlaps `71_ars_nouveau`.
+  - Its `novice_spell_book` needs `justdirethings:ferricore_*` tools. Just Dire Things is not installed, so the starting spell book becomes **uncraftable**.
+  - Its source-gem and essence mixing recipes use the fluid `sauce:source_fluid`, from Sauce Lib, which is undeclared and not installed. Those recipes can't work.
+  - Its essence recipe (1 essence + Source → 2 essences) would multiply essences, and its result uses `amount` where it should use `count`.
+  - It replaces 183 Ars Nouveau textures with its own art.
+  - Fixable only by overriding it from the generator, or by not installing it.
+- **Create: Trading Floor** mixes into Villager, WorkAtPoi and the vanilla trade listings. Watch for clashes with the villager-voices work, and for trade exploits.
+- **Create: Deployer API** mixes heavily into Create's packager, stock ticker and factory gauge code, and bundles compat_manager 1.0.10, constants_manager 1.1.0 and mixinextras 0.5.5. It needs NeoForge ≥21.1.265; the instance has 21.1.268.
 - **Create: Wizardry** only allows Iron's up to 3.17.0. Don't update Iron's past 3.16.x until Wizardry updates.
 - **Ars 'n Spells** lets spells deal up to 5× damage (`max_damage_multiplier = 5.0`). This is a combat effect that already exists; flagged, not changed.
 - **Create: Thaumaturgy "cape server":** a third-party listing says the mod contacts one. Grep found no URLs or cape code in the installed 1.0.0 jar. Check again on any update.
