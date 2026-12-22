@@ -166,7 +166,7 @@
 	# Range: 0.0 ~ 1.0
 	gliderAudioVolume = 0.9
 	#Birdsong on spring mornings, a summer meadow by day and crickets by night, dry leaves in autumn wind.
-	enableSeasonalAmbience = true
+	enableSeasonalAmbience = false
 	# Default: 0.6
 	# Range: 0.0 ~ 1.0
 	seasonalAmbienceVolume = 0.6

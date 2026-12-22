@@ -1,0 +1,19 @@
+filename = 'dynamicsurroundings-neoforge-1.21.1-0.4.9.jar'
+name = "Dynamic Surroundings"
+side = 'client'
+x-prismlauncher-dependencies = []
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Release'
+x-prismlauncher-version-number = '0.4.9'
+
+[download]
+hash = '9a593580644f4a39809f541089cb20b145eef04f0f290a6dbf466c39ff7dca310bb8be0f33275b51a432751273351d7fad99a63a6b8238f7f7a0908b21eadc8b'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/H7fshfpD/versions/zNd5ltFs/dynamicsurroundings-neoforge-1.21.1-0.4.9.jar'
+
+[update.modrinth]
+mod-id = 'H7fshfpD'
+version = 'zNd5ltFs'

@@ -798,6 +798,13 @@
 "thaumaturge:vis_generator"
 ]
 ],
+"createaddition windchimes": [
+2,
+[
+"windchimes:copper_chime",
+"windchimes:iron_chime"
+]
+],
 "ec_ad immersiveengineering": [
 1,
 [

@@ -82,6 +82,8 @@ chapter("home", "&eHome & Decor", "framedblocks:framing_saw", "tech", "FramedBlo
       "d.saw", -2, 0, icon="minecraft:stone_slab", opt=True),
     Q("d.diorama", "check", "Diorama", "Diorama and its Framed addon create tiny worlds in a frame. A showcase or map for your base.", "d.slabs", -4, 0, icon="minecraft:item_frame", opt=True),
     Q("d.rug", "item:farmersdelight:canvas_rug", None, "Cosy floors from Farmer's Delight.", "d.slabs", -2, 2, opt=True),
+    Q("d.chime", "item:windchimes:bamboo_chime", "Wind Chimes", "Hang one under a block and it sways and rings by itself. On a flying ship it swings with every turn. The copper and iron ones need rods from a &6Rolling Mill&r.\n@recipe:windchimes:copper_chime",
+      "d.slabs", -4, -1.5, opt=True),
     Q("d.tatami", "item:farmersdelight:tatami", None, "Tatami mats for a calm room.", "d.rug", -4, 2, opt=True),
 ], xp=25, accent=(200, 170, 120), icons=["framedblocks:framing_saw", "create:copycat_panel"])
 

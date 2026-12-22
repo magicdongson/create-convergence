@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "SSS",
+    "iOi"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "i": {
+      "tag": "c:rods/iron"
+    },
+    "O": {
+      "tag": "minecraft:wooden_buttons"
+    }
+  },
+  "result": {
+    "id": "windchimes:iron_chime",
+    "count": 1
+  }
+}

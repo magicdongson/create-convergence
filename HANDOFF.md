@@ -164,6 +164,11 @@ unless it's marked **PENDING**.
 - `gen/modules/93_animals.py`: gives Naturalist animals and horses homes in the Nature's Spirit biomes their own tags miss (their lists mostly name Biomes O' Plenty and Terralith). Add a biome or animal in `HOMES`. The End, Nether, caves and the Upfall are left alone on purpose.
 - `brassterminal` `client/ModFixes.java` (reflection, skipped when the mod is absent): keeps the Tyz's Skills inventory button beside the creative and survival panels, and turns NukaTeam's Gun Lib arms back on (it hides them whenever Iris is installed).
 
+## Sounds and wind chimes
+- Dynamic Surroundings 0.4.9 (`dsurround`) is here for sound only: biome ambience and footsteps. `config/dsurround/dsurround.json` is its Vanilla+ preset with enhanced sounds (echo) off, because of lag and belt crash reports with Sable and Create.
+- One owner per sound: Create: Atmospherics keeps wind, rivers, sea and thunder. Its birds and crickets (`enableSeasonalAmbience`) are off, Dynamic Surroundings plays those.
+- wind chimes 1.2.0 (`windchimes`): copper and iron chimes take rolled rods (`92_links.py`), bamboo is by hand. Quest `d.chime`.
+
 ## Create: Gunsmithing
 - Mods: Create: Gunsmithing 1.4.9 (`cgs`) and its library NTGL 3.2.0 (`ntgl`). Recipes: `gen/modules/94_gunsmithing.py`. Quests: `qc_guns.py`, chapter `guns`, keys `cg.*`.
 - Its lead, steel, sulfur and niter copied Immersive Engineering's. They are untagged, hidden and never made; its lead ore no longer generates; Nether sulfur ore stays and drops Immersive Engineering sulfur.

@@ -17,6 +17,9 @@ SWAPS = [
     (PP + "jetloot", CR + "andesite_alloy", "#c:plates/hop_graphite"),  # a rocket nozzle
     (UR + "chainedswords", MC + "iron_ingot", CR + "mechanical_saw"),
     (UR + "smokebombrep", MC + "string", IA + "blackpowder"),
+    # wind chimes: metal tubes are rolled, bamboo ones are made by hand
+    ("windchimes:copper_chime", MC + "copper_ingot", "#c:rods/copper"),
+    ("windchimes:iron_chime", MC + "iron_ingot", "#c:rods/iron"),
     # guns: what a modifier does decides what it is made of
     (IA + "seeking_powder_modifier", MC + "amethyst_cluster", UR + "huntereye"),
     (IA + "antigravity_powder_modifier", MC + "ender_pearl", "aeronautics:levitite"),

@@ -1113,6 +1113,8 @@
 	quest.397C1D5C70A6AA89.quest_desc: ["Diorama and its Framed addon create tiny worlds in a frame. A showcase or map for your base."]
 	quest.2A1DE5FF4D9E7A27.title: "Canvas Rug"
 	quest.2A1DE5FF4D9E7A27.quest_desc: ["Cosy floors from Farmer's Delight."]
+	quest.258CE4CD78B96F68.title: "Wind Chimes"
+	quest.258CE4CD78B96F68.quest_desc: ["Hang one under a block and it sways and rings by itself. On a flying ship it swings with every turn. The copper and iron ones need rods from a &6Rolling Mill&r.", "{image:convergence:textures/quests/rc_windchimes_copper_chime.png width:194 height:107 align:center}", ""]
 	quest.6733C3461D2252C6.title: "Tatami"
 	quest.6733C3461D2252C6.quest_desc: ["Tatami mats for a calm room."]
 	chapter.63583D5F18C704C2.title: "&5Skills \\& Combat"
