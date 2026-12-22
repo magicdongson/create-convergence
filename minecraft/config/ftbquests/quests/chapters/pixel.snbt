@@ -1,0 +1,542 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "pixel"
+	group: "33AA91DF5E49C335"
+	icon: {
+		id: "protection_pixel:powerengine"
+	}
+	id: "2F5F486C772FB5DF"
+	images: [
+		{
+			height: 1.805d
+			image: "convergence:textures/quests/bn_pixel.png"
+			rotation: 0.0d
+			width: 9.625d
+			x: 3.75d
+			y: -4.327d
+		}
+	]
+	order_index: 34
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["36799B89BF897968"]
+			icon: {
+				id: "protection_pixel:nightdemon_helmet"
+			}
+			id: "08863902D75D75FF"
+			rewards: [
+				{
+					id: "19D93AA2C284147C"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "61A0CF9E5A9E9CD7"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["08863902D75D75FF", "4D2EAC1D6297D46A", "4946A7A58B3D0CF2"]
+			id: "2CE9C04FC11A6906"
+			rewards: [
+				{
+					id: "02B1AF95B17E9DE3"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					id: "4EBCBED2F081F5AA"
+					item: {
+						count: 1
+						id: "protection_pixel:linkplate_chestplate"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2CE9C04FC11A6906"]
+			id: "3E6FACA05A7245F7"
+			optional: true
+			rewards: [
+				{
+					id: "459CC10B9A096CB2"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "0A7DACB8B5568186"
+					item: {
+						count: 1
+						id: "protection_pixel:armorhanger"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["08863902D75D75FF", "2116086C4DF4D52D", "76BFF81E1592C807"]
+			id: "6D140BBCCF595CA4"
+			rewards: [
+				{
+					id: "3E691D3E41434FCC"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "6AAE479AD5402C2A"
+					item: {
+						count: 1
+						id: "protection_pixel:powerengine"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6D140BBCCF595CA4", "63913A9D0E460C9C"]
+			id: "7CF4939BE12EAE63"
+			rewards: [
+				{
+					id: "43892D22A455AA70"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "65C5D4078F4F606F"
+					item: {
+						count: 1
+						id: "protection_pixel:flarerod"
+					}
+					type: "item"
+				}
+				{
+					id: "1E3D53E9AAA481C7"
+					item: {
+						count: 1
+						id: "protection_pixel:watertank"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["6D140BBCCF595CA4", "4D2EAC1D6297D46A"]
+			id: "2AFC83AFF51CA552"
+			rewards: [
+				{
+					id: "1828D006DD4D4B35"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "0664D195DE81980D"
+					item: {
+						count: 1
+						id: "protection_pixel:armorloadplatform"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2AFC83AFF51CA552"]
+			id: "5FFCD19446120EF1"
+			rewards: [
+				{
+					id: "3FAB86969337479E"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3AC1D2061BA97863"
+					item: {
+						count: 1
+						id: "protection_pixel:brassarmorplate"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5FFCD19446120EF1"]
+			id: "24AE9FA692895085"
+			rewards: [
+				{
+					id: "27D075AFFB6CE2CD"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "061A2656D585AEFD"
+					item: {
+						count: 1
+						id: "protection_pixel:alloyarmorplate"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5FFCD19446120EF1", "4399914716927ACA"]
+			id: "7B1566F1FC767ACB"
+			optional: true
+			rewards: [
+				{
+					id: "1013C0F5CE1491CF"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "5256094B88D6A6AF"
+					item: {
+						count: 1
+						id: "protection_pixel:armorplatekit"
+					}
+					type: "item"
+				}
+				{
+					id: "5037B9406F13DBBC"
+					item: {
+						count: 1
+						id: "protection_pixel:equipmentkit"
+					}
+					type: "item"
+				}
+			]
+			x: 7.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["08863902D75D75FF", "6D2CB4BD44D77D43", "4366F927AC9BE735"]
+			id: "621AF9E2CE0EFF2C"
+			rewards: [
+				{
+					id: "42487273C14E04F3"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "4565FA0AE6483F72"
+					item: {
+						count: 1
+						id: "protection_pixel:chestplatelining"
+					}
+					type: "item"
+				}
+				{
+					id: "419B29C78AA8C9A2"
+					item: {
+						count: 1
+						id: "protection_pixel:leggingslining"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["08863902D75D75FF", "4D2EAC1D6297D46A", "76BFF81E1592C807", "4946A7A58B3D0CF2"]
+			id: "139E12B0AA4703EB"
+			rewards: [
+				{
+					id: "67C1EE944FF4D521"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "14644791BA83302C"
+					item: {
+						count: 1
+						id: "protection_pixel:closed_helmet"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["621AF9E2CE0EFF2C", "4D2EAC1D6297D46A", "76BFF81E1592C807", "0E44BF6F41527332"]
+			id: "48B1B365FBD6AC4A"
+			rewards: [
+				{
+					id: "431244F6003697C4"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "6412BDCE24BE86A9"
+					item: {
+						count: 1
+						id: "protection_pixel:breaker_chestplate"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["621AF9E2CE0EFF2C", "4D2EAC1D6297D46A", "76BFF81E1592C807"]
+			id: "3E5A97C73BEE2407"
+			rewards: [
+				{
+					id: "2D25FBEA4ECB2A01"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "5161B4029F3BE819"
+					item: {
+						count: 1
+						id: "protection_pixel:slingshot_leggings"
+					}
+					type: "item"
+				}
+				{
+					id: "22517493EAAA747E"
+					item: {
+						count: 1
+						id: "protection_pixel:socks_boots"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["139E12B0AA4703EB", "4399914716927ACA"]
+			id: "61C845C730484388"
+			rewards: [
+				{
+					id: "2877CDDEA67287FE"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3D7F8E3C5B99CFDD"
+					item: {
+						count: 1
+						id: "protection_pixel:heatoverlockingmechanism"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["61C845C730484388"]
+			id: "1EE55642DD27177A"
+			rewards: [
+				{
+					id: "581CFAF2738B3B37"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "40BD408D4F8494A7"
+					item: {
+						count: 1
+						id: "protection_pixel:closedas_helmet"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["621AF9E2CE0EFF2C", "2116086C4DF4D52D", "4946A7A58B3D0CF2"]
+			id: "2276DFF6AB5D8274"
+			rewards: [
+				{
+					id: "5F5A76CCFEA10345"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "5CCEE3FB42C7E077"
+					item: {
+						count: 1
+						id: "protection_pixel:tosaki_chestplate"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 4.0d
+		}
+		{
+			dependencies: ["2AFC83AFF51CA552"]
+			id: "401FEBC8083F83E4"
+			rewards: [
+				{
+					id: "622EC552529CED76"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					id: "0A6EA8037341891B"
+					item: {
+						count: 1
+						id: "protection_pixel:maneuveringwing"
+					}
+					type: "item"
+				}
+			]
+			x: 3.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["2AFC83AFF51CA552", "16196375F2137211"]
+			id: "7DB7A2D777C3D6E8"
+			rewards: [
+				{
+					id: "6D53379058D1925A"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "1EE608C24697213A"
+					item: {
+						count: 1
+						id: "protection_pixel:suspjetpack"
+					}
+					type: "item"
+				}
+			]
+			x: 5.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["2AFC83AFF51CA552", "4946A7A58B3D0CF2"]
+			id: "5F25466FDC3B1EB3"
+			rewards: [
+				{
+					id: "2FDA7182241B8C8E"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "02508908AE6A1D46"
+					item: {
+						count: 1
+						id: "protection_pixel:hookcannon"
+					}
+					type: "item"
+				}
+			]
+			x: 6.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["2AFC83AFF51CA552", "4399914716927ACA", "0E9679D8A6E8877F", "4C732F5DAD552D03"]
+			id: "5CAA0AE27C283AC8"
+			rewards: [
+				{
+					id: "2270D2C92B2A113B"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					id: "17DDEC73945F3821"
+					item: {
+						count: 1
+						id: "protection_pixel:cannonarm"
+					}
+					type: "item"
+				}
+				{
+					id: "32A613F9EBD91F79"
+					item: {
+						count: 2
+						id: "protection_pixel:steelcorecannonshell"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: -2.0d
+		}
+	]
+}

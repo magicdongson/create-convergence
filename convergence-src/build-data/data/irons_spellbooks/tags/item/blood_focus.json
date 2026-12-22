@@ -12,6 +12,10 @@
     {
       "id": "undead_revamp2:cloogerribs",
       "required": false
+    },
+    {
+      "id": "occultism:cruelty_essence",
+      "required": false
     }
   ]
 }

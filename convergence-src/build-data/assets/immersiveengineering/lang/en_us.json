@@ -1,0 +1,13 @@
+{
+  "desc.immersiveengineering.info.mineral.fossil_amber": "Fossil Amber",
+  "desc.immersiveengineering.info.mineral.deep_mithril": "Deep Mithril",
+  "item.immersiveengineering.electron_tube": "Vacuum Tube",
+  "block.immersiveengineering.fluid_pipe": "Heavy Fluid Pipe",
+  "block.immersiveengineering.pipe_valve": "Heavy Pipe Valve",
+  "block.immersiveengineering.hatch": "Engineer's Item Hatch",
+  "block.immersiveengineering.lantern": "Engineer's Lantern",
+  "block.immersiveengineering.turntable": "Engineer's Turntable",
+  "block.immersiveengineering.lightning_rod": "Engineer's Lightning Rod",
+  "block.immersiveengineering.silo": "Engineer's Item Silo",
+  "block.immersiveengineering.tank": "Engineer's Fluid Tank"
+}

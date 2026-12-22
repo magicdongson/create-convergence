@@ -64,12 +64,12 @@
   "version": "2.1.0.2"
  },
  {
-  "file": "InventoryParticles-5.1.0+1.21.1+neoforge.jar",
-  "sha1": "0818b043cdce56ec1af7f021fb279d1f91bdefea",
-  "size": 2424438,
-  "url": "https://cdn.modrinth.com/data/XYnKrsxH/versions/K05mnsBI/InventoryParticles-5.1.0%2B1.21.1%2Bneoforge.jar",
-  "project": "XYnKrsxH",
-  "version": "5.1.0+1.21.1+neoforge"
+  "file": "ImmersiveEngineering-1.21.1-12.4.2-194.jar",
+  "sha1": "a4e90c2df8009040f6d022433c5d76635944dd59",
+  "size": 14232121,
+  "url": "https://cdn.modrinth.com/data/tIm2nV03/versions/uNRARSH2/ImmersiveEngineering-1.21.1-12.4.2-194.jar",
+  "project": "tIm2nV03",
+  "version": "12.4.2-194"
  },
  {
   "file": "ItemPhysic_NEOFORGE_v1.8.17_mc1.21.1.jar",
@@ -128,20 +128,20 @@
   "version": "NeoForge-1.21.1-5.2.4.1"
  },
  {
-  "file": "ParticleEffects-2.0.1+1.21.1+neoforge.jar",
-  "sha1": "b445dfe405ed539557413a4027ad9434cbd0c8b7",
-  "size": 336889,
-  "url": "https://cdn.modrinth.com/data/PLAGcSFJ/versions/d4gnhlYh/ParticleEffects-2.0.1%2B1.21.1%2Bneoforge.jar",
-  "project": "PLAGcSFJ",
-  "version": "2.0.1+1.21.1+neoforge"
- },
- {
   "file": "SereneSeasons-neoforge-1.21.1-10.1.0.9.jar",
   "sha1": "6b98eb4e64344bb8aba424187ed08bf04e59dccf",
   "size": 163020,
   "url": "https://cdn.modrinth.com/data/e0bNACJD/versions/pHEgQQUE/SereneSeasons-neoforge-1.21.1-10.1.0.9.jar",
   "project": "e0bNACJD",
   "version": "10.1.0.9"
+ },
+ {
+  "file": "SmartBrainLib-neoforge-1.21.1-1.16.11.jar",
+  "sha1": "0310135a01eeceefbc7f1ab017498a65f3ad6836",
+  "size": 391053,
+  "url": "https://cdn.modrinth.com/data/PuyPazRT/versions/O5EpeqI3/SmartBrainLib-neoforge-1.21.1-1.16.11.jar",
+  "project": "PuyPazRT",
+  "version": "1.16.11"
  },
  {
   "file": "StreamsReflowing-1.21.1-neoforge-2.17.5.jar",
@@ -600,14 +600,6 @@
   "version": "1.8.9+1.21.1-neoforge"
  },
  {
-  "file": "inventoryessentials-neoforge-1.21.1-21.1.20.jar",
-  "sha1": "7a3d6c52ae45491581a97bf09053cd0bd14d4a82",
-  "size": 201140,
-  "url": "https://cdn.modrinth.com/data/Boon8xwi/versions/B2gBjJSj/inventoryessentials-neoforge-1.21.1-21.1.20.jar",
-  "project": "Boon8xwi",
-  "version": "21.1.20+neoforge-1.21.1"
- },
- {
   "file": "iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
   "sha1": "1bd129cf7bce65d6b1c0543045f0620c98a0f885",
   "size": 2540723,
@@ -784,6 +776,14 @@
   "version": "4.2.5"
  },
  {
+  "file": "occultism-1.21.1-neoforge-1.228.0.jar",
+  "sha1": "fc022b11a2f023b5f217470e0707bf0ef76e8440",
+  "size": 6963111,
+  "url": "https://cdn.modrinth.com/data/sbJh4AZw/versions/fIdAPPpW/occultism-1.21.1-neoforge-1.228.0.jar",
+  "project": "sbJh4AZw",
+  "version": "1.21.1-neoforge-1.228.0"
+ },
+ {
   "file": "oceansdelight-neoforge-1.0.4-1.21.1.jar",
   "sha1": "2246edd8fc1bbf60422f5099854c1de0b2a439c9",
   "size": 117108,
@@ -798,14 +798,6 @@
   "url": "https://cdn.modrinth.com/data/c7m1mi73/versions/2C41Q8WX/packetfixer-3.3.1-1.20.5-1.21.X-merged.jar",
   "project": "c7m1mi73",
   "version": "3.3.1"
- },
- {
-  "file": "particular-1.21.1-NeoForge-1.6.3.jar",
-  "sha1": "969f211007ccf9474a3e148aefb6b1df4f178e8b",
-  "size": 408066,
-  "url": "https://cdn.modrinth.com/data/pYFUU6cq/versions/uxteaTuj/particular-1.21.1-NeoForge-1.6.3.jar",
-  "project": "pYFUU6cq",
-  "version": "1.6.3"
  },
  {
   "file": "player-animation-lib-forge-2.0.4+1.21.1.jar",

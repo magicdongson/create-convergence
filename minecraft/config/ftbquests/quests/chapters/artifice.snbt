@@ -235,7 +235,7 @@
 			y: 4.0d
 		}
 		{
-			dependencies: ["662A51D1CD8A3D6A", "24D92FA1527C4911"]
+			dependencies: ["662A51D1CD8A3D6A", "24D92FA1527C4911", "36799B89BF897968"]
 			id: "395D645A3E5B49B2"
 			rewards: [
 				{

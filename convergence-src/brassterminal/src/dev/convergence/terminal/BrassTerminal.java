@@ -67,6 +67,7 @@ public final class BrassTerminal {
         MENUS.register(modBus);
         container.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
         modBus.addListener(BrassTerminal::payloads);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Balance::attributes);
         modBus.addListener(BrassTerminal::tabs);
         if (FMLEnvironment.dist.isClient()) dev.convergence.terminal.client.ClientSetup.init(modBus, container);
     }

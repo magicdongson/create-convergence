@@ -19,3 +19,12 @@ def build(g):
     r = json.loads(z.read("data/undead_revamp2/recipe/smokebombrep.json"))
     r["result"]["count"] = 1
     g.write("undead_revamp2:smokebombrep", r)
+    # Bostrox: two ore in one try per chunk was never enough for a set of armor
+    f = "data/undead_revamp2/worldgen/placed_feature/bostroxore.json"
+    r = json.loads(z.read(f))
+    n = [p for p in r["placement"] if p["type"] == "minecraft:count"]
+    if n:
+        n[0]["count"] = 5
+    else:
+        r["placement"].insert(0, {"type": "minecraft:count", "count": 5})
+    g.file(f, r)

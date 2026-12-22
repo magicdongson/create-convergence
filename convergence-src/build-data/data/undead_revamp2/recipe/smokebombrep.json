@@ -8,7 +8,7 @@
   ],
   "key": {
     "a": {
-      "item": "minecraft:string"
+      "item": "irons_artifice:blackpowder"
     },
     "b": {
       "item": "minecraft:brick"

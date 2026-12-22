@@ -3,8 +3,8 @@
   "accept_mirrored": true,
   "category": "misc",
   "pattern": [
-    "I  ",
-    " HR",
+    "IS ",
+    "SHR",
     " LM"
   ],
   "key": {
@@ -22,6 +22,9 @@
     },
     "R": {
       "item": "minecraft:repeater"
+    },
+    "S": {
+      "tag": "c:ingots/steel"
     }
   },
   "result": {

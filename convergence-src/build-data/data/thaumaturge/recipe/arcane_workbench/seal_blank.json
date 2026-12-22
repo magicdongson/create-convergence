@@ -1,0 +1,30 @@
+{
+  "type": "thaumaturge:arcane_workbench_shapeless",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "tag": "c:tallow"
+    },
+    {
+      "tag": "c:dyes/red"
+    },
+    {
+      "tag": "thaumaturge:nitors"
+    }
+  ],
+  "research": {
+    "entry": "thaumaturge:control_seals"
+  },
+  "result": {
+    "count": 3,
+    "id": "thaumaturge:seal_blank"
+  },
+  "vis": 20
+}

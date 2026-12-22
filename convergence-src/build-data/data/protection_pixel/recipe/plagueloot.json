@@ -1,0 +1,41 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "create:brass_sheet"
+    },
+    "B": {
+      "item": "protection_pixel:emptywatertank"
+    },
+    "C": {
+      "item": "minecraft:iron_ingot"
+    },
+    "D": {
+      "item": "create:propeller"
+    },
+    "E": {
+      "item": "immersiveengineering:armor_steel_helmet"
+    },
+    "F": {
+      "item": "minecraft:iron_nugget"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "H": {
+      "item": "undead_revamp2:acidsack"
+    }
+  },
+  "pattern": [
+    " ABA ",
+    "CDEDC",
+    " FGF ",
+    "  H  "
+  ],
+  "result": {
+    "id": "protection_pixel:plague_helmet",
+    "count": 1
+  }
+}

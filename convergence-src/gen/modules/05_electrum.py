@@ -1,4 +1,4 @@
-"""Electrum: C&A wants silver, which no mod here provides. Mithril is the pack's 'magic silver'."""
+"""Electrum: gold and silver (C&A's own recipe), or gold and Iron's mithril, the 'magic silver'."""
 REQUIRES = ["createaddition", "create_wizardry"]
 
 

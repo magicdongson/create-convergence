@@ -11,8 +11,8 @@ STAGES = [  # top to bottom: number, name, then the sections in the left, middle
     ('1', 'First days', [['Farm and kitchen'], ['Survival'], ['Wilds and bags', 'Animals']]),
     ('2', 'Andesite Age', [['Fossils and caves'], ['Andesite Age'], ['The undead']]),
     ('3', 'Brass Age', [['Thaumaturge'], ['Brass Age'], ['Ars Nouveau']]),
-    ('4', 'Machines and magic', [["Iron's Spells"], ['Electricity', 'Create extras'], ['Magic kitchen']]),
-    ('5', 'Take off', [['Spell machines and guns'], ['Flight and weather'], ['Enchanting']]),
+    ('4', 'Machines and magic', [["Iron's Spells", 'Magic kitchen'], ['Electricity', 'Heavy industry'], ['Occultism', 'Create extras']]),
+    ('5', 'Take off', [['Spell machines and guns'], ['Flight and weather', 'Steam armor'], ['Enchanting']]),
     ('6', 'New worlds and bosses', [['The new Nether'], ['Bosses'], ['The new End']]),
     ('7', 'Finish, and beyond', [['?'], ['The end'], ['The Upfall']]),
 ]
@@ -29,6 +29,9 @@ NODES = {  # section: colour, quests
     'Ars Nouveau': ((235, 120, 215), 'ar.gem ar.book ar.jar ar.volcanic ar.table ar.imbue ar.thread ar.pedestal ar.apparatus ar.core ar.relay ar.apprentice ar.archmage ar.starby ar.drygmy ar.wixie ar.creo ar.ritual ar.flight ar.turret ar.press ar.loom'),
     "Iron's Spells": ((200, 110, 240), 'm.essence m.table m.book s.book s.scroll s.staff s.pyro m.cauldron m.mithril m.anvil m.arcaneingot m.rune m.core m.orb s.orbs s.orb.fire s.orb.ice s.orb.lightning s.orb.ender s.orb.blood s.orb.nature'),
     'Electricity': ((240, 125, 70), 'e.rolling e.wire e.spool e.rod e.cap e.alt e.connector e.motor e.electrum e.electrumwire e.accum e.tesla e.biomass'),
+    'Heavy industry': ((225, 140, 60), 'ie.intro ie.hammer ie.coke ie.treated ie.blast ie.steel ie.ores ie.bench ie.parts ie.light ie.heavy ie.wires ie.press ie.crusher ie.arc ie.refinery ie.diesel ie.sample ie.excavator ie.drill ie.railgun'),
+    'Occultism': ((150, 95, 190), 'oc.intro oc.dream oc.fire oc.wood oc.chalk oc.bowl oc.foliot oc.crusher oc.gem oc.rod oc.goggles oc.pick oc.iesnium oc.djinni oc.storage oc.remote oc.mine oc.miner oc.soul oc.familiar oc.afrit oc.marid'),
+    'Steam armor': ((205, 150, 110), 'pp.intro pp.reactor pp.flare pp.lining pp.link pp.plate pp.helm pp.chest pp.legs pp.alloy pp.overlock pp.tosaki pp.jet pp.hook pp.cannon'),
     'Create extras': ((235, 195, 120), 'v.intro v.bearing v.steam v.track v.clutch v.schem v.freeze v.ending t.intro t.link t.terminal t.crafting t.ticker'),
     'Magic kitchen': ((255, 150, 170), 'ek.intro ek.bark ek.soup ek.jam ek.wilden ek.stew ek.chimera ek.honey ek.eknife ek.pot ek.season ek.cheese ek.mithril ek.mknife ek.rune ek.ring ek.orb'),
     'Spell machines and guns': ((165, 125, 235), 'wz.casing wz.pipe wz.mithril wz.sheet wz.siphon wz.channeler wz.caster ia.powder ia.parts ia.flint ia.musket ia.mech ia.six ia.rifle'),
@@ -40,8 +43,8 @@ NODES = {  # section: colour, quests
     'The end': ((255, 220, 110), 'c.cake c.motor c.energy c.tank c.crate c.done'),
     'The Upfall': ((150, 215, 255), 'uf.key uf.frame uf.enter uf.source uf.hamlet uf.kairite uf.mask uf.watch uf.glass uf.nimb uf.ntemp uf.narmor uf.compass uf.sceptre uf.shard uf.lev uf.larmor uf.quantum uf.fold uf.warden uf.heart'),
 }
-SIZE = {"w.start": 1.5, "b.brass": 1.5, "b.precision": 1.75, "g.intro": 1.75, "c.cake": 3.0, "c.done": 1.75, "m.essence": 1.25, "k.levitite": 1.25, "e.electrum": 1.25, "uf.enter": 1.75, "uf.warden": 1.75, "ei.enchanter": 1.25}
-NAME = {"ek.intro": "Magic Food", "ek.orb": "Gluttony Orb", "ei.upgrade": "Blaze Upgrade", "ei.xp": "Liquid Experience", "uf.ntemp": "Nimbusite Template", "uf.shard": "Sky Levitite", "w.start": "Start here", "g.intro": "The Boss Gauntlet", "s.orbs": "School Orbs", "c.done": "Pack complete", "th.exchange": "Magic Exchange", "l.purified": "Clean Water",
+SIZE = {"w.start": 1.5, "b.brass": 1.5, "b.precision": 1.75, "g.intro": 1.75, "c.cake": 3.0, "c.done": 1.75, "m.essence": 1.25, "k.levitite": 1.25, "e.electrum": 1.25, "uf.enter": 1.75, "ie.steel": 1.5, "oc.iesnium": 1.25, "pp.reactor": 1.25, "uf.warden": 1.75, "ei.enchanter": 1.25}
+NAME = {"ie.steel": "Steel", "oc.dream": "Demon's Dream", "oc.afrit": "Afrit", "oc.marid": "Marid", "oc.fire": "Spiritfire", "oc.storage": "Spirit Storage", "oc.remote": "Storage Remote", "oc.gem": "Attuned Gem", "oc.chalk": "Ritual Chalk", "ie.intro": "Immersive Engineering", "oc.intro": "Occultism", "pp.intro": "Protection Pixel", "ek.intro": "Magic Food", "ek.orb": "Gluttony Orb", "ei.upgrade": "Blaze Upgrade", "ei.xp": "Liquid Experience", "uf.ntemp": "Nimbusite Template", "uf.shard": "Sky Levitite", "w.start": "Start here", "g.intro": "The Boss Gauntlet", "s.orbs": "School Orbs", "c.done": "Pack complete", "th.exchange": "Magic Exchange", "l.purified": "Clean Water",
         "x.lender": "Boss Cooking", "n.horse": "Better Horses", "z.intro": "Harder Nights", "n.intro": "New Biomes", "x.pot": "Cooking Pot", "v.sail": "Sails and Wind", "f.armor": "Fossil Armor", "z.ingot": "Bostrox",
         "th.thaumium": "Thaumium", "l.coat": "Warm Coat", "k.envelope": "Airships", "p.pack": "Backpack", "e.electrum": "Electrum", "d.saw": "Framed Blocks", "c.cake": "Creative Blaze Cake",
         "z.hunter": "The Hunter", "z.heavy": "The Heavy", "z.tooth": "Heavy Tooth", "z.dagger": "Bone Dagger", "z.ore": "Bostrox Ore", "z.immortal": "The Immortal", "z.somno": "The Somnolence",

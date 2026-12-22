@@ -98,9 +98,22 @@ class Gen:
         self.tags = getattr(self, "tags", {})
         have = self.tags.setdefault((kind, tid), [])
         have += [v for v in values if v not in have]
+        self._tagfile(kind, tid)
+
+    def untag(self, kind, tid, values):
+        """Take entries out of a tag, so machines that hand out "any iron plate" cannot pick these."""
+        self.untags = getattr(self, "untags", {})
+        have = self.untags.setdefault((kind, tid), [])
+        have += [v for v in values if v not in have]
+        self._tagfile(kind, tid)
+
+    def _tagfile(self, kind, tid):
         ns, path = tid.split(":", 1)
-        self.file(f"data/{ns}/tags/{kind}/{path}.json",
-                  {"replace": False, "values": [{"id": v, "required": False} for v in have]})
+        obj = {"replace": False, "values": [{"id": v, "required": False} for v in getattr(self, "tags", {}).get((kind, tid), [])]}
+        gone = getattr(self, "untags", {}).get((kind, tid))
+        if gone:
+            obj["remove"] = [{"id": v, "required": False} for v in gone]
+        self.file(f"data/{ns}/tags/{kind}/{path}.json", obj)
 
     def lang(self, ns, names):
         """Rename things of another mod. Several modules may rename in the same mod."""

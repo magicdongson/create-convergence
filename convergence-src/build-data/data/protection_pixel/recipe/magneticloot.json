@@ -1,0 +1,44 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:ingots/brass"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "C": {
+      "item": "create:electron_tube"
+    },
+    "D": {
+      "item": "minecraft:iron_ingot"
+    },
+    "E": {
+      "item": "immersiveengineering:electromagnet"
+    },
+    "F": {
+      "item": "protection_pixel:chestplatelining"
+    },
+    "H": {
+      "item": "create:golden_sheet"
+    },
+    "I": {
+      "item": "create:cogwheel"
+    },
+    "G": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "ABCBA",
+    "DEFED",
+    "GHIHG",
+    "A   A"
+  ],
+  "result": {
+    "id": "protection_pixel:magneticstorm_chestplate",
+    "count": 1
+  }
+}

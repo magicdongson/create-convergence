@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    {
+      "id": "occultism:silver_ore",
+      "required": false
+    },
+    {
+      "id": "occultism:silver_ore_deepslate",
+      "required": false
+    }
+  ]
+}

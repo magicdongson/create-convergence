@@ -8,6 +8,7 @@ from pack_paths import INST, MODS, need_vanilla
 from quest_hints import BASE, HINTS, NO_LINE, SAID
 
 recs, mods, loot, drops, tags = {}, {"minecraft", "neoforge"}, set(), set(), collections.defaultdict(set)
+untag = collections.defaultdict(set)  # a tag file may also remove entries
 names, found = {}, collections.defaultdict(set)  # item -> loot tables it is in
 
 
@@ -39,6 +40,7 @@ def scan(z):
                 recs[f"{m[1]}:{m[2]}"] = load(z.read(n))
             elif m := re.match(r"data/([^/]+)/tags/item/(.+)\.json$", n):
                 tags[f"{m[1]}:{m[2]}"] |= {v if isinstance(v, str) else v["id"] for v in load(z.read(n)).get("values", [])}
+                untag[f"{m[1]}:{m[2]}"] |= {v if isinstance(v, str) else v["id"] for v in load(z.read(n)).get("remove", [])}
             elif m := re.match(r"data/([^/]+)/(?:trades?|villager_trades?)/(.+)\.json$", n):
                 loot.update(re.findall(r'"(?:name|item|id)"\s*:\s*"([a-z0-9_]+:[a-z0-9_/]+)"', z.read(n).decode("utf-8", "replace")))
         except (ValueError, KeyError, AttributeError, zipfile.BadZipFile):
@@ -71,19 +73,21 @@ def alts(x):
     if isinstance(x, dict):
         if x.get("type") == "neoforge:difference": return alts(x["base"]) - alts(x["subtracted"])
         if isinstance(x.get("tag"), str): return expand(x["tag"].lstrip("#"))
-        for k in ("item", "id", "items", "ingredient", "children", "base"):
+        for k in ("item", "id", "items", "ingredient", "children", "base", "basePredicate", "stack"):
             if k in x: return alts(x[k])
     return set()
 
 
 OUT = ("result", "results", "output", "outputs")
 SKIP = {"type", "requirement", "required_school", "category", "group", "neoforge:conditions", "show_notification", "pattern", "conditions", "experience",
-        "processing_time", "heat_requirement", "transitional_item", "allowedTools", "anvilLevel", *OUT}
+        "processing_time", "heat_requirement", "transitional_item", "pentacle_id", "ritual_type", "ritual_dummy", "entity_to_sacrifice", "entity_to_summon", "secondaries", "stripped", "mold", "fluid", "slag", "allowedTools", "anvilLevel", *OUT}
 
 
 def outs(d):
     o = {d[k] for k in OUT if isinstance(d.get(k), str)}
-    return o | set(re.findall(r'"(?:id|item)": "([^"]+)"', json.dumps([d.get(k) for k in OUT])))
+    text = json.dumps([d.get(k) for k in (*OUT, "secondaries")])
+    o |= set(re.findall(r'"(?:id|item)": "([^"]+)"', text))
+    return o.union(*(expand(t) for t in re.findall(r'"tag": "([^"]+)"', text)))  # a machine may hand out "any steel ingot"
 
 
 def ins(d):
@@ -113,10 +117,16 @@ for p in glob.glob("build-data/data/*/**/*.json", recursive=True):
     elif rest.startswith("tags/item/"):
         t = f"{ns}:{rest[10:-5]}"
         tags[t] = (set() if d.get("replace") else tags[t]) | {v if isinstance(v, str) else v["id"] for v in d["values"]}
+        untag[t] |= {v["id"] for v in d.get("remove", [])}
+for t, gone in untag.items():
+    tags[t] = tags[t] - gone
 by, pairs = collections.defaultdict(list), {}
 for r, d in recs.items():
     if not all(map(cond, d.get("neoforge:conditions", []))): continue
     i, o = ins(d), outs(d)
+    if d.get("type", "").split(":")[-1] in ("mineral_mix", "miner", "spirit_trade", "windmill_biome"):  # digs or trades: a find, not a way to make it
+        if d["type"].endswith("trade"): loot.update(o)
+        continue
     for x in o: by[x].append(i)
     if "creative" in r: continue  # the final cake touches every mod and would hide the real links
     ns = {x.split(":")[0] for x in o} | {d.get("type", "").split(":")[0]}
@@ -133,7 +143,7 @@ json.dump({k: [n, [x[2] for x in sorted(ex)[:3]]] for k, (n, ex) in sorted(pairs
           open("mod_links.json", "w", encoding="utf-8", newline="\n"), indent=0)
 
 with contextlib.redirect_stdout(io.StringIO()):
-    import quest_engine as E, qc_main, qc_magic, qc_world, qc_tech, qc_dims, qc_new  # noqa
+    import quest_engine as E, qc_main, qc_magic, qc_world, qc_tech, qc_dims, qc_new, qc_immersive, qc_occult, qc_pixel  # noqa
 Q, item = {}, {}
 for c in E.CH:
     for q in c["quests"]:

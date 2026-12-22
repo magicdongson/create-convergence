@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "irons_artifice:blackpowder"
+    },
+    "$": {
+      "item": "minecraft:redstone"
+    },
+    "*": {
+      "item": "irons_spellbooks:blood_vial"
+    },
+    "B": {
+      "item": "minecraft:quartz"
+    }
+  },
+  "pattern": [
+    " BB",
+    "#*B",
+    "$# "
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_artifice:bloodletting_tip_modifier"
+  }
+}

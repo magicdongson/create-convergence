@@ -1,0 +1,35 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aqua"
+    }
+  ],
+  "key": {
+    "B": {
+      "item": "create:fluid_tank"
+    },
+    "F": {
+      "item": "thaumaturge:filter"
+    },
+    "G": {
+      "tag": "c:planks/greatwood"
+    },
+    "P": {
+      "tag": "c:plates/brass"
+    }
+  },
+  "pattern": [
+    "GFG",
+    "PBP",
+    "GFG"
+  ],
+  "research": {
+    "entry": "thaumaturge:essentia_smelter"
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumaturge:alembic"
+  },
+  "vis": 50
+}

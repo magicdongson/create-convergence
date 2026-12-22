@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "immersiveengineering:plantoil_bucket"
+    },
+    "M": {
+      "item": "irons_artifice:simple_mechanical_components"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "LMR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_artifice:gun_oil_modifier"
+  }
+}

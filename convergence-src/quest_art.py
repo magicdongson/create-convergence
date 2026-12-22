@@ -494,7 +494,7 @@ def card_recipe(rid, name=None, title=None, sub=None, result_name=None, rjson=No
         UNRESOLVED["recipe:" + rid] = "recipe json not found"
         return None
     t = r.get("type", "")
-    res = r.get("result") or (r.get("results") or [{}])[0]
+    res = r.get("result") or r.get("output") or (r.get("results") or [{}])[0]
     ritem = ing(res) if isinstance(res, dict) else (res, 1)
     title = title or ritem[0].split(":")[1].replace("_", " ").title()
     if t in ("minecraft:crafting_shaped", "create:mechanical_crafting"):
@@ -547,7 +547,7 @@ _RANK = ["create:sequenced_assembly", "create:mechanical_crafting", "minecraft:c
 
 
 def _res_id(r):
-    res = r.get("result") or (r.get("results") or [None])[0]
+    res = r.get("result") or r.get("output") or (r.get("results") or [None])[0]
     if isinstance(res, str):
         return res
     if isinstance(res, dict):

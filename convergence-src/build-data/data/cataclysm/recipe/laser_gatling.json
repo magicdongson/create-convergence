@@ -9,7 +9,7 @@
   ],
   "key": {
     "#": {
-      "item": "minecraft:redstone"
+      "item": "createaddition:capacitor"
     },
     "i": {
       "item": "minecraft:iron_ingot"

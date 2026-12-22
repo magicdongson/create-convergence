@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    {
+      "id": "immersiveengineering:stick_iron",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ignis"
+    },
+    {
+      "aspect": "thaumaturge:ordo"
+    }
+  ],
+  "key": {
+    "E": {
+      "tag": "c:nuggets/brass"
+    },
+    "P": {
+      "item": "createaddition:alternator"
+    },
+    "R": {
+      "item": "thaumaturge:vis_resonator"
+    },
+    "S": {
+      "tag": "c:dusts/redstone"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "WSW",
+    "EPE",
+    "WRW"
+  ],
+  "research": {
+    "entry": "thaumaturge:vis_generator"
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumaturge:vis_generator"
+  },
+  "vis": 25
+}

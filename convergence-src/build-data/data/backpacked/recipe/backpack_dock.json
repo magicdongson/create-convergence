@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:ingots/copper"
+    },
+    "H": {
+      "item": "create:andesite_funnel"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "PCP",
+    "CHC",
+    "PCP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "backpacked:backpack_dock"
+  }
+}

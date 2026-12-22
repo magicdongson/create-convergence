@@ -38,7 +38,7 @@ chapter("extras", "&3Create Extras", "create_connected:brass_gearbox", "tech", "
     Q("v.glue", "item:create:super_glue", None, "Sticks blocks into contraptions.", "v.intro", 2, 2),
     Q("v.schem", "item:create:schematicannon", None, "Build from schematics. Needs gunpowder and a lot of materials, or a creative crate.", "v.glue", 4, 2, size=1.25, xp=80),
     Q("v.track", "item:create:track", None, "Trains! Build stations, signals and a train that rides your world.", "b.sturdy", 4, -3.5, hvis=True),
-    Q("v.steam", "item:create:steam_engine", None, "Stress from a boiler of fluid tanks: hot, steady, compact.", "v.intro", 0, -2),
+    Q("v.steam", "item:create:steam_engine", None, "Stress from a boiler of fluid tanks: hot, steady, compact. A boiler under pressure needs steel.", ["v.intro", "ie.steel"], 0, -2),
     Q("v.display", "item:create:display_link", None, "Shows text from machines, storages and calendars on a nixie board.", "v.intro", 0, 2, opt=True),
     Q("v.link", "item:create:redstone_link", None, "Wireless redstone. Plug in a linked controller for hand control.", "v.intro", -2, 0),
     Q("v.controller", "item:create:linked_controller", None, "A game pad for your machines: use buttons to drive contraptions.", "v.link", -4, 0, opt=True),

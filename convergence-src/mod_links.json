@@ -1,4 +1,10 @@
 {
+"aeronautics ars_nouveau": [
+1,
+[
+"ars_nouveau:belt_of_levitation"
+]
+],
 "aeronautics betterend": [
 1,
 [
@@ -31,6 +37,12 @@
 "cataclysm:void_eye"
 ]
 ],
+"aeronautics irons_artifice": [
+1,
+[
+"irons_artifice:antigravity_powder_modifier"
+]
+],
 "aeronautics simulated": [
 2,
 [
@@ -48,9 +60,15 @@
 "aeronauticswinds create": [
 35,
 [
-"aeronauticswinds:anchor_winch",
-"aeronauticswinds:andesite_mast",
-"aeronauticswinds:andesite_yard"
+"aeronauticswinds:mast_ring",
+"aeronauticswinds:thermometer",
+"aeronauticswinds:anchor_winch"
+]
+],
+"aeronauticswinds immersiveengineering": [
+1,
+[
+"aeronauticswinds:thermometer"
 ]
 ],
 "ars_creo ars_nouveau": [
@@ -96,7 +114,7 @@
 ]
 ],
 "ars_nouveau create": [
-15,
+17,
 [
 "ars_nouveau:arcane_core",
 "ars_nouveau:enchanting_apparatus",
@@ -118,12 +136,33 @@
 "arsdelight:bombegrante_pie"
 ]
 ],
-"ars_nouveau irons_spellbooks": [
-6,
+"ars_nouveau immersiveengineering": [
+2,
 [
+"occultism:storage_stabilizer_tier2",
+"occultism:storage_stabilizer_tier2_dark"
+]
+],
+"ars_nouveau irons_artifice": [
+1,
+[
+"ars_nouveau:basic_spell_turret"
+]
+],
+"ars_nouveau irons_spellbooks": [
+7,
+[
+"ars_nouveau:amulet_of_mana_regen",
 "irons_spellbooks:arcane_essence",
-"ars_nouveau:source_gem",
-"ars_n_spells:mana_infusion"
+"ars_nouveau:source_gem"
+]
+],
+"ars_nouveau occultism": [
+3,
+[
+"occultism:spirit_attuned_gem",
+"occultism:storage_stabilizer_tier2",
+"occultism:storage_stabilizer_tier2_dark"
 ]
 ],
 "ars_nouveau thaumaturge": [
@@ -155,9 +194,22 @@
 ]
 ],
 "backpacked create": [
+2,
+[
+"backpacked:backpack",
+"backpacked:backpack_dock"
+]
+],
+"backpacked immersiveengineering": [
 1,
 [
-"backpacked:backpack"
+"occultism:satchel"
+]
+],
+"backpacked occultism": [
+1,
+[
+"occultism:satchel"
 ]
 ],
 "bclib betterend": [
@@ -183,9 +235,11 @@
 ]
 ],
 "betterend ec_ad": [
-1,
+3,
 [
-"cataclysm:void_eye"
+"cataclysm:void_eye",
+"ec_ad:chorus_scythe",
+"betterend:amber_gem"
 ]
 ],
 "betterend farmersdelight": [
@@ -194,6 +248,28 @@
 "minecraft:blue_dye",
 "minecraft:magenta_dye",
 "minecraft:cyan_dye"
+]
+],
+"betterend immersiveengineering": [
+7,
+[
+"betterend:raw_amber",
+"betterend:ender_shard",
+"betterend:thallasium_raw"
+]
+],
+"betterend occultism": [
+3,
+[
+"betterend:ender_dust",
+"betterend:amber_gem",
+"minecraft:ender_pearl"
+]
+],
+"betterend thaumaturge": [
+1,
+[
+"betterend:amber_gem"
 ]
 ],
 "betterend upfall": [
@@ -231,10 +307,23 @@
 "betternether:anchor_tree_planks"
 ]
 ],
+"betternether immersiveengineering": [
+2,
+[
+"betternether:cincinnasite",
+"betternether:nether_ruby"
+]
+],
 "betternether irons_spellbooks": [
 1,
 [
 "cataclysm:flame_eye"
+]
+],
+"betternether occultism": [
+1,
+[
+"betternether:nether_ruby"
 ]
 ],
 "brassterminal create": [
@@ -243,6 +332,13 @@
 "brassterminal:crafting_terminal",
 "brassterminal:storage_link",
 "brassterminal:storage_terminal"
+]
+],
+"brassterminal occultism": [
+2,
+[
+"occultism:storage_controller_base",
+"occultism:storage_controller_base_dark"
 ]
 ],
 "cataclysm create": [
@@ -261,8 +357,9 @@
 ]
 ],
 "cataclysm createaddition": [
-1,
+2,
 [
+"cataclysm:laser_gatling",
 "cataclysm:mech_eye"
 ]
 ],
@@ -280,6 +377,12 @@
 "lendersdelight:coral_and_void",
 "lendersdelight:coral_chunk_sandwich",
 "lendersdelight:crystallized_coral_pie"
+]
+],
+"cataclysm immersiveengineering": [
+1,
+[
+"cataclysm:mechanical_fusion_anvil"
 ]
 ],
 "cataclysm irons_spellbooks": [
@@ -352,11 +455,11 @@
 ]
 ],
 "create createaddition": [
-61,
+71,
 [
+"cataclysm:laser_gatling",
 "cataclysm:mech_eye",
-"createaddition:electrum_ingot",
-"createaddition:electrum_amulet"
+"createaddition:electrum_ingot"
 ]
 ],
 "create ec_ad": [
@@ -398,8 +501,16 @@
 "framedblocks:framed_divided_slab"
 ]
 ],
+"create immersiveengineering": [
+178,
+[
+"aeronauticswinds:thermometer",
+"cataclysm:mechanical_fusion_anvil",
+"immersiveengineering:ingot_aluminum"
+]
+],
 "create irons_artifice": [
-15,
+19,
 [
 "irons_artifice:bullet",
 "irons_artifice:bullet",
@@ -407,7 +518,7 @@
 ]
 ],
 "create irons_spellbooks": [
-295,
+291,
 [
 "cataclysm:cursed_eye",
 "cataclysm:flame_eye",
@@ -453,6 +564,14 @@
 "create:experience_nugget"
 ]
 ],
+"create occultism": [
+11,
+[
+"create:experience_nugget",
+"occultism:iesnium_dust",
+"occultism:otherstone"
+]
+],
 "create oceansdelight": [
 1,
 [
@@ -465,6 +584,14 @@
 "offroad:borehead_bearing",
 "offroad:large_tire",
 "offroad:monstrous_tire"
+]
+],
+"create protection_pixel": [
+73,
+[
+"protection_pixel:flarerod",
+"protection_pixel:alloyarmorplate",
+"protection_pixel:bloodprisoner_helmet"
 ]
 ],
 "create simulated": [
@@ -492,7 +619,7 @@
 ]
 ],
 "create thaumaturge": [
-144,
+149,
 [
 "thaumaturge:nugget_quicksilver",
 "create:copper_nugget",
@@ -500,7 +627,7 @@
 ]
 ],
 "create undead_revamp2": [
-6,
+11,
 [
 "minecraft:bone",
 "minecraft:bone_meal",
@@ -516,10 +643,11 @@
 ]
 ],
 "create wan_ancient_beasts": [
-2,
+4,
 [
 "minecraft:bone_meal",
-"minecraft:bone_meal"
+"minecraft:bone_meal",
+"protection_pixel:hammer_helmet"
 ]
 ],
 "create_dragons_plus create_enchantment_industry": [
@@ -577,6 +705,12 @@
 "createaddition:electrum_ingot"
 ]
 ],
+"create_wizardry immersiveengineering": [
+1,
+[
+"irons_spellbooks:silver_ring"
+]
+],
 "create_wizardry irons_spellbooks": [
 35,
 [
@@ -585,10 +719,39 @@
 "irons_spellbooks:arcane_ingot"
 ]
 ],
+"createaddition immersiveengineering": [
+50,
+[
+"createaddition:modular_accumulator",
+"immersiveengineering:component_electronic",
+"immersiveengineering:electron_tube"
+]
+],
+"createaddition irons_artifice": [
+2,
+[
+"immersiveengineering:toolupgrade_revolver_magazine",
+"irons_artifice:voltaic_core_modifier"
+]
+],
 "createaddition irons_spellbooks": [
 1,
 [
 "createaddition:tesla_coil"
+]
+],
+"createaddition naturalist": [
+1,
+[
+"immersiveengineering:earmuffs"
+]
+],
+"createaddition occultism": [
+4,
+[
+"createaddition:diamond_grit",
+"createaddition:diamond_grit",
+"immersiveengineering:dust_electrum"
 ]
 ],
 "createaddition subterrous": [
@@ -599,6 +762,18 @@
 "createaddition:alternator"
 ]
 ],
+"createaddition thaumaturge": [
+1,
+[
+"thaumaturge:vis_generator"
+]
+],
+"ec_ad immersiveengineering": [
+1,
+[
+"ec_ad:amber"
+]
+],
 "ec_ad irons_spellbooks": [
 5,
 [
@@ -607,12 +782,24 @@
 "cataclysm:storm_eye"
 ]
 ],
+"ec_ad occultism": [
+1,
+[
+"betterend:amber_gem"
+]
+],
 "ec_ad subterrous": [
 24,
 [
 "ec_ad:chorusoatl_boots",
 "ec_ad:chorusoatl_chestplate",
 "ec_ad:chorusoatl_helmet"
+]
+],
+"ec_ad thaumaturge": [
+1,
+[
+"betterend:amber_gem"
 ]
 ],
 "ends_delight farmersdelight": [
@@ -637,6 +824,14 @@
 "farmers_spell:amethyst_tequila",
 "farmers_spell:catacombs_wine",
 "farmers_spell:amethyst_tequila"
+]
+],
+"farmersdelight immersiveengineering": [
+12,
+[
+"farmersdelight:rice",
+"minecraft:beetroot_seeds",
+"farmersdelight:cabbage_seeds"
 ]
 ],
 "farmersdelight irons_spellbooks": [
@@ -683,6 +878,116 @@
 "sliceanddice:fertilizer"
 ]
 ],
+"immersiveengineering irons_artifice": [
+9,
+[
+"immersiveengineering:bullet_buckshot",
+"immersiveengineering:bullet_casull",
+"immersiveengineering:toolupgrade_revolver_magazine"
+]
+],
+"immersiveengineering irons_spellbooks": [
+3,
+[
+"immersiveengineering:railgun",
+"occultism:soul_gem",
+"irons_spellbooks:silver_ring"
+]
+],
+"immersiveengineering naturalist": [
+1,
+[
+"immersiveengineering:earmuffs"
+]
+],
+"immersiveengineering occultism": [
+63,
+[
+"immersiveengineering:dust_aluminum",
+"immersiveengineering:dust_aluminum",
+"immersiveengineering:dust_copper"
+]
+],
+"immersiveengineering protection_pixel": [
+17,
+[
+"protection_pixel:alloyarmorplate",
+"protection_pixel:bloodprisoner_helmet",
+"protection_pixel:steelcorecannonshell"
+]
+],
+"immersiveengineering subterrous": [
+7,
+[
+"minecraft:cobbled_deepslate",
+"subterrous:wolfram_nugget",
+"minecraft:cobblestone"
+]
+],
+"immersiveengineering thaumaturge": [
+14,
+[
+"minecraft:cobbled_deepslate",
+"minecraft:cobbled_deepslate",
+"minecraft:cobbled_deepslate"
+]
+],
+"immersiveengineering undead_revamp2": [
+6,
+[
+"undead_revamp2:bostroxingot",
+"immersiveengineering:bullet_homing",
+"protection_pixel:bloodprisoner_helmet"
+]
+],
+"immersiveengineering upfall": [
+4,
+[
+"upfall:cobbled_duskslate",
+"upfall:cobbled_rustslate",
+"upfall:cobbled_duskslate"
+]
+],
+"immersiveengineering wan_ancient_beasts": [
+1,
+[
+"protection_pixel:hammer_helmet"
+]
+],
+"irons_artifice irons_spellbooks": [
+2,
+[
+"irons_artifice:bloodletting_tip_modifier",
+"irons_artifice:frozen_jacket_modifier"
+]
+],
+"irons_artifice protection_pixel": [
+1,
+[
+"protection_pixel:pneumaticgrenade"
+]
+],
+"irons_artifice subterrous": [
+1,
+[
+"irons_artifice:spiral_tip_modifier"
+]
+],
+"irons_artifice undead_revamp2": [
+3,
+[
+"irons_artifice:seeking_powder_modifier",
+"irons_artifice:venom_capsule_modifier",
+"undead_revamp2:sleepingsmokebomb"
+]
+],
+"irons_spellbooks occultism": [
+2,
+[
+"irons_spellbooks:greater_conjurers_talisman",
+"occultism:soul_gem"
+]
+],
 "irons_spellbooks simulated": [
 1,
 [
@@ -710,10 +1015,32 @@
 "legendarysurvivaloverhaul:seasonal_calendar"
 ]
 ],
+"occultism thaumaturge": [
+2,
+[
+"occultism:familiar_ring",
+"betterend:amber_gem"
+]
+],
 "offroad simulated": [
 1,
 [
 "offroad:wheel_mount"
+]
+],
+"protection_pixel undead_revamp2": [
+4,
+[
+"protection_pixel:bloodprisoner_helmet",
+"protection_pixel:hunter_helmet",
+"protection_pixel:nightdemon_helmet"
+]
+],
+"protection_pixel wan_ancient_beasts": [
+2,
+[
+"protection_pixel:hammer_helmet",
+"protection_pixel:maneuveringwing"
 ]
 ]
 }

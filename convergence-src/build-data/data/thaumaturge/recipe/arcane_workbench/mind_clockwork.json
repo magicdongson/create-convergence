@@ -1,0 +1,39 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ignis"
+    },
+    {
+      "aspect": "thaumaturge:ordo"
+    }
+  ],
+  "key": {
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "C": {
+      "item": "create:precision_mechanism"
+    },
+    "G": {
+      "item": "thaumaturge:mechanism_simple"
+    },
+    "P": {
+      "tag": "c:glass_panes"
+    }
+  },
+  "pattern": [
+    " P ",
+    "PGP",
+    "BCB"
+  ],
+  "research": {
+    "entry": "thaumaturge:mind_clockwork",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumaturge:mind_clockwork"
+  },
+  "vis": 25
+}

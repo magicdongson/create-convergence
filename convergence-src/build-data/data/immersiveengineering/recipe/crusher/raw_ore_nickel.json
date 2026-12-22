@@ -1,0 +1,20 @@
+{
+  "type": "immersiveengineering:crusher",
+  "energy": 6000,
+  "input": {
+    "tag": "c:raw_materials/nickel"
+  },
+  "result": {
+    "count": 1,
+    "id": "create:crushed_raw_nickel"
+  },
+  "secondaries": [
+    {
+      "chance": 0.33333334,
+      "output": {
+        "count": 1,
+        "id": "create:crushed_raw_nickel"
+      }
+    }
+  ]
+}

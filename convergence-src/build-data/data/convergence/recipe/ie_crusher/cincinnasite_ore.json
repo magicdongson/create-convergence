@@ -1,0 +1,44 @@
+{
+  "type": "immersiveengineering:crusher",
+  "energy": 6000,
+  "input": {
+    "item": "betternether:cincinnasite_ore"
+  },
+  "result": {
+    "count": 3,
+    "id": "betternether:cincinnasite"
+  },
+  "secondaries": [
+    {
+      "chance": 0.75,
+      "output": {
+        "count": 1,
+        "id": "betternether:cincinnasite"
+      }
+    },
+    {
+      "chance": 0.125,
+      "output": {
+        "count": 1,
+        "id": "minecraft:netherrack"
+      }
+    },
+    {
+      "chance": 0.5,
+      "output": {
+        "count": 1,
+        "id": "betternether:cincinnasite"
+      }
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betternether"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

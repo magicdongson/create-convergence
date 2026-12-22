@@ -1,0 +1,19 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "bullet",
+  "inputs": [
+    {
+      "basePredicate": {
+        "item": "immersiveengineering:bullet_casull"
+      },
+      "count": 4
+    },
+    {
+      "tag": "c:nuggets/silver"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "immersiveengineering:bullet_silver"
+  }
+}

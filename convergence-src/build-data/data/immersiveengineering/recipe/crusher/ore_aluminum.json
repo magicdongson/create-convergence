@@ -1,0 +1,12 @@
+{
+  "type": "immersiveengineering:crusher",
+  "energy": 6000,
+  "input": {
+    "tag": "c:ores/aluminum"
+  },
+  "result": {
+    "count": 3,
+    "id": "create:crushed_raw_aluminum"
+  },
+  "secondaries": []
+}

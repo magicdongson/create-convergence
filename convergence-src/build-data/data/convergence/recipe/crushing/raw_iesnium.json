@@ -1,0 +1,28 @@
+{
+  "type": "create:crushing",
+  "processing_time": 400,
+  "ingredients": [
+    {
+      "item": "occultism:raw_iesnium"
+    }
+  ],
+  "results": [
+    {
+      "id": "occultism:iesnium_dust"
+    },
+    {
+      "id": "occultism:iesnium_dust",
+      "chance": 0.25
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    }
+  ]
+}

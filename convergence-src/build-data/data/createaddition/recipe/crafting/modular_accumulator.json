@@ -3,9 +3,9 @@
   "accept_mirrored": true,
   "category": "redstone",
   "pattern": [
-    " R ",
+    "SRS",
     "CBC",
-    " W "
+    "LWL"
   ],
   "key": {
     "B": {
@@ -19,6 +19,12 @@
     },
     "W": {
       "tag": "c:wires/electrum"
+    },
+    "S": {
+      "tag": "c:plates/steel"
+    },
+    "L": {
+      "tag": "c:plates/lead"
     }
   },
   "result": {

@@ -1,0 +1,12 @@
+{
+  "type": "immersiveengineering:crusher",
+  "energy": 6000,
+  "input": {
+    "tag": "c:ores/gold"
+  },
+  "result": {
+    "count": 3,
+    "id": "create:crushed_raw_gold"
+  },
+  "secondaries": []
+}

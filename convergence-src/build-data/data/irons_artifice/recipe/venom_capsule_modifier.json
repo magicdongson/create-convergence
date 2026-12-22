@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "irons_artifice:bullet"
+    },
+    "E": {
+      "item": "undead_revamp2:acidsack"
+    },
+    "G": {
+      "item": "minecraft:glass_bottle"
+    }
+  },
+  "pattern": [
+    " EE",
+    " GE",
+    "B  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_artifice:venom_capsule_modifier"
+  }
+}

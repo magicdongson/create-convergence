@@ -1,0 +1,12 @@
+{
+  "type": "immersiveengineering:crusher",
+  "energy": 54000,
+  "input": {
+    "tag": "c:storage_blocks/raw_silver"
+  },
+  "result": {
+    "count": 12,
+    "id": "create:crushed_raw_silver"
+  },
+  "secondaries": []
+}

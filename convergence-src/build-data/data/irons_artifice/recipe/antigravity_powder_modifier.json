@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "irons_artifice:blackpowder"
+    },
+    "P": {
+      "item": "aeronautics:levitite"
+    }
+  },
+  "pattern": [
+    "BPB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_artifice:antigravity_powder_modifier"
+  }
+}

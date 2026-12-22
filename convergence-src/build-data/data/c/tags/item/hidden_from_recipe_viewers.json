@@ -858,14 +858,6 @@
       "required": false
     },
     {
-      "id": "thaumaturge:cluster_lead",
-      "required": false
-    },
-    {
-      "id": "thaumaturge:cluster_silver",
-      "required": false
-    },
-    {
       "id": "thaumaturge:cluster_tin",
       "required": false
     },
@@ -939,6 +931,314 @@
     },
     {
       "id": "undead_revamp2:woodennestharvest_2",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:plate_iron",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:plate_copper",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:plate_gold",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:plate_electrum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:nugget_copper",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:nugget_electrum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:ingot_electrum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:storage_electrum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wire_copper",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:wire_electrum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:stick_iron",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_storage_electrum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:dynamo",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:watermill",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:waterwheel_segment",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:windmill",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:windmill_blade",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:windmill_sail",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:conveyor_dropper",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:conveyor_extract",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:conveyor_splitter",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:conveyor_vertical",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:conveyor_redstone",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_aluminum",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_copper",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_iron",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_black",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_blue",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_brown",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_cyan",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_gray",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_green",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_light_blue",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_light_gray",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_lime",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_magenta",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_orange",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_pink",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_purple",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_red",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_white",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:chute_colored_yellow",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:sorter",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:item_batcher",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:fluid_sorter",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:cloche",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:glider",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:tesla_coil",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:razor_wire",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:bannerpattern_windmill",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:capacitor_creative",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:ingot_hop_graphite",
+      "required": false
+    },
+    {
+      "id": "occultism:silver_ore",
+      "required": false
+    },
+    {
+      "id": "occultism:silver_ore_deepslate",
+      "required": false
+    },
+    {
+      "id": "occultism:raw_silver",
+      "required": false
+    },
+    {
+      "id": "occultism:silver_ingot",
+      "required": false
+    },
+    {
+      "id": "occultism:silver_nugget",
+      "required": false
+    },
+    {
+      "id": "occultism:silver_block",
+      "required": false
+    },
+    {
+      "id": "occultism:raw_silver_block",
+      "required": false
+    },
+    {
+      "id": "occultism:silver_dust",
+      "required": false
+    },
+    {
+      "id": "occultism:iron_dust",
+      "required": false
+    },
+    {
+      "id": "occultism:gold_dust",
+      "required": false
+    },
+    {
+      "id": "occultism:copper_dust",
+      "required": false
+    },
+    {
+      "id": "occultism:obsidian_dust",
+      "required": false
+    },
+    {
+      "id": "occultism:debug_wand",
+      "required": false
+    },
+    {
+      "id": "occultism:debug_djinni_manage_machine",
+      "required": false
+    },
+    {
+      "id": "occultism:debug_djinni_test",
+      "required": false
+    },
+    {
+      "id": "occultism:debug_foliot_cleaner",
+      "required": false
+    },
+    {
+      "id": "occultism:debug_foliot_farmer",
+      "required": false
+    },
+    {
+      "id": "occultism:debug_foliot_lumberjack",
+      "required": false
+    },
+    {
+      "id": "occultism:debug_foliot_trader",
+      "required": false
+    },
+    {
+      "id": "occultism:debug_foliot_transport_items",
+      "required": false
+    },
+    {
+      "id": "occultism:miner_debug_unspecialized",
+      "required": false
+    },
+    {
+      "id": "protection_pixel:openmaneuveringwing",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:plate_iron",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:plate_brass",
       "required": false
     }
   ]

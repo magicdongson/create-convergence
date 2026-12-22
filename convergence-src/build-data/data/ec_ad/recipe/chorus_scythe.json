@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": {
+      "item": "betterend:thallasium_ingot"
+    },
+    "W": {
+      "item": "ec_ad:chorus_fossil"
+    }
+  },
+  "pattern": [
+    "WW",
+    " I",
+    " I"
+  ],
+  "result": {
+    "components": {
+      "minecraft:attribute_modifiers": {
+        "modifiers": [
+          {
+            "type": "minecraft:generic.attack_damage",
+            "amount": 10.0,
+            "id": "minecraft:base_attack_damage",
+            "operation": "add_value",
+            "slot": "mainhand"
+          },
+          {
+            "type": "minecraft:generic.attack_speed",
+            "amount": -2.799999952316284,
+            "id": "minecraft:base_attack_speed",
+            "operation": "add_value",
+            "slot": "mainhand"
+          }
+        ]
+      }
+    },
+    "count": 1,
+    "id": "ec_ad:chorus_scythe"
+  }
+}

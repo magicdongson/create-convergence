@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "create:cogwheel"
+    },
+    "*": {
+      "tag": "c:ingots/copper"
+    },
+    "B": {
+      "item": "irons_artifice:simple_mechanical_components"
+    }
+  },
+  "pattern": [
+    "#B#",
+    "***"
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_artifice:mechanical_accelerator_modifier"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "irons_artifice:simple_mechanical_components"
+    },
+    "P": {
+      "item": "create:fluid_valve"
+    }
+  },
+  "pattern": [
+    "BPB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_artifice:gas_vent_modifier"
+  }
+}

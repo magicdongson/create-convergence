@@ -6,7 +6,9 @@ AFTER = ["create", "createaddition", "create_wizardry", "irons_spellbooks", "cat
          "aeronautics", "ftbquests", "lithostitched", "tectonic", "natures_spirit", "ars_nouveau", "thaumaturge",
          "create_thaumaturgy", "legendarysurvivaloverhaul", "backpacked", "farmersdelight", "brassterminal", "undead_revamp2",
          "upfall", "create_enchantment_industry", "arsdelight", "farmers_spell", "naturalist", "betterend", "betternether", "icys_better_horses",
-         "terrain_slabs", "sereneseasons", "aeronauticswinds"]
+         "terrain_slabs", "sereneseasons", "aeronauticswinds", "immersiveengineering", "occultism", "protection_pixel", "irons_artifice",
+         "wan_ancient_beasts", "create_connected", "offroad", "ends_delight", "mynethersdelight", "oceansdelight", "lendersdelight",
+         "leans_extra_backpacks"]
 toml = '''modLoader="lowcodefml"
 loaderVersion="[4,)"
 license="MIT"

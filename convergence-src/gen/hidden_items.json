@@ -208,8 +208,6 @@
 "nomansland:trimmed_virid_planks": "Subterrous compat item for a mod that is not installed; its recipe/loot datapack never loads",
 "sereneseasons:ss_icon": "icon item",
 "simulated:creative_physics_staff": "creative/admin tool",
-"thaumaturge:cluster_lead": "compat metal: recipe needs an ore/nugget tag that is empty here",
-"thaumaturge:cluster_silver": "compat metal: recipe needs an ore/nugget tag that is empty here",
 "thaumaturge:cluster_tin": "compat metal: recipe needs an ore/nugget tag that is empty here",
 "thaumaturge:creative_flux_sponge": "creative/admin tool",
 "thaumaturge:creative_node_placer": "creative/admin tool",

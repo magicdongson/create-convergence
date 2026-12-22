@@ -1,0 +1,35 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:ingots/brass"
+    },
+    "B": {
+      "item": "undead_revamp2:huntereye"
+    },
+    "C": {
+      "item": "create:brass_sheet"
+    },
+    "D": {
+      "item": "create:electron_tube"
+    },
+    "E": {
+      "item": "immersiveengineering:armor_steel_helmet"
+    },
+    "F": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "pattern": [
+    "AB BA",
+    " ACA ",
+    " DEC ",
+    " FAF "
+  ],
+  "result": {
+    "id": "protection_pixel:hunter_helmet",
+    "count": 1
+  }
+}

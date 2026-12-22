@@ -1,0 +1,22 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "components",
+  "inputs": [
+    {
+      "tag": "c:glass_blocks"
+    },
+    {
+      "tag": "c:plates/nickel"
+    },
+    {
+      "tag": "c:wires/copper"
+    },
+    {
+      "item": "create:polished_rose_quartz"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "immersiveengineering:electron_tube"
+  }
+}

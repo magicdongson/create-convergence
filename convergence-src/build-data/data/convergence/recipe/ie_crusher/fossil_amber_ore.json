@@ -1,0 +1,44 @@
+{
+  "type": "immersiveengineering:crusher",
+  "energy": 6000,
+  "input": {
+    "item": "ec_ad:amber_ore"
+  },
+  "result": {
+    "count": 2,
+    "id": "ec_ad:amber"
+  },
+  "secondaries": [
+    {
+      "chance": 0.75,
+      "output": {
+        "count": 1,
+        "id": "ec_ad:amber"
+      }
+    },
+    {
+      "chance": 0.125,
+      "output": {
+        "count": 1,
+        "id": "minecraft:cobblestone"
+      }
+    },
+    {
+      "chance": 0.5,
+      "output": {
+        "count": 1,
+        "id": "ec_ad:amber"
+      }
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ec_ad"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

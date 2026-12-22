@@ -1,0 +1,28 @@
+{
+  "type": "immersiveengineering:crusher",
+  "energy": 6000,
+  "input": {
+    "tag": "c:ores/copper"
+  },
+  "result": {
+    "count": 8,
+    "id": "create:crushed_raw_copper"
+  },
+  "secondaries": [
+    {
+      "chance": 0.1,
+      "conditions": [
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:tag_empty",
+            "tag": "c:dusts/gold"
+          }
+        }
+      ],
+      "output": {
+        "tag": "c:dusts/gold"
+      }
+    }
+  ]
+}

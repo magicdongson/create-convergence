@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "p": {
+      "tag": "c:plates/iron"
+    },
+    "c": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "pattern": [
+    "ppp",
+    "ccc",
+    "ppp"
+  ],
+  "result": {
+    "count": 8,
+    "id": "immersiveengineering:fluid_pipe"
+  }
+}

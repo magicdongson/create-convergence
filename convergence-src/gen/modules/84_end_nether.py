@@ -41,7 +41,7 @@ def build(g):
     # the mod only grinds these by hand, on an anvil with a hammer
     for name, inp in (("ender_pearl", "minecraft:ender_pearl"), ("ender_shard", "betterend:ender_shard")):
         g.write(f"convergence:milling/{name}_dust", {"type": "create:milling", "processing_time": 150, "ingredients": [g.I(inp)],
-            "results": [g.res("betterend:ender_dust"), g.res("betterend:ender_dust", 1, 0.25)]})
+            "results": [g.res("betterend:ender_dust")]})  # one each: Occultism grows a pearl back from one dust
     # the Farmer's Delight pots take the new fish and berries
     g.tag("item", "c:foods/safe_raw_fish", ["betterend:end_fish_raw"])
     g.tag("item", "c:foods/berry", ["betterend:blossom_berry", "betterend:shadow_berry_raw", "upfall:cloudberry", "farmers_spell:goodberry"])

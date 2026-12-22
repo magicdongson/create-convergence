@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumaturge:tallow",
+      "required": false
+    },
+    {
+      "id": "naturalist:fat",
+      "required": false
+    }
+  ]
+}

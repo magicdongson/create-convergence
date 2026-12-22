@@ -1,0 +1,41 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aqua"
+    },
+    {
+      "aspect": "thaumaturge:ignis"
+    }
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:brewing_stand"
+    },
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "C": {
+      "item": "thaumaturge:alchemical_construct"
+    },
+    "D": {
+      "item": "create:spout"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "pattern": [
+    "BDB",
+    "IAI",
+    "ICI"
+  ],
+  "research": {
+    "entry": "thaumaturge:potion_sprayer"
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumaturge:potion_sprayer"
+  },
+  "vis": 75
+}

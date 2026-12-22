@@ -9,10 +9,6 @@
   "results": [
     {
       "id": "betterend:ender_dust"
-    },
-    {
-      "id": "betterend:ender_dust",
-      "chance": 0.25
     }
   ],
   "neoforge:conditions": [

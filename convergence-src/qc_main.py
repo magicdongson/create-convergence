@@ -23,7 +23,7 @@ chapter("welcome", "&6Welcome to Convergence", "create:creative_blaze_cake", "gu
     Q("w.jei", "check", "JEI: your recipe book", "Press &aR&r over an item for how it is made, &aU&r for what it makes. Every recipe this pack changed is shown there, "
       "including mixing, crushing, sequenced assembly and mechanical-crafter grids. Click any task in this book to jump straight to it.", sub=None, deps="w.start", x=-2.5, y=2, icon="minecraft:book", xp=10),
     Q("w.gates", "check", "The Gates", "@img:st_gates\n&6Precision Mechanisms&r need &bWolfram Nuggets&r (Subterrous).\n&6Electric Motors and Alternators&r use &bWolfram Rods&r; the "
-      "&6Tesla Coil&r needs an Iron's &dEnergized Core&r.\n&6Electrum&r is gold plus &dCrushed Mithril&r (no silver here).\n"
+      "&6Tesla Coil&r needs an Iron's &dEnergized Core&r.\n&6Electrum&r is gold plus silver, or gold plus &dCrushed Mithril&r.\n"
       "---\n&dArcane Anvil, Scroll Forge, Alchemist Cauldron&r need Create parts. Ars Nouveau's Enchanting Apparatus needs a Precision Mechanism; "
       "its Imbuement Chamber and Arcane Core need brass.\n&6Gyroscopic Mechanisms&r need &dArcane Essence&r; &6Levitite&r needs &eamber&r.\n"
       "&eFossil armor&r upgrades wolfram armor. All &cCataclysm eyes&r are mechanical-crafted. &dSchool orbs&r each need a boss or beast trophy.", sub="What changed, at a glance", deps="w.start", x=2.5, y=-2, size=1.25, icon="create:precision_mechanism", xp=15),
@@ -128,7 +128,7 @@ chapter("electric", "&bIII · Electric Age", "createaddition:electric_motor", "m
     Q("e.connector", "item:createaddition:connector", None, "Wires link energy blocks. Right-click two connectors with each other.", "e.alt", 8, -2.5),
     Q("e.accum", "item:createaddition:modular_accumulator", None, "A big buffer for FE. Place several together to form one larger block.", ["e.connector", "e.electrumwire"], 10, -2.5),
     Q("e.pei", "item:createaddition:portable_energy_interface", None, "Charges contraptions and vehicles on the move.", "e.accum", 12, -2.5, opt=True),
-    Q("e.electrum", "item:createaddition:electrum_ingot", None, "No silver in this pack: gold plus &dCrushed Mithril&r in a heated basin.\n@card:convergence:mixing/electrum_from_mithril",
+    Q("e.electrum", "item:createaddition:electrum_ingot", None, "Mix gold and silver, or gold and &dCrushed Mithril&r, in a heated basin. Silver ore is deep underground.\n@card:convergence:mixing/electrum_from_mithril",
       ["e.cap", "m.mithril"], 4, 2, size=1.25, sh="hexagon", sub="Gold meets mithril", xp=70),
     Q("e.electrumwire", "item:createaddition:electrum_wire", None, "Better conductors and the Tesla Coil's wiring.", "e.electrum", 6, 2),
     Q("e.tesla", "item:createaddition:tesla_coil", None, "Zaps mobs and charges items. Needs an Iron's &dEnergized Core&r.\n@card:createaddition:mechanical_crafting/tesla_coil",
@@ -149,7 +149,7 @@ chapter("arcane", "&dIV · Arcane Engineering", "irons_spellbooks:arcane_anvil",
       ["m.essence", "b.casing"], 2, 0, sub="Brass-framed", xp=60),
     Q("m.cauldron", "item:irons_spellbooks:alchemist_cauldron", None, "Brews inks and potions. Built around a &6Fluid Tank&r. Create: Wizardry can fill and drain it with pipes.\n"
       "@recipe:irons_spellbooks:alchemist_cauldron", ["m.essence", "b.tank"], 2, 2, sub="Tank-built", xp=60),
-    Q("m.mithril", "item:irons_spellbooks:mithril_ingot", None, "Deep underground. Crush it with Create for &aCrushed Mithril&r: doubled yield and the electrum ingredient.",
+    Q("m.mithril", "item:irons_spellbooks:mithril_ingot", None, "Deep underground. Crush it with Create for &aCrushed Mithril&r: more metal, and it can replace silver in electrum.",
       "m.essence", 4, 0, size=1.25, sh="hexagon", sub="Deep ore", xp=90),
     Q("m.anvil", "item:irons_spellbooks:arcane_anvil", None, "Upgrade and imbue gear.\n@recipe:irons_spellbooks:arcane_anvil", ["m.mithril", "b.precision"], 6, 0, size=1.25, sub="Precision-forged", xp=100),
     Q("m.rune", "item:irons_spellbooks:blank_rune", None, "Runes take 8 focus items. Many drops now count:\n&cFire&r: Dying Ember, Burning Ashes. &bIce&r: Pointed Icicle. &eLightning&r: Sparkgel.\n"

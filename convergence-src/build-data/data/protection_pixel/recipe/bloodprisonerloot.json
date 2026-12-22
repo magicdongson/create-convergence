@@ -1,0 +1,37 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "C": {
+      "tag": "c:ingots/brass"
+    },
+    "B": {
+      "item": "undead_revamp2:suckermemebrane"
+    },
+    "D": {
+      "item": "immersiveengineering:armor_steel_helmet"
+    },
+    "A": {
+      "item": "minecraft:iron_ingot"
+    },
+    "E": {
+      "item": "create:fluid_pipe"
+    },
+    "F": {
+      "item": "create:iron_sheet"
+    },
+    "G": {
+      "item": "create:fluid_valve"
+    }
+  },
+  "pattern": [
+    " ABA ",
+    "ACDCA",
+    "EFGFE"
+  ],
+  "result": {
+    "id": "protection_pixel:bloodprisoner_helmet",
+    "count": 1
+  }
+}

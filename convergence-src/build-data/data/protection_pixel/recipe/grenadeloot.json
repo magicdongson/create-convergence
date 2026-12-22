@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "a",
+    "b",
+    "c"
+  ],
+  "key": {
+    "a": {
+      "item": "create:brass_ingot"
+    },
+    "b": {
+      "item": "irons_artifice:blackpowder"
+    },
+    "c": {
+      "item": "create:propeller"
+    }
+  },
+  "result": {
+    "id": "protection_pixel:pneumaticgrenade",
+    "count": 2
+  }
+}

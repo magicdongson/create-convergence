@@ -52,6 +52,9 @@
  "ek.stew": [
   "x.tomato"
  ],
+ "ia.rifle": [
+  "ie.steel"
+ ],
  "k.bearing": [
   "b.casing"
  ],
@@ -66,6 +69,42 @@
  ],
  "k.tire": [
   "a.belt"
+ ],
+ "oc.miner": [
+  "a.drill"
+ ],
+ "oc.soul": [
+  "m.essence"
+ ],
+ "pp.cannon": [
+  "v.cannon"
+ ],
+ "pp.chest": [
+  "b.sheet",
+  "v.piston"
+ ],
+ "pp.helm": [
+  "b.sheet",
+  "a.sheet"
+ ],
+ "pp.hook": [
+  "a.sheet"
+ ],
+ "pp.jet": [
+  "b.pump"
+ ],
+ "pp.legs": [
+  "b.sheet"
+ ],
+ "pp.lining": [
+  "ie.armor"
+ ],
+ "pp.link": [
+  "a.sheet"
+ ],
+ "pp.tosaki": [
+  "b.tank",
+  "a.sheet"
  ],
  "s.orb.blood": [
   "c.trophy.cursium_ingot"
@@ -143,5 +182,11 @@
  ],
  "x.lender": [
   "c.trophy.ignitium_ingot"
+ ],
+ "z.chain": [
+  "a.saw"
+ ],
+ "z.smokebomb": [
+  "ia.powder"
  ]
 }

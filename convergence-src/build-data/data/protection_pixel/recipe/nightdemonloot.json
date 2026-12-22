@@ -1,0 +1,37 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "create:iron_sheet"
+    },
+    "B": {
+      "item": "undead_revamp2:the_somnolenceextract"
+    },
+    "C": {
+      "item": "create:electron_tube"
+    },
+    "D": {
+      "item": "create:brass_sheet"
+    },
+    "E": {
+      "item": "minecraft:glass_pane"
+    },
+    "F": {
+      "item": "immersiveengineering:armor_steel_helmet"
+    },
+    "G": {
+      "tag": "c:ingots/brass"
+    }
+  },
+  "pattern": [
+    "ABCBA",
+    "DEFED",
+    " AGA "
+  ],
+  "result": {
+    "id": "protection_pixel:nightdemon_helmet",
+    "count": 1
+  }
+}

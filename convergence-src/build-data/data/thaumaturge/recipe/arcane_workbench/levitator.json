@@ -1,0 +1,38 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer"
+    }
+  ],
+  "key": {
+    "B": {
+      "item": "create:propeller"
+    },
+    "G": {
+      "item": "thaumaturge:mechanism_simple"
+    },
+    "I": {
+      "tag": "c:plates/thaumium"
+    },
+    "N": {
+      "tag": "thaumaturge:nitors"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "WIW",
+    "BNB",
+    "WGW"
+  ],
+  "research": {
+    "entry": "thaumaturge:levitator"
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumaturge:levitator"
+  },
+  "vis": 35
+}

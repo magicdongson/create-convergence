@@ -1,0 +1,44 @@
+{
+  "type": "immersiveengineering:crusher",
+  "energy": 6000,
+  "input": {
+    "item": "subterrous:deepslate_wolfram_ore"
+  },
+  "result": {
+    "count": 2,
+    "id": "subterrous:raw_wolfram"
+  },
+  "secondaries": [
+    {
+      "chance": 0.25,
+      "output": {
+        "count": 1,
+        "id": "subterrous:raw_wolfram"
+      }
+    },
+    {
+      "chance": 0.125,
+      "output": {
+        "count": 1,
+        "id": "minecraft:cobbled_deepslate"
+      }
+    },
+    {
+      "chance": 0.5,
+      "output": {
+        "count": 1,
+        "id": "subterrous:raw_wolfram"
+      }
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "subterrous"
+    }
+  ]
+}
