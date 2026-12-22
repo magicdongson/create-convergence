@@ -71,6 +71,11 @@ def main():
         new = new.replace("EMISSIVE *= getEmission(Albedo.rgb);", "EMISSIVE *= getEmission(Albedo.rgb) * (data_in.blockID == 502 ? " + ORE_GATE % "Albedo.rgb" + " : 1.0);")
         new = new.replace("SpecularTex.a *= getEmission(Albedo.rgb);", "SpecularTex.a *= getEmission(Albedo.rgb) * " + ORE_GATE % "Albedo.rgb" + ";")
         new = new.replace("EMISSIVE *= getPhotonicsEmission(albedo);\n\t\t\t\tEMISSIVE = clamp", "EMISSIVE *= getPhotonicsEmission(albedo) * " + ORE_GATE % "albedo" + ";\n\t\t\t\tEMISSIVE = clamp")
+        # Translucent particles (Create Atmospherics sea foam, ripples) get 2.5x sky ambient under Iris, so pure-white
+        # foam blooms like a light at night against dark water. Light them like terrain instead.
+        if f.endswith("dimensions/all_particles.fsh"):
+            new = new.replace("\t\t\t\tAmbientLightColor *= 2.5;", "\t\t\t\tAmbientLightColor *= 2.5;\n\t\t\t\t#ifdef PARTICLES_TRANSLUCENT\n\t\t\t\t\tAmbientLightColor *= 0.3; Direct_lighting *= 0.6;\n\t\t\t\t#endif", 1)
+            assert new.count("PARTICLES_TRANSLUCENT\n\t\t\t\t\tAmbient") == 1, "particle ambient line not found"
         if "data_in.blockID" not in src:  # voxel/voxy programs name it plain blockID
             new = new.replace("(data_in.blockID == 502 ?", "(blockID == 502 ?")
         if new != src:
