@@ -1,0 +1,33 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "pattern": [
+    " S ",
+    "AWB",
+    "OTO"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:mud_bricks"
+    },
+    "W": {
+      "item": "waystones:warp_stone"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "A": {
+      "item": "ars_nouveau:source_gem"
+    },
+    "B": {
+      "item": "irons_spellbooks:arcane_essence"
+    },
+    "T": {
+      "item": "thaumaturge:salis_mundus"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "waystones:mud_bricks_waystone"
+  }
+}

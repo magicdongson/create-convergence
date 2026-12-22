@@ -255,5 +255,13 @@ chapter("gearx", "&bGear Extras", "minecraft:sentry_armor_trim_smithing_template
     Q("gx.mono", "check", "Ancient Monoliths", "&6Ancient Remnants&r hides rare monuments of a forgotten people, each design tied to a biome. Defeat the creatures guarding the "
       "&dElderheart&r at the centre to receive its blessing: Hunter Instincts, Warrior Wrath, Sentinel Aegis, Desperate Vitality, Architect Reach or Bountiful Harvest.\n"
       "---\nResearch Scraps left by a wandering trader fill in the &6Monolith Codex&r page by page.", "gx.trim", -2, -2, icon="ancient_remnants:monolith_codex", xp=30),
+    Q("gx.grave", "check", "Death Is Not the End", "When you die, &6Yet Another Gravestone&r builds a grave where you fell and stores everything: "
+      "armor, curios, your backpack, cosmetic armor and your XP. Only you can open it for 15 minutes, then anyone can. The richer the "
+      "grave, the grander the stone. Many graves together become a cemetery, and ghosts may haunt it.", "gx.trim", 0, 3, icon="yagm:grave_tier_2", xp=10),
+    Q("gx.shrine", "item:legendaryshrines:shrine", None, "Find a &6Shrine&r in the wild and use it to bind yourself. When you die you may choose to "
+      "respawn at the shrine instead of your bed. Only one bond at a time; if the shrine is broken, the bond breaks.", "gx.grave", -2, 4.5, xp=20),
+    Q("gx.waystone", "item:waystones:waystone", None, "&6Waystones&r link places you have visited: use one to teleport to any other you have activated. "
+      "Ancient waystones in villages and the wild only break with a &6netherite&r pickaxe. Build your own on a &6Mechanical Crafter&r "
+      "from a warp stone, stone and obsidian, plus a Source Gem, Arcane Essence and Salis Mundus.", "gx.grave", 2, 4.5, xp=40),
     Q("gx.scrap", "item:ancient_remnants:research_scrap", None, "Collect them to complete the Monolith Codex.", "gx.mono", -4, -2, opt=True),
 ], xp=20, accent=(120, 190, 230), icons=["minecraft:sentry_armor_trim_smithing_template", "dummmmmmy:target_dummy"])

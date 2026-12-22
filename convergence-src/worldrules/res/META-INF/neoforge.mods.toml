@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="worldrules"
+version="1.0.0"
+displayName="World Rules"
+authors="Generated for this instance"
+description='''Pack rules for world blocks. Waystones that generated in the world (not placed by a player) can only be broken with a netherite-tier pickaxe.'''
+
+[[dependencies.worldrules]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.worldrules]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

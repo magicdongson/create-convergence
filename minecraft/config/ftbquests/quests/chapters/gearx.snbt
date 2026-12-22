@@ -158,6 +158,74 @@
 			y: -2.0d
 		}
 		{
+			dependencies: ["57A4E0CC66BCCCFC"]
+			icon: {
+				id: "yagm:grave_tier_2"
+			}
+			id: "4BC86F49633CD024"
+			rewards: [
+				{
+					id: "1606EF52700C7091"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "661FD3339DE76738"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["4BC86F49633CD024"]
+			id: "1015ECF2DEA5A799"
+			rewards: [
+				{
+					id: "401E95A572FACA29"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					id: "33C7FB5F7E1A3263"
+					item: {
+						count: 1
+						id: "legendaryshrines:shrine"
+					}
+					type: "item"
+				}
+			]
+			x: -2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["4BC86F49633CD024", "2CD4EBA0FE712617", "297DB299F9D89536", "1B13D87A9B93E2D6"]
+			id: "3CDBADFB8C3A27B5"
+			rewards: [
+				{
+					id: "672075479862B683"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "1907BFC88332946F"
+					item: {
+						count: 1
+						id: "waystones:waystone"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 4.5d
+		}
+		{
 			dependencies: ["67BA75E332D13040"]
 			id: "4034503C22EEB9FE"
 			optional: true

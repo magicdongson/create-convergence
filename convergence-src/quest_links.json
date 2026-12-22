@@ -61,6 +61,11 @@
  "ei.hatch": [
   "v.hatch"
  ],
+ "gx.waystone": [
+  "ar.gem",
+  "m.essence",
+  "th.exchange"
+ ],
  "ia.rifle": [
   "ie.steel"
  ],

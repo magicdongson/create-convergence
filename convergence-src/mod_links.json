@@ -178,7 +178,7 @@
 ]
 ],
 "ars_nouveau create": [
-27,
+37,
 [
 "ars_nouveau:arcane_core",
 "ars_nouveau:enchanting_apparatus",
@@ -214,7 +214,7 @@
 ]
 ],
 "ars_nouveau irons_spellbooks": [
-7,
+17,
 [
 "ars_nouveau:amulet_of_mana_regen",
 "irons_spellbooks:arcane_essence",
@@ -238,16 +238,25 @@
 ]
 ],
 "ars_nouveau thaumaturge": [
-2,
+12,
 [
 "ars_nouveau:source_gem",
-"irons_spellbooks:arcane_essence"
+"irons_spellbooks:arcane_essence",
+"waystones:blackstone_waystone"
 ]
 ],
 "ars_nouveau upfall": [
 1,
 [
 "ars_nouveau:source_gem"
+]
+],
+"ars_nouveau waystones": [
+10,
+[
+"waystones:blackstone_waystone",
+"waystones:deepslate_waystone",
+"waystones:end_stone_waystone"
 ]
 ],
 "arsdelight create": [
@@ -431,6 +440,12 @@
 "betternether:nether_ruby"
 ]
 ],
+"bioscanner the_ravenous": [
+1,
+[
+"bioscanner:scanner"
+]
+],
 "brassterminal create": [
 3,
 [
@@ -597,7 +612,7 @@
 ]
 ],
 "create create_thaumaturgy": [
-67,
+69,
 [
 "create_thaumaturgy:arcane_assembler",
 "create_thaumaturgy:arcane_projector",
@@ -685,7 +700,7 @@
 ]
 ],
 "create irons_spellbooks": [
-259,
+269,
 [
 "cataclysm:cursed_eye",
 "cataclysm:flame_eye",
@@ -819,11 +834,17 @@
 ]
 ],
 "create thaumaturge": [
-147,
+159,
 [
 "thaumaturge:nugget_quicksilver",
 "create:copper_nugget",
 "minecraft:gold_nugget"
+]
+],
+"create trading_floor": [
+1,
+[
+"trading_floor:trading_depot"
 ]
 ],
 "create undead_revamp2": [
@@ -848,6 +869,14 @@
 "minecraft:bone_meal",
 "minecraft:bone_meal",
 "protection_pixel:hammer_helmet"
+]
+],
+"create waystones": [
+10,
+[
+"waystones:blackstone_waystone",
+"waystones:deepslate_waystone",
+"waystones:end_stone_waystone"
 ]
 ],
 "create_dragons_plus create_enchantment_industry": [
@@ -892,11 +921,17 @@
 ]
 ],
 "create_thaumaturgy thaumaturge": [
-131,
+134,
 [
 "create_thaumaturgy:void_door",
 "create_thaumaturgy:arcane_assembler",
 "create_thaumaturgy:arcane_formula"
+]
+],
+"create_thaumaturgy trading_floor": [
+1,
+[
+"create_thaumaturgy:pech_trading_depot"
 ]
 ],
 "create_wizardry createaddition": [
@@ -1337,10 +1372,19 @@
 ]
 ],
 "irons_spellbooks thaumaturge": [
-2,
+12,
 [
 "irons_spellbooks:arcane_essence",
-"irons_spellbooks:arcane_essence"
+"irons_spellbooks:arcane_essence",
+"waystones:blackstone_waystone"
+]
+],
+"irons_spellbooks waystones": [
+10,
+[
+"waystones:blackstone_waystone",
+"waystones:deepslate_waystone",
+"waystones:end_stone_waystone"
 ]
 ],
 "kaleidoscope_chinesefood kaleidoscope_cookery": [
@@ -1459,6 +1503,20 @@
 [
 "protection_pixel:hammer_helmet",
 "protection_pixel:maneuveringwing"
+]
+],
+"thaumaturge trading_floor": [
+1,
+[
+"create_thaumaturgy:pech_trading_depot"
+]
+],
+"thaumaturge waystones": [
+10,
+[
+"waystones:blackstone_waystone",
+"waystones:deepslate_waystone",
+"waystones:end_stone_waystone"
 ]
 ]
 }

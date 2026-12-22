@@ -1784,6 +1784,16 @@
  "undead_revamp2:smokebombrep",
  "upfall:halo_frame",
  "upfall:skyward_key",
+ "waystones:blackstone_waystone",
+ "waystones:deepslate_waystone",
+ "waystones:end_stone_waystone",
+ "waystones:mossy_waystone",
+ "waystones:mud_bricks_waystone",
+ "waystones:prismarine_waystone",
+ "waystones:purpur_waystone",
+ "waystones:red_nether_bricks_waystone",
+ "waystones:sandy_waystone",
+ "waystones:waystone",
  "windchimes:copper_chime",
  "windchimes:iron_chime"
 ]
