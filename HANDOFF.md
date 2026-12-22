@@ -160,6 +160,11 @@ unless it's marked **PENDING**.
 - Create Atmospherics replaces vanilla weather with its own regions. With `rainOnlyBeneathClouds = true` (common config), `/weather rain` shows nothing; use `/atmospherics weather rain 600 world`, and `/atmospherics weather reset world` to hand it back. Setting it to false gives plain vanilla rain instead, without the regional storms.
 - Ashen's rain texture had about a quarter of vanilla's opacity and its snow a quarter of the flakes. `extend_ashen.py` now writes both with vanilla's density in Ashen's colours. Rain confirmed in game.
 
+## Animals and client fixes
+- `gen/modules/93_animals.py`: gives Naturalist animals and horses homes in the Nature's Spirit biomes their own tags miss (their lists mostly name Biomes O' Plenty and Terralith). Add a biome or animal in `HOMES`. The End, Nether, caves and the Upfall are left alone on purpose.
+- `brassterminal` `client/ModFixes.java` (reflection, skipped when the mod is absent): keeps the Tyz's Skills inventory button beside the creative and survival panels, and turns NukaTeam's Gun Lib arms back on (it hides them whenever Iris is installed).
+- Create: Gunsmithing 1.4.9 with NTGL 3.2.0 is NOT in the pack. It was tried in the separate Prism instance "Convergence Gunsmithing Test": loads, guns draw, arms show with the fix above. Shooting was not tested.
+
 ## Rules learned
 - NeoForge 21.1 uses FML loader 4.0.45; leave fancymodloader 10.x off the classpath.
 - Block models can't use `light_emission` in 1.21.1; use `neoforge_data: {block_light, ambient_occlusion}`.
