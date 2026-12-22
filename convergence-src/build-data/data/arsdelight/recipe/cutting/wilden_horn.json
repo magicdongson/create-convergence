@@ -1,0 +1,18 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "ars_nouveau:wilden_horn"
+    },
+    {
+      "tag": "minecraft:shovels"
+    }
+  ],
+  "keep_held_item": true,
+  "results": [
+    {
+      "count": 1,
+      "id": "arsdelight:wilden_horn_powder"
+    }
+  ]
+}

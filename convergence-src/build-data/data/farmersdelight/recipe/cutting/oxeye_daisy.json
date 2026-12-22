@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "minecraft:oxeye_daisy"
+  },
+  "model_id": "convergence:farmersdelight_oxeye_daisy",
+  "result": [
+    {
+      "id": "minecraft:light_gray_dye",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "item": "mynethersdelight:hoglin_loin"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "tag": "c:drinks/milk"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "item": "mynethersdelight:bullet_pepper"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "mynethersdelight:fried_hoglin_chop"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

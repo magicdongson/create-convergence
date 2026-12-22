@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "minecraft:blaze_rod"
+  },
+  "model_id": "convergence:mynethersdelight_balze_rod",
+  "result": [
+    {
+      "id": "minecraft:blaze_powder",
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "irons_spellbooks:hogskin"
+  },
+  "model_id": "convergence:farmers_spell_hogskin_slice",
+  "result": [
+    {
+      "id": "farmers_spell:hogskin_slice",
+      "count": 3
+    }
+  ]
+}

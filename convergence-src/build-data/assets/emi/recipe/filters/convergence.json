@@ -1,0 +1,49 @@
+{
+ "filters": [
+  {
+   "category": "create:automatic_brewing"
+  },
+  {
+   "category": "create:automatic_packing"
+  },
+  {
+   "category": "create:automatic_shaped"
+  },
+  {
+   "category": "create:automatic_shapeless"
+  },
+  {
+   "category": "create:block_cutting"
+  },
+  {
+   "category": "create_central_kitchen:farmersdelight.automatic_food_cutting"
+  },
+  {
+   "category": "create_central_kitchen:farmersdelight.automatic_food_sawing"
+  },
+  {
+   "category": "create_dragons_plus:automated_coloring"
+  },
+  {
+   "category": "immersiveengineering:arc_recycling"
+  },
+  {
+   "category": "immersiveengineering:bottling_buckets"
+  },
+  {
+   "category": "immersiveengineering:bottling_potions"
+  },
+  {
+   "category": "immersiveengineering:mixer_potions"
+  },
+  {
+   "category": "minecraft:tag_recipes/block"
+  },
+  {
+   "category": "minecraft:tag_recipes/fluid"
+  },
+  {
+   "category": "minecraft:tag_recipes/item"
+  }
+ ]
+}

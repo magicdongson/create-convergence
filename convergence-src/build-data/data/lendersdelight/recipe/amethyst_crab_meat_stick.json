@@ -1,0 +1,18 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "item": "lendersdelight:cooked_amethyst_crab_meat_slice"
+    },
+    {
+      "item": "lendersdelight:cooked_amethyst_crab_meat_slice"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "lendersdelight:amethyst_crab_meat_stick"
+  },
+  "carrier": {
+    "item": "minecraft:stick"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "mynethersdelight:warped_fungus_colony"
+  },
+  "model_id": "convergence:mynethersdelight_warped_fungus",
+  "result": [
+    {
+      "id": "minecraft:warped_fungus",
+      "count": 5
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "item": "arsdelight:neutralized_frostaya_jam"
+    },
+    {
+      "item": "arsdelight:neutralized_bombegrante_jam"
+    },
+    {
+      "item": "arsdelight:activated_bastion_jam"
+    },
+    {
+      "item": "arsdelight:activated_mendosteen_jam"
+    },
+    {
+      "item": "ars_nouveau:sourceberry_bush"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "arsdelight:arch_sauce"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

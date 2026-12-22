@@ -1,10 +1,5 @@
 {
-  "type": "farmersdelight:cooking",
-  "container": {
-    "count": 1,
-    "id": "minecraft:bowl"
-  },
-  "experience": 1.0,
+  "type": "kaleidoscope_cookery:pot",
   "ingredients": [
     {
       "item": "cataclysm:coral_chunk"
@@ -16,9 +11,11 @@
       "item": "lendersdelight:void_custard"
     }
   ],
-  "recipe_book_tab": "meals",
   "result": {
     "count": 1,
     "id": "lendersdelight:coral_and_void"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
   }
 }

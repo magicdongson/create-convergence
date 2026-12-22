@@ -1,0 +1,428 @@
+{
+ "minecraft:crafting": {
+  "order": -1000
+ },
+ "create:mechanical_crafting": {
+  "order": -990
+ },
+ "minecraft:smithing": {
+  "order": -980
+ },
+ "minecraft:stonecutting": {
+  "order": -970
+ },
+ "minecraft:anvil": {
+  "order": -960
+ },
+ "minecraft:grindstone": {
+  "order": -950
+ },
+ "framedblocks:framing_saw": {
+  "order": -940
+ },
+ "ntgl:workbench": {
+  "order": -930
+ },
+ "legendarysurvivaloverhaul:sewing": {
+  "order": -920
+ },
+ "immersiveengineering:blueprint": {
+  "order": -910
+ },
+ "minecraft:smelting": {
+  "order": -900
+ },
+ "minecraft:blasting": {
+  "order": -890
+ },
+ "minecraft:smoking": {
+  "order": -880
+ },
+ "minecraft:campfire_cooking": {
+  "order": -870
+ },
+ "create:fan_blasting": {
+  "order": -860
+ },
+ "create:fan_smoking": {
+  "order": -850
+ },
+ "immersiveengineering:blast_furnace": {
+  "order": -840
+ },
+ "immersiveengineering:coke_oven": {
+  "order": -830
+ },
+ "immersiveengineering:alloy": {
+  "order": -820
+ },
+ "immersiveengineering:arc_furnace": {
+  "order": -810
+ },
+ "betterend:alloying": {
+  "order": -800
+ },
+ "betternether:forge": {
+  "order": -790
+ },
+ "thaumaturge:infernal_furnace": {
+  "order": -780
+ },
+ "occultism:spirit_fire": {
+  "order": -770
+ },
+ "farmersdelight:cooking": {
+  "order": -760
+ },
+ "farmersdelight:cutting": {
+  "order": -750
+ },
+ "sliceanddice:slicer": {
+  "order": -740
+ },
+ "farmers_spell:alchemist_cooking": {
+  "order": -730
+ },
+ "mynethersdelight:forgoting": {
+  "order": -720
+ },
+ "minecraft:brewing": {
+  "order": -710
+ },
+ "create:mixing": {
+  "order": -700
+ },
+ "immersiveengineering:mixer": {
+  "order": -690
+ },
+ "immersiveengineering:fermenter": {
+  "order": -680
+ },
+ "immersiveengineering:squeezer": {
+  "order": -670
+ },
+ "create:crushing": {
+  "order": -660
+ },
+ "create:milling": {
+  "order": -650
+ },
+ "immersiveengineering:crusher": {
+  "order": -640
+ },
+ "occultism:crushing": {
+  "order": -630
+ },
+ "ars_nouveau:crush": {
+  "order": -620
+ },
+ "create_enchantment_industry:grinding": {
+  "order": -610
+ },
+ "create:pressing": {
+  "order": -600
+ },
+ "immersiveengineering:metal_press": {
+  "order": -590
+ },
+ "createaddition:rolling": {
+  "order": -580
+ },
+ "create:sawing": {
+  "order": -570
+ },
+ "immersiveengineering:sawmill": {
+  "order": -560
+ },
+ "create:packing": {
+  "order": -550
+ },
+ "create:fan_washing": {
+  "order": -540
+ },
+ "create:fan_haunting": {
+  "order": -530
+ },
+ "create_thaumaturgy:fan_purifying": {
+  "order": -520
+ },
+ "create_dragons_plus:ending": {
+  "order": -510
+ },
+ "create_dragons_plus:freezing": {
+  "order": -500
+ },
+ "create_dragons_plus:sanding": {
+  "order": -490
+ },
+ "create_dragons_plus:coloring": {
+  "order": -480
+ },
+ "aeronauticswinds:fan_freezing": {
+  "order": -470
+ },
+ "create:sandpaper_polishing": {
+  "order": -460
+ },
+ "create:deploying": {
+  "order": -450
+ },
+ "create:item_application": {
+  "order": -440
+ },
+ "create:spout_filling": {
+  "order": -430
+ },
+ "create:draining": {
+  "order": -420
+ },
+ "immersiveengineering:bottling_machine": {
+  "order": -410
+ },
+ "immersiveengineering:refinery": {
+  "order": -400
+ },
+ "create:sequenced_assembly": {
+  "order": -390
+ },
+ "createaddition:charging": {
+  "order": -380
+ },
+ "create_enchantment_industry:printing": {
+  "order": -370
+ },
+ "immersiveengineering:cloche": {
+  "order": -360
+ },
+ "create_integrated_farming:roosting": {
+  "order": -350
+ },
+ "thaumaturge:arcane_workbench": {
+  "order": -340
+ },
+ "thaumaturge:aspect_composition": {
+  "order": -330
+ },
+ "thaumaturge:aspect_from_stacks": {
+  "order": -320
+ },
+ "thaumaturge:crucible": {
+  "order": -310
+ },
+ "thaumaturge:dust_trigger": {
+  "order": -300
+ },
+ "thaumaturge:infusion": {
+  "order": -290
+ },
+ "thaumaturge:infusion_enchantment": {
+  "order": -280
+ },
+ "thaumaturge:multiblock_dust_trigger": {
+  "order": -270
+ },
+ "thaumaturge:research_construct": {
+  "order": -260
+ },
+ "thaumaturge:runic_augment": {
+  "order": -250
+ },
+ "ars_nouveau:alakarkinos_conversion": {
+  "order": -240
+ },
+ "ars_nouveau:armor_upgrade": {
+  "order": -230
+ },
+ "ars_nouveau:budding_conversion": {
+  "order": -220
+ },
+ "ars_nouveau:enchanting_apparatus": {
+  "order": -210
+ },
+ "ars_nouveau:enchantment": {
+  "order": -200
+ },
+ "ars_nouveau:glyph": {
+  "order": -190
+ },
+ "ars_nouveau:imbuement": {
+  "order": -180
+ },
+ "ars_nouveau:scry_ritual": {
+  "order": -170
+ },
+ "ars_n_spells:glyph_press": {
+  "order": -160
+ },
+ "irons_spellbooks:alchemist_cauldron": {
+  "order": -150
+ },
+ "irons_spellbooks:arcane_anvil": {
+  "order": -140
+ },
+ "irons_spellbooks:scroll_forge": {
+  "order": -130
+ },
+ "occultism:crystallize": {
+  "order": -120
+ },
+ "occultism:miner": {
+  "order": -110
+ },
+ "occultism:ritual": {
+  "order": -100
+ },
+ "occultism:spirit_trade": {
+  "order": -90
+ },
+ "betterend:infusion": {
+  "order": -80
+ },
+ "betterend:anvil": {
+  "order": -70
+ },
+ "cataclysm:altar_of_amethyst": {
+  "order": -60
+ },
+ "cataclysm:weapon_infusion": {
+  "order": -50
+ },
+ "upfall:quantum_incantation": {
+  "order": -40
+ },
+ "aeronauticswinds:greenhouse": {
+  "order": -30
+ },
+ "aeronauticswinds:rigging": {
+  "order": -20
+ },
+ "aeronauticswinds:sail_loft": {
+  "order": -10
+ },
+ "aeronauticswinds:seasonal_crops": {
+  "order": 0
+ },
+ "aeronauticswinds:steam_vent": {
+  "order": 10
+ },
+ "aeronauticswinds:thermal_water": {
+  "order": 20
+ },
+ "aeronauticswinds:windlass": {
+  "order": 30
+ },
+ "minecraft:fuel": {
+  "order": 40
+ },
+ "immersiveengineering:blast_furnace_fuel": {
+  "order": 50
+ },
+ "createaddition:liquid_burning": {
+  "order": 60
+ },
+ "minecraft:compostable": {
+  "order": 70
+ },
+ "farmersdelight:decomposition": {
+  "order": 80
+ },
+ "immersiveengineering:fertilizer": {
+  "order": 90
+ },
+ "create:mystery_conversion": {
+  "order": 100
+ },
+ "jei:information": {
+  "order": 110
+ },
+ "ali:archaeology_loot": {
+  "order": 120
+ },
+ "ali:block_loot": {
+  "order": 130
+ },
+ "ali:cat_morning_gift": {
+  "order": 140
+ },
+ "ali:chest_loot": {
+  "order": 150
+ },
+ "ali:entity_loot": {
+  "order": 160
+ },
+ "ali:fishing_loot": {
+  "order": 170
+ },
+ "ali:gameplay_loot": {
+  "order": 180
+ },
+ "ali:hero_loot": {
+  "order": 190
+ },
+ "ali:panda_sneeze": {
+  "order": 200
+ },
+ "ali:piglin_bartering": {
+  "order": 210
+ },
+ "ali:plant_loot": {
+  "order": 220
+ },
+ "ali:shearing": {
+  "order": 230
+ },
+ "ali:sniffer_digging": {
+  "order": 240
+ },
+ "ali:trade_loot": {
+  "order": 250
+ },
+ "ali:trial_chambers": {
+  "order": 260
+ },
+ "kaleidoscope_cookery:bamboo_tray": {
+  "order": 270
+ },
+ "kaleidoscope_cookery:chopping_board": {
+  "order": 280
+ },
+ "kaleidoscope_cookery:flex_pot": {
+  "order": 290
+ },
+ "kaleidoscope_cookery:flex_stockpot": {
+  "order": 300
+ },
+ "kaleidoscope_cookery:millstone": {
+  "order": 310
+ },
+ "kaleidoscope_cookery:pot": {
+  "order": 320
+ },
+ "kaleidoscope_cookery:steamer": {
+  "order": 330
+ },
+ "kaleidoscope_cookery:stockpot": {
+  "order": 340
+ },
+ "kaleidoscope_cookery:teapot": {
+  "order": 350
+ },
+ "oreganized:fan_tarnishing": {
+  "order": 360
+ },
+ "kaleidoscope_chinesefood:freezing": {
+  "order": 370
+ },
+ "kaleidoscope_chinesefood:mooncake_mold": {
+  "order": 380
+ },
+ "kaleidoscope_chinesefood:pickle_jar": {
+  "order": 390
+ },
+ "kaleidoscope_chinesefood:refrigerating": {
+  "order": 400
+ },
+ "kaleidoscope_nether:star_dust": {
+  "order": 410
+ }
+}

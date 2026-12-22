@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "farmers_spell:eden_apple_tart"
+  },
+  "model_id": "convergence:farmers_spell_goodberry_pie_slice",
+  "result": [
+    {
+      "id": "farmers_spell:eden_apple_tart_slice",
+      "count": 4
+    }
+  ]
+}

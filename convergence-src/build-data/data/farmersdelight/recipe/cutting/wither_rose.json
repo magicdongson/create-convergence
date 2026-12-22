@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "minecraft:wither_rose"
+  },
+  "model_id": "convergence:farmersdelight_wither_rose",
+  "result": [
+    {
+      "id": "minecraft:black_dye",
+      "count": 2
+    }
+  ]
+}

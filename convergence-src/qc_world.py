@@ -164,37 +164,44 @@ chapter("wilds", "&2The Wilds", "natures_spirit:coconut", "world", "Nature's Spi
 
 # ================================================================== KITCHEN
 art.strip("st_kitchen", "Kitchen family", [
-    ("farmersdelight:cooking_pot", "Farmer's"), ("oceansdelight:guardian_soup", "Ocean's"), ("mynethersdelight:nether_stove", "My Nether's"),
+    ("kaleidoscope_cookery:stockpot", "Kaleidoscope"), ("oceansdelight:guardian_soup", "Ocean's"), ("mynethersdelight:nether_stove", "My Nether's"),
     ("ends_delight:chorus_fruit_milk_tea", "End's"), ("lendersdelight:ignitium_knife", "Lender's")], (230, 150, 70))
-chapter("kitchen", "&6Kitchen & Farm", "farmersdelight:cooking_pot", "world", "Farmer's Delight family + Slice & Dice", [
-    Q("x.board", "item:farmersdelight:cutting_board", None, "Knives on a board process food and drops. Axes cut logs, shovels bury.\n@img:st_kitchen", "w.flavor", 0, 0, xp=25),
-    Q("x.knife", "item:farmersdelight:iron_knife", None, "The all-purpose tool: cuts food, cuts crops.", "x.board", 2, -1.5),
-    Q("x.stove", "item:farmersdelight:stove", None, "A cooking surface. Hot with any fuel.", "x.board", 2, 1.5),
-    Q("x.skillet", "item:farmersdelight:skillet", None, "Pan-fry on a stove.", "x.stove", 4, 3),
-    Q("x.pot", "item:farmersdelight:cooking_pot", None, "Hearty meals with long-lasting buffs. Put it over a stove or Blaze Burner.", "x.stove", 4, 1.5, size=1.25, xp=30),
-    Q("x.rice", "item:farmersdelight:rice", None, "A paddy crop in shallow water. Rice, cabbage, tomato, onion.", "x.board", 0, -2),
-    Q("x.tomato", "item:farmersdelight:tomato", None, "Climbing crop; tomatoes on rope.", "x.rice", 0, -3.5),
+chapter("kitchen", "&6Kitchen & Farm", "kaleidoscope_cookery:stockpot", "world", "One kitchen: Kaleidoscope + the Delight dishes", [
+    Q("x.board", "item:kaleidoscope_cookery:chopping_board", None, "This pack has &6one kitchen&r: Kaleidoscope Cookery. Farmer's Delight and its add-ons keep their dishes, "
+      "but their cutting board, pot, skillet and stoves are retired. Their knife recipes run on this &6Chopping Board&r.\n@img:st_kitchen", "w.flavor", 0, 0, xp=25),
+    Q("x.knife", "item:kaleidoscope_cookery:iron_kitchen_knife", None, "Cuts on the Chopping Board. Flint, wolfram and the add-on knives work on the board too.", "x.board", 2, -1.5),
+    Q("x.stove", "item:kaleidoscope_cookery:stove", None, "Heats the wok, stockpot, steamer and teapot. A campfire or a Blaze Burner under them works too.", "x.board", 2, 1.5),
+    Q("x.skillet", "item:kaleidoscope_cookery:pot", "Wok Meals", "Farmer's Delight's fried and plated pot meals (fried rice, pasta, ratatouille...) now cook in the &6wok&r. "
+      "Hover over a dish in EMI to see its recipe.", "x.stove", 4, 3),
+    Q("x.pot", "item:kaleidoscope_cookery:stockpot", None, "Hearty meals with long-lasting buffs: every soup, stew and drink of Farmer's Delight and its add-ons cooks in the "
+      "&6Stockpot&r. Fill it with water, add the ingredients, put the lid on.", "x.stove", 4, 1.5, size=1.25, xp=30),
+    Q("x.rice", "item:kaleidoscope_cookery:rice_panicle", None, "One crop of each kind, Kaleidoscope's: rice, lettuce (Farmer's cabbage), tomato and chili. "
+      "Wear a straw hat while breaking grass to find the seeds. Onions stay Farmer's Delight's.", "x.board", 0, -2),
+    Q("x.tomato", "item:kaleidoscope_cookery:tomato", None, "One tomato for every recipe of every kitchen.", "x.rice", 0, -3.5),
     Q("x.rich", "item:farmersdelight:rich_soil", None, "Lets crops grow better. Made of organic compost.", "x.rice", -2, -2),
     Q("x.basket", "item:farmersdelight:bamboo_basket", None, "Collect harvested items. Hang from a belt line.", "x.rich", -2, -3.5, opt=True),
-    Q("x.stew", "item:farmersdelight:beef_stew", None, "A classic meal. Cooked in the pot with carrot and potato.", "x.pot", 6, 0.5),
+    Q("x.stew", "item:farmersdelight:beef_stew", None, "A classic meal: beef, carrot and potato in the stockpot.", "x.pot", 6, 0.5),
     Q("x.soup", "item:farmersdelight:vegetable_soup", None, "Hydrates a little in LSO: soups count as a drink.", "x.pot", 6, 2.5),
     Q("x.tea", "item:create:builders_tea", None, "Create's tea: a strong drink in LSO.", "x.pot", 6, 4, opt=True),
-    Q("x.pie", "item:farmersdelight:apple_pie", None, "A baked dessert. Slice it at the board.", "x.stew", 8, 0.5, opt=True),
-    Q("x.slicer", "item:sliceanddice:slicer", None, "Automate the board: Create-powered cutting.", ["x.board", "a.wheel"], 2, -3.5, xp=40, sub="Slice & Dice"),
+    Q("x.pie", "item:farmersdelight:apple_pie", None, "A baked dessert. Place it and cut slices with a knife.", "x.stew", 8, 0.5, opt=True),
+    Q("x.slicer", "item:sliceanddice:slicer", None, "The Slicer ran Farmer's Delight's board recipes, which have moved to Kaleidoscope's board, so it has little left to cut. "
+      "Its Sprinkler is still the way to water a Create farm.", ["x.board", "a.wheel"], 2, -3.5, xp=40, sub="Slice & Dice"),
     Q("x.sprinkler", "item:sliceanddice:sprinkler", None, "Sprays fertiliser: grow a farm with Create.", "x.slicer", 4, -3.5),
     Q("x.fert", "item:sliceanddice:fertilizer_bucket", None, "Feed the sprinkler.", "x.sprinkler", 6, -3.5, opt=True),
     Q("x.ocean", "item:oceansdelight:guardian_soup", None, "Seafood from the deep: guardians, fugu and squid.", ["x.pot", "x.tomato"], 8, 2.5, sub="Ocean's Delight"),
     Q("x.squid", "item:oceansdelight:squid_rings", None, "A fine fried snack.", "x.ocean", 10, 2.5, opt=True),
     Q("x.fugu", "item:oceansdelight:fugu_roll", None, "Fugu: prepare carefully.", "x.ocean", 10, 4, opt=True),
-    Q("x.nether", "item:mynethersdelight:nether_bricks_stove", None, "Heat-proof Nether recipes: hoglin, strider, ghast, glow berries.", "x.pot", 8, 4.5, sub="My Nether's Delight"),
+    Q("x.nether", "item:mynethersdelight:hoglin_loin", None, "Nether recipes: hoglin, strider, ghast, glow berries. They cook in the stockpot and wok like the rest.", "x.pot", 8, 4.5, sub="My Nether's Delight"),
     Q("x.pepper", "item:mynethersdelight:bullet_pepper", None, "A spicy crop for Nether stews.", "x.nether", 10, 5.5, opt=True),
     Q("x.hoglin", "item:mynethersdelight:roast_stuffed_hoglin", None, "A feast dish.", "x.nether", 12, 4.5, opt=True),
     Q("x.end", "item:ends_delight:chorus_fruit_milk_tea", None, "Chorus tea; a hydrating end-game drink.", "x.pot", 8, -1.5, sub="End's Delight"),
     Q("x.dragon", "item:ends_delight:dragon_leg", None, "A prize cut from the dragon.", "x.end", 10, -1.5, opt=True),
     Q("x.shulker", "item:ends_delight:shulker_meat", None, "Cook shulker slices.", "x.end", 10, 0, opt=True),
-    Q("x.arm", "item:create:mechanical_arm", "Central Kitchen", "Create: Central Kitchen lets &6Mechanical Arms&r load cooking pots, stoves and cutting boards, and serve finished feasts. Funnels take cooked food out of the pot. Hold &eW&r over a pot or board to watch the Ponder scene.",
-      ["x.slicer", "x.pot"], 2, -5, size=1.25, xp=80, sub="Create: Central Kitchen"),
-    Q("x.saw", "item:create:mechanical_saw", "Saw and Deployer cutting", "A saw, or a Deployer holding a knife, cuts food too: no Slicer needed for a small line.", "x.arm", 4, -5, opt=True),
+    Q("x.arm", "item:create:mechanical_arm", "Kitchens on Contraptions", "&6Kaleidoscope Contraption&r keeps the wok, stockpot, steamer, stove, chopping board, "
+      "tables and seats working on moving Create contraptions: cook on a train. A Blaze Burner heats Kaleidoscope's cooking blocks.",
+      ["x.slicer", "x.pot"], 2, -5, size=1.25, xp=80, sub="Kaleidoscope Contraption"),
+    Q("x.saw", "item:create:mechanical_saw", "Saw and Deployer cutting", "A Mechanical Saw strips logs and gives &6Tree Bark&r. A Deployer holding a knife makes the "
+      "Farmer's Delight cuts the board gives to Kaleidoscope: minced beef, cod and salmon slices.", "x.arm", 4, -5, opt=True),
     Q("x.roost", "item:create_integrated_farming:roost", None, "Right-click a chicken with an empty roost to catch it. It lays eggs on its own, and faster when fed: use seeds, or pipe &6plant oil&r in with a Spout. Funnels and arms work on it.",
       "x.board", -2, -3.5, xp=40, sub="Create: Integrated Farming"),
     Q("x.net", "item:create_integrated_farming:fishing_net", None, "Fasten nets to a moving contraption and drag them through water. They fish as they go: try one under a boat or on a slow bearing.",
@@ -204,7 +211,7 @@ chapter("kitchen", "&6Kitchen & Farm", "farmersdelight:cooking_pot", "world", "F
     Q("x.lender", "item:lendersdelight:ignitium_knife", None, "Cataclysm boss meats become feasts.", ["x.pot", "boss.flame.kill"], 8, -3, sub="Lender's Delight", xp=100),
     Q("x.leviathan", "item:lendersdelight:cooked_leviathan", None, "A cooked boss fillet.", ["x.lender", "boss.abyss.kill"], 10, -3, opt=True),
     Q("x.maled", "item:lendersdelight:ender_blood_glazed_maledictus_heart", None, "A strange dish.", ["x.lender", "boss.cursed.kill"], 12, -3, opt=True),
-], xp=25, accent=(230, 150, 70), icons=["farmersdelight:cooking_pot", "sliceanddice:slicer"])
+], xp=25, accent=(230, 150, 70), icons=["kaleidoscope_cookery:stockpot", "sliceanddice:slicer"])
 
 # ================================================================== UNDEAD
 U = "undead_revamp2:"

@@ -1,0 +1,29 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "tag": "c:foods/boiled_egg"
+    },
+    {
+      "tag": "c:foods/boiled_egg"
+    },
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "item": "farmersdelight:minced_beef"
+        },
+        {
+          "item": "mynethersdelight:hoglin_sausage"
+        }
+      ]
+    },
+    {
+      "tag": "c:foods/bread"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "mynethersdelight:scotch_eggs"
+  }
+}

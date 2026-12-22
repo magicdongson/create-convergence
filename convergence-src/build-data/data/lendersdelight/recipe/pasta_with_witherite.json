@@ -1,0 +1,24 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "item": "cataclysm:witherite_ingot"
+    },
+    {
+      "item": "minecraft:cyan_dye"
+    },
+    {
+      "item": "kaleidoscope_cookery:raw_noodles"
+    },
+    {
+      "item": "farmersdelight:tomato_sauce"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "lendersdelight:pasta_with_witherite"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

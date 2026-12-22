@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "betterend:blue_vine_seed"
+  },
+  "model_id": "convergence:fcbe_blue_vine_seed",
+  "result": [
+    {
+      "id": "minecraft:blue_dye",
+      "count": 2
+    }
+  ]
+}

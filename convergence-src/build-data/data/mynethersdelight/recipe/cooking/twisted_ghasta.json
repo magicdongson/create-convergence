@@ -1,0 +1,37 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "item": "mynethersdelight:ghasta"
+    },
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "item": "minecraft:warped_fungus"
+        },
+        {
+          "item": "minecraft:twisting_vines"
+        }
+      ]
+    },
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "item": "minecraft:warped_fungus"
+        },
+        {
+          "item": "minecraft:twisting_vines"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "mynethersdelight:twisted_ghasta"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

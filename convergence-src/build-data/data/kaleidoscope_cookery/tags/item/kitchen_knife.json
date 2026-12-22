@@ -1,0 +1,81 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "arsdelight:enchanters_knife",
+      "required": false
+    },
+    {
+      "id": "ends_delight:dragon_egg_shell_knife",
+      "required": false
+    },
+    {
+      "id": "ends_delight:dragon_tooth_knife",
+      "required": false
+    },
+    {
+      "id": "ends_delight:end_stone_knife",
+      "required": false
+    },
+    {
+      "id": "ends_delight:purpur_knife",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:boreal_knife",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:echoing_knife",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:grow_knife",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:hell_knife",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:mithril_knife",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:flint_knife",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:wolfram_knife",
+      "required": false
+    },
+    {
+      "id": "lendersdelight:abyssal_knife",
+      "required": false
+    },
+    {
+      "id": "lendersdelight:ancient_knife",
+      "required": false
+    },
+    {
+      "id": "lendersdelight:black_steel_knife",
+      "required": false
+    },
+    {
+      "id": "lendersdelight:cursium_knife",
+      "required": false
+    },
+    {
+      "id": "lendersdelight:ignitium_knife",
+      "required": false
+    },
+    {
+      "id": "lendersdelight:lacrima_anchor_knife",
+      "required": false
+    },
+    {
+      "id": "lendersdelight:witherite_knife",
+      "required": false
+    }
+  ]
+}

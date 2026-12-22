@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "lendersdelight:crystallized_coral_pie"
+  },
+  "model_id": "convergence:lendersdelight_crystallized_coral_pie_slice",
+  "result": [
+    {
+      "id": "lendersdelight:crystallized_coral_pie_slice",
+      "count": 4
+    }
+  ]
+}

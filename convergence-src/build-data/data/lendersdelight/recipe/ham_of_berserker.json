@@ -1,0 +1,21 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "item": "lendersdelight:cooked_berserker"
+    },
+    {
+      "item": "lendersdelight:cooked_berserker"
+    },
+    {
+      "item": "minecraft:coal"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "lendersdelight:ham_of_berserker"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

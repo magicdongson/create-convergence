@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "mynethersdelight:powder_cannon"
+  },
+  "model_id": "convergence:mynethersdelight_gunpowder_and_stick_cannon",
+  "result": [
+    {
+      "id": "minecraft:stick",
+      "count": 1
+    }
+  ]
+}

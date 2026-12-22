@@ -1,0 +1,18 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "item": "mynethersdelight:ghasta"
+    },
+    {
+      "item": "mynethersdelight:ghasta"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "mynethersdelight:fries_ghasta"
+  },
+  "carrier": {
+    "item": "minecraft:paper"
+  }
+}

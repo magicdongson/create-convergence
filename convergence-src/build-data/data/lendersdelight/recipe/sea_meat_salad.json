@@ -1,0 +1,21 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "item": "lendersdelight:cooked_crab_legs"
+    },
+    {
+      "item": "lendersdelight:hippocamtus"
+    },
+    {
+      "item": "lendersdelight:symbiocto_tentacle"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "lendersdelight:sea_meat_salad"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

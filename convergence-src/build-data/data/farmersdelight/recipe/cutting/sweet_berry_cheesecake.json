@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "farmersdelight:sweet_berry_cheesecake"
+  },
+  "model_id": "convergence:farmersdelight_sweet_berry_cheesecake",
+  "result": [
+    {
+      "id": "farmersdelight:sweet_berry_cheesecake_slice",
+      "count": 4
+    }
+  ]
+}

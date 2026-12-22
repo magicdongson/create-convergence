@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "farmersdelight:apple_pie"
+  },
+  "model_id": "convergence:farmersdelight_apple_pie",
+  "result": [
+    {
+      "id": "farmersdelight:apple_pie_slice",
+      "count": 4
+    }
+  ]
+}

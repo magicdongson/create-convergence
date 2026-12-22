@@ -1,0 +1,21 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "tag": "mynethersdelight:boiled_egg_candidate"
+    },
+    {
+      "tag": "mynethersdelight:boiled_egg_candidate"
+    },
+    {
+      "tag": "mynethersdelight:boiled_egg_candidate"
+    },
+    {
+      "tag": "mynethersdelight:boiled_egg_candidate"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "mynethersdelight:boiled_egg"
+  }
+}

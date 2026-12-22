@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "lendersdelight:cooked_amethyst_crab_meat"
+  },
+  "model_id": "convergence:lendersdelight_cooked_amethyst_crab_meat_slice",
+  "result": [
+    {
+      "id": "lendersdelight:cooked_amethyst_crab_meat_slice",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "oreganized:blemished_cut_silver"
+    },
+    {
+      "item": "minecraft:brush"
+    }
+  ],
+  "keep_held_item": true,
+  "results": [
+    {
+      "count": 1,
+      "id": "oreganized:cut_silver"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ]
+}

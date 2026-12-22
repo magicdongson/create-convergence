@@ -1,0 +1,24 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "minecraft:blue_ice"
+    },
+    {
+      "item": "oreganized:scribe"
+    }
+  ],
+  "keep_held_item": true,
+  "results": [
+    {
+      "count": 1,
+      "id": "oreganized:grooved_blue_ice"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ]
+}

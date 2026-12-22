@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "minecraft:azure_bluet"
+  },
+  "model_id": "convergence:farmersdelight_azure_bluet",
+  "result": [
+    {
+      "id": "minecraft:light_gray_dye",
+      "count": 2
+    }
+  ]
+}

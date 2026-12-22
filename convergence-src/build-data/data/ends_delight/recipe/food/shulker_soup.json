@@ -1,0 +1,20 @@
+{
+  "type": "kaleidoscope_cookery:stockpot",
+  "ingredients": [
+    {
+      "tag": "c:foods/shulker_meat"
+    },
+    {
+      "item": "ends_delight:dried_chorus_flower"
+    },
+    {
+      "item": "ends_delight:chorus_succulent"
+    }
+  ],
+  "result": {
+    "id": "ends_delight:shulker_soup"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

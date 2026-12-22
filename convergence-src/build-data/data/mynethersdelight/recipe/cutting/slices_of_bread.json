@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "mynethersdelight:bread_loaf"
+  },
+  "model_id": "convergence:mynethersdelight_slices_of_bread",
+  "result": [
+    {
+      "id": "mynethersdelight:slices_of_bread",
+      "count": 5
+    }
+  ]
+}

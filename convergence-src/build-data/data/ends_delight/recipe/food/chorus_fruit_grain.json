@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "minecraft:chorus_fruit"
+  },
+  "model_id": "convergence:ends_delight_chorus_fruit_grain",
+  "result": [
+    {
+      "id": "ends_delight:chorus_fruit_grain",
+      "count": 4
+    }
+  ]
+}

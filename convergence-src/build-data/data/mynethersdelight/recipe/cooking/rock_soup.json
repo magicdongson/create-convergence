@@ -1,0 +1,40 @@
+{
+  "type": "kaleidoscope_cookery:stockpot",
+  "ingredients": [
+    {
+      "item": "minecraft:magma_cream"
+    },
+    {
+      "item": "minecraft:magma_cream"
+    },
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "item": "mynethersdelight:strider_rock"
+        },
+        {
+          "item": "mynethersdelight:strider_egg"
+        }
+      ]
+    },
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "item": "mynethersdelight:strider_rock"
+        },
+        {
+          "item": "mynethersdelight:strider_egg"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "mynethersdelight:rock_soup"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "minecraft:dandelion"
+  },
+  "model_id": "convergence:farmersdelight_dandelion",
+  "result": [
+    {
+      "id": "minecraft:yellow_dye",
+      "count": 2
+    }
+  ]
+}

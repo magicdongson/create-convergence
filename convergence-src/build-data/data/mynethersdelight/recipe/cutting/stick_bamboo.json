@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "minecraft:bamboo"
+  },
+  "model_id": "convergence:mynethersdelight_stick_bamboo",
+  "result": [
+    {
+      "id": "minecraft:stick",
+      "count": 1
+    }
+  ]
+}

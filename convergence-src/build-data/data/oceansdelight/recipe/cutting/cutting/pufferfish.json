@@ -1,0 +1,18 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "minecraft:pufferfish"
+  },
+  "model_id": "convergence:oceansdelight_pufferfish",
+  "result": [
+    {
+      "id": "oceansdelight:fugu_slice",
+      "count": 6
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "count": 1
+    }
+  ]
+}

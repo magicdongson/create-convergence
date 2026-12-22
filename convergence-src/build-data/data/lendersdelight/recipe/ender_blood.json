@@ -1,0 +1,15 @@
+{
+  "type": "kaleidoscope_cookery:stockpot",
+  "ingredients": [
+    {
+      "item": "lendersdelight:ender_golem_meat"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "lendersdelight:ender_blood"
+  },
+  "carrier": {
+    "item": "minecraft:glass_bottle"
+  }
+}

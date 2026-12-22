@@ -1,0 +1,21 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "item": "arsdelight:wilden_horn_powder"
+    },
+    {
+      "item": "arsdelight:wilden_spike_powder"
+    },
+    {
+      "item": "ars_nouveau:wilden_wing"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "arsdelight:wilden_sauce"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "mynethersdelight:strider_rock"
+    },
+    {
+      "tag": "minecraft:pickaxes"
+    }
+  ],
+  "keep_held_item": true,
+  "results": [
+    {
+      "count": 1,
+      "id": "mynethersdelight:strider_egg"
+    },
+    {
+      "count": 1,
+      "id": "minecraft:bone_meal",
+      "chance": 0.25
+    }
+  ]
+}

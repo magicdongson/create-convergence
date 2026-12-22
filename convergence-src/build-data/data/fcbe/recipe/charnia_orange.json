@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "betterend:charnia_orange"
+  },
+  "model_id": "convergence:fcbe_charnia_orange",
+  "result": [
+    {
+      "id": "minecraft:orange_dye",
+      "count": 2
+    }
+  ]
+}

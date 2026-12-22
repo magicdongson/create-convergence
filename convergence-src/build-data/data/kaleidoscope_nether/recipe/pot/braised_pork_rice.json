@@ -24,6 +24,9 @@
     },
     {
       "tag": "c:foods/cooked_rice"
+    },
+    {
+      "tag": "c:hot_spices"
     }
   ],
   "result": {

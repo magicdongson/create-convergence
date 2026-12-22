@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "farmersdelight:wild_potatoes"
+  },
+  "model_id": "convergence:farmersdelight_wild_potatoes",
+  "result": [
+    {
+      "id": "minecraft:potato",
+      "count": 1
+    }
+  ]
+}

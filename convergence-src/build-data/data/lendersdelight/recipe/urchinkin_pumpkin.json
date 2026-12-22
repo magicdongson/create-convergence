@@ -1,0 +1,15 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "item": "lendersdelight:urchinkin"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "lendersdelight:urchinkin_pumpkin"
+  },
+  "carrier": {
+    "item": "minecraft:pumpkin"
+  }
+}

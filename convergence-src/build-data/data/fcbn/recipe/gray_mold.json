@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "betternether:gray_mold"
+  },
+  "model_id": "convergence:fcbn_gray_mold",
+  "result": [
+    {
+      "id": "minecraft:gray_dye",
+      "count": 2
+    }
+  ]
+}

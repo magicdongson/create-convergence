@@ -1,0 +1,24 @@
+{
+  "type": "kaleidoscope_cookery:stockpot",
+  "ingredients": [
+    {
+      "item": "ars_nouveau:bastion_pod"
+    },
+    {
+      "item": "ars_nouveau:bastion_pod"
+    },
+    {
+      "item": "arsdelight:flourishing_bark"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "arsdelight:activated_bastion_jam"
+  },
+  "carrier": {
+    "item": "minecraft:glass_bottle"
+  }
+}

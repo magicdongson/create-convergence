@@ -1,8 +1,8 @@
 [settings]
 	#If enabled, Novice and Apprentice Farmer villagers will have a chance to buy crops from this mod.
-	enableFarmerFDTrades = true
+	enableFarmerFDTrades = false
 	#If enabled, the Wandering Trader will have a chance to sell seeds and plantables from this mod.
-	enableWanderingTraderFDTrades = true
+	enableWanderingTraderFDTrades = false
 	#If enabled, players will be able to reel back rope, bottom to top, when sneak-using with an empty hand on them.
 	enableRopeReeling = true
 	#A list of dye colors that, when used as the background color of a Canvas Sign, should default to white text when placed.
@@ -52,7 +52,7 @@
 	#If enabled, Compost Heaps (structures containing Organic Compost piles) will sometimes generate across Villages.
 	generateVillageCompostHeaps = true
 	#If enabled, crops from Farmer's Delight will sometimes replace standard crops in village farm plots.
-	generateFDCropsOnVillageFarms = true
+	generateFDCropsOnVillageFarms = false
 
 [debug]
 	#Tomato crops hanging on rope will force-place a Rope block when broken. Due to technical limitations, this affects things such as commands, making them fail to 'setblock' at first.

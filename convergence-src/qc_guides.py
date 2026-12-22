@@ -7,6 +7,7 @@ from quest_engine import *  # noqa
 W, AN, CW = "create_wt:", "advancednetherite:", "cataclysm_weaponery:"
 OG, AL = "oreganized:", "alloyed:"
 LM, KC = "legendary_monsters:", "kaleidoscope_cookery:"
+KN, KF = "kaleidoscope_nether:", "kaleidoscope_chinesefood:"
 
 # ================================================================== CAST AND FORGE
 art.strip("st_cast", "Tools are cast", [(W + "blank_pattern", "Pattern"), ("create:mechanical_mixer", "Melt"), ("create:spout", "Spout"),
@@ -166,19 +167,21 @@ chapter("legends", "&cLegendary Monsters", LM + "eye_of_moss", "world", "Bosses 
 
 # ================================================================== KALEIDOSCOPE COOKERY
 art.strip("st_kaleido", "Cook by hand", [(KC + "stove", "Stove"), (KC + "pot", "Wok"), (KC + "stockpot", "Stockpot"), (KC + "steamer", "Steamer"), (KC + "teapot", "Teapot")], (240, 180, 80))
-chapter("kaleido", "&eKaleidoscope Kitchen", KC + "pot", "world", "Kaleidoscope Cookery: wok, pot, steamer, tea", [
+chapter("kaleido", "&eKaleidoscope Kitchen", KC + "pot", "world", "The one kitchen: Kaleidoscope Cookery, Nether and Chinese Food", [
     Q("kc.intro", "check", "Cooking by Hand", "&6Kaleidoscope Cookery&r is a hands-on kitchen: you oil the wok, stir, cover the pot and serve. Dishes come out Poor, Standard, Excellent or Superb.\n@img:st_kaleido\n"
-      "---\nWrong ingredients or cooking too long gives a Suspicious Stir-Fry or Dark Cuisine. It sits beside Farmer's Delight: both kitchens work in the same world.",
+      "---\nWrong ingredients or cooking too long gives a Suspicious Stir-Fry or Dark Cuisine. This is the pack's only kitchen: every Farmer's Delight and add-on dish "
+      "cooks here too, soups in the stockpot and the rest in the wok, and all kitchens share one tomato, one rice and one lettuce.",
       (), 0, 0, size=1.5, sh="gear", icon=KC + "pot", xp=30),
     Q("kc.stove", f"item:{KC}stove", None, "Cobblestone around a campfire. Light it with flint and steel. Every cooking block here needs heat under it; a campfire works too.", "kc.intro", 2, -2),
     Q("kc.knife", f"item:{KC}iron_kitchen_knife", None, "Kill pigs, piglins or hoglins with it to get &6Oil&r. It also cuts meat on the Chopping Board. Gold, diamond and netherite knives exist.", "kc.intro", 2, 2),
-    Q("kc.board", f"item:{KC}chopping_board", None, "Use a kitchen knife on food on the board: pork belly, lamb chops, small cuts of meat, offal, and noodles from dough.", "kc.knife", 4, 4),
+    Q("kc.board", f"item:{KC}chopping_board", None, "Use a kitchen knife on food on the board: pork belly, lamb chops, small cuts of meat, offal, and noodles from dough. "
+      "Farmer's Delight's knife recipes (pie slices, flowers into dye, kelp rolls...) run here too.", "kc.knife", 4, 4),
     Q("kc.oil", f"item:{KC}oil", None, "From pigs killed with a kitchen knife, or from seeds on the Millstone. Keep it in an &6Oil Can&r or a &6Grease Crock&r.", "kc.knife", 4, 2),
     Q("kc.wok", f"item:{KC}pot", "The Wok", "Put it on a stove. Add oil (use an Oil Can on it, or scoop oil from a Grease Crock with the Kitchen Shovel), add the ingredients, "
       "stir with the &6Kitchen Shovel&r, and serve with a bowl when it is done. Taking a wrong ingredient back out burns your hand.",
       ["kc.stove", "kc.oil"], 6, 0, size=1.25, sh="hexagon", xp=60),
     Q("kc.shovel", f"item:{KC}kitchen_shovel", None, "Stirs the wok, scoops oil, and digs like a shovel.", "kc.wok", 6, -2),
-    Q("kc.rice", f"item:{KC}egg_fried_rice", None, "A first stir-fry. Hover over any dish in JEI to see what goes into it.", "kc.wok", 8, 0, xp=40),
+    Q("kc.rice", f"item:{KC}egg_fried_rice", None, "A first stir-fry. Press R on any dish in EMI to see what goes into it.", "kc.wok", 8, 0, xp=40),
     Q("kc.stockpot", f"item:{KC}stockpot", None, "On heat, add a broth base first, then the ingredients in order, and cover it with the lid. Opening the lid pauses the cooking; wrong steps make suspicious stew. "
       "The lid also works as a shield.", "kc.stove", 4, -2, xp=40),
     Q("kc.borscht", f"item:{KC}borscht", None, "The soup that makes you an Apprentice Chef. Each broth gives soups a different flavour.", "kc.stockpot", 4, -4),
@@ -198,6 +201,36 @@ chapter("kaleido", "&eKaleidoscope Kitchen", KC + "pot", "world", "Kaleidoscope 
     Q("kc.recipe", "check", "Dish Effects", "Many dishes give new effects. &6Warmth&r heals you near heat. &6Satiated Shield&r spends hunger before health. &6Vigor&r: running costs no hunger. "
       "&6Preservation&r: rotten flesh and raw chicken do no harm. Sulfur scares phantoms, mustard scares creepers, and Tundra Strider keeps you on top of powder snow.",
       "kc.rice", 8, 2, icon=KC + "spicy_chicken", opt=True, xp=30),
+    # Kaleidoscope Nether (Nether dishes) -------------------------------------------------------------------
+    Q("kn.intro", f"item:{KN}nether_stove", "Kaleidoscope Nether", "&6Kaleidoscope Nether&r brings Nether food to this kitchen: dishes from blazes, magma cubes, piglins, "
+      "hoglins, ghasts, striders and wither skeletons. The &6Nether Stove&r is blackstone around a campfire or soul campfire.\n---\n"
+      "In this pack every Nether dish needs something from the Nether. Dishes that had none now also take a Nether spice: blaze powder or magma cream.",
+      ["kc.rice", "bn.intro"], 10, 0, size=1.25, sh="hexagon", xp=60),
+    Q("kn.parts", f"item:{KN}hoglin_tusk", "Knife Drops", "Kill Nether mobs with a kitchen knife for extra parts: hoglin tusks and hides, ghast hides, strider rock shells, "
+      "blaze hearts, wither ribs and gilded fragments from piglin brutes. Hides grind into leather on the Millstone.", "kn.intro", 12, -2),
+    Q("kn.pepper", f"item:{KN}soul_pepper", None, "A Nether crop with a blue, spicy bite. Look in bastion hoglin stables.", "kn.intro", 12, 0),
+    Q("kn.fruit", f"item:{KN}crimson_fruit", "Nether Fruits", "Pick Crimson Fruits and Warped Fruits in crimson and warped forests.", "kn.intro", 12, 2),
+    Q("kn.caterpillar", f"item:{KN}nether_caterpillar", None, "Drops when you harvest Nether Wart. Feed it to a baby Strider to grow it up at once, or slice it into sashimi.",
+      "kn.fruit", 14, 2, opt=True),
+    Q("kn.rice", f"item:{KN}soul_return_rice", None, "Eating it takes you back to where you died.", "kn.pepper", 14, 0, xp=40),
+    Q("kn.star", f"item:{KN}star_stew", "Star Food", "Grind a Nether Star on the Millstone into four Star Dust. Star Stew may raise your Star Blessing level. "
+      "EMI shows what else Star Dust upgrades.", "kn.parts", 14, -2, opt=True, xp=40),
+    Q("kn.bag", f"item:{KN}seed_bag", None, "Holds seeds and plants them on right-click; sneak to plant a 3x3 patch. Seeds you pick up go straight in.", "kn.intro", 10, -2, opt=True),
+    Q("kn.pendant", f"item:{KN}ghast_pendant", None, "Ghasts stay friendly while you wear it, in the chest or a curio slot. Found in bastion treasure.", "kn.intro", 10, 2, opt=True),
+    # Kaleidoscope Chinese Food -----------------------------------------------------------------------------
+    Q("kf.intro", "check", "Kaleidoscope Chinese Food", "&6Kaleidoscope Chinese Food&r adds Cantonese, Sichuan and northwestern dishes: rice noodle rolls, "
+      "wonton noodles, maocai, Sichuan boiled fish, dry pots and lamb pilaf. They cook on the same wok, stockpot, steamer and teapot.",
+      "kc.board", 2, 6, size=1.25, sh="hexagon", icon=KF + "sichuan_boiled_fish", xp=40),
+    Q("kf.salt", f"item:{KF}salt", None, "Smelt a water bucket into a Salt Bucket and craft it into three salt, or grind calcite on the Millstone.", "kf.intro", 0, 6),
+    Q("kf.jar", f"item:{KF}pickle_jar", None, "Bricks. Ingredients inside ferment over time: salted duck eggs and century eggs from eggs and salt, "
+      "pickled vegetables from lettuce and salt.", "kf.salt", 0, 8, xp=40),
+    Q("kf.egg", f"item:{KF}century_egg", None, "An egg, charcoal and salt in the Pickling Jar. Try it in congee.", "kf.jar", -2, 8, opt=True),
+    Q("kf.eggplant", f"item:{KF}eggplant", None, "Eggplant seeds drop from grass. Stuffed eggplant and the three-nightshade stir-fry use it.", "kf.intro", 2, 8),
+    Q("kf.fish", f"item:{KF}yellow_croaker", None, "The Large Yellow Croaker swims in schools in ocean, cold ocean and lukewarm ocean. "
+      "It makes soups, and sashimi on the Chopping Board.", "kf.intro", 4, 6),
+    Q("kf.freezer", f"item:{KF}freezer", None, "Iron and a chest. Freezes ice into packed and blue ice, and water into powder snow. Dye it to change its colour.", "kf.intro", 4, 8, opt=True),
+    Q("kf.tea", f"item:{KF}hk_milk_tea", None, "A Dianhong tea bag (dried tea leaves around redstone) in the teapot: with water for Yunnan Dianhong, with milk for Hong Kong milk tea.",
+      "kf.fish", 6, 6, opt=True),
 ], xp=30, accent=(240, 180, 80), icons=[KC + "pot", KC + "teapot"])
 
 # ================================================================== GEAR EXTRAS

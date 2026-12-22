@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "minecraft:allium"
+  },
+  "model_id": "convergence:farmersdelight_allium",
+  "result": [
+    {
+      "id": "minecraft:magenta_dye",
+      "count": 2
+    }
+  ]
+}

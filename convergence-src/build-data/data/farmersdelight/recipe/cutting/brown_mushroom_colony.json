@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "farmersdelight:brown_mushroom_colony"
+  },
+  "model_id": "convergence:farmersdelight_brown_mushroom_colony",
+  "result": [
+    {
+      "id": "minecraft:brown_mushroom",
+      "count": 5
+    }
+  ]
+}

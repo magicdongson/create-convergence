@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "minecraft:torchflower"
+  },
+  "model_id": "convergence:farmersdelight_torchflower",
+  "result": [
+    {
+      "id": "minecraft:orange_dye",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "minecraft:ender_pearl"
+  },
+  "model_id": "convergence:ends_delight_ender_pearl_grain",
+  "result": [
+    {
+      "id": "ends_delight:ender_pearl_grain",
+      "count": 4
+    }
+  ]
+}

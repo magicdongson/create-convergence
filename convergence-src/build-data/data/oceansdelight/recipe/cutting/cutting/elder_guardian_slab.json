@@ -1,0 +1,18 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "oceansdelight:elder_guardian_slab"
+  },
+  "model_id": "convergence:oceansdelight_elder_guardian_slab",
+  "result": [
+    {
+      "id": "oceansdelight:elder_guardian_slice",
+      "count": 9
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "count": 1
+    }
+  ]
+}

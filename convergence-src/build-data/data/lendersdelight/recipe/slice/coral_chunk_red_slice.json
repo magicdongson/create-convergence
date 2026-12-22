@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "cataclysm:coral_chunk"
+  },
+  "model_id": "convergence:lendersdelight_coral_chunk_red_slice",
+  "result": [
+    {
+      "id": "lendersdelight:coral_chunk_red_slice",
+      "count": 2
+    }
+  ]
+}

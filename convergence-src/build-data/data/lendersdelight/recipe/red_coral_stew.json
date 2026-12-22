@@ -1,0 +1,18 @@
+{
+  "type": "kaleidoscope_cookery:stockpot",
+  "ingredients": [
+    {
+      "item": "cataclysm:coral_chunk"
+    },
+    {
+      "item": "farmersdelight:tomato_sauce"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "lendersdelight:red_coral_stew"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

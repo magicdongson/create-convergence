@@ -1,8 +1,5 @@
 {
-  "type": "farmersdelight:cooking",
-  "experience": 1.0,
-  "cookingtime": 200,
-  "recipe_book_tab": "meals",
+  "type": "kaleidoscope_cookery:stockpot",
   "ingredients": [
     {
       "item": "wan_ancient_beasts:cooked_ancient_meat"
@@ -20,6 +17,9 @@
   "result": {
     "count": 1,
     "id": "flavorbuffs:primal_stew"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
   },
   "neoforge:conditions": [
     {

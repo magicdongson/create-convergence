@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "kaleidoscope_cookery:wild_rice"
+  },
+  "model_id": "convergence:farmersdelight_wild_rice",
+  "result": [
+    {
+      "id": "kaleidoscope_cookery:rice",
+      "count": 1
+    }
+  ]
+}

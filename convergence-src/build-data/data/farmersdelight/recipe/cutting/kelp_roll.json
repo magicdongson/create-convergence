@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "farmersdelight:kelp_roll"
+  },
+  "model_id": "convergence:farmersdelight_kelp_roll",
+  "result": [
+    {
+      "id": "farmersdelight:kelp_roll_slice",
+      "count": 3
+    }
+  ]
+}

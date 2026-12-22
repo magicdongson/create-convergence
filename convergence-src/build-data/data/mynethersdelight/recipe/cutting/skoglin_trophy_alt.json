@@ -1,0 +1,18 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "mynethersdelight:zoglin_trophy"
+  },
+  "model_id": "convergence:mynethersdelight_skoglin_trophy_alt",
+  "result": [
+    {
+      "id": "mynethersdelight:skoglin_trophy",
+      "count": 1
+    },
+    {
+      "id": "minecraft:rotten_flesh",
+      "count": 2
+    }
+  ]
+}

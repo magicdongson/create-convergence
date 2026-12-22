@@ -1,0 +1,18 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "item": "lendersdelight:cindaria_hat"
+    },
+    {
+      "item": "lendersdelight:scylla_snake"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "lendersdelight:scylla_snake_glazed_cindaria_hat"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

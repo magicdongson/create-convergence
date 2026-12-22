@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "ends_delight:roasted_shulker_meat"
+  },
+  "model_id": "convergence:ends_delight_roasted_shulker_meat_slice",
+  "result": [
+    {
+      "id": "ends_delight:roasted_shulker_meat_slice",
+      "count": 2
+    }
+  ]
+}

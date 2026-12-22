@@ -1,0 +1,20 @@
+{
+  "type": "kaleidoscope_cookery:stockpot",
+  "ingredients": [
+    {
+      "tag": "c:crops/rice"
+    },
+    {
+      "item": "ends_delight:dried_endermite_meat"
+    },
+    {
+      "item": "ends_delight:ender_pearl_grain"
+    }
+  ],
+  "result": {
+    "id": "ends_delight:ender_congee"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

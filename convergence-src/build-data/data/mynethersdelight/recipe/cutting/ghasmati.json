@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "mynethersdelight:ghasta"
+  },
+  "model_id": "convergence:mynethersdelight_ghasmati",
+  "result": [
+    {
+      "id": "mynethersdelight:ghasmati",
+      "count": 1
+    }
+  ]
+}

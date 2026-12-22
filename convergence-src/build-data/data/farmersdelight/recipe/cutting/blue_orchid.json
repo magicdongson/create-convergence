@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "minecraft:blue_orchid"
+  },
+  "model_id": "convergence:farmersdelight_blue_orchid",
+  "result": [
+    {
+      "id": "minecraft:light_blue_dye",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "lendersdelight:maledictus_heart"
+  },
+  "model_id": "convergence:lendersdelight_maledictus_heart_slice",
+  "result": [
+    {
+      "id": "lendersdelight:maledictus_heart_slice",
+      "count": 2
+    }
+  ]
+}

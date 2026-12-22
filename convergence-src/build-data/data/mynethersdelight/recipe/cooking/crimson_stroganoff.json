@@ -1,0 +1,27 @@
+{
+  "type": "kaleidoscope_cookery:stockpot",
+  "ingredients": [
+    {
+      "item": "mynethersdelight:minced_strider"
+    },
+    {
+      "item": "minecraft:crimson_fungus"
+    },
+    {
+      "item": "minecraft:crimson_fungus"
+    },
+    {
+      "tag": "c:drinks/milk"
+    },
+    {
+      "tag": "c:foods/pasta"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "mynethersdelight:crimson_stroganoff"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

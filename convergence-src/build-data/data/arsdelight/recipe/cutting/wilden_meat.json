@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "arsdelight:wilden_meat"
+  },
+  "model_id": "convergence:arsdelight_wilden_meat",
+  "result": [
+    {
+      "id": "arsdelight:wilden_meat_slice",
+      "count": 3
+    }
+  ]
+}

@@ -1,8 +1,5 @@
 {
-  "type": "farmersdelight:cooking",
-  "experience": 1.0,
-  "cookingtime": 200,
-  "recipe_book_tab": "meals",
+  "type": "kaleidoscope_cookery:pot",
   "ingredients": [
     {
       "item": "wan_ancient_beasts:raw_ancient_meat"

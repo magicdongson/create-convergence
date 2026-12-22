@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "betterend:umbrella_moss"
+  },
+  "model_id": "convergence:fcbe_umbrella_moss",
+  "result": [
+    {
+      "id": "minecraft:yellow_dye",
+      "count": 2
+    }
+  ]
+}

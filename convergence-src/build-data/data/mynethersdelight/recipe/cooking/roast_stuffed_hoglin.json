@@ -1,0 +1,27 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "tag": "mynethersdelight:hot_spice"
+    },
+    {
+      "item": "mynethersdelight:raw_stuffed_hoglin"
+    },
+    {
+      "item": "minecraft:crimson_fungus"
+    },
+    {
+      "item": "farmersdelight:nether_salad"
+    },
+    {
+      "item": "farmersdelight:nether_salad"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "mynethersdelight:roast_stuffed_hoglin"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

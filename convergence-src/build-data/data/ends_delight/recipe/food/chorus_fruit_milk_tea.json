@@ -1,0 +1,25 @@
+{
+  "type": "kaleidoscope_cookery:stockpot",
+  "ingredients": [
+    {
+      "tag": "c:drinks/milk"
+    },
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "item": "minecraft:chorus_fruit"
+        },
+        {
+          "item": "ends_delight:chorus_fruit_grain"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "ends_delight:chorus_fruit_milk_tea"
+  },
+  "carrier": {
+    "item": "minecraft:glass_bottle"
+  }
+}

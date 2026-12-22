@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "betterend:charnia_green"
+  },
+  "model_id": "convergence:fcbe_charnia_green",
+  "result": [
+    {
+      "id": "minecraft:green_dye",
+      "count": 2
+    }
+  ]
+}

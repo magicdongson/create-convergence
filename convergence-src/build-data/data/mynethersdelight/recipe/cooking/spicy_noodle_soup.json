@@ -1,0 +1,24 @@
+{
+  "type": "kaleidoscope_cookery:stockpot",
+  "ingredients": [
+    {
+      "tag": "c:foods/rice_pasta"
+    },
+    {
+      "tag": "c:foods/cooked_egg"
+    },
+    {
+      "tag": "mynethersdelight:hot_spice"
+    },
+    {
+      "tag": "c:foods/raw_hoglin"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "mynethersdelight:spicy_noodle_soup"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

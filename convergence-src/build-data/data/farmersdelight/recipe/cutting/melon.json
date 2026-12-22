@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "minecraft:melon"
+  },
+  "model_id": "convergence:farmersdelight_melon",
+  "result": [
+    {
+      "id": "minecraft:melon_slice",
+      "count": 9
+    }
+  ]
+}

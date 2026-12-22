@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "mynethersdelight:hoglin_loin"
+  },
+  "model_id": "convergence:mynethersdelight_hoglin_sausage",
+  "result": [
+    {
+      "id": "mynethersdelight:hoglin_sausage",
+      "count": 2
+    }
+  ]
+}

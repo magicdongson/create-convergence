@@ -4,7 +4,7 @@
 	filename: "kitchen"
 	group: "72D36FC47BA7FB60"
 	icon: {
-		id: "farmersdelight:cooking_pot"
+		id: "kaleidoscope_cookery:stockpot"
 	}
 	id: "6B8D8A55F3E4D9DB"
 	images: [
@@ -36,7 +36,7 @@
 					id: "28A6412EAF79C2B1"
 					item: {
 						count: 1
-						id: "farmersdelight:cutting_board"
+						id: "kaleidoscope_cookery:chopping_board"
 					}
 					type: "item"
 				}
@@ -59,7 +59,7 @@
 					id: "23C58B30953D778B"
 					item: {
 						count: 1
-						id: "farmersdelight:iron_knife"
+						id: "kaleidoscope_cookery:iron_kitchen_knife"
 					}
 					type: "item"
 				}
@@ -82,7 +82,7 @@
 					id: "35529DB51750F31C"
 					item: {
 						count: 1
-						id: "farmersdelight:stove"
+						id: "kaleidoscope_cookery:stove"
 					}
 					type: "item"
 				}
@@ -105,7 +105,7 @@
 					id: "13EEBAFFB5DB4F42"
 					item: {
 						count: 1
-						id: "farmersdelight:skillet"
+						id: "kaleidoscope_cookery:pot"
 					}
 					type: "item"
 				}
@@ -129,7 +129,7 @@
 					id: "51C0EA91E58E4440"
 					item: {
 						count: 1
-						id: "farmersdelight:cooking_pot"
+						id: "kaleidoscope_cookery:stockpot"
 					}
 					type: "item"
 				}
@@ -152,7 +152,7 @@
 					id: "7CD8A54C821CD163"
 					item: {
 						count: 1
-						id: "farmersdelight:rice"
+						id: "kaleidoscope_cookery:rice_panicle"
 					}
 					type: "item"
 				}
@@ -175,7 +175,7 @@
 					id: "7B909D23C688A96F"
 					item: {
 						count: 1
-						id: "farmersdelight:tomato"
+						id: "kaleidoscope_cookery:tomato"
 					}
 					type: "item"
 				}
@@ -486,7 +486,7 @@
 					id: "77A91BBC4B6F352D"
 					item: {
 						count: 1
-						id: "mynethersdelight:nether_bricks_stove"
+						id: "mynethersdelight:hoglin_loin"
 					}
 					type: "item"
 				}

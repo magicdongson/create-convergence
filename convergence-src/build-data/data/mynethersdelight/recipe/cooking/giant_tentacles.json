@@ -1,0 +1,21 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "tag": "c:foods/giant_tentacles"
+    },
+    {
+      "tag": "c:foods/giant_tentacles"
+    },
+    {
+      "tag": "c:foods/dough"
+    },
+    {
+      "item": "farmersdelight:onion"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "mynethersdelight:giant_takoyaki"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "farmersdelight:wild_tomatoes"
+  },
+  "model_id": "convergence:farmersdelight_wild_tomatoes",
+  "result": [
+    {
+      "id": "kaleidoscope_cookery:tomato_seed",
+      "count": 1
+    }
+  ]
+}

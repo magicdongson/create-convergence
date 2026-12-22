@@ -1,0 +1,23 @@
+{
+  "type": "kaleidoscope_cookery:stockpot",
+  "ingredients": [
+    {
+      "item": "ends_delight:enderman_gristle"
+    },
+    {
+      "item": "ends_delight:enderman_gristle"
+    },
+    {
+      "item": "ends_delight:dried_chorus_flower"
+    },
+    {
+      "item": "ends_delight:chorus_succulent"
+    }
+  ],
+  "result": {
+    "id": "ends_delight:enderman_gristle_stew"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

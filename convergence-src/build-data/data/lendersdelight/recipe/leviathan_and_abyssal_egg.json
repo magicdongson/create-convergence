@@ -1,0 +1,21 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "item": "lendersdelight:cooked_leviathan"
+    },
+    {
+      "item": "lendersdelight:fried_abyssal_egg"
+    },
+    {
+      "item": "lendersdelight:fried_abyssal_egg"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "lendersdelight:leviathan_and_abyssal_egg"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

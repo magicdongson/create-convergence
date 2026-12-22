@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "minecraft:white_tulip"
+  },
+  "model_id": "convergence:farmersdelight_white_tulip",
+  "result": [
+    {
+      "id": "minecraft:light_gray_dye",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "oceansdelight:tentacles"
+  },
+  "model_id": "convergence:oceansdelight_tentacles",
+  "result": [
+    {
+      "id": "oceansdelight:cut_tentacles",
+      "count": 3
+    }
+  ]
+}

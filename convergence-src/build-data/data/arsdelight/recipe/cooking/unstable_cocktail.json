@@ -1,0 +1,30 @@
+{
+  "type": "kaleidoscope_cookery:stockpot",
+  "ingredients": [
+    {
+      "item": "ars_nouveau:bombegranate_pod"
+    },
+    {
+      "item": "ars_nouveau:bombegranate_pod"
+    },
+    {
+      "item": "arsdelight:blazing_bark"
+    },
+    {
+      "item": "minecraft:gunpowder"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "ars_nouveau:fire_essence"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "arsdelight:unstable_cocktail"
+  },
+  "carrier": {
+    "item": "minecraft:glass_bottle"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "tag": "c:foods/ham"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ],
+  "keep_held_item": true,
+  "results": [
+    {
+      "count": 2,
+      "id": "minecraft:porkchop"
+    },
+    {
+      "count": 1,
+      "id": "minecraft:bone"
+    }
+  ]
+}

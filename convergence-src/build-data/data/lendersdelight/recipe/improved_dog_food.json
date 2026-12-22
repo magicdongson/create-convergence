@@ -1,0 +1,18 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "item": "lendersdelight:cooked_koboleton_meat"
+    },
+    {
+      "item": "cataclysm:koboleton_bone"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "lendersdelight:improved_dog_food"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

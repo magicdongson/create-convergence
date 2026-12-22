@@ -1756,36 +1756,36 @@
 		}
 		{
 			hide_dependency_lines: true
-			id: "3B9DB7BAF347C140"
-			linked_quest: "6F845C1FF8A2C655"
+			id: "482982C865981EA4"
+			linked_quest: "5FE2341A326DFCD2"
 			x: 9.200000000000001d
 			y: 83.25d
 		}
 		{
 			hide_dependency_lines: true
-			id: "63BEFD6CF2F9FFD2"
-			linked_quest: "5FE2341A326DFCD2"
+			id: "5957A6B4660637A6"
+			linked_quest: "7900B4EB952115A6"
 			x: 11.0d
 			y: 83.25d
 		}
 		{
 			hide_dependency_lines: true
-			id: "2081B04A27F1A24B"
-			linked_quest: "7900B4EB952115A6"
+			id: "5FE51DD3D67B946B"
+			linked_quest: "34CE4A16A0D9BF99"
 			x: 12.8d
 			y: 83.25d
 		}
 		{
 			hide_dependency_lines: true
-			id: "32CE17523D2649B2"
-			linked_quest: "6F388D59867B7F79"
+			id: "40975C5F6E261F12"
+			linked_quest: "38127734A6378091"
 			x: 14.600000000000001d
 			y: 83.25d
 		}
 		{
 			hide_dependency_lines: true
-			id: "7B3FB7738BBB13B6"
-			linked_quest: "34CE4A16A0D9BF99"
+			id: "5FD5B7495A446F96"
+			linked_quest: "60B1D8393E2EB1EF"
 			x: 16.4d
 			y: 83.25d
 		}
@@ -2365,7 +2365,7 @@
 		}
 		{
 			icon: {
-				id: "farmersdelight:cooking_pot"
+				id: "kaleidoscope_cookery:stockpot"
 			}
 			id: "3C57D3FE36A4479B"
 			optional: true

@@ -166,9 +166,9 @@
 "ars_nouveau arsdelight": [
 60,
 [
-"arsdelight:honey_glazed_chimera",
-"arsdelight:enchanters_knife",
-"arsdelight:wilden_horn_powder"
+"arsdelight:activated_bastion_jam",
+"arsdelight:activated_mendosteen_jam",
+"arsdelight:arch_sauce"
 ]
 ],
 "ars_nouveau brassterminal": [
@@ -178,7 +178,7 @@
 ]
 ],
 "ars_nouveau create": [
-17,
+27,
 [
 "ars_nouveau:arcane_core",
 "ars_nouveau:enchanting_apparatus",
@@ -193,11 +193,11 @@
 ]
 ],
 "ars_nouveau farmersdelight": [
-45,
+8,
 [
-"arsdelight:honey_glazed_chimera",
-"arsdelight:enchanters_knife",
-"arsdelight:bastion_pie"
+"arsdelight:bastion_pork",
+"arsdelight:frostaya_mutton",
+"arsdelight:mendosteen_chicken"
 ]
 ],
 "ars_nouveau immersiveengineering": [
@@ -219,6 +219,14 @@
 "ars_nouveau:amulet_of_mana_regen",
 "irons_spellbooks:arcane_essence",
 "ars_nouveau:source_gem"
+]
+],
+"ars_nouveau kaleidoscope_cookery": [
+30,
+[
+"arsdelight:activated_bastion_jam",
+"arsdelight:activated_mendosteen_jam",
+"arsdelight:arch_sauce"
 ]
 ],
 "ars_nouveau occultism": [
@@ -243,18 +251,27 @@
 ]
 ],
 "arsdelight create": [
-2,
+12,
 [
 "arsdelight:wilden_horn_powder",
-"arsdelight:wilden_spike_powder"
+"arsdelight:wilden_spike_powder",
+"ars_nouveau:stripped_blue_archwood_log"
 ]
 ],
 "arsdelight farmersdelight": [
-56,
+11,
 [
-"arsdelight:honey_glazed_chimera",
-"arsdelight:enchanters_knife",
-"arsdelight:bastion_pie"
+"arsdelight:bastion_pork",
+"arsdelight:frostaya_mutton",
+"arsdelight:mendosteen_chicken"
+]
+],
+"arsdelight kaleidoscope_cookery": [
+39,
+[
+"arsdelight:activated_bastion_jam",
+"arsdelight:activated_mendosteen_jam",
+"arsdelight:arch_sauce"
 ]
 ],
 "backpacked create": [
@@ -291,7 +308,7 @@
 ]
 ],
 "betterend create": [
-9,
+30,
 [
 "cataclysm:void_eye",
 "betterend:raw_amber",
@@ -307,11 +324,11 @@
 ]
 ],
 "betterend farmersdelight": [
-76,
+20,
 [
-"minecraft:blue_dye",
-"minecraft:magenta_dye",
-"minecraft:cyan_dye"
+"betterend:dragon_tree_stripped_bark",
+"betterend:dragon_tree_stripped_log",
+"betterend:end_lotus_stripped_bark"
 ]
 ],
 "betterend immersiveengineering": [
@@ -320,6 +337,14 @@
 "betterend:raw_amber",
 "betterend:ender_shard",
 "betterend:thallasium_raw"
+]
+],
+"betterend kaleidoscope_cookery": [
+15,
+[
+"minecraft:blue_dye",
+"minecraft:magenta_dye",
+"minecraft:cyan_dye"
 ]
 ],
 "betterend occultism": [
@@ -350,7 +375,7 @@
 ]
 ],
 "betternether create": [
-3,
+17,
 [
 "cataclysm:flame_eye",
 "betternether:cincinnasite",
@@ -364,11 +389,11 @@
 ]
 ],
 "betternether farmersdelight": [
-51,
+14,
 [
 "betternether:anchor_tree_stripped_bark",
-"betternether:anchor_tree_planks",
-"betternether:anchor_tree_planks"
+"betternether:anchor_tree_stripped_log",
+"betternether:mushroom_fir_stripped_bark"
 ]
 ],
 "betternether immersiveengineering": [
@@ -385,11 +410,11 @@
 ]
 ],
 "betternether kaleidoscope_cookery": [
-6,
+7,
 [
+"minecraft:gray_dye",
 "kaleidoscope_nether:black_apple_salad",
-"kaleidoscope_nether:ruby_steak",
-"kaleidoscope_nether:nether_reed_stew"
+"kaleidoscope_nether:ruby_steak"
 ]
 ],
 "betternether kaleidoscope_nether": [
@@ -430,7 +455,7 @@
 ]
 ],
 "cataclysm create": [
-46,
+47,
 [
 "cataclysm:abyss_eye",
 "cataclysm:ancient_spear",
@@ -460,10 +485,10 @@
 ]
 ],
 "cataclysm farmersdelight": [
-13,
+4,
 [
-"lendersdelight:coral_and_void",
-"lendersdelight:crystallized_coral_potato",
+"lendersdelight:pasta_with_witherite",
+"lendersdelight:red_coral_stew",
 "lendersdelight:coral_chunk_sandwich"
 ]
 ],
@@ -482,10 +507,11 @@
 ]
 ],
 "cataclysm kaleidoscope_cookery": [
-2,
+13,
 [
-"kaleidoscope_nether:giant_beast_croissant",
-"kaleidoscope_nether:magma_sweet_and_sour_pork"
+"lendersdelight:coral_and_void",
+"lendersdelight:crystallized_coral_potato",
+"lendersdelight:glazed_remnant_skull"
 ]
 ],
 "cataclysm kaleidoscope_nether": [
@@ -500,7 +526,7 @@
 [
 "lendersdelight:coral_and_void",
 "lendersdelight:crystallized_coral_potato",
-"lendersdelight:honey_glazed_horn"
+"lendersdelight:glazed_remnant_skull"
 ]
 ],
 "cataclysm subterrous": [
@@ -611,10 +637,11 @@
 ]
 ],
 "create ends_delight": [
-2,
+3,
 [
-"ends_delight:chorus_flower_pie",
-"ends_delight:ender_noodle"
+"ends_delight:half_dragon_egg_shell",
+"ends_delight:ender_noodle",
+"ends_delight:chorus_flower_pie"
 ]
 ],
 "create farmers_spell": [
@@ -626,11 +653,11 @@
 ]
 ],
 "create farmersdelight": [
-24,
+81,
 [
-"farmersdelight:melon_juice",
-"farmersdelight:milk_bottle",
-"farmersdelight:rotten_tomato"
+"betterend:dragon_tree_stripped_bark",
+"betterend:dragon_tree_stripped_log",
+"betterend:end_lotus_stripped_bark"
 ]
 ],
 "create framedblocks": [
@@ -674,18 +701,18 @@
 ]
 ],
 "create kaleidoscope_cookery": [
-22,
+33,
 [
-"kaleidoscope_chinesefood:yellow_croaker_tofu_soup",
-"kaleidoscope_chinesefood:yellow_croaker_tofu_soup",
-"kaleidoscope_chinesefood:yellow_croaker_tofu_soup"
+"ends_delight:ender_noodle",
+"farmersdelight:dumplings",
+"farmersdelight:straw"
 ]
 ],
 "create kaleidoscope_nether": [
-3,
+7,
 [
-"kaleidoscope_nether:roujiamo",
-"kaleidoscope_nether:roujiamo",
+"kaleidoscope_nether:ham_yogurt",
+"kaleidoscope_nether:mapo_tofu",
 "kaleidoscope_nether:roujiamo"
 ]
 ],
@@ -706,10 +733,11 @@
 ]
 ],
 "create mynethersdelight": [
-2,
+5,
 [
+"farmersdelight:straw",
 "mynethersdelight:giant_takoyaki",
-"mynethersdelight:ghast_sourdough"
+"mynethersdelight:hoglin_trophy"
 ]
 ],
 "create naturalist": [
@@ -751,11 +779,11 @@
 ]
 ],
 "create oreganized": [
-26,
+51,
 [
-"create:crushed_raw_lead",
-"create:crushed_raw_lead",
-"immersiveengineering:nugget_lead"
+"oreganized:chiseled_silver",
+"oreganized:cut_silver",
+"oreganized:cut_silver_slab"
 ]
 ],
 "create protection_pixel": [
@@ -843,17 +871,17 @@
 "legendarysurvivaloverhaul:cold_string"
 ]
 ],
-"create_enchantment_industry farmersdelight": [
-1,
-[
-"create_enchantment_industry:experience_cake_slice"
-]
-],
 "create_enchantment_industry irons_spellbooks": [
 2,
 [
 "create_enchantment_industry:printer",
 "create_enchantment_industry:blaze_forger"
+]
+],
+"create_enchantment_industry kaleidoscope_cookery": [
+1,
+[
+"create_enchantment_industry:experience_cake_slice"
 ]
 ],
 "create_integrated_farming farmersdelight": [
@@ -898,12 +926,6 @@
 "create_wt:molten_steel"
 ]
 ],
-"createaddition farmersdelight": [
-1,
-[
-"oreganized:electrum_knife"
-]
-],
 "createaddition immersiveengineering": [
 50,
 [
@@ -923,6 +945,12 @@
 1,
 [
 "createaddition:tesla_coil"
+]
+],
+"createaddition kaleidoscope_cookery": [
+1,
+[
+"oreganized:electrum_knife"
 ]
 ],
 "createaddition naturalist": [
@@ -1003,31 +1031,47 @@
 ]
 ],
 "ends_delight farmersdelight": [
-29,
+8,
 [
-"ends_delight:half_dragon_egg_shell",
+"ends_delight:ender_bamboo_rice",
+"ends_delight:steamed_dragon_egg_block",
+"ends_delight:stir_fried_shulker_meat"
+]
+],
+"ends_delight kaleidoscope_cookery": [
+23,
+[
 "ends_delight:ender_pearl_grain",
-"ends_delight:assorted_salad"
+"ends_delight:bubble_tea",
+"ends_delight:chorus_flower_tea"
 ]
 ],
 "farmers_spell farmersdelight": [
-23,
+14,
 [
+"farmers_spell:salmon_burger",
 "farmers_spell:blood_tofu",
-"farmers_spell:cleric_heart",
-"farmers_spell:dragonskin_aspic"
+"farmers_spell:cleric_heart"
 ]
 ],
 "farmers_spell irons_spellbooks": [
-47,
+46,
 [
-"farmers_spell:amethyst_tequila",
-"farmers_spell:catacombs_wine",
-"farmers_spell:amethyst_tequila"
+"farmers_spell:alchemist_pot",
+"farmers_spell:hogskin_slice",
+"irons_spellbooks:mithril_scrap"
+]
+],
+"farmers_spell kaleidoscope_cookery": [
+10,
+[
+"farmers_spell:glutton_hotchpotch",
+"farmers_spell:alchemist_pot",
+"farmers_spell:goodberry_pie_slice"
 ]
 ],
 "farmersdelight flavorbuffs": [
-13,
+9,
 [
 "flavorbuffs:clam_chowder",
 "flavorbuffs:cloudgrazer_stew",
@@ -1035,15 +1079,15 @@
 ]
 ],
 "farmersdelight immersiveengineering": [
-11,
+8,
 [
-"farmersdelight:rice",
-"minecraft:beetroot_seeds",
-"farmersdelight:cabbage_seeds"
+"farmersdelight:straw",
+"kaleidoscope_cookery:lettuce_seed",
+"kaleidoscope_cookery:tomato_seed"
 ]
 ],
 "farmersdelight irons_spellbooks": [
-13,
+8,
 [
 "farmers_spell:blood_tofu",
 "farmers_spell:cleric_heart",
@@ -1051,15 +1095,16 @@
 ]
 ],
 "farmersdelight kaleidoscope_cookery": [
-1,
+78,
 [
-"kaleidoscope_nether:ham_slice"
+"arsdelight:bastion_pork",
+"arsdelight:frostaya_mutton",
+"arsdelight:mendosteen_chicken"
 ]
 ],
 "farmersdelight kaleidoscope_nether": [
-2,
+1,
 [
-"kaleidoscope_nether:ham_slice",
 "farmersdelight:honey_glazed_ham_block"
 ]
 ],
@@ -1070,43 +1115,35 @@
 ]
 ],
 "farmersdelight lendersdelight": [
-29,
+6,
 [
-"lendersdelight:coral_and_void",
-"lendersdelight:crystallized_coral_potato",
-"lendersdelight:amethyst_crab_meat_stick"
+"lendersdelight:maledictus_heart_stew",
+"lendersdelight:pasta_with_witherite",
+"lendersdelight:red_coral_stew"
 ]
 ],
 "farmersdelight mynethersdelight": [
-43,
+8,
 [
 "farmersdelight:straw",
-"mynethersdelight:boiled_egg",
-"mynethersdelight:burnt_roll"
+"mynethersdelight:egg_soup",
+"mynethersdelight:giant_takoyaki"
 ]
 ],
 "farmersdelight naturalist": [
-5,
+4,
 [
 "flavorbuffs:clam_chowder",
-"flavorbuffs:hunters_stew",
-"flavorbuffs:mammoth_pot_roast"
+"flavorbuffs:mammoth_pot_roast",
+"flavorbuffs:bushmeat_wrap"
 ]
 ],
 "farmersdelight oceansdelight": [
-11,
+4,
 [
-"oceansdelight:cabbage_wrapped_elder_guardian",
-"oceansdelight:braised_sea_pickle",
-"oceansdelight:guardian_soup"
-]
-],
-"farmersdelight oreganized": [
-28,
-[
-"oreganized:electrum_knife",
-"oreganized:chiseled_silver",
-"oreganized:cut_silver"
+"oceansdelight:guardian_soup",
+"oceansdelight:kelp_encrusted_cod",
+"oceansdelight:cabbage_wrapped_elder_guardian"
 ]
 ],
 "farmersdelight sliceanddice": [
@@ -1122,11 +1159,18 @@
 ]
 ],
 "farmersdelight wan_ancient_beasts": [
-4,
+2,
 [
 "flavorbuffs:dino_roast",
-"flavorbuffs:primal_stew",
 "flavorbuffs:primal_skewer"
+]
+],
+"flavorbuffs kaleidoscope_cookery": [
+9,
+[
+"flavorbuffs:clam_chowder",
+"flavorbuffs:cloudgrazer_stew",
+"flavorbuffs:dino_roast"
 ]
 ],
 "flavorbuffs naturalist": [
@@ -1166,6 +1210,14 @@
 "immersiveengineering:railgun",
 "occultism:soul_gem",
 "irons_spellbooks:silver_ring"
+]
+],
+"immersiveengineering kaleidoscope_cookery": [
+4,
+[
+"farmersdelight:straw",
+"kaleidoscope_cookery:lettuce_seed",
+"kaleidoscope_cookery:rice"
 ]
 ],
 "immersiveengineering naturalist": [
@@ -1263,6 +1315,14 @@
 "undead_revamp2:sleepingsmokebomb"
 ]
 ],
+"irons_spellbooks kaleidoscope_cookery": [
+5,
+[
+"farmers_spell:alchemist_pot",
+"farmers_spell:hogskin_slice",
+"irons_spellbooks:mithril_scrap"
+]
+],
 "irons_spellbooks occultism": [
 2,
 [
@@ -1292,27 +1352,71 @@
 ]
 ],
 "kaleidoscope_cookery kaleidoscope_nether": [
-95,
+91,
 [
-"kaleidoscope_nether:braised_pork_rice",
-"kaleidoscope_nether:black_apple_salad",
-"kaleidoscope_nether:ruby_steak"
+"minecraft:bone",
+"kaleidoscope_nether:ham_slice",
+"kaleidoscope_nether:braised_lion_head"
+]
+],
+"kaleidoscope_cookery lendersdelight": [
+26,
+[
+"lendersdelight:amethyst_crab_meat_stick",
+"lendersdelight:berserker_stick",
+"lendersdelight:coral_and_void"
 ]
 ],
 "kaleidoscope_cookery mynethersdelight": [
-4,
+35,
 [
-"kaleidoscope_nether:strider_rock_shell",
-"kaleidoscope_cookery:oil",
-"kaleidoscope_cookery:oil"
+"mynethersdelight:boiled_egg",
+"mynethersdelight:burnt_roll",
+"mynethersdelight:chilidog"
+]
+],
+"kaleidoscope_cookery naturalist": [
+3,
+[
+"flavorbuffs:clam_chowder",
+"flavorbuffs:hunters_stew",
+"flavorbuffs:mammoth_pot_roast"
+]
+],
+"kaleidoscope_cookery oceansdelight": [
+9,
+[
+"oceansdelight:braised_sea_pickle",
+"oceansdelight:guardian_soup",
+"oceansdelight:honey_fried_kelp"
+]
+],
+"kaleidoscope_cookery oreganized": [
+3,
+[
+"minecraft:white_dye",
+"minecraft:purple_dye",
+"oreganized:electrum_knife"
+]
+],
+"kaleidoscope_cookery upfall": [
+1,
+[
+"flavorbuffs:cloudgrazer_stew"
+]
+],
+"kaleidoscope_cookery wan_ancient_beasts": [
+3,
+[
+"flavorbuffs:dino_roast",
+"flavorbuffs:primal_stew",
+"flavorbuffs:toxlacanth_roll"
 ]
 ],
 "kaleidoscope_nether mynethersdelight": [
-4,
+1,
 [
-"mynethersdelight:hoglin_trophy",
-"mynethersdelight:raw_stuffed_hoglin",
-"mynethersdelight:hoglin_trophy"
+"kaleidoscope_nether:strider_rock_shell"
 ]
 ],
 "legendarysurvivaloverhaul naturalist": [

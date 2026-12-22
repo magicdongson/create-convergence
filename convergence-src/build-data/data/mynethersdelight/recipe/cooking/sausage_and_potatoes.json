@@ -1,0 +1,21 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "tag": "c:crops/potato"
+    },
+    {
+      "item": "mynethersdelight:hoglin_sausage"
+    },
+    {
+      "item": "mynethersdelight:hoglin_sausage"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "mynethersdelight:sausage_and_potatoes"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

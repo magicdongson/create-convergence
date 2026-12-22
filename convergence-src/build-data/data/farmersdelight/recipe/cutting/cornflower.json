@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "minecraft:cornflower"
+  },
+  "model_id": "convergence:farmersdelight_cornflower",
+  "result": [
+    {
+      "id": "minecraft:blue_dye",
+      "count": 2
+    }
+  ]
+}

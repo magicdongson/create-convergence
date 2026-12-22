@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "minecraft:poppy"
+  },
+  "model_id": "convergence:farmersdelight_poppy",
+  "result": [
+    {
+      "id": "minecraft:red_dye",
+      "count": 2
+    }
+  ]
+}

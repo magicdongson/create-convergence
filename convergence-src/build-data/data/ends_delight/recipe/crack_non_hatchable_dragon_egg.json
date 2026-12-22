@@ -1,0 +1,22 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "ends_delight:non_hatchable_dragon_egg"
+    },
+    {
+      "item": "minecraft:nether_star"
+    }
+  ],
+  "keep_held_item": true,
+  "results": [
+    {
+      "id": "ends_delight:liquid_dragon_egg",
+      "count": 1
+    },
+    {
+      "id": "ends_delight:half_dragon_egg_shell",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "kaleidoscope_cookery:stockpot",
+  "ingredients": [
+    {
+      "item": "minecraft:ghast_tear"
+    },
+    {
+      "item": "ends_delight:dried_chorus_flower"
+    }
+  ],
+  "result": {
+    "id": "ends_delight:chorus_flower_tea"
+  },
+  "carrier": {
+    "item": "minecraft:glass_bottle"
+  }
+}

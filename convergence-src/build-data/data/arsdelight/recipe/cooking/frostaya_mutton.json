@@ -1,0 +1,27 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "item": "ars_nouveau:frostaya_pod"
+    },
+    {
+      "item": "arsdelight:neutralized_frostaya_jam"
+    },
+    {
+      "tag": "c:foods/raw_mutton"
+    },
+    {
+      "tag": "c:foods/onion"
+    },
+    {
+      "item": "arsdelight:wilden_sauce"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "arsdelight:frostaya_mutton"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

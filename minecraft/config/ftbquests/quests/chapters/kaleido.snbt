@@ -13,7 +13,7 @@
 			image: "convergence:textures/quests/bn_kaleido.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: 2.0d
+			x: 5.0d
 			y: -6.327d
 		}
 	]
@@ -490,6 +490,414 @@
 			]
 			x: 8.0d
 			y: 2.0d
+		}
+		{
+			dependencies: ["1A336774FCE2896A", "40B8ECEFB9323869"]
+			id: "38127734A6378091"
+			rewards: [
+				{
+					id: "5C040A7D459712CF"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "1B17FD675CE1F348"
+					item: {
+						count: 1
+						id: "kaleidoscope_nether:nether_stove"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["38127734A6378091"]
+			id: "109386CB8C44739E"
+			rewards: [
+				{
+					id: "5ED46A4EEE5F6597"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "37C7B78173834F27"
+					item: {
+						count: 1
+						id: "kaleidoscope_nether:hoglin_tusk"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["38127734A6378091"]
+			id: "317D47BFB625309B"
+			rewards: [
+				{
+					id: "2D366EFBDCA830F4"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "74301ACEC2905567"
+					item: {
+						count: 1
+						id: "kaleidoscope_nether:soul_pepper"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["38127734A6378091"]
+			id: "64E23784BF5E4FBF"
+			rewards: [
+				{
+					id: "6530B5D4EA8381C4"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "2870EAF09ED0FF5B"
+					item: {
+						count: 1
+						id: "kaleidoscope_nether:crimson_fruit"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["64E23784BF5E4FBF"]
+			id: "4717C650E6406167"
+			optional: true
+			rewards: [
+				{
+					id: "0F8FB184F278AD8D"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "46A1236C3345D8F3"
+					item: {
+						count: 1
+						id: "kaleidoscope_nether:nether_caterpillar"
+					}
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["317D47BFB625309B"]
+			id: "3D09BA94922E4982"
+			rewards: [
+				{
+					id: "1C2974EE75AC6899"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "0595AC03B31FB2C3"
+					item: {
+						count: 1
+						id: "kaleidoscope_nether:soul_return_rice"
+					}
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["109386CB8C44739E"]
+			id: "33074FEF47D9BFF2"
+			optional: true
+			rewards: [
+				{
+					id: "6668500C30077A37"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "02A0FB31D4198845"
+					item: {
+						count: 1
+						id: "kaleidoscope_nether:star_stew"
+					}
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["38127734A6378091"]
+			id: "65D2EF62420E4F41"
+			optional: true
+			rewards: [
+				{
+					id: "14E3C88F94188155"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "5C14AF6BD51970FA"
+					item: {
+						count: 1
+						id: "kaleidoscope_nether:seed_bag"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["38127734A6378091"]
+			id: "54CBDE7D6F19B991"
+			optional: true
+			rewards: [
+				{
+					id: "10DB8628EA6149AD"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "632E185B1A4B5403"
+					item: {
+						count: 1
+						id: "kaleidoscope_nether:ghast_pendant"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4E27912BC8B09B14"]
+			icon: {
+				id: "kaleidoscope_chinesefood:sichuan_boiled_fish"
+			}
+			id: "60B1D8393E2EB1EF"
+			rewards: [
+				{
+					id: "276F5F200F9CF71F"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "2241C08B51B1C13A"
+					type: "checkmark"
+				}
+			]
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["60B1D8393E2EB1EF"]
+			id: "7BBCC803E44004AE"
+			rewards: [
+				{
+					id: "7E0946ACED768B2F"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "3229FA4444F6DBAE"
+					item: {
+						count: 1
+						id: "kaleidoscope_chinesefood:salt"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7BBCC803E44004AE"]
+			id: "750ABEE1E3D2C8D7"
+			rewards: [
+				{
+					id: "672131F9954C775A"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "391B2BEDC46B665E"
+					item: {
+						count: 1
+						id: "kaleidoscope_chinesefood:pickle_jar"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["750ABEE1E3D2C8D7"]
+			id: "7CB36DE0AEC638BE"
+			optional: true
+			rewards: [
+				{
+					id: "2EC30D06894C22B9"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "1F019E3BF34A0411"
+					item: {
+						count: 1
+						id: "kaleidoscope_chinesefood:century_egg"
+					}
+					type: "item"
+				}
+			]
+			x: -2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["60B1D8393E2EB1EF"]
+			id: "5C0A4A1CD9526683"
+			rewards: [
+				{
+					id: "3E6062F6CA0F1ED4"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "41A0139CAD6EF16C"
+					item: {
+						count: 1
+						id: "kaleidoscope_chinesefood:eggplant"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["60B1D8393E2EB1EF"]
+			id: "6BA3E9422470A146"
+			rewards: [
+				{
+					id: "36D5F89383B98AF9"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "742806CAFBCE025A"
+					item: {
+						count: 1
+						id: "kaleidoscope_chinesefood:yellow_croaker"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["60B1D8393E2EB1EF"]
+			id: "548C1E1C2EA107C6"
+			optional: true
+			rewards: [
+				{
+					id: "49B6344FA31FFAA4"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "21A6D88C6EDD5356"
+					item: {
+						count: 1
+						id: "kaleidoscope_chinesefood:freezer"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 8.0d
+		}
+		{
+			dependencies: ["6BA3E9422470A146"]
+			id: "35EC1E00ED4FF8D0"
+			optional: true
+			rewards: [
+				{
+					id: "09200A3D8DDA3380"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "76367EAA1AAC339D"
+					item: {
+						count: 1
+						id: "kaleidoscope_chinesefood:hk_milk_tea"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
 		}
 	]
 }

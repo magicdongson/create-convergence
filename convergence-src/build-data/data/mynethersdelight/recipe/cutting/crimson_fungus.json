@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "mynethersdelight:crimson_fungus_colony"
+  },
+  "model_id": "convergence:mynethersdelight_crimson_fungus",
+  "result": [
+    {
+      "id": "minecraft:crimson_fungus",
+      "count": 5
+    }
+  ]
+}

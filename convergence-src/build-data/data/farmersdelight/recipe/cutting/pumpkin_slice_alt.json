@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "minecraft:carved_pumpkin"
+  },
+  "model_id": "convergence:farmersdelight_pumpkin_slice_alt",
+  "result": [
+    {
+      "id": "farmersdelight:pumpkin_slice",
+      "count": 1
+    }
+  ]
+}

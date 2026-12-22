@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "mynethersdelight:magma_cake_block"
+  },
+  "model_id": "convergence:mynethersdelight_magma_cake",
+  "result": [
+    {
+      "id": "mynethersdelight:magma_cake_slice",
+      "count": 7
+    }
+  ]
+}

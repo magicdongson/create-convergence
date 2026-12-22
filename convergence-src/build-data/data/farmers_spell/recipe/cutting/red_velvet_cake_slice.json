@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "farmers_spell:red_velvet_cake"
+  },
+  "model_id": "convergence:farmers_spell_red_velvet_cake_slice",
+  "result": [
+    {
+      "id": "farmers_spell:red_velvet_cake_slice",
+      "count": 7
+    }
+  ]
+}

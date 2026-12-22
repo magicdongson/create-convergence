@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "farmersdelight:wild_cabbages"
+  },
+  "model_id": "convergence:farmersdelight_wild_cabbages",
+  "result": [
+    {
+      "id": "kaleidoscope_cookery:lettuce_seed",
+      "count": 1
+    }
+  ]
+}

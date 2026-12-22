@@ -1,0 +1,10 @@
+{
+  "type": "kaleidoscope_cookery:millstone",
+  "ingredient": {
+    "tag": "c:hides/hoglin"
+  },
+  "result": {
+    "count": 5,
+    "id": "minecraft:leather"
+  }
+}

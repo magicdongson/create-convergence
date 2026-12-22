@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "betternether:egg_plant",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_chinesefood:eggplant",
+      "required": false
+    }
+  ]
+}

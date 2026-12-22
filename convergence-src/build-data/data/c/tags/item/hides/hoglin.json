@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "kaleidoscope_nether:hoglin_hide",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:hoglin_hide",
+      "required": false
+    }
+  ]
+}

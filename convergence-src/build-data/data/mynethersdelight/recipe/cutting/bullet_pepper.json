@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "mynethersdelight:bullet_pepper"
+  },
+  "model_id": "convergence:mynethersdelight_bullet_pepper",
+  "result": [
+    {
+      "id": "mynethersdelight:pepper_powder",
+      "count": 1
+    }
+  ]
+}

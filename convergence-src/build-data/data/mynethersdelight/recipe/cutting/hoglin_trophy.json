@@ -1,0 +1,18 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "mynethersdelight:waxed_hoglin_trophy"
+    },
+    {
+      "tag": "minecraft:axes"
+    }
+  ],
+  "keep_held_item": true,
+  "results": [
+    {
+      "count": 1,
+      "id": "mynethersdelight:hoglin_trophy"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "mynethersdelight:ghast_sourdough"
+  },
+  "model_id": "convergence:mynethersdelight_ghast_dough",
+  "result": [
+    {
+      "id": "mynethersdelight:ghast_dough",
+      "count": 3
+    }
+  ]
+}

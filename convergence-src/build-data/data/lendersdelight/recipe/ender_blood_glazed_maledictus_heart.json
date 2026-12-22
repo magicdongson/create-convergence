@@ -1,0 +1,27 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "item": "lendersdelight:maledictus_heart"
+    },
+    {
+      "item": "lendersdelight:ender_blood"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    },
+    {
+      "item": "minecraft:sweet_berries"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "lendersdelight:ender_blood_glazed_maledictus_heart"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

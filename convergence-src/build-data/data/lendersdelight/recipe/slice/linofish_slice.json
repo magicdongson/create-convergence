@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "cataclysm:lionfish"
+  },
+  "model_id": "convergence:lendersdelight_linofish_slice",
+  "result": [
+    {
+      "id": "lendersdelight:lionfish_slice",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "ends_delight:dragon_leg"
+  },
+  "model_id": "convergence:ends_delight_leg_to_meat",
+  "result": [
+    {
+      "id": "ends_delight:raw_dragon_meat",
+      "count": 1
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "count": 6
+    }
+  ]
+}

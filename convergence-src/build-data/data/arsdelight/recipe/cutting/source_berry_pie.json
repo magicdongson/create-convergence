@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "ars_nouveau:source_berry_pie"
+  },
+  "model_id": "convergence:arsdelight_source_berry_pie",
+  "result": [
+    {
+      "id": "arsdelight:source_berry_pie_slice",
+      "count": 4
+    }
+  ]
+}

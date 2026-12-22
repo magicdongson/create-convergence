@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "arsdelight:mendosteen_pie"
+  },
+  "model_id": "convergence:arsdelight_mendosteen_pie",
+  "result": [
+    {
+      "id": "arsdelight:mendosteen_pie_slice",
+      "count": 4
+    }
+  ]
+}

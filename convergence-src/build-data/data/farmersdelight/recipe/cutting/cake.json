@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "minecraft:cake"
+  },
+  "model_id": "convergence:farmersdelight_cake",
+  "result": [
+    {
+      "id": "farmersdelight:cake_slice",
+      "count": 7
+    }
+  ]
+}

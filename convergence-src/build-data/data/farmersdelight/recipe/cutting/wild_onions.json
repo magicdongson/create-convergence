@@ -1,0 +1,18 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "farmersdelight:wild_onions"
+  },
+  "model_id": "convergence:farmersdelight_wild_onions",
+  "result": [
+    {
+      "id": "farmersdelight:onion",
+      "count": 1
+    },
+    {
+      "id": "minecraft:magenta_dye",
+      "count": 2
+    }
+  ]
+}

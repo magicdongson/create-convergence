@@ -1,0 +1,18 @@
+{
+  "type": "kaleidoscope_cookery:stockpot",
+  "ingredients": [
+    {
+      "item": "lendersdelight:maledictus_heart"
+    },
+    {
+      "item": "farmersdelight:tomato_sauce"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "lendersdelight:maledictus_heart_stew"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}

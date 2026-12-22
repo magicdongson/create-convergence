@@ -1,0 +1,8 @@
+{
+ "removed": [
+  "#item:c:hidden_from_recipe_viewers"
+ ],
+ "filters": [
+  "/jei_dummy\\//"
+ ]
+}

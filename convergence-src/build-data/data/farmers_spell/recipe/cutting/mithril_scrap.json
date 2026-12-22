@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "farmers_spell:mithril_cheese"
+  },
+  "model_id": "convergence:farmers_spell_mithril_scrap",
+  "result": [
+    {
+      "id": "irons_spellbooks:mithril_scrap",
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "farmers_spell:wheat_book"
+  },
+  "model_id": "convergence:farmers_spell_wheat_book",
+  "result": [
+    {
+      "id": "kaleidoscope_cookery:raw_dough",
+      "count": 3
+    },
+    {
+      "id": "irons_spellbooks:arcane_essence",
+      "count": 5
+    }
+  ]
+}

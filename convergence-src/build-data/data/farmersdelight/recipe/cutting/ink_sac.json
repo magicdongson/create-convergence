@@ -1,0 +1,14 @@
+{
+  "type": "kaleidoscope_cookery:chopping_board",
+  "cut_count": 3,
+  "ingredient": {
+    "item": "minecraft:ink_sac"
+  },
+  "model_id": "convergence:farmersdelight_ink_sac",
+  "result": [
+    {
+      "id": "minecraft:black_dye",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    {
+      "item": "ars_nouveau:mendosteen_pod"
+    },
+    {
+      "item": "arsdelight:activated_mendosteen_jam"
+    },
+    {
+      "tag": "c:foods/raw_chicken"
+    },
+    {
+      "tag": "c:foods/cabbage"
+    },
+    {
+      "item": "arsdelight:wilden_sauce"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "arsdelight:mendosteen_chicken"
+  },
+  "carrier": {
+    "item": "minecraft:bowl"
+  }
+}
