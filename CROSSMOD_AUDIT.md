@@ -152,3 +152,16 @@ Rejected: Cataclysm x Create Integration, NeoCreate: Cataclysm, Create: Ars Nouv
    Afterwards restore the main checkout's files from git.
 4. **Quests (#10)** with the game closed, then HANDOFF notes.
 5. **Later and optional:** Trading Floor (#9) after a villager-trade audit and after the villager-voices work merges.
+
+## 9. Implementation status (2026-12-22)
+The user approved items 1, 3, 7 and 9. Day-to-day detail is in `HANDOFF-crossmod-compat.md`.
+
+| # | Item | Status |
+|---|---|---|
+| 1 | Create: Deployer API 1.3.0 | On the branch (`mods.lock.json` + `.index/deployer.pw.toml`). Test launch clean, on the pack rebased onto main 2639453. Essentia Packager and Gauge recipe conditions are met; not yet looked at in EMI. |
+| 3 | Create: Ars Compat 1.0.1 | On the branch. Test launch clean. Arm on Arcane Pedestal not yet tried by hand. |
+| 7 | Create Ars Nouveau 1.20.6 | **On hold.** Read from the jar: it replaces 36 Ars recipes (gold to brass); its novice spell book needs Just Dire Things (not installed), so the book becomes uncraftable; its mixing recipes need `sauce:source_fluid` (Sauce Lib, undeclared and absent); one recipe doubles essences; it replaces 183 Ars textures. Recommendation: leave it out. The alternative is generator overrides; the textures would still change. |
+| 9 | Create: Trading Floor 3.0.16 | On the branch. Test launch clean. A villager-trade exploit audit is still needed before it reaches main. |
+| 2, 4, 5, 6, 8, 10 | Generator modules, quests | Not approved yet. |
+
+Test method: jars copied into the live instance only for the launch, then removed. The main checkout was restored from git each time. Baseline recipe parse errors: 66, unchanged with the new mods.
