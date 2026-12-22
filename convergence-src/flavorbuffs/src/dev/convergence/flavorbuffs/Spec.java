@@ -6,7 +6,7 @@ import java.util.List;
 /** In-game editable config (Mods > Flavor Buffs > Config, or config/flavorbuffs-common.toml). */
 final class Spec {
     static final ModConfigSpec SPEC;
-    static final ModConfigSpec.BooleanValue ENABLED, TOOLTIPS, SCALE, DEPTH;
+    static final ModConfigSpec.BooleanValue ENABLED, TOOLTIPS, SCALE, DEPTH, SOURCE;
     static final ModConfigSpec.DoubleValue MAX_SCALE;
     static final ModConfigSpec.IntValue MAX_EFFECTS;
     static final ModConfigSpec.ConfigValue<List<? extends String>> EXCLUDE, EXCLUDE_KEYWORDS, RULES;
@@ -21,6 +21,8 @@ final class Spec {
         MAX_SCALE = b.defineInRange("maxDurationScale", 2.0, 0.5, 10.0);
         DEPTH = b.comment("Scale effects by processing depth (crafting steps from raw): raw x0.75 time; 1 step base;",
                 "2-3 steps longer OR stronger (fixed per food); 4+ steps both.").define("depthScaling", true);
+        SOURCE = b.comment("Scale meat foods by the mob they come from (spawn rarity, health; bosses on top):",
+                "uncommon x1.25 time, rare beast x1.5 and +1 level, boss x2 and +2 levels.").define("sourceScaling", true);
         b.pop().push("rules");
         EXCLUDE = b.comment("Foods that never get flavor effects.").defineListAllowEmpty("exclude", List.of(
                     "minecraft:pufferfish",

@@ -111,6 +111,44 @@ final class Depth {
         return d;
     }
 
+    /** Mob tier of a food: its own drop tier, else carried from the cheapest recipe's food ingredients (max of them). */
+    static synchronized int source(Item item, Map<Item, Integer> drops, RecipeManager rm, RegistryAccess access) {
+        if (producers == null || source != rm) build(rm, access);
+        return sourceOf(item, drops, new HashMap<>(), new HashSet<>());
+    }
+
+    private static int sourceOf(Item item, Map<Item, Integer> drops, Map<Item, Integer> memoS, Set<Item> visiting) {
+        Integer d = drops.get(item);
+        // a drop that is also craftable (bread from wheat, dropped by some rare mob) is only as special as its easy route
+        if (d != null && (producers.get(item) == null || d == 0)) return d;
+        Integer m = memoS.get(item);
+        if (m != null) return m;
+        List<List<Ingredient>> rs = producers.get(item);
+        if (rs == null || !visiting.add(item)) return d != null ? d : 0;
+        int target = depth(item, new HashSet<>());
+        int best = 0;
+        for (List<Ingredient> ins : rs) {
+            // only the routes as short as the food's depth (its real recipe), not every exotic alternative
+            int deepest = 0, tier = 0;
+            for (Ingredient in : ins) {
+                int cheapestDepth = Integer.MAX_VALUE, cheapestTier = Integer.MAX_VALUE;
+                boolean counted = false;
+                for (ItemStack s : in.getItems()) {
+                    if (!foodish(s)) continue;
+                    counted = true;
+                    cheapestDepth = Math.min(cheapestDepth, depth(s.getItem(), new HashSet<>()));
+                    cheapestTier = Math.min(cheapestTier, sourceOf(s.getItem(), drops, memoS, visiting));
+                }
+                if (counted) { deepest = Math.max(deepest, cheapestDepth); tier = Math.max(tier, cheapestTier); }
+            }
+            if (1 + deepest <= target) best = Math.max(best, tier);
+        }
+        visiting.remove(item);
+        if (d != null) best = Math.min(d, best);
+        memoS.put(item, best);
+        return best;
+    }
+
     private static boolean foodish(ItemStack s) {
         if (s.has(DataComponents.FOOD)) return true;
         String path = BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();
