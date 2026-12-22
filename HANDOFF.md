@@ -251,3 +251,15 @@ PENDING:
   - Skipped on purpose: R5, R6, R8, R9, R10, R11, R12.
 - Known upstream log noise: 4 `botanypots:farmers_spell/*` parse errors.
 - In-game look not done yet: the map icons, the obelisk with shaders, and the dish tooltips.
+
+## SAVED FOR LAST (do in a new chat, after everything else): final super gear set
+The user wants this done last, in its own chat. The design and preview are in `convergence-src/supergear-design/`:
+- `design.md`: pieces, recipes, stats and the implementation plan (new mod `convergence-src/supergear/` plus `gen/modules/99z_supergear.py`).
+- `preview.png`, `art.py` and `textures/`.
+Open questions for the user:
+1. Approve the art, or change it?
+2. Should the chestplate fly like an elytra?
+3. Should the scepter stay a spell staff, or become a real ranged weapon?
+4. Mixed stations, or everything through the Mechanical Crafter?
+5. After the Creative Blaze Cake capstone, or alongside it?
+6. If Occultism can't take the ritual, may the Codex move to the Ars Apparatus?
