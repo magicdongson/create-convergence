@@ -8,6 +8,7 @@ build_ashen_bundle.py recolours mod *block* textures. This adds, for every insta
   items     Ashen's item grading, measured against vanilla (luma 0.80x+0.04, chroma x0.62)
   entities  mobs, block entities and armour (luma 0.89x+0.03, chroma x0.89)
   leaves    leaf blocks without a bushy model get one, in their own colours
+  weather   rain and snow with vanilla's density, in Ashen's colours (replaces the bundle's)
   menus     only screens drawn in vanilla's grey, remapped to the greys Ashen uses for vanilla menus
 Left alone: glow/emissive layers, biome-tinted masks, coloured GUI art, dyes, and anything a source pack provides.
 Files it adds are listed in ADDED inside the zip, so a re-run replaces them instead of stacking.
@@ -146,6 +147,21 @@ def bushy_leaves(src, have, jars):
     return out
 
 
+def weather():
+    """Ashen's rain has a quarter of vanilla's opacity and its snow a quarter of the flakes: all but invisible once
+    Create Atmospherics and the shader fade them further. Vanilla's shapes, in Ashen's colours."""
+    out = {}
+    for name, colour in (("rain", (110, 156, 212)), ("snow", (225, 235, 239))):
+        n = f"assets/minecraft/textures/environment/{name}.png"
+        a = load(VAN_JAR.read(n))
+        op = a[..., 3] > 0
+        L = a[op][:, :3] @ W
+        shade = np.clip(L / L.mean(), .75, 1.25)[:, None]
+        a[op, :3] = np.clip(np.array(colour) * shade, 0, 255).astype(np.uint8)
+        out[n] = png(a)
+    return out
+
+
 def main():
     src = zipfile.ZipFile(PACK)
     old = set(src.read(ADDED).decode().split("\n")) if ADDED in src.namelist() else set()
@@ -195,6 +211,8 @@ def main():
     b = bushy_leaves(src, have, jars)
     new.update(b)
     print("bushy leaves:", ", ".join(sorted(n.split("/")[-1][:-10] for n in b if n.endswith("_bushy.png"))))
+    new.update(weather())
+    names = [n for n in names if n not in new]
     tmp = PACK + ".tmp"
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as o:
         for n in names:

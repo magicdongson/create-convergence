@@ -97,7 +97,7 @@ unless it's marked **PENDING**.
 5. ~~Create Central Kitchen~~ installed and loading, see above.
 6. A look at Tectonic and region cohesion in a new world, and an in-game test of the terminal GUI. Known harmless log noise: `Unknown recipe category` for imbuement recipes, and create_connected `dye_depot` loot tables.
 
-   - Block selection outline: was very thick on an ultrawide, because vanilla scales line width with screen width and the shader upscales on top. `thinoutline` (own mod, `convergence-src/thinoutline`, build with `tools/build.sh thinoutline`) sets it by screen height instead; adjust in Mods > Thin Outline > Config. Loads without errors; the look in game still needs a check.
+   - Block selection outline: was very thick on an ultrawide, because vanilla scales line width with screen width and the shader upscales on top. `thinoutline` (own mod, `convergence-src/thinoutline`, build with `tools/build.sh thinoutline`) sets it by screen height instead; adjust in Mods > Thin Outline > Config. Loads without errors; confirmed in game.
    - Closing a test world hung once on "Saving worlds": the server thread looped in `ChunkMap.processUnloads` for 2 minutes and had to be ended. The next close took 9 s. Cause not known; suspects are the mods that generate chunks in the background (voxyworldgenv2, streamsreflowing).
 
 ## Performance
@@ -116,6 +116,10 @@ unless it's marked **PENDING**.
 - Left alone on purpose: glow layers, biome-tinted textures, dyes, spell glyph icons, menus with their own coloured art.
 - Leaves: `extend_ashen.py` also gives every leaf block without a bushy model one, in its own colours (silverwood, greatwood, frosty larch, white and yellow azalea).
 - Create Atmospherics tints everything in `#minecraft:leaves` green. `gen/modules/82_leaf_colours.py` lists the leaves that already have their real colour in its `seasonal_excluded` tag; add coloured leaves from new mods there. Excluded leaves also skip its autumn leaf fall.
+
+## Rain and weather
+- Create Atmospherics replaces vanilla weather with its own regions. With `rainOnlyBeneathClouds = true` (common config), `/weather rain` shows nothing; use `/atmospherics weather rain 600 world`, and `/atmospherics weather reset world` to hand it back. Setting it to false gives plain vanilla rain instead, without the regional storms.
+- Ashen's rain texture had about a quarter of vanilla's opacity and its snow a quarter of the flakes. `extend_ashen.py` now writes both with vanilla's density in Ashen's colours. Not yet confirmed in game.
 
 ## Rules learned
 - NeoForge 21.1 uses FML loader 4.0.45; leave fancymodloader 10.x off the classpath.

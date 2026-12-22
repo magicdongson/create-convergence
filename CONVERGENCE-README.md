@@ -19,6 +19,7 @@
 - Creative Blaze Cake (5x5 mechanical craft) leads to the creative motor, energy, tank and crate.
 
 ## How the mods connect
+- Weather is regional (Create Atmospherics), so /weather rain shows nothing. Use /atmospherics weather rain 600 world, and /atmospherics weather reset world to undo it.
 - Kitchen: Mechanical Arms load pots, stoves and cutting boards (Central Kitchen).
 - Farming: roosts, contraption fishing nets and the vacuum harvester (Integrated Farming); the pack's own seeds feed chickens.
 - Magic: salis mundus, arcane essence and source gems convert between Thaumaturge, Iron's and Ars. Each mod's elements work as Iron's school focuses.
