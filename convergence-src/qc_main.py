@@ -220,9 +220,13 @@ chapter("gauntlet", "&cVI · The Boss Gauntlet", "cataclysm:flame_eye", "main", 
 TROPHIES = ["cataclysm:ancient_metal_ingot", "cataclysm:ignitium_ingot", "cataclysm:witherite_ingot", "cataclysm:cursium_ingot",
             "cataclysm:black_steel_ingot", "cataclysm:essence_of_the_storm", "cataclysm:abyssal_egg", "cataclysm:gauntlet_of_guard",
             "cataclysm:monstrous_horn", "cataclysm:void_core", "irons_spellbooks:divine_soulshard"]
+# who drops it; Black Steel (Draugr) and the Void Core (Ender Golems) come from ordinary mobs
+SLAYER = {"ancient_metal_ingot": "boss.desert.kill", "ignitium_ingot": "boss.flame.kill", "witherite_ingot": "boss.mech.kill",
+          "cursium_ingot": "boss.cursed.kill", "essence_of_the_storm": "boss.storm.kill", "abyssal_egg": "boss.abyss.kill",
+          "gauntlet_of_guard": "boss.void.kill", "monstrous_horn": "boss.monstrous.kill", "divine_soulshard": "boss.firelord"}
 art.strip("st_cake", "Capstone ingredients", [("cataclysm:void_core", "Trophies"), ("ec_ad:raptor_talon", "Fossils"), ("irons_spellbooks:upgrade_orb", "Orb"),
           ("irons_spellbooks:energized_core", "Core"), ("createaddition:electrum_ingot", "Electrum"), ("aeronautics:levitite", "Levitite"), ("create:creative_blaze_cake", "Cake")])
-qs = [Q("c.trophy." + t.split(":")[1], f"item:{t}", None, "One of the Creative Blaze Cake's trophies.", "g.intro", -3.6 + (i % 6) * 1.5, -3.5 + (i // 6) * 1.5, size=0.75, xp=60,
+qs = [Q("c.trophy." + t.split(":")[1], f"item:{t}", None, "One of the Creative Blaze Cake's trophies.", SLAYER.get(t.split(":")[1], "g.intro"), -3.6 + (i % 6) * 1.5, -3.5 + (i // 6) * 1.5, size=0.75, xp=60,
         sh="hexagon", hide=True) for i, t in enumerate(TROPHIES)]
 qs += [
     Q("c.cake", "item:create:creative_blaze_cake", None, "The pack's capstone, built in a 5x5 Mechanical Crafter grid from every boss trophy, five fossil drops, an upgrade orb, an energized core, electrum, levitite, "

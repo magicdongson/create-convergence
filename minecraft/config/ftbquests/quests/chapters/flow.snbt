@@ -1,0 +1,672 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "flow"
+	group: "75A280F0B5214E12"
+	icon: {
+		id: "create:creative_blaze_cake"
+	}
+	id: "407D6421D79534FC"
+	images: [
+		{
+			height: 1.805d
+			image: "convergence:textures/quests/bn_flow.png"
+			rotation: 0.0d
+			width: 9.625d
+			x: 24.6d
+			y: -15.327d
+		}
+		{
+			height: 45.354d
+			image: "convergence:textures/quests/flowchart.png"
+			rotation: 0.0d
+			width: 62.635d
+			x: 24.844d
+			y: 4.938d
+		}
+	]
+	order_index: 26
+	progression_mode: "flexible"
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "4DD6AFA7FCD61666"
+			linked_quest: "2CD4EBA0FE712617"
+			x: 18.0d
+			y: -5.25d
+			shape: "hexagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "714874AA0339F72F"
+			linked_quest: "59DD2996A19ADBBC"
+			x: 21.6d
+			y: -4.0d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1A7BB5F08DE34DD8"
+			linked_quest: "53FF22A7950A8E13"
+			x: 28.8d
+			y: -8.75d
+			shape: "gear"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1F0AB810DB400C5E"
+			linked_quest: "5758A92019C85E2A"
+			x: 32.4d
+			y: -12.5d
+			shape: "hexagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "625D2F3B6A04807D"
+			linked_quest: "31D90437FD8A91C1"
+			x: 14.4d
+			y: -6.75d
+			shape: "gear"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "731769F0CD6C0975"
+			linked_quest: "2CEDA2B9D890B21A"
+			x: 18.0d
+			y: -7.75d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "15BB97462502FDAB"
+			linked_quest: "1C514FFD6FCC8FBB"
+			x: 21.6d
+			y: -9.5d
+			shape: "hexagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "47E70DB655F008F3"
+			linked_quest: "7D3D332E1FE17E69"
+			x: 25.2d
+			y: -9.75d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "12D170F2A41A9FA4"
+			linked_quest: "0942183D2EDA4CED"
+			x: 28.8d
+			y: -11.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3E00AA80B0029D6D"
+			linked_quest: "1B13D87A9B93E2D6"
+			x: 25.2d
+			y: -7.0d
+			shape: "hexagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "351994503A24F450"
+			linked_quest: "297DB299F9D89536"
+			x: 21.6d
+			y: -0.25d
+			shape: "hexagon"
+			size: 1.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3E6FF702FAC8105C"
+			linked_quest: "6D5C5742C4D89DE7"
+			x: 25.2d
+			y: -1.5d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5135FADED7A86CD3"
+			linked_quest: "16CFB14C03316BB0"
+			x: 25.2d
+			y: -4.0d
+			shape: "hexagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "37458AB54FCFC99C"
+			linked_quest: "0FAFCB258157885B"
+			x: 32.4d
+			y: 9.5d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "15DECBE61715E93F"
+			linked_quest: "2DA03CC23B2D2120"
+			x: 32.4d
+			y: -10.0d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "2B4201EEDC5EA68D"
+			linked_quest: "077905B592676E7F"
+			x: 32.4d
+			y: -7.0d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5854E251613AC7BF"
+			linked_quest: "545784C108D9100F"
+			x: 36.0d
+			y: -5.0d
+			shape: "hexagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0EAC55C3BD6C0E8B"
+			linked_quest: "4C4DA255B43CA750"
+			x: 28.8d
+			y: -2.5d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6758592E1115A065"
+			linked_quest: "6EF5DBED7B850783"
+			x: 28.8d
+			y: 5.5d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "17AE328B393018BF"
+			linked_quest: "395D645A3E5B49B2"
+			x: 32.4d
+			y: -2.25d
+			shape: "gear"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "79CBA64A0D96540A"
+			linked_quest: "53D86D3344753DA7"
+			x: 3.6d
+			y: -2.0d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "4E74F6648B3E20DD"
+			linked_quest: "172F9B1FCC60B647"
+			x: 7.2d
+			y: -1.75d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "52ED494336341547"
+			linked_quest: "3EFC042F7D90033E"
+			x: 10.8d
+			y: 0.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "60B2C40145F3E5CB"
+			linked_quest: "724CA22E0FCD7929"
+			x: 10.8d
+			y: -5.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "44780233ABED3A84"
+			linked_quest: "22CAC358C7949E9E"
+			x: 14.4d
+			y: -0.75d
+			shape: "hexagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6F7D7CB27BA092D9"
+			linked_quest: "6D577AB12CA5F25B"
+			x: 18.0d
+			y: 0.0d
+			shape: "gear"
+			size: 1.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5B9C82A8C194A66D"
+			linked_quest: "09D6189A49791EE2"
+			x: 21.6d
+			y: 3.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "117EBD95F510E922"
+			linked_quest: "6D2CB4BD44D77D43"
+			x: 25.2d
+			y: 1.5d
+			shape: "gear"
+			size: 1.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0F7781BD7104C620"
+			linked_quest: "4D2EAC1D6297D46A"
+			x: 28.8d
+			y: 8.0d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "20A7086C87E23A1B"
+			linked_quest: "5C39981404C8EE52"
+			x: 28.8d
+			y: 3.0d
+			shape: "gear"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "4F5AB1E5CC0D1F7B"
+			linked_quest: "28085EAF0CD8990E"
+			x: 10.8d
+			y: -2.75d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "2FC77D857BEBC632"
+			linked_quest: "5109268D07A608AF"
+			x: 10.8d
+			y: 2.75d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1EF0E496A5438ACD"
+			linked_quest: "24D92FA1527C4911"
+			x: 28.8d
+			y: 0.0d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0DAEA5397B5D30E0"
+			linked_quest: "4336E19ADA7883F8"
+			x: 43.2d
+			y: -2.5d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "38EECBED7083E925"
+			linked_quest: "2D4183B49C51EC3B"
+			x: 39.6d
+			y: -5.75d
+			shape: "hexagon"
+			size: 1.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "50447EA1995116C9"
+			linked_quest: "4D3A14E0FB018D7D"
+			x: 43.2d
+			y: -5.0d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "7F8DF24F0A228781"
+			linked_quest: "160288286B75F286"
+			x: 21.6d
+			y: 6.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "747F17F6FF73026E"
+			linked_quest: "1215FFF100A08EDD"
+			x: 25.2d
+			y: 9.0d
+			shape: "gear"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5C41631BC73D1036"
+			linked_quest: "21D86CC9146A3995"
+			x: 28.8d
+			y: 13.25d
+			shape: "hexagon"
+			size: 1.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6D414041BC811694"
+			linked_quest: "6F1F99C3B7B9A126"
+			x: 32.4d
+			y: 17.0d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "7013538CBF201D00"
+			linked_quest: "6B518875182B45F9"
+			x: 25.2d
+			y: 5.0d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "347F2F9D6FCE22E4"
+			linked_quest: "4C8B593C2AC9F143"
+			x: 0.0d
+			y: 2.25d
+			shape: "gear"
+			size: 1.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "2759CF459232FD0C"
+			linked_quest: "057D872EB7A79DD5"
+			x: 14.4d
+			y: 1.75d
+			shape: "gear"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "53CC569655478FDD"
+			linked_quest: "0CC3D5212C0C2D4F"
+			x: 10.8d
+			y: 5.25d
+			shape: "hexagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "7AD2A80C1418A575"
+			linked_quest: "7140E7073B9CDEF1"
+			x: 14.4d
+			y: 4.5d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "154CF43C0C8F2ABE"
+			linked_quest: "3B0229F7CF3337D5"
+			x: 32.4d
+			y: 7.0d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "7BE57FDF3F82E4DA"
+			linked_quest: "172A7F4ED221BC39"
+			x: 32.4d
+			y: 12.0d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "76C731AE026F3EE9"
+			linked_quest: "36DACACB2E1C0B9D"
+			x: 32.4d
+			y: 0.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1381561DDD3D5700"
+			linked_quest: "01C297EA10F39949"
+			x: 32.4d
+			y: 14.5d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "4088DF582BE644DE"
+			linked_quest: "3CECCD607A7B079F"
+			x: 18.0d
+			y: 3.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "634AED8CCFA86B5E"
+			linked_quest: "471106DA07E96435"
+			x: 14.4d
+			y: -3.25d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "04A60C267EA70239"
+			linked_quest: "3457802BFB35725E"
+			x: 18.0d
+			y: -2.75d
+			shape: "hexagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "599716C74ABEC09D"
+			linked_quest: "129897151367A9CD"
+			x: 3.6d
+			y: 3.0d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "632DA1AECF9B711F"
+			linked_quest: "080D8BEB2D487DB5"
+			x: 7.2d
+			y: 4.0d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "647655FED8C64954"
+			linked_quest: "3D2EAFA837BF180F"
+			x: 39.6d
+			y: 14.0d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "40F4405BAE9E03CB"
+			linked_quest: "43AAB140AF110519"
+			x: 3.6d
+			y: 5.75d
+			shape: "gear"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "59D971B323700F7B"
+			linked_quest: "0B3099B0342E7F1F"
+			x: 7.2d
+			y: 6.5d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6A1550A8E4506CEB"
+			linked_quest: "7F2D78FC593D45CB"
+			x: 3.6d
+			y: 0.5d
+			shape: "gear"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "53494EDF22F9230A"
+			linked_quest: "06C9C611EE01737D"
+			x: 7.2d
+			y: 0.75d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "08475A10067E792A"
+			linked_quest: "0FCDFD097B46F107"
+			x: 32.4d
+			y: 3.5d
+			shape: "octagon"
+			size: 1.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "4AC3DD0C44586D33"
+			linked_quest: "2CE189831C64C7FD"
+			x: 36.0d
+			y: 2.75d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "08CF2C5C625BBF58"
+			linked_quest: "3881A7F23416C082"
+			x: 36.0d
+			y: 7.75d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "71AEF405C1ADFE93"
+			linked_quest: "6D4B4CDA68228254"
+			x: 36.0d
+			y: 5.25d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3000261930C7D8B3"
+			linked_quest: "53FCE9D4E524CFC2"
+			x: 36.0d
+			y: 0.25d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "4E7F3A437EE705B0"
+			linked_quest: "4CE08654E1AE6C91"
+			x: 36.0d
+			y: -2.25d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "7FD6803FBD416308"
+			linked_quest: "710BCD3AE9693621"
+			x: 36.0d
+			y: 10.75d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "7879825AD0C84F94"
+			linked_quest: "77619181B6CF1C65"
+			x: 39.6d
+			y: 4.0d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "500ADC26CEDBA7AC"
+			linked_quest: "0BDEBAA10D9FF828"
+			x: 36.0d
+			y: 13.25d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "05DC2F32AE9A142E"
+			linked_quest: "50322B861B4D2A8D"
+			x: 28.8d
+			y: -5.0d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "758336D349B55936"
+			linked_quest: "369ADDFED79DC092"
+			x: 44.4d
+			y: 2.25d
+			shape: "gear"
+			size: 3.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "4AA9EC9879DDF273"
+			linked_quest: "0E1C2953255FC04E"
+			x: 49.2d
+			y: -1.75d
+			shape: "gear"
+			size: 1.75d
+		}
+	]
+	quests: [ ]
+}

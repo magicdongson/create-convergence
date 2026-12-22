@@ -30,6 +30,8 @@ for c in E.CH:
             q["desc"] = (q["desc"] if isinstance(q["desc"], list) else q["desc"].split("\n")) + ["", NEEDS[q["key"]]]
         q["deps"] += [d for d in _links.get(q["key"], []) if d not in q["deps"]]
 
+import qc_flow  # noqa
+print("flowchart: %d crossing lines, starts at %s, %d arrows" % qc_flow.build())
 quest_layout.apply(E.CH)
 nq, nimg, stats = E.write_all(OUT, REFS)
 # drop stale PNGs that no quest references

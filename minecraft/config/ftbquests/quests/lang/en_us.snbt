@@ -1141,4 +1141,6 @@
 	quest.0874C8872CF38315.quest_desc: ["Blocks in any shape that copy any texture. Use them to dress up machines.", "", "&6Progression&r: Framed Cube > Framing Saw > Powered Framing Saw > Phantom Paste", "{@pagebreak}", "&6Shares recipes with&r", "&eCreate&r: 44, such as Framed Centered Slab"]
 	quest.3E45C424305374CF.title: "Mods without a tech tree"
 	quest.3E45C424305374CF.quest_desc: ["These change the world or the interface, so they have nothing to progress through or craft with.", "", "&6World&r: Tectonic, Terrain Slabs, YUNG's structures, Streams Reflowing, Traveler's Titles, TreeChop", "&6Combat and levels&r: Tyz's Skills, Combat Roll, Block XP", "&6Handy&r: JEI, Jade, Mouse Tweaks, Klee Slabs, Sorted, Better Days", "&6Looks&r: Iris, Particular, Subtle Effects, Rustling Leaves, Item Physic, Diorama"]
+	chapter.407D6421D79534FC.title: "&6The Big Picture"
+	chapter.407D6421D79534FC.chapter_subtitle: ["The whole pack, start to finish"]
 }

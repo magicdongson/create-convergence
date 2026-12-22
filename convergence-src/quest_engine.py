@@ -237,7 +237,7 @@ def write_all(OUT, REFS):
             nq += 1
         # banner above the quests
         xs = [q["x"] for q in c["quests"]] + [l[1] for l in c["links"]]
-        ys = [q["y"] - q["size"] / 2 for q in c["quests"]]
+        ys = [q["y"] - q["size"] / 2 for q in c["quests"]] + [l[2] - 1 for l in c["links"]]
         bn = "bn_" + c["key"]
         art.banner(bn, strip_codes(c["title"]).replace("\u00b7", "-"), strip_codes(c["subtitle"]).replace("\u00b7", "-"), c["icons"], c["accent"])
         bw = 8.25
@@ -246,8 +246,8 @@ def write_all(OUT, REFS):
             images.append(picture(name, ix, iy, iw))
         nimg += len(images)
         # the same quest shown on a second page, with its live progress; lines are drawn on the page's own art instead
-        links = [{"hide_dependency_lines": True, "id": hid(f"l/{c['key']}/{k}/{n}"), "linked_quest": alias[k], "x": float(x), "y": float(y)}
-                 for n, (k, x, y) in enumerate(c["links"])]
+        links = [{"hide_dependency_lines": True, "id": hid(f"l/{c['key']}/{k}/{n}"), "linked_quest": alias[k], "x": float(x), "y": float(y), **more}
+                 for n, (k, x, y, more) in enumerate(((*l, {})[:4] for l in c["links"]))]
         ch = {"default_hide_dependency_lines": False, "default_quest_shape": c["shape"], "filename": c["key"],
               "group": gid[c["group"]], "icon": {"id": c["icon"]}, "id": cid, "images": images, "order_index": order,
               "progression_mode": "flexible", "quest_links": links, "quests": quests}
