@@ -53,3 +53,6 @@ minecraft/.mixin.out/
 minecraft/config/ars_nouveau/search_index/
 !minecraft/mods/weatherglass-0.6.2-1.21.1-neoforge.jar
 !minecraft/mods/livinghorizons-neoforge-1.14.3-1.21.1.jar
+minecraft/options.txt.player
+!minecraft/mods/weaponmaster_ydm-1.21.1-neoforge-4.2.7.jar
+!minecraft/mods/cosmeticarmorreworked-1.21.1-v1-neoforge.jar

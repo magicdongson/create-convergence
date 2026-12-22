@@ -1,0 +1,17 @@
+[items]
+	#Should Tiny Tools be enabled?
+	enableTinyTools = true
+	#Should Glaives be enabled?
+	enableGlaives = true
+	#Should Hammers be enabled?
+	enableHammers = true
+	#Should Katanas be enabled?
+	enableKatanas = true
+	#Should Maces be enabled?
+	enableMaces = true
+	#Should the vanilla tool recipes (iron, golden, diamond and netherite swords, pickaxes, axes, shovels and hoes) be replaced by this mod's Molten Fluid and Heads crafting system?
+	#true (default): vanilla tools are made from a Handle plus a Head, and progression starts with the Tiny Pickaxe.
+	#false: brings back normal vanilla tool crafting. The usual crafting table recipes work again, and this mod's Handle plus Head recipes for vanilla tools are turned off.
+	#The vanilla netherite smithing upgrade works with either setting.
+	#This is a common config, so on a dedicated server set it in the server's config folder. Restart the game or server after changing it.
+	enableVanillaRecipeOverwrite = true
