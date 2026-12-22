@@ -5,26 +5,38 @@ import collections
 from quest_engine import *  # noqa
 import quest_engine as E
 
-TECH, MAGIC, WILD, SKY, POWER, BOSS, GOLD = (222, 166, 74), (186, 120, 235), (120, 205, 110), (100, 195, 230), (235, 120, 75), (230, 75, 75), (255, 220, 110)
-NODES = {  # group colour, starting height (small = top), quests
-    "Magic": (MAGIC, 0, "ar.gem ar.imbue ar.apparatus ar.archmage th.book th.crucible th.thaumium th.matrix tc.assembler th.exchange m.essence m.book m.mithril m.rune m.core m.orb s.orbs wz.caster ia.powder ia.rifle"),
-    "Create": (TECH, 5, "a.alloy a.casing a.press a.crush a.wolfram b.brass b.casing b.precision b.crafter t.terminal d.saw x.arm"),
-    "Electricity": (POWER, 6, "e.cap e.motor e.electrum e.tesla"),
-    "Flight": (SKY, 7, "k.assembler k.gyro k.levitite k.envelope v.sail"),
-    "Survival and exploring": (WILD, 9, "w.start p.pack f.amber f.core f.coral f.horn f.talon f.chorus f.armor l.canteen l.purified l.coat x.pot x.lender z.intro z.ingot n.intro n.horse"),
-    "Bosses": (BOSS, 5, "g.intro boss.desert.kill boss.abyss.kill boss.mech.kill boss.storm.kill boss.cursed.kill boss.flame.kill boss.monstrous.kill boss.void.kill boss.firelord"),
-    "The end": (GOLD, 5, "c.cake c.done"),
+GOLD = (255, 220, 110)
+NODES = {  # region, top to bottom: colour, quests
+    "Ars Nouveau": ((235, 120, 215), "ar.gem ar.book ar.jar ar.volcanic ar.table ar.imbue ar.thread ar.pedestal ar.apparatus ar.core ar.relay ar.apprentice ar.archmage ar.starby ar.drygmy ar.wixie ar.creo ar.ritual ar.flight ar.turret ar.press ar.loom"),
+    "Thaumaturge": ((150, 130, 255), "th.book th.scribe th.table th.workbench th.vis th.meter th.goggles th.ore th.quick th.crucible th.brass th.alembic th.thaumium th.void th.armor th.matrix th.golem th.eldritch tc.plating tc.casing tc.turbine tc.assembler tc.engine tc.drill th.exchange"),
+    "Iron's Spells and guns": ((200, 110, 240), "m.essence m.table m.book s.book s.scroll s.staff s.pyro m.cauldron m.mithril m.anvil m.arcaneingot m.rune m.core m.orb s.orbs s.orb.fire s.orb.ice s.orb.lightning s.orb.ender s.orb.blood s.orb.nature wz.casing wz.pipe wz.mithril wz.sheet wz.siphon wz.channeler wz.caster ia.powder ia.parts ia.flint ia.musket ia.mech ia.six ia.rifle"),
+    "Electricity": ((240, 125, 70), "e.rolling e.wire e.spool e.rod e.cap e.alt e.connector e.motor e.electrum e.electrumwire e.accum e.tesla e.biomass"),
+    "Create": ((222, 166, 74), "a.alloy a.cog a.casing a.wheel a.press a.sheet a.mill a.crush a.fan a.belt a.drill a.wolfram b.burner b.mixer b.brass b.sheet b.casing b.deployer b.tank b.spout b.precision b.arm b.vault b.crafter b.cake b.sturdy v.intro v.bearing v.steam v.track v.clutch v.schem v.freeze v.ending t.intro t.link t.terminal t.crafting t.ticker d.cube d.saw d.copycat"),
+    "Flight and weather": ((100, 195, 230), "k.assembler k.bearing k.prop k.gyro k.levitite k.envelope k.burner k.wheel k.steer k.sail v.sail v.anem v.green"),
+    "Bosses": ((230, 75, 75), "g.intro boss.desert.kill boss.abyss.kill boss.mech.kill boss.storm.kill boss.cursed.kill boss.flame.kill boss.monstrous.kill boss.void.kill boss.deadking boss.firelord x.helm x.cursed x.forge x.gauntlet x.elytra x.annihilator x.lender x.leviathan"),
+    "The end": (GOLD, "c.cake c.motor c.energy c.tank c.crate c.done"),
+    "Fossils and caves": ((225, 205, 130), "f.amber f.claw f.core f.coral f.horn f.talon f.toxin f.chorus f.wolfarmor f.armor f.lushmace f.archie f.glider f.crusher u.raw u.tools u.citrine u.arkose u.bulwark"),
+    "Survival": ((120, 205, 110), "w.start w.blockxp k.menu l.intro l.canteen l.purifier l.purified l.thermo l.snow l.desert l.sew l.coat l.heater l.cooler l.herbs l.medkit l.heart p.pack p.token p.skins p.augment n.intro n.coconut n.chert n.horse n.cart"),
+    "Farm and kitchen": ((165, 215, 60), "x.board x.stove x.pot x.stew x.pie x.rice x.tomato x.rich x.ocean x.nether x.end x.dragon x.slicer x.sprinkler x.arm x.roost x.vacuum"),
+    "The undead": ((90, 190, 160), "z.intro z.hunter z.heavy z.tooth z.dagger z.ore z.ingot z.set z.immortal z.somno z.horrors z.prim z.parts"),
 }
 SIZE = {"w.start": 1.5, "b.brass": 1.5, "b.precision": 1.75, "g.intro": 1.75, "c.cake": 3.0, "c.done": 1.75, "m.essence": 1.25, "k.levitite": 1.25, "e.electrum": 1.25}
 NAME = {"w.start": "Start here", "g.intro": "The Boss Gauntlet", "s.orbs": "School Orbs", "c.done": "Pack complete", "th.exchange": "Magic Exchange", "l.purified": "Clean Water",
         "x.lender": "Boss Cooking", "n.horse": "Better Horses", "z.intro": "Harder Nights", "n.intro": "New Biomes", "x.pot": "Cooking Pot", "v.sail": "Sails and Wind", "f.armor": "Fossil Armor", "z.ingot": "Bostrox",
-        "th.thaumium": "Thaumium", "l.coat": "Warm Coat", "k.envelope": "Airships", "p.pack": "Backpack", "e.electrum": "Electrum", "d.saw": "Framed Blocks", "c.cake": "Creative Blaze Cake"}
+        "th.thaumium": "Thaumium", "l.coat": "Warm Coat", "k.envelope": "Airships", "p.pack": "Backpack", "e.electrum": "Electrum", "d.saw": "Framed Blocks", "c.cake": "Creative Blaze Cake",
+        "z.hunter": "The Hunter", "z.heavy": "The Heavy", "z.tooth": "Heavy Tooth", "z.dagger": "Bone Dagger", "z.ore": "Bostrox Ore", "z.immortal": "The Immortal", "z.somno": "The Somnolence",
+        "z.horrors": "The Horrors", "z.set": "Bostrox Armor", "z.prim": "Primordial Armor", "z.parts": "Mob Part Recycling", "th.brass": "Alchemical Brass", "th.void": "Void Metal", "th.goggles": "Goggles of Revealing",
+        "th.vis": "Vis Relay", "th.ore": "Cinnabar and Amber", "th.armor": "Thaumium Armor", "ar.creo": "Starbuncle Wheel", "ar.flight": "Flight Ritual", "ar.thread": "Spell Thread", "ar.turret": "Spell Turret",
+        "ar.relay": "Source Relay", "s.book": "Better Spell Books", "s.pyro": "Pyromancer Set", "ia.parts": "Simple Gun Parts", "ia.mech": "Gun Mechanism", "l.intro": "Heat and Thirst", "l.snow": "Snow Gear", "l.desert": "Desert Gear",
+        "v.intro": "Create Extras", "v.clutch": "Create: Connected", "v.ending": "Bulk Ending", "v.freeze": "Bulk Freezing", "t.intro": "Brass Terminal", "x.helm": "Ignitium Armor", "x.cursed": "Cursium Armor", "x.elytra": "Ignitium Elytra",
+        "x.nether": "Nether Cooking", "x.end": "End Cooking", "x.ocean": "Ocean Cooking", "n.cart": "Horse Cart", "p.skins": "Backpack Skins", "wz.casing": "Wizardry Casing", "s.orb.fire": "Fire Orb", "s.orb.ice": "Ice Orb",
+        "s.orb.lightning": "Lightning Orb", "s.orb.ender": "Ender Orb", "s.orb.blood": "Blood Orb", "s.orb.nature": "Nature Orb"}
 U, COL, ROW = 32, 3.6, 2.5  # art pixels per grid unit, column step, smallest row step
 
 
 def build():
     quests = {q["key"]: q for c in E.CH for q in c["quests"]}
-    group = {k: g for g, (_, _, ks) in NODES.items() for k in ks.split()}
+    group = {k: g for g, (_, ks) in NODES.items() for k in ks.split()}
     deps = {k: set(q["deps"]) for k, q in quests.items()}
     deps["a.alloy"] = {"w.start"}
     memo = {}
@@ -38,6 +50,7 @@ def build():
     for k in group:
         a = up(k) & set(group)
         par[k] = [x for x in sorted(a) if not any(x in up(y) for y in a)]  # only the direct step
+    lanes = list(NODES)
     kids = collections.defaultdict(list)
     for k, ps in par.items():
         for p in ps:
@@ -47,13 +60,13 @@ def build():
     for k in order:
         col[k] = 1 + max((col[p] for p in par[k]), default=-1)
     for k in reversed(order):  # things only needed later sit just before their use, so lines stay short
-        if kids[k] and group[k] in ("Survival and exploring", "Electricity", "Flight", "Magic") and k != "w.start":
+        if kids[k] and group[k] != "Create" and k != "w.start":
             col[k] = max(col[k], min(col[c] for c in kids[k]) - 1)
     # long lines get waypoints, so they pass between quests instead of through them
     chain, layers, start = {}, collections.defaultdict(list), {}
     for k in order:
         layers[col[k]].append(k)
-        start[k] = NODES[group[k]][1]
+        start[k] = lanes.index(group[k])
     segs = []
     for k in order:
         for p in par[k]:
@@ -74,7 +87,7 @@ def build():
         right[a].append(b)
     n = max(layers) + 1
     for c in layers:
-        layers[c].sort(key=lambda k: (start[k], str(k)))
+        layers[c].sort(key=lambda k: (lanes.index(group[k if isinstance(k, str) else k[1]]), start[k], str(k)))
     at = {}
 
     def number():
@@ -91,11 +104,12 @@ def build():
 
     number()
     best = (crossings(), {c: list(v) for c, v in layers.items()})
+    lane = lambda k: lanes.index(group[k if isinstance(k, str) else k[1]])  # regions stay together in every column
     for sweep in range(60):
         fwd = sweep % 2 == 0
         for c in (range(1, n) if fwd else range(n - 2, -1, -1)):
             near = left if fwd else right
-            layers[c].sort(key=lambda k: sum(at[x] for x in near[k]) / len(near[k]) if near[k] else at[k])
+            layers[c].sort(key=lambda k: (lane(k), sum(at[x] for x in near[k]) / len(near[k]) if near[k] else at[k]))
             for i, k in enumerate(layers[c]):
                 at[k] = i
         better = True
@@ -104,6 +118,8 @@ def build():
             for c in range(n):
                 for i in range(len(layers[c]) - 1):
                     a, b = layers[c][i:i + 2]
+                    if lane(a) != lane(b):
+                        continue
                     d = sum((at[x] - at[y] > 0) - (at[x] - at[y] < 0) for side in (left, right) for x in side[a] for y in side[b])
                     if d > 0:
                         layers[c][i:i + 2] = [b, a]
@@ -133,7 +149,7 @@ def build():
             for v, _, z in blocks:
                 for k, o in z:
                     y[k] += 0.5 * (v + o - y[k])
-    x = {k: col[k] * COL + (1.2 if k == "c.cake" else 2.4 if k == "c.done" else 0) for k in y}
+    x = {k: col[k] * COL + (1.2 if col[k] == col["c.cake"] else 2.4 if col[k] > col["c.cake"] else 0) for k in y}
     y = {k: round(v * 4) / 4 if isinstance(k, str) else v for k, v in y.items()}
     x0, y0 = -2.0, min(y.values()) - 2.0
     W, H = int((max(x.values()) + 2.5 - x0) * U), int((max(y.values()) + 3.6 - y0) * U)
@@ -171,7 +187,7 @@ def build():
             d.rectangle((cx - tw / 2 - 3, ty - 2, cx + tw / 2 + 2, ty + 8 * big), fill=(22, 20, 24, 225))
             art.text_c(im, int(cx), ty, w, tuple(min(255, int(v * 0.5 + 128)) for v in c), big)
     lx = 24
-    for g, (c, _, _) in NODES.items():  # what the colours mean
+    for g, (c, _) in NODES.items():  # what the colours mean
         d.rectangle((lx, H - 34, lx + 16, H - 18), fill=shade(c, 1), outline=(20, 18, 16, 255))
         art.text(im, lx + 24, H - 34, g, art.CREAM, 2)
         lx += 24 + art.text_w(g, 2) + 40
@@ -182,6 +198,7 @@ def build():
         s = q["sh"] or ("octagon" if q["task"].startswith("kill") else "gear" if size(k) >= 1.5 else "hexagon" if size(k) > 1 else "rsquare")
         return {"shape": s, "size": float(size(k))}
 
+    print(f"flowchart: {len(group)} milestones")
     chapter("flow", "&6The Big Picture", "create:creative_blaze_cake", "guide", "The whole pack, start to finish", [],
             accent=GOLD, icons=["create:andesite_alloy", "create:creative_blaze_cake"], extra_images=[("flowchart", x0, y0, W / U)],
             links=[(k, round(x[k], 3), y[k], look(k)) for k in group])
