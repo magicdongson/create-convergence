@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Create: Convergence status</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --ink:#1d1c1a; --mute:#6b6862; --line:#e4e1db; --track:#ebe8e2;
+          --done:#2f8f5b; --part:#c98a1c; --todo:#b8b3aa; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16161a; --card:#1f1f24; --ink:#ecebe8; --mute:#9a978f; --line:#2e2e35; --track:#2c2c33;
+            --done:#4cc184; --part:#e3a840; --todo:#5a5a63; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui, sans-serif; }
+  main { max-width:900px; margin:0 auto; padding:32px 20px 60px; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  .sub { color:var(--mute); margin:0 0 24px; }
+  .overall { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:24px; }
+  .overall .bar { height:14px; }
+  .big { font-size:34px; font-weight:700; }
+  h2 { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); margin:28px 0 10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px 20px; }
+  .row { padding:14px 0; border-bottom:1px solid var(--line); }
+  .row:last-child { border-bottom:0; }
+  .head { display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
+  .name { font-weight:600; }
+  .pct { font-variant-numeric:tabular-nums; color:var(--mute); white-space:nowrap; }
+  .bar { height:8px; background:var(--track); border-radius:99px; overflow:hidden; margin:8px 0 6px; }
+  .fill { height:100%; border-radius:99px; }
+  .d { background:var(--done); } .p { background:var(--part); } .t { background:var(--todo); }
+  .note { color:var(--mute); font-size:13.5px; }
+  .tag { font-size:11px; font-weight:600; padding:1px 7px; border-radius:99px; margin-left:6px; vertical-align:2px; }
+  .tag.d { color:#fff; } .tag.p { color:#1d1c1a; } .tag.t { color:#fff; }
+  ul { margin:6px 0 0 18px; padding:0; } li { margin:2px 0; }
+  code { font:12.5px ui-monospace, monospace; background:var(--track); padding:1px 5px; border-radius:4px; }
+  .legend { display:flex; gap:16px; color:var(--mute); font-size:13px; margin-top:10px; }
+  .legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; background:var(--c); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Create: Convergence: status</h1>
+  <p class="sub">Instance 1.21.1(1) · 22 Dec 2026 · latest pushed commit <code>477f2ee</code> on <code>main</code></p>
+
+  <div class="overall">
+    <div class="head"><span class="name">The big request: clutter, cross-mod links, progression, recipes</span><span class="big">85%</span></div>
+    <div class="bar"><div class="fill d" style="width:85%"></div></div>
+    <div class="note">Every part is built and pushed. What remains is playing through it in game and a second round of linking mods together.</div>
+    <div class="legend"><span style="--c:var(--done)">done and pushed</span><span style="--c:var(--part)">partly done</span><span style="--c:var(--todo)">not started</span></div>
+  </div>
+
+  <h2>Big request, part by part</h2>
+  <div class="card">
+    <div class="row">
+      <div class="head"><span class="name">Recipe menu clutter (JEI)<span class="tag p" style="background:var(--part)">partial</span></span><span class="pct">80%</span></div>
+      <div class="bar"><div class="fill p" style="width:80%"></div></div>
+      <div class="note">No mod or addon can make JEI tabs collapsible. Instead, 112 categories are grouped in order (crafting, heat, food, processing, magic) and 15 duplicate categories are hidden. If you want, the Collapsible Groups addon can fold the item list.</div>
+    </div>
+    <div class="row">
+      <div class="head"><span class="name">No 50 ways to make the same thing (2–4 max)<span class="tag d" style="background:var(--done)">done</span></span><span class="pct">100%</span></div>
+      <div class="bar"><div class="fill d" style="width:100%"></div></div>
+      <div class="note">An audit of 12,435 recipes found only about 20 non-basic items with more than 4 ways to make them. 61 redundant routes and exact duplicates are disabled, and Cataclysm's broken wall recipe is fixed.</div>
+    </div>
+    <div class="row">
+      <div class="head"><span class="name">Bosses ordered by difficulty<span class="tag d" style="background:var(--done)">done</span></span><span class="pct">100%</span></div>
+      <div class="bar"><div class="fill d" style="width:100%"></div></div>
+      <div class="note">Cataclysm eye quests are chained mech, abyss, flame/cursed, storm, void, desert, monstrous. The Dead King and Tyros (1000 HP each) come after the storm boss. The duplicate Tyros quest was removed.</div>
+    </div>
+    <div class="row">
+      <div class="head"><span class="name">Gear strength matches tier (recipes)<span class="tag d" style="background:var(--done)">done</span></span><span class="pct">100%</span></div>
+      <div class="bar"><div class="fill d" style="width:100%"></div></div>
+      <div class="note">Gear with netherite stats made from cheap materials is now gated:
+        <ul><li>Wolfram and Bostrox gear need a Precision Mechanism.</li><li>Clogger armour upgrades from netherite.</li><li>Flaming Ruby gear needs a netherite ingot.</li></ul>
+        Aeternium stays as it is because it is expensive.</div>
+    </div>
+    <div class="row">
+      <div class="head"><span class="name">Quests updated and ordered by progression<span class="tag d" style="background:var(--done)">done</span></span><span class="pct">100%</span></div>
+      <div class="bar"><div class="fill d" style="width:100%"></div></div>
+      <div class="note">There are now 779 quests. New ones cover the Wilden Chimera, Wither, Ender Dragon, the Thaumaturge chain to the Hierophant, the Warden and the Elder Guardian. The quest checker finds no quest that comes before something it needs.</div>
+    </div>
+    <div class="row">
+      <div class="head"><span class="name">Mods more involved with each other<span class="tag p" style="background:var(--part)">partial</span></span><span class="pct">60%</span></div>
+      <div class="bar"><div class="fill p" style="width:60%"></div></div>
+      <div class="note">Existing links count 156 mod pairs. New this session: meat dishes made from mob drops across 5 mods, the nightdemonloot recipe now uses a heavy tooth from Undead Revamped, and Wolfram gear needs a Create mechanism. A wider pass is still open.</div>
+    </div>
+    <div class="row">
+      <div class="head"><span class="name">Sanity checks<span class="tag d" style="background:var(--done)">done</span></span><span class="pct">100%</span></div>
+      <div class="bar"><div class="fill d" style="width:100%"></div></div>
+      <div class="note">All recipe ids resolve, and the quest generator found no sanity errors, overlaps or tangled lines. The game loads with no new errors. The only errors are 4 upstream Farmer's Spell botany pot recipes, which were already there.</div>
+    </div>
+    <div class="row">
+      <div class="head"><span class="name">Played in game by hand<span class="tag t" style="background:var(--todo)">to do</span></span><span class="pct">0%</span></div>
+      <div class="bar"><div class="fill t" style="width:0%"></div></div>
+      <div class="note">Not checked in game yet: the new quests, map icons, dish tooltips, and the obelisk with shaders on.</div>
+    </div>
+  </div>
+
+  <h2>Other requests this session</h2>
+  <div class="card">
+    <div class="row">
+      <div class="head"><span class="name">Food buffs scale with processing<span class="tag d" style="background:var(--done)">done</span></span><span class="pct">100%</span></div>
+      <div class="bar"><div class="fill d" style="width:100%"></div></div>
+      <div class="note">Across the whole pack, more crafting steps give longer or stronger buffs, and rarely both. 5,390 items are indexed.</div>
+    </div>
+    <div class="row">
+      <div class="head"><span class="name">Rarer or stronger mob gives bigger buffs; bosses biggest<span class="tag d" style="background:var(--done)">done</span></span><span class="pct">100%</span></div>
+      <div class="bar"><div class="fill d" style="width:100%"></div></div>
+      <div class="note">Foods by source tier: 404 common, 76 uncommon, 33 rare, 28 boss. Boss foods last twice as long and are 2 levels stronger. The dragon's meat counts as a boss food.</div>
+    </div>
+    <div class="row">
+      <div class="head"><span class="name">Custom dishes from animal drops, with their own textures<span class="tag d" style="background:var(--done)">done</span></span><span class="pct">100%</span></div>
+      <div class="bar"><div class="fill d" style="width:100%"></div></div>
+      <div class="note">15 dishes, including mammoth jerky, mammoth pot roast, primal stew, megafauna platter, crab cakes, toxlacanth roll and more.</div>
+    </div>
+    <div class="row">
+      <div class="head"><span class="name">Map icons for modded mobs<span class="tag d" style="background:var(--done)">done</span></span><span class="pct">95%</span></div>
+      <div class="bar"><div class="fill d" style="width:95%"></div></div>
+      <div class="note">44 GeckoLib mobs now show their face on the Diorama radar, and 51 icons load. Mobs with standard models already had faces. 5 mobs have no usable head, including the Pyromancer and Archevoker.</div>
+    </div>
+    <div class="row">
+      <div class="head"><span class="name">Animal spawns +50%<span class="tag d" style="background:var(--done)">done</span></span><span class="pct">100%</span></div>
+      <div class="bar"><div class="fill d" style="width:100%"></div></div>
+      <div class="note">A new world had 352 farm animals in 682 chunks, up from 74 in 512.</div>
+    </div>
+    <div class="row">
+      <div class="head"><span class="name">C2ME added<span class="tag d" style="background:var(--done)">done</span></span><span class="pct">100%</span></div>
+      <div class="bar"><div class="fill d" style="width:100%"></div></div>
+      <div class="note">It clashed with Subterrous, which caused chunk upgrade errors. One C2ME option is turned off, and now there are 0 chunk errors.</div>
+    </div>
+    <div class="row">
+      <div class="head"><span class="name">Texture and shader fixes<span class="tag d" style="background:var(--done)">done</span></span><span class="pct">100%</span></div>
+      <div class="bar"><div class="fill d" style="width:100%"></div></div>
+      <div class="note">Fixed:
+        <ul><li>Emissive ores glowing on non-ore pixels.</li><li>17 obsidian textures recoloured.</li><li>Sheep eyes, plus husk, cow and pig textures.</li><li>The Eldritch Obelisk showing through blocks with shaders on.</li><li>The crow sound is off.</li></ul></div>
+    </div>
+    <div class="row">
+      <div class="head"><span class="name">Weather mods: Living Wind, Living Horizons, Weather Glass<span class="tag d" style="background:var(--done)">done</span></span><span class="pct">100%</span></div>
+      <div class="bar"><div class="fill d" style="width:100%"></div></div>
+      <div class="note">Integrated. Create: Sky is disabled.</div>
+    </div>
+    <div class="row">
+      <div class="head"><span class="name">Continue automatically when limits reset<span class="tag t" style="background:var(--todo)">not possible</span></span><span class="pct">n/a</span></div>
+      <div class="bar"><div class="fill t" style="width:0%"></div></div>
+      <div class="note">A session only resumes when you send a message. <code>HANDOFF.md</code> is kept current, so any message picks up where this left off.</div>
+    </div>
+  </div>
+
+  <h2>Next up</h2>
+  <div class="card">
+    <div class="row"><div class="note">
+      <ul>
+        <li>Play through the new boss quests, map icons and dish tooltips.</li>
+        <li>A wider pass to connect more mods together.</li>
+        <li>Optional: the Collapsible Groups addon for the JEI item list.</li>
+        <li>Older items still open in <code>HANDOFF.md</code>: GUI textures, goat sounds and atmosphere effects in the Ashen bundle.</li>
+      </ul>
+    </div></div>
+  </div>
+</main>
+</body>
+</html>
