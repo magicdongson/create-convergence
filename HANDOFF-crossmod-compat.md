@@ -12,7 +12,15 @@ Branch `claude/crossmod-compat-4ac2af`. Last updated 2026-12-22.
   - Create: Trading Floor 3.0.16
 - **Added to the branch** (`mods.lock.json` + `minecraft/mods/.index/*.pw.toml`): items 1, 3 and 9 only. Restore the jars with `tools/fetch_mods.py`.
 - **Item 7 (Create Ars Nouveau) is ON HOLD.** Its jar has real problems (see Known issues), so it waits for the user's decision.
-- **Test launch pending:** another session's launch was running, and one launch is allowed at a time.
+- **Test launch done (2026-12-22 15:35), items 1, 3 and 9 in "Test World":**
+  - The game loaded and the player joined.
+  - Recipe parse errors: 66, the same as the run before. All of them come from recipes for mods that aren't installed.
+  - No errors or exceptions from deployer, trading_floor or createarscompat.
+  - Deployer's bundled compat_manager, constants_manager and mixinextras loaded.
+  - Trading Floor logs a harmless `${mod_id}.refmap.json` warning.
+  - Create: Thaumaturgy's Essentia Packager and Gauge recipes need feature `essentia_logistics`, mod `deployer` and the item to exist. The Pech Trading Depot needs `pech_trading` and `trading_floor`. All of these are now met. **Not yet seen in EMI or by hand:** the Packager and Gauge recipes, the Mechanical Arm on an Arcane Pedestal, and the Trading Depot.
+  - Afterwards the main checkout was restored: the test jars and the three new configs were removed, and the JEI ini line was reverted. The line JEI added (`trading_floor:potential_villager_trade`) is now in this branch's copy of the ini.
+  - Default configs are kept in the scratchpad only. `trading_floor-server.toml`: `maxTradePerWork = 4`, villagers gain XP from depot trades, depots make no XP.
 
 ## Findings so far (details in CROSSMOD_AUDIT.md)
 - **Base mods:** Create 6.0.10, Ars 5.14.0, Iron's 3.16.5 and Cataclysm 3.33 are the latest 1.21.1 NeoForge versions. Thaumaturge 1.1.1's latest version can't be checked: it is not on Modrinth, and cfwidget found no CurseForge slug.
@@ -22,7 +30,13 @@ Branch `claude/crossmod-compat-4ac2af`. Last updated 2026-12-22.
 - **No KubeJS Thaumaturge exists.** Recommendation: keep the Python generator, no KubeJS.
 - **Rejected:** Cataclysm x Create Integration, NeoCreate: Cataclysm, Create: Ars Nouveau Compat, Recipe Integration, Ars Technic, Electrodynamic Thaumaturgy.
 
-## What's next (once the user approves)
+## What's next
+- **Ask the user about item 7:** leave it out (recommended), or install it with generator overrides that restore the 36 Ars recipes and the novice spell book and disable the Sauce Lib recipes. The 183 textures would still change.
+- **Check by hand in game:** in EMI, Arcane Workbench recipes for the Essentia Packager and Gauge; the Mechanical Arm targets an Arcane Pedestal; the Trading Depot trades with a villager.
+- **Before merging Trading Floor,** audit villager-trade exploits, in particular the Electrician and other modded trades.
+- **To install on main** after the merge: `python3 tools/fetch_mods.py`. It reads `mods.lock.json` and checks sha1.
+
+## Remaining audit items (not approved yet)
 Recommended picks are items 1-6, 8 and 10 of audit §6.
 1. **Downloads into the scratchpad:** Create: Deployer API 1.3.0 (Modrinth `deployer`) and Create: Ars Compat 1.0.1 (Modrinth `create-ars-noua`). Optional: Create Ars Nouveau 1.20.6 (`create-ars-nouveau`).
    - Read each jar's `neoforge.mods.toml` and contents first.
