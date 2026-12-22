@@ -224,3 +224,23 @@ Backup: `build_ashen_bundle.py.bak4`. Rebuild: `python3 build_ashen_bundle.py ou
 - **Ores not Ashen (thaumaturge amber/cinnabar/quartz):** the bright ore blobs are separate `ore_*_overlay.png` textures, and the ashenify name filter skipped every "overlay". The base stone was styled, the coloured blobs stayed vanilla-bright (Eclipse emissive ores then makes them glow). Overlays are now recoloured when the name has `ore`. Other fixes in the same filter: "sheet" no longer hits 27 IE `sheetmetal_*`, "water" no longer hits waterwheel/watermill, "glow" no longer hits `glowing_pillar_*`/`glowshroom` blocks (only `_glow` layers). Vanilla block textures that no source pack provides are now included (`ASHEN_VANILLA`): 20 (cauldron_bottom, blackstone_top, podzol_top, deepslate_top, iron_trapdoor, beacon, wheat_stage6/7, dirt_path, bamboo_fence...). Ashen already covers the rest of vanilla. Net: 6013 -> 6140 recoloured. Kept skipped: tint-index textures, `_e/_s/_n` PBR maps, `_glow` layers, connected-texture sheets (extend_ashen handles those), leaves/vines/grass. Debug: `ASHEN_DEBUG=/path/dec.json` dumps every decision.
 - **Grey squares in the sky:** Ashen's `environment/clouds.png` is a soft speckled 1.21.2+ mask (57% of texels non-zero, 218 alpha levels). 1.21.1 cloud code, and Create Atmospherics (cloudStyle VANILLA, draws vanilla clouds under shaders even though Eclipse has `clouds=off`), makes one 12 px cube per texel with alpha >= 10, so the sky filled with lone grey cubes. New step "cloud texture repair" replaces any non-binary clouds.png with vanilla's. If you want the vanilla clouds gone under Eclipse, set `renderCloudsWithShaders=false` in `config/aeronauticswinds-client.toml` (not changed). No `optifine/sky` files exist; sun/moon/rain/snow/end_sky sizes match vanilla.
 - Not done: screenshot 2 (dark purple block with pink patches) was not pinned to a single texture; cinnabar overlay is the likely match (same class of bug), the deep-blue neighbour is probably an ordinary styled stone in cave light.
+
+## 2026-12-22 session 2 (Claude): clutter, progression, food, map
+Done and pushed:
+- **Eclipse emissive ores** only glow on saturated pixels (`convergence-src/tools/patch_shader_ids.py`). **Obsidian** recolour and **sheep/husk/cow/pig** Ashen texture fixes in `build_ashen_bundle.py`. The Thaumaturge Eldritch Obelisk no longer shows through blocks with shaders on: own mod `convergence-src/shaderfixes` (mixin into Thaumaturge's `LateWorldRenderQueue`).
+- **C2ME** added. `config/c2me.toml` sets `optimizeStructureWeightSampler=false` because it conflicts with Subterrous.
+- **Animal spawns +50%**: `gen/modules/96_spawns.py`.
+- **JEI**: no addon can make tabs collapsible. `config/jei/client/recipe-category-sort-order.ini` groups categories (crafting, then heat, food, processing, magic) and hides 15 duplicate categories.
+- **Flavor Buffs** (`convergence-src/flavorbuffs`), food buffs scaled two ways:
+  - By processing depth (`Depth.java`): longer, stronger, or rarely both.
+  - By source-mob tier (`Sources.java`): common, uncommon, rare and boss. Bosses give the biggest buffs.
+  - 15 custom meat dishes come from `res/flavorbuffs_foods.json`, with art from `tools/dish_art.py` and recipes from `gen/modules/97_dishes.py`.
+- **Recipe clutter**: `gen/modules/98_dedupe.py` disables 61 duplicate routes and fixes Cataclysm's azure seastone wall. The audit files are in the scratchpad: `duplicates_report.md` and `disable_proposal.json`.
+- **Map icons**: `gen/modules/99_map_icons.py` builds Xaero-format radar icons for 44 GeckoLib mobs; Diorama reads that format. Each icon is the head face cut from the geo plus the texture (Ashen version first). Mobs with vanilla-style models already get faces from Diorama itself.
+PENDING:
+- **Progression fixes** from the boss/gear audit, covering quest order and gear recipe gating. The agent that was applying them may not have finished. If `git status` shows edits in `convergence-src/qc_*.py` or `gen/modules`, review them, regenerate, run `tools/quest_flow.py` and commit. The full plan is in the report's Q1-Q13 and R1-R12. Key points:
+  - Chain the Cataclysm bosses mech → abyss → flame/cursed → storm → void → desert → monstrous.
+  - Move Iron's Dead King and Tyros after the Cataclysm bosses and merge the duplicate Tyros quest.
+  - Add quests for Wilden Chimera, the Wither, the Ender Dragon and the Hierophant.
+  - Gate gear: Wolfram gear needs a precision mechanism, Clogger armour upgrades from netherite, Flaming Ruby armour needs netherite, and nightdemonloot uses heavytooth.
+- In-game look not done yet: the map icons, the obelisk with shaders, and the dish tooltips.
