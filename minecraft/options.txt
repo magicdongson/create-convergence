@@ -362,10 +362,10 @@ key_key.create_thaumaturgy.aura_view_mode:key.keyboard.u
 key_key.create_thaumaturgy.aura_view_mark:key.keyboard.i:ALT
 key_key.create_thaumaturgy.flux_signs:key.keyboard.o
 key_key.lendersdelight.open_stat:key.keyboard.l:ALT
-key_key.legendary_monsters.fiery_boots_ability:key.keyboard.x
-key_key.legendary_monsters.mossy_chestplate_ability:key.keyboard.r
-key_key.legendary_monsters.roar_ability:key.keyboard.r
-key_key.legendary_monsters.helmet_ability:key.keyboard.c
+key_key.legendary_monsters.fiery_boots_ability:key.keyboard.backslash
+key_key.legendary_monsters.mossy_chestplate_ability:key.keyboard.y
+key_key.legendary_monsters.roar_ability:key.keyboard.left.bracket
+key_key.legendary_monsters.helmet_ability:key.keyboard.right.bracket
 key_key.irons_spellbooks.spell_wheel:key.keyboard.grave.accent
 key_key.irons_spellbooks.spell_wheel_toggle:key.keyboard.unknown
 key_key.irons_spellbooks.spellbook_cast:key.keyboard.v
@@ -385,7 +385,7 @@ key_key.irons_spellbooks.spell_quick_cast_12:key.keyboard.unknown
 key_key.irons_spellbooks.spell_quick_cast_13:key.keyboard.unknown
 key_key.irons_spellbooks.spell_quick_cast_14:key.keyboard.unknown
 key_key.irons_spellbooks.spell_quick_cast_15:key.keyboard.unknown
-key_key.kaleidoscope_contraption.remove_block:key.keyboard.r
+key_key.kaleidoscope_contraption.remove_block:key.keyboard.unknown
 key_key.wan_ancient_beasts.special_ability:key.keyboard.apostrophe
 key_key.tyzs_skills.open_menu:key.keyboard.i
 key_key.tyzs_skills.open_wheel:key.keyboard.unknown
