@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "lendersdelight:lionfish_slice"
+    },
+    {
+      "item": "lendersdelight:lionfish_slice"
+    },
+    {
+      "tag": "c:foods/cooked_rice"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "lendersdelight:lionfish_roll"
+  }
+}

@@ -50,8 +50,8 @@ chapter("welcome", "&6Welcome to Convergence", "create:creative_blaze_cake", "gu
       "Trade him a &fBook&r for the &eDinosaur Guidebook&r.", sub="Your safety net", deps="w.start", x=-2.5, y=4.5,
       icon="ec_ad:guidebook", xp=10),
     Q("w.map", "check", "Where to go next", "&6Main Questline&r: Andesite, Brass, Electric, Arcane, Skyward, Boss Gauntlet, Convergence.\n"
-      "&dMagic&r: Ars Nouveau, Thaumaturge, Iron's Spells, Artifice.\n&aSurvival&r: Legendary Survival, Backpacks, Fossils, Cataclysm spoils, Underground, Wilds, Kitchen.\n"
-      "&bEngineering&r: Brass Terminal storage, Create extras, Home & decor, Skills.", sub="Chapter index", deps="w.start", x=2.5, y=4.5,
+      "&dMagic&r: Ars Nouveau, Thaumaturge, Iron's Spells, Artifice.\n&aSurvival&r: Legendary Survival, Backpacks, Fossils, Cataclysm spoils, Underground, Wilds, Kitchen, Legendary Monsters, Kaleidoscope Kitchen, Lead and Silver.\n"
+      "&bEngineering&r: Brass Terminal storage, Create extras, Home & decor, Skills, Cast and Forge, Gear Extras.", sub="Chapter index", deps="w.start", x=2.5, y=4.5,
       icon="minecraft:filled_map", xp=10),
 ], xp=10, accent=art.BRASS_L, icons=["create:creative_blaze_cake", "create:precision_mechanism"])
 

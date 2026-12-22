@@ -1,0 +1,26 @@
+#Draw the side panels beside the player inventory.
+enabled = true
+
+[show]
+	#Show the curios panel (only when its mod is loaded).
+	curios = true
+	#Show the backpack panel (only when its mod is loaded).
+	backpack = true
+	#Show the skills panel (only when its mod is loaded).
+	skills = true
+	#Show the irons panel (only when its mod is loaded).
+	irons = true
+	#Show the ars panel (only when its mod is loaded).
+	ars = true
+
+[collapsed]
+	#Collapsed state; toggled by clicking the panel header.
+	curios = false
+	#Collapsed state; toggled by clicking the panel header.
+	backpack = false
+	#Collapsed state; toggled by clicking the panel header.
+	skills = false
+	#Collapsed state; toggled by clicking the panel header.
+	irons = false
+	#Collapsed state; toggled by clicking the panel header.
+	ars = false

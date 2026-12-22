@@ -290,11 +290,43 @@
 		}
 		{
 			height: 2.334d
-			image: "convergence:textures/quests/web_framed.png"
+			image: "convergence:textures/quests/web_castforge.png"
 			rotation: 0.0d
 			width: 30.8d
 			x: 13.2d
 			y: 76.5d
+		}
+		{
+			height: 2.334d
+			image: "convergence:textures/quests/web_metals.png"
+			rotation: 0.0d
+			width: 30.8d
+			x: 13.2d
+			y: 78.75d
+		}
+		{
+			height: 2.334d
+			image: "convergence:textures/quests/web_legends.png"
+			rotation: 0.0d
+			width: 30.8d
+			x: 13.2d
+			y: 81.0d
+		}
+		{
+			height: 2.334d
+			image: "convergence:textures/quests/web_kaleido.png"
+			rotation: 0.0d
+			width: 30.8d
+			x: 13.2d
+			y: 83.25d
+		}
+		{
+			height: 2.334d
+			image: "convergence:textures/quests/web_framed.png"
+			rotation: 0.0d
+			width: 30.8d
+			x: 13.2d
+			y: 85.5d
 		}
 		{
 			height: 31.5d
@@ -305,7 +337,7 @@
 			y: 12.5d
 		}
 	]
-	order_index: 36
+	order_index: 41
 	progression_mode: "flexible"
 	quest_links: [
 		{
@@ -1591,31 +1623,199 @@
 		}
 		{
 			hide_dependency_lines: true
-			id: "20D3EEE4816E96C8"
-			linked_quest: "0916C56C20DA2939"
+			id: "710EEAF894FE3FC7"
+			linked_quest: "64FD37D6D91FB34F"
 			x: 7.4d
 			y: 76.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "5A57E4A15A594400"
-			linked_quest: "28085EAF0CD8990E"
+			id: "430B1C5D6147E7D6"
+			linked_quest: "19835D86DB9123BD"
 			x: 9.200000000000001d
 			y: 76.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "28510EB2AA3E836A"
-			linked_quest: "525F8A0AF31469FE"
+			id: "776CEEE0BC5946AC"
+			linked_quest: "4D62293CE46499DD"
 			x: 11.0d
 			y: 76.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "1E992619C0B86C1C"
-			linked_quest: "22B3E177912E6EA3"
+			id: "04C5ED5F7B91CBB1"
+			linked_quest: "23AA39CB698BD692"
 			x: 12.8d
 			y: 76.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "7C923663A4EAC0C3"
+			linked_quest: "7F38FD0B3322D4CC"
+			x: 14.600000000000001d
+			y: 76.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "12F10776E6EB9276"
+			linked_quest: "5026DAA198FA165D"
+			x: 16.4d
+			y: 76.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "772C305AF00E67A8"
+			linked_quest: "20EE757609B85A22"
+			x: 7.4d
+			y: 78.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "38E979ACCD7C50CE"
+			linked_quest: "1681BD31A58ACB41"
+			x: 9.200000000000001d
+			y: 78.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6A236A2591C2C21F"
+			linked_quest: "5B8F504BE6EE03B1"
+			x: 11.0d
+			y: 78.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1C173D66ADFA2745"
+			linked_quest: "56AB36F6B2C5666E"
+			x: 12.8d
+			y: 78.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6B8F3AD343B063ED"
+			linked_quest: "676C77830F8044CF"
+			x: 14.600000000000001d
+			y: 78.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0B9050D89748DC08"
+			linked_quest: "006AC72711111D44"
+			x: 16.4d
+			y: 78.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "61936BFEA598A1C9"
+			linked_quest: "23866190FAA54A6F"
+			x: 7.4d
+			y: 81.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1D76B20A674C5A23"
+			linked_quest: "7A004012884CCE54"
+			x: 9.200000000000001d
+			y: 81.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "7E8D1835901970AD"
+			linked_quest: "57FB569AB41F5194"
+			x: 11.0d
+			y: 81.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "220E66EFC1BAE509"
+			linked_quest: "107BCAB9473AE3FC"
+			x: 12.8d
+			y: 81.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "26D3A1796B1138C7"
+			linked_quest: "6CD553F855BB1CC9"
+			x: 14.600000000000001d
+			y: 81.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "7181024EC11AA5FF"
+			linked_quest: "234C964128AB7FC3"
+			x: 16.4d
+			y: 81.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "06F858DB6DD69642"
+			linked_quest: "6056C140F5FE4CAC"
+			x: 7.4d
+			y: 83.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3B9DB7BAF347C140"
+			linked_quest: "6F845C1FF8A2C655"
+			x: 9.200000000000001d
+			y: 83.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "63BEFD6CF2F9FFD2"
+			linked_quest: "5FE2341A326DFCD2"
+			x: 11.0d
+			y: 83.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "2081B04A27F1A24B"
+			linked_quest: "7900B4EB952115A6"
+			x: 12.8d
+			y: 83.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "32CE17523D2649B2"
+			linked_quest: "6F388D59867B7F79"
+			x: 14.600000000000001d
+			y: 83.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "7B3FB7738BBB13B6"
+			linked_quest: "34CE4A16A0D9BF99"
+			x: 16.4d
+			y: 83.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "1A68A2482E61C554"
+			linked_quest: "0916C56C20DA2939"
+			x: 7.4d
+			y: 85.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "4719BF1E33F1A2A6"
+			linked_quest: "28085EAF0CD8990E"
+			x: 9.200000000000001d
+			y: 85.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "74AFFB878A1E86D2"
+			linked_quest: "525F8A0AF31469FE"
+			x: 11.0d
+			y: 85.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "40362C897AC769E1"
+			linked_quest: "22B3E177912E6EA3"
+			x: 12.8d
+			y: 85.5d
 		}
 	]
 	quests: [
@@ -2199,6 +2399,74 @@
 		}
 		{
 			icon: {
+				id: "create_wt:iron_pickaxe_head"
+			}
+			id: "15CDB6217EBEB623"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "526D08E42AB7C2F4"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 76.5d
+		}
+		{
+			icon: {
+				id: "oreganized:silver_mirror"
+			}
+			id: "5980A7377DB6E6EB"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4D65D7C3E2327B86"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 78.75d
+		}
+		{
+			icon: {
+				id: "legendary_monsters:eye_of_moss"
+			}
+			id: "6640BEB307986325"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "2DED727A3E1D4A27"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 81.0d
+		}
+		{
+			icon: {
+				id: "kaleidoscope_cookery:pot"
+			}
+			id: "1654585ED73A844C"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "6A51C7B3905EDEE1"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 83.25d
+		}
+		{
+			icon: {
 				id: "framedblocks:framing_saw"
 			}
 			id: "0874C8872CF38315"
@@ -2212,7 +2480,7 @@
 				}
 			]
 			x: 0.95d
-			y: 76.5d
+			y: 85.5d
 		}
 		{
 			icon: {
@@ -2229,7 +2497,7 @@
 				}
 			]
 			x: 0.95d
-			y: 78.75d
+			y: 87.75d
 		}
 	]
 }

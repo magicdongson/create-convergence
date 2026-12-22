@@ -47,3 +47,10 @@ BASE = {"ec_ad:chorusoatl_egg", "occultism:book_of_binding_bound_foliot", "occul
 # their loot entries are side finds, or the quest text already covers them
 NO_LINE = {"create:blaze_burner", "create:builders_tea", "create_connected:blue_fan_dyeing_catalyst", "create_wizardry:arcane_block",
            "farmersdelight:canvas_rug", "irons_spellbooks:mithril_ingot"}
+
+# Legendary Monsters bosses drop these in code (seen in Frostbitten_GolemEntity and Withered_AbominationEntity), not in a loot table.
+HINTS.update({
+    "lm.greatfrost": "The &ePrimal Ice Shard&r is dropped by the Frostbitten Golem itself.",
+    "lm.scythe": "The &eWithered Horn&r is dropped by the Withered Abomination itself.",
+})
+BASE |= {"legendary_monsters:primal_ice_shard", "legendary_monsters:withered_horn"}

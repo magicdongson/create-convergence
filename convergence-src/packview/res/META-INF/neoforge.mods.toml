@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="packview"
+version="1.0.0"
+displayName="Pack View"
+authors="Generated for this instance"
+description='''Side panels beside the player inventory: equipped curios, backpacks, Tyz's skills, Iron's spellbook and Ars Nouveau spell book. Read-only, except the backpack button, which uses Backpacked's own open message. Each panel collapses with its header; Mods > Pack View > Config turns panels off.'''
+
+[[dependencies.packview]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.packview]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="CLIENT"

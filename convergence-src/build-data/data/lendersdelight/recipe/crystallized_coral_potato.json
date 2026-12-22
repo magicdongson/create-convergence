@@ -1,0 +1,21 @@
+{
+  "type": "farmersdelight:cooking",
+  "container": {
+    "count": 1,
+    "id": "minecraft:potato"
+  },
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "item": "cataclysm:crystallized_coral_fragments"
+    },
+    {
+      "tag": "c:grain/rice"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "lendersdelight:crystallized_coral_potato"
+  }
+}

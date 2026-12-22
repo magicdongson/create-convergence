@@ -1,0 +1,17 @@
+{
+ "_doc": "Armor and tools for alloys that had no gear in the pack. One source for: registration (AlloyGear.java), textures/models/lang/tags (tools/alloygear_art.py) and recipes (gen/modules/85c_alloy_gear.py). armor: points per slot, toughness, knockback (0..1), durability = vanilla multiplier (iron 15, diamond 33). tool: uses, speed, damage = attack damage bonus (iron 2, diamond 3), incorrect = block tag the tier cannot drop. colour: dark and light ends of the metal ramp that replaces vanilla iron's greys. Place: iron 15 armor/250 uses < bronze < brass, constantan < steel (Alloyed: 18 armor, toughness 1, 1000 uses, damage 3) < diamond.",
+ "materials": [
+  {"id": "bronze", "name": "Bronze", "repair": "c:ingots/bronze", "enchantability": 12,
+   "armor": {"helmet": 2, "chestplate": 6, "leggings": 5, "boots": 2, "toughness": 0.5, "knockback": 0.0, "durability": 18},
+   "tool": {"uses": 350, "speed": 6.0, "damage": 2.0, "incorrect": "minecraft:incorrect_for_iron_tool"},
+   "colour": [[70, 38, 18], [236, 168, 96]]},
+  {"id": "brass", "name": "Brass", "repair": "c:ingots/brass", "enchantability": 22,
+   "armor": {"helmet": 3, "chestplate": 6, "leggings": 5, "boots": 2, "toughness": 1.0, "knockback": 0.0, "durability": 20},
+   "tool": {"uses": 420, "speed": 8.0, "damage": 2.0, "incorrect": "minecraft:incorrect_for_iron_tool"},
+   "colour": [[86, 58, 18], [255, 226, 128]]},
+  {"id": "constantan", "name": "Constantan", "repair": "c:ingots/constantan", "enchantability": 9,
+   "armor": {"helmet": 2, "chestplate": 6, "leggings": 6, "boots": 2, "toughness": 0.5, "knockback": 0.1, "durability": 25},
+   "tool": {"uses": 650, "speed": 6.0, "damage": 2.5, "incorrect": "minecraft:incorrect_for_iron_tool"},
+   "colour": [[78, 46, 40], [232, 190, 170]]}
+ ]
+}

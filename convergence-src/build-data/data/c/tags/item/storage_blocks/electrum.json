@@ -3,6 +3,10 @@
   "values": [],
   "remove": [
     {
+      "id": "oreganized:electrum_block",
+      "required": false
+    },
+    {
       "id": "immersiveengineering:storage_electrum",
       "required": false
     }

@@ -3,6 +3,10 @@
   "values": [],
   "remove": [
     {
+      "id": "oreganized:lead_nugget",
+      "required": false
+    },
+    {
       "id": "cgs:lead_nugget",
       "required": false
     }

@@ -2,6 +2,634 @@
   "replace": false,
   "values": [
     {
+      "id": "alloyed:steel_block",
+      "required": false
+    },
+    {
+      "id": "alloyed:steel_nugget",
+      "required": false
+    },
+    {
+      "id": "alloyed:steel_sheet",
+      "required": false
+    },
+    {
+      "id": "oreganized:deepslate_lead_ore",
+      "required": false
+    },
+    {
+      "id": "oreganized:deepslate_silver_ore",
+      "required": false
+    },
+    {
+      "id": "oreganized:electrum_ingot",
+      "required": false
+    },
+    {
+      "id": "oreganized:electrum_nugget",
+      "required": false
+    },
+    {
+      "id": "oreganized:lead_ingot",
+      "required": false
+    },
+    {
+      "id": "oreganized:lead_nugget",
+      "required": false
+    },
+    {
+      "id": "oreganized:lead_ore",
+      "required": false
+    },
+    {
+      "id": "oreganized:raw_lead",
+      "required": false
+    },
+    {
+      "id": "oreganized:raw_lead_block",
+      "required": false
+    },
+    {
+      "id": "oreganized:raw_silver",
+      "required": false
+    },
+    {
+      "id": "oreganized:raw_silver_block",
+      "required": false
+    },
+    {
+      "id": "oreganized:silver_ingot",
+      "required": false
+    },
+    {
+      "id": "oreganized:silver_nugget",
+      "required": false
+    },
+    {
+      "id": "oreganized:silver_ore",
+      "required": false
+    },
+    {
+      "id": "create_wt:aquite_axe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:aquite_glaive",
+      "required": false
+    },
+    {
+      "id": "create_wt:aquite_glaive_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:aquite_glaive_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:aquite_glaive_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:aquite_hammer",
+      "required": false
+    },
+    {
+      "id": "create_wt:aquite_hammer_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:aquite_hoe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:aquite_katana",
+      "required": false
+    },
+    {
+      "id": "create_wt:aquite_katana_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:aquite_katana_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:aquite_katana_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:aquite_mace",
+      "required": false
+    },
+    {
+      "id": "create_wt:aquite_mace_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:aquite_mace_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:aquite_mace_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:aquite_pickaxe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:aquite_shovel_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:aquite_sword_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:calorite_axe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:calorite_glaive",
+      "required": false
+    },
+    {
+      "id": "create_wt:calorite_glaive_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:calorite_glaive_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:calorite_glaive_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:calorite_hammer",
+      "required": false
+    },
+    {
+      "id": "create_wt:calorite_hammer_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:calorite_hoe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:calorite_katana",
+      "required": false
+    },
+    {
+      "id": "create_wt:calorite_katana_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:calorite_katana_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:calorite_katana_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:calorite_mace",
+      "required": false
+    },
+    {
+      "id": "create_wt:calorite_mace_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:calorite_mace_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:calorite_mace_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:calorite_pickaxe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:calorite_shovel_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:calorite_sword_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:charoite_axe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:charoite_glaive",
+      "required": false
+    },
+    {
+      "id": "create_wt:charoite_glaive_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:charoite_glaive_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:charoite_glaive_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:charoite_hammer",
+      "required": false
+    },
+    {
+      "id": "create_wt:charoite_hammer_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:charoite_hoe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:charoite_katana",
+      "required": false
+    },
+    {
+      "id": "create_wt:charoite_katana_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:charoite_katana_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:charoite_katana_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:charoite_mace",
+      "required": false
+    },
+    {
+      "id": "create_wt:charoite_mace_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:charoite_mace_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:charoite_mace_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:charoite_pickaxe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:charoite_shovel_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:charoite_sword_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:desh_axe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:desh_glaive",
+      "required": false
+    },
+    {
+      "id": "create_wt:desh_glaive_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:desh_glaive_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:desh_glaive_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:desh_hammer",
+      "required": false
+    },
+    {
+      "id": "create_wt:desh_hammer_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:desh_hoe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:desh_katana",
+      "required": false
+    },
+    {
+      "id": "create_wt:desh_katana_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:desh_katana_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:desh_katana_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:desh_mace",
+      "required": false
+    },
+    {
+      "id": "create_wt:desh_mace_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:desh_mace_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:desh_mace_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:desh_pickaxe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:desh_shovel_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:desh_sword_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:diopside_axe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:diopside_glaive",
+      "required": false
+    },
+    {
+      "id": "create_wt:diopside_glaive_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:diopside_glaive_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:diopside_glaive_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:diopside_hammer",
+      "required": false
+    },
+    {
+      "id": "create_wt:diopside_hammer_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:diopside_hoe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:diopside_katana",
+      "required": false
+    },
+    {
+      "id": "create_wt:diopside_katana_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:diopside_katana_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:diopside_katana_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:diopside_mace",
+      "required": false
+    },
+    {
+      "id": "create_wt:diopside_mace_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:diopside_mace_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:diopside_mace_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:diopside_pickaxe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:diopside_shovel_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:diopside_sword_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:horizonite_axe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:horizonite_glaive",
+      "required": false
+    },
+    {
+      "id": "create_wt:horizonite_glaive_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:horizonite_glaive_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:horizonite_glaive_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:horizonite_hammer",
+      "required": false
+    },
+    {
+      "id": "create_wt:horizonite_hammer_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:horizonite_hoe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:horizonite_katana",
+      "required": false
+    },
+    {
+      "id": "create_wt:horizonite_katana_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:horizonite_katana_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:horizonite_katana_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:horizonite_mace",
+      "required": false
+    },
+    {
+      "id": "create_wt:horizonite_mace_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:horizonite_mace_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:horizonite_mace_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:horizonite_pickaxe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:horizonite_shovel_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:horizonite_sword_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:molten_aquite_bucket",
+      "required": false
+    },
+    {
+      "id": "create_wt:molten_calorite_bucket",
+      "required": false
+    },
+    {
+      "id": "create_wt:molten_charoite_bucket",
+      "required": false
+    },
+    {
+      "id": "create_wt:molten_desh_bucket",
+      "required": false
+    },
+    {
+      "id": "create_wt:molten_diopside_bucket",
+      "required": false
+    },
+    {
+      "id": "create_wt:molten_horizonite_bucket",
+      "required": false
+    },
+    {
+      "id": "create_wt:molten_pyrope_bucket",
+      "required": false
+    },
+    {
+      "id": "create_wt:pyrope_axe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:pyrope_glaive",
+      "required": false
+    },
+    {
+      "id": "create_wt:pyrope_glaive_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:pyrope_glaive_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:pyrope_glaive_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:pyrope_hammer",
+      "required": false
+    },
+    {
+      "id": "create_wt:pyrope_hammer_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:pyrope_hoe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:pyrope_katana",
+      "required": false
+    },
+    {
+      "id": "create_wt:pyrope_katana_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:pyrope_katana_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:pyrope_katana_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:pyrope_mace",
+      "required": false
+    },
+    {
+      "id": "create_wt:pyrope_mace_gui",
+      "required": false
+    },
+    {
+      "id": "create_wt:pyrope_mace_handheld",
+      "required": false
+    },
+    {
+      "id": "create_wt:pyrope_mace_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:pyrope_pickaxe_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:pyrope_shovel_head",
+      "required": false
+    },
+    {
+      "id": "create_wt:pyrope_sword_head",
+      "required": false
+    },
+    {
       "id": "legendarysurvivaloverhaul:sponge",
       "required": false
     },

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "betternether:magma_land",
+      "required": false
+    },
+    {
+      "id": "betternether:gravel_desert",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_jungle",
+      "required": false
+    }
+  ]
+}

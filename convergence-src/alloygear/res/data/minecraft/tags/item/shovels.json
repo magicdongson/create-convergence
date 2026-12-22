@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "alloygear:bronze_shovel",
+  "alloygear:brass_shovel",
+  "alloygear:constantan_shovel"
+ ]
+}

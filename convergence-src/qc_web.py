@@ -76,6 +76,14 @@ MODS = {
                 "Cooking, from the first stove to meals made of boss meat. Central Kitchen lets Mechanical Arms load the pots."),
     "farming": ("Slice & Dice, Farming", "sliceanddice:slicer", FOOD, ["sliceanddice", "create_integrated_farming", "create_central_kitchen"], ["x.slicer", "x.sprinkler", "x.arm", "x.roost", "x.net"],
                 "Automatic slicing, watering, egg roosts and fishing nets, all driven by Create."),
+    "castforge": ("Cast and Forge", "create_wt:iron_pickaxe_head", TECH, ["create_wt", "advancednetherite", "cataclysm_weaponery"], ["cw.tiny", "cw.molten", "cw.head", "cw.tool", "an.iron", "an.armor"],
+                  "Create Weaponry casts metal tools in Create Spouts. Advanced Netherite adds four tiers above netherite, and Cataclysm Weaponery makes Ignitium tools."),
+    "metals": ("Lead and Silver", "oreganized:silver_mirror", WILD, ["oreganized", "alloyed"], ["og.intro", "og.bolt", "og.mirror", "og.gargoyle", "og.electrum", "al.forge"],
+               "Oreganized lead, silver and electrum gear, and Alloyed's bronze and steel from the Alloy Forge."),
+    "legends": ("Legendary Monsters", "legendary_monsters:eye_of_moss", WILD, ["legendary_monsters"], ["lm.eyes", "lm.frost", "lm.paladin", "lm.skeleto", "lm.chorusent", "lm.obliterator"],
+                "Bosses in lairs across all three worlds. Each drops the material for its own weapon or armor."),
+    "kaleido": ("Kaleidoscope Kitchen", "kaleidoscope_cookery:pot", FOOD, ["kaleidoscope_cookery"], ["kc.stove", "kc.oil", "kc.wok", "kc.stockpot", "kc.steamer", "kc.teapot"],
+                "Kaleidoscope Cookery: a hands-on kitchen with a wok, stockpot, steamer and teapot."),
     "framed": ("FramedBlocks", "framedblocks:framing_saw", HOME, ["framedblocks"], ["d.cube", "d.saw", "d.power", "d.paste"],
                "Blocks in any shape that copy any texture. Use them to dress up machines."),
 }
@@ -165,7 +173,7 @@ _q.append(Q("web.quiet", "check", "Mods without a tech tree", [
     "These change the world or the interface, so they have nothing to progress through or craft with.", "",
     "&6World&r: Tectonic, Terrain Slabs, YUNG's structures, Streams Reflowing, Traveler's Titles, TreeChop",
     "&6Combat and levels&r: Tyz's Skills, Combat Roll, Block XP",
-    "&6Handy&r: JEI, Jade, Mouse Tweaks, Klee Slabs, Sorted, Better Days",
+    "&6Handy&r: JEI, Jade, Mouse Tweaks, Klee Slabs, Sorted, Better Days, Advanced Loot Info, Cosmetic Armor (see Gear Extras)",
     "&6Looks&r: Iris, Subtle Effects, Rustling Leaves, Item Physic, Diorama"],
     (), 0.95, _y, sh="gear", size=1.25, xp=0, icon="minecraft:map", opt=True))
 _im.append((wheel(), WIDTH + 1.5, -1, 27))

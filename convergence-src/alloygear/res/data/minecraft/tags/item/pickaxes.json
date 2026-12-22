@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "alloygear:bronze_pickaxe",
+  "alloygear:brass_pickaxe",
+  "alloygear:constantan_pickaxe"
+ ]
+}

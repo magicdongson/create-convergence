@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="alloygear"
+version="1.0.0"
+displayName="Alloy Gear"
+authors="Generated for this instance"
+description='''Armor and tools for the pack's alloys: bronze (Create: Alloyed), brass (Create) and constantan (Immersive Engineering). Stats come from alloygear_materials.json; recipes come from the Convergence data mod.'''
+
+[[dependencies.alloygear]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.alloygear]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

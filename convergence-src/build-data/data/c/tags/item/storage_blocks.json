@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    {
+      "id": "oreganized:silver_block",
+      "required": false
+    },
+    {
+      "id": "oreganized:lead_block",
+      "required": false
+    },
+    {
+      "id": "oreganized:electrum_block",
+      "required": false
+    }
+  ]
+}

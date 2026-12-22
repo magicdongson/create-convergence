@@ -3,6 +3,10 @@
   "values": [],
   "remove": [
     {
+      "id": "oreganized:electrum_ingot",
+      "required": false
+    },
+    {
       "id": "immersiveengineering:ingot_electrum",
       "required": false
     }

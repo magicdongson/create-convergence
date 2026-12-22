@@ -1,0 +1,495 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "kaleido"
+	group: "72D36FC47BA7FB60"
+	icon: {
+		id: "kaleidoscope_cookery:pot"
+	}
+	id: "10DF2161D52988D3"
+	images: [
+		{
+			height: 1.805d
+			image: "convergence:textures/quests/bn_kaleido.png"
+			rotation: 0.0d
+			width: 9.625d
+			x: 2.0d
+			y: -6.327d
+		}
+	]
+	order_index: 39
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "kaleidoscope_cookery:pot"
+			}
+			id: "204CE85A5DB8D242"
+			rewards: [
+				{
+					id: "34E63AE0034890DF"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "38288829878B6F11"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["204CE85A5DB8D242"]
+			id: "6056C140F5FE4CAC"
+			rewards: [
+				{
+					id: "2C4ABAE7B9A2DEC2"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "38B601028D2A8FFF"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:stove"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["204CE85A5DB8D242"]
+			id: "2955599D3718C346"
+			rewards: [
+				{
+					id: "5E10B7A211C03E34"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "33F959EA81122CB2"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:iron_kitchen_knife"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2955599D3718C346"]
+			id: "4E27912BC8B09B14"
+			rewards: [
+				{
+					id: "59E56D7DD51BE276"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "3044F027C535B649"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:chopping_board"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["2955599D3718C346"]
+			id: "6F845C1FF8A2C655"
+			rewards: [
+				{
+					id: "7A75708D5D0A30A5"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "64BBA30E411A1473"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:oil"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6056C140F5FE4CAC", "6F845C1FF8A2C655"]
+			id: "5FE2341A326DFCD2"
+			rewards: [
+				{
+					id: "0AAB417E7945BC9A"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4A2A5ACA0FED086A"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:pot"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5FE2341A326DFCD2"]
+			id: "4027AF36E867B031"
+			rewards: [
+				{
+					id: "11CE67F8BD1A4082"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "0F886CC53954597B"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:kitchen_shovel"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["5FE2341A326DFCD2"]
+			id: "1A336774FCE2896A"
+			rewards: [
+				{
+					id: "1D10EB913E195619"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "369D94E0CC5A24B2"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:egg_fried_rice"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6056C140F5FE4CAC"]
+			id: "7900B4EB952115A6"
+			rewards: [
+				{
+					id: "480223E73DD3E6F4"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "4936D791323D977E"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:stockpot"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7900B4EB952115A6"]
+			id: "4F9B482871017E5D"
+			rewards: [
+				{
+					id: "5C7377EDA0AFF9BD"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "6D314F7B9AA1CDDA"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:borscht"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["204CE85A5DB8D242"]
+			id: "008C44521410D24E"
+			rewards: [
+				{
+					id: "4B46AD3D00D1CB08"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "5962517D82068CE1"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:straw_hat"
+					}
+					type: "item"
+				}
+			]
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["008C44521410D24E"]
+			id: "1CB79E36E1D6F17E"
+			rewards: [
+				{
+					id: "3C88F815C0C81F56"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "36E1E20A937642C6"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:rice_panicle"
+					}
+					type: "item"
+				}
+			]
+			x: -2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["008C44521410D24E"]
+			id: "297A7C57F1C28CF7"
+			rewards: [
+				{
+					id: "72EC30B3FD714609"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "6882BF90DD89B5A2"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:millstone"
+					}
+					type: "item"
+				}
+			]
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["297A7C57F1C28CF7"]
+			id: "115B0A166B83E5CB"
+			rewards: [
+				{
+					id: "070721C9B6344BE8"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "1A9805E281946540"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:raw_dough"
+					}
+					type: "item"
+				}
+			]
+			x: -2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["115B0A166B83E5CB"]
+			id: "6F388D59867B7F79"
+			rewards: [
+				{
+					id: "15C6C29CF44A7D44"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "7E67FA1AD9D750CC"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:steamer"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["6056C140F5FE4CAC"]
+			id: "34CE4A16A0D9BF99"
+			rewards: [
+				{
+					id: "0EB78D022C3229BA"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "061CC59B50A65AB9"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:teapot"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["204CE85A5DB8D242"]
+			hide_dependency_lines: true
+			id: "224A262780DB9323"
+			optional: true
+			rewards: [
+				{
+					id: "6AE0738B7A6E6289"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "7B5BD60455EB3552"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:transmutation_lunch_bag"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["008C44521410D24E"]
+			id: "55DA92FA5354A75D"
+			optional: true
+			rewards: [
+				{
+					id: "79EC05F656306E46"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "094CCA1226DCD1FB"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:scarecrow"
+					}
+					type: "item"
+				}
+			]
+			x: -4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["55DA92FA5354A75D"]
+			id: "61EC1DD857A0CFD7"
+			optional: true
+			rewards: [
+				{
+					id: "1F72198109313E62"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "2DAF0267CCD0EFF8"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:farmer_chest_plate"
+					}
+					type: "item"
+				}
+			]
+			x: -4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1A336774FCE2896A"]
+			icon: {
+				id: "kaleidoscope_cookery:spicy_chicken"
+			}
+			id: "42F355840720C7E2"
+			optional: true
+			rewards: [
+				{
+					id: "4C61858B35165427"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "2CAB43491AB7B51D"
+					type: "checkmark"
+				}
+			]
+			x: 8.0d
+			y: 2.0d
+		}
+	]
+}

@@ -8,7 +8,10 @@ AFTER = ["create", "createaddition", "create_wizardry", "irons_spellbooks", "cat
          "upfall", "create_enchantment_industry", "arsdelight", "farmers_spell", "naturalist", "betterend", "betternether", "icys_better_horses",
          "terrain_slabs", "sereneseasons", "aeronauticswinds", "immersiveengineering", "occultism", "protection_pixel", "irons_artifice",
          "wan_ancient_beasts", "create_connected", "offroad", "ends_delight", "mynethersdelight", "oceansdelight", "lendersdelight",
-         "leans_extra_backpacks", "cgs", "ntgl", "windchimes"]
+         "leans_extra_backpacks", "cgs", "ntgl", "windchimes",
+         "alloyed", "create_wt", "kaleidoscope_cookery", "advancednetherite", "cataclysm_weaponery", "legendary_monsters",
+         "alloygear", "oreganized", "oreganized_argentum", "oreganized_plumbum", "oreganized_electrum", "oreganized_engraved",
+         "oreganized_armament", "oreganized_antiques", "oreganized_device", "oreganized_glance", "oreganized_gothic", "oreganized_waxed"]
 toml = '''modLoader="lowcodefml"
 loaderVersion="[4,)"
 license="MIT"

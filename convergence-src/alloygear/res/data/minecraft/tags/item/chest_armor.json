@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "alloygear:bronze_chestplate",
+  "alloygear:brass_chestplate",
+  "alloygear:constantan_chestplate"
+ ]
+}

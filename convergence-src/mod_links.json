@@ -1,4 +1,20 @@
 {
+"advancednetherite create": [
+4,
+[
+"advancednetherite:netherite_diamond_ingot",
+"advancednetherite:netherite_emerald_ingot",
+"advancednetherite:netherite_gold_ingot"
+]
+],
+"advancednetherite immersiveengineering": [
+4,
+[
+"advancednetherite:netherite_diamond_ingot",
+"advancednetherite:netherite_emerald_ingot",
+"advancednetherite:netherite_gold_ingot"
+]
+],
 "aeronautics ars_nouveau": [
 1,
 [
@@ -71,6 +87,54 @@
 "aeronauticswinds:thermometer"
 ]
 ],
+"alloyed alloygear": [
+9,
+[
+"alloygear:bronze_axe",
+"alloygear:bronze_boots",
+"alloygear:bronze_chestplate"
+]
+],
+"alloyed create": [
+20,
+[
+"alloyed:bronze_ingot",
+"alloyed:bronze_casing",
+"alloyed:bronze_casing"
+]
+],
+"alloyed create_wt": [
+5,
+[
+"alloyed:steel_axe",
+"alloyed:steel_hoe",
+"alloyed:steel_pickaxe"
+]
+],
+"alloyed immersiveengineering": [
+31,
+[
+"immersiveengineering:ingot_steel",
+"alloyed:steel_ingot",
+"alloyed:steel_bars"
+]
+],
+"alloygear create": [
+9,
+[
+"alloygear:brass_axe",
+"alloygear:brass_boots",
+"alloygear:brass_chestplate"
+]
+],
+"alloygear immersiveengineering": [
+9,
+[
+"alloygear:constantan_axe",
+"alloygear:constantan_boots",
+"alloygear:constantan_chestplate"
+]
+],
 "ars_creo ars_nouveau": [
 1,
 [
@@ -102,9 +166,9 @@
 "ars_nouveau arsdelight": [
 60,
 [
+"arsdelight:honey_glazed_chimera",
 "arsdelight:enchanters_knife",
-"arsdelight:wilden_horn_powder",
-"arsdelight:wilden_spike_powder"
+"arsdelight:wilden_horn_powder"
 ]
 ],
 "ars_nouveau brassterminal": [
@@ -131,9 +195,9 @@
 "ars_nouveau farmersdelight": [
 45,
 [
+"arsdelight:honey_glazed_chimera",
 "arsdelight:enchanters_knife",
-"arsdelight:bastion_pie",
-"arsdelight:bombegrante_pie"
+"arsdelight:bastion_pie"
 ]
 ],
 "ars_nouveau immersiveengineering": [
@@ -188,9 +252,9 @@
 "arsdelight farmersdelight": [
 56,
 [
+"arsdelight:honey_glazed_chimera",
 "arsdelight:enchanters_knife",
-"arsdelight:bastion_pie",
-"arsdelight:bombegrante_pie"
+"arsdelight:bastion_pie"
 ]
 ],
 "backpacked create": [
@@ -341,6 +405,14 @@
 "occultism:storage_controller_base_dark"
 ]
 ],
+"cataclysm cataclysm_weaponery": [
+5,
+[
+"cataclysm_weaponery:ignitium_shovel",
+"cataclysm_weaponery:ignitium_axe",
+"cataclysm_weaponery:ignitium_hoe"
+]
+],
 "cataclysm create": [
 46,
 [
@@ -372,11 +444,11 @@
 ]
 ],
 "cataclysm farmersdelight": [
-14,
+13,
 [
 "lendersdelight:coral_and_void",
-"lendersdelight:coral_chunk_sandwich",
-"lendersdelight:crystallized_coral_pie"
+"lendersdelight:crystallized_coral_potato",
+"lendersdelight:coral_chunk_sandwich"
 ]
 ],
 "cataclysm immersiveengineering": [
@@ -396,9 +468,9 @@
 "cataclysm lendersdelight": [
 31,
 [
-"lendersdelight:ancient_knife",
-"lendersdelight:black_steel_knife",
-"lendersdelight:cursium_knife"
+"lendersdelight:coral_and_void",
+"lendersdelight:crystallized_coral_potato",
+"lendersdelight:honey_glazed_horn"
 ]
 ],
 "cataclysm subterrous": [
@@ -484,6 +556,14 @@
 "create_wizardry:arcane_pump"
 ]
 ],
+"create create_wt": [
+90,
+[
+"minecraft:diamond",
+"create_wt:brass_axe_head",
+"create_wt:brass_glaive_head"
+]
+],
 "create createaddition": [
 71,
 [
@@ -532,7 +612,7 @@
 ]
 ],
 "create immersiveengineering": [
-195,
+216,
 [
 "aeronauticswinds:thermometer",
 "cataclysm:mechanical_fusion_anvil",
@@ -553,6 +633,14 @@
 "cataclysm:cursed_eye",
 "cataclysm:flame_eye",
 "cataclysm:storm_eye"
+]
+],
+"create kaleidoscope_cookery": [
+15,
+[
+"kaleidoscope_cookery:raw_dough",
+"kaleidoscope_cookery:raw_dough",
+"kaleidoscope_cookery:raw_dough"
 ]
 ],
 "create legendarysurvivaloverhaul": [
@@ -614,6 +702,14 @@
 "offroad:borehead_bearing",
 "offroad:large_tire",
 "offroad:monstrous_tire"
+]
+],
+"create oreganized": [
+26,
+[
+"create:crushed_raw_lead",
+"create:crushed_raw_lead",
+"immersiveengineering:nugget_lead"
 ]
 ],
 "create protection_pixel": [
@@ -749,6 +845,19 @@
 "irons_spellbooks:arcane_ingot"
 ]
 ],
+"create_wt immersiveengineering": [
+2,
+[
+"immersiveengineering:ingot_steel",
+"create_wt:molten_steel"
+]
+],
+"createaddition farmersdelight": [
+1,
+[
+"oreganized:electrum_knife"
+]
+],
 "createaddition immersiveengineering": [
 50,
 [
@@ -782,6 +891,14 @@
 "createaddition:diamond_grit",
 "createaddition:diamond_grit",
 "immersiveengineering:dust_electrum"
+]
+],
+"createaddition oreganized": [
+15,
+[
+"oreganized:electrum_block",
+"createaddition:electrum_block",
+"oreganized:electrum_axe"
 ]
 ],
 "createaddition subterrous": [
@@ -840,7 +957,7 @@
 ]
 ],
 "ends_delight farmersdelight": [
-31,
+29,
 [
 "ends_delight:half_dragon_egg_shell",
 "ends_delight:ender_pearl_grain",
@@ -848,7 +965,7 @@
 ]
 ],
 "farmers_spell farmersdelight": [
-24,
+23,
 [
 "farmers_spell:blood_tofu",
 "farmers_spell:cleric_heart",
@@ -864,15 +981,15 @@
 ]
 ],
 "farmersdelight flavorbuffs": [
-9,
+13,
 [
 "flavorbuffs:clam_chowder",
 "flavorbuffs:cloudgrazer_stew",
-"flavorbuffs:hunters_stew"
+"flavorbuffs:dino_roast"
 ]
 ],
 "farmersdelight immersiveengineering": [
-12,
+11,
 [
 "farmersdelight:rice",
 "minecraft:beetroot_seeds",
@@ -894,11 +1011,11 @@
 ]
 ],
 "farmersdelight lendersdelight": [
-31,
+29,
 [
-"lendersdelight:amethyst_crab_meat_stick",
-"lendersdelight:amethyst_crab_sandwich",
-"lendersdelight:berserker_stick"
+"lendersdelight:coral_and_void",
+"lendersdelight:crystallized_coral_potato",
+"lendersdelight:amethyst_crab_meat_stick"
 ]
 ],
 "farmersdelight mynethersdelight": [
@@ -918,11 +1035,19 @@
 ]
 ],
 "farmersdelight oceansdelight": [
-14,
+11,
 [
 "oceansdelight:cabbage_wrapped_elder_guardian",
 "oceansdelight:braised_sea_pickle",
 "oceansdelight:guardian_soup"
+]
+],
+"farmersdelight oreganized": [
+28,
+[
+"oreganized:electrum_knife",
+"oreganized:chiseled_silver",
+"oreganized:cut_silver"
 ]
 ],
 "farmersdelight sliceanddice": [
@@ -938,11 +1063,11 @@
 ]
 ],
 "farmersdelight wan_ancient_beasts": [
-3,
+4,
 [
+"flavorbuffs:dino_roast",
 "flavorbuffs:primal_stew",
-"flavorbuffs:primal_skewer",
-"flavorbuffs:toxlacanth_roll"
+"flavorbuffs:primal_skewer"
 ]
 ],
 "flavorbuffs naturalist": [
@@ -961,11 +1086,11 @@
 ]
 ],
 "flavorbuffs wan_ancient_beasts": [
-3,
+4,
 [
+"flavorbuffs:dino_roast",
 "flavorbuffs:primal_stew",
-"flavorbuffs:primal_skewer",
-"flavorbuffs:toxlacanth_roll"
+"flavorbuffs:primal_skewer"
 ]
 ],
 "immersiveengineering irons_artifice": [
@@ -996,6 +1121,14 @@
 "immersiveengineering:dust_aluminum",
 "immersiveengineering:dust_aluminum",
 "immersiveengineering:dust_copper"
+]
+],
+"immersiveengineering oreganized": [
+60,
+[
+"oreganized:silver_axe",
+"oreganized:silver_boots",
+"oreganized:silver_chestplate"
 ]
 ],
 "immersiveengineering protection_pixel": [

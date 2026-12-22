@@ -43,6 +43,9 @@
  "cg.nailgun": [
   "v.tank"
  ],
+ "cy.pick": [
+  "c.trophy.ignitium_ingot"
+ ],
  "d.copycat": [
   "a.zinc"
  ],
@@ -57,9 +60,6 @@
  ],
  "ei.hatch": [
   "v.hatch"
- ],
- "ek.honey": [
-  "x.rice"
  ],
  "ek.stew": [
   "x.tomato"
@@ -87,6 +87,9 @@
  ],
  "oc.soul": [
   "m.essence"
+ ],
+ "og.electrum": [
+  "e.electrum"
  ],
  "pp.cannon": [
   "v.cannon"

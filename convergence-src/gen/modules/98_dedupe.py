@@ -3,6 +3,7 @@ Each item keeps its native recipe and 2-4 ways at most. Plus one upstream fix (C
 stonecutting recipe made stairs). Ids that no longer exist are skipped."""
 REQUIRES = []
 DISABLE = [
+    ("create_thaumaturgy:milling/grown_crystal", "upstream bug: no results; crashed Kaleidoscope Cookery's JEI plugin (it converts Create milling recipes)"),
     ("occultism:crushing/bone_meal_from_bone", "Same input (bones) and same job as IE crusher/bone_meal (x6) and Create milling/"),
     ("occultism:crushing/blaze_powder_from_rod", "Blaze rod crushing already done by Create crushing and IE crusher (x4); vanilla "),
     ("occultism:crystallize/quartz_from_block", "quartz_block->4 quartz duplicates IE crusher/quartz; keep ore smelting, IE crush"),

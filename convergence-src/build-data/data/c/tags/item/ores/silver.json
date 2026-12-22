@@ -3,6 +3,14 @@
   "values": [],
   "remove": [
     {
+      "id": "oreganized:silver_ore",
+      "required": false
+    },
+    {
+      "id": "oreganized:deepslate_silver_ore",
+      "required": false
+    },
+    {
       "id": "occultism:silver_ore",
       "required": false
     },

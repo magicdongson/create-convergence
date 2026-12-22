@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "alloygear:bronze_axe",
+  "alloygear:brass_axe",
+  "alloygear:constantan_axe"
+ ]
+}

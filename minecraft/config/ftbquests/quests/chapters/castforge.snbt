@@ -1,0 +1,582 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "castforge"
+	group: "33AA91DF5E49C335"
+	icon: {
+		id: "create_wt:iron_pickaxe_head"
+	}
+	id: "5CA00B91566651F0"
+	images: [
+		{
+			height: 1.805d
+			image: "convergence:textures/quests/bn_castforge.png"
+			rotation: 0.0d
+			width: 9.625d
+			x: 6.0d
+			y: -12.327d
+		}
+	]
+	order_index: 36
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "create_wt:iron_pickaxe_head"
+			}
+			id: "74D34956BC4FA891"
+			rewards: [
+				{
+					id: "6456462CB98F1A4B"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "7DEAB159D4819B03"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["74D34956BC4FA891"]
+			id: "3BFDC8170D73DA92"
+			rewards: [
+				{
+					id: "62A576970949AAAD"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "07E68D621D8AD12C"
+					item: {
+						count: 1
+						id: "create_wt:handle"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["3BFDC8170D73DA92"]
+			id: "64FD37D6D91FB34F"
+			rewards: [
+				{
+					id: "5540764DB7C21A71"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "16946E02C1364A3F"
+					item: {
+						count: 1
+						id: "create_wt:tiny_iron_pickaxe"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["64FD37D6D91FB34F"]
+			id: "10F7FE8C7A7E135E"
+			optional: true
+			rewards: [
+				{
+					id: "4AAB24349BC22DD6"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "682A52D275EC2655"
+					item: {
+						count: 1
+						id: "create_wt:tiny_diamond_pickaxe"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["74D34956BC4FA891", "3EFC042F7D90033E"]
+			id: "6A3D943D8306A227"
+			rewards: [
+				{
+					id: "61E60EBC08D8D05A"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "2A231365C3D9E4B5"
+					item: {
+						count: 1
+						id: "create_wt:blank_pattern"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6A3D943D8306A227"]
+			id: "169776CFB88512E8"
+			rewards: [
+				{
+					id: "42304A81A5F3CD43"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "7F2D482D116777A9"
+					item: {
+						count: 1
+						id: "create_wt:pickaxe_head_pattern"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["74D34956BC4FA891", "371E26C977A1DAA8", "5EDAD2A8EEECFE35"]
+			id: "19835D86DB9123BD"
+			rewards: [
+				{
+					id: "7C0438D3990C8ED3"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "6E38025F58C36266"
+					item: {
+						count: 1
+						id: "create_wt:molten_iron_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["19835D86DB9123BD", "169776CFB88512E8"]
+			hide_dependency_lines: true
+			id: "45A16E4B4B0AD476"
+			optional: true
+			rewards: [
+				{
+					id: "650EB642F3E0F0D9"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "426B851C46334CBB"
+					item: {
+						count: 1
+						id: "create_wt:ingot_pattern"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["169776CFB88512E8", "19835D86DB9123BD", "63913A9D0E460C9C"]
+			id: "4D62293CE46499DD"
+			rewards: [
+				{
+					id: "6F409AF50C2C92B9"
+					type: "xp"
+					xp: 80
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "2044B3F722FC1C7A"
+					item: {
+						count: 1
+						id: "create_wt:iron_pickaxe_head"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["4D62293CE46499DD", "3BFDC8170D73DA92"]
+			id: "23AA39CB698BD692"
+			rewards: [
+				{
+					id: "13BE59CFE26E4C82"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "6E7EADE02B446158"
+					item: {
+						count: 1
+						id: "minecraft:iron_pickaxe"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["23AA39CB698BD692"]
+			id: "6D2DF494FEA245F6"
+			rewards: [
+				{
+					id: "77EC3BFA31657496"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "02CDFC0CBC5E76D3"
+					item: {
+						count: 1
+						id: "create_wt:iron_katana"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["6D2DF494FEA245F6"]
+			id: "0F563CF127CF6C7A"
+			optional: true
+			rewards: [
+				{
+					id: "7420C88B901657F6"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "0F9689E9CDE38491"
+					item: {
+						count: 1
+						id: "create_wt:diamond_mace"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["40B8ECEFB9323869"]
+			id: "7F38FD0B3322D4CC"
+			rewards: [
+				{
+					id: "57FC5D827E2F0308"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "2DD4CE16B42B2DFE"
+					item: {
+						count: 1
+						id: "advancednetherite:netherite_iron_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["7F38FD0B3322D4CC"]
+			id: "55CC8133CB67591A"
+			rewards: [
+				{
+					id: "6C82A7B1BE28B605"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "30932AE2BAB2C30E"
+					item: {
+						count: 1
+						id: "advancednetherite:netherite_iron_pickaxe"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["55CC8133CB67591A"]
+			id: "350ACE67A16F7147"
+			rewards: [
+				{
+					id: "708C479FC8568205"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "6D5A3C45B59EB4B8"
+					item: {
+						count: 1
+						id: "advancednetherite:netherite_gold_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["350ACE67A16F7147"]
+			id: "3C8A5CDC02F3604F"
+			rewards: [
+				{
+					id: "5806091A6D600ECA"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "6D57986B760DFF0F"
+					item: {
+						count: 1
+						id: "advancednetherite:netherite_emerald_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["3C8A5CDC02F3604F"]
+			id: "053B27E61A3AA715"
+			rewards: [
+				{
+					id: "58CF5D2E34EC402B"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "2E694411602BDFEA"
+					item: {
+						count: 1
+						id: "advancednetherite:netherite_diamond_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["053B27E61A3AA715"]
+			id: "5026DAA198FA165D"
+			rewards: [
+				{
+					id: "07B01EDF92BDC820"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "75729CB74C2B46A0"
+					item: {
+						count: 1
+						id: "advancednetherite:netherite_diamond_chestplate"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["710BCD3AE9693621", "2756005AB1141990"]
+			id: "31A8ED68421F85B6"
+			rewards: [
+				{
+					id: "3FF13E35BD819355"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "405A6E176AE30DB8"
+					item: {
+						count: 1
+						id: "cataclysm_weaponery:ignitium_pickaxe"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["31A8ED68421F85B6", "1B45AB533D87EAE4"]
+			id: "7EEEC52769449B06"
+			rewards: [
+				{
+					id: "390CDCC747F1F132"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [
+				{
+					id: "0ABBA668DA6B8D2D"
+					item: {
+						count: 1
+						id: "cataclysm_weaponery:ignitium_sword"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -8.0d
+		}
+		{
+			dependencies: ["31A8ED68421F85B6"]
+			id: "61F3B185D54BF3B7"
+			optional: true
+			rewards: [
+				{
+					id: "4957ED694AF5B2A4"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "23D4201DA06EA101"
+					item: {
+						count: 1
+						id: "cataclysm_weaponery:ignitium_shovel"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -10.0d
+		}
+		{
+			dependencies: ["61F3B185D54BF3B7"]
+			id: "6CBFF5394F153F05"
+			optional: true
+			rewards: [
+				{
+					id: "2EE6E3869A72C214"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "0F2F2D617716B198"
+					item: {
+						count: 1
+						id: "cataclysm_weaponery:ignitium_hoe"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -10.0d
+		}
+		{
+			dependencies: ["6CBFF5394F153F05"]
+			id: "0E79426CD36F4F6C"
+			optional: true
+			rewards: [
+				{
+					id: "38A09CF9059E33A1"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "4E9E9A3BBA79AEDF"
+					item: {
+						count: 1
+						id: "cataclysm_weaponery:ignitium_axe"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -10.0d
+		}
+	]
+}

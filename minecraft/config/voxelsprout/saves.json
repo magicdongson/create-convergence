@@ -65,12 +65,17 @@
     }
   },
   "Test World": {
-    "last": "sp:Test World",
+    "last": "sp:Test World:1adcd549",
     "saves": {
       "sp:Test World": {
         "id": "ab858617-638a-44b6-9be5-e446ff332509",
         "seed": 3648326677387958331,
         "firstSeen": 1797963957
+      },
+      "sp:Test World:1adcd549": {
+        "id": "1adcd549-1776-4598-819d-8ef22a996720",
+        "seed": 1247839500593113364,
+        "firstSeen": 1797965250
       }
     }
   }

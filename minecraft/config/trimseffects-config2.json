@@ -6,33 +6,17 @@
 
 // === JSON EDITING TIPS ===
 // - Always use quotes around both keys and values: "key": "value"
-// - Don't put commas after the last item in a list or object:
-//   CORRECT:             WRONG:
-//   {                    {
-//     "a": "1",            "a": "1",
-//     "b": "2"             "b": "2",  <- Extra comma!
-//   }                    }
+// - Don't put commas after the last item in a list or object
 // - Use square brackets [] for lists and curly braces {} for objects
-// - Keep all the original punctuation (colons, commas, brackets) when editing
 // =======================
 
 {
 
-  // Maps armor trim patterns to their associated potion effects
-  // Note: The "minecraft:" prefix is omitted from all pattern and effect names
-  // For patterns/effects from other mods, include the full name (e.g., "othermod:custom_pattern")
+  // Convergence balance (2026-12-22): effects need a full set of four trimmed pieces, the trim MATERIAL sets the level,
+  // and cheap materials give nothing. Common patterns give utility effects; strong ones sit on rare patterns.
+  // Pattern rarity: common sentry/dune/coast/wild; rare eye (stronghold), vex (mansion), spire (end city), silence (ancient city).
   "effects": {
-    // Format: "pattern": ["effect1", "effect2", ...]
-    // You can specify multiple effects per pattern!
-
-    // Example with multiple effects:
-    // "wild": ["hero_of_the_village", "strength", "resistance"],
-
-    // Example with a modded armor trim pattern and potion effect:
-    // "othermod:fancy_pattern": ["othermod:fancy_effect"],
-
-    // Default values:
-    "sentry": ["resistance"],
+    "sentry": ["night_vision"],
     "dune": ["speed"],
     "coast": ["water_breathing"],
     "wild": ["hero_of_the_village"],
@@ -45,61 +29,59 @@
     "spire": ["strength"],
     "wayfinder": ["slow_falling"],
     "shaper": ["luck"],
-    "silence": ["health_boost"],
-    "raiser": ["saturation"],
+    "silence": ["resistance"],
+    "raiser": ["health_boost"],
     "host": ["glowing"],
     "flow": ["jump_boost"],
-    "bolt": ["dolphins_grace"]
+    "bolt": ["dolphins_grace"],
+    "thaumaturge:arcane": ["luck"],
+    "thaumaturge:occult": ["night_vision"],
+    "wan_ancient_beasts:sniff": ["haste"],
+    "wan_ancient_beasts:spike": ["fire_resistance"]
   },
 
-  // Controls potion effect level based on number of matching armor pieces
-  // Format: [1 piece, 2 pieces, 3 pieces, 4 pieces]
-  // Default: No effect for 1-2 pieces, level 1 for 3 pieces, level 2 for 4 pieces
-  "matchingEffectLevels": [0, 0, 1, 2],
+  // Materials not listed below (Thaumaturge's essentia crystals): level I with all four pieces only.
+  "matchingEffectLevels": [0, 0, 0, 1],
 
-  // Legacy v1 feature: Override potion effect levels based on trim material
-  // Note: The "minecraft:" prefix is omitted from material names
-  // When enabled, gives effects even with just one armor piece!
+  // Level by trim material, needs "materialEffectLevelsMinimumMatching" pieces. 0 = no effect, 1 = level I, 2 = level II.
+  // Cheap: copper, iron, redstone, lapis, quartz, lead, brass. Mid: gold, amethyst, emerald, silver, electrum, thaumium.
+  // Rare: diamond, void metal, ancient metal (I); netherite and Cataclysm boss metals (II).
   "materialEffectLevels": {
-    // Format: "material": level
-    // Uncomment to enable:
-    /*
     "copper": 0,
     "iron": 0,
     "redstone": 0,
     "lapis": 0,
     "quartz": 0,
-    "gold": 0,
-    "emerald": 0,
-    "amethyst": 0,
-    "resin": 1,
+    "oreganized:lead": 0,
+    "thaumaturge:brass": 0,
+    "gold": 1,
+    "amethyst": 1,
+    "emerald": 1,
+    "oreganized:silver": 1,
+    "oreganized:electrum": 1,
+    "thaumaturge:thaumium": 1,
     "diamond": 1,
-    "netherite": 2
-    */
+    "thaumaturge:void_metal": 1,
+    "cataclysm:ancient_metal": 1,
+    "netherite": 2,
+    "cataclysm:ignitium": 2,
+    "cataclysm:witherite": 2,
+    "cataclysm:cursium": 2
   },
 
-  // Legacy v1 feature: Minimum number of matching armor pieces required before an
-  // effect is applied when using "materialEffectLevels"
   "materialEffectLevelsMinimumMatching": 4,
 
-  // Override potion effects based on trim material instead of pattern
-  // Note: The "minecraft:" prefix is omitted from material and effect names
+  // Boss metals carry their boss's element whatever the pattern.
   "materialEffectOverrides": {
-    // Format: "material": ["effect1", "effect2", ...]
-
-    // Example with multiple effects:
-    // "gold": ["haste", "luck"],
-
-    // Default values:
-    "resin": ["night_vision"]
+    "resin": ["night_vision"],
+    "cataclysm:ignitium": ["fire_resistance"],
+    "cataclysm:witherite": ["resistance"],
+    "cataclysm:cursium": ["regeneration"]
   },
 
-  // If true, mobs wearing trimmed armor will get the effects
-  // Disable this if your modpack already has powerful mobs
-  "applyToMobs": true,
+  // Off: this pack already has strong mobs and bosses.
+  "applyToMobs": false,
 
-  // Prevents absorption effect from making players invincible
-  // Waits this many seconds after damage before refreshing absorption hearts
   "absorptionStunSeconds": 12.0
 
 }

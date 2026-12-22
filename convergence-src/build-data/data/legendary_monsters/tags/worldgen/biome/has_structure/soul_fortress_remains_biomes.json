@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "betternether:soul_plain",
+      "required": false
+    },
+    {
+      "id": "betternether:old_swampland",
+      "required": false
+    },
+    {
+      "id": "betternether:poor_nether_grasslands",
+      "required": false
+    }
+  ]
+}

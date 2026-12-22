@@ -1,0 +1,694 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "legends"
+	group: "72D36FC47BA7FB60"
+	icon: {
+		id: "legendary_monsters:eye_of_moss"
+	}
+	id: "5038D26E9A7F92FE"
+	images: [
+		{
+			height: 1.805d
+			image: "convergence:textures/quests/bn_legends.png"
+			rotation: 0.0d
+			width: 9.625d
+			x: 5.0d
+			y: -6.327d
+		}
+	]
+	order_index: 38
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "legendary_monsters:eye_of_moss"
+			}
+			id: "49DB5061F90D6D47"
+			rewards: [
+				{
+					id: "4391D8CF251E0A49"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "1D11D0228613885F"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["49DB5061F90D6D47"]
+			id: "23866190FAA54A6F"
+			rewards: [
+				{
+					id: "2D38E7A57EEBFA6F"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "25FE119AA885CBDB"
+					item: {
+						count: 1
+						id: "legendary_monsters:eye_of_frost"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["23866190FAA54A6F"]
+			id: "7A004012884CCE54"
+			rewards: [
+				{
+					id: "62D95081D68D810B"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [
+				{
+					entity: "legendary_monsters:frostbitten_golem"
+					id: "2D8E2A0EE6319534"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7A004012884CCE54"]
+			id: "24575667A7EA823C"
+			optional: true
+			rewards: [
+				{
+					id: "5691C7DFA2B38F19"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3EB5FA500EC6E653"
+					item: {
+						count: 1
+						id: "legendary_monsters:the_great_frost"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["23866190FAA54A6F"]
+			hide_dependency_lines: true
+			id: "39A688377D19D972"
+			rewards: [
+				{
+					id: "7D36FFDB021D52E7"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [
+				{
+					entity: "legendary_monsters:overgrown_colossus"
+					id: "71061274BA4161D3"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["39A688377D19D972"]
+			id: "2C64BD6AFF08A0D9"
+			optional: true
+			rewards: [
+				{
+					id: "1953974C24E1123C"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "0582C41861AAB858"
+					item: {
+						count: 1
+						id: "legendary_monsters:totem_of_moss"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["23866190FAA54A6F"]
+			hide_dependency_lines: true
+			id: "52293BB1F97A2C6E"
+			rewards: [
+				{
+					id: "6562B0A7F2170A64"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [
+				{
+					entity: "legendary_monsters:cloud_golem"
+					id: "11CD9A62031636D4"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 8.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["52293BB1F97A2C6E"]
+			id: "5490200B8A7AC4E4"
+			optional: true
+			rewards: [
+				{
+					id: "48A55C81ED7CF5D1"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "5008F35BE2B6DA68"
+					item: {
+						count: 1
+						id: "legendary_monsters:atmospheric_boots"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["23866190FAA54A6F"]
+			hide_dependency_lines: true
+			id: "3440481E036FAC87"
+			rewards: [
+				{
+					id: "62A784E78438BFBF"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [
+				{
+					entity: "legendary_monsters:ancient_guardian"
+					id: "4272B6092F4C8B70"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 10.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["3440481E036FAC87"]
+			id: "1674EE2AFA6AC10F"
+			optional: true
+			rewards: [
+				{
+					id: "47B63C372A6442EB"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "1016F0EA21794A04"
+					item: {
+						count: 1
+						id: "legendary_monsters:monstrous_anchor"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["23866190FAA54A6F"]
+			id: "57FB569AB41F5194"
+			rewards: [
+				{
+					id: "296E60271BD486CE"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [
+				{
+					entity: "legendary_monsters:posessed_paladin"
+					id: "10E69E8C2A0A41C7"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["57FB569AB41F5194"]
+			id: "2D5CEA39E7FC30E2"
+			rewards: [
+				{
+					id: "019E90282E411060"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "07207FB2C8B77BDF"
+					item: {
+						count: 1
+						id: "legendary_monsters:knight_summoner"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["23866190FAA54A6F"]
+			hide_dependency_lines: true
+			id: "26509D9A80EE6F35"
+			rewards: [
+				{
+					id: "313859CC945636D8"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [
+				{
+					entity: "legendary_monsters:dune_sentinel"
+					id: "7A2C87B061083892"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["26509D9A80EE6F35"]
+			id: "08860DE99ACC2E1E"
+			optional: true
+			rewards: [
+				{
+					id: "5B5765F7FC79A3F4"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "520046ABB1DC0377"
+					item: {
+						count: 1
+						id: "legendary_monsters:sand_cannon"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["49DB5061F90D6D47", "40B8ECEFB9323869"]
+			hide_dependency_lines: true
+			icon: {
+				id: "legendary_monsters:eye_of_soul"
+			}
+			id: "20E7AD0B231C6D29"
+			rewards: [
+				{
+					id: "64B25F9496F89F03"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "424DE7BB97F31469"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["20E7AD0B231C6D29"]
+			id: "107BCAB9473AE3FC"
+			rewards: [
+				{
+					id: "3FEF197BD956C953"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [
+				{
+					entity: "legendary_monsters:skeletosaurus"
+					id: "4F90989C2928EB1D"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 2.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["107BCAB9473AE3FC"]
+			id: "7F6E1C230AD94750"
+			rewards: [
+				{
+					id: "2305CFD9478CF361"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "0B7B989016398B27"
+					item: {
+						count: 1
+						id: "legendary_monsters:skeletosaurus_egg"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["20E7AD0B231C6D29"]
+			hide_dependency_lines: true
+			id: "76BED9BFEE226A1B"
+			rewards: [
+				{
+					id: "0CCCC17A4E255F05"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [
+				{
+					entity: "legendary_monsters:warped_fungussus"
+					id: "019757168E54F16D"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 4.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["20E7AD0B231C6D29"]
+			hide_dependency_lines: true
+			id: "7D1EB470F42C3082"
+			rewards: [
+				{
+					id: "759FAC43F546077A"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [
+				{
+					entity: "legendary_monsters:lava_eater"
+					id: "6D37E541F4B3F58A"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 6.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["20E7AD0B231C6D29"]
+			hide_dependency_lines: true
+			id: "24F64588B713CDCE"
+			rewards: [
+				{
+					id: "0F7EEEB407DC1822"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [
+				{
+					entity: "legendary_monsters:withered_abomination"
+					id: "6C8ABE89AEA5858C"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 8.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["24F64588B713CDCE"]
+			id: "2693B5EE73C2B18F"
+			optional: true
+			rewards: [
+				{
+					id: "27CA8F1186C7323B"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "3A8ABB73813A1C7D"
+					item: {
+						count: 1
+						id: "legendary_monsters:withered_scythe"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 9.0d
+		}
+		{
+			dependencies: ["49DB5061F90D6D47", "696545133FDB8076"]
+			hide_dependency_lines: true
+			icon: {
+				id: "legendary_monsters:eye_of_chorus"
+			}
+			id: "6CED174F319285AC"
+			rewards: [
+				{
+					id: "1ECCE72096B19F98"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "28F93EAA779654EE"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["6CED174F319285AC"]
+			id: "6CD553F855BB1CC9"
+			rewards: [
+				{
+					id: "152F9078F2C32CF5"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [
+				{
+					entity: "legendary_monsters:endersent"
+					id: "40972173E8F602DD"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 2.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["6CD553F855BB1CC9"]
+			id: "7FB623B057EB84A3"
+			optional: true
+			rewards: [
+				{
+					id: "57434A903CF6DFD7"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "513A28FA86B9141C"
+					item: {
+						count: 1
+						id: "legendary_monsters:chorus_blade"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["6CED174F319285AC"]
+			hide_dependency_lines: true
+			id: "0FCBAAC52EA2FEE1"
+			rewards: [
+				{
+					id: "74C3FD7C6A0D1E89"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [
+				{
+					entity: "legendary_monsters:shulker_mimic"
+					id: "6577E23D6A75DFE7"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 4.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["6CED174F319285AC"]
+			hide_dependency_lines: true
+			id: "234C964128AB7FC3"
+			rewards: [
+				{
+					id: "5C64D66B9A9DEB1C"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "octagon"
+			size: 1.5d
+			tasks: [
+				{
+					entity: "legendary_monsters:the_obliterator"
+					id: "49FC6BFF0B666144"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 6.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["234C964128AB7FC3"]
+			id: "1CEDAA7F72B3AD15"
+			rewards: [
+				{
+					id: "6D91FF11DE21F2B9"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					id: "59AF5F8A670C4F3B"
+					item: {
+						count: 1
+						id: "legendary_monsters:enderitium_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["234C964128AB7FC3"]
+			id: "3612199D909B8612"
+			rewards: [
+				{
+					id: "380BFE4C2F13E58A"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "1ECCAD4184B363DE"
+					item: {
+						count: 1
+						id: "legendary_monsters:annihilator_chestplate"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 14.0d
+		}
+	]
+}

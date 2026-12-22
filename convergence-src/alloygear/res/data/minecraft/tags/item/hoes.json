@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "alloygear:bronze_hoe",
+  "alloygear:brass_hoe",
+  "alloygear:constantan_hoe"
+ ]
+}

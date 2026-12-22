@@ -1,0 +1,478 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "metals"
+	group: "72D36FC47BA7FB60"
+	icon: {
+		id: "oreganized:silver_mirror"
+	}
+	id: "1A2881766BBDC1E7"
+	images: [
+		{
+			height: 1.805d
+			image: "convergence:textures/quests/bn_metals.png"
+			rotation: 0.0d
+			width: 9.625d
+			x: -0.25d
+			y: -6.327d
+		}
+	]
+	order_index: 37
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "oreganized:silver_mirror"
+			}
+			id: "20EE757609B85A22"
+			rewards: [
+				{
+					id: "142C48EE6D3302EF"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "5CEB3703A4D3E3C5"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["20EE757609B85A22"]
+			icon: {
+				id: "oreganized:lead_ore"
+			}
+			id: "005EBC7160433D7B"
+			rewards: [
+				{
+					id: "60DD6AE2F55FECF6"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "0F9E619AABAC1706"
+					type: "checkmark"
+				}
+			]
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["005EBC7160433D7B"]
+			id: "1681BD31A58ACB41"
+			rewards: [
+				{
+					id: "4C902E67FF59BDCC"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "5F5BDFCD42C1E4B9"
+					item: {
+						count: 1
+						id: "oreganized:lead_bolt"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1681BD31A58ACB41"]
+			id: "3F0F7D57265AC50C"
+			optional: true
+			rewards: [
+				{
+					id: "3177682CDF03835A"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "095A716203E5F62C"
+					item: {
+						count: 1
+						id: "oreganized:shrapnel_bomb"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["005EBC7160433D7B"]
+			id: "7FFAA55B78713DA1"
+			rewards: [
+				{
+					id: "42B31F7B974BF134"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "6636A3845F851B62"
+					item: {
+						count: 1
+						id: "oreganized:molten_lead_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["7FFAA55B78713DA1"]
+			id: "79A44F6BDC7B629A"
+			optional: true
+			rewards: [
+				{
+					id: "65050E4E444E4D99"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "6359CCAF63BF2EF9"
+					item: {
+						count: 1
+						id: "oreganized:thermometer"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["1681BD31A58ACB41"]
+			id: "5F8A4E9B285E3B20"
+			optional: true
+			rewards: [
+				{
+					id: "23EE6E2C5DCF73E0"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "00FAB340868DD645"
+					item: {
+						count: 1
+						id: "oreganized:white_crystal_glass"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["20EE757609B85A22"]
+			id: "5B8F504BE6EE03B1"
+			rewards: [
+				{
+					id: "383546DD4B33543B"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "46691171E85E5FB8"
+					item: {
+						count: 1
+						id: "oreganized:silver_mirror"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5B8F504BE6EE03B1"]
+			id: "5A52F72292F88036"
+			rewards: [
+				{
+					id: "702D904F6722F9CA"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "6B87EA6E60A771DA"
+					item: {
+						count: 1
+						id: "oreganized:scribe"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5B8F504BE6EE03B1"]
+			id: "56AB36F6B2C5666E"
+			rewards: [
+				{
+					id: "4B8C1C102103900C"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "2FAECB7DA2097111"
+					item: {
+						count: 1
+						id: "oreganized:gargoyle"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5B8F504BE6EE03B1"]
+			icon: {
+				id: "oreganized:dark_grimstone_bricks"
+			}
+			id: "1AD6732195E83B1C"
+			optional: true
+			rewards: [
+				{
+					id: "67386A36E2B5E454"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "1A9BA254A2B2D56F"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5B8F504BE6EE03B1", "0BE0055CB430C144", "2D4183B49C51EC3B"]
+			id: "676C77830F8044CF"
+			rewards: [
+				{
+					id: "2FFCC3B6EEA57201"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "08D8FB7B40325E90"
+					item: {
+						count: 1
+						id: "oreganized:electrum_chestplate"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			id: "0BE0055CB430C144"
+			rewards: [
+				{
+					id: "5CF260ECC468E85C"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "56C659B114CA71A6"
+					item: {
+						count: 1
+						id: "oreganized:electrum_upgrade_smithing_template"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["676C77830F8044CF"]
+			id: "4A9C1A29AB4E278D"
+			optional: true
+			rewards: [
+				{
+					id: "6AB2EC893538593F"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "382DE582A49EFDD9"
+					item: {
+						count: 1
+						id: "oreganized:speedometer"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["20EE757609B85A22"]
+			id: "006AC72711111D44"
+			rewards: [
+				{
+					id: "3D305BD9576C3FD7"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "777A58D646DD57A2"
+					item: {
+						count: 1
+						id: "alloyed:forge"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["006AC72711111D44"]
+			id: "0902290F9AA07CB9"
+			rewards: [
+				{
+					id: "49517370AD507DBB"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "731BBC9A406F576E"
+					item: {
+						count: 1
+						id: "alloyed:bronze_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: -4.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0902290F9AA07CB9"]
+			id: "455EF2C5124E6317"
+			optional: true
+			rewards: [
+				{
+					id: "0CF1FB0BBFD0214D"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "4D46F4384E7FDF47"
+					item: {
+						count: 1
+						id: "alloyed:bronze_bell"
+					}
+					type: "item"
+				}
+			]
+			x: -6.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0902290F9AA07CB9"]
+			id: "2CD2B221DF23A5CD"
+			optional: true
+			rewards: [
+				{
+					id: "3A9A7F2CF7B9E5CB"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "5E22627CFCD14AEA"
+					item: {
+						count: 1
+						id: "alloyed:bronze_casing"
+					}
+					type: "item"
+				}
+			]
+			x: -4.5d
+			y: -4.0d
+		}
+		{
+			dependencies: ["006AC72711111D44"]
+			icon: {
+				id: "alloyed:steel_catwalk"
+			}
+			id: "7AFA043481C40130"
+			optional: true
+			rewards: [
+				{
+					id: "7C3355CEB0F703BD"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "1FDC4E45D6480491"
+					type: "checkmark"
+				}
+			]
+			x: -4.5d
+			y: 2.0d
+		}
+	]
+}

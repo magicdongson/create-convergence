@@ -1,0 +1,17 @@
+{
+ "replace": false,
+ "values": [
+  "alloygear:bronze_helmet",
+  "alloygear:bronze_chestplate",
+  "alloygear:bronze_leggings",
+  "alloygear:bronze_boots",
+  "alloygear:brass_helmet",
+  "alloygear:brass_chestplate",
+  "alloygear:brass_leggings",
+  "alloygear:brass_boots",
+  "alloygear:constantan_helmet",
+  "alloygear:constantan_chestplate",
+  "alloygear:constantan_leggings",
+  "alloygear:constantan_boots"
+ ]
+}
