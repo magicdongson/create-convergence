@@ -119,7 +119,7 @@ unless it's marked **PENDING**.
 
 ## Rain and weather
 - Create Atmospherics replaces vanilla weather with its own regions. With `rainOnlyBeneathClouds = true` (common config), `/weather rain` shows nothing; use `/atmospherics weather rain 600 world`, and `/atmospherics weather reset world` to hand it back. Setting it to false gives plain vanilla rain instead, without the regional storms.
-- Ashen's rain texture had about a quarter of vanilla's opacity and its snow a quarter of the flakes. `extend_ashen.py` now writes both with vanilla's density in Ashen's colours. Not yet confirmed in game.
+- Ashen's rain texture had about a quarter of vanilla's opacity and its snow a quarter of the flakes. `extend_ashen.py` now writes both with vanilla's density in Ashen's colours. Rain confirmed in game.
 
 ## Rules learned
 - NeoForge 21.1 uses FML loader 4.0.45; leave fancymodloader 10.x off the classpath.
