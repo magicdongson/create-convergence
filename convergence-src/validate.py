@@ -52,6 +52,14 @@ for p in glob.glob(f"{BUILD}/data/*/tags/item/**/*.json", recursive=True):
     tags.add(f"{rel[0]}:{'/'.join(rel[3:])[:-5]}")
 
 errors = []
+# registered_items.txt: every item the running game knows (see HANDOFF.md, "Server test"). A texture or a name alone does not
+# make an item, so for the mods in that list this is the last word. Mods added later are not in it and only get the checks above.
+REAL = set(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "registered_items.txt"), encoding="utf-8").read().split())
+REAL_NS = {i.split(":")[0] for i in REAL}
+
+
+def fake(i):
+    return i.split(":")[0] in REAL_NS and i not in REAL
 
 
 def walk(o, where):
@@ -62,7 +70,7 @@ def walk(o, where):
             if k == "components":
                 continue
             if k in ("item", "id") and isinstance(v, str) and ":" in v and not where.endswith("results_meta"):
-                if v not in items:
+                if v not in items or fake(v) and k == "item":
                     errors.append(f"{where}: unknown item {v}")
             elif k == "tag" and isinstance(v, str):
                 if v not in tags:
@@ -82,13 +90,15 @@ for p in glob.glob(f"{BUILD}/data/*/recipe/**/*.json", recursive=True):
          os.path.relpath(p, BUILD))
 for p in glob.glob(f"{BUILD}/data/*/tags/item/**/*.json", recursive=True):
     for v in json.load(open(p, encoding="utf-8"))["values"]:
-        if v["id"] not in items:
+        if "hidden_from_recipe_viewers" in p:
+            continue  # optional names of things to hide; some exist only as leftovers
+        if v["id"] not in items or v.get("required", True) and fake(v["id"]):
             errors.append(f"{os.path.relpath(p, BUILD)}: unknown tag member {v['id']}")
 
 if QUESTS:
     q = json.load(open(QUESTS, encoding="utf-8"))
     for it in q["items"]:
-        if it not in models or it in UNREGISTERED:
+        if it not in models or it in UNREGISTERED or fake(it):
             errors.append(f"quests: no such item {it}")
     for e in q["entities"]:
         if e not in entities:

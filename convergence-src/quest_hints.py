@@ -55,3 +55,8 @@ HINTS.update({
     "lm.scythe": "The &eWithered Horn&r is dropped by the Withered Abomination itself.",
 })
 BASE |= {"legendary_monsters:primal_ice_shard", "legendary_monsters:withered_horn"}
+
+# quests whose own text already says how to get the thing (found in the wild, or a recipe the audit cannot read)
+COVERED = {"kf.eggplant", "gx.shrine", "oc.intro", "an.fly"}
+# given by code: olives picked off an olive branch, the Goodberry spell and the Growth Knife, small Ravenous when they die, a bowl used on a placed Glutton Hotchpotch
+BASE |= {"farmers_spell:goodberry", "natures_spirit:olives", "the_ravenous:screecher_echolocation_organ", "farmers_spell:bowl_of_glutton_hotchpotch"}

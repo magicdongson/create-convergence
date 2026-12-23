@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ec_ad:lush_core",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:nature_crystal",
+      "required": false
+    }
+  ]
+}

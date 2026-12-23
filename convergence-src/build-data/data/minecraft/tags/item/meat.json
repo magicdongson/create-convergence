@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "kaleidoscope_cookery:cooked_cut_small_meats",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cooked_lamb_chops",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:cooked_pork_belly",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_cut_small_meats",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_lamb_chops",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_pork_belly",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_nether:ham",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_nether:roasted_ham",
+      "required": false
+    }
+  ]
+}

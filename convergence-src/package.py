@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Package conv/build into mods/convergence-1.0.0.jar (lowcode data/asset mod)."""
-import json, os, sys, zipfile
+import glob, json, os, sys, zipfile
 BUILD, OUT = sys.argv[1], sys.argv[2]
 AFTER = ["kaleidoscope_nether", "kaleidoscope_chinesefood", "kaleidoscope_compat", "kaleidoscope_contraption", "emi", "create", "createaddition", "create_wizardry", "irons_spellbooks", "cataclysm", "ec_ad", "subterrous", "simulated",
          "aeronautics", "ftbquests", "lithostitched", "tectonic", "natures_spirit", "ars_nouveau", "thaumaturge",
@@ -43,5 +43,17 @@ with zipfile.ZipFile(TMP, "w", zipfile.ZIP_DEFLATED) as z:
             rel = os.path.relpath(p, BUILD)
             if rel.split(os.sep)[0] in ("data", "assets"):
                 z.write(p, rel); n += 1
+    # files Kaleidoscope Compat's always-on data packs also have: worldrules loads these copies above them
+    top = 0
+    for jar in glob.glob(os.path.join(os.path.dirname(OUT) or ".", "kaleidoscope_compat-*.jar")):
+        with zipfile.ZipFile(jar) as k:
+            theirs = {n.split("/", 2)[2] for n in k.namelist() if n.startswith(("packs/always/data/", "packs/compat/data/")) and n.endswith(".json")}
+        for rel in sorted(theirs):
+            p = os.path.join(BUILD, rel)
+            if os.path.exists(p):
+                z.write(p, "packs/zz_top/" + rel); top += 1
+    if top:
+        z.writestr("packs/zz_top/pack.mcmeta", json.dumps({"pack": {"pack_format": 48, "description": "Create: Convergence overrides"}}))
 os.replace(TMP, OUT)
+print(f"{top} files repeated above Kaleidoscope Compat")
 print(f"packaged {n} files -> {OUT}")

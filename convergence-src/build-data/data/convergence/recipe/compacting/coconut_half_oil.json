@@ -1,0 +1,31 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "natures_spirit:coconut_half"
+    }
+  ],
+  "results": [
+    {
+      "amount": 60,
+      "id": "createaddition:seed_oil"
+    },
+    {
+      "id": "natures_spirit:coconut_shell"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "natures_spirit"
+    }
+  ]
+}

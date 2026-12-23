@@ -75,6 +75,12 @@
 "irons_artifice:antigravity_powder_modifier"
 ]
 ],
+"aeronautics legendary_monsters": [
+1,
+[
+"legendary_monsters:atmospheric_boots"
+]
+],
 "aeronautics simulated": [
 2,
 [
@@ -293,11 +299,11 @@
 ]
 ],
 "ars_nouveau farmersdelight": [
-8,
+5,
 [
-"arsdelight:bastion_pork",
 "arsdelight:frostaya_mutton",
-"arsdelight:mendosteen_chicken"
+"arsdelight:bastion_pie",
+"arsdelight:bombegrante_pie"
 ]
 ],
 "ars_nouveau immersiveengineering": [
@@ -327,6 +333,12 @@
 "arsdelight:activated_bastion_jam",
 "arsdelight:activated_mendosteen_jam",
 "arsdelight:arch_sauce"
+]
+],
+"ars_nouveau legendary_monsters": [
+1,
+[
+"legendary_monsters:totem_of_moss"
 ]
 ],
 "ars_nouveau occultism": [
@@ -368,11 +380,11 @@
 ]
 ],
 "arsdelight farmersdelight": [
-11,
+6,
 [
-"arsdelight:bastion_pork",
 "arsdelight:frostaya_mutton",
-"arsdelight:mendosteen_chicken"
+"arsdelight:wilden_stew",
+"arsdelight:bastion_pie"
 ]
 ],
 "arsdelight kaleidoscope_cookery": [
@@ -446,6 +458,12 @@
 "betterend:raw_amber",
 "betterend:ender_shard",
 "betterend:thallasium_raw"
+]
+],
+"betterend legendary_monsters": [
+1,
+[
+"legendary_monsters:ender_anchor"
 ]
 ],
 "betterend occultism": [
@@ -532,6 +550,12 @@
 "betternether:nether_ruby"
 ]
 ],
+"bioscanner create": [
+1,
+[
+"bioscanner:scanner"
+]
+],
 "bioscanner the_ravenous": [
 1,
 [
@@ -562,7 +586,7 @@
 ]
 ],
 "cataclysm create": [
-51,
+48,
 [
 "cataclysm:abyss_eye",
 "cataclysm:ancient_spear",
@@ -600,11 +624,11 @@
 ]
 ],
 "cataclysm farmersdelight": [
-4,
+3,
 [
 "lendersdelight:pasta_with_witherite",
 "lendersdelight:red_coral_stew",
-"lendersdelight:coral_chunk_sandwich"
+"lendersdelight:crystallized_coral_pie"
 ]
 ],
 "cataclysm immersiveengineering": [
@@ -614,7 +638,7 @@
 ]
 ],
 "cataclysm irons_spellbooks": [
-23,
+17,
 [
 "cataclysm:cursed_eye",
 "cataclysm:flame_eye",
@@ -729,8 +753,8 @@
 42,
 [
 "createaddition:electrum_ingot",
-"create_wizardry:arcane_pipe",
-"create_wizardry:arcane_pump"
+"irons_spellbooks:expulsion_ring",
+"irons_spellbooks:fireward_ring"
 ]
 ],
 "create create_wt": [
@@ -742,7 +766,7 @@
 ]
 ],
 "create createaddition": [
-72,
+74,
 [
 "cataclysm:laser_gatling",
 "cataclysm:mech_eye",
@@ -750,7 +774,7 @@
 ]
 ],
 "create ec_ad": [
-32,
+31,
 [
 "cataclysm:abyss_eye",
 "cataclysm:cursed_eye",
@@ -789,8 +813,16 @@
 "framedblocks:framed_divided_slab"
 ]
 ],
+"create icys-better-horses": [
+4,
+[
+"icys-better-horses:canister",
+"icys-better-horses:horse_hooves_gear",
+"icys-better-horses:horse_stabilizer_gear"
+]
+],
 "create immersiveengineering": [
-220,
+222,
 [
 "aeronauticswinds:thermometer",
 "cataclysm:mechanical_fusion_anvil",
@@ -837,6 +869,14 @@
 "kaleidoscope_nether:roujiamo"
 ]
 ],
+"create legendary_monsters": [
+19,
+[
+"minecraft:gold_nugget",
+"minecraft:bone_meal",
+"minecraft:bone_meal"
+]
+],
 "create legendarysurvivaloverhaul": [
 13,
 [
@@ -853,6 +893,14 @@
 "lendersdelight:cursium_knife"
 ]
 ],
+"create livingwind": [
+4,
+[
+"livingwind:anemometer",
+"livingwind:wind_compass",
+"livingwind:wind_vane"
+]
+],
 "create mynethersdelight": [
 5,
 [
@@ -862,7 +910,7 @@
 ]
 ],
 "create naturalist": [
-6,
+7,
 [
 "minecraft:bone_meal",
 "minecraft:bone_meal",
@@ -870,10 +918,10 @@
 ]
 ],
 "create natures_spirit": [
-8,
+11,
 [
-"create:experience_nugget",
-"create:crushed_raw_copper",
+"createaddition:seed_oil",
+"createaddition:seed_oil",
 "create:experience_nugget"
 ]
 ],
@@ -945,6 +993,13 @@
 "alloygear:molten_thaumium",
 "alloygear:molten_void_metal",
 "thaumaturge:nugget_quicksilver"
+]
+],
+"create the_ravenous": [
+2,
+[
+"bioscanner:scanner",
+"the_ravenous:anti_ravenous"
 ]
 ],
 "create trading_floor": [
@@ -1055,9 +1110,17 @@
 "create_wizardry irons_spellbooks": [
 34,
 [
-"create_wizardry:arcane_block",
-"create_wizardry:arcane_casing",
-"irons_spellbooks:arcane_ingot"
+"irons_spellbooks:expulsion_ring",
+"irons_spellbooks:fireward_ring",
+"irons_spellbooks:frostward_ring"
+]
+],
+"create_wizardry legendary_monsters": [
+5,
+[
+"irons_spellbooks:expulsion_ring",
+"irons_spellbooks:fireward_ring",
+"irons_spellbooks:frostward_ring"
 ]
 ],
 "create_wt immersiveengineering": [
@@ -1133,10 +1196,23 @@
 "oreganized:electrum_knife"
 ]
 ],
+"createaddition legendary_monsters": [
+1,
+[
+"legendary_monsters:axe_of_lightning"
+]
+],
 "createaddition naturalist": [
 1,
 [
 "immersiveengineering:earmuffs"
+]
+],
+"createaddition natures_spirit": [
+2,
+[
+"createaddition:seed_oil",
+"createaddition:seed_oil"
 ]
 ],
 "createaddition occultism": [
@@ -1183,7 +1259,7 @@
 ]
 ],
 "ec_ad irons_spellbooks": [
-5,
+3,
 [
 "cataclysm:cursed_eye",
 "cataclysm:flame_eye",
@@ -1211,7 +1287,7 @@
 ]
 ],
 "ends_delight farmersdelight": [
-8,
+6,
 [
 "ends_delight:ender_bamboo_rice",
 "ends_delight:steamed_dragon_egg_block",
@@ -1251,7 +1327,7 @@
 ]
 ],
 "farmersdelight flavorbuffs": [
-9,
+8,
 [
 "flavorbuffs:clam_chowder",
 "flavorbuffs:cloudgrazer_stew",
@@ -1275,11 +1351,11 @@
 ]
 ],
 "farmersdelight kaleidoscope_cookery": [
-78,
+76,
 [
-"arsdelight:bastion_pork",
 "arsdelight:frostaya_mutton",
-"arsdelight:mendosteen_chicken"
+"arsdelight:wilden_stew",
+"flavorbuffs:clam_chowder"
 ]
 ],
 "farmersdelight kaleidoscope_nether": [
@@ -1295,7 +1371,7 @@
 ]
 ],
 "farmersdelight lendersdelight": [
-6,
+4,
 [
 "lendersdelight:maledictus_heart_stew",
 "lendersdelight:pasta_with_witherite",
@@ -1311,11 +1387,11 @@
 ]
 ],
 "farmersdelight naturalist": [
-4,
+3,
 [
 "flavorbuffs:clam_chowder",
 "flavorbuffs:mammoth_pot_roast",
-"flavorbuffs:bushmeat_wrap"
+"flavorbuffs:crispy_lizard_tail"
 ]
 ],
 "farmersdelight oceansdelight": [
@@ -1376,6 +1452,20 @@
 "flavorbuffs:primal_skewer"
 ]
 ],
+"icys-better-horses immersiveengineering": [
+3,
+[
+"icys-better-horses:horse_cart_gear",
+"icys-better-horses:upgraded_saddle",
+"icys-better-horses:wheel"
+]
+],
+"icys-better-horses naturalist": [
+1,
+[
+"icys-better-horses:horse_stabilizer_gear"
+]
+],
 "immersiveengineering irons_artifice": [
 13,
 [
@@ -1400,10 +1490,25 @@
 "kaleidoscope_cookery:rice"
 ]
 ],
+"immersiveengineering legendary_monsters": [
+6,
+[
+"immersiveengineering:toolupgrade_skyhook_mace",
+"legendary_monsters:blastproof_helmet",
+"legendary_monsters:fiery_jaw"
+]
+],
 "immersiveengineering naturalist": [
 1,
 [
 "immersiveengineering:earmuffs"
+]
+],
+"immersiveengineering natures_spirit": [
+3,
+[
+"immersiveengineering:hemp_fiber",
+"natures_spirit:coconut_shell"
 ]
 ],
 "immersiveengineering occultism": [
@@ -1475,6 +1580,12 @@
 "irons_artifice:frozen_jacket_modifier"
 ]
 ],
+"irons_artifice legendary_monsters": [
+1,
+[
+"legendary_monsters:sand_cannon"
+]
+],
 "irons_artifice protection_pixel": [
 1,
 [
@@ -1501,6 +1612,14 @@
 "farmers_spell:alchemist_pot",
 "farmers_spell:hogskin_slice",
 "irons_spellbooks:mithril_scrap"
+]
+],
+"irons_spellbooks legendary_monsters": [
+9,
+[
+"irons_spellbooks:expulsion_ring",
+"irons_spellbooks:fireward_ring",
+"irons_spellbooks:frostward_ring"
 ]
 ],
 "irons_spellbooks occultism": [
@@ -1606,6 +1725,20 @@
 1,
 [
 "kaleidoscope_nether:strider_rock_shell"
+]
+],
+"legendary_monsters occultism": [
+5,
+[
+"legendary_monsters:guard_summoner",
+"legendary_monsters:knight_summoner",
+"occultism:dimensional_battlefield"
+]
+],
+"legendary_monsters thaumaturge": [
+1,
+[
+"thaumaturge:hand_mirror"
 ]
 ],
 "legendarysurvivaloverhaul naturalist": [

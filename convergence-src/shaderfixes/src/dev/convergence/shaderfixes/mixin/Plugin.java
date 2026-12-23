@@ -14,6 +14,7 @@ public final class Plugin implements IMixinConfigPlugin {
     @Override public boolean shouldApplyMixin(String target, String mixin) {
         if (mixin.contains(".Thaumaturge")) return LoadingModList.get().getModFileById("thaumaturge") != null;
         if (mixin.endsWith("BclibAutoFixMixin")) return LoadingModList.get().getModFileById("bclib") != null;
+        if (mixin.endsWith("ExmiUpgradeOrbMixin")) return LoadingModList.get().getModFileById("extra_mod_integrations_irons_spellbooks") != null;
         return true;
     }
     @Override public void acceptTargets(Set<String> mine, Set<String> others) {}

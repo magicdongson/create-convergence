@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "cataclysm:void_core",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:portal_shard",
+      "required": false
+    }
+  ]
+}

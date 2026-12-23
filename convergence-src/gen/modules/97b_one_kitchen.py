@@ -38,6 +38,7 @@ LOOT_OFF = ["mynethersdelight:scavenging_hoglin_hide", "farmersdelight:scavengin
 DROP = ["farmersdelight:honey_glazed_ham_block_from_kaleidoscope", "mynethersdelight:crafting/hoglin_trophy_from_kaleidoscope",
         "mynethersdelight:crafting/raw_stuffed_hoglin_from_kaleidoscope", "mynethersdelight:crafting/skoglin_trophy_from_kaleidoscope",
         "farmersdelight:wheat_dough_from_water",  # coded dough recipe: Kaleidoscope's dough comes from flour
+        "create:crafting/appliances/dough",  # by hand it is the same flour + water as Kaleidoscope's dough; Create's own comes from the mixer
         "farmersdelight:cutting/tag_dough",  # Kaleidoscope's board already cuts dough into noodles
         "farmersdelight:chopping_board/ham_slice",
         "farmersdelight:cutting/gravel", "farmersdelight:cutting/clay"]  # gravel came back with flint (a free loop); Create mills clay  # Kaleidoscope Nether cuts ham into three slices, this into two
@@ -86,6 +87,35 @@ def scan_jars(mods_dir):
         if f.endswith(".jar") and not f.startswith("convergence"):
             scan(zipfile.ZipFile(os.path.join(mods_dir, f)))
     return found
+
+
+# item tags where the retired item's place means nothing for the other one
+TAG_SKIP = re.compile(r"hidden_from_recipe_viewers|enchantable/|food_poisoning|tall_flowers")
+
+
+def tag_lists(mods_dir):
+    """item tag -> every item any jar (or a data pack inside a jar) lists in it."""
+    got = {}
+
+    def scan(z):
+        for n in z.namelist():
+            if n.endswith(".jar"):
+                try:
+                    scan(zipfile.ZipFile(io.BytesIO(z.read(n))))
+                except Exception:
+                    pass
+                continue
+            m = re.match(r"data/([^/]+)/tags/item/(.+)\.json$", n)
+            if m:
+                try:
+                    vals = _json(z.read(n)).get("values", [])
+                except Exception:
+                    continue
+                got.setdefault(f"{m.group(1)}:{m.group(2)}", set()).update(v if isinstance(v, str) else v["id"] for v in vals)
+    for f in sorted(os.listdir(mods_dir)):
+        if f.endswith(".jar") and not f.startswith("convergence"):
+            scan(zipfile.ZipFile(os.path.join(mods_dir, f)))
+    return got
 
 
 def build(g):
@@ -374,7 +404,8 @@ def build(g):
                               "faces": {"up": face, "down": face, "north": edge, "south": edge, "east": edge, "west": edge}}]})
 
     # loot: the loser item never drops; the doubled hoglin drops stop
-    lpat = re.compile('"(' + "|".join(re.escape(k) for k in canon) + ')"')
+    # (a block condition keeps its block: the table of Farmer's Delight's wild rice still belongs to that block)
+    lpat = re.compile('(?<!"block": )(?<!"blocks": )"(' + "|".join(re.escape(k) for k in canon) + ')"')
     nloot = 0
     for n, b in sorted(jar.items()):
         if not n.startswith("data/"):
@@ -387,6 +418,9 @@ def build(g):
             g.file(n, o)
             nloot += 1
             continue
+        if not pat.search(txt):
+            continue
+        txt = json.dumps(json.loads(txt))
         if lpat.search(txt):
             g.file(n, json.loads(lpat.sub(lambda mm: '"' + canon[mm.group(1)] + '"', txt)))
             nloot += 1
@@ -399,6 +433,11 @@ def build(g):
     g.tag("item", "c:hidden_from_recipe_viewers", sorted(set(canon) | set(stations) | {h for h in HIDE_ALSO if h in g.items}))
     g.tag("item", "kaleidoscope_cookery:kitchen_knife", sorted(i for i in g.items if i.endswith("_knife") and i not in canon
                                                                and i.split(":")[0] in KNIFE_MODS))
+    # a tag that lists a retired item takes its replacement too: without this c:foods/cooked_bacon or c:foods/cabbage held nothing you can get
+    for tid, vals in sorted(tag_lists(g.mods_dir).items()):
+        add = sorted({w for l, w in canon.items() if l in vals and w not in vals})
+        if add and not TAG_SKIP.search(tid):
+            g.tag("item", tid, add)
     g.tag("block", "kaleidoscope_cookery:heat_source_blocks_without_lit", ["create:blaze_burner"])
 
     # anything that had recipes before and now has none (should be empty)

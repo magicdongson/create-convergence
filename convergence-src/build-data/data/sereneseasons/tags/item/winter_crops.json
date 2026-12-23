@@ -16,6 +16,10 @@
     {
       "id": "legendarysurvivaloverhaul:ice_fern_seeds",
       "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:lettuce_seed",
+      "required": false
     }
   ]
 }

@@ -87,8 +87,17 @@
  "k.tire": [
   "a.belt"
  ],
+ "lm.anchor": [
+  "ie.steel"
+ ],
+ "lm.cannon": [
+  "ia.powder"
+ ],
  "m.armor": [
   "th.cloth"
+ ],
+ "n.cart": [
+  "ie.treated"
  ],
  "oc.miner": [
   "a.drill"
@@ -132,23 +141,14 @@
  "s.orb.blood": [
   "c.trophy.cursium_ingot"
  ],
- "s.orb.ender": [
-  "c.trophy.void_core"
- ],
  "s.orb.evocation": [
   "c.trophy.witherite_ingot"
  ],
  "s.orb.fire": [
   "c.trophy.ignitium_ingot"
  ],
- "s.orb.ice": [
-  "c.trophy.black_steel_ingot"
- ],
  "s.orb.lightning": [
   "c.trophy.essence_of_the_storm"
- ],
- "s.orb.nature": [
-  "f.core"
  ],
  "s.orb.protection": [
   "c.trophy.ancient_metal_ingot"

@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "the_ravenous"
+    }
+  ],
+  "pattern": [
+    "IRI",
+    "IOI",
+    "IDI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "create:electron_tube"
+    },
+    "O": {
+      "item": "the_ravenous:screecher_echolocation_organ"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "id": "bioscanner:scanner",
+    "count": 1
+  }
+}

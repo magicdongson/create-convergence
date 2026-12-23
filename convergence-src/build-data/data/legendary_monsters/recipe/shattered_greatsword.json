@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " # ",
+    ".#.",
+    " / "
+  ],
+  "key": {
+    "#": {
+      "item": "legendary_monsters:metal_debris"
+    },
+    ".": {
+      "tag": "c:nuggets/steel"
+    },
+    "/": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "legendary_monsters:shattered_greatsword",
+    "count": 1
+  }
+}

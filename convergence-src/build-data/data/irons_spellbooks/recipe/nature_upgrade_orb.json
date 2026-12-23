@@ -9,7 +9,7 @@
       "item": "irons_spellbooks:nature_rune"
     },
     "T": {
-      "item": "ec_ad:lush_core"
+      "tag": "convergence:orb_trophies/nature"
     }
   },
   "pattern": [

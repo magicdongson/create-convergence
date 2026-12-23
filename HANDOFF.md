@@ -351,8 +351,20 @@ All three `claude/` branches are in main. Their notes stay at the root: `HANDOFF
 - **Building outside Prism's folder:** set `PRISM_DATA`. `96_spawns` now stops if it can't find Minecraft's biomes; before, it silently left 61 of them out.
 - **The Upfall and C2ME:** C2ME's density function compiler crashed The Upfall's cave generation (`ClassCastException ... GasCaveNetworks$ColumnCache`), so no chunk there could load. `config/c2me.toml` now sets `useDensityFunctionCompiler=false`. World generation is a bit slower everywhere; turn it back on only after testing `upfall:the_upfall`.
 - **Removed quest `kn.bag`:** this version of Kaleidoscope Nether has a seed bag texture but no such item, so the quest could not be finished. The generator accepts any item with a texture; compare quest ids with a running server's item list after adding mods.
-- **Known, left alone:** Extra Mod Integrations 1.0.3 fails to load its Iron's Spells pages in EMI (its own bug, `ArcaneAnvilEmiRecipe`).
-- **Known, left alone:** Kaleidoscope Compat has an always-on data pack above all mods, so `create:crafting/curiosities/cake`, `farmersdelight:cutting/tag_dough` and `farmersdelight:tomato_seeds` stay on although the generator turns them off.
+
+## 2026-12-22 session 6: known issues fixed, bosses linked in
+- **EMI and Iron's Spells:** Extra Mod Integrations crashed on the blank upgrade orb. `shaderfixes` (`ExmiUpgradeOrbMixin`) leaves that one out. It hooks a numbered lambda, so check it if that mod updates.
+- **Kaleidoscope Compat no longer beats our files:** `package.py` repeats the files both have under `packs/zz_top` in the convergence jar and `worldrules` loads that folder as the top data pack. Nothing to keep up by hand.
+- **Retired foods in tags:** `97b_one_kitchen.py` now adds the replacement to every tag that lists a retired Farmer's Delight item. Before, `c:foods/cooked_bacon`, `c:foods/cabbage` and `c:foods/tomato` held only items nobody can get, so bacon sandwiches and the like could not be made and pigs, parrots and rabbits ignored the new crops.
+- **Wild rice** (the Farmer's Delight block) dropped nothing: the item swap had also renamed the block inside its loot conditions.
+- **Dough by hand** matched two recipes (Create's and Kaleidoscope's). By hand it is Kaleidoscope's; Create's comes from the mixer.
+- **Quest texts:** the Cooldown and Protection orbs named the wrong trophies; eggplant seeds need a Straw Hat on.
+- **New module `92b_boss_links.py`:** Legendary Monsters had no link to any other mod. Its drops now go into Iron's rings and orbs (as a second choice next to the Cataclysm trophy), Occultism, Thaumaturge and Immersive Engineering, and its gear takes parts from Create, IE, Occultism, Ars, Aeronautics, BetterEnd and Iron's Artifice. Also Living Wind, Bioscanner, The Ravenous, crushing recipes and aspects.
+  Better Horses tack uses rolled metal and treated wood; Nature's Spirit olives and coconuts press into plant oil, flaxen fern mills into hemp fibre.
+  Rule kept: a boss drop only gates optional or late gear. (Every waystone needs a warp stone, so that one stays as it was.)
+- **`registered_items.txt`:** every item the running game knows. `validate.py` fails on an item that only has a texture. After adding a mod, refresh it from a server run (or leave it: unknown mods are only checked the old way).
+- `quest_hints.py` `COVERED`: quests whose own text says where the thing comes from.
+- `tools/build.sh` works with spaces in the path and Windows line endings in `deps`.
 
 ### Testing without opening the game
 A dedicated NeoForge server loads the pack with no window (about 100 s): install it from Prism's own `neoforge-21.1.268-installer.jar --installServer`, link in `minecraft/mods`, copy `minecraft/config`, bind it to 127.0.0.1.

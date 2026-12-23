@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "cataclysm:sandstorm_in_a_bottle",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:crystal_of_sandstorm",
+      "required": false
+    }
+  ]
+}

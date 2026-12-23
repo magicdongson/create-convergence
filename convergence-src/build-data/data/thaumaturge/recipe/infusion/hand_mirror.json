@@ -1,0 +1,35 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "amount": 50,
+      "aspect": "thaumaturge:instrumentum"
+    },
+    {
+      "amount": 50,
+      "aspect": "thaumaturge:motus"
+    }
+  ],
+  "catalyst": {
+    "item": "thaumaturge:mirror"
+  },
+  "components": [
+    {
+      "tag": "c:rods/wooden"
+    },
+    {
+      "item": "minecraft:compass"
+    },
+    {
+      "item": "legendary_monsters:warped_mushroom_cap_part"
+    }
+  ],
+  "instability": 5,
+  "research": {
+    "entry": "thaumaturge:mirror_hand"
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumaturge:hand_mirror"
+  }
+}

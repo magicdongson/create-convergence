@@ -382,7 +382,7 @@
 			y: -2.5d
 		}
 		{
-			dependencies: ["545784C108D9100F", "748ACA9592E7927E"]
+			dependencies: ["545784C108D9100F"]
 			id: "2DF1C4B6400C331E"
 			rewards: [
 				{
@@ -451,7 +451,7 @@
 			y: -3.0d
 		}
 		{
-			dependencies: ["545784C108D9100F", "216866376F65C389"]
+			dependencies: ["545784C108D9100F"]
 			id: "015209C67A1B596F"
 			rewards: [
 				{
@@ -520,7 +520,7 @@
 			y: 0.5d
 		}
 		{
-			dependencies: ["545784C108D9100F", "7140E7073B9CDEF1"]
+			dependencies: ["545784C108D9100F"]
 			id: "58BE1FA0C1AF755B"
 			rewards: [
 				{

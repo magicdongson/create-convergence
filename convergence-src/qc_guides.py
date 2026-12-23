@@ -115,51 +115,51 @@ chapter("legends", "&cLegendary Monsters", LM + "eye_of_moss", "world", "Bosses 
       "&7Many Ribs&r: Ancient Stronghold. &7Ghost&r: the crypts of the Collapsed Kingdom.\n&cBones&r: Skeletosaurus Nest. &cSoul&r: Soul Fortress Remains. &cMagma&r: Lava Eater's Nest.\n"
       "&5Chorus&r: Ancient Tower Remains. &5Shulker&r: Shulker Tower. &5Annihilation&r: Space Station.", "lm.intro", 2, 0, xp=40),
     # Overworld, above
-    Q("lm.frost", f"kill:{LM}frostbitten_golem", "Frostbitten Golem", "A frozen golem in a temple in snowy plains, snowy taiga or ice spikes. Drops the &bFrozen Rune&r.", "lm.eyes", 4, -2, size=1.25),
-    Q("lm.greatfrost", f"item:{LM}the_great_frost", None, "A sword made with the Frozen Rune. The rune and a Primal Ice Shard also make the Frostbitten Shield.",
+    Q("lm.frost", f"kill:{LM}frostbitten_golem", "Frostbitten Golem", "A frozen golem in a temple in snowy plains, snowy taiga or ice spikes. Drops the &bFrozen Rune&r, which also works as the trophy of the &bIce orb&r.", "lm.eyes", 4, -2, size=1.25),
+    Q("lm.greatfrost", f"item:{LM}the_great_frost", None, "A sword made with the Frozen Rune. The rune and a Primal Ice Shard also make the Frostbitten Shield, and the shard makes the &bFrostward Ring&r.",
       "lm.frost", 4, -4, opt=True),
-    Q("lm.moss", f"kill:{LM}overgrown_colossus", "Overgrown Colossus", "Lives deep in the jungle and can poison you. At half and at a quarter of its health it calls a Mossy Golem. Drops the &aNature Crystal&r.",
+    Q("lm.moss", f"kill:{LM}overgrown_colossus", "Overgrown Colossus", "Lives deep in the jungle and can poison you. At half and at a quarter of its health it calls a Mossy Golem. Drops the &aNature Crystal&r: the trophy of the &aNature orb&r, and the stone of the Poisonward Ring.",
       "lm.eyes", 6, -2, size=1.25, hide=True),
     Q("lm.totem", f"item:{LM}totem_of_moss", None, "Right-click to summon a Mossy Golem that fights beside you and makes young crops grow faster. It can be called again if it dies. "
-      "The Nature Crystal also makes the Mossy Hammer and the Mossy Chestplate.", "lm.moss", 6, -4, opt=True),
+      "It takes an Earth Essence from Ars Nouveau. The Nature Crystal also makes the Mossy Hammer and the Mossy Chestplate.", "lm.moss", 6, -4, opt=True),
     Q("lm.cloud", f"kill:{LM}cloud_golem", "Cumulonimbus", "The Cloud Golem of the mountain temples. It drops explosive clouds on you; in its second phase it fights with both arms and calls lightning. "
-      "Drops the &fAir Rune&r. Hovering Hurricanes drop the &fCloud Rod&r.", "lm.eyes", 8, -2, size=1.25, hide=True),
-    Q("lm.boots", f"item:{LM}atmospheric_boots", None, "Air Rune, Cloud Rod and diamonds. The rune also makes the Wand of Clouds and the Axe of Lightning.\n@card:legendary_monsters:atmospheric_boots",
+      "Drops the &fAir Rune&r, also used for the Expulsion Ring. Hovering Hurricanes drop the &fCloud Rod&r.", "lm.eyes", 8, -2, size=1.25, hide=True),
+    Q("lm.boots", f"item:{LM}atmospheric_boots", None, "Air Rune, Cloud Rod and &blevitite&r. The rune also makes the Wand of Clouds and the Axe of Lightning.\n@card:legendary_monsters:atmospheric_boots",
       "lm.cloud", 8, -4, opt=True),
     Q("lm.guardian", f"kill:{LM}ancient_guardian", "Ancient Guardian", "A one-armed monster in the Ancient Stronghold, found in dark forests and taiga. Its blows slow you, and it hurts you back when you hit it. "
       "Drops the &7Anchor Handle&r. Ambushers and Spiky Worms lurk there too.", "lm.eyes", 10, -2, size=1.25, hide=True),
-    Q("lm.anchor", f"item:{LM}monstrous_anchor", None, "Built on the Anchor Handle. Smelting a handle gives a Molten Metal Ingot instead.", "lm.guardian", 10, -4, opt=True),
+    Q("lm.anchor", f"item:{LM}monstrous_anchor", None, "Built on the Anchor Handle. The rest is &7steel&r. Smelting a handle gives a Molten Metal Ingot instead: Immersive Engineering puts one in the mace head of its Skyhook.", "lm.guardian", 10, -4, opt=True),
     # Overworld, below
     Q("lm.paladin", f"kill:{LM}posessed_paladin", "Possessed Paladin", "A giant living armor in the Collapsed Kingdom, in plains and forests. It stuns and breaks armor; in its golden second phase it makes you bleed. "
-      "Drops a &dCorrupted Soul&r and its Soul Great Sword. Haunted Knights and Haunted Guards guard the crypts.", "lm.eyes", 4, 2, size=1.25),
+      "Drops a &dCorrupted Soul&r and its Soul Great Sword; Occultism binds such a soul into its tier 3 Storage Stabilizer. Haunted Knights and Haunted Guards guard the crypts.", "lm.eyes", 4, 2, size=1.25),
     Q("lm.knight", f"item:{LM}knight_summoner", "Knights and Guards", "A Haunted Knight drops half a sword blade (Knight's Sword); a Haunted Guard drops half a long stick (Golden Halberd). "
-      "Either one with a Corrupted Soul makes a summoner. Tame the summoned Knight or Guard with iron ingots; right-click to make it stay or follow. "
+      "Either one with a Corrupted Soul and a Spirit Attuned Gem makes a summoner. Tame the summoned Knight or Guard with iron ingots; right-click to make it stay or follow. "
       "Shift-right-click with a gem or ingot to recolour its armor.", "lm.paladin", 4, 4, xp=80),
-    Q("lm.sentinel", f"kill:{LM}dune_sentinel", "Dune Sentinel", "An ancient war machine in the Ruined Pyramid, in the desert. Drops the &eCrystal of Sandstorm&r; Bombers there drop Ancient Sandstone Shards.",
+    Q("lm.sentinel", f"kill:{LM}dune_sentinel", "Dune Sentinel", "An ancient war machine in the Ruined Pyramid, in the desert. Drops the &eCrystal of Sandstorm&r, also a trophy for the &3Cooldown orb&r; Bombers there drop Ancient Sandstone Shards.",
       "lm.eyes", 6, 2, size=1.25, hide=True),
-    Q("lm.cannon", f"item:{LM}sand_cannon", None, "Crystal of Sandstorm, sandstone shards and gunpowder. The same parts make the Blastproof Helmet.", "lm.sentinel", 6, 4, opt=True),
+    Q("lm.cannon", f"item:{LM}sand_cannon", None, "Crystal of Sandstorm, sandstone shards and &8Blackpowder&r from Iron's Artifice. The same parts make the Blastproof Helmet.", "lm.sentinel", 6, 4, opt=True),
     # Nether
     Q("lm.nether", "check", "Nether Lairs", "Four lairs wait in the Nether. Bring fire resistance.", ["lm.intro", "bn.intro"], 0, 7, icon=LM + "eye_of_soul", xp=30, hide=True),
     Q("lm.skeleto", f"kill:{LM}skeletosaurus", "Skeletosaurus", "A prehistoric skeleton in its nest in a soul sand valley. Drops at least two &fDinosaur Bones&r: a club, a shield, or an egg.",
       "lm.nether", 2, 7, size=1.25),
     Q("lm.raptor", f"item:{LM}skeletosaurus_egg", "Skeloraptor", "Crafted from Dinosaur Bones. It hatches faster on soul sand. Tame the Skeloraptor with raw beef and ride it once grown: "
       "very fast, a higher jump than a horse, and it heals by itself.", "lm.skeleto", 2, 9, xp=80),
-    Q("lm.fungus", f"kill:{LM}warped_fungussus", "Warped Fungussus", "A walking mushroom of the warped forest that teleports after it attacks. Its cap part makes the &5Entity Warper&r.",
+    Q("lm.fungus", f"kill:{LM}warped_fungussus", "Warped Fungussus", "A walking mushroom of the warped forest that teleports after it attacks. Its cap part makes the &5Entity Warper&r, and goes into Thaumaturge's Hand Mirror.",
       "lm.nether", 4, 7, size=1.25, hide=True),
-    Q("lm.lava", f"kill:{LM}lava_eater", "Lava Eater", "A fireproof lizard in the nether wastes that sets you alight. Drops three pieces of skin: the Fiery Jaw and Fiery Boots.", "lm.nether", 6, 7, size=1.25, hide=True),
-    Q("lm.wither", f"kill:{LM}withered_abomination", "Withered Abomination", "Haunts the Soul Fortress Remains. Drops &8Withered Bones&r for the Withered Scythe and the Withered Ribcage.",
+    Q("lm.lava", f"kill:{LM}lava_eater", "Lava Eater", "A fireproof lizard in the nether wastes that sets you alight. Drops three pieces of skin: the Fiery Jaw, the Fiery Boots and the &6Fireward Ring&r.", "lm.nether", 6, 7, size=1.25, hide=True),
+    Q("lm.wither", f"kill:{LM}withered_abomination", "Withered Abomination", "Haunts the Soul Fortress Remains. Drops &8Withered Bones&r for the Withered Scythe and the Withered Ribcage. Occultism asks for its horn in the &5Dimensional Battlefield&r.",
       "lm.nether", 8, 7, size=1.25, hide=True),
     Q("lm.scythe", f"item:{LM}withered_scythe", None, "Withered Bones, a Withered Horn and a gold block.", "lm.wither", 8, 9, opt=True),
     # End
     Q("lm.end", "check", "End Lairs", "Three lairs stand on the outer End islands.", ["lm.intro", "be.intro"], 0, 12, icon=LM + "eye_of_chorus", xp=30, hide=True),
     Q("lm.chorusent", f"kill:{LM}endersent", "Chorusent", "Hits very hard, teleports after attacking and spreads &5Chorus Infection&r. Lives in the Ancient Tower Remains. Drops the &5Chorus Crystal&r; "
       "the smaller Choruslings drop Infected Chorus Fruit.", "lm.end", 2, 12, size=1.25),
-    Q("lm.blade", f"item:{LM}chorus_blade", None, "Chorus Crystal and infected fruit. They also make the Chorus Mask, and with a Sand Cannon the Chorus Cannon.", "lm.chorusent", 2, 14, opt=True),
+    Q("lm.blade", f"item:{LM}chorus_blade", None, "Chorus Crystal and infected fruit. They also make the Chorus Mask, and with a Sand Cannon and Precision Mechanisms the Chorus Cannon. The &dTeleportation Amulet&r needs a crystal too.", "lm.chorusent", 2, 14, opt=True),
     Q("lm.mimic", f"kill:{LM}shulker_mimic", "Shulker Mimic", "A huge shulker in the Shulker Tower. It levitates you, and below half health it adds Gravity Pull. Drops a Large Shulker Shell: "
-      "the Shulker Helmet or Shulker Shield.", "lm.end", 4, 12, size=1.25, hide=True),
-    Q("lm.obliterator", f"kill:{LM}the_obliterator", "The Obliterator", "Master of the Space Station. Drops the &dPortal Shard&r. Flameborn warriors, Flame Drifters and Annihilation Pursuers there drop Enderitium Gems.",
+      "the Shulker Helmet or Shulker Shield, or four Shulker Shells under a Mechanical Saw.", "lm.end", 4, 12, size=1.25, hide=True),
+    Q("lm.obliterator", f"kill:{LM}the_obliterator", "The Obliterator", "Master of the Space Station. Drops the &dPortal Shard&r, also a trophy for the &5Ender orb&r. Flameborn warriors, Flame Drifters and Annihilation Pursuers there drop Enderitium Gems.",
       "lm.end", 6, 12, size=1.5, sh="octagon", xp=300, hide=True),
-    Q("lm.enderitium", f"item:{LM}enderitium_ingot", None, "Made from Enderitium Gems. It upgrades diamond tools at a Smithing Table with an Enderitium template, "
+    Q("lm.enderitium", f"item:{LM}enderitium_ingot", None, "Made from Enderitium Gems. Crushing the ore gives two gems or more. It upgrades diamond tools at a Smithing Table with an Enderitium template, "
       "and with a Bottle of Annihilation goes into the Atom Splitter, the Tesseract and the Ender Anchor.", "lm.obliterator", 8, 12, xp=100),
     Q("lm.annihilator", f"item:{LM}annihilator_chestplate", "Annihilator Armor", "Netherite armor, a Portal Shard and the Annihilator template at a Smithing Table.\n@card:legendary_monsters:annihilator_chestplate",
       "lm.obliterator", 6, 14, size=1.25, sh="gear", xp=200),
@@ -224,7 +224,7 @@ chapter("kaleido", "&eKaleidoscope Kitchen", KC + "pot", "world", "The one kitch
     Q("kf.jar", f"item:{KF}pickle_jar", None, "Bricks. Ingredients inside ferment over time: salted duck eggs and century eggs from eggs and salt, "
       "pickled vegetables from lettuce and salt.", "kf.salt", 0, 8, xp=40),
     Q("kf.egg", f"item:{KF}century_egg", None, "An egg, charcoal and salt in the Pickling Jar. Try it in congee.", "kf.jar", -2, 8, opt=True),
-    Q("kf.eggplant", f"item:{KF}eggplant", None, "Eggplant seeds drop from grass. Stuffed eggplant and the three-nightshade stir-fry use it.", "kf.intro", 2, 8),
+    Q("kf.eggplant", f"item:{KF}eggplant", None, "Wear a &eStraw Hat&r and break grass: it now and then drops eggplant seeds. Stuffed eggplant and the three-nightshade stir-fry use it.", "kf.intro", 2, 8),
     Q("kf.fish", f"item:{KF}yellow_croaker", None, "The Large Yellow Croaker swims in schools in ocean, cold ocean and lukewarm ocean. "
       "It makes soups, and sashimi on the Chopping Board.", "kf.intro", 4, 6),
     Q("kf.freezer", f"item:{KF}freezer", None, "Iron and a chest. Freezes ice into packed and blue ice, and water into powder snow. Dye it to change its colour.", "kf.intro", 4, 8, opt=True),

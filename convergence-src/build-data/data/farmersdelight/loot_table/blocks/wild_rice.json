@@ -5,7 +5,7 @@
       "bonus_rolls": 0.0,
       "conditions": [
         {
-          "block": "kaleidoscope_cookery:wild_rice",
+          "block": "farmersdelight:wild_rice",
           "condition": "minecraft:block_state_property",
           "properties": {
             "half": "lower"
@@ -16,7 +16,7 @@
           "offsetY": 1,
           "predicate": {
             "block": {
-              "blocks": "kaleidoscope_cookery:wild_rice",
+              "blocks": "farmersdelight:wild_rice",
               "state": {
                 "half": "upper"
               }
@@ -56,7 +56,7 @@
       "bonus_rolls": 0.0,
       "conditions": [
         {
-          "block": "kaleidoscope_cookery:wild_rice",
+          "block": "farmersdelight:wild_rice",
           "condition": "minecraft:block_state_property",
           "properties": {
             "half": "upper"
@@ -67,7 +67,7 @@
           "offsetY": -1,
           "predicate": {
             "block": {
-              "blocks": "kaleidoscope_cookery:wild_rice",
+              "blocks": "farmersdelight:wild_rice",
               "state": {
                 "half": "lower"
               }

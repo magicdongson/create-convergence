@@ -9,7 +9,7 @@
       "item": "irons_spellbooks:ice_rune"
     },
     "T": {
-      "item": "cataclysm:black_steel_ingot"
+      "tag": "convergence:orb_trophies/ice"
     }
   },
   "pattern": [

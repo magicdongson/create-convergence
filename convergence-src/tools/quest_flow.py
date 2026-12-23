@@ -5,7 +5,7 @@ Usage (from convergence-src, after gen/run.py): python tools/quest_flow.py
 import collections, contextlib, glob, io, json, os, re, sys, tomllib, zipfile
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, HERE); os.chdir(HERE)
 from pack_paths import MODS, PRISM, need_vanilla
-from quest_hints import BASE, HINTS, NO_LINE, SAID
+from quest_hints import COVERED, BASE, HINTS, NO_LINE, SAID
 
 recs, mods, loot, drops, tags = {}, {"minecraft", "neoforge"}, set(), set(), collections.defaultdict(set)
 untag = collections.defaultdict(set)  # a tag file may also remove entries
@@ -121,6 +121,7 @@ for p in glob.glob("build-data/data/*/**/*.json", recursive=True):
         untag[t] |= {v["id"] for v in d.get("remove", [])}
 for t, gone in untag.items():
     tags[t] = tags[t] - gone
+mods |= {m.replace("_", "-") for m in mods}  # Better Horses: mod id with "_", item ids with "-"
 by, pairs = collections.defaultdict(list), {}
 for r, d in recs.items():
     if not all(map(cond, d.get("neoforge:conditions", []))): continue
@@ -163,7 +164,7 @@ def before(k, seen=None):
 print(f"{len(Q)} quests, {len(recs)} recipes")
 KNOWN = {"thaumaturge:research_table": "", "natures_spirit:cheese_bucket": "scooped from a cauldron"}
 for i, k in item.items():
-    if i not in by and i not in loot and i not in drops and i not in KNOWN and not i.endswith("_bucket"):
+    if i not in by and i not in loot and i not in drops and i not in KNOWN and k not in COVERED and not i.endswith("_bucket"):
         print("  NO SOURCE:", k, i)
 links = collections.defaultdict(list)
 for i, k in item.items():
@@ -205,7 +206,7 @@ src = {}
 for i, k in item.items():
     if not crafted(i) and not i.startswith("minecraft:"):
         src[i] = sorted(found[i].union(*(found[x] for x in packed(i)))) or (["mined"] if i in drops else [])
-        if not src[i] and k not in HINTS and not i.endswith("_bucket") and i != "aeronautics:levitite": print("  not made or dropped, needs a hint:", k, i)
+        if not src[i] and k not in HINTS and k not in COVERED and not i.endswith("_bucket") and i != "aeronautics:levitite": print("  not made or dropped, needs a hint:", k, i)
 def words(tables):
     got = collections.defaultdict(list)
     for t in tables:

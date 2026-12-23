@@ -11,7 +11,7 @@
       "tag": "c:plates/copper"
     },
     "G": {
-      "item": "minecraft:gold_ingot"
+      "item": "create:fluid_pipe"
     }
   },
   "result": {

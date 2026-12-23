@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "m": {
+      "item": "immersiveengineering:component_steel"
+    },
+    "n": {
+      "tag": "c:ingots/netherite"
+    },
+    "%": {
+      "item": "legendary_monsters:molten_metal_ingot"
+    }
+  },
+  "pattern": [
+    " % ",
+    " mn",
+    "n  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "immersiveengineering:toolupgrade_skyhook_mace"
+  }
+}

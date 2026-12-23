@@ -129,7 +129,9 @@ chapter("thaum", "&bThaumaturge", "thaumaturge:thaumonomicon", "magic", "Aspects
 SCH = [("fire", "cataclysm:ignitium_ingot", "&6Fire"), ("ice", "cataclysm:black_steel_ingot", "&bIce"), ("lightning", "cataclysm:essence_of_the_storm", "&eLightning"),
        ("holy", "cataclysm:lacrima", "&fHoly"), ("ender", "cataclysm:void_core", "&5Ender"), ("blood", "cataclysm:cursium_ingot", "&4Blood"),
        ("evocation", "cataclysm:witherite_ingot", "&6Evocation"), ("nature", "ec_ad:lush_core", "&aNature"),
-       ("cooldown", "cataclysm:ancient_metal_ingot", "&3Cooldown"), ("protection", "cataclysm:abyssal_egg", "&9Protection")]
+       ("cooldown", "cataclysm:sandstorm_in_a_bottle", "&3Cooldown"), ("protection", "cataclysm:ancient_metal_ingot", "&9Protection")]
+# a Legendary Monsters drop does the same job (gen/modules/92b_boss_links.py)
+ALT = {"ice": "Frozen Rune", "nature": "Nature Crystal", "cooldown": "Crystal of Sandstorm", "ender": "Portal Shard"}
 art.strip("st_orbs", "Orb recipe", [("irons_spellbooks:upgrade_orb", "Base orb"), ("irons_spellbooks:fire_rune", "4 to 8 runes"), ("cataclysm:ignitium_ingot", "Trophy"),
           ("irons_spellbooks:fire_upgrade_orb", "School orb")], PUR)
 qs = [
@@ -152,7 +154,7 @@ qs = [
       "In the Arcane Anvil or Create mixer both routes exist.\n@recipe:irons_spellbooks:fire_upgrade_orb", ["m.orb", "g.intro"], 6, 0, size=1.5, sh="hexagon", icon="irons_spellbooks:upgrade_orb", xp=100),
 ]
 for i, (sch, trophy, nm) in enumerate(SCH):
-    qs.append(Q(f"s.orb.{sch}", f"item:irons_spellbooks:{sch}_upgrade_orb", f"{nm} orb".replace("&", "&"), f"Needs 1 &d{sch.title()} Rune&r stack, an upgrade orb and &6{trophy.split(':')[1].replace('_', ' ')}&r.\n"
+    qs.append(Q(f"s.orb.{sch}", f"item:irons_spellbooks:{sch}_upgrade_orb", f"{nm} orb".replace("&", "&"), f"Needs 1 &d{sch.title()} Rune&r stack, an upgrade orb and &6{trophy.split(':')[1].replace('_', ' ')}&r{' or a &6' + ALT[sch] + '&r from Legendary Monsters' if sch in ALT else ''}.\n"
                 + (f"@recipe:irons_spellbooks:{sch}_upgrade_orb" if i < 3 else ""), "s.orbs", 8.5 + (i % 5) * 1.8, -2 + (i // 5) * 2.6, xp=120))
 qs += [
     Q("s.catacombs", "kill:irons_spellbooks:catacombs_zombie", None, "Undead patrol the Catacombs. Good for blood and bone focus.", "s.orb.blood", 14, -4.2, opt=True),

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "kaleidoscope_cookery:lettuce_seed",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:rice",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:tomato_seed",
+      "required": false
+    }
+  ]
+}

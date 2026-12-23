@@ -238,7 +238,7 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["3440481E036FAC87"]
+			dependencies: ["3440481E036FAC87", "36799B89BF897968"]
 			id: "1674EE2AFA6AC10F"
 			optional: true
 			rewards: [
@@ -333,7 +333,7 @@
 			y: 2.0d
 		}
 		{
-			dependencies: ["26509D9A80EE6F35"]
+			dependencies: ["26509D9A80EE6F35", "6EF5DBED7B850783"]
 			id: "08860DE99ACC2E1E"
 			optional: true
 			rewards: [

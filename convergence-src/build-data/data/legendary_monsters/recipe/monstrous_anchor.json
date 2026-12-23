@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "iIi",
+    " Q "
+  ],
+  "key": {
+    "i": {
+      "tag": "c:ingots/steel"
+    },
+    "I": {
+      "tag": "c:storage_blocks/steel"
+    },
+    "Q": {
+      "item": "legendary_monsters:anchor_handle"
+    }
+  },
+  "result": {
+    "id": "legendary_monsters:monstrous_anchor",
+    "count": 1
+  }
+}

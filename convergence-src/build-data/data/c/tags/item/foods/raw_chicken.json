@@ -8,6 +8,10 @@
     {
       "id": "naturalist:duck",
       "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:raw_cut_small_meats",
+      "required": false
     }
   ]
 }

@@ -3,7 +3,7 @@
   "accept_mirrored": true,
   "category": "misc",
   "pattern": [
-    " M ",
+    " % ",
     "MXM",
     " M "
   ],
@@ -13,6 +13,9 @@
     },
     "X": {
       "item": "irons_spellbooks:mithril_scrap"
+    },
+    "%": {
+      "item": "legendary_monsters:lava_eaters_skin"
     }
   },
   "result": {

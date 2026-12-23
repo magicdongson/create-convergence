@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "kaleidoscope_nether:ham",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_nether:roasted_ham",
+      "required": false
+    }
+  ]
+}

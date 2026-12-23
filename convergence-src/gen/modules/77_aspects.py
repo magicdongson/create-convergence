@@ -66,6 +66,15 @@ A = {
     "cataclysm:void_shard": dict(vitreus=5, vacuos=5), "cataclysm:void_infused_end_stone_bricks": dict(terra=5, alienis=5, vacuos=5),
     "cataclysm:enderite_ingot": dict(metallum=20, alienis=20, vacuos=10), "cataclysm:lionfish_spike": dict(aqua=5, aversio=5),
     "cataclysm:pointed_icicle": dict(gelum=10, aversio=2), "cataclysm:strange_key": dict(alienis=10, instrumentum=10),
+    "legendary_monsters:frozen_rune": dict(gelum=25, praecantatio=10), "legendary_monsters:primal_ice_shard": dict(gelum=15, vitreus=5), "legendary_monsters:air_rune": dict(aer=25, praecantatio=10),
+    "legendary_monsters:cloud_rod": dict(aer=10, volatus=10), "legendary_monsters:nature_crystal": dict(herba=20, vitreus=10, victus=10), "legendary_monsters:anchor_handle": dict(metallum=20, vinculum=10),
+    "legendary_monsters:corrupted_soul": dict(spiritus=25, vitium=5), "legendary_monsters:crystal_of_sandstorm": dict(terra=15, aer=10, vitreus=10), "legendary_monsters:ancient_sandstone_shard": dict(terra=5, ordo=2),
+    "legendary_monsters:dinosaur_bone": dict(mortuus=10, bestia=10), "legendary_monsters:lava_eaters_skin": dict(ignis=10, bestia=5, praemunio=5), "legendary_monsters:withered_bone": dict(mortuus=15, exanimis=10),
+    "legendary_monsters:withered_horn": dict(mortuus=15, aversio=15), "legendary_monsters:warped_mushroom_cap_part": dict(herba=5, motus=10, alienis=5), "legendary_monsters:chorus_crystal": dict(alienis=20, motus=15, vitreus=5),
+    "legendary_monsters:infected_chorus_fruit": dict(herba=5, alienis=5, vitium=2), "legendary_monsters:large_shulker_shell": dict(alienis=15, praemunio=20), "legendary_monsters:portal_shard": dict(alienis=30, vacuos=20, motus=20),
+    "legendary_monsters:eye_crystal": dict(sensus=20, alienis=15), "legendary_monsters:enderitium_gem": dict(alienis=15, vitreus=10), "legendary_monsters:metal_debris": dict(metallum=5, mortuus=2),
+    "legendary_monsters:knights_sword_blade_half": dict(metallum=10, aversio=5), "legendary_monsters:long_stick_half": dict(herba=5, instrumentum=2), "legendary_monsters:ancient_spike": dict(terra=5, aversio=5),
+    "the_ravenous:screecher_echolocation_organ": dict(bestia=10, sensus=20), "yagm:ghost_pearl": dict(spiritus=15, alienis=5),
 }
 
 

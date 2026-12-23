@@ -9,7 +9,7 @@ P="${PRISM_DATA:-$(dirname "$(dirname "$INST")")}/libraries"
 SEP=":"; native() { cat; }
 if command -v cygpath >/dev/null; then
   SEP=";"; native() { cygpath -m -f -; }
-  SRC="$(cygpath -m "$SRC")"; INST="$(cygpath -m "$INST")"; P="$(cygpath -m "$P")"
+  MODS="$(cygpath -m "$MODS")"; SRC="$(cygpath -m "$SRC")"; INST="$(cygpath -m "$INST")"; P="$(cygpath -m "$P")"
 fi
 NF="$P/net/neoforged/neoforge/21.1.268"
 for need in "$NF/neoforge-21.1.268-client.jar" "$MODS"/create-1.21.1-*.jar; do
@@ -26,7 +26,7 @@ for m in "$@"; do
   rm -rf "$m/classes"; mkdir -p "$m/classes"
   # argument file: the classpath is longer than Windows allows on a command line
   # optional "$m/deps": globs of mod jars (in minecraft/mods) this mod compiles against
-  XCP=""; [ -f "$m/deps" ] && while read -r g; do [ -n "$g" ] && for j in "$MODS"/$g; do XCP="$XCP$j$SEP"; done; done < "$m/deps"
+  XCP=""; [ -f "$m/deps" ] && while read -r g; do [ -n "$g" ] && for j in "$MODS"/$g; do XCP="$XCP$j$SEP"; done; done < <(tr -d '\r' < "$m/deps")
   { printf -- '-cp "%s"\n' "$XCP$CP"; find "$m/src" -name '*.java' | sed 's/.*/"&"/'; } > "$ARGS"
   javac --release 21 -nowarn -encoding UTF-8 -d "$m/classes" "@$(command -v cygpath >/dev/null && cygpath -m "$ARGS" || echo "$ARGS")"
   cp -r "$m/res/." "$m/classes/"

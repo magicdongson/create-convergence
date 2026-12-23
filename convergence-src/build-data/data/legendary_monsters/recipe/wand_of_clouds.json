@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#",
+    "k",
+    "i"
+  ],
+  "key": {
+    "#": {
+      "item": "legendary_monsters:air_rune"
+    },
+    "i": {
+      "tag": "c:ingots/brass"
+    },
+    "k": {
+      "item": "legendary_monsters:cloud_rod"
+    }
+  },
+  "result": {
+    "id": "legendary_monsters:wand_of_clouds",
+    "count": 1
+  }
+}
