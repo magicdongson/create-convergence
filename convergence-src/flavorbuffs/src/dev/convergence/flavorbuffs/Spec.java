@@ -23,7 +23,7 @@ final class Spec {
                 "2-3 steps longer OR stronger (fixed per food); 4+ steps both.").define("depthScaling", true);
         SOURCE = b.comment("Scale meat foods by the mob they come from (spawn rarity, health; bosses on top):",
                 "uncommon x1.25 time, rare beast x1.5 and +1 level, boss x2 and +2 levels.").define("sourceScaling", true);
-        OVEREATING = b.comment("Eat with a full hunger bar too. Every drumstick over the limit makes you 10% slower and nauseous for 5 more seconds.").define("overeating", true);
+        OVEREATING = b.comment("Eat with a full hunger bar too. You are then 10% slower and nauseous for 5 seconds per drumstick over the limit.").define("overeating", true);
         b.pop().push("rules");
         EXCLUDE = b.comment("Foods that never get flavor effects.").defineListAllowEmpty("exclude", List.of(
                     "minecraft:pufferfish",

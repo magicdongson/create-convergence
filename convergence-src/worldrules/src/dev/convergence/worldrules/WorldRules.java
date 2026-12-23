@@ -13,14 +13,19 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TieredItem;
+import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
@@ -29,7 +34,9 @@ import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.village.VillagerTradesEvent;
 
 /** Natural waystones (origin wilderness/village/dungeon/unknown) need a netherite-tier pickaxe to break. No hard
  *  dependency: matched by the waystones:waystones block tag and the block's "origin" state property. */
@@ -56,6 +63,28 @@ public final class WorldRules {
         var info = new PackLocationInfo(TOP_PACK, Component.literal("Create: Convergence overrides"), PackSource.BUILT_IN, Optional.empty());
         var pack = Pack.readMetaAndCreate(info, new PathPackResources.PathResourcesSupplier(dir), PackType.SERVER_DATA, new PackSelectionConfig(true, Pack.Position.TOP, false));
         if (pack != null) e.addRepositorySource(c -> c.accept(pack));
+    }
+
+    private static final ResourceLocation ELECTRICIAN = ResourceLocation.fromNamespaceAndPath("immersiveengineering", "electrician");
+    private static final ResourceLocation TESLA_COIL = ResourceLocation.fromNamespaceAndPath("immersiveengineering", "tesla_coil");
+
+    private static boolean sellsOff(MerchantOffer o) { return BuiltInRegistries.ITEM.getKey(o.getResult().getItem()).equals(TESLA_COIL); }
+    private static boolean electrician(VillagerProfession p) { return ELECTRICIAN.equals(BuiltInRegistries.VILLAGER_PROFESSION.getKey(p)); }
+
+    /** Immersive Engineering's Tesla Coil is off in this pack, so its Electrician does not sell it. An offer of null makes the villager pick another. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void trades(VillagerTradesEvent e) {
+        if (!electrician(e.getType())) return;
+        e.getTrades().values().forEach(level -> level.replaceAll(l -> (who, random) -> {
+            MerchantOffer o = l.getOffer(who, random);
+            return o != null && sellsOff(o) ? null : o;
+        }));
+    }
+
+    /** Villagers remember their offers, so one who learned the trade earlier forgets it when somebody talks to them. */
+    @SubscribeEvent
+    public void talk(PlayerInteractEvent.EntityInteract e) {
+        if (!e.getLevel().isClientSide && e.getTarget() instanceof Villager v && electrician(v.getVillagerData().getProfession())) v.getOffers().removeIf(WorldRules::sellsOff);
     }
 
     static boolean natural(BlockState state) {

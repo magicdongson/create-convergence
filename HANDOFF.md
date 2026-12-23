@@ -149,7 +149,7 @@ unless it's marked **PENDING**.
   - `92_links.py`: one table, `SWAPS`, of recipes that take a part or mob drop from another mod. Add a line to add a link; `quest_flow.py` then reports anything that became impossible or circular.
   - Quests: `qc_immersive.py`, `qc_occult.py`, `qc_pixel.py`.
   - Config set on purpose: `immersiveengineering-startup.toml` `preferredOres`, `immersiveengineering-server.toml` `lightning_output` (was near unlimited power), `occultism-server.toml` spirit `outputMultiplier` all 1 (spirits get faster, not richer; ×3 allowed a blaze powder loop).
-  - Known: IE's Electrician villager still sells the hidden Tesla Coil and copper wire (fixed in code). Protection Pixel came from CurseForge without a published checksum to compare.
+  - Known: IE's Electrician villager sells Crafts & Additions copper wire. Its Tesla Coil trade is removed by `worldrules`; test: `run.py trades trades --all ...`. Protection Pixel came from CurseForge without a published checksum to compare.
   - `package.py` `AFTER` must list every mod whose files we override, or its own recipes can win. `gen.core` has `g.untag()` to take entries out of a tag.
   - After `tools/build.sh brassterminal`, copy `brassterminal/brassterminal.jar` into `minecraft/mods`.
 - Checked with a temporary datapack: The Upfall generates, its structures and biomes can be located, and all the new recipes are registered. Not tried by hand yet: walking The Upfall, its gravity next to airships, the Blaze machines, the arcane pot, animal spawning balance.
@@ -450,7 +450,7 @@ Findings and open decisions of the audit: `AUDIT.md`.
 - **Steps:** the server works them out from every recipe (a machine's own data is read when it hides its ingredients) and sends them to the players. The shortest route counts. `/flavorbuffs list` writes all foods with steps, creature, flavor and own effects to `flavorbuffs_foods.tsv`; look there after recipe changes.
 - **Tooltips:** a food's own effects are shown under "When eaten:" (golden apples showed nothing). Only meat, fish and eggs carry the creature note; glow berries once did because a mob drops them.
 - **Rules:** `when=none` makes a rule count only for foods without a flavor, `keywords=*` fits all. The defaults in `Spec.java` and `config/flavorbuffs-common.toml` must be changed together.
-- **Overeating** (`Overeating.java`, two mixins): players can eat when full, by hand or from a placed dish. Each drumstick over the limit is 10% slowness and 5 s of nausea, added up to 8. Switch: `overeating`.
+- **Overeating** (`Overeating.java`, two mixins): players can eat when full, by hand or from a placed dish. They get a flat 10% slowness and nausea, both for 5 s per drumstick over the limit; eating on adds time. Switch: `overeating`.
 - **Absorption that never ended** came from Legendary Survival Overhaul's `Absorption Effect Override`, which turned it into shield health. It is off now.
 - Test: `run.py foods foods --all ...`.
 
@@ -465,5 +465,5 @@ Findings and open decisions of the audit: `AUDIT.md`.
 
 ### What to do next
 1. **Replay in game:** the closed exploits in `AUDIT.md`, and pressing the first Iron Pickaxe Head.
-2. **Ask the user** about the open decisions in `AUDIT.md`: budding amethyst, pickpocketing, Block XP on contraption blocks, the villager's Tesla Coil.
+2. **Ask the user** about the open decisions in `AUDIT.md`: budding amethyst, pickpocketing, Block XP on contraption blocks.
 3. **Not checked:** villager trade prices, and tool slots over LAN.

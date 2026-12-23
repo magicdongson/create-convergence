@@ -19,7 +19,9 @@ final class Foods {
     }
     static boolean tipHas(String id, String word) { return item(id, 1).getTooltipLines(Item.TooltipContext.of(mc.level), mc.player, TooltipFlag.NORMAL).stream().anyMatch(c -> c.getString().contains(word)); }
     static net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> stuffed() { return BuiltInRegistries.MOB_EFFECT.getHolder(ResourceLocation.parse("flavorbuffs:overeaten")).orElseThrow(); }
-    static int bars() { return server(p -> p.hasEffect(stuffed()) ? p.getEffect(stuffed()).getAmplifier() + 1 : 0); }
+    /** Drumsticks over the limit, read from the time left at 5 s each. */
+    static int bars() { return server(p -> p.hasEffect(stuffed()) ? (p.getEffect(stuffed()).getDuration() + 99) / 100 : 0); }
+    static boolean flat(double walk) { return Math.abs(server(p -> p.getAttributeValue(Attributes.MOVEMENT_SPEED)) / walk - 0.9) < 0.02; }
     static boolean near(int is, int want) { return is <= want && is > want - 60; }
 
     static void fresh(int food, String hand) {
@@ -43,6 +45,9 @@ final class Foods {
     static void main() {
         create();
         close();
+        eat();
+    }
+    static void eat() {
         srv(p -> { p.setInvulnerable(true); p.server.getCommands().performPrefixedCommand(p.server.createCommandSourceStack(), "flavorbuffs list"); });
         for (String id : new String[]{"minecraft:golden_apple", "minecraft:enchanted_golden_apple", "minecraft:glow_berries", "minecraft:bread", "minecraft:beef", "minecraft:cooked_beef", "minecraft:cake",
                 "farmersdelight:minced_beef", "farmersdelight:beef_patty", "farmersdelight:hamburger", "farmersdelight:beef_stew", "flavorbuffs:mammoth_pot_roast", "naturalist:cooked_venison"})
@@ -74,12 +79,14 @@ final class Foods {
         check("full: bread is eaten", left() == 7);
         check("full: 3 over (" + bars() + ")", bars() == 3);
         double slow = server(p -> p.getAttributeValue(Attributes.MOVEMENT_SPEED));
-        check("30% slower (" + slow / walk + ")", Math.abs(slow / walk - 0.7) < 0.02);
+        check("10% slower (" + slow / walk + ")", flat(walk));
         check("15 s nausea", server(p -> p.hasEffect(MobEffects.CONFUSION) && near(p.getEffect(MobEffects.CONFUSION).getDuration(), 300) && near(p.getEffect(stuffed()).getDuration(), 300)));
         check("the buff comes too", server(p -> p.hasEffect(MobEffects.ABSORPTION)));
         shot("overeaten");
         hold(1900);
-        check("eating on adds up (" + bars() + ")", bars() == 6);
+        int sum = server(p -> p.getEffect(stuffed()).getDuration());
+        check("eating on adds time (" + sum + " ticks)", sum > 450 && sum <= 600);
+        check("but no more slowness", flat(walk));
 
         fresh(18, "minecraft:bread");
         hold(1900);

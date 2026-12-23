@@ -22,7 +22,6 @@ Paths are relative to the instance folder.
 1. **Budding amethyst.** At tier 4, Occultism turns a single amethyst cluster into a budding amethyst, which grows clusters for ever. It comes late, so it was left in.
 2. **Pickpocketing.** `minecraft/config/backpacked.pickpocketing.toml` lets players take items from the backpack another player wears. Fine among friends; on an open server set `enabledPickpocketing = false`.
 3. **Block XP and contraptions.** Blocks placed by a contraption or the Schematicannon carry no mark, so breaking them by hand gives XP. It is slow, because the blocks have to be paid for each time.
-4. **Tesla Coil.** The pack turned this Immersive Engineering item off, but the Electrician villager still sells it.
 
 ## Checked, no problem found
 - **Recipes:** `tools/dupe_check.py` follows all 14,739 recipes, breaking blocks with Fortune included, and finds no circle that ends with more than it began. Its `KNOWN` list holds the few circles that are deliberate, such as Thaumaturge's crucible, which costs essentia.

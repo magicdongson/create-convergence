@@ -25,8 +25,8 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Eating with a full hunger bar. The food still gives its buffs, but every drumstick over the limit (2 points, a half counts
- * as one) makes the player 10% slower and nauseous for 5 more seconds. Eating on while still stuffed adds up.
+ * Eating with a full hunger bar. The food still gives its buffs, but the player is 10% slower and nauseous for 5 seconds per
+ * drumstick over the limit (2 points, a half counts as one). Eating on while still stuffed adds time, never more slowness.
  * Only food the player eats by hand counts, from the hand or from a placed dish: charms and machines that feed ask canEat too.
  */
 public final class Overeating {
@@ -39,7 +39,7 @@ public final class Overeating {
         void flavorbuffs$clear(boolean leave);
     }
 
-    static final int BAR = 2, TICKS = 100, MAX_BARS = 8;
+    static final int BAR = 2, TICKS = 100;
     private static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, FlavorBuffs.MODID);
     public static final DeferredHolder<MobEffect, MobEffect> OVEREATEN = EFFECTS.register("overeaten", () -> new MobEffect(MobEffectCategory.HARMFUL, 0x9A7B2F) {}
             .addAttributeModifier(Attributes.MOVEMENT_SPEED, ResourceLocation.fromNamespaceAndPath(FlavorBuffs.MODID, "overeaten"), -0.10, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
@@ -75,9 +75,8 @@ public final class Overeating {
 
     private static void stuff(Player p, int bars) {
         MobEffectInstance now = p.getEffect(OVEREATEN);
-        int level = Math.min(MAX_BARS, bars + (now == null ? 0 : now.getAmplifier() + 1));
-        int ticks = Math.min(MAX_BARS * TICKS, bars * TICKS + (now == null ? 0 : now.getDuration()));
-        p.addEffect(new MobEffectInstance(OVEREATEN, ticks, level - 1, false, false, true));
+        int ticks = bars * TICKS + (now == null ? 0 : now.getDuration());
+        p.addEffect(new MobEffectInstance(OVEREATEN, ticks, 0, false, false, true));
         p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, ticks, 0, false, false, true));
     }
 }
