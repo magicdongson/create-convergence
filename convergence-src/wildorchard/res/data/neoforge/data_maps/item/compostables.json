@@ -105,6 +105,27 @@
   "wildorchard:gildfruit_slice": {
    "chance": 0.3
   },
+  "wildorchard:golden_apple_slice": {
+   "chance": 0.3
+  },
+  "wildorchard:enchanted_golden_apple_slice": {
+   "chance": 0.3
+  },
+  "wildorchard:carrot_slice": {
+   "chance": 0.3
+  },
+  "wildorchard:golden_carrot_slice": {
+   "chance": 0.3
+  },
+  "wildorchard:honeyed_apple_slice": {
+   "chance": 0.3
+  },
+  "wildorchard:root_fruit_slice": {
+   "chance": 0.3
+  },
+  "wildorchard:golden_root_fruit_slice": {
+   "chance": 0.3
+  },
   "wildorchard:pitted_olives": {
    "chance": 0.3
   },
@@ -117,7 +138,52 @@
   "wildorchard:gildfruit_seeds": {
    "chance": 0.3
   },
-  "wildorchard:dried_fruit": {
+  "wildorchard:dried_apple": {
+   "chance": 0.3
+  },
+  "wildorchard:dried_pear": {
+   "chance": 0.3
+  },
+  "wildorchard:dried_plum": {
+   "chance": 0.3
+  },
+  "wildorchard:dried_orange": {
+   "chance": 0.3
+  },
+  "wildorchard:dried_lemon": {
+   "chance": 0.3
+  },
+  "wildorchard:dried_cherries": {
+   "chance": 0.3
+  },
+  "wildorchard:dried_black_apple": {
+   "chance": 0.3
+  },
+  "wildorchard:dried_gildfruit": {
+   "chance": 0.3
+  },
+  "wildorchard:dried_golden_apple": {
+   "chance": 0.3
+  },
+  "wildorchard:dried_enchanted_golden_apple": {
+   "chance": 0.3
+  },
+  "wildorchard:dried_carrot": {
+   "chance": 0.3
+  },
+  "wildorchard:dried_golden_carrot": {
+   "chance": 0.3
+  },
+  "wildorchard:dried_honeyed_apple": {
+   "chance": 0.3
+  },
+  "wildorchard:dried_root_fruit": {
+   "chance": 0.3
+  },
+  "wildorchard:dried_golden_root_fruit": {
+   "chance": 0.3
+  },
+  "wildorchard:dried_coconut": {
    "chance": 0.3
   }
  }

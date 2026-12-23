@@ -5,7 +5,8 @@ import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
 final class FlavorBuffsClient {
-    static void init(ModContainer c) {
+    static void init(net.neoforged.bus.api.IEventBus bus, ModContainer c) {
+        bus.addListener(DrinkBadge::register);
         c.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
     }
 }

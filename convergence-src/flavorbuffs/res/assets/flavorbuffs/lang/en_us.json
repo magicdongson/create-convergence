@@ -25,5 +25,9 @@
  "item.flavorbuffs.gator_gumbo": "Gator Gumbo",
  "item.flavorbuffs.shark_fin_soup": "Shark Fin Soup",
  "item.flavorbuffs.sky_fillet_roll": "Sky Fillet Roll",
- "item.flavorbuffs.dino_roast": "Dino Roast"
+ "item.flavorbuffs.dino_roast": "Dino Roast",
+ "flavorbuffs.infused.caffeinated": "Caffeinated %s",
+ "flavorbuffs.infused.potent": "Potent %s",
+ "flavorbuffs.infusion.caffeinated": "Infused with redstone: lasts 2.5x as long",
+ "flavorbuffs.infusion.potent": "Infused with glowstone: one level stronger, half as long"
 }

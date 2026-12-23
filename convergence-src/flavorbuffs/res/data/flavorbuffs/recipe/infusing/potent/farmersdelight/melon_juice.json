@@ -1,0 +1,27 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:item_exists",
+   "item": "farmersdelight:melon_juice"
+  }
+ ],
+ "type": "flavorbuffs:infusing",
+ "category": "misc",
+ "group": "infused_melon_juice",
+ "ingredients": [
+  {
+   "item": "farmersdelight:melon_juice"
+  },
+  {
+   "tag": "c:dusts/glowstone"
+  }
+ ],
+ "result": {
+  "id": "farmersdelight:melon_juice",
+  "count": 1,
+  "components": {
+   "flavorbuffs:infusion": "potent",
+   "minecraft:item_name": "{\"translate\": \"flavorbuffs.infused.potent\", \"with\": [{\"translate\": \"item.farmersdelight.melon_juice\"}]}"
+  }
+ }
+}

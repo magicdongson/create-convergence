@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "wildorchard:golden_apple_slice"
+  },
+  {
+   "item": "wildorchard:golden_apple_slice"
+  },
+  {
+   "item": "wildorchard:golden_carrot_slice"
+  },
+  {
+   "item": "wildorchard:golden_carrot_slice"
+  },
+  {
+   "item": "wildorchard:apple_slice"
+  },
+  {
+   "item": "wildorchard:pear_slice"
+  },
+  {
+   "item": "minecraft:bowl"
+  }
+ ],
+ "result": {
+  "id": "wildorchard:golden_fruit_salad",
+  "count": 1
+ }
+}

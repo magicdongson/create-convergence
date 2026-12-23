@@ -1,0 +1,27 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:item_exists",
+   "item": "ends_delight:bubble_tea"
+  }
+ ],
+ "type": "flavorbuffs:infusing",
+ "category": "misc",
+ "group": "infused_bubble_tea",
+ "ingredients": [
+  {
+   "item": "ends_delight:bubble_tea"
+  },
+  {
+   "tag": "c:dusts/redstone"
+  }
+ ],
+ "result": {
+  "id": "ends_delight:bubble_tea",
+  "count": 1,
+  "components": {
+   "flavorbuffs:infusion": "caffeinated",
+   "minecraft:item_name": "{\"translate\": \"flavorbuffs.infused.caffeinated\", \"with\": [{\"translate\": \"item.ends_delight.bubble_tea\"}]}"
+  }
+ }
+}

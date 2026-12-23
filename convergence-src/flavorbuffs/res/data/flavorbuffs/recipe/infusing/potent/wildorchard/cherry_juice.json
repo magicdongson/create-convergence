@@ -1,0 +1,27 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:item_exists",
+   "item": "wildorchard:cherry_juice"
+  }
+ ],
+ "type": "flavorbuffs:infusing",
+ "category": "misc",
+ "group": "infused_cherry_juice",
+ "ingredients": [
+  {
+   "item": "wildorchard:cherry_juice"
+  },
+  {
+   "tag": "c:dusts/glowstone"
+  }
+ ],
+ "result": {
+  "id": "wildorchard:cherry_juice",
+  "count": 1,
+  "components": {
+   "flavorbuffs:infusion": "potent",
+   "minecraft:item_name": "{\"translate\": \"flavorbuffs.infused.potent\", \"with\": [{\"translate\": \"item.wildorchard.cherry_juice\"}]}"
+  }
+ }
+}

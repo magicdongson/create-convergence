@@ -1,0 +1,27 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:item_exists",
+   "item": "wildorchard:golden_root_fruit_juice"
+  }
+ ],
+ "type": "flavorbuffs:infusing",
+ "category": "misc",
+ "group": "infused_golden_root_fruit_juice",
+ "ingredients": [
+  {
+   "item": "wildorchard:golden_root_fruit_juice"
+  },
+  {
+   "tag": "c:dusts/glowstone"
+  }
+ ],
+ "result": {
+  "id": "wildorchard:golden_root_fruit_juice",
+  "count": 1,
+  "components": {
+   "flavorbuffs:infusion": "potent",
+   "minecraft:item_name": "{\"translate\": \"flavorbuffs.infused.potent\", \"with\": [{\"translate\": \"item.wildorchard.golden_root_fruit_juice\"}]}"
+  }
+ }
+}

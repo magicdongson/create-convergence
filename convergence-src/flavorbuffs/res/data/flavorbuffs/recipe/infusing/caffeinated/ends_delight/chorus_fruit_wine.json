@@ -1,0 +1,27 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:item_exists",
+   "item": "ends_delight:chorus_fruit_wine"
+  }
+ ],
+ "type": "flavorbuffs:infusing",
+ "category": "misc",
+ "group": "infused_chorus_fruit_wine",
+ "ingredients": [
+  {
+   "item": "ends_delight:chorus_fruit_wine"
+  },
+  {
+   "tag": "c:dusts/redstone"
+  }
+ ],
+ "result": {
+  "id": "ends_delight:chorus_fruit_wine",
+  "count": 1,
+  "components": {
+   "flavorbuffs:infusion": "caffeinated",
+   "minecraft:item_name": "{\"translate\": \"flavorbuffs.infused.caffeinated\", \"with\": [{\"translate\": \"item.ends_delight.chorus_fruit_wine\"}]}"
+  }
+ }
+}

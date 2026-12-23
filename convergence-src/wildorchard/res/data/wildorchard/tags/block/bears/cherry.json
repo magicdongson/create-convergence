@@ -1,5 +1,15 @@
 {
  "values": [
-  "minecraft:cherry_leaves"
+  "minecraft:cherry_leaves",
+  "minecraft:azalea_leaves",
+  "minecraft:flowering_azalea_leaves",
+  {
+   "id": "subterrous:white_azalea_leaves",
+   "required": false
+  },
+  {
+   "id": "subterrous:yellow_azalea_leaves",
+   "required": false
+  }
  ]
 }

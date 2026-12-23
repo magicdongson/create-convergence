@@ -7,6 +7,12 @@
   "wildorchard:lemon_jam",
   "wildorchard:cherry_jam",
   "wildorchard:black_apple_jam",
-  "wildorchard:gildfruit_jam"
+  "wildorchard:gildfruit_jam",
+  "wildorchard:golden_apple_jam",
+  "wildorchard:carrot_jam",
+  "wildorchard:golden_carrot_jam",
+  "wildorchard:honeyed_apple_jam",
+  "wildorchard:root_fruit_jam",
+  "wildorchard:golden_root_fruit_jam"
  ]
 }

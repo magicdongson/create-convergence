@@ -234,7 +234,7 @@ final class Depth {
 
     @SuppressWarnings("deprecation")
     static boolean foodish(Item i) {
-        if (i.components().has(DataComponents.FOOD)) return true;
+        if (Drinks.consumable(i)) return true;
         String path = BuiltInRegistries.ITEM.getKey(i).getPath();
         if (path.equals("magma_cream")) return false;
         if (FOODISH.matcher(path).find()) return true;

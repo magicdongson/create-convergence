@@ -4,7 +4,6 @@ import com.mojang.brigadier.Command;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -56,7 +55,8 @@ public final class FlavorBuffs {
         });
         Dishes.register(modBus);
         Overeating.register(modBus);
-        if (FMLEnvironment.dist.isClient()) FlavorBuffsClient.init(container);
+        Drinks.register(modBus);
+        if (FMLEnvironment.dist.isClient()) FlavorBuffsClient.init(modBus, container);
         NeoForge.EVENT_BUS.addListener(FlavorBuffs::onEat);
         NeoForge.EVENT_BUS.addListener(FlavorBuffs::onCommands);
         NeoForge.EVENT_BUS.addListener(FlavorBuffs::onServerStarted);
@@ -123,14 +123,19 @@ public final class FlavorBuffs {
     static void flavor(ServerPlayer player, ItemStack stack) {
         Config c = config;
         if (!c.enabled) return;
-        FoodProperties food = stack.get(DataComponents.FOOD);
+        FoodProperties food = Drinks.food(stack);
         if (food == null) return;
+        Drinks.Infusion by = Drinks.infusion(stack);
+        // the game has just given the drink's own effects; an infusion tops them up
+        if (by != null) for (var p : food.effects()) {
+            if (player.getRandom().nextFloat() < p.probability() && !p.effect().getEffect().value().isInstantenous()) player.addEffect(Drinks.infused(p.effect(), by));
+        }
         List<Eff> effs = c.effectsFor(stack);
         if (effs.isEmpty()) return;
         Tier tier = tierFor(stack);
         for (Eff eff : effs) {
             if (eff.chance < 1.0 && player.getRandom().nextDouble() >= eff.chance) continue;
-            player.addEffect(new MobEffectInstance(eff.effect, eff.ticks(food, c, tier), eff.amplifier + tier.bonusAmp, false, true, true));
+            player.addEffect(Drinks.infused(new MobEffectInstance(eff.effect, eff.ticks(food, c, tier), eff.amplifier + tier.bonusAmp, false, true, true), by));
         }
     }
 
@@ -138,10 +143,12 @@ public final class FlavorBuffs {
         Config c = config;
         if (!c.enabled || !c.showTooltips) return;
         ItemStack stack = e.getItemStack();
-        FoodProperties food = stack.get(DataComponents.FOOD);
+        FoodProperties food = Drinks.food(stack);
         if (food == null) return;
         List<Component> tip = e.getToolTip();
         List<Component> add = new ArrayList<>();
+        Drinks.Infusion by = Drinks.infusion(stack);
+        if (by != null) add.add(Component.translatable("flavorbuffs.infusion." + by.id).withStyle(by == Drinks.Infusion.POTENT ? ChatFormatting.YELLOW : ChatFormatting.RED));
         List<Eff> effs = c.effectsFor(stack);
         if (!effs.isEmpty()) {
             Tier tier = tierFor(stack);
@@ -152,13 +159,16 @@ public final class FlavorBuffs {
                 head = "Flavor (" + steps + (tier.source > 0 ? "; " + Sources.LABELS[tier.source] : "") + "):";
             }
             add.add(Component.literal(head).withStyle(ChatFormatting.GOLD));
-            for (Eff eff : effs) add.add(line(eff.effect, eff.amplifier + tier.bonusAmp, eff.ticks(food, c, tier), eff.chance));
+            for (Eff eff : effs) {
+                MobEffectInstance i = Drinks.infused(new MobEffectInstance(eff.effect, eff.ticks(food, c, tier), eff.amplifier + tier.bonusAmp), by);
+                add.add(line(i.getEffect(), i.getAmplifier(), i.getDuration(), eff.chance));
+            }
         }
         // what the food does by itself (golden apples and most modded meals), unless its own mod already says so
         String said = tip.stream().skip(1).map(Component::getString).collect(java.util.stream.Collectors.joining("\n"));
         List<Component> own = new ArrayList<>();
         for (var p : food.effects()) {
-            MobEffectInstance i = p.effect();
+            MobEffectInstance i = p.effect().getEffect().value().isInstantenous() ? p.effect() : Drinks.infused(p.effect(), by);
             if (!said.contains(i.getEffect().value().getDisplayName().getString())) own.add(line(i.getEffect(), i.getAmplifier(), i.getDuration(), p.probability()));
         }
         if (!own.isEmpty()) {
@@ -188,7 +198,7 @@ public final class FlavorBuffs {
                 "lendersdelight:cooked_netherite_monstrosity_meat", "lendersdelight:cooked_ender_golem_meat", "naturalist:cooked_venison",
                 "flavorbuffs:primal_stew", "ends_delight:roasted_dragon_meat");
         for (Item it : BuiltInRegistries.ITEM) {
-            if (!it.components().has(DataComponents.FOOD)) continue;
+            if (!Drinks.consumable(it)) continue;
             int d = Sources.steps(it);
             hist[d]++;
             String id = BuiltInRegistries.ITEM.getKey(it).toString();
@@ -221,7 +231,7 @@ public final class FlavorBuffs {
         out.add("id\tblock\tnutrition\tsteps\tsource\tdropped\tflavor\town\tmade by\tmakes");
         var made = Sources.last;
         for (Item it : BuiltInRegistries.ITEM) {
-            FoodProperties food = it.components().get(DataComponents.FOOD);
+            FoodProperties food = Drinks.food(new ItemStack(it));
             if (food == null) continue;
             var route = made == null ? null : made.route().get(it);
             out.add(String.join("\t", BuiltInRegistries.ITEM.getKey(it).toString(), it instanceof net.minecraft.world.item.BlockItem ? "block" : "", "" + food.nutrition(), "" + Sources.steps(it), "" + Sources.of(it),

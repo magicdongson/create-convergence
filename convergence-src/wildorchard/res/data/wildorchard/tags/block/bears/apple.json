@@ -1,5 +1,9 @@
 {
  "values": [
-  "minecraft:oak_leaves"
+  "minecraft:oak_leaves",
+  {
+   "id": "thaumaturge:leaves_greatwood",
+   "required": false
+  }
  ]
 }

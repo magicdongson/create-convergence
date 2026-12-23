@@ -136,7 +136,7 @@ final class Sources {
         Map<Item, Integer> out = new HashMap<>();
         int[] hist = new int[4];
         for (Item it : BuiltInRegistries.ITEM) {
-            if (!it.components().has(net.minecraft.core.component.DataComponents.FOOD)) continue;
+            if (!Drinks.consumable(it)) continue;
             int t = Depth.source(it, dropTier, made, memo, new HashSet<>());
             stepsOut.put(it, made.of(it));
             hist[t]++;
@@ -161,7 +161,7 @@ final class Sources {
     }
 
     private static boolean edible(Item it) {
-        return it.components().has(net.minecraft.core.component.DataComponents.FOOD);
+        return Drinks.consumable(it);
     }
 
     private static Set<Item> itemsIn(MinecraftServer server, RegistryOps<JsonElement> ops, ResourceKey<LootTable> key) {

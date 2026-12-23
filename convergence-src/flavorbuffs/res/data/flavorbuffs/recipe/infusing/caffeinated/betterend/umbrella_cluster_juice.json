@@ -1,0 +1,27 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:item_exists",
+   "item": "betterend:umbrella_cluster_juice"
+  }
+ ],
+ "type": "flavorbuffs:infusing",
+ "category": "misc",
+ "group": "infused_umbrella_cluster_juice",
+ "ingredients": [
+  {
+   "item": "betterend:umbrella_cluster_juice"
+  },
+  {
+   "tag": "c:dusts/redstone"
+  }
+ ],
+ "result": {
+  "id": "betterend:umbrella_cluster_juice",
+  "count": 1,
+  "components": {
+   "flavorbuffs:infusion": "caffeinated",
+   "minecraft:item_name": "{\"translate\": \"flavorbuffs.infused.caffeinated\", \"with\": [{\"translate\": \"item.betterend.umbrella_cluster_juice\"}]}"
+  }
+ }
+}

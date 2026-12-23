@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:smoking",
+ "category": "food",
+ "ingredient": {
+  "item": "wildorchard:lemon_slice"
+ },
+ "result": {
+  "id": "wildorchard:dried_lemon"
+ },
+ "experience": 0.1,
+ "cookingtime": 100
+}

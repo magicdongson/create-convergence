@@ -8,6 +8,10 @@
   {
    "id": "natures_spirit:yellow_aspen_leaves",
    "required": false
+  },
+  {
+   "id": "natures_spirit:willow_leaves",
+   "required": false
   }
  ]
 }

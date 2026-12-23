@@ -1,0 +1,12 @@
+{
+ "type": "kaleidoscope_cookery:bamboo_tray",
+ "subtype": "drying",
+ "duration": 1800,
+ "ingredient": {
+  "item": "wildorchard:pitted_cherries"
+ },
+ "result": {
+  "id": "wildorchard:dried_cherries",
+  "count": 1
+ }
+}

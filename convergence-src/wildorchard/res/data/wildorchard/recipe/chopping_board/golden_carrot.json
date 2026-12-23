@@ -1,0 +1,20 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "minecraft"
+  }
+ ],
+ "type": "kaleidoscope_cookery:chopping_board",
+ "ingredient": {
+  "item": "minecraft:golden_carrot"
+ },
+ "cut_count": 3,
+ "model_id": "wildorchard:golden_carrot",
+ "result": [
+  {
+   "id": "wildorchard:golden_carrot_slice",
+   "count": 4
+  }
+ ]
+}

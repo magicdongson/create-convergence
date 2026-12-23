@@ -1,0 +1,27 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:item_exists",
+   "item": "arsdelight:source_berry_hornbeer"
+  }
+ ],
+ "type": "flavorbuffs:infusing",
+ "category": "misc",
+ "group": "infused_source_berry_hornbeer",
+ "ingredients": [
+  {
+   "item": "arsdelight:source_berry_hornbeer"
+  },
+  {
+   "tag": "c:dusts/glowstone"
+  }
+ ],
+ "result": {
+  "id": "arsdelight:source_berry_hornbeer",
+  "count": 1,
+  "components": {
+   "flavorbuffs:infusion": "potent",
+   "minecraft:item_name": "{\"translate\": \"flavorbuffs.infused.potent\", \"with\": [{\"translate\": \"item.arsdelight.source_berry_hornbeer\"}]}"
+  }
+ }
+}

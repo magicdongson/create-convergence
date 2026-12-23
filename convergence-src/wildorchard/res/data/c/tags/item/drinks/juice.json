@@ -4,6 +4,11 @@
   "wildorchard:plum_juice",
   "wildorchard:orange_juice",
   "wildorchard:lemonade",
-  "wildorchard:cherry_juice"
+  "wildorchard:cherry_juice",
+  "wildorchard:black_apple_juice",
+  "wildorchard:gildfruit_juice",
+  "wildorchard:enchanted_golden_apple_juice",
+  "wildorchard:root_fruit_juice",
+  "wildorchard:golden_root_fruit_juice"
  ]
 }

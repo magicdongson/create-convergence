@@ -1,0 +1,33 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "subterrous"
+  }
+ ],
+ "type": "kaleidoscope_cookery:stockpot",
+ "ingredients": [
+  {
+   "item": "wildorchard:root_fruit_slice"
+  },
+  {
+   "item": "wildorchard:root_fruit_slice"
+  },
+  {
+   "item": "wildorchard:root_fruit_slice"
+  },
+  {
+   "item": "wildorchard:root_fruit_slice"
+  },
+  {
+   "item": "minecraft:sugar"
+  }
+ ],
+ "result": {
+  "id": "wildorchard:root_fruit_juice",
+  "count": 1
+ },
+ "carrier": {
+  "item": "minecraft:glass_bottle"
+ }
+}

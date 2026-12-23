@@ -1,0 +1,27 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:item_exists",
+   "item": "arsdelight:lightchee_hornbeer"
+  }
+ ],
+ "type": "flavorbuffs:infusing",
+ "category": "misc",
+ "group": "infused_lightchee_hornbeer",
+ "ingredients": [
+  {
+   "item": "arsdelight:lightchee_hornbeer"
+  },
+  {
+   "tag": "c:dusts/redstone"
+  }
+ ],
+ "result": {
+  "id": "arsdelight:lightchee_hornbeer",
+  "count": 1,
+  "components": {
+   "flavorbuffs:infusion": "caffeinated",
+   "minecraft:item_name": "{\"translate\": \"flavorbuffs.infused.caffeinated\", \"with\": [{\"translate\": \"item.arsdelight.lightchee_hornbeer\"}]}"
+  }
+ }
+}

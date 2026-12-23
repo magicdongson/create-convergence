@@ -1,0 +1,27 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:item_exists",
+   "item": "wildorchard:gildfruit_juice"
+  }
+ ],
+ "type": "flavorbuffs:infusing",
+ "category": "misc",
+ "group": "infused_gildfruit_juice",
+ "ingredients": [
+  {
+   "item": "wildorchard:gildfruit_juice"
+  },
+  {
+   "tag": "c:dusts/redstone"
+  }
+ ],
+ "result": {
+  "id": "wildorchard:gildfruit_juice",
+  "count": 1,
+  "components": {
+   "flavorbuffs:infusion": "caffeinated",
+   "minecraft:item_name": "{\"translate\": \"flavorbuffs.infused.caffeinated\", \"with\": [{\"translate\": \"item.wildorchard.gildfruit_juice\"}]}"
+  }
+ }
+}

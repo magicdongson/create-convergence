@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:campfire_cooking",
+ "category": "food",
+ "ingredient": {
+  "item": "wildorchard:apple_slice"
+ },
+ "result": {
+  "id": "wildorchard:dried_apple"
+ },
+ "experience": 0.1,
+ "cookingtime": 600
+}

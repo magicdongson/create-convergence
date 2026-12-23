@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:campfire_cooking",
+ "category": "food",
+ "ingredient": {
+  "item": "wildorchard:pitted_cherries"
+ },
+ "result": {
+  "id": "wildorchard:dried_cherries"
+ },
+ "experience": 0.1,
+ "cookingtime": 600
+}

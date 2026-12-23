@@ -1,0 +1,27 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:item_exists",
+   "item": "arsdelight:frostaya_hornbeer"
+  }
+ ],
+ "type": "flavorbuffs:infusing",
+ "category": "misc",
+ "group": "infused_frostaya_hornbeer",
+ "ingredients": [
+  {
+   "item": "arsdelight:frostaya_hornbeer"
+  },
+  {
+   "tag": "c:dusts/glowstone"
+  }
+ ],
+ "result": {
+  "id": "arsdelight:frostaya_hornbeer",
+  "count": 1,
+  "components": {
+   "flavorbuffs:infusion": "potent",
+   "minecraft:item_name": "{\"translate\": \"flavorbuffs.infused.potent\", \"with\": [{\"translate\": \"item.arsdelight.frostaya_hornbeer\"}]}"
+  }
+ }
+}

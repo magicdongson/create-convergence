@@ -1,0 +1,27 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:item_exists",
+   "item": "ends_delight:chorus_fruit_wine"
+  }
+ ],
+ "type": "flavorbuffs:infusing",
+ "category": "misc",
+ "group": "infused_chorus_fruit_wine",
+ "ingredients": [
+  {
+   "item": "ends_delight:chorus_fruit_wine"
+  },
+  {
+   "tag": "c:dusts/glowstone"
+  }
+ ],
+ "result": {
+  "id": "ends_delight:chorus_fruit_wine",
+  "count": 1,
+  "components": {
+   "flavorbuffs:infusion": "potent",
+   "minecraft:item_name": "{\"translate\": \"flavorbuffs.infused.potent\", \"with\": [{\"translate\": \"item.ends_delight.chorus_fruit_wine\"}]}"
+  }
+ }
+}

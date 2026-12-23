@@ -1,0 +1,12 @@
+{
+ "type": "kaleidoscope_cookery:bamboo_tray",
+ "subtype": "drying",
+ "duration": 1800,
+ "ingredient": {
+  "item": "wildorchard:pear_slice"
+ },
+ "result": {
+  "id": "wildorchard:dried_pear",
+  "count": 1
+ }
+}

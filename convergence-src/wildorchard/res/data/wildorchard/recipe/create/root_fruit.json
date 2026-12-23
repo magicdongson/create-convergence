@@ -1,0 +1,25 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "subterrous"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:cutting",
+ "ingredients": [
+  {
+   "item": "subterrous:root_fruit"
+  }
+ ],
+ "processing_time": 50,
+ "results": [
+  {
+   "id": "wildorchard:root_fruit_slice",
+   "count": 4
+  }
+ ]
+}

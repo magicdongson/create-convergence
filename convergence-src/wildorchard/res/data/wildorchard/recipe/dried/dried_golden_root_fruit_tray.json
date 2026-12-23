@@ -1,0 +1,18 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "subterrous"
+  }
+ ],
+ "type": "kaleidoscope_cookery:bamboo_tray",
+ "subtype": "drying",
+ "duration": 1800,
+ "ingredient": {
+  "item": "wildorchard:golden_root_fruit_slice"
+ },
+ "result": {
+  "id": "wildorchard:dried_golden_root_fruit",
+  "count": 1
+ }
+}

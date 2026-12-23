@@ -1,6 +1,7 @@
 {
  "values": [
   "minecraft:jungle_leaves",
+  "minecraft:mangrove_leaves",
   {
    "id": "natures_spirit:mahogany_leaves",
    "required": false

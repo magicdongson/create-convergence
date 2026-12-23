@@ -1,0 +1,12 @@
+{
+ "type": "kaleidoscope_cookery:bamboo_tray",
+ "subtype": "drying",
+ "duration": 1800,
+ "ingredient": {
+  "item": "wildorchard:orange_slice"
+ },
+ "result": {
+  "id": "wildorchard:dried_orange",
+  "count": 1
+ }
+}

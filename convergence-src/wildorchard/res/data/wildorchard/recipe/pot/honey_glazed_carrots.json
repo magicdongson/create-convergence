@@ -1,0 +1,33 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "minecraft"
+  }
+ ],
+ "type": "kaleidoscope_cookery:pot",
+ "ingredients": [
+  {
+   "item": "wildorchard:carrot_slice"
+  },
+  {
+   "item": "wildorchard:carrot_slice"
+  },
+  {
+   "item": "wildorchard:carrot_slice"
+  },
+  {
+   "item": "wildorchard:carrot_slice"
+  },
+  {
+   "item": "minecraft:honey_bottle"
+  }
+ ],
+ "result": {
+  "id": "wildorchard:honey_glazed_carrots",
+  "count": 1
+ },
+ "carrier": {
+  "item": "minecraft:bowl"
+ }
+}

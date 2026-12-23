@@ -1,0 +1,27 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:item_exists",
+   "item": "legendarysurvivaloverhaul:beetroot_juice"
+  }
+ ],
+ "type": "flavorbuffs:infusing",
+ "category": "misc",
+ "group": "infused_beetroot_juice",
+ "ingredients": [
+  {
+   "item": "legendarysurvivaloverhaul:beetroot_juice"
+  },
+  {
+   "tag": "c:dusts/glowstone"
+  }
+ ],
+ "result": {
+  "id": "legendarysurvivaloverhaul:beetroot_juice",
+  "count": 1,
+  "components": {
+   "flavorbuffs:infusion": "potent",
+   "minecraft:item_name": "{\"translate\": \"flavorbuffs.infused.potent\", \"with\": [{\"translate\": \"item.legendarysurvivaloverhaul.beetroot_juice\"}]}"
+  }
+ }
+}

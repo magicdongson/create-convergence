@@ -32,6 +32,15 @@ final class Spec {
                     "minecraft:poisonous_potato",
                     "minecraft:golden_apple",
                     "minecraft:enchanted_golden_apple",
+                    // these keep the effects of the apple itself
+                    "wildorchard:golden_apple_slice",
+                    "wildorchard:golden_apple_jam",
+                    "wildorchard:dried_golden_apple",
+                    "wildorchard:enchanted_golden_apple_slice",
+                    "wildorchard:enchanted_golden_apple_jam",
+                    "wildorchard:enchanted_golden_apple_juice",
+                    "wildorchard:dried_enchanted_golden_apple",
+                    "wildorchard:golden_fruit_salad",
                     "minecraft:suspicious_stew",
                     "minecraft:ominous_bottle"
         ), () -> "minecraft:apple", o -> o instanceof String);
@@ -69,6 +78,12 @@ final class Spec {
                     "Breads & grains | keywords=bread,sandwich,wrap,toast,bagel,bun,pizza,pasta,dumpling,rice,oat,oats,cereal,biscuit,cracker,pretzel,taco,burrito,tortilla,quesadilla,pita,loaf,baguette,croissant | tags=c:foods/bread | effects=absorption:30",
                     "Dairy | keywords=cheese,milk,yogurt,butter,cream,custard,curd | effects=resistance:15",
                     "Golden | keywords=golden,gilded | tags=c:foods/golden | effects=luck:60,absorption:30",
+                    "Golden apple juice | items=legendarysurvivaloverhaul:golden_apple_juice | effects=absorption:120,regeneration:10:1",
+                    "Golden carrot juice | items=legendarysurvivaloverhaul:golden_carrot_juice | effects=night_vision:180,luck:60",
+                    "Glistering melon juice | items=legendarysurvivaloverhaul:glistering_melon_juice | effects=regeneration:15,luck:60",
+                    "Glow berry juice | items=legendarysurvivaloverhaul:glow_berries_juice | effects=night_vision:60,haste:30",
+                    "Chorus juice | items=legendarysurvivaloverhaul:chorus_fruit_juice | effects=slow_falling:45,speed:30",
+                    "Cactus juice | items=legendarysurvivaloverhaul:cactus_juice | effects=fire_resistance:45,speed:30",
                     "Rabbit | when=none | keywords=rabbit | effects=jump_boost:30",
                     "More seafood | when=none | keywords=fugu,croaker,hippocamtus,pickle,takoyaki,coral | effects=water_breathing:30",
                     "More meat | when=none | keywords=meat,meats,morsel,offal,loin,strider,dragon,nugget,kabob,ribs,cloggger,hotdog,ghasta,monstrosity,berserker,koboleton,sucker,friedsucker,skewer,piglin | effects=strength:15",

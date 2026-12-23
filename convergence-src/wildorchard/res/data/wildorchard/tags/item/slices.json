@@ -8,6 +8,13 @@
   "wildorchard:pitted_cherries",
   "wildorchard:black_apple_slice",
   "wildorchard:gildfruit_slice",
+  "wildorchard:golden_apple_slice",
+  "wildorchard:enchanted_golden_apple_slice",
+  "wildorchard:carrot_slice",
+  "wildorchard:golden_carrot_slice",
+  "wildorchard:honeyed_apple_slice",
+  "wildorchard:root_fruit_slice",
+  "wildorchard:golden_root_fruit_slice",
   "wildorchard:coconut_slice"
  ]
 }

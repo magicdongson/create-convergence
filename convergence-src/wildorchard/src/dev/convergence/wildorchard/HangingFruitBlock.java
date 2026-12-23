@@ -29,7 +29,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Fruit under a leaf block: blossom, fruitlet, unripe, ripe. On its own tree it blossoms again after picking; in the wild it is gone. */
+/** Fruit under a leaf block: blossom, fruitlet, unripe, ripe. On its own tree it blossoms again after picking; in the wild it may come back much later. */
 public final class HangingFruitBlock extends Block implements BonemealableBlock {
     public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
     public static final int RIPE = 3;
@@ -58,6 +58,12 @@ public final class HangingFruitBlock extends Block implements BonemealableBlock 
 
     @Override protected BlockState updateShape(BlockState state, Direction side, BlockState other, LevelAccessor level, BlockPos pos, BlockPos otherPos) {
         return side == Direction.UP && !canSurvive(state, level, pos) ? Blocks.AIR.defaultBlockState() : state;
+    }
+
+    /** However a ripe wild fruit went, its place is remembered. */
+    @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState now, boolean moved) {
+        if (level instanceof ServerLevel server && state.getValue(AGE) == RIPE && !now.is(this) && Wild.bearing(level.getBlockState(pos.above())) != null) Regrowth.picked(server, pos);
+        super.onRemove(state, level, pos, now, moved);
     }
 
     @Override protected boolean isRandomlyTicking(BlockState state) { return state.getValue(AGE) < RIPE; }

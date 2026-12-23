@@ -645,22 +645,13 @@ def item_toast():
     return img
 
 
-def item_dried():
-    img = new()
-    for cx, cy, c in ((5, 5.4, ramp("7a4418 b06c2a d2934a e6b571 f5d6a0")), (11, 6.4, ramp("8a5a10 c08a24 dcb04a eccb77 faeab4")), (7.6, 11, ramp("5c2320 8c3d33 b05f4a cc866a e8b598"))):
-        shade(img, *ball(cx, cy, 4.3, 3.8), c)
-        for x, y in ((0, 0), (-1, 0), (0, -1), (-1, -1)): img.putpixel((int(cx) + x, int(cy) + y), c[0])
-        img.putpixel((int(cx) - 2, int(cy) + 1), c[4])
-    return img
-
-
 # ---------------------------------------------------------------- everything
 
 def flat(name): save(f"models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": NS + "item/" + name}})
 
 
 def main():
-    lang = {"itemGroup.wildorchard": "Wild Orchard", "item.wildorchard.dried_fruit": "Dried Fruit", "item.wildorchard.jam_toast": "Jam Toast"}
+    lang = {"itemGroup.wildorchard": "Wild Orchard", "item.wildorchard.jam_toast": "Jam Toast"}
     for name, f in FRUIT.items():
         Name, item = name.capitalize(), f["item"]
         store(skin(name, f["skin"]), "block/" + name)
@@ -698,10 +689,11 @@ def main():
             save(f"blockstates/{name}_pie.json", {"variants": v})
         for n, img in things.items(): store(img, "item/" + n); flat(n)
     store(pie_crust(), "block/pie_crust")
-    for n, img in (("dried_fruit", item_dried()), ("jam_toast", item_toast())): store(img, "item/" + n); flat(n)
-    import art_foliage, art_guests
+    store(item_toast(), "item/jam_toast"); flat("jam_toast")
+    import art_foliage, art_guests, art_variants
     art_foliage.main(lang)
     art_guests.main(lang)
+    art_variants.main(lang)
     save("lang/en_us.json", dict(sorted(lang.items())))
 
 

@@ -1,0 +1,36 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "betternether"
+  }
+ ],
+ "type": "kaleidoscope_cookery:pot",
+ "ingredients": [
+  {
+   "item": "wildorchard:black_apple_slice"
+  },
+  {
+   "item": "wildorchard:black_apple_slice"
+  },
+  {
+   "item": "wildorchard:black_apple_slice"
+  },
+  {
+   "item": "minecraft:wheat"
+  },
+  {
+   "item": "minecraft:wheat"
+  },
+  {
+   "item": "minecraft:sugar"
+  }
+ ],
+ "result": {
+  "id": "wildorchard:black_apple_crumble",
+  "count": 1
+ },
+ "carrier": {
+  "item": "minecraft:bowl"
+ }
+}

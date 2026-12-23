@@ -1,0 +1,27 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:item_exists",
+   "item": "legendarysurvivaloverhaul:golden_apple_juice"
+  }
+ ],
+ "type": "flavorbuffs:infusing",
+ "category": "misc",
+ "group": "infused_golden_apple_juice",
+ "ingredients": [
+  {
+   "item": "legendarysurvivaloverhaul:golden_apple_juice"
+  },
+  {
+   "tag": "c:dusts/redstone"
+  }
+ ],
+ "result": {
+  "id": "legendarysurvivaloverhaul:golden_apple_juice",
+  "count": 1,
+  "components": {
+   "flavorbuffs:infusion": "caffeinated",
+   "minecraft:item_name": "{\"translate\": \"flavorbuffs.infused.caffeinated\", \"with\": [{\"translate\": \"item.legendarysurvivaloverhaul.golden_apple_juice\"}]}"
+  }
+ }
+}
