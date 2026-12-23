@@ -33,13 +33,3 @@ works inside the Nexus screen. "Panel" means Nexus shows the mod's own synced da
 - A backpack's contents are written to its item stack once per tick by Backpacked. Nexus writes them immediately before each
   click, so taking off a backpack right after changing it cannot lose or copy items.
 - Sorting is Sorted's job. Nexus registers its screen with Sorted and draws Sorted's buttons in the theme; it has no sorter of its own.
-
-## Tools tab, F3 and minimap
-- Seven Curios slot types from `res/data/nexus/curios` (compass, map, clock, calendar, thermometer, speedometer, wind). What fits: item tags
-  `curios:nexus_NAME` in `res/data/curios/tags/item`. Curios stores, syncs and drops the items. A tool also counts when carried in the inventory.
-- `client/tools/Readings` makes the texts, `client/tools/ToolHud` feeds them to F3, Diorama and Immersive Overlays. No mixins.
-- F3: position lines need a compass, biome a map, day a clock. Legendary Survival Overhaul's "Hide Info From Debug" always removes the position;
-  Nexus keeps a copy and puts it back when the player has a compass.
-- Diorama: no map, no minimap. Its settings are changed only while its layer draws and put back right after, so they are never saved.
-- Immersive Overlays: its public `show...` flags are set after its own scan. Boxes that repeat the minimap are hidden while the minimap shows.
-- Creative and spectator are exempt. Server config: `debugScreenNeedsTools`, `minimapNeedsTools`. Client config: section `tools`.

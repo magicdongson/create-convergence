@@ -196,6 +196,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
                 pos(NexusMenu.OFFHAND, px + 6, py + 8 + 4 * 18 + 4);
                 NexusMenu.Group c = menu.group(NexusMenu.G_COSMETIC);
                 if (c != null) for (int i = 0; i < c.size(); i++) pos(c.start() + i, px + LEFT_W - 24, py + 8 + i * 18);
+                grid(NexusMenu.G_TOOLS, 5, px + 6, py + paneH() - toolsH() - 6, py, py + paneH());
             }
             case CRAFT -> {
                 for (int i = 0; i < 9; i++) if (menu.craftCellOpen(i) || menu.slots.get(NexusMenu.CRAFT + i).hasItem())
@@ -208,6 +209,9 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         }
         page.place(this); // last: a page that shows the same slots wins
     }
+
+    /** Height of the tool slots under the character. */
+    private int toolsH() { return (size(NexusMenu.G_TOOLS) + 4) / 5 * 18; }
 
     private int paneH() { return invY + 54 + 2 * PAD - BODY; }
 
@@ -552,24 +556,24 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
             g.pose().scale(3f, 3f, 1f);
             g.renderItem(s, 0, 0);
             g.pose().popPose();
-            g.drawWordWrap(font, s.getHoverName(), x + 8, y + 104, LEFT_W - 14, Ui.text());
+            g.drawWordWrap(font, s.getHoverName(), x + 8, y + 104 - toolsH() / 2, LEFT_W - 14, Ui.text());
             return;
         }
         List<MobEffectInstance> fx = ClientConfig.get(ClientConfig.EFFECTS) ? List.copyOf(menu.player.getActiveEffects()) : List.of();
         if (ClientConfig.get(ClientConfig.MODEL)) {
-            int bottom = y + h - (fx.isEmpty() ? 8 : 30), size = Math.min((right - left) * 11 / 10, (bottom - y - 8) * 10 / 22);
+            int bottom = y + h - toolsH() - (fx.isEmpty() ? 8 : 30), size = Math.min((right - left) * 11 / 10, (bottom - y - 8) * 10 / 22);
             InventoryScreen.renderEntityInInventoryFollowsMouse(g, left, y + 6, right, bottom, size, 0.0625f, mx, my, menu.player);
         }
         int shown = fx.size() > 5 ? 4 : fx.size();
         for (int i = 0; i < shown; i++) {
-            int ex = x + 6 + i * 18, ey = y + h - 25;
+            int ex = x + 6 + i * 18, ey = y + h - toolsH() - 25;
             MobEffectInstance e = fx.get(i);
             g.blit(ex, ey, 0, 18, 18, minecraft.getMobEffectTextures().get(e.getEffect()));
             if (e.getAmplifier() > 0) Ui.corner(g, Integer.toString(e.getAmplifier() + 1), ex + 18, ey + 18, 0xFFFFFFFF);
             if (Ui.in(mx, my, ex, ey, 18, 18)) tip.lines = List.of(effectName(e),
                     MobEffectUtil.formatDuration(e, 1f, minecraft.level.tickRateManager().tickrate()).copy().withStyle(ChatFormatting.GRAY));
         }
-        if (shown < fx.size()) g.drawString(font, "+" + (fx.size() - shown), x + 6 + shown * 18 + 2, y + h - 20, Ui.dim(), Ui.glass());
+        if (shown < fx.size()) g.drawString(font, "+" + (fx.size() - shown), x + 6 + shown * 18 + 2, y + h - toolsH() - 20, Ui.dim(), Ui.glass());
     }
 
     public static Component effectName(MobEffectInstance e) {

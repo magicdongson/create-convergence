@@ -457,6 +457,19 @@ public final class NexusTest {
         srv(p -> p.getInventory().clearContent());
         if (ModList.get().isLoaded("curios")) {
             check("seven tool slots", client(() -> menu().group(NexusMenu.G_TOOLS) == null ? 0 : menu().group(NexusMenu.G_TOOLS).size()) == 7);
+            tab("equipment");
+            check("tool slots are on the main view", client(() -> menu().slotsOf(NexusMenu.G_TOOLS).stream().allMatch(q -> q.x > -1000)));
+            srv(p -> { p.getInventory().add(new ItemStack(Items.COMPASS)); p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.LUCK, 400)); });
+            settle(); int put = start(NexusMenu.G_TOOLS);
+            clickSlot(find(Items.COMPASS), 0); clickSlot(put, 0); sleep(500);
+            check("a compass goes in by hand on the main view", sat(put).is(Items.COMPASS));
+            shot("89_main_tools");
+            quick(put); srv(p -> p.getInventory().clearContent()); settle();
+            var saved = dev.convergence.nexus.client.ClientConfig.ORDER;
+            var was = client(() -> List.copyOf(saved.get()));
+            run(() -> dev.convergence.nexus.client.ClientConfig.set(saved, List.of("character", "equipment", "accessories", "backpacks", "magic")));
+            check("a new tab lands behind Accessories", client(() -> dev.convergence.nexus.client.ClientConfig.order().indexOf("tools")) == 3);
+            run(() -> dev.convergence.nexus.client.ClientConfig.set(saved, was));
             check("tools page opens", tab("tools"));
             shot("90_tools_empty");
         } else check("no tool slots without Curios", client(() -> menu().group(NexusMenu.G_TOOLS)) == null);

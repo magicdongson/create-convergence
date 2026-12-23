@@ -65,11 +65,12 @@ public final class ClientConfig {
         SPEC.save();
     }
 
-    /** Saved order, with tabs added by an update appended at the end. */
+    /** Saved order. Tabs added by an update go behind the tab they follow in the default order. */
     public static List<String> order() {
         List<String> l = new ArrayList<>();
         for (String s : get(ORDER)) if (DEFAULT_ORDER.contains(s) && !l.contains(s)) l.add(s);
-        for (String s : DEFAULT_ORDER) if (!l.contains(s)) l.add(s);
+        for (int i = 0; i < DEFAULT_ORDER.size(); i++)
+            if (!l.contains(DEFAULT_ORDER.get(i))) l.add(i == 0 ? 0 : l.indexOf(DEFAULT_ORDER.get(i - 1)) + 1, DEFAULT_ORDER.get(i));
         return l;
     }
 
