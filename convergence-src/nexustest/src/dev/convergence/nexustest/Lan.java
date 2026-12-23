@@ -90,4 +90,105 @@ final class Lan {
         close();
         say("left");
     }
+
+    // ---- a dedicated server, driven through its console by the script that started it ----
+
+    static int asked;
+    /** Runs console commands on the server and returns what it printed. */
+    static String console(String... lines) {
+        String n = String.format("%03d", asked++);
+        try { Files.writeString(SYNC.resolve("tmp-" + n), String.join("\n", lines)); Files.move(SYNC.resolve("tmp-" + n), SYNC.resolve("cmd-" + n)); hear("ok-" + n); return Files.readString(SYNC.resolve("ok-" + n)); }
+        catch (java.io.IOException e) { throw new RuntimeException(e); }
+    }
+    static boolean has(String slot, String item) { return console("execute if items entity Guest " + slot + " " + item).contains("passed"); }
+    static void connect(String what) {
+        run(() -> ConnectScreen.startConnecting(new TitleScreen(), mc, new ServerAddress("127.0.0.1", PORT), new ServerData("ded", "127.0.0.1:" + PORT, ServerData.Type.OTHER), false, null));
+        inWorld(what);
+    }
+    static void disconnect() {
+        run(() -> { mc.level.disconnect(); mc.disconnect(new net.minecraft.client.gui.screens.GenericMessageScreen(net.minecraft.network.chat.Component.empty())); mc.setScreen(new TitleScreen()); });
+        sleep(2500);
+    }
+
+    static void dedicated() {
+        hear("hosting");
+        connect("joined the dedicated server");
+        console("clear Guest", "give Guest minecraft:diamond_helmet", "give Guest minecraft:cobblestone 64", "give Guest backpacked:backpack", "give Guest ars_nouveau:ring_of_lesser_discount",
+                "give Guest legendarysurvivaloverhaul:healing_herbs 3", "xp add Guest 40 levels");
+        check("Nexus opens", open());
+        quick(find(Items.DIAMOND_HELMET));
+        quick(find(item("ars_nouveau:ring_of_lesser_discount", 1).getItem()));
+        quick(find(pack()));
+        sleep(700);
+        check("the server has the helmet", has("armor.head", "minecraft:diamond_helmet"));
+        check("the ring left the inventory", !has("container.*", "ars_nouveau:ring_of_lesser_discount"));
+        check("backpack page", tab("backpack/0"));
+        quick(find(Items.COBBLESTONE));
+        sleep(500);
+        check("the cobblestone left the inventory", !has("container.*", "minecraft:cobblestone"));
+        console("give Guest minecraft:gold_ingot 3");
+        check("items the server gives appear", find(Items.GOLD_INGOT) >= 0);
+        shot("90_dedicated");
+        // skills
+        log("points: " + console("skills points add Guest 50").trim());
+        var c = com.tyzsskills.impl.client.cache.ClientCache.get();
+        tab("skills");
+        int sp = client(() -> c.METADATA.getSp());
+        int owned = client(() -> c.SKILLS.getOwnedSkills().size());
+        inPage(9, 60, 0); inPage(9, 60, 0);
+        sleep(800);
+        check("a skill is bought (" + sp + " points)", client(() -> c.SKILLS.getOwnedSkills().size()) == owned + 1);
+        String bought = client(() -> c.SKILLS.getOwnedSkills().toString());
+        int left = client(() -> c.METADATA.getSp());
+        // healing
+        var parts = sfiomn.legendarysurvivaloverhaul.api.bodydamage.BodyPartEnum.values();
+        console("damage Guest 5 minecraft:fall");
+        sleep(500);
+        int[] hurt = client(() -> java.util.stream.IntStream.range(0, parts.length).filter(i -> dev.convergence.nexus.module.SurvivalModule.hurt(mc.player, parts[i])).toArray());
+        log("hurt parts " + java.util.Arrays.toString(hurt));
+        if (!client(() -> mc.screen instanceof dev.convergence.nexus.client.NexusScreen)) open();
+        var herbs = item("legendarysurvivaloverhaul:healing_herbs", 1).getItem();
+        int slot = client(() -> { for (int i = 0; i < 36; i++) if (mc.player.getInventory().getItem(i).is(herbs)) return i; return -1; });
+        if (hurt.length > 0) {
+            var d = new net.minecraft.nbt.CompoundTag(); d.putInt("slot", slot); d.putIntArray("parts", new int[]{hurt[0]});
+            run(() -> net.neoforged.neoforge.network.PacketDistributor.sendToServer(new dev.convergence.nexus.net.Net.Data(menu().containerId, "body_heal", NexusMenu.G_MAIN, d)));
+            sleep(800);
+            check("a wound is treated with one item", client(() -> mc.player.getInventory().countItem(herbs)) == 2);
+        } else check("a fall hurts a body part", false);
+        // back in after leaving
+        close();
+        disconnect();
+        connect("joined again");
+        check("Nexus opens again", open());
+        check("the helmet is still worn", client(() -> mc.player.getInventory().getArmor(3).is(Items.DIAMOND_HELMET)));
+        check("the ring is still worn", client(() -> top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(mc.player).orElseThrow().isEquipped(item("ars_nouveau:ring_of_lesser_discount", 1).getItem())));
+        check("the backpack page is back", tab("backpack/0"));
+        check("with the cobblestone", client(() -> menu().slotsOf("backpack/0").stream().mapToInt(s -> s.getItem().is(Items.COBBLESTONE) ? s.getItem().getCount() : 0).sum()) == 64);
+        var c2 = com.tyzsskills.impl.client.cache.ClientCache.get();
+        check("the skill is still owned", client(() -> c2.SKILLS.getOwnedSkills().toString()).equals(bought) && client(() -> c2.METADATA.getSp()) == left);
+        shot("91_dedicated_again");
+        close();
+        say("left");
+        sleep(1500);
+    }
+
+    /** The server does not have Nexus: everything must work as without the mod. */
+    static void without() {
+        hear("hosting");
+        connect("joined a server without Nexus");
+        console("clear Guest", "give Guest minecraft:diamond_helmet", "give Guest backpacked:backpack");
+        run(() -> { var k = mc.options.keyInventory; net.minecraft.client.KeyMapping.click(k.getKey()); });
+        check("the inventory key opens the normal inventory", until(() -> mc.screen instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen, 5000));
+        shot("92_without");
+        run(() -> mc.gameMode.handleInventoryMouseClick(mc.player.inventoryMenu.containerId, 36, 0, net.minecraft.world.inventory.ClickType.QUICK_MOVE, mc.player));
+        sleep(700);
+        check("items can be moved in it", has("armor.head", "minecraft:diamond_helmet"));
+        run(() -> mc.player.closeContainer());
+        run(() -> mc.setScreen(Tree.make()));
+        check("other mods' screens open as usual", until(() -> mc.screen instanceof com.tyzsskills.impl.client.screen.MainMenu, 3000));
+        run(() -> mc.setScreen(null));
+        sleep(500);
+        say("left");
+        sleep(1500);
+    }
 }

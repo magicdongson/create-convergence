@@ -17,5 +17,5 @@ other mods. Client and server; a client that has it can still join a server with
     python3 nexustest/run.py <name> main --part a|b|c|d --all --without voxy --without voxelsprout --heap 7
 
 a: items, equipment, accessories, backpacks, crafting, locks. b: themes, pages, settings, other mods' screens, random clicks, save and
-reload. c: backpack options. d: body and skills. `lanhost` and `lanjoin` with the same `--sync` folder: two players. Results are the
+reload. c: backpack options. d: body and skills. `lanhost` and `lanjoin` with the same `--sync` folder: two players. `server.py` with `dedicated` (Nexus on the server) or `without`: a dedicated server. Results are the
 `NXT` lines of `<instance>/testrun/<name>/out.txt`. Leave Voxy out: it stops at a warning on the windowless display.

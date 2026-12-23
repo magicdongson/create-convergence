@@ -385,7 +385,9 @@ Curios, Backpacked storage with augments and options, crafting, Sorted's sorting
 - **Tested** in the full pack (without Voxy, which stops at a warning on a windowless display) and in smaller sets: items, equipment,
   accessories, backpacks, healing, skills, spells, themes, 1000 random clicks, save and reload, two players over LAN, only JEI, and with
   Curios, Backpacked, Cosmetic Armor, Legendary Survival and Tyz's Skills missing, or every optional mod missing.
-- **Not tested:** a dedicated server, and Voxy together with it.
+- **Dedicated server:** tested with the full pack; wearing things, backpack, healing, skills, leaving and joining again. With Nexus removed from that
+  server, players got the normal inventory and kept their accessories and skills.
+- **Not tested:** Voxy together with it.
 - Test driver: `convergence-src/nexustest`. Never put its jar in the pack.
 - Obscure Tooltips 4.2.5 crashes when the first tooltip of a session is made for an empty item. Nexus avoids that call; other mods may not.
 
