@@ -209,28 +209,6 @@
 		}
 		{
 			dependencies: ["43AAB140AF110519"]
-			id: "65428325773671E0"
-			rewards: [
-				{
-					id: "6810B06D1939464D"
-					type: "xp"
-					xp: 30
-				}
-			]
-			shape: "pentagon"
-			tasks: [
-				{
-					entity: "undead_revamp2:thelurker"
-					id: "723CE87FDF80E9BC"
-					type: "kill"
-					value: 1L
-				}
-			]
-			x: 0.0d
-			y: 2.5d
-		}
-		{
-			dependencies: ["43AAB140AF110519"]
 			id: "0A2296CAE654BEE3"
 			rewards: [
 				{

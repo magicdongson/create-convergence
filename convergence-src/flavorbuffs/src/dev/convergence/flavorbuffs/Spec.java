@@ -6,7 +6,7 @@ import java.util.List;
 /** In-game editable config (Mods > Flavor Buffs > Config, or config/flavorbuffs-common.toml). */
 final class Spec {
     static final ModConfigSpec SPEC;
-    static final ModConfigSpec.BooleanValue ENABLED, TOOLTIPS, SCALE, DEPTH, SOURCE;
+    static final ModConfigSpec.BooleanValue ENABLED, TOOLTIPS, SCALE, DEPTH, SOURCE, OVEREATING;
     static final ModConfigSpec.DoubleValue MAX_SCALE;
     static final ModConfigSpec.IntValue MAX_EFFECTS;
     static final ModConfigSpec.ConfigValue<List<? extends String>> EXCLUDE, EXCLUDE_KEYWORDS, RULES;
@@ -19,10 +19,11 @@ final class Spec {
         MAX_EFFECTS = b.comment("Most effects one food can give.").defineInRange("maxEffectsPerFood", 2, 1, 8);
         SCALE = b.comment("Bigger meals last longer (0.5x for a snack, up to maxDurationScale).").define("scaleWithNutrition", true);
         MAX_SCALE = b.defineInRange("maxDurationScale", 2.0, 0.5, 10.0);
-        DEPTH = b.comment("Scale effects by processing depth (crafting steps from raw): raw x0.75 time; 1 step base;",
+        DEPTH = b.comment("Scale effects by processing depth (every different thing made on the way: slicing, milling, cooking, mixing): raw x0.75 time; 1 step base;",
                 "2-3 steps longer OR stronger (fixed per food); 4+ steps both.").define("depthScaling", true);
         SOURCE = b.comment("Scale meat foods by the mob they come from (spawn rarity, health; bosses on top):",
                 "uncommon x1.25 time, rare beast x1.5 and +1 level, boss x2 and +2 levels.").define("sourceScaling", true);
+        OVEREATING = b.comment("Eat with a full hunger bar too. Every drumstick over the limit makes you 10% slower and nauseous for 5 more seconds.").define("overeating", true);
         b.pop().push("rules");
         EXCLUDE = b.comment("Foods that never get flavor effects.").defineListAllowEmpty("exclude", List.of(
                     "minecraft:pufferfish",
@@ -32,7 +33,6 @@ final class Spec {
                     "minecraft:golden_apple",
                     "minecraft:enchanted_golden_apple",
                     "minecraft:suspicious_stew",
-                    "minecraft:honey_bottle",
                     "minecraft:ominous_bottle"
         ), () -> "minecraft:apple", o -> o instanceof String);
         EXCLUDE_KEYWORDS = b.comment("Foods whose id contains one of these words are skipped.").defineListAllowEmpty("excludeKeywords", List.of(
@@ -41,13 +41,15 @@ final class Spec {
                     "spoiled",
                     "rotting",
                     "moldy",
-                    "toxic"
+                    "toxic",
+                    "dog"
         ), () -> "rotten", o -> o instanceof String);
         RULES = b.comment(
                 "One rule per line: 'Name | keywords=a,b | tags=c:foods/x | require=a,b | items=mod:id | effects=effect:seconds[:amplifier[:chance]]'.",
                 "Checked top to bottom; a food collects effects from every rule it matches up to maxEffectsPerFood.",
                 "keywords match words in the item id (4+ letter keywords also match the start/end of a word: 'fish' -> catfish).",
                 "require = at least one of these words must also be present. items = exact ids; these replace all other rules for that item.",
+                "when=none: only for foods no rule above has an effect for. keywords=* fits every food.",
                 "Effects without a namespace are minecraft: (water_breathing:40 = Water Breathing I for 40 s).")
                 .defineListAllowEmpty("rules", List.of(
                     "Seafood | keywords=fish,salmon,cod,tuna,sushi,maki,nigiri,sashimi,seafood,shrimp,prawn,crab,lobster,squid,calamari,octopus,tentacle,clam,oyster,mussel,scallop,eel,caviar,roe,urchin,seaweed,kelp,guardian,elder,ray,shark,fishsticks | tags=c:foods/raw_fish,c:foods/cooked_fish | effects=water_breathing:40",
@@ -66,7 +68,13 @@ final class Spec {
                     "Garden | keywords=salad,cabbage,lettuce,tomato,onion,beetroot,veggie,veggies,vegetable,greens,spinach,kale,leek,corn,pea,peas,bean,beans,potato,cucumber,eggplant,squash,pumpkin,radish,garlic,ginger,celery,broccoli,asparagus,mushroom,truffle,shroom,fungus | tags=c:foods/vegetable | effects=health_boost:60",
                     "Breads & grains | keywords=bread,sandwich,wrap,toast,bagel,bun,pizza,pasta,dumpling,rice,oat,oats,cereal,biscuit,cracker,pretzel,taco,burrito,tortilla,quesadilla,pita,loaf,baguette,croissant | tags=c:foods/bread | effects=absorption:30",
                     "Dairy | keywords=cheese,milk,yogurt,butter,cream,custard,curd | effects=resistance:15",
-                    "Golden | keywords=golden,gilded | tags=c:foods/golden | effects=luck:60,absorption:30"
+                    "Golden | keywords=golden,gilded | tags=c:foods/golden | effects=luck:60,absorption:30",
+                    "Rabbit | when=none | keywords=rabbit | effects=jump_boost:30",
+                    "More seafood | when=none | keywords=fugu,croaker,hippocamtus,pickle,takoyaki,coral | effects=water_breathing:30",
+                    "More meat | when=none | keywords=meat,meats,morsel,offal,loin,strider,dragon,nugget,kabob,ribs,cloggger,hotdog,ghasta,monstrosity,berserker,koboleton,sucker,friedsucker,skewer,piglin | effects=strength:15",
+                    "More greens | when=none | keywords=olives,turnip,sauerkraut,wart,root | effects=health_boost:45",
+                    "More buns | when=none | keywords=mantou,qingtuan | effects=absorption:30",
+                    "Anything else | when=none | keywords=* | effects=regeneration:5"
         ), () -> "New rule | keywords=example | effects=speed:20", o -> o instanceof String s && s.contains("effects="));
         b.pop();
         SPEC = b.build();

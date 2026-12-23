@@ -70,7 +70,7 @@
 			y: -6.0d
 		}
 		{
-			dependencies: ["4D8C389C3462EE27"]
+			dependencies: ["4D8C389C3462EE27", "6D577AB12CA5F25B"]
 			id: "4C4B2059D2B8C586"
 			rewards: [
 				{
@@ -272,7 +272,7 @@
 					id: "57D3C4282BDC7162"
 					item: {
 						count: 1
-						id: "thaumaturge:ingot_brass"
+						id: "create:brass_ingot"
 					}
 					type: "item"
 				}
@@ -522,7 +522,7 @@
 			y: -4.0d
 		}
 		{
-			dependencies: ["09B98DBF1EEE6CCC"]
+			dependencies: ["09B98DBF1EEE6CCC", "76BFF81E1592C807"]
 			id: "58EEEDA2E9C451AC"
 			optional: true
 			rewards: [
@@ -758,7 +758,7 @@
 			y: 10.5d
 		}
 		{
-			dependencies: ["3F9FF894C307C6C4", "570E53499C855CD5"]
+			dependencies: ["3F9FF894C307C6C4", "76BFF81E1592C807", "570E53499C855CD5"]
 			id: "0942183D2EDA4CED"
 			rewards: [
 				{

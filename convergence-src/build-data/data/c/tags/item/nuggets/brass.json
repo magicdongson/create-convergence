@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    {
+      "id": "thaumaturge:nugget_brass",
+      "required": false
+    }
+  ]
+}

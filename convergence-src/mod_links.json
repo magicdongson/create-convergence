@@ -137,7 +137,7 @@
 31,
 [
 "immersiveengineering:ingot_steel",
-"alloyed:steel_ingot",
+"immersiveengineering:ingot_steel",
 "alloyed:steel_bars"
 ]
 ],
@@ -1014,11 +1014,11 @@
 ]
 ],
 "create thaumaturge": [
-185,
+187,
 [
 "alloygear:molten_thaumium",
 "alloygear:molten_void_metal",
-"thaumaturge:nugget_quicksilver"
+"create:brass_ingot"
 ]
 ],
 "create the_ravenous": [
@@ -1589,11 +1589,11 @@
 ]
 ],
 "immersiveengineering oreganized": [
-60,
+61,
 [
+"immersiveengineering:nugget_netherite",
 "oreganized:silver_axe",
-"oreganized:silver_boots",
-"oreganized:silver_chestplate"
+"oreganized:silver_boots"
 ]
 ],
 "immersiveengineering protection_pixel": [
@@ -1613,7 +1613,7 @@
 ]
 ],
 "immersiveengineering thaumaturge": [
-28,
+24,
 [
 "minecraft:cobbled_deepslate",
 "minecraft:cobbled_deepslate",

@@ -1,9 +1,5 @@
 package dev.convergence.flavorbuffs;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import com.mojang.brigadier.Command;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
@@ -24,7 +20,6 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
@@ -33,9 +28,6 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.Reader;
-import java.io.Writer;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -63,6 +55,7 @@ public final class FlavorBuffs {
             if (e.getConfig().getSpec() == Spec.SPEC && !(e instanceof net.neoforged.fml.event.config.ModConfigEvent.Unloading)) config = Config.fromSpec();
         });
         Dishes.register(modBus);
+        Overeating.register(modBus);
         if (FMLEnvironment.dist.isClient()) FlavorBuffsClient.init(container);
         NeoForge.EVENT_BUS.addListener(FlavorBuffs::onEat);
         NeoForge.EVENT_BUS.addListener(FlavorBuffs::onCommands);
@@ -73,9 +66,9 @@ public final class FlavorBuffs {
             e.getRelevantPlayers().forEach(pl -> net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(pl, p));
         });
         modBus.addListener((net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent e) ->
-                e.registrar("1").optional().playToClient(Sources.Payload.TYPE, Sources.Payload.CODEC, (p, ctx) -> Sources.receive(p)));
-        NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent e) -> { config.cache.clear(); Depth.clear(); });
-        if (FMLEnvironment.dist.isClient()) NeoForge.EVENT_BUS.addListener(FlavorBuffs::onTooltip);
+                e.registrar("2").optional().playToClient(Sources.Payload.TYPE, Sources.Payload.CODEC, (p, ctx) -> Sources.receive(p)));
+        NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent e) -> config.cache.clear());
+        if (FMLEnvironment.dist.isClient()) NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, FlavorBuffs::onTooltip);
     }
 
     record Eff(Holder<MobEffect> effect, int seconds, int amplifier, double chance) {
@@ -114,24 +107,27 @@ public final class FlavorBuffs {
         }
     }
 
-    static Tier tierFor(ItemStack stack, net.minecraft.world.level.Level level) {
-        int src = config.sourceScaling ? Sources.of(stack.getItem()) : 0;
-        Tier t = (!config.depthScaling || level == null) ? Tier.of(1, "")
-                : Tier.of(Depth.of(stack.getItem(), level.getRecipeManager(), level.registryAccess()), BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
+    static Tier tierFor(ItemStack stack) {
+        int src = config.sourceScaling ? Sources.of(stack.getItem()) : 0, steps = Sources.steps(stack.getItem());
+        Tier t = !config.depthScaling || steps < 0 ? Tier.of(1, "") : Tier.of(steps, BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
         return t.withSource(src);
     }
 
     // ------------------------------------------------------------------ events
     private static void onEat(LivingEntityUseItemEvent.Finish e) {
         if (!(e.getEntity() instanceof ServerPlayer player)) return;
+        flavor(player, e.getItem());
+    }
+
+    /** Gives the flavor of one food. Also for a dish eaten where it stands (Overeating.tick). */
+    static void flavor(ServerPlayer player, ItemStack stack) {
         Config c = config;
         if (!c.enabled) return;
-        ItemStack stack = e.getItem();
         FoodProperties food = stack.get(DataComponents.FOOD);
         if (food == null) return;
         List<Eff> effs = c.effectsFor(stack);
         if (effs.isEmpty()) return;
-        Tier tier = tierFor(stack, player.level());
+        Tier tier = tierFor(stack);
         for (Eff eff : effs) {
             if (eff.chance < 1.0 && player.getRandom().nextDouble() >= eff.chance) continue;
             player.addEffect(new MobEffectInstance(eff.effect, eff.ticks(food, c, tier), eff.amplifier + tier.bonusAmp, false, true, true));
@@ -144,35 +140,46 @@ public final class FlavorBuffs {
         ItemStack stack = e.getItemStack();
         FoodProperties food = stack.get(DataComponents.FOOD);
         if (food == null) return;
-        List<Eff> effs = c.effectsFor(stack);
-        if (effs.isEmpty()) return;
         List<Component> tip = e.getToolTip();
-        int at = Math.min(1, tip.size());
         List<Component> add = new ArrayList<>();
-        Tier tier = tierFor(stack, e.getEntity() == null ? null : e.getEntity().level());
-        String head = "Flavor:";
-        if (c.depthScaling && e.getEntity() != null) {
-            String steps = tier.depth == 0 ? "raw, weaker" : tier.depth == 1 ? "1 step"
-                    : tier.depth + (tier.depth >= Depth.MAX ? "+" : "") + " steps, " + tier.label;
-            head = "Flavor (" + steps + (tier.source > 0 ? "; " + Sources.LABELS[tier.source] : "") + "):";
+        List<Eff> effs = c.effectsFor(stack);
+        if (!effs.isEmpty()) {
+            Tier tier = tierFor(stack);
+            String head = "Flavor:";
+            if (c.depthScaling && Sources.steps(stack.getItem()) >= 0) {
+                String steps = tier.depth == 0 ? "raw, weaker" : tier.depth == 1 ? "1 step"
+                        : tier.depth + (tier.depth >= Depth.MAX ? "+" : "") + " steps, " + tier.label;
+                head = "Flavor (" + steps + (tier.source > 0 ? "; " + Sources.LABELS[tier.source] : "") + "):";
+            }
+            add.add(Component.literal(head).withStyle(ChatFormatting.GOLD));
+            for (Eff eff : effs) add.add(line(eff.effect, eff.amplifier + tier.bonusAmp, eff.ticks(food, c, tier), eff.chance));
         }
-        add.add(Component.literal(head).withStyle(ChatFormatting.GOLD));
-        for (Eff eff : effs) {
-            int t = eff.ticks(food, c, tier) / 20;
-            int amp = eff.amplifier + tier.bonusAmp;
-            MutableComponent line = Component.literal(" ").append(Component.translatable(eff.effect.value().getDescriptionId()));
-            if (amp > 0) line.append(" ").append(Component.translatable("enchantment.level." + (amp + 1)));
-            line.append(String.format(" (%d:%02d)", t / 60, t % 60));
-            if (eff.chance < 1.0) line.append(" " + Math.round(eff.chance * 100) + "%");
-            add.add(line.withStyle(eff.effect.value().getCategory().getTooltipFormatting()));
+        // what the food does by itself (golden apples and most modded meals), unless its own mod already says so
+        String said = tip.stream().skip(1).map(Component::getString).collect(java.util.stream.Collectors.joining("\n"));
+        List<Component> own = new ArrayList<>();
+        for (var p : food.effects()) {
+            MobEffectInstance i = p.effect();
+            if (!said.contains(i.getEffect().value().getDisplayName().getString())) own.add(line(i.getEffect(), i.getAmplifier(), i.getDuration(), p.probability()));
         }
-        tip.addAll(at, add);
+        if (!own.isEmpty()) {
+            add.add(Component.literal("When eaten:").withStyle(ChatFormatting.GOLD));
+            add.addAll(own);
+        }
+        tip.addAll(Math.min(1, tip.size()), add);
+    }
+
+    private static Component line(Holder<MobEffect> effect, int amp, int ticks, double chance) {
+        MutableComponent line = Component.literal(" ").append(effect.value().getDisplayName());
+        if (amp > 0) line.append(" ").append(Component.translatable("enchantment.level." + (amp + 1)));
+        int t = ticks / 20;
+        if (!effect.value().isInstantenous()) line.append(String.format(" (%d:%02d)", t / 60, t % 60));
+        if (chance < 1.0) line.append(" " + Math.round(chance * 100) + "%");
+        return line.withStyle(effect.value().getCategory().getTooltipFormatting());
     }
 
     /** One log line: how deep the pack's foods are, with samples, so the scaling can be checked without playing. */
     private static void onServerStarted(net.neoforged.neoforge.event.server.ServerStartedEvent e) {
         Sources.compute(e.getServer());
-        var level = e.getServer().overworld();
         int[] hist = new int[Depth.MAX + 1];
         List<String> samples = new ArrayList<>();
         Set<String> want = Set.of("minecraft:beef", "minecraft:cooked_beef", "minecraft:bread", "minecraft:cake", "minecraft:rabbit_stew",
@@ -182,7 +189,7 @@ public final class FlavorBuffs {
                 "flavorbuffs:primal_stew", "ends_delight:roasted_dragon_meat");
         for (Item it : BuiltInRegistries.ITEM) {
             if (!it.components().has(DataComponents.FOOD)) continue;
-            int d = Depth.of(it, level.getRecipeManager(), level.registryAccess());
+            int d = Sources.steps(it);
             hist[d]++;
             String id = BuiltInRegistries.ITEM.getKey(it).toString();
             if (want.contains(id)) samples.add(id + "=" + d + "(" + Tier.of(d, id).label + ")/src" + Sources.of(it));
@@ -199,12 +206,40 @@ public final class FlavorBuffs {
                     config = Config.fromSpec();
                     ctx.getSource().sendSuccess(() -> Component.literal("[Flavor Buffs] reloaded: " + config.rules.size() + " rules"), true);
                     return Command.SINGLE_SUCCESS;
+                }))
+                .then(Commands.literal("list").executes(ctx -> {
+                    Path f = net.neoforged.fml.loading.FMLPaths.GAMEDIR.get().resolve("flavorbuffs_foods.tsv");
+                    int n = list(f);
+                    ctx.getSource().sendSuccess(() -> Component.literal("[Flavor Buffs] " + n + " foods written to " + f.getFileName()), false);
+                    return n;
                 })));
+    }
+
+    /** Every food with its steps, creature, flavor and own effects, to look over in a table. */
+    private static int list(Path file) {
+        List<String> out = new ArrayList<>();
+        out.add("id\tblock\tnutrition\tsteps\tsource\tdropped\tflavor\town\tmade by\tmakes");
+        var made = Sources.last;
+        for (Item it : BuiltInRegistries.ITEM) {
+            FoodProperties food = it.components().get(DataComponents.FOOD);
+            if (food == null) continue;
+            var route = made == null ? null : made.route().get(it);
+            out.add(String.join("\t", BuiltInRegistries.ITEM.getKey(it).toString(), it instanceof net.minecraft.world.item.BlockItem ? "block" : "", "" + food.nutrition(), "" + Sources.steps(it), "" + Sources.of(it),
+                    "" + Sources.lastDrops.getOrDefault(it, -1),
+                    config.effectsFor(new ItemStack(it)).stream().map(x -> x.effect.getRegisteredName()).collect(java.util.stream.Collectors.joining(",")),
+                    food.effects().stream().map(x -> x.effect().getEffect().getRegisteredName()).collect(java.util.stream.Collectors.joining(",")),
+                    route == null ? "" : route.type(),
+                    made == null ? "" : made.steps().getOrDefault(it, Set.of()).stream().map(x -> BuiltInRegistries.ITEM.getKey(x).toString()).collect(java.util.stream.Collectors.joining(" "))));
+        }
+        if (made != null) made.unread().forEach((k, v) -> out.add("#unread\t" + k + "\t" + v));
+        try { Files.write(file, out); } catch (java.io.IOException x) { LOG.warn("Could not write {}", file, x); }
+        return out.size() - 1;
     }
 
     // ------------------------------------------------------------------ config
     static final class Rule {
         String name = "";
+        boolean onlyIfNone;
         final Set<String> items = new HashSet<>();
         final List<TagKey<Item>> tags = new ArrayList<>();
         final List<String> keywords = new ArrayList<>();
@@ -222,7 +257,7 @@ public final class FlavorBuffs {
         /** Token match: exact token; for keywords of 4+ letters also as a token prefix/suffix (catfish, blueberries). */
         static boolean hit(List<String> tokens, String k) {
             for (String t : tokens) {
-                if (t.equals(k)) return true;
+                if (t.equals(k) || k.equals("*")) return true;
                 if (k.length() >= 4 && (t.endsWith(k) || t.startsWith(k))) return true;
             }
             return false;
@@ -232,6 +267,7 @@ public final class FlavorBuffs {
     static final class Config {
         boolean enabled = true, showTooltips = true, scaleWithNutrition = true, depthScaling = true, sourceScaling = true;
         double maxScale = 2.0;
+        boolean overeating = true;
         int maxEffectsPerFood = 2;
         final Set<String> exclude = new HashSet<>();
         final List<String> excludeKeywords = new ArrayList<>();
@@ -257,7 +293,7 @@ public final class FlavorBuffs {
             if (out.isEmpty()) {
                 for (Rule r : rules) {
                     if (out.size() >= maxEffectsPerFood) break;
-                    if (!r.matches(stack, id, tokens)) continue;
+                    if (r.onlyIfNone && !out.isEmpty() || !r.matches(stack, id, tokens)) continue;
                     for (Eff e : r.effects) {
                         if (out.size() >= maxEffectsPerFood && !out.containsKey(e.effect)) break;
                         out.merge(e.effect, e, FlavorBuffs::stronger);
@@ -274,6 +310,7 @@ public final class FlavorBuffs {
             c.scaleWithNutrition = Spec.SCALE.get();
             c.depthScaling = Spec.DEPTH.get();
             c.sourceScaling = Spec.SOURCE.get();
+            c.overeating = Spec.OVEREATING.get();
             c.maxScale = Spec.MAX_SCALE.get();
             c.maxEffectsPerFood = Spec.MAX_EFFECTS.get();
             Spec.EXCLUDE.get().forEach(x -> c.exclude.add(x.trim()));
@@ -304,6 +341,7 @@ public final class FlavorBuffs {
                     try {
                         switch (key) {
                             case "keywords" -> r.keywords.add(v.toLowerCase());
+                            case "when" -> r.onlyIfNone = v.equals("none");
                             case "require" -> r.requireKeywords.add(v.toLowerCase());
                             case "items" -> r.items.add(ResourceLocation.parse(v).toString());
                             case "tags" -> r.tags.add(TagKey.create(Registries.ITEM, ResourceLocation.parse(v.startsWith("#") ? v.substring(1) : v)));

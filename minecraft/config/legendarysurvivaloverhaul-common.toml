@@ -538,7 +538,7 @@
 		"Maximum Shield Health" = 20.0
 		# Override the absorption effect by a shield health increase of 2.
 		# The absorption is typically given by the Golden Apple.
-		"Absorption Effect Override" = true
+		"Absorption Effect Override" = false
 
 	[health-overhaul.heart-loss]
 		# The number of Hearts lost on death.

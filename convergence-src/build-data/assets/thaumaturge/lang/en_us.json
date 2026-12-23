@@ -34,5 +34,6 @@
   "block.thaumaturge.banner_red": "Red Thaumic Banner",
   "block.thaumaturge.wall_banner_red": "Red Thaumic Banner",
   "block.thaumaturge.banner_black": "Black Thaumic Banner",
-  "block.thaumaturge.wall_banner_black": "Black Thaumic Banner"
+  "block.thaumaturge.wall_banner_black": "Black Thaumic Banner",
+  "research.thaumaturge.metallurgy.stage_1": "Metals have proven to be quite easy to manipulate via thaumaturgical principles. My first experiments has led to the discovery of brass made by alchemy, but it was a simple matter to create something that already exists. It is time to create something new.<BR>I have theorized that by infusing a base metal like iron with magical energy should result in something with very interesting properties.<BR> It should be harder than iron with the ability to accept enchantments beyond that which iron is normally capable of.<BR>A metal such as this should have many applications in the crafting of more advanced thaumaturgical devices."
 }

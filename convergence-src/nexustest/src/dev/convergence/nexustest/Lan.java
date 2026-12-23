@@ -131,6 +131,12 @@ final class Lan {
         shot("90_dedicated");
         check("the server's tool slots arrive", client(() -> menu().group(NexusMenu.G_TOOLS) != null && menu().group(NexusMenu.G_TOOLS).size() == 7));
         console("give Guest minecraft:compass", "give Guest legendarysurvivaloverhaul:thermometer", "give Guest minecraft:map");
+        // the backpack page is open, so a shift-click puts things in the backpack
+        quick(find(Items.COMPASS));
+        sleep(500);
+        check("with the backpack open a tool goes into the backpack", !has("container.*", "minecraft:compass") && client(() -> menu().slots.stream().anyMatch(q -> q.getItem().is(Items.COMPASS))));
+        console("give Guest minecraft:compass");
+        tab("accessories"); sleep(300);
         quick(find(Items.COMPASS)); quick(find(Items.MAP)); quick(find(item("legendarysurvivaloverhaul:thermometer", 1).getItem()));
         sleep(700);
         check("the server moved the tools", !has("container.*", "minecraft:compass") && !has("container.*", "minecraft:map") && !has("container.*", "legendarysurvivaloverhaul:thermometer"));
@@ -170,7 +176,7 @@ final class Lan {
         check("the helmet is still worn", client(() -> mc.player.getInventory().getArmor(3).is(Items.DIAMOND_HELMET)));
         check("the ring is still worn", client(() -> top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(mc.player).orElseThrow().isEquipped(item("ars_nouveau:ring_of_lesser_discount", 1).getItem())));
         check("the backpack page is back", tab("backpack/0"));
-        check("with the cobblestone", client(() -> menu().slotsOf("backpack/0").stream().mapToInt(s -> s.getItem().is(Items.COBBLESTONE) ? s.getItem().getCount() : 0).sum()) == 64);
+        check("with the cobblestone", client(() -> menu().slotsOf("backpack/0").stream().mapToInt(s -> s.getItem().is(Items.COBBLESTONE) ? s.getItem().getCount() : 0).sum()) >= 64); // more when the test world is used again
         var c2 = com.tyzsskills.impl.client.cache.ClientCache.get();
         check("the skill is still owned", client(() -> c2.SKILLS.getOwnedSkills().toString()).equals(bought) && client(() -> c2.METADATA.getSp()) == left);
         shot("91_dedicated_again");

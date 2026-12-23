@@ -35,4 +35,3 @@ Paths are relative to the instance folder.
 ## Not checked
 - Villager and wandering trader prices were not calculated one by one.
 - The terminal and Block XP fixes compile, but nobody has replayed the exploits in game.
-- A dedicated server was not started with this version.

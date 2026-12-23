@@ -5,17 +5,8 @@ REQUIRES = []
 
 def build(g):
     # ---- the same ingredients gave one of two results, at random or by load order
-    if g.has("thaumaturge"):  # both mods accept any brass, so 9 nuggets could turn into the other metal
-        T, C = "thaumaturge:", "create:crafting/materials/brass_"
-        for rid, item in {T + "metal_brass": "ingot_brass", T + "nugget_brass_from_nuggets": "nugget_brass"}.items():
-            g.replace_key(rid, "#", T + item)
-        for rid, item in {C + "block_from_compacting": "brass_ingot", C + "ingot_from_compacting": "brass_nugget"}.items():
-            g.replace_key(rid, "#", "create:" + item)
-        for rid, item in {T + "ingot_brass_from_block": T + "metal_brass", T + "nugget_brass": T + "ingot_brass",
-                          C + "ingot_from_decompacting": "create:brass_block", C + "nugget_from_decompacting": "create:brass_ingot"}.items():
-            r = g.orig(rid)
-            r["ingredients"] = [g.I(item)]
-            g.write(rid, r)
+    if g.has("thaumaturge"):
+        T = "thaumaturge:"
         g.replace_key(T + "amber_block", "#", T + "amber")
     if g.has("ars_nouveau"):
         g.disable("create:crushing/amethyst_block")  # ours splits the block into shards and Source Gems

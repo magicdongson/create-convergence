@@ -45,7 +45,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["4B76E2D62B219686", "151CF5FB826B866A"]
+			dependencies: ["4B76E2D62B219686", "151CF5FB826B866A", "4946A7A58B3D0CF2"]
 			id: "5E1E272A611E5D34"
 			rewards: [
 				{

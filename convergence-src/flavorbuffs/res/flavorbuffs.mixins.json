@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.convergence.flavorbuffs.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["FoodDataMixin", "PlayerMixin"],
+  "injectors": {"defaultRequire": 1}
+}

@@ -691,7 +691,7 @@
 			linked_quest: "59F385FC5DF05B59"
 			x: 26.0d
 			y: 51.25d
-			shape: "octagon"
+			shape: "rsquare"
 			size: 1.0d
 		}
 		{

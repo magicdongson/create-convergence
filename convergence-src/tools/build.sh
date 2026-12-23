@@ -32,7 +32,7 @@ for m in "$@"; do
   # optional "$m/deps": globs of mod jars (in minecraft/mods) this mod compiles against
   XCP=""; [ -f "$m/deps" ] && while read -r g; do [ -n "$g" ] && for j in "$MODS"/$g; do XCP="$XCP$j$SEP"; done; done < <(tr -d '\r' < "$m/deps")
   { printf -- '-cp "%s"\n' "$XCP$CP"; find "$m/src" -name '*.java' | sed 's/.*/"&"/'; } > "$ARGS"
-  javac --release 21 -nowarn -encoding UTF-8 -d "$m/classes" "@$(command -v cygpath >/dev/null && cygpath -m "$ARGS" || echo "$ARGS")"
+  javac --release 21 -proc:none -nowarn -encoding UTF-8 -d "$m/classes" "@$(command -v cygpath >/dev/null && cygpath -m "$ARGS" || echo "$ARGS")"
   cp -r "$m/res/." "$m/classes/"
   (cd "$m/classes" && jar --create --file "../$m.jar" .)
   echo "built $m.jar"

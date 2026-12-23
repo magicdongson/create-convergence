@@ -1,13 +1,16 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ],
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "ingredients": [
     {
-      "item": "thaumaturge:metal_brass"
+      "item": "minecraft:barrier"
     }
   ],
   "result": {
-    "count": 9,
-    "id": "thaumaturge:ingot_brass"
+    "id": "minecraft:barrier"
   }
 }

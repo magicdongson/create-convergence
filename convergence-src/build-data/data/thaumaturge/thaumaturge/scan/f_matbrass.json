@@ -1,0 +1,5 @@
+{
+  "blocks": "create:brass_block",
+  "items": "#c:ingots/brass",
+  "key": "thaumaturge:f_matbrass"
+}

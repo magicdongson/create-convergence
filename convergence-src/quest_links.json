@@ -2,6 +2,9 @@
  "ar.thread": [
   "th.arcana"
  ],
+ "b.firebox": [
+  "a.sheet"
+ ],
  "boss.cursed.eye": [
   "c.trophy.black_steel_ingot"
  ],
@@ -59,16 +62,21 @@
   "b.crafter"
  ],
  "e.motor": [
+  "b.sheet",
   "b.crafter"
  ],
  "e.servo": [
   "v.bearing"
  ],
  "e.tesla": [
+  "b.sheet",
   "b.crafter"
  ],
  "ei.hatch": [
   "v.hatch"
+ ],
+ "ei.printer": [
+  "b.sheet"
  ],
  "f.wolfarmor": [
   "b.crafter"
@@ -195,6 +203,7 @@
   "m.armor"
  ],
  "tc.assembler": [
+  "b.sheet",
   "b.arm"
  ],
  "tc.drill": [
@@ -204,6 +213,15 @@
   "v.trade"
  ],
  "th.armor": [
+  "b.crafter"
+ ],
+ "th.goggles": [
+  "b.brass"
+ ],
+ "th.grapple": [
+  "b.sheet"
+ ],
+ "u.bulwark": [
   "b.crafter"
  ],
  "v.cannon": [

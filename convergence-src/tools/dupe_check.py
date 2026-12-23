@@ -18,6 +18,7 @@ KNOWN |= {k: "the pack's own version (86_polish): the extra nugget is paid in es
     "thaumaturge:crucible/gold_nugget_transmutation", "thaumaturge:crucible/iron_nugget_transmutation")}
 KNOWN |= {k: "false alarm: a rod gives 4 powder and some sulfur, a rod costs 5 powder, and sulfur makes no powder" for k in (
     "immersiveengineering:metalpress/blaze_rod", "immersiveengineering:crusher/blaze_powder")}
+KNOWN["simulated:sequenced_assembly/engine_assembly"] = "false alarm: a sheet gives back about an eighth of its iron, the prices only settle slowly (checked with a linear program)"
 KNOWN["(breaking) minecraft:snow 0"] = "false alarm: only eight layers give the whole block"
 SKIP_TYPES = re.compile(r"mineral_mix|:miner$|trade$|windmill|fuel|fertilizer|thermoelectric|scry|dispel|caster_tome|:empty$|generated_list|smithing_trim"
                         r"|enchantment$|liquid_burning|cladding|quantum_incantation|alakarkinos|:dye$|botanypots|dyeing|frame$|rotate_shape|multiblock")

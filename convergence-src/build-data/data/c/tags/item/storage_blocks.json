@@ -13,6 +13,10 @@
     {
       "id": "oreganized:electrum_block",
       "required": false
+    },
+    {
+      "id": "thaumaturge:metal_brass",
+      "required": false
     }
   ]
 }

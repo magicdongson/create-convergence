@@ -1,18 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "#": {
-      "item": "thaumaturge:nugget_brass"
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
     }
-  },
-  "pattern": [
-    "###",
-    "###",
-    "###"
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:barrier"
+    }
   ],
   "result": {
-    "count": 1,
-    "id": "thaumaturge:ingot_brass"
+    "id": "minecraft:barrier"
   }
 }

@@ -7,7 +7,10 @@ modId="flavorbuffs"
 version="1.0.0"
 displayName="Flavor Buffs"
 authors="Generated for this instance"
-description='''Foods grant fitting potion effects (fish: water breathing, chili: fire resistance...), works on modded foods by keywords and tags. config/flavorbuffs.json, /flavorbuffs reload.'''
+description='''Foods grant fitting potion effects (fish: water breathing, chili: fire resistance...), works on modded foods by keywords and tags. config/flavorbuffs-common.toml, /flavorbuffs reload.'''
+
+[[mixins]]
+config="flavorbuffs.mixins.json"
 
 [[dependencies.flavorbuffs]]
 modId="neoforge"

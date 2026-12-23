@@ -1,5 +1,5 @@
 """Engine for the Convergence quest book: DSL (chapter/Q), SNBT writer, sanity checks. Content lives in qc_*.py."""
-import hashlib, json, os, re, sys
+import glob, hashlib, io, json, os, re, sys, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -91,7 +91,38 @@ def strip_codes(s):
     return re.sub(r"&[0-9a-fk-or]", "", s)
 
 
+_names = {}
+
+
+def _real_names():
+    """Every mod's English names, with the pack's own renames on top."""
+    def scan(z):
+        for n in z.namelist():
+            if n.endswith(".jar"):
+                try:
+                    scan(zipfile.ZipFile(io.BytesIO(z.read(n))))
+                except zipfile.BadZipFile:
+                    pass
+            elif re.fullmatch(r"assets/[^/]+/lang/en_us\.json", n):
+                try:
+                    _names.update(json.loads(z.read(n).decode("utf-8-sig", "replace"), strict=False))
+                except ValueError:
+                    pass
+    for f in sorted(glob.glob(os.path.join(HERE, "..", "minecraft", "mods", "*.jar"))):
+        if not os.path.basename(f).startswith("convergence"):
+            scan(zipfile.ZipFile(f))
+    for f in glob.glob(os.path.join(HERE, "build-data", "assets", "*", "lang", "en_us.json")):
+        _names.update(json.load(open(f, encoding="utf-8")))
+
+
 def nice(rid):
+    """The name the game shows for an item, block or creature; made from the id when the mod has none."""
+    if not _names:
+        _real_names()
+    k = rid.replace(":", ".").replace("/", ".")
+    name = next((_names[t + k] for t in ("item.", "block.", "entity.") if isinstance(_names.get(t + k), str)), None)
+    if name and "%" not in name and name != "Smithing Template":
+        return re.sub("\u00a7.", "", name).strip()
     return rid.split(":")[1].replace("_", " ").title()
 
 

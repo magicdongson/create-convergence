@@ -44,11 +44,10 @@ def build(g):
     for item, (_, tag) in DECOR.items():
         g.untag("item", tag, [item])
     g.untag("item", "c:storage_blocks", list(DECOR))
-    # Alloyed's steel gear repairs only with its own ingot (hard-coded), so keep that ingot visible and one step from the pack's steel
-    g.tag("item", "c:hidden_from_recipe_viewers", sorted(k for k in SAME if k != AL + "steel_ingot"))
-    if g.has("alloyed"):
-        g.write("convergence:stonecutting/alloyed_steel_for_repair", {"type": "minecraft:stonecutting",
-                "ingredient": g.I("#c:ingots/steel"), "result": {"count": 1, "id": AL + "steel_ingot"}})
+    # Alloyed's steel gear repairs with any steel: worldrules/mixin/AlloyedRepairMixin and AlloyedArmorRepairMixin
+    g.tag("item", "c:hidden_from_recipe_viewers", sorted(SAME))
+    g.write("convergence:merge/alloyed_steel_ingot", {"type": "minecraft:crafting_shapeless", "category": "misc",
+            "ingredients": [g.I(AL + "steel_ingot")], "result": {"count": 1, "id": IE + "ingot_steel"}})
 
     # ---- Immersive Engineering's ores are the only silver and lead ores
     for f in ("add_silver_ores", "add_lead_ores", "savannah_ores"):

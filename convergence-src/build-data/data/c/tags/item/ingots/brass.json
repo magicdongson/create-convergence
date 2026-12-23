@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    {
+      "id": "thaumaturge:ingot_brass",
+      "required": false
+    }
+  ]
+}

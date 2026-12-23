@@ -235,7 +235,7 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["0CC8092E4C4ECB43"]
+			dependencies: ["0CC8092E4C4ECB43", "4D2EAC1D6297D46A"]
 			id: "59F385FC5DF05B59"
 			optional: true
 			rewards: [
@@ -245,13 +245,15 @@
 					xp: 25
 				}
 			]
-			shape: "pentagon"
+			shape: "diamond"
 			tasks: [
 				{
-					entity: "subterrous:bulwark"
 					id: "37B91999F67A0591"
-					type: "kill"
-					value: 1L
+					item: {
+						count: 1
+						id: "subterrous:bulwark"
+					}
+					type: "item"
 				}
 			]
 			x: 6.0d

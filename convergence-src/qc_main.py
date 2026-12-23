@@ -30,9 +30,9 @@ chapter("welcome", "&6Welcome to Convergence", "create:creative_blaze_cake", "gu
     Q("w.blockxp", "check", "Block XP", "Breaking blocks gives &aexperience&r: ores most, stone least.\n"
       "&7/blockxp check&r shows the value of the block you are looking at. &7/blockxp reload&r re-reads the config.\n"
       "Edit values in game: &eMods > Block XP > Config&r, or &7config/blockxp-common.toml&r. XP feeds your level, the Tyz's Skills tree and enchanting.", sub="Mining pays", deps="w.start", x=2.5, y=2, icon="minecraft:experience_bottle", xp=10),
-    Q("w.flavor", "check", "Flavor Buffs", "Foods give effects that suit them: fish help you breathe water, golden foods heal, and so on (17 rules).\n"
-      "Hover any food: the buffs are listed in its tooltip. Tune them in &7config/flavorbuffs-common.toml&r or the in-game config screen; "
-      "&7/flavorbuffs reload&r applies changes.\nThe whole Farmer's Delight family stacks with these: see the &aKitchen&r guide.", sub="Eat to be effective", deps="w.blockxp", x=5, y=2, icon="minecraft:cooked_cod", xp=10),
+    Q("w.flavor", "check", "Flavor Buffs", "Every food gives a buff that suits it: fish helps you breathe water, bread gives extra hearts. Hover a food to see which.\n"
+      "&6More work, better buffs.&r Slicing, milling, mixing and cooking each count as a step, and meat from rare creatures and bosses does even more.\n"
+      "&cFull?&r You can eat on, but every drumstick over the limit makes you 10% slower and dizzy for 5 more seconds.", sub="Eat to be effective", deps="w.blockxp", x=5, y=2, icon="minecraft:cooked_cod", xp=10),
     Q("w.jade", "check", "Jade", "Look at any block or creature: &aJade&r shows its name, mod, harvest tool, crop growth and machine contents. "
       "Open its settings from the Mods screen to move or trim the tooltip.", sub="Know what you are looking at", deps="w.start", x=5, y=-2,
       icon="minecraft:spyglass", xp=10),
@@ -329,7 +329,7 @@ for i, (key, eye, ent, name, trophy, extra, x, y) in enumerate(BOSS):
     qs.append(Q(f"boss.{key}.eye", f"item:{eye}", f"{name}: the Eye", f"Build it in the Mechanical Crafter. Go outside, throw it and walk where it flies. Throw it again now and then until it leads you to {name.replace('The ', 'the ')}.\n@card:{eye}",
                 (["g.intro"] if i == 0 else []) + extra, x, y, xp=150))
     qs.append(Q(f"boss.{key}.kill", f"kill:{ent}", f"Defeat {name}", trophy, f"boss.{key}.eye", x + (2 if y < 1 else -2), y, size=1.25, xp=500))
-qs.append(Q("boss.deadking", "kill:irons_spellbooks:dead_king", "Defeat the Dead King", "He sits deep in the Catacombs and has 1000 health. Clear the undead around him first, so that you fight him alone. He drops the Blood Staff and the Necronomicon.",
+qs.append(Q("boss.deadking", "kill:irons_spellbooks:dead_king", "Defeat the Dead King", "He sits deep in the Catacombs and has 500 health. Clear the undead around him first, so that you fight him alone. He drops the Blood Staff and the Necronomicon.",
             ["m.book", "boss.storm.kill"], 15, -4, size=1.25, sub="Iron's Spells", xp=450))
 qs.append(Q("boss.firelord", "kill:irons_spellbooks:fire_boss", "Defeat the Tyros Fire Lord", "He throws fire and has 1000 health. Wear Ignitium armor, or drink Fire Resistance. He drops the &6Divine Soulshard&r, and you cannot finish the last chapter without it.",
             ["m.anvil", "boss.storm.kill"], 15, 0, size=1.25, sub="Iron's Spells", xp=450))

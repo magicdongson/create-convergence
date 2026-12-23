@@ -6,6 +6,10 @@
       "required": false
     },
     {
+      "id": "alloyed:steel_ingot",
+      "required": false
+    },
+    {
       "id": "alloyed:steel_nugget",
       "required": false
     },
@@ -1730,6 +1734,30 @@
       "required": false
     },
     {
+      "id": "thaumaturge:ingot_brass",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:metal_brass",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:nugget_brass",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:plate_brass",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:plate_iron",
+      "required": false
+    },
+    {
+      "id": "oreganized:netherite_nugget",
+      "required": false
+    },
+    {
       "id": "immersiveengineering:plate_iron",
       "required": false
     },
@@ -2027,14 +2055,6 @@
     },
     {
       "id": "protection_pixel:openmaneuveringwing",
-      "required": false
-    },
-    {
-      "id": "thaumaturge:plate_iron",
-      "required": false
-    },
-    {
-      "id": "thaumaturge:plate_brass",
       "required": false
     },
     {

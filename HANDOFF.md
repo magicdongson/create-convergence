@@ -232,7 +232,7 @@ Done and pushed:
 - **Animal spawns +50%**: `gen/modules/96_spawns.py`.
 - **JEI**: no addon can make tabs collapsible. `config/jei/client/recipe-category-sort-order.ini` groups categories (crafting, then heat, food, processing, magic) and hides 15 duplicate categories.
 - **Flavor Buffs** (`convergence-src/flavorbuffs`), food buffs scaled two ways:
-  - By processing depth (`Depth.java`): longer, stronger, or rarely both.
+  - By steps (`Depth.java`): longer, stronger, or rarely both. Every different thing made on the way is a step (slicing, milling, mixing, cooking, putting together); see "Food" below.
   - By source-mob tier (`Sources.java`): common, uncommon, rare and boss. Bosses give the biggest buffs.
   - 15 custom meat dishes come from `res/flavorbuffs_foods.json`, with art from `tools/dish_art.py` and recipes from `gen/modules/97_dishes.py`.
 - **Recipe clutter**: `gen/modules/98_dedupe.py` disables 61 duplicate routes and fixes Cataclysm's azure seastone wall. The audit files are in the scratchpad: `duplicates_report.md` and `disable_proposal.json`.
@@ -423,7 +423,7 @@ Findings and open decisions of the audit: `AUDIT.md`.
 
 - **Exploits:** `tools/dupe_check.py [free]` finds recipe circles, breaking blocks included. Run it after every recipe change.
 - **Tiny Pickaxes are gone** (the user does not want them). The first iron pickaxe is pressed: four iron sheets in a Basin under a Mechanical Press give an Iron Pickaxe Head (`85g_firebox.py`). Everything up to there can be mined with a stone pickaxe.
-- **Quests, 909 in all.** New chapters: First Steps (in `qc_main.py`), Nexus Inventory, Handy Recipes and The Collection (`qc_everyday.py`). The Andesite, Brass and Electric chapters are rewritten as instructions. The user wants as much hand-holding as Raspberry Flavored: say what to do, in one clear step, and why. Titles may be playful. Take ideas from that pack, never its text or art.
+- **Quests, 908 in all.** New chapters: First Steps (in `qc_main.py`), Nexus Inventory, Handy Recipes and The Collection (`qc_everyday.py`). The Andesite, Brass and Electric chapters are rewritten as instructions. The user wants as much hand-holding as Raspberry Flavored: say what to do, in one clear step, and why. Titles may be playful. Take ideas from that pack, never its text or art.
 - **"Next" line:** `quest_engine.next_lines()` adds it to every quest that has something after it. `Q(..., nxt="key key")` points to more without locking anything.
 - **`Q("...", "adv:<advancement>")`** is a task for an advancement.
 - **Order check:** `quest_flow.py` prints TOO EARLY when a quest asks for something before the machine that makes it. It found the Crushing Wheels, which now come after the Mechanical Crafter in the Brass chapter.
@@ -436,10 +436,34 @@ Findings and open decisions of the audit: `AUDIT.md`.
 
 **Left as they were:** Immersive, Occultism, Protection Pixel, Guns, Cast and Forge, Legendary Monsters, Kaleidoscope and Gear Extras already explain their steps. `quest_flow.py` prints 647 DEAD END lines for `convergence:qol/*`, probably blocks it does not count as found.
 
-### What to do next (2026-12-23)
-1. **Quest book test: passed**, 44 of 44 on commit 339a1fc. Run it again after quest changes. From `convergence-src`: `python3 nexustest/run.py quests quests --all --without voxy --without voxelsprout --heap 7 --timeout 330`. It needs about 10 GB of free memory, so do not run it beside other test games.
-2. **Look at the pages.** Nobody has looked at the rewritten texts in game yet. Check that long ones fit, and the Thaumaturge chapter, where the Arcane Workbench now comes before the Thaumometer.
-3. **Check the mob tips.** Some fighting tips (The Undead Revamped, bosses) are general advice, not checked against how the mob behaves.
-4. **Replay in game:** the closed exploits in `AUDIT.md`, and pressing the first Iron Pickaxe Head.
-5. **Ask the user** about the open decisions in `AUDIT.md`: budding amethyst, pickpocketing, Block XP on contraption blocks, the villager's Tesla Coil.
-6. **Not checked at all:** a dedicated server start, and villager trade prices.
+### One of each metal (2026-12-23)
+- `86b_last_copies.py` and `85b_metals.py`. Kept: brass, iron sheet (Create); steel, silver, lead, netherite nugget (Immersive Engineering); electrum (Crafts & Additions). The copies (Thaumaturge's Alchemical Brass and iron plate, Oreganized's netherite nugget, Alloyed's steel) are hidden, have no recipe and turn 1:1 into the kept one in a crafting grid (`convergence:merge/*`).
+- Thaumaturge's crucible makes Create brass. Alloyed's steel tools and armor are repaired with the pack's steel (two mixins in `worldrules`).
+- `dupe_check.py` calls the engine assembly a circle because prices settle slowly there; a linear program over all recipes found no gain, so it is in `KNOWN`.
+- `tools/build.sh` passes `-proc:none`: the mixin annotation processor on the classpath broke the World Rules build.
+
+### Quests (2026-12-23, later)
+- Quests without a title of their own now carry the name the game shows (`quest_engine.nice()` reads the mods' language files), so no more "Cloggerarmor Chestplate".
+- Mob tips of The Undead Revamped and the bosses are checked against the mods' code. The Lurker quest is gone (nothing spawns it). Subterrous's Bulwark is a shield you craft, not a mob, so its quest now asks for the item; no mob drops it.
+
+### Food (2026-12-23)
+- **Steps:** the server works them out from every recipe (a machine's own data is read when it hides its ingredients) and sends them to the players. The shortest route counts. `/flavorbuffs list` writes all foods with steps, creature, flavor and own effects to `flavorbuffs_foods.tsv`; look there after recipe changes.
+- **Tooltips:** a food's own effects are shown under "When eaten:" (golden apples showed nothing). Only meat, fish and eggs carry the creature note; glow berries once did because a mob drops them.
+- **Rules:** `when=none` makes a rule count only for foods without a flavor, `keywords=*` fits all. The defaults in `Spec.java` and `config/flavorbuffs-common.toml` must be changed together.
+- **Overeating** (`Overeating.java`, two mixins): players can eat when full, by hand or from a placed dish. Each drumstick over the limit is 10% slowness and 5 s of nausea, added up to 8. Switch: `overeating`.
+- **Absorption that never ended** came from Legendary Survival Overhaul's `Absorption Effect Override`, which turned it into shield health. It is off now.
+- Test: `run.py foods foods --all ...`.
+
+### Tests (2026-12-23)
+- `run.py` stops when `nexus.jar`, `nexustest.jar` or `questitems.jar` in `convergence-src` is older than its source. They are not in git: after a pull, run `tools/build.sh nexus nexustest questitems`.
+- `run.py quests pages --all ...` opens every quest, lists the tallest, takes pictures of them and checks the metals.
+- On the dedicated test use `--without voxy-0`, not `--without voxy`: the server refuses players who lack Voxy World Gen.
+- Passed with the full pack: quest cards 44/44, quest pages (all 967 open and fit, metals right), Nexus tools 49/49, food 18/18.
+- Dedicated server: starts and takes a player; armor, ring, backpack, tool slots, skills, healing and joining again work. The one failure (19 of 20) was a count that did not expect the backpack of an earlier run in the same test world; the check is corrected but was not run again.
+- With the backpack page open, shift-click puts a tool in the backpack. Equip tools from the Accessories page.
+- `testrun/server` is a ready test server (not in git). Refresh its `mods` and `config` before use.
+
+### What to do next
+1. **Replay in game:** the closed exploits in `AUDIT.md`, and pressing the first Iron Pickaxe Head.
+2. **Ask the user** about the open decisions in `AUDIT.md`: budding amethyst, pickpocketing, Block XP on contraption blocks, the villager's Tesla Coil.
+3. **Not checked:** villager trade prices, and tool slots over LAN.

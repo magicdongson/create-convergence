@@ -11,6 +11,10 @@ a = ap.parse_args()
 inst = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 prism = os.path.abspath(os.path.join(inst, "..", ".."))
 lib = prism + "/libraries"; src = inst + "/minecraft"; run = f"{inst}/testrun/{a.name}"
+for m in ("nexus", "nexustest", "questitems"):  # a jar from an older pull would test the wrong build
+    jar = f"{inst}/convergence-src/{m}/{m}.jar"
+    new = max(os.path.getmtime(f) for d in ("src", "res") for f in glob.glob(f"{inst}/convergence-src/{m}/{d}/**/*", recursive=True) if os.path.isfile(f))
+    if not os.path.exists(jar) or os.path.getmtime(jar) < new: sys.exit(f"{m}.jar is missing or older than its source: tools/build.sh nexus nexustest questitems")
 shutil.rmtree(run, ignore_errors=True); os.makedirs(run + "/mods")
 jars = [j for j in os.listdir(src + "/mods") if j.endswith(".jar")] if a.all else open(a.mods).read().splitlines()
 jars = [j for j in jars if j and not any(w.lower() in j.lower() for w in a.without)]
