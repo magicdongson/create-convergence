@@ -100,7 +100,7 @@ chapter("metals", "&7Lead, Silver and Alloys", OG + "silver_mirror", "world", "O
     Q("al.bell", f"item:{AL}bronze_bell", None, "Rings a note when hit or powered by redstone. Tune it with a Wrench, and let a Deployer ring it for you.", "al.bronze", -6.5, -2, opt=True),
     Q("al.casing", f"item:{AL}bronze_casing", None, "Bronze on a stripped log, like Create's own casings. Shafts and cogwheels can be encased in bronze or steel.", "al.bronze", -4.5, -4, opt=True),
     Q("al.steel", "check", "Steel Building Kit", "Steel makes tools, armor, a knife, a fishing rod, horse armor, and blocks like catwalks, bars, mesh fences, scaffolding, ladders and doors. "
-      "A redstone torch on a steel door makes a Locked Steel Door. JEI shows which steel recipes this pack allows.", "al.forge", -4.5, 2, icon=AL + "steel_catwalk", opt=True, xp=30),
+      "A redstone torch on a steel door makes a Locked Steel Door. JEI shows which steel recipes this pack allows.", "al.forge", -4.5, 2, icon=AL + "steel_bars", opt=True, xp=30),
 ], xp=30, accent=(170, 175, 200), icons=[OG + "silver_mirror", AL + "bronze_bell"])
 
 # ================================================================== LEGENDARY MONSTERS
@@ -215,7 +215,6 @@ chapter("kaleido", "&eKaleidoscope Kitchen", KC + "pot", "world", "The one kitch
     Q("kn.rice", f"item:{KN}soul_return_rice", None, "Eating it takes you back to where you died.", "kn.pepper", 14, 0, xp=40),
     Q("kn.star", f"item:{KN}star_stew", "Star Food", "Grind a Nether Star on the Millstone into four Star Dust. Star Stew may raise your Star Blessing level. "
       "EMI shows what else Star Dust upgrades.", "kn.parts", 14, -2, opt=True, xp=40),
-    Q("kn.bag", f"item:{KN}seed_bag", None, "Holds seeds and plants them on right-click; sneak to plant a 3x3 patch. Seeds you pick up go straight in.", "kn.intro", 10, -2, opt=True),
     Q("kn.pendant", f"item:{KN}ghast_pendant", None, "Ghasts stay friendly while you wear it, in the chest or a curio slot. Found in bastion treasure.", "kn.intro", 10, 2, opt=True),
     # Kaleidoscope Chinese Food -----------------------------------------------------------------------------
     Q("kf.intro", "check", "Kaleidoscope Chinese Food", "&6Kaleidoscope Chinese Food&r adds Cantonese, Sichuan and northwestern dishes: rice noodle rolls, "

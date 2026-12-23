@@ -1846,8 +1846,6 @@
 	quest.3D09BA94922E4982.quest_desc: ["Eating it takes you back to where you died."]
 	quest.33074FEF47D9BFF2.title: "Star Food"
 	quest.33074FEF47D9BFF2.quest_desc: ["Grind a Nether Star on the Millstone into four Star Dust. Star Stew may raise your Star Blessing level. EMI shows what else Star Dust upgrades."]
-	quest.65D2EF62420E4F41.title: "Seed Bag"
-	quest.65D2EF62420E4F41.quest_desc: ["Holds seeds and plants them on right-click; sneak to plant a 3x3 patch. Seeds you pick up go straight in."]
 	quest.54CBDE7D6F19B991.title: "Ghast Pendant"
 	quest.54CBDE7D6F19B991.quest_desc: ["Ghasts stay friendly while you wear it, in the chest or a curio slot. Found in bastion treasure.", "", "&6Where to get it&r: Found in bastion treasure chests."]
 	quest.60B1D8393E2EB1EF.title: "Kaleidoscope Chinese Food"

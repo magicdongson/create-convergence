@@ -453,7 +453,7 @@
 		{
 			dependencies: ["006AC72711111D44"]
 			icon: {
-				id: "alloyed:steel_catwalk"
+				id: "alloyed:steel_bars"
 			}
 			id: "7AFA043481C40130"
 			optional: true

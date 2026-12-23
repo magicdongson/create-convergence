@@ -660,31 +660,6 @@
 		}
 		{
 			dependencies: ["38127734A6378091"]
-			id: "65D2EF62420E4F41"
-			optional: true
-			rewards: [
-				{
-					id: "14E3C88F94188155"
-					type: "xp"
-					xp: 30
-				}
-			]
-			shape: "diamond"
-			tasks: [
-				{
-					id: "5C14AF6BD51970FA"
-					item: {
-						count: 1
-						id: "kaleidoscope_nether:seed_bag"
-					}
-					type: "item"
-				}
-			]
-			x: 10.0d
-			y: -2.0d
-		}
-		{
-			dependencies: ["38127734A6378091"]
 			id: "54CBDE7D6F19B991"
 			optional: true
 			rewards: [

@@ -87,7 +87,7 @@ globalExecutorParallelism = "default"
 	# Chunk upgrades from pre-1.18 versions are not implemented and will
 	# fall back to the unoptimized version of density functions.
 	# 
-	useDensityFunctionCompiler = "default"
+	useDensityFunctionCompiler = false
 	# ================================================================
 	# (Default: true) Enables the built-in integrations with other worldgen mods in density function compiler.
 	# 

@@ -349,6 +349,9 @@ All three `claude/` branches are in main. Their notes stay at the root: `HANDOFF
   - Quests: `th.arcana`, `th.cloth`, `tc.packager`, `tc.pech`, `ar.fiber`, `ar.arm`, `v.trade`.
 - **Villager trades (for Create: Trading Floor):** 807 offers read from a running server. No villager sells an item for less than another villager pays for it. The one margin is Iron's common ink on the wandering trader (buy at 2-3, sell at 2-3). Every offer has a stock limit, which depots obey. Best-paid sales: Bees' Pheromones 25 emeralds (3 per restock), IE Fluorescent Tube 16 (8 per restock).
 - **Building outside Prism's folder:** set `PRISM_DATA`. `96_spawns` now stops if it can't find Minecraft's biomes; before, it silently left 61 of them out.
+- **The Upfall and C2ME:** C2ME's density function compiler crashed The Upfall's cave generation (`ClassCastException ... GasCaveNetworks$ColumnCache`), so no chunk there could load. `config/c2me.toml` now sets `useDensityFunctionCompiler=false`. World generation is a bit slower everywhere; turn it back on only after testing `upfall:the_upfall`.
+- **Removed quest `kn.bag`:** this version of Kaleidoscope Nether has a seed bag texture but no such item, so the quest could not be finished. The generator accepts any item with a texture; compare quest ids with a running server's item list after adding mods.
+- **Known, left alone:** Extra Mod Integrations 1.0.3 fails to load its Iron's Spells pages in EMI (its own bug, `ArcaneAnvilEmiRecipe`).
 - **Known, left alone:** Kaleidoscope Compat has an always-on data pack above all mods, so `create:crafting/curiosities/cake`, `farmersdelight:cutting/tag_dough` and `farmersdelight:tomato_seeds` stay on although the generator turns them off.
 
 ### Testing without opening the game
