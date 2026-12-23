@@ -1,0 +1,305 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "nexus"
+	group: "75A280F0B5214E12"
+	icon: {
+		id: "minecraft:chest"
+	}
+	id: "2FDD4E7F1FD6C9D7"
+	images: [
+		{
+			height: 1.805d
+			image: "convergence:textures/quests/bn_nexus.png"
+			rotation: 0.0d
+			width: 9.625d
+			x: 0.0d
+			y: -4.327d
+		}
+	]
+	order_index: 42
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "minecraft:chest"
+			}
+			id: "013B83A1E86D54E5"
+			rewards: [
+				{
+					id: "62CC5551D1070206"
+					type: "xp"
+					xp: 10
+				}
+			]
+			shape: "gear"
+			size: 1.75d
+			tasks: [
+				{
+					id: "598EA9DE80F85461"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["013B83A1E86D54E5"]
+			id: "51133E4351123970"
+			rewards: [
+				{
+					id: "38D2A8CF05127ADE"
+					type: "xp"
+					xp: 15
+				}
+			]
+			tasks: [
+				{
+					id: "0454022B008B3C91"
+					item: {
+						count: 1
+						id: "minecraft:crafting_table"
+					}
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["013B83A1E86D54E5"]
+			icon: {
+				id: "minecraft:iron_pickaxe"
+			}
+			id: "1D92D03AA7DDDE96"
+			rewards: [
+				{
+					id: "46CEB854874BF8F1"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "2AC1EBC0E322851A"
+					type: "checkmark"
+				}
+			]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1D92D03AA7DDDE96"]
+			icon: {
+				id: "minecraft:lava_bucket"
+			}
+			id: "461699C1BB7402D7"
+			optional: true
+			rewards: [
+				{
+					id: "34EED3E01A9C0054"
+					type: "xp"
+					xp: 10
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "2980862823888B7D"
+					type: "checkmark"
+				}
+			]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["013B83A1E86D54E5"]
+			icon: {
+				id: "minecraft:spyglass"
+			}
+			id: "447A89C2A35B1ACC"
+			rewards: [
+				{
+					id: "1671E6B07AE3DF1D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5FCF2AB1617303FE"
+					type: "checkmark"
+				}
+			]
+			x: 2.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["013B83A1E86D54E5", "6B09046C00819CF9"]
+			id: "5B65533CACFF5BA1"
+			rewards: [
+				{
+					id: "507C2AE977E4252F"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "63CB64FAD43D3D4D"
+					item: {
+						count: 1
+						id: "irons_spellbooks:copper_spell_book"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["013B83A1E86D54E5"]
+			id: "4FDD6279A042E8C5"
+			optional: true
+			rewards: [
+				{
+					id: "790A465D58A780B8"
+					type: "xp"
+					xp: 15
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "19C75E9826957F44"
+					item: {
+						count: 1
+						id: "minecraft:leather_chestplate"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["013B83A1E86D54E5", "057D872EB7A79DD5"]
+			id: "2FE9901015852FA3"
+			rewards: [
+				{
+					id: "5F846DF6D29F1EC2"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "796CEA93EC8F8E7C"
+					item: {
+						count: 1
+						id: "backpacked:backpack"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["013B83A1E86D54E5", "07CFDDE4181E6937"]
+			id: "7E227457F202AFB7"
+			rewards: [
+				{
+					id: "3A505B5A4CD63862"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "600DFDAFB36D0316"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:bandage"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["7E227457F202AFB7"]
+			icon: {
+				id: "minecraft:experience_bottle"
+			}
+			id: "3D0AE1201F9A5A14"
+			optional: true
+			rewards: [
+				{
+					id: "23B78F1B1480DF07"
+					type: "xp"
+					xp: 10
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "4A43ACF77C38C073"
+					type: "checkmark"
+				}
+			]
+			x: -5.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["447A89C2A35B1ACC"]
+			icon: {
+				id: "waystones:waystone"
+			}
+			id: "459A7BDF0C27145F"
+			optional: true
+			rewards: [
+				{
+					id: "217AD1C94B5A2945"
+					type: "xp"
+					xp: 10
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "1107F58D78BA9864"
+					type: "checkmark"
+				}
+			]
+			x: 5.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["51133E4351123970"]
+			icon: {
+				id: "minecraft:painting"
+			}
+			id: "62C3E777DBCB265C"
+			optional: true
+			rewards: [
+				{
+					id: "7943BDCA7782EBCF"
+					type: "xp"
+					xp: 10
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "102EA8C089809310"
+					type: "checkmark"
+				}
+			]
+			x: 5.0d
+			y: -2.0d
+		}
+	]
+}

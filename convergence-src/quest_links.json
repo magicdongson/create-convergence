@@ -1,7 +1,4 @@
 {
- "a.tiny": [
-  "cw.handle"
- ],
  "ar.thread": [
   "th.arcana"
  ],
@@ -39,6 +36,16 @@
  "cg.nailgun": [
   "v.tank"
  ],
+ "co.fly": [
+  "be.aet"
+ ],
+ "co.orbs": [
+  "m.orb"
+ ],
+ "co.power": [
+  "ie.steel",
+  "e.alt"
+ ],
  "cy.pick": [
   "c.trophy.ignitium_ingot"
  ],
@@ -48,16 +55,34 @@
  "d.window": [
   "tc.plating"
  ],
+ "e.alt": [
+  "b.crafter"
+ ],
+ "e.motor": [
+  "b.crafter"
+ ],
  "e.servo": [
   "v.bearing"
  ],
+ "e.tesla": [
+  "b.crafter"
+ ],
  "ei.hatch": [
   "v.hatch"
+ ],
+ "f.wolfarmor": [
+  "b.crafter"
  ],
  "gx.waystone": [
   "ar.gem",
   "m.essence",
   "th.exchange"
+ ],
+ "ia.bullet": [
+  "b.deployer"
+ ],
+ "ia.parts": [
+  "b.crafter"
  ],
  "ia.rifle": [
   "ie.steel"
@@ -65,11 +90,20 @@
  "k.bearing": [
   "b.casing"
  ],
+ "k.cannon": [
+  "b.crafter"
+ ],
  "k.gbearing": [
   "b.casing"
  ],
  "k.goggles": [
   "a.goggles"
+ ],
+ "k.gyro": [
+  "b.deployer"
+ ],
+ "k.rock": [
+  "a.crush"
  ],
  "k.smart": [
   "b.casing"
@@ -77,14 +111,26 @@
  "k.tire": [
   "a.belt"
  ],
+ "l.juice": [
+  "fs.water"
+ ],
+ "l.large": [
+  "b.crafter"
+ ],
  "lm.anchor": [
   "ie.steel"
  ],
  "lm.cannon": [
   "ia.powder"
  ],
+ "m.anvil": [
+  "b.crafter"
+ ],
  "m.armor": [
   "th.cloth"
+ ],
+ "m.cauldron": [
+  "b.crafter"
  ],
  "n.cart": [
   "ie.treated"
@@ -92,11 +138,21 @@
  "oc.miner": [
   "a.drill"
  ],
+ "oc.pick": [
+  "co.metal1"
+ ],
  "oc.soul": [
+  "co.metal1",
   "m.essence"
  ],
  "og.electrum": [
   "e.electrum"
+ ],
+ "og.gargoyle": [
+  "co.metal1"
+ ],
+ "og.glass": [
+  "co.metal1"
  ],
  "pp.cannon": [
   "v.cannon"
@@ -106,11 +162,10 @@
   "v.piston"
  ],
  "pp.helm": [
-  "b.sheet",
-  "a.sheet"
+  "b.sheet"
  ],
- "pp.hook": [
-  "a.sheet"
+ "pp.jet": [
+  "b.precision"
  ],
  "pp.legs": [
   "b.sheet"
@@ -118,11 +173,8 @@
  "pp.lining": [
   "ie.armor"
  ],
- "pp.link": [
-  "a.sheet"
- ],
  "pp.tosaki": [
-  "a.sheet"
+  "b.crafter"
  ],
  "s.orb.blood": [
   "c.trophy.cursium_ingot"
@@ -151,11 +203,12 @@
  "tc.pech": [
   "v.trade"
  ],
- "v.cannon": [
-  "b.precision"
+ "th.armor": [
+  "b.crafter"
  ],
- "v.clutch": [
-  "a.sheet"
+ "v.cannon": [
+  "b.precision",
+  "b.crafter"
  ],
  "v.crank": [
   "a.crank"
@@ -167,8 +220,10 @@
   "m.arcaneingot"
  ],
  "wz.channeler": [
-  "a.sheet",
   "m.core"
+ ],
+ "wz.mithril": [
+  "a.crush"
  ],
  "wz.siphon": [
   "b.drain"
@@ -192,8 +247,14 @@
  "x.lender": [
   "c.trophy.ignitium_ingot"
  ],
+ "x.tea": [
+  "b.spout"
+ ],
  "z.chain": [
   "a.saw"
+ ],
+ "z.set": [
+  "b.crafter"
  ],
  "z.smokebomb": [
   "ia.powder"

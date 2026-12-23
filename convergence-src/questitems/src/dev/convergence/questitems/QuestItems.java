@@ -4,6 +4,7 @@ import dev.emi.emi.api.EmiApi;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.config.EmiConfig;
 import dev.ftb.mods.ftblibrary.ui.IScreenWrapper;
+import dev.ftb.mods.ftblibrary.ui.Panel;
 import dev.ftb.mods.ftblibrary.ui.input.MouseButton;
 import dev.ftb.mods.ftblibrary.util.client.PositionedIngredient;
 import dev.ftb.mods.ftbquests.FTBQuests;
@@ -51,7 +52,9 @@ public final class QuestItems {
         if (!(e.getScreen() instanceof IScreenWrapper w) || !(w.getGui() instanceof QuestScreen || w.getGui() instanceof ValidItemsScreen)) return;
         boolean uses = EmiConfig.viewUses.matchesKey(e.getKeyCode(), e.getScanCode());
         if (!uses && !EmiConfig.viewRecipes.matchesKey(e.getKeyCode(), e.getScanCode())) return;
-        ItemStack stack = w.getGui().getIngredientUnderMouse().map(PositionedIngredient::ingredient)
+        // an open quest lies on top of the page, and the page does not know what is in it
+        Panel top = w.getGui().getTopModalPanel().map(Panel.class::cast).orElse(w.getGui());
+        ItemStack stack = top.getIngredientUnderMouse().map(PositionedIngredient::ingredient)
                 .filter(ItemStack.class::isInstance).map(ItemStack.class::cast).orElse(ItemStack.EMPTY);
         if (show(stack, uses)) e.setCanceled(true);
     }

@@ -17,12 +17,12 @@
 			y: -5.827d
 		}
 	]
-	order_index: 13
+	order_index: 14
 	progression_mode: "flexible"
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["6EF5DBED7B850783"]
+			dependencies: ["6EF5DBED7B850783", "4D2EAC1D6297D46A"]
 			id: "0EC648EDBB98054E"
 			rewards: [
 				{
@@ -69,7 +69,7 @@
 			y: -0.5d
 		}
 		{
-			dependencies: ["0EC648EDBB98054E"]
+			dependencies: ["0EC648EDBB98054E", "6B09046C00819CF9"]
 			id: "705C8B720F4ED926"
 			rewards: [
 				{

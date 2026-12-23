@@ -17,7 +17,7 @@
 			y: -12.327d
 		}
 	]
-	order_index: 36
+	order_index: 37
 	progression_mode: "flexible"
 	quest_links: [ ]
 	quests: [
@@ -65,56 +65,6 @@
 				}
 			]
 			x: 2.0d
-			y: -2.0d
-		}
-		{
-			dependencies: ["3BFDC8170D73DA92"]
-			id: "64FD37D6D91FB34F"
-			rewards: [
-				{
-					id: "5540764DB7C21A71"
-					type: "xp"
-					xp: 40
-				}
-			]
-			shape: "hexagon"
-			size: 1.25d
-			tasks: [
-				{
-					id: "16946E02C1364A3F"
-					item: {
-						count: 1
-						id: "create_wt:tiny_iron_pickaxe"
-					}
-					type: "item"
-				}
-			]
-			x: 4.0d
-			y: -2.0d
-		}
-		{
-			dependencies: ["64FD37D6D91FB34F"]
-			id: "10F7FE8C7A7E135E"
-			optional: true
-			rewards: [
-				{
-					id: "4AAB24349BC22DD6"
-					type: "xp"
-					xp: 40
-				}
-			]
-			shape: "diamond"
-			tasks: [
-				{
-					id: "682A52D275EC2655"
-					item: {
-						count: 1
-						id: "create_wt:tiny_diamond_pickaxe"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
 			y: -2.0d
 		}
 		{

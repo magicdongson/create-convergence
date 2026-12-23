@@ -17,7 +17,7 @@
 			y: -4.327d
 		}
 	]
-	order_index: 34
+	order_index: 35
 	progression_mode: "flexible"
 	quest_links: [ ]
 	quests: [
@@ -46,7 +46,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["08863902D75D75FF", "4D2EAC1D6297D46A", "4946A7A58B3D0CF2"]
+			dependencies: ["08863902D75D75FF", "4D2EAC1D6297D46A"]
 			id: "2CE9C04FC11A6906"
 			rewards: [
 				{
@@ -287,7 +287,7 @@
 			y: 2.0d
 		}
 		{
-			dependencies: ["08863902D75D75FF", "4D2EAC1D6297D46A", "76BFF81E1592C807", "4946A7A58B3D0CF2"]
+			dependencies: ["08863902D75D75FF", "4D2EAC1D6297D46A", "76BFF81E1592C807"]
 			id: "139E12B0AA4703EB"
 			rewards: [
 				{
@@ -414,7 +414,7 @@
 			y: 6.0d
 		}
 		{
-			dependencies: ["621AF9E2CE0EFF2C", "4946A7A58B3D0CF2"]
+			dependencies: ["621AF9E2CE0EFF2C", "4D2EAC1D6297D46A"]
 			id: "2276DFF6AB5D8274"
 			rewards: [
 				{
@@ -462,7 +462,7 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["2AFC83AFF51CA552"]
+			dependencies: ["2AFC83AFF51CA552", "6D2CB4BD44D77D43"]
 			id: "7DB7A2D777C3D6E8"
 			rewards: [
 				{
@@ -485,7 +485,7 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["2AFC83AFF51CA552", "4946A7A58B3D0CF2"]
+			dependencies: ["2AFC83AFF51CA552"]
 			id: "5F25466FDC3B1EB3"
 			rewards: [
 				{

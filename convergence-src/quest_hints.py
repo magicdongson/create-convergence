@@ -46,6 +46,8 @@ BASE = {"ec_ad:chorusoatl_egg", "occultism:book_of_binding_bound_foliot", "occul
         "ars_nouveau:wilden_tribute", "ars_nouveau:bookwyrm_charm", "thaumaturge:arcane_workbench", "thaumaturge:golem_press",
         "thaumaturge:golem_builder", "thaumaturge:void_seed", "thaumaturge:rare_earth"}
 # their loot entries are side finds, or the quest text already covers them
+# trees that grow in the Nether and the End; the audit only knows the trunk as something made from its own bark
+BASE |= {"betternether:rubeus_log", "betterend:dragon_tree_log", "betterend:helix_tree_log"}
 NO_LINE = {"create:blaze_burner", "create:builders_tea", "create_connected:blue_fan_dyeing_catalyst", "create_wizardry:arcane_block",
            "farmersdelight:canvas_rug", "irons_spellbooks:mithril_ingot"}
 

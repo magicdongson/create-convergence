@@ -20,9 +20,6 @@ chapter("castforge", "&6Cast and Forge", W + "iron_pickaxe_head", "tech", "Creat
       "---\nThe mod is Tinkers' Construct done with Create machines. A &6Firebox&r melts the soft metals before you ever see the Nether.",
       (), 0, 0, size=1.5, sh="gear", icon=W + "iron_pickaxe_head", xp=30),
     Q("cw.handle", f"item:{W}handle", None, "A stick bound with string, leather or wool. Every cast tool and weapon takes one.", "cw.intro", 2, -2),
-    Q("cw.tiny", f"item:{W}tiny_iron_pickaxe", None, "Three iron nuggets on a Handle. It mines like an iron pickaxe but has less durability. "
-      "It carries you through the first ores until you can melt metal.\n@card:create_wt:weapons/tiny_pickaxe/iron", "cw.handle", 4, -2, size=1.25, sh="hexagon", xp=40),
-    Q("cw.tinyd", f"item:{W}tiny_diamond_pickaxe", None, "The same idea with Diamond Nuggets, which are cut from a diamond on the crafting table.", "cw.tiny", 6, -2, opt=True),
     Q("cw.pattern", f"item:{W}blank_pattern", None, "Press clay (or polished diorite) with a &6Mechanical Press&r. One clay gives three Blank Patterns.",
       ["cw.intro", "a.press"], 2, 2),
     Q("cw.shape", f"item:{W}pickaxe_head_pattern", "Head Patterns", "Cut a Blank Pattern in a &6Stonecutter&r: sword, pickaxe, axe, shovel, hoe, katana, glaive, mace, hammer or ingot. "

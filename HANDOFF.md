@@ -392,39 +392,27 @@ Curios, Backpacked storage with augments and options, crafting, Sorted's sorting
 - Obscure Tooltips 4.2.5 crashes when the first tooltip of a session is made for an empty item. Nexus avoids that call; other mods may not.
 
 ### Server zip (Crafty 4)
-- Contents: the NeoForge 21.1.268 server install, `config` without client files, and every mod except the client-only ones: IrisExtension, blurperfected, dioramaframed, dynamicsurroundings, emi_enchanting, emiffect, entity_model_features, entity_texture_features, immersiveoverlays, iris, livinghorizons, packview, remi, shaderfixes, sodium, sorted, thinoutline, voxy (not Voxy World Gen), weatherglass, Toadlib. Not in the repo; make a new one after every pack update.
+- Contents: the NeoForge 21.1.268 server install, `config` without client files, and every mod except the client-only ones: IrisExtension, blurperfected, dioramaframed, dynamicsurroundings, emi_enchanting, emiffect, entity_model_features, entity_texture_features, immersiveoverlays, iris, livinghorizons, packview, questitems, remi, shaderfixes, sodium, sorted, thinoutline, voxy (not Voxy World Gen), weatherglass, Toadlib. Not in the repo; make a new one after every pack update.
 - Crafty always runs `java -jar <file> nogui` on an imported zip, so a small `server.jar` in the zip starts NeoForge with its argument files.
 - Linux hosts need `-Djava.awt.headless=true`: Create Aeronautics loads Java's desktop code and crashes the server without display libraries. The starter sets it.
 
 ### Testing without opening the game
 A dedicated NeoForge server loads the pack with no window (about 100 s): install it from Prism's own `neoforge-21.1.268-installer.jar --installServer`, link in `minecraft/mods`, copy `minecraft/config`, bind it to 127.0.0.1.
-- Leave out: IrisExtension, blurperfected, dioramaframed, dynamicsurroundings, emi_enchanting, emiffect, entity_model_features, entity_texture_features, immersiveoverlays, iris, livinghorizons, packview, remi, shaderfixes, sodium, sorted, thinoutline, voxy (not voxyworldgen), weatherglass, Toadlib.
+- Leave out: IrisExtension, blurperfected, dioramaframed, dynamicsurroundings, emi_enchanting, emiffect, entity_model_features, entity_texture_features, immersiveoverlays, iris, livinghorizons, packview, questitems, remi, shaderfixes, sodium, sorted, thinoutline, voxy (not voxyworldgen), weatherglass, Toadlib.
 - On Windows, if it dies with "Unable to establish loopback connection", add `-Djdk.net.unixdomain.tmpdir=C:/nonexistent` to the Java arguments.
 - Normal: 66 `Parsing error loading recipe` lines, all for mods that aren't installed.
 - It can't check menus, textures, shaders, sounds or keys.
 
-## 2026-12-23: full audit and quest update (IN PROGRESS, continue here)
-The user asked for a full audit of the pack (exploits), then high-quality quests for what is new. Also asked: every item shown in a quest must answer to right-click, R and U through EMI, with Raspberry Flavoured (`../Raspberry Flavoured`) as inspiration. It has no FTB Quests; it guides with advancements (`minecraft/config/openloader/data/ZZZ_Advancements`): short titles with a joke, one clear action, "collect every X" goals. Take ideas, never its text or art.
+## 2026-12-23: full audit, quest update, no more mini picks
+Findings and open decisions of the audit: `AUDIT.md`.
 
-**Done and pushed (79fb91a), source only:**
-- Item dupes closed: powdered obsidian (Occultism crystallizer), gilded duskslate, Iron's book stack from a Deployer, aurora crystal with Fortune. In `86_polish.py` and `88_occultism.py`.
-- Brass Terminal: storage that was packed up or assembled could still be emptied for up to 10 ticks. Block XP: pistons cleaned the "placed" mark, and Deployers earned XP.
-- `tools/dupe_check.py [free]` searches for recipe circles, block breaking included. Result: none left apart from the ones listed in its `KNOWN`.
-- `validate.py` understands tags inside tags and passes.
-- Checked and fine: Nexus server code, Firebox, World Rules, Alloy Gear, the new wood, slab and quality-of-life recipes. Quest rewards are XP only and none repeat. Graves cannot be emptied by hoppers or the terminal.
+- **Exploits:** `tools/dupe_check.py [free]` finds recipe circles, breaking blocks included. Run it after every recipe change.
+- **Tiny Pickaxes are gone** (the user does not want them). The first iron pickaxe is pressed: four iron sheets in a Basin under a Mechanical Press give an Iron Pickaxe Head (`85g_firebox.py`). Everything up to there can be mined with a stone pickaxe.
+- **Quests, 909 in all.** New chapters: First Steps (in `qc_main.py`), Nexus Inventory, Handy Recipes and The Collection (`qc_everyday.py`). The Andesite, Brass and Electric chapters are rewritten as instructions. The user wants as much hand-holding as Raspberry Flavored: say what to do, in one clear step, and why. Titles may be playful. Take ideas from that pack, never its text or art.
+- **"Next" line:** `quest_engine.next_lines()` adds it to every quest that has something after it. `Q(..., nxt="key key")` points to more without locking anything.
+- **`Q("...", "adv:<advancement>")`** is a task for an advancement.
+- **Order check:** `quest_flow.py` prints TOO EARLY when a quest asks for something before the machine that makes it. It found the Crushing Wheels, which now come after the Mechanical Crafter in the Brass chapter.
+- **Items in quests answer to EMI:** mod `questitems`, see its README. It is client only.
+- The running game rewrites `config/ftbquests`, and `quest_flow.py`, `dupe_check.py` and `gen_quests.py` redraw the quest PNGs. Generate only while the game is closed.
 
-**NOT installed yet, so the running pack still has the old behaviour:** `blockxp.jar`, `brassterminal.jar` and `convergence-1.0.0.jar` in `minecraft/mods` are the old builds. With the game closed, build (`bash tools/build.sh blockxp brassterminal questitems`), copy `<mod>/<mod>.jar` to `minecraft/mods`, then package and commit the jars.
-
-**Quest items (this commit, compiles, never run in game):**
-- FTB Quests has no recipe viewer hook in this pack and EMI ignores keys outside inventory screens, so clicking a task did nothing. The new client mod `convergence-src/questitems` joins them: tasks, recipe cards, item names in the text, quest icons and chapter art. Closing EMI returns to the quest.
-- `quest_art.py` records where each item is on a picture (`spot`, `put`, `slot`) and writes `build-data/assets/convergence/quest_items.json`. `quest_items.py` turns item names in the text into hoverable items.
-- A trial run gave 1826 items on 258 pictures and 738 in the text, no errors.
-
-**Next steps:**
-1. Add `!minecraft/mods/questitems.jar` to `.gitignore` (the other own jars are listed there), and list it as client-only in the server notes. Test it once in game: hover, left/right-click, R and U on a card, a name, a task, a map icon; close EMI and check the quest is open again.
-2. Write the quests. Planned: a Nexus Inventory chapter (3x3 grid while carrying a crafting table, cosmetic and accessory slots, backpack pages, slot lock on Left Alt + click, trash slot, search with @mod and #tag, healing, skills, waystones, themes); a handy recipes chapter for `97c_qol.py` and `97d_any_block_any_wood.py` (chopping board, bamboo tray, fan washing, slabs back to blocks, any wood, horse armor, saddle, tanned leather, sticky piston from honey, raw blocks in the blast furnace); a collections chapter across mods (metals, woods, Iron's orbs, Cataclysm eyes, ways to fly, power sources, magic books, dimensions). `quest_art.MACHINE` needs the chopping board, bamboo tray, blasting and filling before cards of those can be drawn.
-3. Fix old text: `w.start` and `w.jei` in `qc_main.py` still say JEI; `w.map` needs the new chapters. The Firebox quests exist already.
-4. Run `gen/run.py`, `quest_flow.py`, `gen_quests.py` (game closed), `validate.py`, `package.py`; commit and push. The running game reformats `config/ftbquests`, and `quest_flow.py`, `dupe_check.py` and `gen_quests.py` redraw the quest PNGs: both show up as changes that are not edits.
-5. Write `AUDIT.md`: the findings above with file paths, and the points below.
-
-**Open points for the report:** Occultism makes budding amethyst from one cluster at tier 4 (progression, the user's call). Thaumaturge's crucible doublings cost essentia and were left. Block XP cannot see blocks placed by contraptions or the Schematicannon. `quest_flow.py` prints 647 DEAD END lines for `convergence:qol/*`, probably blocks it does not count as found. Not audited yet: chest and mob loot tables, the Immersive Engineering arc furnace recycling, the server configs beyond a first look. Nothing from this session was run in game.
+**Could come next:** the later chapters still describe more than they instruct (Arcane, Skyward, the magic and world guides). `quest_flow.py` prints 647 DEAD END lines for `convergence:qol/*`, probably blocks it does not count as found.

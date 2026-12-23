@@ -14,10 +14,10 @@
 			rotation: 0.0d
 			width: 9.625d
 			x: 0.0d
-			y: -5.827d
+			y: -7.952d
 		}
 	]
-	order_index: 3
+	order_index: 4
 	progression_mode: "flexible"
 	quest_links: [ ]
 	quests: [
@@ -203,7 +203,7 @@
 					id: "37228E4BCCF09F44"
 					item: {
 						count: 1
-						id: "minecraft:iron_pickaxe"
+						id: "minecraft:iron_sword"
 					}
 					type: "item"
 				}
@@ -450,7 +450,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["6D2CB4BD44D77D43"]
+			dependencies: ["09D6189A49791EE2"]
 			id: "4D2EAC1D6297D46A"
 			rewards: [
 				{
@@ -470,8 +470,32 @@
 					type: "item"
 				}
 			]
-			x: 10.0d
-			y: 0.5d
+			x: 6.0d
+			y: -5.5d
+		}
+		{
+			dependencies: ["4D2EAC1D6297D46A", "7C094ACA02699496"]
+			id: "724CA22E0FCD7929"
+			rewards: [
+				{
+					id: "534DF28DE019D1F7"
+					type: "xp"
+					xp: 60
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "7D2613A609B6EBBF"
+					item: {
+						count: 2
+						id: "create:crushing_wheel"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: -5.5d
 		}
 		{
 			dependencies: ["6D2CB4BD44D77D43"]

@@ -70,7 +70,7 @@ art.strip("st_thaumcreate", "Thaumaturgy bridge", [
     ("create_thaumaturgy:thaumic_turbine", "Turbine"), ("create_thaumaturgy:difference_engine", "Engine")], (110, 190, 220))
 chapter("thaum", "&bThaumaturge", "thaumaturge:thaumonomicon", "magic", "Aspects, research, golems, + Create: Thaumaturgy", [
     Q("th.book", "item:thaumaturge:thaumonomicon", None, "The research encyclopedia. Open it to start and follow its pages. Most progress is research notes you earn by observing things and solving puzzles.\n@img:st_thaum",
-      "a.crush", 0, 0, size=1.5, sh="gear", sub="Start here", xp=50),
+      "a.mill", 0, 0, size=1.5, sh="gear", sub="Start here", xp=50),
     Q("th.scribe", "item:thaumaturge:scribing_tools", None, "Writes research notes; keep ink and paper in reserve.", "th.book", 2, -1.5),
     Q("th.goggles", "item:thaumaturge:goggles_revealing", None, "Reveals aura and nodes at a glance.", "th.meter", 4, 3),
     Q("th.meter", "item:thaumaturge:thaumometer", None, "Scan blocks and creatures to learn their aspects.", "th.book", 2, 1.5),

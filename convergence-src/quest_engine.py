@@ -56,10 +56,11 @@ def chapter(key, title, icon, grp, subtitle, quests, xp=25, shape="rsquare", acc
 
 
 def Q(key, task, title=None, desc="", deps=(), x=0.0, y=0.0, size=1.0, sh=None, xp=None, sub=None, opt=False,
-      hide=False, hvis=False, rw=None, icon=None, scale=None):
+      hide=False, hvis=False, rw=None, icon=None, scale=None, nxt=()):
+    """nxt: quests to point to under "Next" besides the ones this quest unlocks (keys separated by spaces)."""
     return dict(key=key, task=task, title=title, desc=desc, deps=[deps] if isinstance(deps, str) else list(deps),
                 x=float(x), y=float(y), size=float(size), sh=sh, xp=xp, sub=sub, opt=opt, hide=hide, hvis=hvis,
-                rw=rw, icon=icon, scale=scale)
+                rw=rw, icon=icon, scale=scale, nxt=nxt.split() if nxt else [])
 
 
 def esc(v):
@@ -92,6 +93,51 @@ def strip_codes(s):
 
 def nice(rid):
     return rid.split(":")[1].replace("_", " ").title()
+
+
+def quest_title(q):
+    kind = q["task"].split(":")[0]
+    if q["title"] is None and kind in ("item", "kill"):
+        return nice(q["task"].split(":", 1)[1].split("*")[0].split("+")[0])
+    return q["title"]
+
+
+NO_NEXT = {"goals", "web", "flow"}  # pages that show the other chapters
+
+
+def next_lines():
+    """Quest key -> a line with links to the quests that come after it: the same chapter first, side quests only when nothing else follows."""
+    where = {q["key"]: (c, q) for c in CH for q in c["quests"]}
+    after = {k: list(q["nxt"]) for k, (c, q) in where.items()}
+    for k, (c, q) in where.items():
+        for d in q["deps"] if c["key"] not in NO_NEXT else ():
+            if k not in after.setdefault(d, []):
+                after[d].append(k)
+    out = {}
+    for k, ns in after.items():
+        if k not in where or where[k][0]["key"] in NO_NEXT:
+            continue
+        said = where[k][1]["nxt"]
+        ns = sorted(ns, key=lambda n: (n not in said, where[n][0] is not where[k][0], where[n][1]["opt"]))
+        main = [n for n in ns if n in said or not where[n][1]["opt"]]
+        main = [n for n in main if n in said or where[n][0] is where[k][0]] or main
+        line = ["", {"text": "Next: ", "color": "gold"}]
+        for i, n in enumerate((main or ns)[:3]):
+            line += [", "] * (i > 0) + [{"text": strip_codes(quest_title(where[n][1])), "color": "#9FD8E8", "underlined": True,
+                                          "clickEvent": {"action": "change_page", "value": hid("q/" + n)}}]
+        if len(line) > 2:
+            out[k] = json.dumps(line, ensure_ascii=False, separators=(",", ":"))
+    return out
+
+
+def with_next(desc, line):
+    """The line goes at the end of the first page, where everybody sees it."""
+    if not line:
+        return desc
+    at = desc.index("{@pagebreak}") if "{@pagebreak}" in desc else len(desc)
+    while at and not desc[at - 1]:
+        at -= 1
+    return desc[:at] + ["", line] + desc[at:]
 
 
 def expand_desc(d, near=()):
@@ -158,6 +204,7 @@ def write_all(OUT, REFS):
         LANG[f"chapter_group.{gid[k]}.title"] = t
     nq = nimg = 0
     stats = []
+    follow = next_lines()
     for order, c in enumerate(CH):
         cid = hid("c/" + c["key"])
         LANG[f"chapter.{cid}.title"] = c["title"]
@@ -184,6 +231,8 @@ def write_all(OUT, REFS):
                     refs["entities"].add(arg)
                 elif kind == "dim":
                     tasks.append({"dimension": arg, "id": tid, "type": "dimension"})
+                elif kind == "adv":
+                    tasks.append({"advancement": arg, "criterion": "", "id": tid, "type": "advancement"})
                 elif kind == "check":
                     tasks.append({"id": tid, "type": "checkmark"})
                 else:
@@ -234,15 +283,14 @@ def write_all(OUT, REFS):
             e["tasks"] = tasks
             e["x"], e["y"] = q["x"], q["y"]
             quests.append(e)
-            title = q["title"]
-            if title is None and kind in ("item", "kill"):
-                title = nice(q["task"].split(":", 1)[1].split("*")[0].split("+")[0])
+            title = quest_title(q)
             if title:
                 LANG[f"quest.{qid}.title"] = title
             if q["sub"]:
                 LANG[f"quest.{qid}.quest_subtitle"] = q["sub"]
             if q["desc"]:
-                LANG[f"quest.{qid}.quest_desc"] = expand_desc(q["desc"], list(dict.fromkeys(re.findall(r"item:(\w+):", q["task"]))))
+                desc = expand_desc(q["desc"], list(dict.fromkeys(re.findall(r"item:(\w+):", q["task"]))))
+                LANG[f"quest.{qid}.quest_desc"] = with_next(desc, follow.get(q["key"]))
             nq += 1
         # banner above the quests
         xs = [q["x"] for q in c["quests"]] + [l[1] for l in c["links"]]

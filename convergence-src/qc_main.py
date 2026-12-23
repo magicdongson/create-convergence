@@ -14,14 +14,14 @@ chapter("welcome", "&6Welcome to Convergence", "create:creative_blaze_cake", "gu
     Q("w.start", "check", "Create: Convergence", "@img:st_tiers\n"
       "Every mod in this pack feeds into &6Create&r. Machines are the spine; magic, beasts, food and bosses supply the parts.\n"
       "@div\n&eThe Main Questline&r walks seven tiers in order. The other groups are &aField Guides&r: take them in any order, when a mod interests you.\n"
-      "---\n&6Tip:&r quests complete by themselves when the item is in your inventory. Click any item task to open its recipe in &aJEI&r.",
-      x=0, y=0, size=2.0, sh="gear", xp=10, sub="Welcome, engineer"),
+      "---\n&6Tip:&r quests complete by themselves when the item is in your inventory. Every item in this book is live, in the tasks, the pictures and the text: &aleft-click&r it for recipes, &aright-click&r it for uses.",
+      x=0, y=0, size=2.0, sh="gear", xp=10, sub="Welcome, engineer", nxt="fs.wood w.book w.jei"),
     Q("w.book", "check", "Using this Book", "&6Shapes&r tell you what a quest is:\n&7Gear&r: a milestone of a tier. &7Hexagon&r: raw materials and checkmarks. &7Octagon&r: a boss kill. "
       "&7Pentagon&r: a mob kill. &7Diamond&r: &boptional&r side quest. &7Rounded square&r: a normal craft.\n"
       "Greyed lines show what unlocks what. Some late quests stay hidden until their prerequisites are visible.\n"
       "Rewards are &aexperience&r (scaled by tier) and occasionally starter gear. Claim them with the chest icon.", sub="Reading the map", deps="w.start", x=-2.5, y=-2, icon="minecraft:writable_book", xp=10),
-    Q("w.jei", "check", "JEI: your recipe book", "Press &aR&r over an item for how it is made, &aU&r for what it makes. Every recipe this pack changed is shown there, "
-      "including mixing, crushing, sequenced assembly and mechanical-crafter grids. Click any task in this book to jump straight to it.", sub=None, deps="w.start", x=-2.5, y=2, icon="minecraft:book", xp=10),
+    Q("w.jei", "check", "EMI: Your Recipe Book", "Press &aR&r over an item for how it is made, &aU&r for what it makes. Every recipe this pack changed is shown there, "
+      "including mixing, crushing, sequenced assembly and mechanical-crafter grids. It works on this page too. Try it on a Precision Mechanism, then close EMI and you are back here.", sub=None, deps="w.start", x=-2.5, y=2, icon="minecraft:book", xp=10),
     Q("w.gates", "check", "The Gates", "@img:st_gates\n&6Precision Mechanisms&r need &bWolfram Nuggets&r (Subterrous).\n&6Electric Motors and Alternators&r use &bWolfram Rods&r; the "
       "&6Tesla Coil&r needs an Iron's &dEnergized Core&r.\n&6Electrum&r is gold plus silver, or gold plus &dCrushed Mithril&r.\n"
       "---\n&dArcane Anvil, Scroll Forge, Alchemist Cauldron&r need Create parts. Ars Nouveau's Enchanting Apparatus needs a Precision Mechanism; "
@@ -50,43 +50,99 @@ chapter("welcome", "&6Welcome to Convergence", "create:creative_blaze_cake", "gu
       "Trade him a &fBook&r for the &eDinosaur Guidebook&r.", sub="Your safety net", deps="w.start", x=-2.5, y=4.5,
       icon="ec_ad:guidebook", xp=10),
     Q("w.map", "check", "Where to go next", "&6Main Questline&r: Andesite, Brass, Electric, Arcane, Skyward, Boss Gauntlet, Convergence.\n"
-      "&dMagic&r: Ars Nouveau, Thaumaturge, Iron's Spells, Artifice.\n&aSurvival&r: Legendary Survival, Backpacks, Fossils, Cataclysm spoils, Underground, Wilds, Kitchen, Legendary Monsters, Kaleidoscope Kitchen, Lead and Silver.\n"
-      "&bEngineering&r: Brass Terminal storage, Create extras, Home & decor, Skills, Cast and Forge, Gear Extras.", sub="Chapter index", deps="w.start", x=2.5, y=4.5,
-      icon="minecraft:filled_map", xp=10),
+      "&eStart Here&r also has the Nexus Inventory, the wishes and The Collection.\n&dMagic&r: Ars Nouveau, Thaumaturge, Iron's Spells, Artifice.\n&aSurvival&r: Legendary Survival, Backpacks, Fossils, Cataclysm spoils, Underground, Wilds, Kitchen, Legendary Monsters, Kaleidoscope Kitchen, Lead and Silver.\n"
+      "&bEngineering&r: Handy Recipes, Brass Terminal storage, Create extras, Home & decor, Skills, Cast and Forge, Gear Extras.", sub="Chapter index", deps="w.start", x=2.5, y=4.5,
+      icon="minecraft:filled_map", xp=10, nxt="fs.wood"),
 ], xp=10, accent=art.BRASS_L, icons=["create:creative_blaze_cake", "create:precision_mechanism"])
+
+# ================================================================== FIRST STEPS
+SKY = (150, 205, 150)
+art.strip("st_first", "Your first day", [
+    ("minecraft:oak_log", "Wood"), ("minecraft:stone_pickaxe", "Stone"), ("minecraft:furnace", "Fire"),
+    ("minecraft:campfire", "Food"), ("minecraft:iron_ingot", "Iron"), ("create:andesite_alloy", "Machines")], SKY)
+chapter("first", "&aFirst Steps", "minecraft:oak_sapling", "guide", "Your first day, one step at a time", [
+    Q("fs.wood", "item:minecraft:stick*4", "Knock on Wood", "Find a tree and hold left-click on its trunk. &6TreeChop&r brings the whole tree down after a few chops, so nothing is left floating.\n"
+      "Then open your inventory. Put a log in the small grid to get planks, and two planks on top of each other to get sticks.\n@img:st_first", (), 0, 0, size=1.5, sh="gear", sub="Everything starts with a tree", icon="minecraft:oak_log", xp=10),
+    Q("fs.table", "item:minecraft:crafting_table", "Table Manners", "Fill the small grid with four planks. Do not leave the table behind when you go: while you carry one, your inventory has the full 3x3 grid.\n@recipe:minecraft:crafting_table",
+      "fs.wood", 2, 0, sub="Four planks", xp=10),
+    Q("fs.pick", "item:minecraft:wooden_pickaxe", "First Pick", "Three planks on top, two sticks below. It is slow and breaks soon, and you only need it for three blocks of stone.\n@recipe:minecraft:wooden_pickaxe",
+      "fs.table", 4, 0, sub="Good for three blocks", xp=10),
+    Q("fs.stone", "item:minecraft:stone_pickaxe", "Rock Beats Wood", "Dig down to stone with the wooden pickaxe and mine at least three cobblestone. The same shape in stone gives a pickaxe that can mine &6iron&r.\n@recipe:minecraft:stone_pickaxe",
+      "fs.pick", 6, 0, size=1.25, sub="Now you can mine iron", xp=20),
+    Q("fs.sword", "item:minecraft:stone_sword", "Pointy End Out", "Make this before dark. The dead hit harder in this pack, so on the first night a door is a better friend than a fight.\n@recipe:minecraft:stone_sword",
+      "fs.stone", 6, -2, sub="Before the sun goes down", xp=15, nxt="z.intro"),
+    Q("fs.furnace", "item:minecraft:furnace", "Some Like It Hot", "Eight cobblestone in a ring. Put what you want to melt or cook on top and something that burns below. Logs and planks will do.\n@recipe:minecraft:furnace",
+      "fs.stone", 8, 0, sub="Eight cobblestone", xp=15),
+    Q("fs.torch", "item:minecraft:torch*8", "Let There Be Light", "Mine coal, the stone with black specks. None around? Burn logs in the Furnace to make charcoal. Monsters come out in the dark, so light up the place where you sleep.\n@recipe:minecraft:torch",
+      "fs.furnace", 8, -2, sub="Coal or charcoal", xp=15),
+    Q("fs.fire", "item:minecraft:campfire", "Dinner Is Served", "Hunt an animal, then right-click a Campfire with the raw meat. It cooks four pieces at once, needs no fuel and keeps you warm.\n@recipe:minecraft:campfire",
+      "fs.torch", 10, -2, sub="Cook four things at once", xp=20, nxt="w.flavor"),
+    Q("fs.water", "item:legendarysurvivaloverhaul:purified_water_bottle", "Think Before You Drink", "You get thirsty in this pack: watch the bar next to your hunger. Water straight from a river can make you ill.\n"
+      "Melt sand into glass, make a Glass Bottle from three glass, and fill it at any water. Then heat the full bottle in a Furnace. Now it is safe to drink.",
+      "fs.furnace", 8, 2, sub="Boil it first", xp=30, nxt="l.intro"),
+    Q("fs.bed", "adv:minecraft:adventure/sleep_in_bed", "Sleep on It", "Three wool of one colour and three planks make a bed. No sheep? Four string from spiders make one wool. If you die, you wake up at the last bed you slept in.\n@recipe:minecraft:white_bed",
+      "fs.table", 2, -2, icon="minecraft:red_bed", sub="Sets where you come back", xp=20, nxt="gx.shrine"),
+    Q("fs.iron", "item:minecraft:iron_ingot*3", "Irony", "Look for stone with light orange specks, in hills or a little below ground. Mine it with a stone pickaxe and melt the raw iron in the Furnace.",
+      "fs.furnace", 10, 0, size=1.25, sh="hexagon", sub="Your first real metal", xp=30),
+    Q("fs.shield", "item:minecraft:shield", "Better Safe", "One iron ingot and six planks. Hold right-click to block. An arrow in a shield is an arrow that is not in you.\n@recipe:minecraft:shield",
+      "fs.iron", 12, -2, sub="Only one iron", xp=25),
+    Q("fs.canteen", "item:legendarysurvivaloverhaul:canteen", "One for the Road", "Two iron ingots and five leather. Right-click water to fill it. A Furnace cleans the water inside, just like a bottle.\n@recipe:legendarysurvivaloverhaul:canteen",
+      ["fs.iron", "fs.water"], 12, 2, sub="Water to go", xp=30, nxt="l.intro"),
+    Q("fs.andesite", "item:minecraft:andesite*8", "Grey Matter", "Andesite is the plain grey stone you have been throwing away. Keep it! With a few iron nuggets it becomes &6Andesite Alloy&r, and every machine in this pack begins with that. One iron ingot gives nine nuggets.",
+      "fs.iron", 12, 0, size=1.25, sub="Do not throw it away", xp=25, nxt="a.alloy"),
+    Q("fs.death", "check", "When It Goes Wrong", "You will die at some point. A grave appears where you fell and keeps everything: your items, your backpack and your experience. Walk back and open it. For 15 minutes nobody else can.",
+      "fs.bed", 0, -2, icon="yagm:grave_tier_2", sub="Nothing is lost", xp=10, nxt="gx.grave"),
+    Q("fs.now", "check", "The World Is Yours", "You have food, water, light and iron. From here you can go where you like.\n&61.&r Follow the &eMain Questline&r. It starts with Andesite Alloy and ends with a cake.\n"
+      "&62.&r Open &eWhat Do You Want to Do?&r, pick a wish and work back from it.\n&63.&r Collect something from every corner of the world in &eThe Collection&r.\n---\n"
+      "Every quest tells you what comes after it. Click a name behind &6Next&r to go there.", "fs.andesite", 14, 0, size=1.5, sh="gear", icon="minecraft:filled_map", sub="Three ways to go on", xp=20, nxt="a.alloy co.start"),
+], xp=15, accent=SKY, icons=["minecraft:oak_sapling", "minecraft:campfire"])
 
 # ================================================================== I ANDESITE
 art.strip("st_andesite", "Your first machines", [
     ("create:andesite_alloy", "Alloy"), ("create:shaft", "Shafts"), ("create:water_wheel", "Wheel"),
-    ("create:mechanical_press", "Press"), ("create:crushing_wheel", "Crushing")])
-chapter("andesite", "&7I · Andesite Age", "create:andesite_alloy", "main", "Rotation, presses and ore doubling", [
-    Q("a.alloy", "item:create:andesite_alloy", None, "Andesite plus an iron or zinc nugget. Everything in this tier is built from it.\n@img:st_andesite",
+    ("create:mechanical_press", "Press"), ("subterrous:wolfram_ingot", "Wolfram")])
+chapter("andesite", "&7I · Andesite Age", "create:andesite_alloy", "main", "Your first machines", [
+    Q("a.alloy", "item:create:andesite_alloy", None, "Put two andesite and two iron nuggets in a square, crosswise. Make at least sixteen: every machine in this tier is built from it.\n"
+      "@recipe:create:andesite_alloy\n"
+      "@img:st_andesite",
       x=0, y=0, size=1.5, sub="The first metal of Create"),
-    Q("a.tiny", "item:create_wt:tiny_iron_pickaxe", None, "Metal tools are cast from molten metal in this pack. This one is the stopgap: three iron nuggets on a Handle (a stick and string). "
-      "It mines like an iron pickaxe but wears out fast. Build a &6Firebox&r and you can cast real ones.\n@card:create_wt:weapons/tiny_pickaxe/iron", "a.alloy", -2, 3, sh="hexagon", sub="Your first iron pickaxe", xp=40),
-    Q("a.wrench", "item:create:wrench", None, "Rotate and pick up kinetic blocks instantly. Right-click to rotate, sneak and click to dismantle.", "a.cog", -2, -1.5),
-    Q("a.goggles", "item:create:goggles", "Engineer's Goggles", "Shows stress, speed and fluid contents. Wear them always.", "a.alloy", -2, 1.5),
-    Q("a.cog", "item:create:cogwheel", None, "Shafts and cogwheels carry rotation. Neighbouring cogs reverse each other; large cogs change speed.\n@recipe:create:cogwheel",
+    Q("a.pick", "item:minecraft:iron_pickaxe", "Pressed for Time", "Your stone pickaxe has done its job. Set a Basin two blocks below the Mechanical Press, throw in four Iron Sheets, and out comes an &6Iron Pickaxe Head&r.\n"
+      "Put it on a &6Handle&r, which is a stick bound with string, leather or wool. Now you can mine gold, redstone, zinc, wolfram and diamond.\n@card:convergence:compacting/iron_pickaxe_head\n@recipe:create:basin", ["a.sheet", "a.press"], 8, -4,
+      size=1.25, sh="hexagon", sub="Your first iron pickaxe", xp=60, nxt="a.zinc a.wolfram"),
+    Q("a.wrench", "item:create:wrench", None, "Right-click a machine to turn it. Sneak and right-click to pick it up at once, with nothing lost. It needs gold sheets, so build a press first.\n"
+      "@recipe:create:wrench", "a.cog", -2, -1.5),
+    Q("a.goggles", "item:create:goggles", "Engineer's Goggles", "Wear these and look at a machine. You see how fast it turns, how much stress it uses and what is inside. If something stands still, they tell you why.\n"
+      "@recipe:create:goggles", "a.alloy", -2, 1.5),
+    Q("a.cog", "item:create:cogwheel", None, "Everything in Create runs on rotation. A Shaft carries it in a straight line. Cogwheels carry it sideways: put two next to each other and the second turns the other way. A large cog against a small one doubles the speed of the small one.\n"
+      "@recipe:create:cogwheel",
       "a.alloy", 2, 0),
-    Q("a.wheel", "item:create:water_wheel", None, "Free, steady stress. Put it beside flowing water. Later: windmills, steam engines and electric motors.", ["a.cog", "a.casing"], 4, 0, sub="First power", xp=40),
-    Q("a.windmill", "item:create:windmill_bearing", None, "Sails on a bearing: stress that depends on the number of sails. Needs open sky.", "a.wheel", 4, -2, opt=True),
-    Q("a.crank", "item:create:hand_crank", None, "Instant manual rotation while you hold use. A good emergency starter.", "a.cog", 2, -2.5, opt=True),
-    Q("a.press", "item:create:mechanical_press", None, "Presses ingots into &6sheets&r: required for almost every recipe ahead.", "a.wheel", 6, -2),
-    Q("a.sheet", "item:create:iron_sheet", None, "Backpacks now take iron sheets, so your first backpack runs through a press.", "a.press", 8, -2),
-    Q("a.mill", "item:create:millstone", None, "Grinds ores, flowers and grain.", "a.wheel", 6, 2),
-    Q("a.crush", "item:create:crushing_wheel", "Crushing Wheels", "Ore doubling: crushed ores wash into nuggets for roughly &a1.75x&r yield. &bWolfram&r ore crushes too.\n"
-      "@card:convergence:crushing/raw_wolfram", "a.mill", 8, 2, size=1.25, xp=60),
-    Q("a.fan", "item:create:encased_fan", None, "Bulk processing. Through water: washing. Through fire or lava: smelting. Through soul fire: haunting.", "a.wheel", 6, 0),
-    Q("a.drill", "item:create:mechanical_drill", None, "Mines blocks automatically in front of it. Feed it with belts or chutes.", "a.wheel", 4, 2.5),
-    Q("a.saw", "item:create:mechanical_saw", None, "Cuts logs into planks, stone into cut variants, and fells trees.", "a.drill", 2, 2.5, opt=True),
-    Q("a.depot", "item:create:depot", None, "A table for machines to work on. The mechanical press and deployer both love depots.", "a.fan", 8, 0),
-    Q("a.belt", "item:create:belt_connector", "Mechanical Belt", "Moves items and entities. Needs two shafts and some leather or dried kelp.", "a.depot", 10, -1),
-    Q("a.chute", "item:create:chute", None, "Vertical item transport; fits under a drill or fan.", "a.depot", 10, 1),
-    Q("a.casing", "item:create:andesite_casing", None, "Stripped log + andesite alloy. Dress up shafts and make Brass tier machines later.", "a.alloy", 0, 2.5, opt=True),
-    Q("a.zinc", "item:create:zinc_ingot", None, "Zinc ore: pair it with copper for brass. Crush it for extra nuggets.", "a.crush", 10, 3.5, sh="hexagon"),
-    Q("a.wolfram", "item:subterrous:wolfram_ingot", "Wolfram", "Mine &bWolfram Ore&r underground (Subterrous). Its &bnuggets&r are the pins inside every &6Precision Mechanism&r.\n"
-      "---\nCrush &braw wolfram&r for 12 to 18 nuggets instead of smelting it. The Underground guide covers the cave layers.",
-      ["a.crush", "a.chute"], 12, 1, size=1.5, sh="hexagon", sub="Gate to the Brass Age", xp=90),
+    Q("a.wheel", "item:create:water_wheel", None, "Place the wheel so that flowing water runs over or under it, then lead its rotation to your machines with shafts.\n"
+      "A power source gives &6stress&r and machines use it up. When everything stops at once, you have too many machines: add another wheel.\n"
+      "@recipe:create:water_wheel", ["a.cog", "a.casing"], 4, 0, sub="First power", xp=40),
+    Q("a.windmill", "item:create:windmill_bearing", None, "Put the bearing on top of a tower and build sails or wool around it, held together with Super Glue. Right-click it to start. More sails, more power.", "a.wheel", 4, -2, opt=True),
+    Q("a.crank", "item:create:hand_crank", None, "Place it on a shaft and hold right-click. You are the engine now! Good for a quick test before you have a water wheel.", "a.cog", 2, -2.5, opt=True),
+    Q("a.press", "item:create:mechanical_press", None, "Set it two blocks above the ground, with one free block below. Give it rotation and drop iron under it: out comes a sheet. Sheets are in nearly every recipe from here on.\n"
+      "@recipe:create:mechanical_press", "a.wheel", 6, -2),
+    Q("a.sheet", "item:create:iron_sheet", None, "Press an iron ingot, and make a stack while you are at it. Six leather, two sheets and a string make your first Backpack.\n"
+      "@recipe:backpacked:backpack", "a.press", 8, -2),
+    Q("a.mill", "item:create:millstone", None, "Drop things in from the top and give it rotation. It grinds ore, flowers and grain, and gives more than your hands would. Take the result out by hand or with a chute.\n"
+      "@recipe:create:millstone", "a.wheel", 6, 2),
+    Q("a.fan", "item:create:encased_fan", None, "A fan blows, and what stands in the wind decides what happens. Water in front of it washes items. Fire smokes them. Lava smelts them, a whole stack at once. Soul fire haunts them.\n"
+      "Throw the items on the ground in front of it, or let them pass on a belt.\n"
+      "@recipe:create:encased_fan", "a.wheel", 6, 0),
+    Q("a.drill", "item:create:mechanical_drill", None, "Give it rotation and it breaks the block in front of it, again and again. Point it at a cobblestone generator and you never have to mine stone again.\n"
+      "@recipe:create:mechanical_drill", "a.wheel", 4, 2.5),
+    Q("a.saw", "item:create:mechanical_saw", None, "Facing up, it cuts what you drop on it: a log gives more planks than your hands do. Facing sideways, it fells trees.\n"
+      "@recipe:create:mechanical_saw", "a.drill", 2, 2.5, opt=True),
+    Q("a.depot", "item:create:depot", None, "A small table that holds one stack. Put it under a press and right-click with the item, so nothing rolls away.", "a.fan", 8, 0),
+    Q("a.belt", "item:create:belt_connector", "Mechanical Belt", "Craft it from dried kelp. Then right-click one shaft and another in the same line, up to twenty blocks apart. Turn one of them and the belt carries items, animals and you.", "a.depot", 10, -1),
+    Q("a.chute", "item:create:chute", None, "Items fall straight down through it. Put one under a drill or a Millstone, with a chest below, and the work goes on without you.", "a.depot", 10, 1),
+    Q("a.casing", "item:create:andesite_casing", None, "Strip a log by right-clicking it with an axe. Then right-click the stripped log with Andesite Alloy in your hand. Casings are the body of nearly every machine, so make a few at once.", "a.alloy", 0, 2.5),
+    Q("a.zinc", "item:create:zinc_ingot", None, "Zinc is the pale green ore below ground. Collect a good pile: together with copper it makes &6brass&r, and the whole next tier is built from that.", ["a.pick", "a.mill"], 8, 2, sh="hexagon"),
+    Q("a.wolfram", "item:subterrous:wolfram_ingot", "Wolfram", "Look for Wolfram Ore deep underground and bring an iron pickaxe. Melt it into ingots. Its nuggets are the pins in every &6Precision Mechanism&r, so nothing in the next tier works without it.\n"
+      "---\n"
+      "Later, &6Crushing Wheels&r turn one raw wolfram into 12 to 18 nuggets, so keep some raw if you can wait. The Underground guide shows where to look.",
+      ["a.zinc", "a.chute"], 12, 1, size=1.5, sh="hexagon", sub="Gate to the Brass Age", xp=90),
 ], xp=25, accent=art.ANDES, icons=["create:andesite_alloy", "create:water_wheel"])
 
 # ================================================================== II BRASS
@@ -97,56 +153,84 @@ art.strip("st_firebox", "Heat before the Nether", [
     ("create:encased_fan", "Fan"), ("firebox:firebox", "Firebox"), ("create:basin", "Basin"),
     ("create:mechanical_mixer", "Mixer"), ("create:spout", "Spout")])
 chapter("brass", "&6II · Brass Age", "create:precision_mechanism", "main", "Heat, brass and automation", [
-    Q("b.basin", "item:create:basin", None, "Mixers and presses work on a basin. Hoppers and pipes can fill and drain it.", "a.press", -12, 0),
+    Q("b.basin", "item:create:basin", None, "A bowl for recipes with more than one ingredient. Place it, and set a press or a mixer two blocks above it. Throw the ingredients in.\n"
+      "@recipe:create:basin", "a.press", -12, 0),
     Q("b.firebox", "item:firebox:firebox", None, "Heat without a blaze. Load it with coal, charcoal or coal coke and aim an &6Encased Fan&r at its side, at 64 RPM or more. "
       "After half a minute of steady air it is hot enough to melt &6copper, zinc, iron, gold, silver and bronze&r in the Basin above.\n@img:st_firebox\n@recipe:firebox:firebox\n"
       "---\nFuel burns only while air blows, and the heat drops fast when it stops. The fan can stand up to four blocks away. Goggles show the heat, the fuel and whether air reaches it.\n"
       "It is too cool for brass, steel and everything else marked &6Heated&r.",
       ["b.basin", "a.fan"], -10, 1, size=1.5, sh="gear", sub="Your first real heat", xp=80),
-    Q("b.mixer", "item:create:mechanical_mixer", None, "Mixer + basin + heat = molten metal, and later alloys.", "b.basin", -10, -2),
-    Q("b.tank", "item:create:fluid_tank", None, "Holds your molten metal. Also the heart of Iron's &dAlchemist Cauldron&r.", "b.basin", -12, 3),
-    Q("b.pump", "item:create:mechanical_pump", None, "Moves fluid through pipes. Pair with tanks, spouts and drains.", "b.tank", -10, 3.5),
-    Q("b.spout", "item:create:spout", None, "Fills items with fluids from above: head patterns, bottles, buckets, bread with honey.", "b.pump", -8, 3.5),
+    Q("b.mixer", "item:create:mechanical_mixer", None, "Place it two blocks above a Basin and turn it with a cogwheel from the side. With heat under the Basin it melts metal and makes alloys.\n"
+      "@recipe:create:mechanical_mixer", "b.basin", -10, -2),
+    Q("b.tank", "item:create:fluid_tank", None, "Place a few next to and on top of each other and they become one big tank. Molten metal goes in here.\n"
+      "@recipe:create:fluid_tank", "b.basin", -12, 3),
+    Q("b.pump", "item:create:mechanical_pump", None, "Put it between two pieces of pipe and give it rotation. The arrow on it shows which way the liquid flows. Use the wrench to turn it around.", "b.tank", -10, 3.5),
+    Q("b.spout", "item:create:spout", None, "Lead a pipe into it and put a Depot two blocks below. It fills whatever lies there: a pattern with molten metal, a bucket, even bread with honey.\n"
+      "@recipe:create:spout", "b.pump", -8, 3.5),
     Q("b.drain", "item:create:item_drain", None, "Empties fluid out of items into a pipe or tank.", "b.spout", -6, 4, opt=True),
-    Q("b.tool", "item:minecraft:iron_pickaxe", "Cast an Iron Pickaxe", "Melt three iron ingots over the Firebox, pump the metal to a Spout and fill a &6Pickaxe Head Pattern&r. Head plus Handle makes the pickaxe. "
-      "Swords, axes and the rest work the same way, in copper, gold, silver and bronze too.\n@img:st_cast\n---\n&6Cast and Forge&r covers the patterns.",
+    Q("b.tool", "item:minecraft:iron_sword", "Cast an Iron Sword", "Now make a weapon worth carrying. Press clay into Blank Patterns and cut one into a &6Sword Head Pattern&r at a Stonecutter.\n"
+      "Melt iron over the Firebox, pump it into a Spout and fill the pattern below it. Head plus Handle makes the sword. Axes and the rest work the same way, and copper, gold, silver and bronze do too.\n"
+      "@img:st_cast\n"
+      "---\n"
+      "&6Cast and Forge&r shows every pattern.",
       ["b.firebox", "b.mixer", "b.spout"], -7.5, 0, size=1.25, sh="hexagon", xp=100),
-    Q("b.diamond", "item:minecraft:diamond_pickaxe", "Set in Diamond", "Diamond does not melt. Put a cast &6Iron Pickaxe Head&r and three diamonds in a Basin and let the &6Mechanical Press&r set them, then add a Handle.\n"
+    Q("b.diamond", "item:minecraft:diamond_pickaxe", "Set in Diamond", "Diamond does not melt. Throw an &6Iron Pickaxe Head&r and three diamonds into a Basin and let the &6Mechanical Press&r set them. Add a Handle, and you can mine obsidian.\n"
       "@card:convergence:compacting/diamond_pickaxe_head", "b.tool", -5.5, 2, sh="hexagon", sub="For the obsidian", xp=60),
     Q("b.portal", "dim:minecraft:the_nether", "Into the Nether", "Ten obsidian and a &6Flint and Steel&r make a portal. No diamonds yet? Pour water over lava in the shape of the frame.\n"
-      "---\nCast a sword before you go, and bring a shield. Find a &cfortress&r: that is where the blazes are.", "b.tool", -5, 0,
+      "---\nTake the sword you just cast and a shield. Find a &cfortress&r: that is where the blazes are.", "b.tool", -5, 0,
       size=1.25, icon="minecraft:flint_and_steel", xp=60),
-    Q("b.empty", "item:create:empty_blaze_burner", None, "Iron sheets around netherrack. Make a few, and right-click a &6Blaze&r with one to catch it.\n@recipe:create:empty_blaze_burner",
+    Q("b.empty", "item:create:empty_blaze_burner", None, "Six Iron Sheets around netherrack. Make a few, go to a fortress and right-click a &6Blaze&r with one to catch it.\n"
+      "@recipe:create:empty_blaze_burner",
       "b.portal", -2.5, 0),
-    Q("b.burner", "item:create:blaze_burner", None, "A blaze caught in an Empty Blaze Burner. It is hotter than a Firebox and needs no fan. Heated mixing makes brass and melts steel; superheated needs a Blaze Cake.",
+    Q("b.burner", "item:create:blaze_burner", None, "Put the caught Blaze under your Basin and feed it coal or wood with right-click. It is hotter than a Firebox and needs no fan. Recipes marked &6Heated&r work now: brass, steel and many more.",
       ["a.wolfram", "b.empty"], 0, 0, size=1.25, xp=60),
-    Q("b.cake", "item:create:blaze_cake", None, "Feed the burner a Blaze Cake to superheat it for the hottest recipes (and later, the Creative Blaze Cake).", "b.burner", 0, 2, opt=True),
-    Q("b.brass", "item:create:brass_ingot", None, "Copper and zinc in a heated mixer. Mix in bulk and press into sheets.\n@img:st_brass", "b.burner", 4, -1.5, size=1.25, xp=60),
-    Q("b.sheet", "item:create:brass_sheet", None, "Pressed brass: the plate of the next tiers.", "b.brass", 4, -3.5),
-    Q("b.casing", "item:create:brass_casing", None, "The frame of every advanced machine, of Iron's &dScroll Forge&r and of Ars Nouveau's Imbuement Chamber.", "b.brass", 6, -1.5),
-    Q("b.deployer", "item:create:deployer", None, "A robot hand: places and uses items. Required for sequenced assembly.", "b.brass", 4, 1.5, xp=60),
-    Q("b.precision", "item:create:precision_mechanism", None, "Sequenced assembly on a gold sheet: cogwheel, large cogwheel, &bwolfram nugget&r, five loops.\n"
-      "@card:create:sequenced_assembly/precision_mechanism\n---\nThis single part unlocks mechanical crafting, Iron's &dArcane Anvil&r, Ars Nouveau's Enchanting Apparatus and most boss eyes.\n"
-      "Failed rolls give back useful scraps, so a loop is never wasted.", ["b.deployer", "b.casing"], 7.5, 0, size=1.75, sh="gear", sub="Now with tungsten", xp=200),
-    Q("b.crafter", "item:create:mechanical_crafter", None, "Chains of crafters make grids up to 9x9. Every &cCataclysm eye&r and the &6Creative Blaze Cake&r are crafted here.\n"
-      "@recipe:create:mechanical_crafter", "b.precision", 10, -1.5, size=1.25, sub="Big recipes", xp=100),
-    Q("b.arm", "item:create:mechanical_arm", None, "A programmable robotic arm: moves items between machines. The heart of compact factories.", "b.precision", 10, 1.5, xp=100),
-    Q("b.vault", "item:create:item_vault", None, "Bulk storage; the Creative Crate and Brass Terminal need them.", "b.casing", 8, -3.5),
-    Q("b.funnel", "item:create:brass_funnel", None, "Filtered insertion and extraction on any inventory. Brass funnels let you set item filters.", "b.casing", 8, -1.5, opt=True),
-    Q("b.sturdy", "item:create:sturdy_sheet", None, "Refined obsidian. Needed for Create's late kit (trains, sturdy blocks).", "b.precision", 12, 0, opt=True),
+    Q("b.cake", "item:create:blaze_cake", None, "Feed the burner one of these and its flame turns blue. That is what &6Superheated&r recipes ask for.", "b.burner", 0, 2, opt=True),
+    Q("b.brass", "item:create:brass_ingot", None, "One copper and one zinc in a Basin, with a mixer above and a burning Blaze below. You get two ingots. Make a lot: the rest of this tier asks for little else.\n"
+      "@img:st_brass", "b.burner", 4, -1.5, size=1.25, xp=60),
+    Q("b.sheet", "item:create:brass_sheet", None, "Press a brass ingot, just like iron.", "b.brass", 4, -3.5),
+    Q("b.casing", "item:create:brass_casing", None, "Right-click a stripped log with a brass ingot. It is the frame of every advanced machine, and of a few magical ones.", "b.brass", 6, -1.5),
+    Q("b.deployer", "item:create:deployer", None, "A robot hand. Give it an item and it does what you would do with it: place, use or hit. Set it above a Depot or a belt, two blocks up. Recipes with several steps need it.\n"
+      "@recipe:create:deployer", "b.brass", 4, 1.5, xp=60),
+    Q("b.precision", "item:create:precision_mechanism", None, "Start with a gold sheet on a belt or Depot. Deployers add a cogwheel, then a large cogwheel, then a &bwolfram nugget&r. Repeat that five times.\n"
+      "@card:create:sequenced_assembly/precision_mechanism\n"
+      "---\n"
+      "It does not always work out, but a failed one gives back useful parts.\n"
+      "This one part opens the way to robot arms, Iron's &dArcane Anvil&r, Ars Nouveau's Enchanting Apparatus and most boss eyes.", ["b.deployer", "b.casing"], 7.5, 0, size=1.75, sh="gear", sub="Now with tungsten", xp=200),
+    Q("b.crafter", "item:create:mechanical_crafter", None, "Place several side by side, one for each square of the recipe. Use the wrench to point their arrows at each other until they all lead to one corner. Put the ingredients in and give them rotation.\n"
+      "They craft shapes up to 9x9: Crushing Wheels first, and one day the &6Creative Blaze Cake&r.\n"
+      "@recipe:create:mechanical_crafter", "b.casing", 6, -5.5, size=1.25, sub="Big recipes", xp=100),
+    Q("a.crush", "item:create:crushing_wheel*2", "Crushing Wheels", "You need a pair, and one round in 21 Mechanical Crafters, set up in the shape below, makes both. Place the wheels with one block between them, turning towards each other, and drop ore in from the top.\n"
+      "Crushed ore goes through a washing fan and gives about &a1.75x&r the metal.\n"
+      "@card:create:mechanical_crafting/crushing_wheel\n"
+      "---\n"
+      "@card:convergence:crushing/raw_wolfram\n"
+      "They hurt. Do not stand between them.", ["b.crafter", "a.mill"], 9, -5.5, size=1.25, xp=60),
+    Q("b.arm", "item:create:mechanical_arm", None, "Hold the arm and right-click the blocks it should take from, then the ones it should give to. Then place it. One arm can serve a whole room of machines.\n"
+      "@recipe:create:mechanical_arm", "b.precision", 10, 1.5, xp=100),
+    Q("b.vault", "item:create:item_vault", None, "A chest for factories. Place them in a row or a square and they join into one. The Brass Terminal can read them all.\n"
+      "@recipe:create:item_vault", "b.casing", 8, -3.5),
+    Q("b.funnel", "item:create:brass_funnel", None, "Stick it on a chest or a machine to push items in or pull them out. Right-click it with an item to let only that one through.", "b.casing", 8, -1.5, opt=True),
+    Q("b.sturdy", "item:create:sturdy_sheet", None, "Powdered obsidian, a spoonful of lava and two hits of the press. Trains run on it.\n"
+      "@card:create:sequenced_assembly/sturdy_sheet", "b.precision", 12, 0, opt=True),
 ], xp=40, accent=art.BRASS, icons=["create:brass_ingot", "create:precision_mechanism"])
 
 # ================================================================== III ELECTRIC
 chapter("electric", "&bIII · Electric Age", "createaddition:electric_motor", "main", "Create Crafts & Additions", [
-    Q("e.rolling", "item:createaddition:rolling_mill", None, "Rolls ingots into rods and wire. Roll &bwolfram ingots&r into 2 &bwolfram rods&r.", "b.precision", 0, 0, size=1.25, xp=70),
-    Q("e.wire", "item:createaddition:copper_wire", None, "Copper rolled into wire.", "e.rolling", 2, -1.5),
-    Q("e.spool", "item:createaddition:copper_spool", None, "Wire on a spool: the windings of every motor.", "e.wire", 4, -1.5, xp=40),
-    Q("e.cap", "item:createaddition:capacitor", None, "Stores a little energy. Also a part of the &cMech Eye&r (The Harbinger).", "e.rolling", 2, 1.5),
+    Q("e.rolling", "item:createaddition:rolling_mill", None, "Give it rotation and drop an ingot in: out come rods. Sheets become wire. Roll some &bwolfram ingots&r now, you will need the rods soon.\n"
+      "@recipe:createaddition:rolling_mill", "b.precision", 0, 0, size=1.25, xp=70),
+    Q("e.wire", "item:createaddition:copper_wire", None, "Send a copper sheet through the Rolling Mill.", "e.rolling", 2, -1.5),
+    Q("e.spool", "item:createaddition:copper_spool", None, "Wind four copper wires around an empty spool. Every motor and generator has some of these inside.\n"
+      "@recipe:createaddition:copper_spool", "e.wire", 4, -1.5, xp=40),
+    Q("e.cap", "item:createaddition:capacitor", None, "Holds a small charge. You need one in every motor, and in the &cMech Eye&r that leads to The Harbinger.\n"
+      "@recipe:createaddition:capacitor", "e.rolling", 2, 1.5),
     Q("e.rod", "item:subterrous:wolfram_rod", None, "Motors and alternators wind copper around a &bwolfram rod&r instead of iron.", "e.rolling", 2, -3.5, sub="Tungsten cores"),
-    Q("e.alt", "item:createaddition:alternator", None, "Turns stress into FE.\n@card:createaddition:mechanical_crafting/alternator", "e.spool", 6, -2.5, size=1.25, sub="Rotation to energy", xp=100),
-    Q("e.motor", "item:createaddition:electric_motor", None, "Turns FE into adjustable rotation.\n@card:createaddition:mechanical_crafting/electric_motor", ["e.spool", "e.rod", "e.cap"], 6, -0.5, size=1.25, sub="Energy to rotation", xp=100),
-    Q("e.connector", "item:createaddition:connector", None, "Wires link energy blocks. Right-click two connectors with each other.", "e.alt", 8, -2.5),
-    Q("e.accum", "item:createaddition:modular_accumulator", None, "A big buffer for FE. Place several together to form one larger block.", ["e.connector", "e.electrumwire"], 10, -2.5),
+    Q("e.alt", "item:createaddition:alternator", None, "Lead rotation into it and electricity comes out, measured in FE. Hook it to a big water wheel or a steam engine.\n"
+      "@card:createaddition:mechanical_crafting/alternator", "e.spool", 6, -2.5, size=1.25, sub="Rotation to energy", xp=100),
+    Q("e.motor", "item:createaddition:electric_motor", None, "The other way around: feed it FE and it turns, at the speed you set on its side. Put one next to a machine that is far from any wheel.\n"
+      "@card:createaddition:mechanical_crafting/electric_motor", ["e.spool", "e.rod", "e.cap"], 6, -0.5, size=1.25, sub="Energy to rotation", xp=100),
+    Q("e.connector", "item:createaddition:connector", None, "Place one on the generator and one on the machine. Right-click the first with a spool of wire, then the second. Now they share power.\n"
+      "@recipe:createaddition:connector", "e.alt", 8, -2.5),
+    Q("e.accum", "item:createaddition:modular_accumulator", None, "A battery. Place several together and they become one large block. Fill it at night, use it by day.", ["e.connector", "e.electrumwire"], 10, -2.5),
     Q("e.pei", "item:createaddition:portable_energy_interface", None, "Charges contraptions and vehicles on the move.", "e.accum", 12, -2.5, opt=True),
     Q("e.electrum", "item:createaddition:electrum_ingot", None, "Mix gold and silver, or gold and &dCrushed Mithril&r, in a heated basin. Silver ore is deep underground.\n@card:convergence:mixing/electrum_from_mithril",
       ["e.cap", "m.mithril"], 4, 2, size=1.25, sh="hexagon", sub="Gold meets mithril", xp=70),

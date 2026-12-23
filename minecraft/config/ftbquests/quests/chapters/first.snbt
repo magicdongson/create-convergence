@@ -1,0 +1,402 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "first"
+	group: "75A280F0B5214E12"
+	icon: {
+		id: "minecraft:oak_sapling"
+	}
+	id: "611887E79A4D12EA"
+	images: [
+		{
+			height: 1.805d
+			image: "convergence:textures/quests/bn_first.png"
+			rotation: 0.0d
+			width: 9.625d
+			x: 7.0d
+			y: -4.327d
+		}
+	]
+	order_index: 2
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "minecraft:oak_log"
+			}
+			id: "17BF007DB7CF17B3"
+			rewards: [
+				{
+					id: "60065FA940DFCF6A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "2EA01F3B59BC9AD4"
+					item: {
+						count: 4
+						id: "minecraft:stick"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["17BF007DB7CF17B3"]
+			id: "506BDA200233DBDF"
+			rewards: [
+				{
+					id: "5195F08BC7A5B800"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3AD038B1CB4C92E9"
+					item: {
+						count: 1
+						id: "minecraft:crafting_table"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["506BDA200233DBDF"]
+			id: "3491998DA516E4AA"
+			rewards: [
+				{
+					id: "6C30443A5C512C74"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "5C6BCC5E84B9DBE3"
+					item: {
+						count: 1
+						id: "minecraft:wooden_pickaxe"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3491998DA516E4AA"]
+			id: "4DFBC29D3C53951F"
+			rewards: [
+				{
+					id: "57E2C8B384AA914E"
+					type: "xp"
+					xp: 20
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "30F55F1406E8365A"
+					item: {
+						count: 1
+						id: "minecraft:stone_pickaxe"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4DFBC29D3C53951F"]
+			id: "06F535415ABB6051"
+			rewards: [
+				{
+					id: "3D5EFAB4B976243C"
+					type: "xp"
+					xp: 15
+				}
+			]
+			tasks: [
+				{
+					id: "5A095D369C5A43B6"
+					item: {
+						count: 1
+						id: "minecraft:stone_sword"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["4DFBC29D3C53951F"]
+			id: "341217BE515D4098"
+			rewards: [
+				{
+					id: "4EBD94C9FD115E9E"
+					type: "xp"
+					xp: 15
+				}
+			]
+			tasks: [
+				{
+					id: "419C28D6ACF29088"
+					item: {
+						count: 1
+						id: "minecraft:furnace"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["341217BE515D4098"]
+			id: "6B132320F21F972F"
+			rewards: [
+				{
+					id: "070336BC7CAA341E"
+					type: "xp"
+					xp: 15
+				}
+			]
+			tasks: [
+				{
+					id: "6E20885ACB646834"
+					item: {
+						count: 8
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["6B132320F21F972F"]
+			id: "37E92E98B4AA5B29"
+			rewards: [
+				{
+					id: "29042DE3D2ED3491"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					id: "3E889E69A33BAC34"
+					item: {
+						count: 1
+						id: "minecraft:campfire"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["341217BE515D4098"]
+			id: "5E3A004D0BD984FF"
+			rewards: [
+				{
+					id: "77A60783011BB457"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "3E2B058B9373D797"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:purified_water_bottle"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["506BDA200233DBDF"]
+			icon: {
+				id: "minecraft:red_bed"
+			}
+			id: "30A44D102D41633D"
+			rewards: [
+				{
+					id: "5B02A319F7B9C017"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					advancement: "minecraft:adventure/sleep_in_bed"
+					criterion: ""
+					id: "71CD3A2F2E90DA32"
+					type: "advancement"
+				}
+			]
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["341217BE515D4098"]
+			id: "3E22A438717FD663"
+			rewards: [
+				{
+					id: "168C82622B956C32"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "159464BC9E2DC845"
+					item: {
+						count: 3
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3E22A438717FD663"]
+			id: "1D5F42067393BEBB"
+			rewards: [
+				{
+					id: "171C604CBFB8BC96"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "3D25CEA5FF0CEEF6"
+					item: {
+						count: 1
+						id: "minecraft:shield"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["3E22A438717FD663", "5E3A004D0BD984FF"]
+			id: "119F382799E4BB4A"
+			rewards: [
+				{
+					id: "0A1C9951B1D0733F"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "6B3B61D476501D32"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:canteen"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3E22A438717FD663"]
+			id: "51DE0186380C2ACD"
+			rewards: [
+				{
+					id: "2C1B58C41FC29C1B"
+					type: "xp"
+					xp: 25
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "6635BC0CF9B13652"
+					item: {
+						count: 8
+						id: "minecraft:andesite"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["30A44D102D41633D"]
+			icon: {
+				id: "yagm:grave_tier_2"
+			}
+			id: "5EF0730321166AF7"
+			rewards: [
+				{
+					id: "39EA7ADF74C321B6"
+					type: "xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					id: "3C7795FAB6E2F602"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["51DE0186380C2ACD"]
+			icon: {
+				id: "minecraft:filled_map"
+			}
+			id: "0FFF65CEDA514B93"
+			rewards: [
+				{
+					id: "68A736F3803EA32E"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "798F254E16FA5AD7"
+					type: "checkmark"
+				}
+			]
+			x: 14.0d
+			y: 0.0d
+		}
+	]
+}

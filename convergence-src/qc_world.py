@@ -127,7 +127,7 @@ chapter("spoils", "&cCataclysm Spoils", "cataclysm:ignitium_ingot", "world", "Wh
 # ================================================================== UNDERGROUND
 chapter("under", "&bThe Underground", "subterrous:wolfram_ingot", "world", "Subterrous: caves, wolfram, citrine", [
     Q("u.raw", "item:subterrous:raw_wolfram", None, "Crushing Wheels turn 1 raw wolfram into &a12 to 18 nuggets&r (about 1.67 ingots). Ores crush into extra raw wolfram.\n@card:convergence:crushing/raw_wolfram",
-      "a.crush", 0, 0, size=1.25, sh="hexagon", xp=30),
+      "a.wolfram", 0, 0, size=1.25, sh="hexagon", xp=30),
     Q("u.nugget", "item:subterrous:wolfram_nugget", None, "Precision Mechanism pins.", "u.raw", 2, -1.5),
     Q("u.tools", "item:subterrous:wolfram_pickaxe", "Wolfram Tools", "As strong as netherite. Made in a Mechanical Crafter, with a Precision Mechanism in each.", ["u.raw", "b.precision"], 2, 1.5),
     Q("u.rod", "item:subterrous:wolfram_rod", None, "Rolled in the Rolling Mill: Alternator and Motor cores.\n@card:convergence:rolling/wolfram_rod", "u.nugget", 4, -1.5),

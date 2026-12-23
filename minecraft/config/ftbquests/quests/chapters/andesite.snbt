@@ -13,11 +13,11 @@
 			image: "convergence:textures/quests/bn_andesite.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: 3.5d
-			y: -4.827d
+			x: 4.0d
+			y: -5.577d
 		}
 	]
-	order_index: 2
+	order_index: 3
 	progression_mode: "flexible"
 	quest_links: [ ]
 	quests: [
@@ -42,32 +42,33 @@
 					type: "item"
 				}
 			]
-			x: -1.0d
+			x: -3.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["53D86D3344753DA7", "3BFDC8170D73DA92"]
-			id: "0FBDFD3FFEFAB23E"
+			dependencies: ["4946A7A58B3D0CF2", "3EFC042F7D90033E"]
+			id: "5D9737E8BF3AF2C6"
 			rewards: [
 				{
-					id: "373787C174904377"
+					id: "2B88175197616044"
 					type: "xp"
-					xp: 40
+					xp: 60
 				}
 			]
 			shape: "hexagon"
+			size: 1.25d
 			tasks: [
 				{
-					id: "05A8C5965A355576"
+					id: "13AAF9943B19A5B3"
 					item: {
 						count: 1
-						id: "create_wt:tiny_iron_pickaxe"
+						id: "minecraft:iron_pickaxe"
 					}
 					type: "item"
 				}
 			]
-			x: -2.0d
-			y: 3.0d
+			x: 7.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["4F8A08223D96EF1E"]
@@ -89,8 +90,8 @@
 					type: "item"
 				}
 			]
-			x: -1.0d
-			y: -2.5d
+			x: 0.0d
+			y: -3.0d
 		}
 		{
 			dependencies: ["53D86D3344753DA7"]
@@ -113,7 +114,7 @@
 				}
 			]
 			x: -3.0d
-			y: 0.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["53D86D3344753DA7"]
@@ -135,8 +136,8 @@
 					type: "item"
 				}
 			]
-			x: 1.0d
-			y: 0.0d
+			x: 0.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["4F8A08223D96EF1E", "172F9B1FCC60B647"]
@@ -158,8 +159,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 0.0d
+			x: 1.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["157111DD62180DC8"]
@@ -184,7 +185,7 @@
 				}
 			]
 			x: 3.0d
-			y: -1.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["4F8A08223D96EF1E"]
@@ -208,8 +209,8 @@
 					type: "item"
 				}
 			]
-			x: 1.0d
-			y: -1.5d
+			x: 2.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["157111DD62180DC8"]
@@ -254,8 +255,8 @@
 					type: "item"
 				}
 			]
-			x: 7.0d
-			y: -2.5d
+			x: 5.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["157111DD62180DC8"]
@@ -278,31 +279,7 @@
 				}
 			]
 			x: 5.0d
-			y: 1.5d
-		}
-		{
-			dependencies: ["7C094ACA02699496"]
-			id: "724CA22E0FCD7929"
-			rewards: [
-				{
-					id: "534DF28DE019D1F7"
-					type: "xp"
-					xp: 60
-				}
-			]
-			size: 1.25d
-			tasks: [
-				{
-					id: "7D2613A609B6EBBF"
-					item: {
-						count: 1
-						id: "create:crushing_wheel"
-					}
-					type: "item"
-				}
-			]
-			x: 7.0d
-			y: 2.5d
+			y: 1.0d
 		}
 		{
 			dependencies: ["157111DD62180DC8"]
@@ -325,7 +302,7 @@
 				}
 			]
 			x: 6.0d
-			y: 0.0d
+			y: 2.5d
 		}
 		{
 			dependencies: ["157111DD62180DC8"]
@@ -347,7 +324,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 2.0d
 			y: 2.0d
 		}
 		{
@@ -372,7 +349,7 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
+			x: 2.0d
 			y: 3.5d
 		}
 		{
@@ -395,8 +372,8 @@
 					type: "item"
 				}
 			]
-			x: 8.0d
-			y: 0.0d
+			x: 9.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["6E8F3E07CE1FAA1B"]
@@ -418,8 +395,8 @@
 					type: "item"
 				}
 			]
-			x: 10.0d
-			y: -1.0d
+			x: 11.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["6E8F3E07CE1FAA1B"]
@@ -442,12 +419,11 @@
 				}
 			]
 			x: 10.0d
-			y: 1.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["53D86D3344753DA7"]
 			id: "172F9B1FCC60B647"
-			optional: true
 			rewards: [
 				{
 					id: "39501354A4BAB252"
@@ -455,7 +431,6 @@
 					xp: 25
 				}
 			]
-			shape: "diamond"
 			tasks: [
 				{
 					id: "48E91DBA86951172"
@@ -470,7 +445,7 @@
 			y: 2.0d
 		}
 		{
-			dependencies: ["724CA22E0FCD7929"]
+			dependencies: ["5D9737E8BF3AF2C6", "7C094ACA02699496"]
 			id: "49879773410EA0CA"
 			rewards: [
 				{
@@ -490,11 +465,11 @@
 					type: "item"
 				}
 			]
-			x: 8.0d
-			y: 4.5d
+			x: 7.0d
+			y: 1.0d
 		}
 		{
-			dependencies: ["724CA22E0FCD7929", "47D749B2A1DDF220"]
+			dependencies: ["49879773410EA0CA", "47D749B2A1DDF220"]
 			id: "22CAC358C7949E9E"
 			rewards: [
 				{
@@ -516,7 +491,7 @@
 				}
 			]
 			x: 10.0d
-			y: 3.0d
+			y: -3.0d
 		}
 	]
 }

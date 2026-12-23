@@ -82,11 +82,15 @@ def _texture(ref, textures):
         ref, n = textures.get(ref[1:]), n + 1
     if not isinstance(ref, str):
         return None
+    ref, _, part = ref.partition("@")  # "@x,y,w,h,turn" takes one piece of an entity texture
     ns, p = _split(ref)
     b = _read(f"assets/{ns}/textures/{p}.png")
     if b is None:
         return None
     im = Image.open(io.BytesIO(b)).convert("RGBA")
+    if part:
+        x, y, w, h, turn = map(int, part.split(","))
+        return im.crop((x, y, x + w, y + h)).rotate(turn, expand=True)
     if im.height > im.width and im.height % im.width == 0:
         im = im.crop((0, 0, im.width, im.width))
     return im
@@ -253,6 +257,25 @@ ALIAS_TEX = {"create:crushing_wheel": "create:block/crushing_wheel_plates", "ser
              "create:blaze_burner": "create:block/blaze_burner_flame", "create:empty_blaze_burner": "minecraft:block/soul_sand"}
 
 
+def _box(a, b, tex, **faces):
+    return {"from": a, "to": b, "faces": {k: {"texture": f"minecraft:entity/{tex}@{v}", "uv": [0, 0, 16, 16]} for k, v in faces.items()}}
+
+
+def _drawn_by_code(rid):
+    """Chests, beds and shields have no block model: the game draws them from an entity texture."""
+    if rid in ("minecraft:chest", "minecraft:trapped_chest"):
+        t = "chest/" + ("trapped" if "trapped" in rid else "normal")
+        return [_box([1, 0, 1], [15, 10, 15], t, south="42,33,14,10,180", east="28,33,14,10,180"),
+                _box([1, 10, 1], [15, 15, 15], t, up="28,0,14,14,0", south="42,14,14,5,180", east="28,14,14,5,180"),
+                _box([7, 7, 15], [9, 11, 16], t, up="1,0,2,1,0", south="1,1,2,4,0", east="0,1,1,4,0")]
+    if rid == "minecraft:shield":
+        return [_box([3, -1, 7], [13, 17, 9], "shield_base_nopattern", south="1,1,12,22,0", east="0,1,1,22,0", up="1,0,12,1,0")]
+    if m := re.fullmatch(r"minecraft:(\w+)_bed", rid):
+        t = "bed/" + m[1]
+        return [_box([3, 1, 0], [13, 6, 8], t, up="6,6,16,16,0", east="22,6,6,16,90"),
+                _box([3, 1, 8], [13, 6, 16], t, up="6,28,16,16,0", east="22,28,6,16,90", south="22,22,16,6,180")]
+
+
 def icon(rid):
     """32x32 RGBA icon for an item id (cached)."""
     if rid in _ICONS:
@@ -272,7 +295,9 @@ def icon(rid):
         if m and (m["flat"] or m["elements"]):
             break
         m = None
-    if m and m["flat"]:
+    if els := _drawn_by_code(rid):
+        res = _render(els, {})
+    elif m and m["flat"]:
         layers = [k for k in m["textures"] if re.fullmatch(r"layer\d+", k)]
         base = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
         ok = False
@@ -428,6 +453,8 @@ def header(im, title, sub=None):
 
 # ---------------------------------------------------------------- tags / recipes
 DEFAULT_TAGS = {
+    "convergence:dyed/bed": "minecraft:red_bed", "minecraft:wool": "minecraft:white_wool", "minecraft:logs": "minecraft:oak_log",
+    "minecraft:wooden_slabs": "minecraft:oak_slab", "minecraft:wooden_pressure_plates": "minecraft:oak_pressure_plate", "c:bookshelves": "minecraft:bookshelf", "c:tools/shear": "minecraft:shears", "c:storage_blocks/raw_iron": "minecraft:raw_iron_block",
     "c:ingots/gold": "minecraft:gold_ingot", "c:ingots/iron": "minecraft:iron_ingot", "c:plates/gold": "create:golden_sheet",
     "c:plates/iron": "create:iron_sheet", "c:plates/brass": "create:brass_sheet", "c:plates/copper": "create:copper_sheet",
     "c:water": "minecraft:water_bucket", "c:ingots/copper": "minecraft:copper_ingot", "c:ingots/brass": "create:brass_ingot",
@@ -460,6 +487,11 @@ def tag_item(tag):
         for v in _INV.get(k, []):
             if isinstance(v, str) and ":" in v and not v.startswith(("{", "#")):
                 return v
+    own = f"{BUILD}/data/{tag.replace(':', '/tags/item/', 1)}.json"
+    if os.path.exists(own):
+        ids = [v["id"] if isinstance(v, dict) else v for v in json.load(open(own, encoding="utf-8"))["values"]]
+        if ids:
+            return next((i for i in ids if i.startswith("minecraft:")), ids[0]).lstrip("#")
     UNRESOLVED["#" + tag] = "tag without item"
     return "minecraft:barrier"
 
@@ -508,7 +540,9 @@ MACHINE = {"create:crushing": ("create:crushing_wheel", "Crushing"), "create:mix
            "createaddition:rolling": ("createaddition:rolling_mill", "Rolling"), "create:pressing": ("create:mechanical_press", "Pressing"),
            "create:milling": ("create:millstone", "Milling"), "minecraft:smelting": ("minecraft:furnace", "Smelting"),
            "create:compacting": ("create:basin", "Compacting"), "create:splashing": ("create:encased_fan", "Washing"),
-           "create:haunting": ("create:encased_fan", "Haunting"), "create:cutting": ("create:mechanical_saw", "Sawing")}
+           "create:haunting": ("create:encased_fan", "Haunting"), "create:cutting": ("create:mechanical_saw", "Sawing"),
+           "minecraft:blasting": ("minecraft:blast_furnace", "Blasting"), "kaleidoscope_cookery:chopping_board": ("kaleidoscope_cookery:chopping_board", "Chopping"),
+           "kaleidoscope_cookery:bamboo_tray": ("kaleidoscope_cookery:bamboo_tray", "Tray")}
 
 
 def card_recipe(rid, name=None, title=None, sub=None, result_name=None, rjson=None):
@@ -519,7 +553,7 @@ def card_recipe(rid, name=None, title=None, sub=None, result_name=None, rjson=No
         return None
     t = r.get("type", "")
     res = r.get("result") or r.get("output") or (r.get("results") or [{}])[0]
-    ritem = ing(res) if isinstance(res, dict) else (res, 1)
+    ritem = ing(res) if isinstance(res, (dict, list)) else (res, 1)
     title = title or ritem[0].split(":")[1].replace("_", " ").title()
     if t in ("minecraft:crafting_shaped", "create:mechanical_crafting"):
         mach = ("minecraft:crafting_table", "Crafting table") if "shaped" in t else MACHINE[t]
@@ -551,7 +585,8 @@ def card_recipe(rid, name=None, title=None, sub=None, result_name=None, rjson=No
         merged = {}
         for i, c in ins:
             merged[i] = merged.get(i, 0) + c
-        outs = [ing(x) for x in r["results"]][:4]
+        outs = r.get("results") or r["result"]
+        outs = [ing(x) for x in (outs if isinstance(outs, list) else [outs])][:4]
         heat = r.get("heat_requirement")
         return flow(name, title, sub or MACHINE[t][1], list(merged.items()), MACHINE[t][0],
                     {"heated": "Heated", "superheated": "Superheated"}.get(heat, MACHINE[t][1]), outs, heat=heat)

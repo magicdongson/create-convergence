@@ -337,7 +337,7 @@
 			y: 12.5d
 		}
 	]
-	order_index: 41
+	order_index: 45
 	progression_mode: "flexible"
 	quest_links: [
 		{
@@ -1378,441 +1378,448 @@
 		}
 		{
 			hide_dependency_lines: true
-			id: "5E62916E7F870170"
+			id: "180399F11FD1D651"
+			linked_quest: "369B02104040EFD7"
+			x: 16.4d
+			y: 58.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "68FCFA6A51E62E3B"
 			linked_quest: "471106DA07E96435"
 			x: 7.4d
 			y: 60.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "40C8E2EA33056C94"
+			id: "6B20A7748FCA53B9"
 			linked_quest: "3457802BFB35725E"
 			x: 9.200000000000001d
 			y: 60.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "0849E4D902EF8F64"
+			id: "3F1DA71388075382"
 			linked_quest: "1AA3AFCD705170E5"
 			x: 11.0d
 			y: 60.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "02EE7862DBABAE86"
+			id: "29A5A155C10DE43B"
 			linked_quest: "129897151367A9CD"
 			x: 12.8d
 			y: 60.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "5A85AD01D968C3A5"
+			id: "16F46D3FD246681F"
 			linked_quest: "351D1A2029983DE3"
 			x: 14.600000000000001d
 			y: 60.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "4D7341E21C1DD74B"
+			id: "7CAE7B470C73C05A"
 			linked_quest: "00344EA054EB0B15"
 			x: 7.4d
 			y: 63.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "3CBC3416F6B52318"
+			id: "322791513DD3F1B0"
 			linked_quest: "332DD8E97C8D5F74"
 			x: 9.200000000000001d
 			y: 63.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "041A36ECE89CAC9C"
+			id: "7A92D6EECE1DF648"
 			linked_quest: "2E7F766B7E749071"
 			x: 11.0d
 			y: 63.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "1E500B1F828A2789"
+			id: "5BADE19B1893A4D3"
 			linked_quest: "2211B994CD731CF3"
 			x: 12.8d
 			y: 63.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "5D23F5F4152B3B99"
+			id: "060C09ED7BBCAB7C"
 			linked_quest: "2F73BD20B90BF920"
 			x: 14.600000000000001d
 			y: 63.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "1D8EA25C00342BC0"
+			id: "6AA21A90F945FB8A"
 			linked_quest: "138F61743D2BBEB0"
 			x: 16.4d
 			y: 63.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "2C4FB1F21F9AA987"
+			id: "079DE452FAD58047"
 			linked_quest: "7F2D78FC593D45CB"
 			x: 7.4d
 			y: 65.25d
 		}
 		{
 			hide_dependency_lines: true
-			id: "66A8028049FE9708"
+			id: "1E5F3D75D662DAA3"
 			linked_quest: "173F2E704A149705"
 			x: 9.200000000000001d
 			y: 65.25d
 		}
 		{
 			hide_dependency_lines: true
-			id: "46421259FCDAC8D4"
+			id: "7B3B4D52A9350E70"
 			linked_quest: "385095A12268D2B6"
 			x: 11.0d
 			y: 65.25d
 		}
 		{
 			hide_dependency_lines: true
-			id: "4C931EDB4CB2630F"
+			id: "059C5ED6D313E6EF"
 			linked_quest: "23C8CC244C7A4CF6"
 			x: 12.8d
 			y: 65.25d
 		}
 		{
 			hide_dependency_lines: true
-			id: "4AB2B05B036FE020"
+			id: "62B98F5B72C1A9A1"
 			linked_quest: "3EFA1784AF752EC2"
 			x: 14.600000000000001d
 			y: 65.25d
 		}
 		{
 			hide_dependency_lines: true
-			id: "4D91FC00264DFD0E"
+			id: "30A88C08A202F36F"
 			linked_quest: "06C9C611EE01737D"
 			x: 7.4d
 			y: 67.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "79F9C096D60B0F1E"
+			id: "6AA1A71C04D0C6BC"
 			linked_quest: "0444A22B00055904"
 			x: 9.200000000000001d
 			y: 67.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "338A44D17D341C6F"
+			id: "7001F7CA9E0392BD"
 			linked_quest: "2E4CDC196B65D181"
 			x: 11.0d
 			y: 67.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "6AA8DC5AD54BC00C"
+			id: "3013BEA460778249"
 			linked_quest: "057D872EB7A79DD5"
 			x: 7.4d
 			y: 69.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "2F2B472CB490A3BB"
+			id: "21A67BAC7B880A8A"
 			linked_quest: "0A94B21C5686417D"
 			x: 9.200000000000001d
 			y: 69.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "7520D3B5681F1089"
+			id: "5C4A976EB9B9EE2A"
 			linked_quest: "66C95A438A125183"
 			x: 11.0d
 			y: 69.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "17BF5A3248543A5A"
+			id: "4906BD470C1ABB33"
 			linked_quest: "404495C1566651DA"
 			x: 12.8d
 			y: 69.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "7BD4E2A07A1749F5"
+			id: "3C5AADCF18C47952"
 			linked_quest: "1D6E5D1315F09A3D"
 			x: 14.600000000000001d
 			y: 69.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "508FAFD0AD00DB89"
+			id: "00CE6FBFE8E75576"
 			linked_quest: "5D157819DA6685C3"
 			x: 7.4d
 			y: 72.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "12508AE4EACD1014"
+			id: "2A47967EEC36CB8D"
 			linked_quest: "29044AC05E12EB22"
 			x: 9.200000000000001d
 			y: 72.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "5DEF3EFDFE473EF2"
+			id: "05545028AD4F9D63"
 			linked_quest: "080D8BEB2D487DB5"
 			x: 11.0d
 			y: 72.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "73F97638CF2C7FF2"
+			id: "69B01EB8E30B34AC"
 			linked_quest: "32F494B6CEF8E315"
 			x: 12.8d
 			y: 72.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "78A99F7B44D6200E"
+			id: "58A932E0E5E8103D"
 			linked_quest: "291092638AC69009"
 			x: 14.600000000000001d
 			y: 72.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "5D02FE8E08B841DF"
+			id: "5C52E0598F95E154"
 			linked_quest: "3D2EAFA837BF180F"
 			x: 16.4d
 			y: 72.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "43E324FB76965BCD"
+			id: "1D73B5225B6C05AD"
 			linked_quest: "08B6E9A30736B175"
 			x: 7.4d
 			y: 74.25d
 		}
 		{
 			hide_dependency_lines: true
-			id: "6410971AEF8BFB90"
+			id: "1EC4D25EB6B54911"
 			linked_quest: "5BBE0BB8FCB3B21C"
 			x: 9.200000000000001d
 			y: 74.25d
 		}
 		{
 			hide_dependency_lines: true
-			id: "2399D5EF9B678622"
+			id: "0445B5E043EBBD2E"
 			linked_quest: "5109268D07A608AF"
 			x: 11.0d
 			y: 74.25d
 		}
 		{
 			hide_dependency_lines: true
-			id: "286DB492A8CAAF0E"
+			id: "65F19F72F94484BA"
 			linked_quest: "29F07714720CE493"
 			x: 12.8d
 			y: 74.25d
 		}
 		{
 			hide_dependency_lines: true
-			id: "5CFE70B83BEE21DC"
+			id: "35A84CDAAC503972"
 			linked_quest: "1312CDA0EF287B29"
 			x: 14.600000000000001d
 			y: 74.25d
 		}
 		{
 			hide_dependency_lines: true
-			id: "710EEAF894FE3FC7"
-			linked_quest: "64FD37D6D91FB34F"
+			id: "263659A90A350764"
+			linked_quest: "3BFDC8170D73DA92"
 			x: 7.4d
 			y: 76.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "430B1C5D6147E7D6"
+			id: "7D54DAE54B4FE4EB"
 			linked_quest: "19835D86DB9123BD"
 			x: 9.200000000000001d
 			y: 76.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "776CEEE0BC5946AC"
+			id: "0404955A0B4920E0"
 			linked_quest: "4D62293CE46499DD"
 			x: 11.0d
 			y: 76.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "04C5ED5F7B91CBB1"
+			id: "4F2CFA4E2E451DA8"
 			linked_quest: "23AA39CB698BD692"
 			x: 12.8d
 			y: 76.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "7C923663A4EAC0C3"
+			id: "5CDF3B27A06E88D4"
 			linked_quest: "7F38FD0B3322D4CC"
 			x: 14.600000000000001d
 			y: 76.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "12F10776E6EB9276"
+			id: "4F49D8F20CC671B8"
 			linked_quest: "5026DAA198FA165D"
 			x: 16.4d
 			y: 76.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "772C305AF00E67A8"
+			id: "4FAA4608C964B72E"
 			linked_quest: "20EE757609B85A22"
 			x: 7.4d
 			y: 78.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "38E979ACCD7C50CE"
+			id: "59187970347AA901"
 			linked_quest: "1681BD31A58ACB41"
 			x: 9.200000000000001d
 			y: 78.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "6A236A2591C2C21F"
+			id: "346A398A7F2C39E1"
 			linked_quest: "5B8F504BE6EE03B1"
 			x: 11.0d
 			y: 78.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "1C173D66ADFA2745"
+			id: "0415A1DAE887D378"
 			linked_quest: "56AB36F6B2C5666E"
 			x: 12.8d
 			y: 78.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "6B8F3AD343B063ED"
+			id: "6CE6CA0CA668E06E"
 			linked_quest: "676C77830F8044CF"
 			x: 14.600000000000001d
 			y: 78.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "0B9050D89748DC08"
+			id: "667F65DA5346F871"
 			linked_quest: "006AC72711111D44"
 			x: 16.4d
 			y: 78.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "61936BFEA598A1C9"
+			id: "572F6746A83BA5F3"
 			linked_quest: "23866190FAA54A6F"
 			x: 7.4d
 			y: 81.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "1D76B20A674C5A23"
+			id: "584F5E331DA3D6E1"
 			linked_quest: "7A004012884CCE54"
 			x: 9.200000000000001d
 			y: 81.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "7E8D1835901970AD"
+			id: "113607E139BD7256"
 			linked_quest: "57FB569AB41F5194"
 			x: 11.0d
 			y: 81.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "220E66EFC1BAE509"
+			id: "684AF5E29A5EAA7A"
 			linked_quest: "107BCAB9473AE3FC"
 			x: 12.8d
 			y: 81.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "26D3A1796B1138C7"
+			id: "00819D8DC18F59E7"
 			linked_quest: "6CD553F855BB1CC9"
 			x: 14.600000000000001d
 			y: 81.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "7181024EC11AA5FF"
+			id: "56389877368D0056"
 			linked_quest: "234C964128AB7FC3"
 			x: 16.4d
 			y: 81.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "06F858DB6DD69642"
+			id: "6663B06DEE7F3EBD"
 			linked_quest: "6056C140F5FE4CAC"
 			x: 7.4d
 			y: 83.25d
 		}
 		{
 			hide_dependency_lines: true
-			id: "482982C865981EA4"
+			id: "63BEFD6CF2F9FFD2"
 			linked_quest: "5FE2341A326DFCD2"
 			x: 9.200000000000001d
 			y: 83.25d
 		}
 		{
 			hide_dependency_lines: true
-			id: "5957A6B4660637A6"
+			id: "2081B04A27F1A24B"
 			linked_quest: "7900B4EB952115A6"
 			x: 11.0d
 			y: 83.25d
 		}
 		{
 			hide_dependency_lines: true
-			id: "5FE51DD3D67B946B"
+			id: "2859F3CC619392F1"
 			linked_quest: "34CE4A16A0D9BF99"
 			x: 12.8d
 			y: 83.25d
 		}
 		{
 			hide_dependency_lines: true
-			id: "40975C5F6E261F12"
+			id: "5A75FE9DB42C8E35"
 			linked_quest: "38127734A6378091"
 			x: 14.600000000000001d
 			y: 83.25d
 		}
 		{
 			hide_dependency_lines: true
-			id: "5FD5B7495A446F96"
+			id: "05B6FDA07186D7E8"
 			linked_quest: "60B1D8393E2EB1EF"
 			x: 16.4d
 			y: 83.25d
 		}
 		{
 			hide_dependency_lines: true
-			id: "1A68A2482E61C554"
+			id: "56A000E749C2814E"
 			linked_quest: "0916C56C20DA2939"
 			x: 7.4d
 			y: 85.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "4719BF1E33F1A2A6"
+			id: "7191A91B49951FD8"
 			linked_quest: "28085EAF0CD8990E"
 			x: 9.200000000000001d
 			y: 85.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "74AFFB878A1E86D2"
+			id: "3D1F52DEA3F10C7F"
 			linked_quest: "525F8A0AF31469FE"
 			x: 11.0d
 			y: 85.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "40362C897AC769E1"
+			id: "1C87140968C0B179"
 			linked_quest: "22B3E177912E6EA3"
 			x: 12.8d
 			y: 85.5d

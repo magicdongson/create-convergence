@@ -122,14 +122,26 @@ for p in glob.glob("build-data/data/*/**/*.json", recursive=True):
 for t, gone in untag.items():
     tags[t] = tags[t] - gone
 mods |= {m.replace("_", "-") for m in mods}  # Better Horses: mod id with "_", item ids with "-"
-by, pairs = collections.defaultdict(list), {}
+by, how, pairs = collections.defaultdict(list), collections.defaultdict(list), {}
+# the quest where a player builds the machine a recipe runs on
+MACHINE = {"create:mechanical_crafting": "b.crafter", "create:mixing": "b.mixer", "create:compacting": "a.press", "create:pressing": "a.press",
+           "create:deploying": "b.deployer", "create:filling": "b.spout", "create:crushing": "a.crush", "create:milling": "a.mill",
+           "create:splashing": "a.fan", "create:haunting": "a.fan", "createaddition:rolling": "e.rolling"}
+
+
+def machines(d):
+    got = {MACHINE[d["type"]]} if d.get("type") in MACHINE else set()
+    for s in d.get("sequence", []): got |= machines(s)
+    return got | ({"b.burner"} if d.get("heat_requirement") in ("heated", "superheated") else set())
+
+
 for r, d in recs.items():
     if not all(map(cond, d.get("neoforge:conditions", []))): continue
     i, o = ins(d), outs(d)
     if d.get("type", "").split(":")[-1] in ("mineral_mix", "miner", "spirit_trade", "windmill_biome"):  # digs or trades: a find, not a way to make it
         if d["type"].endswith("trade"): loot.update(o)
         continue
-    for x in o: by[x].append(i)
+    for x in o: by[x].append(i); how[x].append((i, machines(d)))
     if "creative" in r: continue  # the final cake touches every mod and would hide the real links
     ns = {x.split(":")[0] for x in o} | {d.get("type", "").split(":")[0]}
     for a in i:
@@ -145,7 +157,7 @@ json.dump({k: [n, [x[2] for x in sorted(ex)[:3]]] for k, (n, ex) in sorted(pairs
           open("mod_links.json", "w", encoding="utf-8", newline="\n"), indent=0)
 
 with contextlib.redirect_stdout(io.StringIO()):
-    import quest_engine as E, qc_main, qc_magic, qc_world, qc_tech, qc_dims, qc_new, qc_immersive, qc_occult, qc_pixel, qc_guns, qc_guides  # noqa
+    import quest_engine as E, qc_main, qc_magic, qc_world, qc_tech, qc_dims, qc_new, qc_immersive, qc_occult, qc_pixel, qc_guns, qc_guides, qc_everyday  # noqa
 Q, item = {}, {}
 for c in E.CH:
     for q in c["quests"]:
@@ -177,6 +189,13 @@ for i, k in item.items():
         if k in before(p): print(f"  WRONG ORDER: {k} needs {m}, whose quest {p} comes later")
         elif Q[p][0] == Q[k][0]: print(f"  MISSING LINK: {k} -> {p} ({Q[k][0]})")
         else: links[k].append(p); Q[k][1].add(p)
+# A quest should not ask for something before the machine that makes it. "later" means the machine's own quest waits for this one.
+for i, k in item.items():
+    ways = [m for r, m in how.get(i, []) if not any(i in a for a in r)] if i not in loot else []
+    for p in sorted(set.intersection(*ways) if ways else ()):
+        if p == k or p in before(k): continue
+        if k not in before(p) and Q[p][0] != Q[k][0]: links[k].append(p); Q[k][1].add(p)
+        else: print(f"  TOO EARLY: {k} ({i}) is made with the machine of {p}" + (", which comes later" if k in before(p) else ""))
 # Dead ends: follow recipes from what the world gives, and see which of our recipes can never be made.
 have = {x for r in recs.values() for a in ins(r) for x in a if x not in by} | loot | drops
 # a block that drops itself only counts as found in the world when no recipe makes it
