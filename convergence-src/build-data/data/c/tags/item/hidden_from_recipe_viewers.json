@@ -630,6 +630,14 @@
       "required": false
     },
     {
+      "id": "create_wt:tiny_iron_pickaxe",
+      "required": false
+    },
+    {
+      "id": "create_wt:tiny_diamond_pickaxe",
+      "required": false
+    },
+    {
       "id": "create_wt:gem_pattern",
       "required": false
     },
