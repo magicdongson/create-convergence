@@ -414,7 +414,7 @@
 			y: 6.0d
 		}
 		{
-			dependencies: ["621AF9E2CE0EFF2C", "2116086C4DF4D52D", "4946A7A58B3D0CF2"]
+			dependencies: ["621AF9E2CE0EFF2C", "4946A7A58B3D0CF2"]
 			id: "2276DFF6AB5D8274"
 			rewards: [
 				{
@@ -462,7 +462,7 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["2AFC83AFF51CA552", "16196375F2137211"]
+			dependencies: ["2AFC83AFF51CA552"]
 			id: "7DB7A2D777C3D6E8"
 			rewards: [
 				{

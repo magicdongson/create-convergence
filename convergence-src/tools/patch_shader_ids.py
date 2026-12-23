@@ -25,6 +25,42 @@ LEAF_RE = re.compile(r"^assets/([^/]+)/blockstates/([^/]+_leaves)\.json$")
 SKIP_NS = {"minecraft", "convergence"}
 
 
+HDR = "#if defined HDR_MOD_INSTALLED && defined HDR_ENABLED"
+HDR_EDITS = {  # file: [(line in Eclipse, what it becomes)]; {H} is the condition, the #else branch is always Eclipse's own line
+    "composite6.fsh": [  # the picture after tone mapping needs room above 1.0
+        ("const int colortex7Format = RGBA8;\t\t\t\t\t// Final output, transparencies id (gbuffer->composite4)\n", ""),
+        ("#ifdef SCREENSHOT_MODE\n\t/*", "{H}\n\t/*\n\tconst int colortex7Format = RGBA16F;\n\t*/\n#else\n\t/*\n\tconst int colortex7Format = RGBA8;\n\t*/\n#endif\n\n#ifdef SCREENSHOT_MODE\n\t/*")],
+    "composite11.fsh": [
+        ("\tfloat VL_abs = texture(colortex7, texcoord*RENDER_SCALE).r;", "\tfloat VL_abs = texture(colortex7, texcoord*RENDER_SCALE).r;\n\t{H}\n\t\tVL_abs = isnan(VL_abs) ? 0.0 : clamp(VL_abs, 0.0, 1.0); // an 8 bit buffer did this by itself\n\t#endif"),
+        ("\t\tcol = LinearTosRGB(TONEMAP(col));", "\t\t{H}\n\t\t\tcol = cvEncode(cvExpand(col, TONEMAP(col), dot(TONEMAP(vec3(0.18)), vec3(0.2126, 0.7152, 0.0722))));\n\t\t#else\n\t\tcol = LinearTosRGB(TONEMAP(col));\n\t\t#endif"),
+        ("\tgl_FragData[0].rgb = clamp(int8Dither(col,texcoord),0.0,1.0);", "\t{H}\n\t\tgl_FragData[0].rgb = max(col, vec3(0.0));\n\t#else\n\tgl_FragData[0].rgb = clamp(int8Dither(col,texcoord),0.0,1.0);\n\t#endif")],
+    "composite12.fsh": [
+        ("  float contrast = 1.0 - luma(std)/5.0;", "  float contrast = max(1.0 - luma(std)/5.0, 0.0);"),
+        ("\treturn saturate(graded_shadows * shadows_amount + graded_mids * mids_amount + graded_highlights * highlights_amount);",
+         "\t{H}\n\t\treturn max(graded_shadows * shadows_amount + graded_mids * mids_amount + graded_highlights * highlights_amount, vec3(0.0));\n\t#else\n\treturn saturate(graded_shadows * shadows_amount + graded_mids * mids_amount + graded_highlights * highlights_amount);\n\t#endif"),
+        ("\tgl_FragData[0] = vec4(clamp(int8Dither(color, texcoord),0.0,1.0), 0.0);", "\t{H}\n\t\tgl_FragData[0] = vec4(clamp(color, vec3(0.0), cvEncode(vec3(cvPeak()))), 0.0);\n\t#else\n\tgl_FragData[0] = vec4(clamp(int8Dither(color, texcoord),0.0,1.0), 0.0);\n\t#endif")],
+    "final.fsh": [
+        ("  gl_FragColor.rgb = COLOR;\n", "  {H}\n    // the mod scales everything by the UI brightness afterwards\n    COLOR = cvEncode(cvDecode(COLOR) * HdrGamePaperWhiteBrightness / max(HdrUIBrightness, 1.0));\n  #endif\n\n  gl_FragColor.rgb = COLOR;\n")],
+}
+
+
+def hdr(path, src):
+    """Real HDR output with rrtt217's HDR Mod (tools/eclipse_hdr.glsl). Without the mod nothing changes."""
+    base = os.path.basename(path)
+    if "/dimensions/" not in path or base not in HDR_EDITS:
+        return src
+    crlf = "\r\n" in src
+    src = src.replace("\r\n", "\n")
+    for old, new in HDR_EDITS[base]:
+        assert src.count(old) == 1, f"HDR: line not found once in {base}: {old[:70]!r}"
+        src = src.replace(old, new.replace("{H}", HDR))
+    if base != "composite6.fsh":
+        inc = '#include "/lib/color_transforms.glsl"\n'
+        assert src.count(inc) == 1, base
+        src = src.replace(inc, inc + open(os.path.join(HERE, "eclipse_hdr.glsl"), encoding="utf-8").read())
+    return src.replace("\n", "\r\n") if crlf else src
+
+
 def modded_leaves():
     out = set()
     for j in sorted(glob.glob(os.path.join(MODS, "*.jar"))):
@@ -76,6 +112,15 @@ def main():
         if f.endswith("dimensions/all_particles.fsh"):
             new = new.replace("\t\t\t\tAmbientLightColor *= 2.5;", "\t\t\t\tAmbientLightColor *= 2.5;\n\t\t\t\t#ifdef PARTICLES_TRANSLUCENT\n\t\t\t\t\tAmbientLightColor *= 0.3; Direct_lighting *= 0.6;\n\t\t\t\t#endif", 1)
             assert new.count("PARTICLES_TRANSLUCENT\n\t\t\t\t\tAmbient") == 1, "particle ambient line not found"
+        # Create Atmospherics paints foam, wakes and murk onto the water after this program has lit it, in a fixed light. That
+        # is far too bright on this pack's scale, most of all at night. Hand it the light that fell on the water: shaderfixes
+        # (AtmosphericsFoamLightMixin) looks for this name and lights the foam with it.
+        if f.endswith("dimensions/all_translucent.fsh"):
+            new = new.replace("\nvoid main() {", "\nvec3 convergence_packLight = vec3(0.0);\n\nvoid main() {", 1)
+            lit = "\tvec3 FinalColor = (Indirect_lighting + Direct_lighting) * Albedo;"
+            assert new.count(lit) == 1 and "vec3 convergence_packLight" in new, "water light line not found"
+            new = new.replace(lit, "\tconvergence_packLight = (Indirect_lighting + Direct_lighting) * 0.1;\n" + lit)
+        new = hdr(f, new)
         if "data_in.blockID" not in src:  # voxel/voxy programs name it plain blockID
             new = new.replace("(data_in.blockID == 502 ?", "(blockID == 502 ?")
         if new != src:

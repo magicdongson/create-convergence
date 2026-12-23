@@ -1,0 +1,10 @@
+{
+  "block.firebox.firebox": "Firebox",
+  "firebox.goggles.hot": "Hot enough to melt",
+  "firebox.goggles.heat": "Heat: %s%%",
+  "firebox.goggles.fuel": "Fuel: %s %s",
+  "firebox.goggles.no_fuel": "No fuel",
+  "firebox.goggles.no_air": "No air: aim an Encased Fan at its side (%s RPM or more)",
+  "tag.item.firebox.fuel": "Firebox Fuel",
+  "tag.fluid.firebox.melts": "Melts over a Firebox"
+}

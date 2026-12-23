@@ -110,7 +110,7 @@
 ]
 ],
 "alloyed alloygear": [
-10,
+11,
 [
 "alloygear:bronze_axe",
 "alloygear:bronze_boots",
@@ -118,11 +118,11 @@
 ]
 ],
 "alloyed create": [
-21,
+22,
 [
 "alloygear:molten_bronze",
-"alloyed:bronze_ingot",
-"alloyed:bronze_casing"
+"alloygear:molten_bronze",
+"alloyed:bronze_ingot"
 ]
 ],
 "alloyed create_wt": [
@@ -166,7 +166,7 @@
 ]
 ],
 "alloygear create": [
-109,
+111,
 [
 "alloygear:brass_axe",
 "alloygear:brass_boots",
@@ -188,7 +188,7 @@
 ]
 ],
 "alloygear immersiveengineering": [
-11,
+12,
 [
 "alloygear:constantan_axe",
 "alloygear:constantan_boots",
@@ -758,7 +758,7 @@
 ]
 ],
 "create create_wt": [
-181,
+183,
 [
 "subterrous:wolfram_axe",
 "subterrous:wolfram_hoe",
@@ -805,6 +805,12 @@
 "farmersdelight:straw"
 ]
 ],
+"create firebox": [
+1,
+[
+"firebox:firebox"
+]
+],
 "create framedblocks": [
 44,
 [
@@ -822,7 +828,7 @@
 ]
 ],
 "create immersiveengineering": [
-222,
+223,
 [
 "aeronauticswinds:thermometer",
 "cataclysm:mechanical_fusion_anvil",

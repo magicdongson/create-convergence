@@ -1,0 +1,30 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "lit": "false"
+      },
+      "apply": {
+        "model": "firebox:block/firebox"
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "blaze": "none"
+      },
+      "apply": {
+        "model": "firebox:block/firebox_lit"
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "blaze": "smouldering|fading|kindled|seething"
+      },
+      "apply": {
+        "model": "firebox:block/firebox_hot"
+      }
+    }
+  ]
+}

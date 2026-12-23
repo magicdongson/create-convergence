@@ -20,7 +20,11 @@ CP="$( { printf '%s\n' "$NF"/neoforge-21.1.268-{client,universal}.jar "$P"/net/m
            "$MODS"/create-1.21.1-*.jar
          find "$P" -name '*.jar' ! -name '*installer*' ! -path '*/net/minecraft/client/*' ! -path '*/neoforge/21.1.268/*' \
            ! -path '*fancymodloader*/10.*' ! -path '*fancymodloader*/4.0.44*'; } | native | tr '\n' "$SEP")"
-ARGS="$(mktemp)"; trap 'rm -f "$ARGS"' EXIT
+# Create's own classes extend Ponder's, which ships inside the Create jar
+JIJ="$(mktemp -d)"; (cd "$JIJ" && for j in "$MODS"/create-1.21.1-*.jar; do jar --extract --file "$j" META-INF/jarjar; done)
+command -v cygpath >/dev/null && JIJW="$(cygpath -m "$JIJ")" || JIJW="$JIJ"
+for j in "$JIJW"/META-INF/jarjar/*.jar; do CP="$CP$SEP$j"; done
+ARGS="$(mktemp)"; trap 'rm -rf "$ARGS" "$JIJ"' EXIT
 cd "$SRC"
 for m in "$@"; do
   rm -rf "$m/classes"; mkdir -p "$m/classes"

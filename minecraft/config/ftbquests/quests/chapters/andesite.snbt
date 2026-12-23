@@ -46,6 +46,30 @@
 			y: 0.0d
 		}
 		{
+			dependencies: ["53D86D3344753DA7", "3BFDC8170D73DA92"]
+			id: "0FBDFD3FFEFAB23E"
+			rewards: [
+				{
+					id: "373787C174904377"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "05A8C5965A355576"
+					item: {
+						count: 1
+						id: "create_wt:tiny_iron_pickaxe"
+					}
+					type: "item"
+				}
+			]
+			x: -2.0d
+			y: 3.0d
+		}
+		{
 			dependencies: ["4F8A08223D96EF1E"]
 			id: "6047F7D97963D9E7"
 			rewards: [

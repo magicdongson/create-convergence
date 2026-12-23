@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "create_wt:molten_copper",
+      "required": false
+    },
+    {
+      "id": "create_wt:molten_zinc",
+      "required": false
+    },
+    {
+      "id": "create_wt:molten_gold",
+      "required": false
+    },
+    {
+      "id": "create_wt:molten_iron",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_silver",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_bronze",
+      "required": false
+    }
+  ]
+}

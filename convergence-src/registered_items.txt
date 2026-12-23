@@ -5796,6 +5796,7 @@ farmersdelight:wolfram_knife
 farmersdelight:wooden_basket
 farmersdelight:yellow_canvas_sign
 farmersdelight:yellow_hanging_canvas_sign
+firebox:firebox
 flavorbuffs:bushmeat_wrap
 flavorbuffs:clam_chowder
 flavorbuffs:cloudgrazer_stew

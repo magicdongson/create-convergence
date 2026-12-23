@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#minecraft:coals",
+    {
+      "id": "#c:coal_coke",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:coal_coke",
+      "required": false
+    }
+  ]
+}

@@ -62,6 +62,8 @@ art.strip("st_andesite", "Your first machines", [
 chapter("andesite", "&7I · Andesite Age", "create:andesite_alloy", "main", "Rotation, presses and ore doubling", [
     Q("a.alloy", "item:create:andesite_alloy", None, "Andesite plus an iron or zinc nugget. Everything in this tier is built from it.\n@img:st_andesite",
       x=0, y=0, size=1.5, sub="The first metal of Create"),
+    Q("a.tiny", "item:create_wt:tiny_iron_pickaxe", None, "Metal tools are cast from molten metal in this pack. This one is the stopgap: three iron nuggets on a Handle (a stick and string). "
+      "It mines like an iron pickaxe but wears out fast. Build a &6Firebox&r and you can cast real ones.\n@card:create_wt:weapons/tiny_pickaxe/iron", "a.alloy", -2, 3, sh="hexagon", sub="Your first iron pickaxe", xp=40),
     Q("a.wrench", "item:create:wrench", None, "Rotate and pick up kinetic blocks instantly. Right-click to rotate, sneak and click to dismantle.", "a.cog", -2, -1.5),
     Q("a.goggles", "item:create:goggles", "Engineer's Goggles", "Shows stress, speed and fluid contents. Wear them always.", "a.alloy", -2, 1.5),
     Q("a.cog", "item:create:cogwheel", None, "Shafts and cogwheels carry rotation. Neighbouring cogs reverse each other; large cogs change speed.\n@recipe:create:cogwheel",
@@ -91,13 +93,35 @@ chapter("andesite", "&7I · Andesite Age", "create:andesite_alloy", "main", "Rot
 art.strip("st_brass", "Brass in five steps", [
     ("create:blaze_burner", "Burner"), ("create:mechanical_mixer", "Mixer"), ("create:basin", "Basin"),
     ("create:copper_ingot" if False else "minecraft:copper_ingot", "Copper"), ("create:brass_ingot", "Brass")])
+art.strip("st_firebox", "Heat before the Nether", [
+    ("create:encased_fan", "Fan"), ("firebox:firebox", "Firebox"), ("create:basin", "Basin"),
+    ("create:mechanical_mixer", "Mixer"), ("create:spout", "Spout")])
 chapter("brass", "&6II · Brass Age", "create:precision_mechanism", "main", "Heat, brass and automation", [
-    Q("b.burner", "item:create:blaze_burner", None, "Capture a blaze with an Empty Blaze Burner. Heated mixing makes brass; superheated needs a Blaze Cake.",
-      "a.wolfram", 0, 0, size=1.25, xp=60),
+    Q("b.basin", "item:create:basin", None, "Mixers and presses work on a basin. Hoppers and pipes can fill and drain it.", "a.press", -12, 0),
+    Q("b.firebox", "item:firebox:firebox", None, "Heat without a blaze. Load it with coal, charcoal or coal coke and aim an &6Encased Fan&r at its side, at 64 RPM or more. "
+      "After half a minute of steady air it is hot enough to melt &6copper, zinc, iron, gold, silver and bronze&r in the Basin above.\n@img:st_firebox\n@recipe:firebox:firebox\n"
+      "---\nFuel burns only while air blows, and the heat drops fast when it stops. The fan can stand up to four blocks away. Goggles show the heat, the fuel and whether air reaches it.\n"
+      "It is too cool for brass, steel and everything else marked &6Heated&r.",
+      ["b.basin", "a.fan"], -10, 1, size=1.5, sh="gear", sub="Your first real heat", xp=80),
+    Q("b.mixer", "item:create:mechanical_mixer", None, "Mixer + basin + heat = molten metal, and later alloys.", "b.basin", -10, -2),
+    Q("b.tank", "item:create:fluid_tank", None, "Holds your molten metal. Also the heart of Iron's &dAlchemist Cauldron&r.", "b.basin", -12, 3),
+    Q("b.pump", "item:create:mechanical_pump", None, "Moves fluid through pipes. Pair with tanks, spouts and drains.", "b.tank", -10, 3.5),
+    Q("b.spout", "item:create:spout", None, "Fills items with fluids from above: head patterns, bottles, buckets, bread with honey.", "b.pump", -8, 3.5),
+    Q("b.drain", "item:create:item_drain", None, "Empties fluid out of items into a pipe or tank.", "b.spout", -6, 4, opt=True),
+    Q("b.tool", "item:minecraft:iron_pickaxe", "Cast an Iron Pickaxe", "Melt three iron ingots over the Firebox, pump the metal to a Spout and fill a &6Pickaxe Head Pattern&r. Head plus Handle makes the pickaxe. "
+      "Swords, axes and the rest work the same way, in copper, gold, silver and bronze too.\n@img:st_cast\n---\n&6Cast and Forge&r covers the patterns.",
+      ["b.firebox", "b.mixer", "b.spout"], -7.5, 0, size=1.25, sh="hexagon", xp=100),
+    Q("b.diamond", "item:minecraft:diamond_pickaxe", "Set in Diamond", "Diamond does not melt. Put a cast &6Iron Pickaxe Head&r and three diamonds in a Basin and let the &6Mechanical Press&r set them, then add a Handle.\n"
+      "@card:convergence:compacting/diamond_pickaxe_head", "b.tool", -5.5, 2, sh="hexagon", sub="For the obsidian", xp=60),
+    Q("b.portal", "dim:minecraft:the_nether", "Into the Nether", "Ten obsidian and a &6Flint and Steel&r make a portal. No diamonds yet? Pour water over lava in the shape of the frame.\n"
+      "---\nCast a sword before you go, and bring a shield. Find a &cfortress&r: that is where the blazes are.", "b.tool", -5, 0,
+      size=1.25, icon="minecraft:flint_and_steel", xp=60),
+    Q("b.empty", "item:create:empty_blaze_burner", None, "Iron sheets around netherrack. Make a few, and right-click a &6Blaze&r with one to catch it.\n@recipe:create:empty_blaze_burner",
+      "b.portal", -2.5, 0),
+    Q("b.burner", "item:create:blaze_burner", None, "A blaze caught in an Empty Blaze Burner. It is hotter than a Firebox and needs no fan. Heated mixing makes brass and melts steel; superheated needs a Blaze Cake.",
+      ["a.wolfram", "b.empty"], 0, 0, size=1.25, xp=60),
     Q("b.cake", "item:create:blaze_cake", None, "Feed the burner a Blaze Cake to superheat it for the hottest recipes (and later, the Creative Blaze Cake).", "b.burner", 0, 2, opt=True),
-    Q("b.basin", "item:create:basin", None, "Mixers and presses work on a basin. Hoppers and pipes can fill and drain it.", "b.burner", 2, 1.5),
-    Q("b.mixer", "item:create:mechanical_mixer", None, "Mixer + basin + heat = alloys.\n@img:st_brass", "b.basin", 2, -1.5),
-    Q("b.brass", "item:create:brass_ingot", None, "Copper and zinc in a heated mixer. Mix in bulk and press into sheets.", "b.mixer", 4, -1.5, size=1.25, xp=60),
+    Q("b.brass", "item:create:brass_ingot", None, "Copper and zinc in a heated mixer. Mix in bulk and press into sheets.\n@img:st_brass", "b.burner", 4, -1.5, size=1.25, xp=60),
     Q("b.sheet", "item:create:brass_sheet", None, "Pressed brass: the plate of the next tiers.", "b.brass", 4, -3.5),
     Q("b.casing", "item:create:brass_casing", None, "The frame of every advanced machine, of Iron's &dScroll Forge&r and of Ars Nouveau's Imbuement Chamber.", "b.brass", 6, -1.5),
     Q("b.deployer", "item:create:deployer", None, "A robot hand: places and uses items. Required for sequenced assembly.", "b.brass", 4, 1.5, xp=60),
@@ -106,10 +130,6 @@ chapter("brass", "&6II · Brass Age", "create:precision_mechanism", "main", "Hea
       "Failed rolls give back useful scraps, so a loop is never wasted.", ["b.deployer", "b.casing"], 7.5, 0, size=1.75, sh="gear", sub="Now with tungsten", xp=200),
     Q("b.crafter", "item:create:mechanical_crafter", None, "Chains of crafters make grids up to 9x9. Every &cCataclysm eye&r and the &6Creative Blaze Cake&r are crafted here.\n"
       "@recipe:create:mechanical_crafter", "b.precision", 10, -1.5, size=1.25, sub="Big recipes", xp=100),
-    Q("b.tank", "item:create:fluid_tank", None, "Also the heart of Iron's &dAlchemist Cauldron&r.", "b.brass", 6, 1.5),
-    Q("b.pump", "item:create:mechanical_pump", None, "Moves fluid through pipes. Pair with tanks, spouts and drains.", "b.tank", 8, 3),
-    Q("b.spout", "item:create:spout", None, "Fills items with fluids from above: bottles, buckets, bread with honey.", "b.pump", 10, 3),
-    Q("b.drain", "item:create:item_drain", None, "Empties fluid out of items into a pipe or tank.", "b.spout", 12, 3, opt=True),
     Q("b.arm", "item:create:mechanical_arm", None, "A programmable robotic arm: moves items between machines. The heart of compact factories.", "b.precision", 10, 1.5, xp=100),
     Q("b.vault", "item:create:item_vault", None, "Bulk storage; the Creative Crate and Brass Terminal need them.", "b.casing", 8, -3.5),
     Q("b.funnel", "item:create:brass_funnel", None, "Filtered insertion and extraction on any inventory. Brass funnels let you set item filters.", "b.casing", 8, -1.5, opt=True),

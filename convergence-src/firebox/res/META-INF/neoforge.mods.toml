@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="firebox"
+version="1.0.0"
+displayName="Firebox"
+authors="Generated for this instance"
+description='''An early burner for Create's Basin: burns coal, needs an Encased Fan blowing into it, and gets hot enough to melt soft metals. Brass, steel and the hotter metals still need a Blaze Burner.'''
+
+[[dependencies.firebox]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.firebox]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[mixins]]
+config="firebox.mixins.json"
+
+[[dependencies.firebox]]
+modId="create"
+type="required"
+versionRange="[6.0,)"
+ordering="AFTER"
+side="BOTH"

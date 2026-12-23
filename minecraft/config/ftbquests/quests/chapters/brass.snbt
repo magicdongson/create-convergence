@@ -13,7 +13,7 @@
 			image: "convergence:textures/quests/bn_brass.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: 6.0d
+			x: 0.0d
 			y: -5.827d
 		}
 	]
@@ -22,7 +22,268 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["22CAC358C7949E9E"]
+			dependencies: ["3EFC042F7D90033E"]
+			id: "4B76E2D62B219686"
+			rewards: [
+				{
+					id: "6F7F66B215C0D9D4"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "0DA0DAAFA304DA04"
+					item: {
+						count: 1
+						id: "create:basin"
+					}
+					type: "item"
+				}
+			]
+			x: -12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4B76E2D62B219686", "151CF5FB826B866A"]
+			id: "5E1E272A611E5D34"
+			rewards: [
+				{
+					id: "457CB8270C2F00E4"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "04DDCEF0B6774C97"
+					item: {
+						count: 1
+						id: "firebox:firebox"
+					}
+					type: "item"
+				}
+			]
+			x: -10.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["4B76E2D62B219686"]
+			id: "371E26C977A1DAA8"
+			rewards: [
+				{
+					id: "6AEA5BACA5818DA9"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "4B11CC0D36DFAB06"
+					item: {
+						count: 1
+						id: "create:mechanical_mixer"
+					}
+					type: "item"
+				}
+			]
+			x: -10.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["4B76E2D62B219686"]
+			id: "2116086C4DF4D52D"
+			rewards: [
+				{
+					id: "3B6F6E5452C7E513"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "52373EC989D61C41"
+					item: {
+						count: 1
+						id: "create:fluid_tank"
+					}
+					type: "item"
+				}
+			]
+			x: -12.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["2116086C4DF4D52D"]
+			id: "16196375F2137211"
+			rewards: [
+				{
+					id: "6292B62A8098059F"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "7C12448922127224"
+					item: {
+						count: 1
+						id: "create:mechanical_pump"
+					}
+					type: "item"
+				}
+			]
+			x: -10.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["16196375F2137211"]
+			id: "63913A9D0E460C9C"
+			rewards: [
+				{
+					id: "6A74FC9CD3FB4907"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "78F286C6CDE1FF83"
+					item: {
+						count: 1
+						id: "create:spout"
+					}
+					type: "item"
+				}
+			]
+			x: -8.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["63913A9D0E460C9C"]
+			id: "666658195A838DF2"
+			optional: true
+			rewards: [
+				{
+					id: "14537A95A61021D2"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "44C270703BE360AA"
+					item: {
+						count: 1
+						id: "create:item_drain"
+					}
+					type: "item"
+				}
+			]
+			x: -6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5E1E272A611E5D34", "371E26C977A1DAA8", "63913A9D0E460C9C"]
+			id: "2F6275CF8A5ED7CF"
+			rewards: [
+				{
+					id: "21638D89D067D306"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "37228E4BCCF09F44"
+					item: {
+						count: 1
+						id: "minecraft:iron_pickaxe"
+					}
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2F6275CF8A5ED7CF"]
+			id: "59817503450717FC"
+			rewards: [
+				{
+					id: "56C91C03314E9712"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "490F54F521FBC74B"
+					item: {
+						count: 1
+						id: "minecraft:diamond_pickaxe"
+					}
+					type: "item"
+				}
+			]
+			x: -5.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["2F6275CF8A5ED7CF"]
+			icon: {
+				id: "minecraft:flint_and_steel"
+			}
+			id: "67D8665B4B363A73"
+			rewards: [
+				{
+					id: "6CC3B23EBE6138DD"
+					type: "xp"
+					xp: 60
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					dimension: "minecraft:the_nether"
+					id: "3D1F8398154DFB47"
+					type: "dimension"
+				}
+			]
+			x: -5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["67D8665B4B363A73"]
+			id: "6544B10B864DDD22"
+			rewards: [
+				{
+					id: "1817160485861E85"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "337D2FB182FFBB90"
+					item: {
+						count: 1
+						id: "create:empty_blaze_burner"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["22CAC358C7949E9E", "6544B10B864DDD22"]
 			id: "5EDAD2A8EEECFE35"
 			rewards: [
 				{
@@ -43,7 +304,7 @@
 				}
 			]
 			x: 0.0d
-			y: 1.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["5EDAD2A8EEECFE35"]
@@ -68,56 +329,10 @@
 				}
 			]
 			x: 0.0d
-			y: -1.0d
-		}
-		{
-			dependencies: ["5EDAD2A8EEECFE35"]
-			id: "4B76E2D62B219686"
-			rewards: [
-				{
-					id: "6F7F66B215C0D9D4"
-					type: "xp"
-					xp: 40
-				}
-			]
-			tasks: [
-				{
-					id: "0DA0DAAFA304DA04"
-					item: {
-						count: 1
-						id: "create:basin"
-					}
-					type: "item"
-				}
-			]
-			x: 2.0d
-			y: 1.0d
-		}
-		{
-			dependencies: ["4B76E2D62B219686"]
-			id: "371E26C977A1DAA8"
-			rewards: [
-				{
-					id: "6AEA5BACA5818DA9"
-					type: "xp"
-					xp: 40
-				}
-			]
-			tasks: [
-				{
-					id: "4B11CC0D36DFAB06"
-					item: {
-						count: 1
-						id: "create:mechanical_mixer"
-					}
-					type: "item"
-				}
-			]
-			x: 2.0d
 			y: -2.0d
 		}
 		{
-			dependencies: ["371E26C977A1DAA8"]
+			dependencies: ["5EDAD2A8EEECFE35"]
 			id: "6D577AB12CA5F25B"
 			rewards: [
 				{
@@ -257,100 +472,6 @@
 			]
 			x: 10.0d
 			y: 0.5d
-		}
-		{
-			dependencies: ["6D577AB12CA5F25B"]
-			id: "2116086C4DF4D52D"
-			rewards: [
-				{
-					id: "3B6F6E5452C7E513"
-					type: "xp"
-					xp: 40
-				}
-			]
-			tasks: [
-				{
-					id: "52373EC989D61C41"
-					item: {
-						count: 1
-						id: "create:fluid_tank"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 1.5d
-		}
-		{
-			dependencies: ["2116086C4DF4D52D"]
-			id: "16196375F2137211"
-			rewards: [
-				{
-					id: "6292B62A8098059F"
-					type: "xp"
-					xp: 40
-				}
-			]
-			tasks: [
-				{
-					id: "7C12448922127224"
-					item: {
-						count: 1
-						id: "create:mechanical_pump"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: 3.5d
-		}
-		{
-			dependencies: ["16196375F2137211"]
-			id: "63913A9D0E460C9C"
-			rewards: [
-				{
-					id: "6A74FC9CD3FB4907"
-					type: "xp"
-					xp: 40
-				}
-			]
-			tasks: [
-				{
-					id: "78F286C6CDE1FF83"
-					item: {
-						count: 1
-						id: "create:spout"
-					}
-					type: "item"
-				}
-			]
-			x: 11.0d
-			y: 4.5d
-		}
-		{
-			dependencies: ["63913A9D0E460C9C"]
-			id: "666658195A838DF2"
-			optional: true
-			rewards: [
-				{
-					id: "14537A95A61021D2"
-					type: "xp"
-					xp: 40
-				}
-			]
-			shape: "diamond"
-			tasks: [
-				{
-					id: "44C270703BE360AA"
-					item: {
-						count: 1
-						id: "create:item_drain"
-					}
-					type: "item"
-				}
-			]
-			x: 11.0d
-			y: 3.0d
 		}
 		{
 			dependencies: ["6D2CB4BD44D77D43"]

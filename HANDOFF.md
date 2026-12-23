@@ -333,6 +333,8 @@ Open questions for the user:
 - **New mods (fa35796):**
   - Waystones are built on the mechanical crafter (`85h_waystones.py`).
   - Own mod `convergence-src/worldrules`: natural waystones need a netherite pickaxe.
+  - Own mod `convergence-src/firebox`: the Firebox, a coal burner for the Basin before the Nether. Needs an Encased Fan (64 RPM or more, up to 4 blocks) at its side, warms up in 30 s. It only reaches Create's "smouldering" level, so heated recipes do not run on it. Its own recipes (`gen/modules/85g_firebox.py`: copper, zinc, iron, gold, silver, bronze) are written without a heat requirement, and `BasinRecipeMixin` lets recipes that output a `firebox:melts` fluid without heat run only over a hot Firebox.
+  - Molten diamond is gone: a Mechanical Press sets diamonds into the cast iron head (same module). The Brass Age chapter starts with Firebox, casting and the Nether.
   - YAGM (owner-only for 15 minutes), Legendary Shrines, The Ravenous.
   - **After cloning, run `sh tools/fetch_external.sh`**: The Ravenous's licence forbids committing its jar.
 - Recommended against: Wan's Skill Tree (keep Tyz's), Create: Progressive Engineering (64x machines; needs Wan's Skill Tree). Undecided: Wan's Mob Variants, an ETF texture pack that overlaps Ashen mobs; run modelcheck first.

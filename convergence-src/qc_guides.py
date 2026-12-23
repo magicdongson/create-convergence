@@ -16,8 +16,8 @@ art.strip("st_advnether", "Four more netherites", [(AN + "netherite_iron_ingot",
           (AN + "netherite_emerald_ingot", "Emerald"), (AN + "netherite_diamond_ingot", "Diamond")], (120, 90, 110))
 chapter("castforge", "&6Cast and Forge", W + "iron_pickaxe_head", "tech", "Create Weaponry, Advanced Netherite, Ignitium", [
     Q("cw.intro", "check", "Tools Are Cast Here", "&6Create Weaponry&r changes how metal tools are made. An iron, gold, diamond or netherite sword, pickaxe, axe, shovel or hoe "
-      "is a &6Handle&r plus a &6Head&r, and heads are cast from molten metal by a Create &6Spout&r. Wooden and stone tools are crafted as usual.\n@img:st_cast\n"
-      "---\nThe mod is Tinkers' Construct done with Create machines. Until you have a Blaze Burner, a &6Tiny Iron Pickaxe&r does an iron pickaxe's job.",
+      "is a &6Handle&r plus a &6Head&r, and metal heads are cast from molten metal by a Create &6Spout&r. Wooden and stone tools are crafted as usual.\n@img:st_cast\n"
+      "---\nThe mod is Tinkers' Construct done with Create machines. A &6Firebox&r melts the soft metals before you ever see the Nether.",
       (), 0, 0, size=1.5, sh="gear", icon=W + "iron_pickaxe_head", xp=30),
     Q("cw.handle", f"item:{W}handle", None, "A stick bound with string, leather or wool. Every cast tool and weapon takes one.", "cw.intro", 2, -2),
     Q("cw.tiny", f"item:{W}tiny_iron_pickaxe", None, "Three iron nuggets on a Handle. It mines like an iron pickaxe but has less durability. "
@@ -25,19 +25,19 @@ chapter("castforge", "&6Cast and Forge", W + "iron_pickaxe_head", "tech", "Creat
     Q("cw.tinyd", f"item:{W}tiny_diamond_pickaxe", None, "The same idea with Diamond Nuggets, which are cut from a diamond on the crafting table.", "cw.tiny", 6, -2, opt=True),
     Q("cw.pattern", f"item:{W}blank_pattern", None, "Press clay (or polished diorite) with a &6Mechanical Press&r. One clay gives three Blank Patterns.",
       ["cw.intro", "a.press"], 2, 2),
-    Q("cw.shape", f"item:{W}pickaxe_head_pattern", "Head Patterns", "Cut a Blank Pattern in a &6Stonecutter&r: sword, pickaxe, axe, shovel, hoe, katana, glaive, mace, hammer, ingot or gem. "
+    Q("cw.shape", f"item:{W}pickaxe_head_pattern", "Head Patterns", "Cut a Blank Pattern in a &6Stonecutter&r: sword, pickaxe, axe, shovel, hoe, katana, glaive, mace, hammer or ingot. "
       "The cast takes the place of the pattern, so each head uses one.", "cw.pattern", 4, 2),
-    Q("cw.molten", f"item:{W}molten_iron_bucket", "Molten Metal", "Melt ingots in a &6Mechanical Mixer&r over a &6heated&r Blaze Burner: one ingot gives 100 mB. "
-      "Iron, gold, copper, zinc, brass, steel and diamond melt on a heated burner; &cnetherite needs a superheated one&r.",
-      ["cw.intro", "b.mixer", "b.burner"], 2, 4, size=1.25, sh="hexagon", xp=60),
-    Q("cw.ingot", f"item:{W}ingot_pattern", "Ingot and Gem Casts", "Fill an Ingot or Gem pattern to turn spare molten metal back into ingots or diamonds.", ["cw.molten", "cw.shape"], 2, 6, opt=True, hide=True),
+    Q("cw.molten", f"item:{W}molten_iron_bucket", "Molten Metal", "Melt ingots in a &6Mechanical Mixer&r: one ingot gives 100 mB. "
+      "A hot &6Firebox&r under the Basin melts copper, zinc, iron, gold, silver and bronze. Brass and steel need a &6heated&r Blaze Burner; &cnetherite needs a superheated one&r.\n@img:st_firebox",
+      ["cw.intro", "b.mixer", "b.firebox"], 2, 4, size=1.25, sh="hexagon", xp=60),
+    Q("cw.ingot", f"item:{W}ingot_pattern", "Ingot Casts", "Fill an Ingot pattern to turn spare molten metal back into ingots.", ["cw.molten", "cw.shape"], 2, 6, opt=True, hide=True),
     Q("cw.head", f"item:{W}iron_pickaxe_head", "Casting a Head", "Put a pattern under a &6Spout&r on a Depot or belt and pipe in molten metal. Pickaxe, axe, katana, glaive, mace and hammer heads take 300 mB, "
       "sword and hoe heads 200 mB, a shovel head 100 mB.", ["cw.shape", "cw.molten", "b.spout"], 6, 3, size=1.25, xp=80),
-    Q("cw.tool", "item:minecraft:iron_pickaxe", "Handle plus Head", "Put a head and a Handle anywhere in the crafting grid. Gold, diamond and netherite tools work the same way, "
-      "and a diamond tool still becomes netherite at a Smithing Table.\n@card:create_wt:dependencies/minecraft/iron_pickaxe", ["cw.head", "cw.handle"], 8, 3, size=1.5, sh="gear", xp=100),
+    Q("cw.tool", "item:minecraft:iron_pickaxe", "Handle plus Head", "Put a head and a Handle anywhere in the crafting grid. Every metal works the same way, "
+      "and a diamond tool (diamonds pressed into an iron head) still becomes netherite at a Smithing Table.\n@card:create_wt:dependencies/minecraft/iron_pickaxe", ["cw.head", "cw.handle"], 8, 3, size=1.5, sh="gear", xp=100),
     Q("cw.weapons", f"item:{W}iron_katana", "Four New Weapons", "The &6Katana&r, &6Glaive&r, &6Mace&r and &6Hammer&r. Wooden and stone ones are crafted the old way; "
       "metal ones are cast like tools, in every metal from copper to netherite.", "cw.tool", 10, 3, xp=60),
-    Q("cw.mace", f"item:{W}diamond_mace", None, "A diamond head needs molten diamond: melt diamonds in the heated mixer.", "cw.weapons", 12, 3, opt=True),
+    Q("cw.mace", f"item:{W}diamond_mace", None, "Diamond does not melt. Press three diamonds into the iron head in a Basin.\n@card:convergence:compacting/diamond_mace_head", "cw.weapons", 12, 3, opt=True),
 
     Q("an.iron", f"item:{AN}netherite_iron_ingot", "Advanced Netherite", "Four more tiers above netherite. Each ingot is the last one plus its material: "
       "netherite with iron, then gold, then emerald, then diamond.\n@img:st_advnether\n"

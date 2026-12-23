@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.convergence.firebox.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["BasinRecipeMixin"],
+  "client": ["BasinCategoryMixin"],
+  "injectors": {"defaultRequire": 1}
+}

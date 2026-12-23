@@ -415,6 +415,7 @@ DEFAULT_TAGS = {
     "c:water": "minecraft:water_bucket", "c:ingots/copper": "minecraft:copper_ingot", "c:ingots/brass": "create:brass_ingot",
     "c:ingots/zinc": "create:zinc_ingot", "c:ingots/wolfram": "subterrous:wolfram_ingot",
     "c:planks": "minecraft:oak_planks", "minecraft:planks": "minecraft:oak_planks", "c:logs": "minecraft:oak_log",
+    "c:nuggets/diamond": "create_wt:diamond_nugget",
     "convergence:orb_trophies/ice": "cataclysm:black_steel_ingot",
     "c:gems/diamond": "minecraft:diamond", "c:gems/emerald": "minecraft:emerald", "c:dusts/redstone": "minecraft:redstone",
     "c:nuggets/iron": "minecraft:iron_nugget", "c:nuggets/gold": "minecraft:gold_nugget",

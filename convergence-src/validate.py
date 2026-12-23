@@ -66,6 +66,8 @@ def walk(o, where):
     if isinstance(o, dict):
         if "amount" in o and ("tag" in o or "fluid" in o or "fluids" in o):
             return  # fluid ingredient
+        if "amount" in o and "id" in o and "count" not in o:
+            return  # fluid result
         for k, v in o.items():
             if k == "components":
                 continue

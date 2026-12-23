@@ -1,4 +1,7 @@
 {
+ "a.tiny": [
+  "cw.handle"
+ ],
  "ar.thread": [
   "th.arcana"
  ],
@@ -29,16 +32,6 @@
  "c.motor": [
   "e.tesla"
  ],
- "c.tank": [
-  "b.tank",
-  "b.spout"
- ],
- "cg.blaze": [
-  "b.tank"
- ],
- "cg.engine": [
-  "b.tank"
- ],
  "cg.hammer": [
   "v.tank",
   "v.piston"
@@ -54,9 +47,6 @@
  ],
  "d.window": [
   "tc.plating"
- ],
- "e.pump": [
-  "b.pump"
  ],
  "e.servo": [
   "v.bearing"
@@ -122,9 +112,6 @@
  "pp.hook": [
   "a.sheet"
  ],
- "pp.jet": [
-  "b.pump"
- ],
  "pp.legs": [
   "b.sheet"
  ],
@@ -135,7 +122,6 @@
   "a.sheet"
  ],
  "pp.tosaki": [
-  "b.tank",
   "a.sheet"
  ],
  "s.orb.blood": [

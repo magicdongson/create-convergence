@@ -630,6 +630,14 @@
       "required": false
     },
     {
+      "id": "create_wt:gem_pattern",
+      "required": false
+    },
+    {
+      "id": "create_wt:molten_diamond_bucket",
+      "required": false
+    },
+    {
       "id": "legendarysurvivaloverhaul:sponge",
       "required": false
     },
