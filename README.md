@@ -8,7 +8,8 @@ Ashen-styled resource bundle. Full technical notes: **HANDOFF.md**. Player overv
    `git clone <repo-url> "Create Convergence"`
 2. In that folder: `cp instance.portable.cfg instance.cfg` (Windows: `copy instance.portable.cfg instance.cfg`)
 3. Download the third-party mods: `python3 tools/fetch_mods.py` (needs Python 3; verifies every file's SHA-1).
-4. Restart Prism if the instance does not show up (it only rescans when that folder changes). Pick your Java 21 in instance settings if Prism asks. Memory is set to 8 GB.
+   Then run `sh tools/fetch_external.sh` (Windows: from Git Bash) for The Ravenous, which may only come from CurseForge.
+4. Restart Prism if the instance does not show up (it only rescans when that folder changes). Pick your Java 21 in instance settings if Prism asks. Memory is set to 10 GB.
 
 Worlds (`minecraft/saves`) are not in the repo. Share a world separately or play on a server.
 
