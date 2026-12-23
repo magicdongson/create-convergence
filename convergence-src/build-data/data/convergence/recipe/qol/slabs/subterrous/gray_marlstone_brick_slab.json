@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "subterrous:gray_marlstone_brick_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "subterrous:gray_marlstone_bricks"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "subterrous"
+    }
+  ]
+}

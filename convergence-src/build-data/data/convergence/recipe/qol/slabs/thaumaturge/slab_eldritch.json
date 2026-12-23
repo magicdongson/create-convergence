@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "thaumaturge:slab_eldritch"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumaturge:stone_eldritch_tile"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ]
+}

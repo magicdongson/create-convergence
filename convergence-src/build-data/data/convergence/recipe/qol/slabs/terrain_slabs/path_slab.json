@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "terrain_slabs:path_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:dirt_path"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terrain_slabs"
+    }
+  ]
+}

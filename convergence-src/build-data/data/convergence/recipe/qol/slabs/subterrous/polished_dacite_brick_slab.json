@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "subterrous:polished_dacite_brick_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "subterrous:polished_dacite_bricks"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "subterrous"
+    }
+  ]
+}

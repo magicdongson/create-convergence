@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "cataclysm:chorus_trapdoor",
+      "required": false
+    }
+  ]
+}

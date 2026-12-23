@@ -1,0 +1,31 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "natures_spirit:saxaul_log"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "natures_spirit:stripped_saxaul_log"
+    },
+    {
+      "id": "farmersdelight:tree_bark"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "natures_spirit"
+    }
+  ]
+}

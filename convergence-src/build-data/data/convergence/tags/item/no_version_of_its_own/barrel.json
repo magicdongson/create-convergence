@@ -1,0 +1,189 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ars_nouveau:archwood_slab",
+      "required": false
+    },
+    {
+      "id": "cataclysm:chorus_slab",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_treated_wood_horizontal",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_treated_wood_packaged",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:slab_treated_wood_vertical",
+      "required": false
+    },
+    {
+      "id": "minecraft:acacia_slab",
+      "required": false
+    },
+    {
+      "id": "minecraft:bamboo_slab",
+      "required": false
+    },
+    {
+      "id": "minecraft:birch_slab",
+      "required": false
+    },
+    {
+      "id": "minecraft:cherry_slab",
+      "required": false
+    },
+    {
+      "id": "minecraft:dark_oak_slab",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle_slab",
+      "required": false
+    },
+    {
+      "id": "minecraft:mangrove_slab",
+      "required": false
+    },
+    {
+      "id": "minecraft:oak_slab",
+      "required": false
+    },
+    {
+      "id": "minecraft:spruce_slab",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:powdery_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:aspen_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:cedar_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:coconut_mosaic_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:coconut_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:cypress_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:fir_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:ghaf_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:joshua_mosaic_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:joshua_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:larch_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:mahogany_mosaic_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:mahogany_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:maple_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:olive_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:palo_verde_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:redwood_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:saxaul_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:sugi_mosaic_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:sugi_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:willow_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:wisteria_mosaic_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:wisteria_slab",
+      "required": false
+    },
+    {
+      "id": "occultism:otherplanks_slab",
+      "required": false
+    },
+    {
+      "id": "subterrous:rootwood_slab",
+      "required": false
+    },
+    {
+      "id": "subterrous:virid_slab",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:slab_greatwood",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:slab_silverwood",
+      "required": false
+    },
+    {
+      "id": "upfall:gildroot_slab",
+      "required": false
+    },
+    {
+      "id": "upfall:ironbark_slab",
+      "required": false
+    },
+    {
+      "id": "upfall:skyreach_slab",
+      "required": false
+    },
+    {
+      "id": "upfall:woven_slab",
+      "required": false
+    }
+  ]
+}

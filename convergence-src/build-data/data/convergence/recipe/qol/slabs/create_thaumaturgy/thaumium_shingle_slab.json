@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "create_thaumaturgy:thaumium_shingle_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_thaumaturgy:thaumium_shingles"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_thaumaturgy"
+    }
+  ]
+}

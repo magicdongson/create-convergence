@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "undead_revamp2:bostrokestone"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "undead_revamp2:cobbledbostroxslab"
+  }
+}

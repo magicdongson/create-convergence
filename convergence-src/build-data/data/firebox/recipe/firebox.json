@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "BFB",
+    "BBB"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/iron"
+    },
+    "G": {
+      "item": "minecraft:iron_bars"
+    },
+    "B": {
+      "item": "minecraft:bricks"
+    },
+    "F": {
+      "tag": "c:player_workstations/furnaces"
+    }
+  },
+  "result": {
+    "id": "firebox:firebox",
+    "count": 1
+  }
+}

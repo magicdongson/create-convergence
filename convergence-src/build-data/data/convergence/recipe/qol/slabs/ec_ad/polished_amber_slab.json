@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "ec_ad:polished_amber_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ec_ad:polished_amber"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ec_ad"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "wan_ancient_beasts:straw_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "wan_ancient_beasts:straw_block"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "wan_ancient_beasts"
+    }
+  ]
+}

@@ -370,6 +370,14 @@ All three `claude/` branches are in main. Their notes stay at the root: `HANDOFF
 
 - **Nether loot that never loaded:** Kaleidoscope Nether and My Nether's Delight describe their bastion chest and piglin barter loot in a form the game rejects. `84_end_nether.py` writes the same entries in one that loads.
 
+### Quality-of-life recipes, slabs and woods (not yet tried in game)
+- `97c_qol.py`: recipes in the spirit of Az's QoL Recipes, on this pack's own stations (chopping board, bamboo tray, Create machines).
+- `97d_any_block_any_wood.py`: two slabs side by side make their block, and every wood works where oak does (Create casings, saw, Immersive Engineering sawmill, furniture, chests).
+  - Undead Revamp's bostrox slabs cost full blocks now (3 for 6). At the old price two slabs back to a block made free bostrox.
+  - `OWN`: the plain chest, crafting table, bookshelf, barrel, composter and chiseled bookshelf refuse BetterEnd and BetterNether woods, which have their own version.
+- `tools/qol_page.py <out.html> <instance>` draws the recipe list with sprites (set `PACK_MODS` to the instance's mods folder).
+- `package.py` needs `kaleidoscope_compat-*.jar` next to the output jar, or it leaves out `packs/zz_top` without an error.
+
 ### Server zip (Crafty 4)
 - Contents: the NeoForge 21.1.268 server install, `config` without client files, and every mod except the client-only ones: IrisExtension, blurperfected, dioramaframed, dynamicsurroundings, emi_enchanting, emiffect, entity_model_features, entity_texture_features, immersiveoverlays, iris, livinghorizons, packview, remi, shaderfixes, sodium, sorted, thinoutline, voxy (not Voxy World Gen), weatherglass, Toadlib. Not in the repo; make a new one after every pack update.
 - Crafty always runs `java -jar <file> nogui` on an imported zip, so a small `server.jar` in the zip starts NeoForge with its argument files.

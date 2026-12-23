@@ -1,0 +1,97 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "betterend:dragon_tree_stairs",
+      "required": false
+    },
+    {
+      "id": "betterend:end_lotus_stairs",
+      "required": false
+    },
+    {
+      "id": "betterend:helix_tree_stairs",
+      "required": false
+    },
+    {
+      "id": "betterend:jellyshroom_stairs",
+      "required": false
+    },
+    {
+      "id": "betterend:lacugrove_stairs",
+      "required": false
+    },
+    {
+      "id": "betterend:lucernia_stairs",
+      "required": false
+    },
+    {
+      "id": "betterend:mossy_glowshroom_stairs",
+      "required": false
+    },
+    {
+      "id": "betterend:pythadendron_stairs",
+      "required": false
+    },
+    {
+      "id": "betterend:tenanea_stairs",
+      "required": false
+    },
+    {
+      "id": "betterend:umbrella_tree_stairs",
+      "required": false
+    },
+    {
+      "id": "betternether:anchor_tree_stairs",
+      "required": false
+    },
+    {
+      "id": "betternether:gloomwood_dark_stairs",
+      "required": false
+    },
+    {
+      "id": "betternether:gloomwood_stairs",
+      "required": false
+    },
+    {
+      "id": "betternether:mushroom_fir_stairs",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_mushroom_stairs",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_reed_stairs",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_sakura_stairs",
+      "required": false
+    },
+    {
+      "id": "betternether:rubeus_stairs",
+      "required": false
+    },
+    {
+      "id": "betternether:stalagnate_stairs",
+      "required": false
+    },
+    {
+      "id": "betternether:wart_stairs",
+      "required": false
+    },
+    {
+      "id": "betternether:willow_stairs",
+      "required": false
+    },
+    {
+      "id": "subterrous:rootwood_stairs",
+      "required": false
+    },
+    {
+      "id": "subterrous:virid_stairs",
+      "required": false
+    }
+  ]
+}

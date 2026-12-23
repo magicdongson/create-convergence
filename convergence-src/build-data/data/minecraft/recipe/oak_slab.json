@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "convergence:oak_for/slab"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "minecraft:oak_slab"
+  },
+  "group": "wooden_slab"
+}

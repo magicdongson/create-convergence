@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "subterrous:polished_gabbro_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "subterrous:polished_gabbro"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "subterrous"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "framedblocks:framed_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "framedblocks:framed_cube"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "framedblocks"
+    }
+  ]
+}

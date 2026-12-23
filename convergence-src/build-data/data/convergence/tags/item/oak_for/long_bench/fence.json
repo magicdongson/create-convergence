@@ -1,0 +1,241 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:oak_fence",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:archwood_fence",
+      "required": false
+    },
+    {
+      "id": "betterend:dragon_tree_fence",
+      "required": false
+    },
+    {
+      "id": "betterend:end_lotus_fence",
+      "required": false
+    },
+    {
+      "id": "betterend:helix_tree_fence",
+      "required": false
+    },
+    {
+      "id": "betterend:jellyshroom_fence",
+      "required": false
+    },
+    {
+      "id": "betterend:lacugrove_fence",
+      "required": false
+    },
+    {
+      "id": "betterend:lucernia_fence",
+      "required": false
+    },
+    {
+      "id": "betterend:mossy_glowshroom_fence",
+      "required": false
+    },
+    {
+      "id": "betterend:pythadendron_fence",
+      "required": false
+    },
+    {
+      "id": "betterend:tenanea_fence",
+      "required": false
+    },
+    {
+      "id": "betterend:umbrella_tree_fence",
+      "required": false
+    },
+    {
+      "id": "betternether:anchor_tree_fence",
+      "required": false
+    },
+    {
+      "id": "betternether:gloomwood_dark_fence",
+      "required": false
+    },
+    {
+      "id": "betternether:gloomwood_fence",
+      "required": false
+    },
+    {
+      "id": "betternether:mushroom_fir_fence",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_mushroom_fence",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_reed_fence",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_sakura_fence",
+      "required": false
+    },
+    {
+      "id": "betternether:rubeus_fence",
+      "required": false
+    },
+    {
+      "id": "betternether:stalagnate_fence",
+      "required": false
+    },
+    {
+      "id": "betternether:wart_fence",
+      "required": false
+    },
+    {
+      "id": "betternether:willow_fence",
+      "required": false
+    },
+    {
+      "id": "cataclysm:chorus_fence",
+      "required": false
+    },
+    {
+      "id": "minecraft:acacia_fence",
+      "required": false
+    },
+    {
+      "id": "minecraft:birch_fence",
+      "required": false
+    },
+    {
+      "id": "minecraft:cherry_fence",
+      "required": false
+    },
+    {
+      "id": "minecraft:crimson_fence",
+      "required": false
+    },
+    {
+      "id": "minecraft:dark_oak_fence",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle_fence",
+      "required": false
+    },
+    {
+      "id": "minecraft:mangrove_fence",
+      "required": false
+    },
+    {
+      "id": "minecraft:spruce_fence",
+      "required": false
+    },
+    {
+      "id": "minecraft:warped_fence",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:powdery_fence",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:aspen_fence",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:cedar_fence",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:coconut_fence",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:cypress_fence",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:fir_fence",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:ghaf_fence",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:joshua_fence",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:larch_fence",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:mahogany_fence",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:maple_fence",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:olive_fence",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:palo_verde_fence",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:redwood_fence",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:saxaul_fence",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:sugi_fence",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:willow_fence",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:wisteria_fence",
+      "required": false
+    },
+    {
+      "id": "occultism:otherplanks_fence",
+      "required": false
+    },
+    {
+      "id": "subterrous:rootwood_fence",
+      "required": false
+    },
+    {
+      "id": "subterrous:virid_fence",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:fence_greatwood",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:fence_silverwood",
+      "required": false
+    },
+    {
+      "id": "upfall:gildroot_fence",
+      "required": false
+    },
+    {
+      "id": "upfall:ironbark_fence",
+      "required": false
+    },
+    {
+      "id": "upfall:skyreach_fence",
+      "required": false
+    }
+  ]
+}

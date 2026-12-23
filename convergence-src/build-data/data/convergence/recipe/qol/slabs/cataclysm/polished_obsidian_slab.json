@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "cataclysm:polished_obsidian_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "cataclysm:polished_obsidian"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    }
+  ]
+}

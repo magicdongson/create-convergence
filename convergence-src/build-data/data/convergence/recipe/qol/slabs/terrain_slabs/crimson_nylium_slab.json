@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "terrain_slabs:crimson_nylium_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:crimson_nylium"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terrain_slabs"
+    }
+  ]
+}

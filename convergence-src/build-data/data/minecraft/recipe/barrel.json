@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PSP",
+    "P P",
+    "PAP"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "A": {
+      "tag": "convergence:no_version_of_its_own/barrel"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:barrel"
+  }
+}

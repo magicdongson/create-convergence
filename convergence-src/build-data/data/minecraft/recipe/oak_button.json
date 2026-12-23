@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "#"
+  ],
+  "key": {
+    "#": {
+      "tag": "convergence:oak_for/button"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:oak_button"
+  },
+  "group": "wooden_button"
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "upfall:cobbled_pearlstone_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "upfall:cobbled_pearlstone"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "upfall"
+    }
+  ]
+}

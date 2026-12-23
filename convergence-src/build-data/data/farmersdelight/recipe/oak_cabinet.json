@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "fd_cabinet",
+  "key": {
+    "D": {
+      "tag": "convergence:oak_for/oak_cabinet/trapdoor"
+    },
+    "_": {
+      "tag": "convergence:oak_for/oak_cabinet/slab"
+    }
+  },
+  "pattern": [
+    "___",
+    "D D",
+    "___"
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmersdelight:oak_cabinet"
+  }
+}

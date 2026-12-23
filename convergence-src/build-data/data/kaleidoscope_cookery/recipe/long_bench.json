@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "tag": "convergence:oak_for/long_bench/fence"
+    },
+    "P": {
+      "tag": "convergence:oak_for/long_bench/planks"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "PPP",
+    "FSF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_cookery:long_bench"
+  }
+}

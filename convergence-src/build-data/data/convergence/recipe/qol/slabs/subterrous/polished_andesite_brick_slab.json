@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "subterrous:polished_andesite_brick_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "subterrous:polished_andesite_bricks"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "subterrous"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:composter",
+      "required": false
+    },
+    {
+      "id": "betterend:dragon_tree_composter",
+      "required": false
+    },
+    {
+      "id": "betterend:end_lotus_composter",
+      "required": false
+    },
+    {
+      "id": "betterend:helix_tree_composter",
+      "required": false
+    },
+    {
+      "id": "betterend:jellyshroom_composter",
+      "required": false
+    },
+    {
+      "id": "betterend:lacugrove_composter",
+      "required": false
+    },
+    {
+      "id": "betterend:lucernia_composter",
+      "required": false
+    },
+    {
+      "id": "betterend:mossy_glowshroom_composter",
+      "required": false
+    },
+    {
+      "id": "betterend:pythadendron_composter",
+      "required": false
+    },
+    {
+      "id": "betterend:tenanea_composter",
+      "required": false
+    },
+    {
+      "id": "betterend:umbrella_tree_composter",
+      "required": false
+    },
+    {
+      "id": "betternether:anchor_tree_composter",
+      "required": false
+    },
+    {
+      "id": "betternether:crimson_composter",
+      "required": false
+    },
+    {
+      "id": "betternether:gloomwood_composter",
+      "required": false
+    },
+    {
+      "id": "betternether:gloomwood_dark_composter",
+      "required": false
+    },
+    {
+      "id": "betternether:mushroom_fir_composter",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_mushroom_composter",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_reed_composter",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_sakura_composter",
+      "required": false
+    },
+    {
+      "id": "betternether:rubeus_composter",
+      "required": false
+    },
+    {
+      "id": "betternether:stalagnate_composter",
+      "required": false
+    },
+    {
+      "id": "betternether:warped_composter",
+      "required": false
+    },
+    {
+      "id": "betternether:wart_composter",
+      "required": false
+    },
+    {
+      "id": "betternether:willow_composter",
+      "required": false
+    }
+  ]
+}

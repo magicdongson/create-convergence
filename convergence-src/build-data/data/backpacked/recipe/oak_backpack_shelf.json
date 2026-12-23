@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "tag": "convergence:oak_for/oak_backpack_shelf/slab"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "HHH",
+    "S S"
+  ],
+  "result": {
+    "count": 4,
+    "id": "backpacked:oak_backpack_shelf"
+  }
+}

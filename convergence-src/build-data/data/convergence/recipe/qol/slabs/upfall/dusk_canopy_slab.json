@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "upfall:dusk_canopy_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "upfall:dusk_canopy"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "upfall"
+    }
+  ]
+}

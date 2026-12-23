@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "undead_revamp2:bostrokestone"
+  },
+  "result": {
+    "id": "undead_revamp2:cobbledbostroxslab",
+    "count": 2
+  }
+}

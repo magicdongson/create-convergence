@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "terrain_slabs:terrain_red_sandstone_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:red_sandstone"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terrain_slabs"
+    }
+  ]
+}

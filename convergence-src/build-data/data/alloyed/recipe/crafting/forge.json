@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "F": {
+      "tag": "c:player_workstations/furnaces"
+    },
+    "D": {
+      "item": "minecraft:deepslate"
+    }
+  },
+  "pattern": [
+    "III",
+    "IFI",
+    "DDD"
+  ],
+  "result": {
+    "id": "alloyed:forge",
+    "count": 1
+  }
+}

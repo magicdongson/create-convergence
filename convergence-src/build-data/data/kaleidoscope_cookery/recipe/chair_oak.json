@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "tag": "convergence:oak_for/chair_oak/fence"
+    },
+    "S": {
+      "tag": "convergence:oak_for/chair_oak/slab"
+    }
+  },
+  "pattern": [
+    "F  ",
+    "SSS",
+    "F F"
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_cookery:chair_oak"
+  }
+}

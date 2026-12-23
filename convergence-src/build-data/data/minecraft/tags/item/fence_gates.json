@@ -1,0 +1,97 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ars_nouveau:archwood_fence_gate",
+      "required": false
+    },
+    {
+      "id": "betterend:dragon_tree_gate",
+      "required": false
+    },
+    {
+      "id": "betterend:end_lotus_gate",
+      "required": false
+    },
+    {
+      "id": "betterend:helix_tree_gate",
+      "required": false
+    },
+    {
+      "id": "betterend:jellyshroom_gate",
+      "required": false
+    },
+    {
+      "id": "betterend:lacugrove_gate",
+      "required": false
+    },
+    {
+      "id": "betterend:lucernia_gate",
+      "required": false
+    },
+    {
+      "id": "betterend:mossy_glowshroom_gate",
+      "required": false
+    },
+    {
+      "id": "betterend:pythadendron_gate",
+      "required": false
+    },
+    {
+      "id": "betterend:tenanea_gate",
+      "required": false
+    },
+    {
+      "id": "betterend:umbrella_tree_gate",
+      "required": false
+    },
+    {
+      "id": "betternether:anchor_tree_gate",
+      "required": false
+    },
+    {
+      "id": "betternether:gloomwood_dark_gate",
+      "required": false
+    },
+    {
+      "id": "betternether:gloomwood_gate",
+      "required": false
+    },
+    {
+      "id": "betternether:mushroom_fir_gate",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_mushroom_gate",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_reed_gate",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_sakura_gate",
+      "required": false
+    },
+    {
+      "id": "betternether:rubeus_gate",
+      "required": false
+    },
+    {
+      "id": "betternether:stalagnate_gate",
+      "required": false
+    },
+    {
+      "id": "betternether:wart_gate",
+      "required": false
+    },
+    {
+      "id": "betternether:willow_gate",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:powdery_fence_gate",
+      "required": false
+    }
+  ]
+}

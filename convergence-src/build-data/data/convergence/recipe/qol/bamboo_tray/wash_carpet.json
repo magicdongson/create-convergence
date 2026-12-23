@@ -1,0 +1,18 @@
+{
+  "type": "kaleidoscope_cookery:bamboo_tray",
+  "subtype": "wetting",
+  "duration": 900,
+  "ingredient": {
+    "tag": "convergence:dyed/carpet"
+  },
+  "result": {
+    "id": "minecraft:white_carpet",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "kaleidoscope_cookery"
+    }
+  ]
+}

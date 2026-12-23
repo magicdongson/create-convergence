@@ -1,0 +1,101 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ars_nouveau:archwood_sign",
+      "required": false
+    },
+    {
+      "id": "betterend:dragon_tree_sign",
+      "required": false
+    },
+    {
+      "id": "betterend:end_lotus_sign",
+      "required": false
+    },
+    {
+      "id": "betterend:helix_tree_sign",
+      "required": false
+    },
+    {
+      "id": "betterend:jellyshroom_sign",
+      "required": false
+    },
+    {
+      "id": "betterend:lacugrove_sign",
+      "required": false
+    },
+    {
+      "id": "betterend:lucernia_sign",
+      "required": false
+    },
+    {
+      "id": "betterend:mossy_glowshroom_sign",
+      "required": false
+    },
+    {
+      "id": "betterend:pythadendron_sign",
+      "required": false
+    },
+    {
+      "id": "betterend:tenanea_sign",
+      "required": false
+    },
+    {
+      "id": "betterend:umbrella_tree_sign",
+      "required": false
+    },
+    {
+      "id": "betternether:anchor_tree_sign",
+      "required": false
+    },
+    {
+      "id": "betternether:gloomwood_dark_sign",
+      "required": false
+    },
+    {
+      "id": "betternether:gloomwood_sign",
+      "required": false
+    },
+    {
+      "id": "betternether:mushroom_fir_sign",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_mushroom_sign",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_reed_sign",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_sakura_sign",
+      "required": false
+    },
+    {
+      "id": "betternether:rubeus_sign",
+      "required": false
+    },
+    {
+      "id": "betternether:stalagnate_sign",
+      "required": false
+    },
+    {
+      "id": "betternether:wart_sign",
+      "required": false
+    },
+    {
+      "id": "betternether:willow_sign",
+      "required": false
+    },
+    {
+      "id": "subterrous:rootwood_sign",
+      "required": false
+    },
+    {
+      "id": "subterrous:virid_sign",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "##",
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "tag": "convergence:oak_for/door"
+    }
+  },
+  "result": {
+    "count": 3,
+    "id": "minecraft:oak_door"
+  },
+  "group": "wooden_door"
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "terrain_slabs:orange_terracotta_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:orange_terracotta"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terrain_slabs"
+    }
+  ]
+}

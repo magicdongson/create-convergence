@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:oak_planks",
+      "required": false
+    },
+    {
+      "id": "betternether:gloomwood_transition_planks",
+      "required": false
+    },
+    {
+      "id": "upfall:woven_planks",
+      "required": false
+    }
+  ]
+}

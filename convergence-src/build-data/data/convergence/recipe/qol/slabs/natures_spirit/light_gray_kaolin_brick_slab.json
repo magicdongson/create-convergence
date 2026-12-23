@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "natures_spirit:light_gray_kaolin_brick_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "natures_spirit:light_gray_kaolin_bricks"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "natures_spirit"
+    }
+  ]
+}

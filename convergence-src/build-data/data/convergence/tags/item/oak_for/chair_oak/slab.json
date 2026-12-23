@@ -1,0 +1,209 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:oak_slab",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:archwood_slab",
+      "required": false
+    },
+    {
+      "id": "betterend:dragon_tree_slab",
+      "required": false
+    },
+    {
+      "id": "betterend:end_lotus_slab",
+      "required": false
+    },
+    {
+      "id": "betterend:helix_tree_slab",
+      "required": false
+    },
+    {
+      "id": "betterend:jellyshroom_slab",
+      "required": false
+    },
+    {
+      "id": "betterend:lacugrove_slab",
+      "required": false
+    },
+    {
+      "id": "betterend:lucernia_slab",
+      "required": false
+    },
+    {
+      "id": "betterend:mossy_glowshroom_slab",
+      "required": false
+    },
+    {
+      "id": "betterend:pythadendron_slab",
+      "required": false
+    },
+    {
+      "id": "betterend:tenanea_slab",
+      "required": false
+    },
+    {
+      "id": "betterend:umbrella_tree_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:anchor_tree_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:gloomwood_dark_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:gloomwood_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:mushroom_fir_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_mushroom_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_reed_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_sakura_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:rubeus_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:stalagnate_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:wart_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:willow_slab",
+      "required": false
+    },
+    {
+      "id": "cataclysm:chorus_slab",
+      "required": false
+    },
+    {
+      "id": "mynethersdelight:powdery_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:aspen_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:cedar_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:coconut_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:cypress_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:fir_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:ghaf_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:joshua_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:larch_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:mahogany_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:maple_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:olive_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:palo_verde_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:redwood_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:saxaul_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:sugi_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:willow_slab",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:wisteria_slab",
+      "required": false
+    },
+    {
+      "id": "occultism:otherplanks_slab",
+      "required": false
+    },
+    {
+      "id": "subterrous:rootwood_slab",
+      "required": false
+    },
+    {
+      "id": "subterrous:virid_slab",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:slab_greatwood",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:slab_silverwood",
+      "required": false
+    },
+    {
+      "id": "upfall:gildroot_slab",
+      "required": false
+    },
+    {
+      "id": "upfall:ironbark_slab",
+      "required": false
+    },
+    {
+      "id": "upfall:skyreach_slab",
+      "required": false
+    },
+    {
+      "id": "upfall:woven_slab",
+      "required": false
+    }
+  ]
+}

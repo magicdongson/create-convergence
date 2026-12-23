@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " # ",
+    "#X#",
+    " # "
+  ],
+  "key": {
+    "#": {
+      "tag": "minecraft:logs"
+    },
+    "X": {
+      "tag": "c:player_workstations/furnaces"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:smoker"
+  }
+}

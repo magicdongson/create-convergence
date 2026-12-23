@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "XXX",
+    "#A#"
+  ],
+  "key": {
+    "#": {
+      "tag": "minecraft:planks"
+    },
+    "X": {
+      "item": "minecraft:book"
+    },
+    "A": {
+      "tag": "convergence:no_version_of_its_own/bookshelf"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:bookshelf"
+  }
+}

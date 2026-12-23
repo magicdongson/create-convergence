@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "terrain_slabs:terrain_cobblestone_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:cobblestone"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terrain_slabs"
+    }
+  ]
+}

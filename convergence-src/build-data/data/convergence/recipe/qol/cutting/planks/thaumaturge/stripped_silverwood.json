@@ -1,0 +1,25 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "thaumaturge:stripped_silverwood"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "thaumaturge:plank_silverwood",
+      "count": 6
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ]
+}

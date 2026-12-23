@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "tag": "convergence:oak_for/pressure_plate"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:oak_pressure_plate"
+  },
+  "group": "wooden_pressure_plate"
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "ars_nouveau:smooth_gilded_sourcestone_basketweave_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "ars_nouveau:smooth_gilded_sourcestone_basketweave"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ]
+}

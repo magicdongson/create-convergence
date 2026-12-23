@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "# #",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "convergence:oak_for/boat"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:oak_boat"
+  },
+  "group": "boat"
+}

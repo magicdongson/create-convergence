@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:blasting",
+  "category": "blocks",
+  "cookingtime": 900,
+  "experience": 9.0,
+  "ingredient": {
+    "tag": "c:storage_blocks/raw_silver"
+  },
+  "result": {
+    "id": "immersiveengineering:storage_silver",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "alloyed:cut_weathered_bronze_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "alloyed:cut_weathered_bronze"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloyed"
+    }
+  ]
+}

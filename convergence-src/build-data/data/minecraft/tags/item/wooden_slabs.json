@@ -1,0 +1,97 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "betterend:dragon_tree_slab",
+      "required": false
+    },
+    {
+      "id": "betterend:end_lotus_slab",
+      "required": false
+    },
+    {
+      "id": "betterend:helix_tree_slab",
+      "required": false
+    },
+    {
+      "id": "betterend:jellyshroom_slab",
+      "required": false
+    },
+    {
+      "id": "betterend:lacugrove_slab",
+      "required": false
+    },
+    {
+      "id": "betterend:lucernia_slab",
+      "required": false
+    },
+    {
+      "id": "betterend:mossy_glowshroom_slab",
+      "required": false
+    },
+    {
+      "id": "betterend:pythadendron_slab",
+      "required": false
+    },
+    {
+      "id": "betterend:tenanea_slab",
+      "required": false
+    },
+    {
+      "id": "betterend:umbrella_tree_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:anchor_tree_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:gloomwood_dark_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:gloomwood_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:mushroom_fir_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_mushroom_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_reed_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:nether_sakura_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:rubeus_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:stalagnate_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:wart_slab",
+      "required": false
+    },
+    {
+      "id": "betternether:willow_slab",
+      "required": false
+    },
+    {
+      "id": "subterrous:rootwood_slab",
+      "required": false
+    },
+    {
+      "id": "subterrous:virid_slab",
+      "required": false
+    }
+  ]
+}

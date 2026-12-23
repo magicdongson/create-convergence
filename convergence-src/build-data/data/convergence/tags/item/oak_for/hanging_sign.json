@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:stripped_oak_log",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:stripped_log_greatwood",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:stripped_log_silverwood",
+      "required": false
+    },
+    {
+      "id": "upfall:stripped_gildroot_log",
+      "required": false
+    },
+    {
+      "id": "upfall:stripped_ironbark_log",
+      "required": false
+    },
+    {
+      "id": "upfall:stripped_skyreach_log",
+      "required": false
+    }
+  ]
+}

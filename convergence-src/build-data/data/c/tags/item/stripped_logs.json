@@ -1,0 +1,109 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "betternether:gloomwood_dark_stripped_log",
+      "required": false
+    },
+    {
+      "id": "betternether:gloomwood_stripped_log",
+      "required": false
+    },
+    {
+      "id": "betternether:gloomwood_transition_stripped_log",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:stripped_alluaudia_bundle",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:stripped_aspen_log",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:stripped_cedar_log",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:stripped_coconut_log",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:stripped_cypress_log",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:stripped_fir_log",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:stripped_ghaf_log",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:stripped_joshua_bundle",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:stripped_larch_log",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:stripped_mahogany_log",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:stripped_maple_log",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:stripped_olive_log",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:stripped_palo_verde_log",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:stripped_redwood_log",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:stripped_saxaul_log",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:stripped_sugi_log",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:stripped_willow_log",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:stripped_wisteria_log",
+      "required": false
+    },
+    {
+      "id": "occultism:stripped_otherworld_log",
+      "required": false
+    },
+    {
+      "id": "occultism:stripped_otherworld_log_natural",
+      "required": false
+    },
+    {
+      "id": "upfall:stripped_gildroot_log",
+      "required": false
+    },
+    {
+      "id": "upfall:stripped_ironbark_log",
+      "required": false
+    },
+    {
+      "id": "upfall:stripped_skyreach_log",
+      "required": false
+    }
+  ]
+}

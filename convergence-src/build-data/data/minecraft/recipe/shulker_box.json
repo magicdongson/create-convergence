@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "-",
+    "#",
+    "-"
+  ],
+  "key": {
+    "-": {
+      "item": "minecraft:shulker_shell"
+    },
+    "#": {
+      "tag": "convergence:any/chest"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:shulker_box"
+  }
+}

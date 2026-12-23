@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "tag": "convergence:oak_for/eight_immortals_table/fence"
+    },
+    "P": {
+      "tag": "convergence:oak_for/eight_immortals_table/planks"
+    }
+  },
+  "pattern": [
+    "FPF",
+    "PPP",
+    "FPF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "kaleidoscope_cookery:eight_immortals_table"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "pedestalItems": [
+    {
+      "tag": "minecraft:saplings"
+    },
+    {
+      "tag": "c:gems/emerald"
+    },
+    {
+      "tag": "c:player_workstations/crafting_tables"
+    },
+    {
+      "item": "minecraft:brewing_stand"
+    }
+  ],
+  "reagent": {
+    "item": "ars_nouveau:wixie_shards"
+  },
+  "result": {
+    "count": 1,
+    "id": "ars_nouveau:wixie_charm"
+  },
+  "sourceCost": 0
+}

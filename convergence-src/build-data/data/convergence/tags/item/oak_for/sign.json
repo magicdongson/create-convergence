@@ -1,0 +1,41 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:oak_planks",
+      "required": false
+    },
+    {
+      "id": "betternether:gloomwood_transition_planks",
+      "required": false
+    },
+    {
+      "id": "cataclysm:chorus_planks",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:plank_greatwood",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:plank_silverwood",
+      "required": false
+    },
+    {
+      "id": "upfall:gildroot_planks",
+      "required": false
+    },
+    {
+      "id": "upfall:ironbark_planks",
+      "required": false
+    },
+    {
+      "id": "upfall:skyreach_planks",
+      "required": false
+    },
+    {
+      "id": "upfall:woven_planks",
+      "required": false
+    }
+  ]
+}

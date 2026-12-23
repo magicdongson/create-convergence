@@ -1,0 +1,25 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "betterend:dragon_tree_stripped_bark"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "id": "betterend:dragon_tree_planks",
+      "count": 6
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterend"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

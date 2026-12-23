@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "convergence:oak_for/trapdoor"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "minecraft:oak_trapdoor"
+  },
+  "group": "wooden_trapdoor"
+}

@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "  P",
+    "PLP",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:gems/diamond"
+    },
+    "L": {
+      "item": "minecraft:golden_horse_armor"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:diamond_horse_armor"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

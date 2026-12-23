@@ -1,0 +1,19 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "convergence:dyed/carpet"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:white_carpet"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

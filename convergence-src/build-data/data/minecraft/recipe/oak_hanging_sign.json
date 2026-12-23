@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X X",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "convergence:oak_for/hanging_sign"
+    },
+    "X": {
+      "item": "minecraft:chain"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "minecraft:oak_hanging_sign"
+  },
+  "group": "hanging_sign"
+}

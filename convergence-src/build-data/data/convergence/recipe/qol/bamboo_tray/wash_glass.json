@@ -1,0 +1,18 @@
+{
+  "type": "kaleidoscope_cookery:bamboo_tray",
+  "subtype": "wetting",
+  "duration": 900,
+  "ingredient": {
+    "tag": "convergence:dyed/glass"
+  },
+  "result": {
+    "id": "minecraft:glass",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "kaleidoscope_cookery"
+    }
+  ]
+}

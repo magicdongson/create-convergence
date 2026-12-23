@@ -1,0 +1,19 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "convergence:dyed/terracotta"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:terracotta"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

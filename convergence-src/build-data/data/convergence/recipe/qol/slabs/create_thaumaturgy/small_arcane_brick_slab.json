@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "create_thaumaturgy:small_arcane_brick_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_thaumaturgy:small_arcane_bricks"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_thaumaturgy"
+    }
+  ]
+}

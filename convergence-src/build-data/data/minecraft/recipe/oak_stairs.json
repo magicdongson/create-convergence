@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "convergence:oak_for/stairs"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "minecraft:oak_stairs"
+  },
+  "group": "wooden_stairs"
+}

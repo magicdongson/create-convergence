@@ -1,0 +1,113 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:oak_trapdoor",
+      "required": false
+    },
+    {
+      "id": "cataclysm:chorus_trapdoor",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:aspen_trapdoor",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:cedar_trapdoor",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:coconut_trapdoor",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:cypress_trapdoor",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:fir_trapdoor",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:ghaf_trapdoor",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:joshua_trapdoor",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:larch_trapdoor",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:mahogany_trapdoor",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:maple_trapdoor",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:olive_trapdoor",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:palo_verde_trapdoor",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:redwood_trapdoor",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:saxaul_trapdoor",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:sugi_trapdoor",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:willow_trapdoor",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:wisteria_trapdoor",
+      "required": false
+    },
+    {
+      "id": "occultism:otherplanks_trapdoor",
+      "required": false
+    },
+    {
+      "id": "subterrous:rootwood_trapdoor",
+      "required": false
+    },
+    {
+      "id": "subterrous:virid_trapdoor",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:trapdoor_greatwood",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:trapdoor_silverwood",
+      "required": false
+    },
+    {
+      "id": "upfall:gildroot_trapdoor",
+      "required": false
+    },
+    {
+      "id": "upfall:ironbark_trapdoor",
+      "required": false
+    },
+    {
+      "id": "upfall:skyreach_trapdoor",
+      "required": false
+    }
+  ]
+}

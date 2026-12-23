@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "# #",
+    "# #",
+    "#A#"
+  ],
+  "key": {
+    "#": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "A": {
+      "tag": "convergence:no_version_of_its_own/composter"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:composter"
+  }
+}
