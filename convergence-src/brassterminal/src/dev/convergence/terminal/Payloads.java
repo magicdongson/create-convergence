@@ -61,7 +61,8 @@ final class Payloads {
 
     static void handleClick(Click p, IPayloadContext ctx) {
         ctx.enqueueWork(() -> {
-            if (ctx.player().containerMenu instanceof TerminalMenu m && m.containerId == p.containerId) m.handleClick(p.proto, p.action);
+            if (ctx.player().containerMenu instanceof TerminalMenu m && m.containerId == p.containerId
+                    && !ctx.player().isSpectator() && m.stillValid(ctx.player())) m.handleClick(p.proto, p.action);
         });
     }
 }

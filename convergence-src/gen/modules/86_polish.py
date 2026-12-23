@@ -80,6 +80,21 @@ def build(g):
     if g.has("createaddition", "irons_spellbooks"):  # gold plus power skipped the mithril
         for k in ("ingot", "nugget", "sheet", "rod", "wire", "block"):
             g.disable("createaddition:charging/electrify_gold_" + k)
+    if g.has("upfall"):  # one nugget gilded two blocks, and each of those breaks into up to 24 nuggets
+        r = g.orig("upfall:gilded_duskslate")
+        r["ingredients"] = [g.I("upfall:duskslate"), g.I("#c:ingots/gold")]
+        r["result"]["count"] = 1
+        g.write("upfall:gilded_duskslate", r)
+    if g.has("irons_spellbooks"):  # a Deployer stacked two books, and the stack breaks into three; the crafting table takes three
+        g.disable("irons_spellbooks:deploying/book_stack")
+    if g.has("betterend"):  # four shards make a crystal, and Fortune took up to 16 back out: at most four now, like glowstone
+        import glob, json, os, zipfile
+        path = "data/betterend/loot_table/blocks/aurora_crystal.json"
+        t = json.loads(zipfile.ZipFile(glob.glob(os.path.join(g.mods_dir, "BetterEnd-*.jar"))[0]).read(path))
+        shards = t["pools"][0]["entries"][0]["children"][1]
+        assert shards["name"] == "betterend:crystal_shards"
+        shards["functions"].insert(2, {"function": "minecraft:limit_count", "limit": {"min": 1, "max": 4}})
+        g.file(path, t)
     if g.has("ec_ad"):  # eggs bought for 32 emeralds sold for up to 48
         for rid in ("egg_to_horn", "egg_to_fossil"):
             r = g.orig("ec_ad:archie_trade/" + rid)

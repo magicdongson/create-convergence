@@ -37,6 +37,8 @@ def build(g):
         r = g.orig(f"{O}crushing/{gem}_dust_from_ore")
         r["result"]["count"] = 2
         g.write(f"{O}crushing/{gem}_dust_from_ore", r)
+    # crushing obsidian already hands most of the block back, so growing its powder into a whole one again made more each round
+    g.disable(O + "crystallize/obsidian")
     # mithril and rubies are worth a trip of your own
     g.disable(O + "miner/ores/mithril_ore")
     g.disable(O + "miner/ores/ruby_ore")

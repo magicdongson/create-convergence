@@ -23,6 +23,8 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.piston.PistonStructureResolver;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.bus.api.EventPriority;
@@ -31,9 +33,11 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.level.PistonEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.slf4j.Logger;
@@ -82,6 +86,7 @@ public final class BlockXp {
         NeoForge.EVENT_BUS.addListener(BlockXp::onDrops);
         NeoForge.EVENT_BUS.addListener(BlockXp::onPlace);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BlockXp::onBreak);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BlockXp::onPiston);
         NeoForge.EVENT_BUS.addListener(BlockXp::onCommands);
     }
 
@@ -89,8 +94,12 @@ public final class BlockXp {
     private static void onPlace(BlockEvent.EntityPlaceEvent e) {
         if (!config.ignorePlayerPlaced || !(e.getEntity() instanceof Player)) return;
         if (!(e.getLevel() instanceof ServerLevel level)) return;
-        LevelChunk chunk = level.getChunkAt(e.getPos());
-        chunk.getData(PLACED).add(e.getPos().asLong());
+        mark(level, e.getPos());
+    }
+
+    private static void mark(ServerLevel level, BlockPos pos) {
+        LevelChunk chunk = level.getChunkAt(pos);
+        chunk.getData(PLACED).add(pos.asLong());
         chunk.setUnsaved(true);
     }
 
@@ -102,6 +111,11 @@ public final class BlockXp {
         }
     }
 
+    private static boolean isMarked(ServerLevel level, BlockPos pos) {
+        LevelChunk chunk = level.getChunkAt(pos);
+        return chunk.hasData(PLACED) && chunk.getData(PLACED).contains(pos.asLong());
+    }
+
     private static boolean unmark(ServerLevel level, BlockPos pos) {
         LevelChunk chunk = level.getChunkAt(pos);
         if (!chunk.hasData(PLACED)) return false;
@@ -110,12 +124,25 @@ public final class BlockXp {
         return removed;
     }
 
+    /** A pushed or pulled block keeps its mark, or a piston would turn a placed block into a fresh one. */
+    private static void onPiston(PistonEvent.Pre e) {
+        if (e.isCanceled() || !(e.getLevel() instanceof ServerLevel level)) return;
+        boolean push = e.getPistonMoveType().isExtend;
+        if (!push && !level.getBlockState(e.getPos()).is(Blocks.STICKY_PISTON)) return; // a plain piston pulls nothing
+        PistonStructureResolver moved = e.getStructureHelper();
+        if (moved == null || !moved.resolve()) return;
+        List<BlockPos> marked = new ArrayList<>();
+        // a sticky piston may let go of its block on a short pulse, so a pull leaves the old mark in place too
+        for (BlockPos p : moved.getToPush()) if (push ? unmark(level, p) : isMarked(level, p)) marked.add(p.relative(moved.getPushDirection()));
+        for (BlockPos p : marked) mark(level, p);
+    }
+
     private static void onDrops(BlockDropsEvent e) {
         ServerLevel level = e.getLevel();
         boolean wasPlaced = unmark(level, e.getPos());
         Config c = config;
         if (!c.enabled || !(e.getBreaker() instanceof ServerPlayer player)) return;
-        if (player.isCreative() || player.isSpectator()) return;
+        if (player instanceof FakePlayer || player.isCreative() || player.isSpectator()) return; // machines earn nothing
         if (wasPlaced && c.ignorePlayerPlaced) return;
         if (e.getDroppedExperience() > 0 && !c.stackWithExisting) return;
         BlockState state = e.getState();

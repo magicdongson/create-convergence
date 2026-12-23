@@ -94,6 +94,10 @@ for p in glob.glob(f"{BUILD}/data/*/tags/item/**/*.json", recursive=True):
     for v in json.load(open(p, encoding="utf-8"))["values"]:
         if "hidden_from_recipe_viewers" in p:
             continue  # optional names of things to hide; some exist only as leftovers
+        if v["id"].startswith("#"):
+            if v["id"][1:] not in tags and v.get("required", True):
+                errors.append(f"{os.path.relpath(p, BUILD)}: unknown tag member {v['id']}")
+            continue
         if v["id"] not in items or v.get("required", True) and fake(v["id"]):
             errors.append(f"{os.path.relpath(p, BUILD)}: unknown tag member {v['id']}")
 

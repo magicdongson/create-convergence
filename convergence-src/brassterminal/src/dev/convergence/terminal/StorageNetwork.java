@@ -39,6 +39,13 @@ public final class StorageNetwork {
     }
 
     final List<IItemHandler> handlers = new ArrayList<>();
+    private final List<BlockEntity> owners = new ArrayList<>();
+
+    /** True once any of the storages was broken, moved or assembled. */
+    boolean stale() {
+        for (BlockEntity be : owners) if (be.isRemoved()) return true;
+        return false;
+    }
 
     static StorageNetwork scan(ServerLevel level, BlockPos origin) {
         StorageNetwork net = new StorageNetwork();
@@ -65,6 +72,7 @@ public final class StorageNetwork {
                 if (h == null || h.getSlots() == 0) continue;
                 if (!storages.add(storageKey(n, st, be))) continue;
                 net.handlers.add(h);
+                if (be != null) net.owners.add(be);
                 if (net.handlers.size() >= max) return net;
             }
         }

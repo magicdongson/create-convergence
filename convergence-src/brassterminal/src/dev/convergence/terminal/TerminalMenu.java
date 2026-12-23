@@ -18,6 +18,7 @@ import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
@@ -39,6 +40,7 @@ public class TerminalMenu extends AbstractContainerMenu {
     private final int invStart;
 
     private StorageNetwork network;
+    private long scannedAt;
     private int ticks, lastHash = Integer.MIN_VALUE;
     private boolean forceSync = true;
     /** The grid the shown result was made for. */
@@ -90,8 +92,14 @@ public class TerminalMenu extends AbstractContainerMenu {
     }
 
     // ------------------------------------------------------------------ server
+    /** Scanned at most once a tick, and dropped as soon as a storage is gone: one that was packed up or assembled still
+     *  answers through its old handler, and taking from it would copy what it carried away. */
     private StorageNetwork net() {
-        if (network == null && level instanceof ServerLevel sl) network = StorageNetwork.scan(sl, pos);
+        if (!(level instanceof ServerLevel sl)) return null;
+        if (network == null || scannedAt != sl.getGameTime() || network.stale()) {
+            network = StorageNetwork.scan(sl, pos);
+            scannedAt = sl.getGameTime();
+        }
         return network;
     }
 
@@ -138,7 +146,8 @@ public class TerminalMenu extends AbstractContainerMenu {
                 ItemStack got = n.extract(proto, proto.getMaxStackSize());
                 if (!got.isEmpty()) {
                     moveItemStackTo(got, invStart, invStart + 36, true);
-                    if (!got.isEmpty()) n.insert(got);
+                    if (!got.isEmpty()) got = n.insert(got);
+                    if (!got.isEmpty()) player.drop(got, false);
                 }
             }
             case Payloads.DEPOSIT_ALL -> {
@@ -252,7 +261,8 @@ public class TerminalMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player p) {
-        return p.level().getBlockEntity(pos) instanceof TerminalBlockEntity && p.distanceToSqr(pos.getCenter()) <= 64;
+        BlockEntity now = p.level().getBlockEntity(pos);
+        return now instanceof TerminalBlockEntity && (be == null || now == be) && p.distanceToSqr(pos.getCenter()) <= 64;
     }
 
     @Override
