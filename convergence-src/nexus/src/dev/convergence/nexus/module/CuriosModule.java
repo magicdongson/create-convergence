@@ -1,0 +1,64 @@
+package dev.convergence.nexus.module;
+
+import dev.convergence.nexus.NexusMenu;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
+import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
+import top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler;
+import top.theillusivec4.curios.common.inventory.CurioSlot;
+
+/** Curios: one real CurioSlot per visible slot of every registered type, so Curios keeps deciding what fits where. */
+public final class CuriosModule implements SlotModule {
+    @Override public String id() { return "curios"; }
+
+    @Override
+    public CompoundTag describe(ServerPlayer p) {
+        ListTag types = new ListTag();
+        ICuriosItemHandler inv = CuriosApi.getCuriosInventory(p).orElse(null);
+        if (inv != null) {
+            for (Map.Entry<String, ICurioStacksHandler> e : inv.getCurios().entrySet()) {
+                ICurioStacksHandler h = e.getValue();
+                if (!h.isVisible() || h.getStacks().getSlots() == 0) continue;
+                CompoundTag t = new CompoundTag();
+                t.putString("id", e.getKey());
+                t.putInt("n", h.getStacks().getSlots());
+                if (h.hasCosmetic()) t.putInt("c", h.getCosmeticStacks().getSlots());
+                types.add(t);
+            }
+        }
+        CompoundTag d = new CompoundTag();
+        d.put("types", types);
+        return d;
+    }
+
+    @Override
+    public void addSlots(NexusMenu menu, Player p, CompoundTag desc) {
+        ICuriosItemHandler inv = CuriosApi.getCuriosInventory(p).orElse(null);
+        List<Slot> worn = new ArrayList<>(), cosmetic = new ArrayList<>();
+        for (Tag t : desc.getList("types", Tag.TAG_COMPOUND)) {
+            CompoundTag c = (CompoundTag) t;
+            ICurioStacksHandler h = inv == null ? null : inv.getCurios().get(c.getString("id"));
+            for (int i = 0; i < c.getInt("n"); i++) worn.add(slot(menu, p, h, c.getString("id"), i, false));
+            for (int i = 0; i < c.getInt("c"); i++) cosmetic.add(slot(menu, p, h, c.getString("id"), i, true));
+        }
+        menu.addGroup(NexusMenu.G_CURIOS, worn);
+        menu.addGroup(NexusMenu.G_CURIOS_COSMETIC, cosmetic);
+    }
+
+    private static Slot slot(NexusMenu menu, Player p, ICurioStacksHandler h, String id, int i, boolean cosmetic) {
+        var stacks = h == null ? null : cosmetic ? h.getCosmeticStacks() : h.getStacks();
+        if (stacks == null || i >= stacks.getSlots() || i >= h.getRenders().size()) {
+            menu.incomplete = true; // Curios has not told this client about the slot yet
+            return new NexusMenu.DeadSlot();
+        }
+        return new CurioSlot(p, stacks, i, id, 0, 0, h.getRenders(), h.getActiveStates(), h.canToggleRendering(), cosmetic, cosmetic);
+    }
+}

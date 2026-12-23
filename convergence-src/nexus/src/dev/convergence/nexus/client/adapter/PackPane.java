@@ -1,0 +1,324 @@
+package dev.convergence.nexus.client.adapter;
+
+import com.mrcrayfish.backpacked.Config;
+import com.mrcrayfish.backpacked.client.augment.AugmentHolder;
+import com.mrcrayfish.backpacked.client.augment.AugmentSettingsFactories;
+import com.mrcrayfish.backpacked.client.gui.screen.widget.popup.PopupMenuController;
+import com.mrcrayfish.backpacked.client.gui.screen.widget.popup.PopupMenuHandler;
+import com.mrcrayfish.backpacked.common.PaymentType;
+import com.mrcrayfish.backpacked.common.augment.Augment;
+import com.mrcrayfish.backpacked.common.augment.AugmentType;
+import com.mrcrayfish.backpacked.common.augment.Augments;
+import com.mrcrayfish.backpacked.common.augment.impl.RecallAugment;
+import com.mrcrayfish.backpacked.core.ModAugmentTypes;
+import com.mrcrayfish.backpacked.network.Network;
+import com.mrcrayfish.backpacked.network.message.MessageRequestCustomisation;
+import dev.convergence.nexus.NexusMenu;
+import dev.convergence.nexus.client.NexusClient;
+import dev.convergence.nexus.client.Ui;
+import dev.convergence.nexus.client.page.PageBuilder;
+import dev.convergence.nexus.module.BackpackedModule;
+import dev.convergence.nexus.net.Net;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.events.ContainerEventHandler;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.Container;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+/**
+ * Left pane for the open backpack: name, augment bays, augment options and customization. The state is read from the backpack in
+ * its equip slot, which the menu keeps in sync. The option popups are Backpacked's own, so every augment keeps its settings.
+ */
+final class PackPane implements PackUi.Pane, PopupMenuHandler {
+    private static final int COLS = 4, CELL = 21;
+
+    private final Minecraft mc = Minecraft.getInstance();
+    private final PopupMenuController popups = new PopupMenuController();
+    private final NexusMenu menu;
+    private EditBox name;
+    private int index = -1, x, y, w, h, picking = -1, scroll;
+    private String shown = "";
+
+    PackPane(NexusMenu menu) { this.menu = menu; }
+
+    @Override public PopupMenuController getPopupMenuController() { return popups; }
+    @Override public ContainerEventHandler popup() { return popups.isOpened() ? popups : null; }
+    @Override public void drawPopup(GuiGraphics g, int mx, int my, float partial) { popups.render(g, mx, my, partial); }
+
+    private static Component t(String k, Object... a) { return Component.translatable(k, a); }
+
+    private String group() { return NexusMenu.G_PACK + index; }
+
+    private ItemStack stack() {
+        List<Slot> l = menu.slotsOf(NexusMenu.G_PACK_EQUIP);
+        return index >= 0 && index < l.size() ? l.get(index).getItem() : ItemStack.EMPTY;
+    }
+
+    private void send(String kind, CompoundTag d) { PacketDistributor.sendToServer(new Net.Data(menu.containerId, kind, group(), d)); }
+
+    private CompoundTag at(int pos) { CompoundTag d = new CompoundTag(); d.putInt("pos", pos); return d; }
+
+    private BackpackedModule.BayController bays(ItemStack s) {
+        List<Slot> pack = menu.slotsOf(group());
+        List<Container> pay = pack.isEmpty() ? List.of(menu.player.getInventory()) : List.of(menu.player.getInventory(), pack.get(0).container);
+        return new BackpackedModule.BayController(s, pay);
+    }
+
+    @Override
+    public void place(int index, int x, int y, int w, int h) {
+        this.x = x; this.y = y; this.w = w; this.h = h;
+        if (index != this.index) { commit(); picking = -1; scroll = 0; name = null; }
+        this.index = index;
+        String old = name == null ? null : name.getValue();
+        boolean focus = name != null && name.isFocused();
+        shown = custom();
+        name = new EditBox(mc.font, x + 8, y + 8, w - 16, 14, t("nexus.pack.name"));
+        name.setMaxLength(50);
+        name.setHint(t("nexus.pack.name").copy().withStyle(ChatFormatting.DARK_GRAY));
+        name.setValue(old == null || !focus ? shown : old);
+        name.moveCursorToStart(false);
+        name.setFocused(focus);
+    }
+
+    private String custom() { Component c = stack().get(DataComponents.CUSTOM_NAME); return c == null ? "" : c.getString(); }
+
+    /** Sends the typed name, if it changed. */
+    @Override
+    public void commit() {
+        if (name == null || index < 0) return;
+        name.setFocused(false);
+        if (stack().isEmpty() || name.getValue().trim().equals(custom())) return;
+        CompoundTag d = new CompoundTag();
+        d.putString("name", shown = name.getValue().trim());
+        send("pack_name", d);
+    }
+
+    // ---- drawing ----
+
+    private int top() { return y + 38; }
+    private int buttons() { return y + h - 40; }
+    private int rowH(int n) { return Math.clamp((buttons() - top()) / Math.max(1, n), 19, 24); }
+    private int gridRows() { return Math.max(1, (y + h - 8 - top()) / CELL); }
+
+    private List<AugmentType<?>> choices() {
+        boolean hidden = Screen.hasShiftDown() && Screen.hasControlDown() && Screen.hasAltDown();
+        List<AugmentType<?>> l = new ArrayList<>();
+        AugmentType.stream().sorted().forEach(a -> {
+            if (!Config.getDisabledAugments().contains(a.id()) && (hidden || a != ModAugmentTypes.GIANT.get())) l.add(a);
+        });
+        return l;
+    }
+
+    @Override
+    public void draw(GuiGraphics g, int mx, int my, float partial, PageBuilder.Tip tip) {
+        ItemStack s = stack();
+        if (s.isEmpty()) return;
+        if (!name.isFocused() && !custom().equals(shown)) { shown = custom(); name.setValue(shown); }
+        name.render(g, mx, my, partial);
+        Augments all = Augments.get(s);
+        if (picking >= 0) { drawPicker(g, mx, my, all, tip); return; }
+        Ui.label(g, t("nexus.pack.augments"), x + 8, y + 27, w - 16, Ui.dim());
+        var bays = bays(s);
+        int n = BackpackedModule.bayCount(s), rh = rowH(n);
+        for (int i = 0; i < n; i++) {
+            int ry = top() + i * rh;
+            boolean open = bays.isSlotUnlocked(i), hover = Ui.in(mx, my, x + 7, ry, 18, 18);
+            Ui.sprite(g, open ? "slot" : "slot_closed", x + 7, ry, 18, 18);
+            if (!open) {
+                boolean can = bays.canAffordNextSlot(menu.player, 1);
+                Ui.icon(g, "lock", x + 8, ry + 1, hover && can ? Ui.accent() : Ui.dim());
+                Ui.label(g, t("nexus.pack.bay_locked"), x + 28, ry + 5, w - 36, Ui.dim());
+                if (hover) tip.lines = List.of(t("nexus.pack.bay"),
+                        t(bays.getCostModel().getPaymentType() == PaymentType.EXPERIENCE ? "nexus.pack.cost.levels" : "nexus.pack.cost.items", bays.getNextUnlockCost(1))
+                                .copy().withStyle(can ? ChatFormatting.GREEN : ChatFormatting.RED));
+                continue;
+            }
+            Augments.Position pos = Augments.Position.values()[i];
+            AugmentType<?> type = all.getAugment(pos).type();
+            boolean on = all.getState(pos);
+            if (hover) g.fill(x + 8, ry + 1, x + 24, ry + 17, 0x40FFFFFF);
+            g.blitSprite(type.sprite(), x + 10, ry + 3, 12, 12);
+            Ui.label(g, type.isEmpty() ? t("nexus.pack.bay_empty") : type.name(), x + 28, ry + 5, w - 28 - 21, on && !type.isEmpty() ? Ui.text() : Ui.dim());
+            if (hover) {
+                tip.lines = describe(type);
+                tip.lines.add(t("nexus.pack.pick").copy().withStyle(ChatFormatting.DARK_GRAY));
+            }
+            if (type.isEmpty()) continue;
+            int bx = x + w - 18;
+            boolean ht = Ui.in(mx, my, bx, ry, 11, 9), hs = Ui.in(mx, my, bx, ry + 9, 11, 10);
+            g.fill(bx + 2, ry + 1, bx + 9, ry + 8, 0xFF08080A);
+            g.fill(bx + 3, ry + 2, bx + 8, ry + 7, ht ? 0xFFFFFFFF : on ? 0xFF7FC27A : 0xFF8A4A42);
+            if (ht) tip.lines = List.of(t(on ? "nexus.pack.turn_off" : "nexus.pack.turn_on"));
+            if (AugmentSettingsFactories.hasFactory(type)) {
+                g.pose().pushPose();
+                g.pose().translate(bx, ry + 8.5f, 0);
+                g.pose().scale(0.7f, 0.7f, 1f);
+                Ui.icon(g, "settings", 0, 0, hs ? Ui.accent() : Ui.icon());
+                g.pose().popPose();
+                if (hs) tip.lines = List.of(t("nexus.pack.options"));
+            }
+        }
+        button(g, mx, my, buttons() + 2, "nexus.pack.customize", tip, null);
+        button(g, mx, my, buttons() + 18, "nexus.pack.original", tip, "nexus.pack.original.hint");
+    }
+
+    private void button(GuiGraphics g, int mx, int my, int by, String key, PageBuilder.Tip tip, String hint) {
+        boolean hover = Ui.in(mx, my, x + 7, by, w - 14, 15);
+        Ui.button(g, x + 7, by, w - 14, 15, false, hover);
+        Component c = t(key);
+        int tw = Math.min(mc.font.width(c), w - 20);
+        Ui.label(g, c, x + (w - tw) / 2, by + 4, w - 20, hover ? Ui.accent() : Ui.text());
+        if (hover && hint != null) tip.lines = List.of(t(hint));
+    }
+
+    private void drawPicker(GuiGraphics g, int mx, int my, Augments all, PageBuilder.Tip tip) {
+        boolean back = Ui.in(mx, my, x + 6, y + 24, w - 12, 13);
+        g.pose().pushPose();
+        g.pose().translate(x + 7, y + 25, 0);
+        g.pose().scale(0.7f, 0.7f, 1f);
+        Ui.icon(g, "back", 0, 0, back ? Ui.accent() : Ui.icon());
+        g.pose().popPose();
+        Ui.label(g, t("nexus.pack.choose"), x + 21, y + 27, w - 28, back ? Ui.accent() : Ui.dim());
+        List<AugmentType<?>> l = choices();
+        for (int i = scroll * COLS; i < Math.min(l.size(), (scroll + gridRows()) * COLS); i++) {
+            int n = i - scroll * COLS, sx = x + 10 + n % COLS * CELL, sy = top() + n / COLS * CELL;
+            AugmentType<?> a = l.get(i);
+            boolean used = !a.isEmpty() && BackpackedModule.uses(all, a);
+            Ui.sprite(g, used ? "slot_closed" : "slot", sx, sy, 18, 18);
+            g.blitSprite(a.sprite(), sx + 3, sy + 3, 12, 12);
+            if (used) g.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0x90101010);
+            if (!Ui.in(mx, my, sx, sy, 18, 18)) continue;
+            if (!used) g.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0x40FFFFFF);
+            tip.lines = describe(a);
+        }
+    }
+
+    private static List<Component> describe(AugmentType<?> a) {
+        List<Component> l = new ArrayList<>();
+        l.add(a.name().copy().withStyle(ChatFormatting.GOLD));
+        if (a.isEmpty()) return l;
+        AugmentType<?> needs = a.requires().get();
+        if (needs != null) l.add(t("backpacked.gui.requires_augment", needs.name()).copy().withStyle(ChatFormatting.LIGHT_PURPLE));
+        for (String line : a.description().getString().split("\n")) l.add(Component.literal(line).withStyle(ChatFormatting.GRAY));
+        return l;
+    }
+
+    // ---- input ----
+
+    @Override
+    public boolean click(double mx, double my, int button) {
+        ItemStack s = stack();
+        if (s.isEmpty() || name == null) return false;
+        if (name.isMouseOver(mx, my)) {
+            name.setFocused(true);
+            name.mouseClicked(mx, my, button);
+            return true;
+        }
+        if (name.isFocused()) commit();
+        if (button != 0) return false;
+        if (picking >= 0) return clickPicker(mx, my, Augments.get(s));
+        var bays = bays(s);
+        int n = BackpackedModule.bayCount(s), rh = rowH(n);
+        for (int i = 0; i < n; i++) {
+            int ry = top() + i * rh, bx = x + w - 18;
+            boolean open = bays.isSlotUnlocked(i);
+            if (Ui.in(mx, my, x + 7, ry, 18, 18)) {
+                if (open) { picking = i; scroll = 0; }
+                else if (bays.canAffordNextSlot(menu.player, 1)) send("pack_bay", at(i));
+                else return true;
+                Ui.click();
+                return true;
+            }
+            if (!open) continue;
+            Augments.Position pos = Augments.Position.values()[i];
+            Augment<?> a = Augments.get(s).getAugment(pos);
+            if (a.type().isEmpty()) continue;
+            if (Ui.in(mx, my, bx, ry, 11, 9)) {
+                CompoundTag d = at(i);
+                d.putBoolean("on", !Augments.get(s).getState(pos));
+                send("pack_state", d);
+                Ui.click();
+                return true;
+            }
+            if (Ui.in(mx, my, bx, ry + 9, 11, 10) && AugmentSettingsFactories.hasFactory(a.type())) {
+                Ui.click();
+                options(i, a, new ScreenRectangle(bx, ry + 9, 11, 10));
+                return true;
+            }
+        }
+        if (Ui.in(mx, my, x + 7, buttons() + 2, w - 14, 15)) {
+            Ui.click();
+            NexusClient.startTrip();
+            Network.getPlay().sendToServer(new MessageRequestCustomisation(index));
+            return true;
+        }
+        if (Ui.in(mx, my, x + 7, buttons() + 18, w - 14, 15)) { Ui.click(); PackUi.openOriginal(index); return true; }
+        return false;
+    }
+
+    private void options(int i, Augment<?> first, ScreenRectangle at) {
+        var factory = AugmentSettingsFactories.getFactory(first);
+        if (factory == null) return;
+        // the popup keeps its own copy: the server's answer may arrive after the next click
+        Augment<?>[] now = {first};
+        AugmentHolder<Augment<?>> holder = new AugmentHolder<>(() -> now[0], a -> {
+            now[0] = a;
+            Augment.CODEC.encodeStart(menu.player.registryAccess().createSerializationContext(NbtOps.INSTANCE), a).result().ifPresent(tag -> {
+                CompoundTag d = at(i);
+                d.put("augment", tag);
+                send("pack_options", d);
+                if (a instanceof RecallAugment) send("pack_shelf", at(i));
+            });
+        }, Augments.Position.values()[i], index);
+        factory.apply(this, holder).show(at);
+        if (first instanceof RecallAugment) send("pack_shelf", at(i));
+    }
+
+    private boolean clickPicker(double mx, double my, Augments all) {
+        if (Ui.in(mx, my, x + 6, y + 24, w - 12, 13)) { picking = -1; Ui.click(); return true; }
+        List<AugmentType<?>> l = choices();
+        for (int i = scroll * COLS; i < Math.min(l.size(), (scroll + gridRows()) * COLS); i++) {
+            int n = i - scroll * COLS;
+            if (!Ui.in(mx, my, x + 10 + n % COLS * CELL, top() + n / COLS * CELL, 18, 18)) continue;
+            AugmentType<?> a = l.get(i);
+            if (!a.isEmpty() && BackpackedModule.uses(all, a)) return true;
+            CompoundTag d = at(picking);
+            d.putString("type", a.id().toString());
+            send("pack_augment", d);
+            picking = -1;
+            Ui.click();
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public void scroll(double dy) {
+        if (picking >= 0) scroll = Math.clamp(scroll - (long) Math.signum(dy), 0, Math.max(0, (choices().size() + COLS - 1) / COLS - gridRows()));
+    }
+
+    @Override
+    public boolean key(int key, int scan, int mods) {
+        if (name == null || !name.isFocused()) {
+            if (key != 256 || picking < 0) return false;
+            picking = -1;
+            return true;
+        }
+        if (key == 257 || key == 335 || key == 256) commit(); else name.keyPressed(key, scan, mods);
+        return true;
+    }
+
+    @Override public boolean type(char c, int mods) { return name != null && name.isFocused() && name.charTyped(c, mods); }
+}

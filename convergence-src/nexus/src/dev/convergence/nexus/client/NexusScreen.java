@@ -1,0 +1,762 @@
+package dev.convergence.nexus.client;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import dev.convergence.nexus.Locks;
+import dev.convergence.nexus.Nexus;
+import dev.convergence.nexus.NexusMenu;
+import dev.convergence.nexus.ServerConfig;
+import dev.convergence.nexus.client.adapter.Adapters;
+import dev.convergence.nexus.client.adapter.PackUi;
+import dev.convergence.nexus.client.adapter.SlotToggles;
+import dev.convergence.nexus.client.page.InfoPage;
+import dev.convergence.nexus.client.page.Page;
+import dev.convergence.nexus.client.page.PageBuilder;
+import dev.convergence.nexus.client.page.SlotPages;
+import dev.convergence.nexus.net.Net;
+import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffectUtil;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+/**
+ * The Nexus screen: tabs along the top, the chosen page above the inventory, and a pane on the left that shows the
+ * character, the search, the crafting grid or the accessories. It decides where every slot of the menu is drawn.
+ */
+public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
+    private static final int LEFT_W = 102, MAIN_X = 108, MAIN_W = 176, RAIL_X = 288, RAIL = 22, WIDTH = RAIL_X + RAIL, PAD = 7, BODY = 23, TAB = 20, GAP = 14;
+    private static final int HIDDEN = -10000;
+    private static final Field SLOT_X = field("x"), SLOT_Y = field("y");
+
+    private enum Pane { MODEL, SEARCH, CRAFT, ACCESSORIES, BACKPACK }
+
+    static String lastPage = "equipment";
+    private static Pane pane = Pane.MODEL;
+    private static String query = "";
+
+    private final List<Page> pages = new ArrayList<>();
+    private Page page;
+    private EditBox search;
+    private int rows, pageH, invY, hotY, tabScroll, paneScroll, builtRevision = -1, age;
+    private boolean swallowRelease;
+    private List<ItemStack> found = List.of();
+    private final PackUi.Pane packPane;
+
+    public NexusScreen(NexusMenu menu, Inventory inv, Component title) { super(menu, inv, title); packPane = PackUi.pane(menu); }
+
+    // ---- layout ----
+
+    private static Field field(String name) {
+        try {
+            Field f = Slot.class.getField(name);
+            f.setAccessible(true);
+            return f;
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** Puts a slot at screen coordinates, or hides it. */
+    public void pos(int index, int sx, int sy) {
+        Slot s = menu.slots.get(index);
+        try {
+            SLOT_X.setInt(s, sx == HIDDEN ? HIDDEN : sx - leftPos + 1);
+            SLOT_Y.setInt(s, sy == HIDDEN ? HIDDEN : sy - topPos + 1);
+        } catch (IllegalAccessException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    public void row(String group, int skip, int x, int y) {
+        NexusMenu.Group g = menu.group(group);
+        if (g != null) for (int i = g.start() + skip; i < g.end(); i++) pos(i, x + (i - g.start() - skip) * 18, y);
+    }
+
+    /** Places a group as a grid; rows that are not fully between top and bottom stay hidden. */
+    public void grid(String group, int cols, int x, int y, int top, int bottom) {
+        NexusMenu.Group g = menu.group(group);
+        if (g == null) return;
+        for (int i = g.start(); i < g.end(); i++) {
+            int n = i - g.start(), sy = y + n / cols * 18;
+            if (sy >= top && sy + 18 <= bottom) pos(i, x + n % cols * 18, sy);
+        }
+    }
+
+    @Override
+    protected void init() {
+        applyScale();
+        rows = ClientConfig.get(ClientConfig.ROWS);
+        while (rows > 3 && height(rows) > height - 2) rows--;
+        pageH = rows * 18 + 2 * PAD;
+        invY = BODY + pageH + GAP;
+        hotY = invY + 54 + 2 * PAD + 2;
+        imageWidth = WIDTH;
+        imageHeight = hotY + 18 + 2 * PAD;
+        super.init();
+        leftPos = Math.clamp((width - WIDTH) / 2 + ClientConfig.get(ClientConfig.OFFSET_X), 0, Math.max(0, width - WIDTH));
+        topPos = Math.clamp((height - imageHeight) / 2 + ClientConfig.get(ClientConfig.OFFSET_Y), 0, Math.max(0, height - imageHeight));
+        search = new EditBox(font, leftPos + 8, topPos + BODY + 8, LEFT_W - 16, 14, Component.translatable("nexus.search"));
+        search.setMaxLength(80);
+        search.setHint(Component.translatable("nexus.search").withStyle(ChatFormatting.DARK_GRAY));
+        search.setValue(query);
+        search.setResponder(q -> { query = q; paneScroll = 0; findItems(); });
+        addRenderableWidget(search);
+        rebuildPages();
+        setPane(pane);
+    }
+
+    private static int height(int rows) { return BODY + rows * 18 + 2 * PAD + GAP + 54 + 2 * PAD + 2 + 18 + 2 * PAD; }
+
+    /** A different GUI scale only for this screen; {@link #removed()} puts the game's own back. */
+    private void applyScale() {
+        int want = ClientConfig.get(ClientConfig.SCALE);
+        var win = minecraft.getWindow();
+        int real = win.calculateScale(want == 0 ? minecraft.options.guiScale().get() : want, minecraft.isEnforceUnicode());
+        if (win.getGuiScale() != real) win.setGuiScale(real);
+        width = win.getGuiScaledWidth();
+        height = win.getGuiScaledHeight();
+    }
+
+    @Override
+    public void removed() {
+        if (packPane != null) packPane.commit();
+        super.removed();
+        var win = minecraft.getWindow();
+        int real = win.calculateScale(minecraft.options.guiScale().get(), minecraft.isEnforceUnicode());
+        if (win.getGuiScale() != real) win.setGuiScale(real);
+    }
+
+    private void rebuildPages() {
+        pages.clear();
+        for (String id : ClientConfig.order()) {
+            if (ClientConfig.has(ClientConfig.HIDDEN, id)) continue;
+            switch (id) {
+                case "equipment" -> pages.add(new SlotPages.Equipment());
+                case "accessories" -> { if (size(NexusMenu.G_CURIOS) > 0) pages.add(new SlotPages.Accessories()); }
+                case "backpacks" -> {
+                    int n = 0;
+                    for (NexusMenu.Group g : menu.groups()) {
+                        if (!g.id().startsWith(NexusMenu.G_PACK)) continue;
+                        if (n++ > 0 && !ClientConfig.get(ClientConfig.PACK_TABS)) break;
+                        pages.add(new SlotPages.Pack(menu, Integer.parseInt(g.id().substring(NexusMenu.G_PACK.length())), n));
+                    }
+                }
+                default -> { if (Adapters.available(id)) pages.add(new InfoPage(id)); }
+            }
+        }
+        if (pages.isEmpty()) pages.add(new SlotPages.Equipment());
+        builtRevision = menu.revision;
+        Page want = null;
+        for (Page p : pages) if (p.id.equals(lastPage) || want == null && lastPage.equals("backpacks") && p instanceof SlotPages.Pack) want = p;
+        select(want == null ? pages.get(0) : want);
+    }
+
+    private int size(String group) { NexusMenu.Group g = menu.group(group); return g == null ? 0 : g.size(); }
+
+    private void select(Page p) {
+        page = p;
+        lastPage = p.id;
+        if (pane == Pane.BACKPACK && !(p instanceof SlotPages.Pack)) { packPane.commit(); pane = Pane.MODEL; }
+        page.bounds(leftPos + MAIN_X + PAD, topPos + BODY + PAD, 162, rows * 18);
+        int i = pages.indexOf(p), fit = tabsThatFit();
+        tabScroll = Math.clamp(tabScroll, Math.max(0, i - fit + 1), Math.max(0, Math.min(i, pages.size() - fit)));
+        sendView();
+        placeAll();
+    }
+
+    private void sendView() {
+        String v = page.view().isEmpty() && pane == Pane.CRAFT ? NexusMenu.G_CRAFT : page.view();
+        menu.setView(v);
+        act("view", v, 0);
+    }
+
+    private void placeAll() {
+        for (int i = 0; i < menu.slots.size(); i++) pos(i, HIDDEN, HIDDEN);
+        int x = leftPos + MAIN_X + PAD;
+        for (int i = 0; i < 27; i++) pos(NexusMenu.MAIN + i, x + i % 9 * 18, topPos + invY + PAD + i / 9 * 18);
+        for (int i = 0; i < 9; i++) pos(NexusMenu.HOTBAR + i, x + i * 18, topPos + hotY + PAD);
+        if (ServerConfig.on(ServerConfig.TRASH)) pos(NexusMenu.TRASH, leftPos + RAIL_X + 2, topPos + hotY + PAD);
+        int px = leftPos, py = topPos + BODY;
+        switch (pane) {
+            case MODEL -> {
+                for (int i = 0; i < 4; i++) pos(NexusMenu.ARMOR + i, px + 6, py + 8 + i * 18);
+                pos(NexusMenu.OFFHAND, px + 6, py + 8 + 4 * 18 + 4);
+                NexusMenu.Group c = menu.group(NexusMenu.G_COSMETIC);
+                if (c != null) for (int i = 0; i < c.size(); i++) pos(c.start() + i, px + LEFT_W - 24, py + 8 + i * 18);
+            }
+            case CRAFT -> {
+                for (int i = 0; i < 9; i++) if (menu.craftCellOpen(i) || menu.slots.get(NexusMenu.CRAFT + i).hasItem())
+                    pos(NexusMenu.CRAFT + i, px + 24 + i % 3 * 18, py + 12 + i / 3 * 18);
+                pos(NexusMenu.RESULT, px + 42, py + 90);
+            }
+            case ACCESSORIES -> grid(NexusMenu.G_CURIOS, 5, px + 6, py + 8 - paneScroll, py + 8, py + paneH() - 6);
+            case BACKPACK -> { if (page instanceof SlotPages.Pack p) packPane.place(p.index, px, py, LEFT_W, paneH()); }
+            case SEARCH -> {}
+        }
+        page.place(this); // last: a page that shows the same slots wins
+    }
+
+    private int paneH() { return invY + 54 + 2 * PAD - BODY; }
+
+    private void setPane(Pane p) {
+        if (p == Pane.ACCESSORIES && (size(NexusMenu.G_CURIOS) == 0 || !ClientConfig.get(ClientConfig.ACCESSORIES_PANE))) p = Pane.MODEL;
+        if (p == Pane.BACKPACK && (packPane == null || !(page instanceof SlotPages.Pack))) p = Pane.MODEL;
+        if (pane == Pane.BACKPACK && p != pane && packPane != null) packPane.commit();
+        pane = p;
+        paneScroll = 0;
+        search.visible = p == Pane.SEARCH;
+        setFocused(null);
+        search.setFocused(false);
+        if (p == Pane.SEARCH) {
+            if (ClientConfig.get(ClientConfig.SEARCH_FOCUS)) { setFocused(search); search.setFocused(true); }
+            findItems();
+        }
+        sendView();
+        placeAll();
+    }
+
+    /** Opens the page that shows this slot. */
+    private void reveal(int slot) {
+        NexusMenu.Group g = menu.groupOf(slot);
+        if (g == null) return;
+        String id = switch (g.id()) {
+            case NexusMenu.G_CURIOS, NexusMenu.G_CURIOS_COSMETIC -> "accessories";
+            case NexusMenu.G_ARMOR, NexusMenu.G_OFFHAND, NexusMenu.G_COSMETIC, NexusMenu.G_PACK_EQUIP -> "equipment";
+            default -> g.id();
+        };
+        for (Page p : pages) if (p.id.equals(id)) { select(p); return; }
+    }
+
+    // ---- actions ----
+
+    private void act(String kind, String group, int arg) { PacketDistributor.sendToServer(new Net.Action(menu.containerId, kind, group, arg)); }
+
+    @Override
+    protected void containerTick() {
+        super.containerTick();
+        age++;
+        if (menu.incomplete && age % 10 == 0) menu.retryLayout();
+        if (menu.revision != builtRevision) rebuildPages();
+        else if (pane == Pane.CRAFT && age % 5 == 0) placeAll(); // the grid grows when a crafting table is picked up
+        page.tick(this);
+        if (age % 10 == 0 && (pane == Pane.SEARCH || !query.isEmpty())) findItems();
+    }
+
+    // ---- search ----
+
+    /** All words must match. @word looks at the mod, #word at the item tags, anything else at the name. */
+    public static boolean matches(ItemStack s) {
+        if (query.isBlank()) return true;
+        if (s.isEmpty()) return false;
+        var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem());
+        String name = null;
+        for (String w : query.toLowerCase(java.util.Locale.ROOT).trim().split("\\s+")) {
+            boolean ok;
+            if (w.startsWith("@")) ok = id.getNamespace().contains(w.substring(1));
+            else if (w.startsWith("#")) ok = s.getTags().anyMatch(t -> t.location().toString().contains(w.substring(1)));
+            else {
+                if (name == null) {
+                    name = s.getHoverName().getString();
+                    if (ClientConfig.get(ClientConfig.SEARCH_TOOLTIPS))
+                        for (Component c : Screen.getTooltipFromItem(Minecraft.getInstance(), s)) name += "\n" + c.getString();
+                    name = name.toLowerCase(java.util.Locale.ROOT);
+                }
+                ok = name.contains(w);
+            }
+            if (!ok) return false;
+        }
+        return true;
+    }
+
+    private static boolean carried(NexusMenu.Group g) { return !g.id().equals(NexusMenu.G_CRAFT); }
+
+    /** Everything the player carries, equal items added together. */
+    public List<ItemStack> allItems(boolean onlyMatches) {
+        List<ItemStack> l = new ArrayList<>();
+        for (NexusMenu.Group g : menu.groups()) {
+            if (!carried(g)) continue;
+            for (int i = g.start(); i < g.end(); i++) {
+                ItemStack s = menu.slots.get(i).getItem();
+                if (s.isEmpty() || onlyMatches && !matches(s)) continue;
+                ItemStack same = null;
+                for (ItemStack o : l) if (ItemStack.isSameItemSameComponents(o, s)) { same = o; break; }
+                if (same == null) l.add(s.copy()); else same.setCount(same.getCount() + s.getCount());
+            }
+        }
+        l.sort(ItemOrder.BY_TYPE);
+        return l;
+    }
+
+    private void findItems() { found = query.isBlank() ? List.of() : allItems(true); }
+
+    public void revealItem(ItemStack s) {
+        for (NexusMenu.Group g : menu.groups()) {
+            if (!carried(g)) continue;
+            for (int i = g.start(); i < g.end(); i++)
+                if (ItemStack.isSameItemSameComponents(menu.slots.get(i).getItem(), s)) { reveal(i); return; }
+        }
+    }
+
+    // ---- buttons other mods add ----
+
+    private final List<net.minecraft.client.gui.components.AbstractWidget> guests = new ArrayList<>();
+
+    /** Sorted's buttons stay clickable but are drawn here, in the chosen theme. */
+    @Override
+    protected <T extends net.minecraft.client.gui.components.events.GuiEventListener & net.minecraft.client.gui.components.Renderable
+            & net.minecraft.client.gui.narration.NarratableEntry> T addRenderableWidget(T w) {
+        if (!w.getClass().getName().startsWith("com.sorted.") || !(w instanceof net.minecraft.client.gui.components.AbstractWidget a)) return super.addRenderableWidget(w);
+        guests.add(a);
+        return addWidget(w);
+    }
+
+    @Override
+    protected void clearWidgets() {
+        super.clearWidgets();
+        guests.clear();
+    }
+
+    private void drawGuests(GuiGraphics g, int mx, int my, float partial) {
+        if (guests.isEmpty()) return;
+        dev.convergence.nexus.compat.SortedCompat.arrange(guests, page instanceof SlotPages.Pack, leftPos + MAIN_X, topPos + BODY + pageH - 1);
+        for (var w : guests) {
+            if (!w.visible) continue;
+            // its own drawing also updates hover and tooltip, so it runs, but far outside the window
+            g.pose().pushPose();
+            g.pose().translate(20000, 0, 0);
+            w.render(g, mx, my, partial);
+            g.pose().popPose();
+            boolean hover = w.active && w.isHovered();
+            Ui.button(g, w.getX(), w.getY(), w.getWidth(), w.getHeight(), false, hover);
+            g.pose().pushPose();
+            g.pose().translate(w.getX() + 3, w.getY() + 3, 0);
+            g.pose().scale(0.625f, 0.625f, 1f);
+            Ui.icon(g, dev.convergence.nexus.compat.SortedCompat.icon(w), 0, 0, !w.active ? Ui.dim() : hover ? Ui.accent() : Ui.icon());
+            g.pose().popPose();
+        }
+    }
+
+    // ---- drawing ----
+
+    @Override
+    public void renderTransparentBackground(GuiGraphics g) {
+        switch (Ui.theme()) {
+            case TRANSPARENT -> g.fillGradient(0, 0, width, height, 0x30101010, 0x50101010);
+            case DARK_TRANSPARENT -> g.fillGradient(0, 0, width, height, 0x60080808, 0x80080808);
+            default -> super.renderTransparentBackground(g);
+        }
+    }
+
+    @Override
+    public void render(GuiGraphics g, int mx, int my, float partial) {
+        if (popup() == null) { renderAll(g, mx, my, partial); return; }
+        renderAll(g, -1000, -1000, partial);
+        g.pose().pushPose();
+        packPane.drawPopup(g, mx, my, partial);
+        g.pose().popPose();
+    }
+
+    private net.minecraft.client.gui.components.events.ContainerEventHandler popup() { return packPane == null ? null : packPane.popup(); }
+
+    private void renderAll(GuiGraphics g, int mx, int my, float partial) {
+        super.render(g, mx, my, partial);
+        drawGuests(g, mx, my, partial);
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 260);
+        for (Slot s : menu.slots) {
+            if (s.x < -1000) continue;
+            int x = leftPos + s.x, y = topPos + s.y;
+            if (!query.isBlank() && ClientConfig.get(ClientConfig.SEARCH_DIM) && s.hasItem() && !matches(s.getItem()))
+                g.fill(x, y, x + 16, y + 16, 0xB0101010);
+            if (s instanceof NexusMenu.InventorySlot i && i.locked()) {
+                g.pose().pushPose();
+                g.pose().translate(x + 8.5f, y - 1.5f, 0);
+                g.pose().scale(0.55f, 0.55f, 1f);
+                Ui.icon(g, "lock", 0, 0, 0xFFD9B56A);
+                g.pose().popPose();
+            }
+        }
+        for (SlotToggles.Toggle t : SlotToggles.of(menu)) {
+            int x = leftPos + t.slot().x + 11, y = topPos + t.slot().y - 2;
+            g.fill(x, y, x + 7, y + 7, 0xFF08080A);
+            g.fill(x + 1, y + 1, x + 6, y + 6, Ui.in(mx, my, x, y, 7, 7) ? 0xFFFFFFFF : t.on() ? 0xFF7FC27A : 0xFF8A4A42);
+        }
+        g.pose().popPose();
+        drawTooltips(g, mx, my);
+    }
+
+    private PageBuilder.Tip tip = new PageBuilder.Tip();
+
+    @Override
+    protected void renderBg(GuiGraphics g, float partial, int mx, int my) {
+        tip = new PageBuilder.Tip();
+        drawTabs(g, mx, my);
+        int x = leftPos + MAIN_X;
+        Ui.sprite(g, "panel", x, topPos + BODY, MAIN_W, pageH);
+        Ui.sprite(g, "panel", x, topPos + invY, MAIN_W, 54 + 2 * PAD);
+        Ui.sprite(g, "panel", x, topPos + hotY, MAIN_W, 18 + 2 * PAD);
+        drawMiddle(g, mx, my);
+        drawRail(g, mx, my);
+        drawPane(g, mx, my);
+        for (Slot s : menu.slots) {
+            if (s.x < -1000) continue;
+            boolean closed = !s.isActive() || s.index >= NexusMenu.CRAFT && s.index < NexusMenu.ARMOR && !menu.craftCellOpen(s.index - NexusMenu.CRAFT);
+            Ui.sprite(g, closed ? "slot_closed" : "slot", leftPos + s.x - 1, topPos + s.y - 1, 18, 18);
+        }
+        page.draw(this, g, mx, my, tip);
+        page.drawScrollbar(this, g);
+    }
+
+    @Override protected void renderLabels(GuiGraphics g, int mx, int my) {}
+
+    private int tabsThatFit() { return (WIDTH - RAIL - 4) / TAB; }
+
+    private void drawTabs(GuiGraphics g, int mx, int my) {
+        int fit = tabsThatFit();
+        for (int i = tabScroll; i < Math.min(pages.size(), tabScroll + fit); i++) {
+            Page p = pages.get(i);
+            int x = leftPos + (i - tabScroll) * TAB, y = topPos;
+            boolean on = p == page, hover = Ui.in(mx, my, x, y, TAB, TAB);
+            Ui.sprite(g, on ? "tab_on" : hover ? "tab_hover" : "tab", x, y, TAB, TAB);
+            int c = on ? Ui.accent() : hover ? Ui.text() : Ui.icon();
+            if (p.label() != null) g.drawString(font, p.label(), x + (TAB - font.width(p.label())) / 2 + 1, y + 6, c, Ui.glass());
+            else Ui.icon(g, p.icon(), x + 2, y + 2, c);
+            if (hover) tip.lines = List.of(p.title());
+        }
+        if (tabScroll > 0) g.drawString(font, "<", leftPos - 7, topPos + 6, Ui.dim(), Ui.glass());
+        if (tabScroll + fit < pages.size()) g.drawString(font, ">", leftPos + fit * TAB + 1, topPos + 6, Ui.dim(), Ui.glass());
+        iconButton(g, "settings", leftPos + RAIL_X, topPos - 1, false, mx, my, "nexus.settings");
+    }
+
+    private void iconButton(GuiGraphics g, String icon, int x, int y, boolean on, int mx, int my, String... keys) {
+        boolean hover = Ui.in(mx, my, x, y, RAIL, RAIL);
+        Ui.button(g, x, y, RAIL, RAIL, on, hover);
+        Ui.icon(g, icon, x + 3, y + 3, on ? Ui.accent() : hover ? Ui.text() : Ui.icon());
+        if (!hover) return;
+        List<Component> l = new ArrayList<>();
+        for (String k : keys) l.add(l.isEmpty() ? Component.translatable(k) : Component.translatable(k).withStyle(ChatFormatting.GRAY));
+        tip.lines = l;
+    }
+
+    private record Small(String icon, int x, String name, Component detail, Runnable click) {}
+
+    /** The small buttons between the page and the inventory. */
+    private List<Small> middle() {
+        List<Small> l = new ArrayList<>();
+        if (page instanceof SlotPages.Pack p)
+            l.add(new Small("settings", leftPos + MAIN_X + 71, "nexus.pack.open", Component.translatable("nexus.pack.open.hint"), () -> setPane(pane == Pane.BACKPACK ? Pane.MODEL : Pane.BACKPACK)));
+        return l;
+    }
+
+    private void drawMiddle(GuiGraphics g, int mx, int my) {
+        int y = topPos + BODY + pageH - 1;
+        boolean pack = page instanceof SlotPages.Pack;
+        if (guests.isEmpty() || !pack) {
+            // the ornament moves aside for Sorted's buttons
+            int w = guests.isEmpty() ? 121 : 88, dx = leftPos + MAIN_X + (guests.isEmpty() ? (MAIN_W - w) / 2 : 6);
+            g.enableScissor(dx, y, dx + w, y + 16);
+            g.blitSprite(Nexus.rl(Ui.theme().name().toLowerCase(java.util.Locale.ROOT) + "/divider"), dx + (w - 121) / 2, y + 3, 121, 9);
+            g.disableScissor();
+        }
+        for (Small s : middle()) {
+            boolean hover = Ui.in(mx, my, s.x, y, 16, 16);
+            Ui.button(g, s.x, y, 16, 16, false, hover);
+            g.pose().pushPose();
+            g.pose().translate(s.x + 3, y + 3, 0);
+            g.pose().scale(0.625f, 0.625f, 1f);
+            Ui.icon(g, s.icon, 0, 0, hover ? Ui.accent() : Ui.icon());
+            g.pose().popPose();
+            if (hover) tip.lines = List.of(Component.translatable(s.name), s.detail.copy().withStyle(ChatFormatting.GRAY));
+        }
+    }
+
+    private List<Pane> panes() {
+        List<Pane> l = new ArrayList<>(List.of(Pane.MODEL, Pane.SEARCH, Pane.CRAFT));
+        if (size(NexusMenu.G_CURIOS) > 0 && ClientConfig.get(ClientConfig.ACCESSORIES_PANE)) l.add(Pane.ACCESSORIES);
+        if (packPane != null && page instanceof SlotPages.Pack) l.add(Pane.BACKPACK);
+        return l;
+    }
+
+    private static String iconOf(Pane p) { return p.name().toLowerCase(java.util.Locale.ROOT); }
+
+    private void drawRail(GuiGraphics g, int mx, int my) {
+        int x = leftPos + RAIL_X, y = topPos + BODY;
+        for (Pane p : panes()) {
+            iconButton(g, iconOf(p), x, y, p == pane, mx, my, "nexus.pane." + iconOf(p));
+            y += RAIL + 2;
+        }
+        iconButton(g, "vanilla", x, topPos + invY + 54 + 2 * PAD - RAIL, false, mx, my, "nexus.vanilla");
+        if (ServerConfig.on(ServerConfig.TRASH)) {
+            Ui.sprite(g, "panel", x - 1, topPos + hotY + PAD - 3, 24, 24);
+            Slot t = menu.slots.get(NexusMenu.TRASH);
+            if (!t.hasItem()) trashIcon = true; else trashIcon = false;
+            if (Ui.in(mx, my, x, topPos + hotY + PAD - 2, RAIL, RAIL) && menu.getCarried().isEmpty() && !t.hasItem())
+                tip.lines = List.of(Component.translatable("nexus.trash"), Component.translatable("nexus.trash.hint").withStyle(ChatFormatting.GRAY));
+        }
+        if (ServerConfig.on(ServerConfig.ROTATE))
+            iconButton(g, "rotate", leftPos + (LEFT_W - RAIL) / 2, topPos + hotY + 5, false, mx, my, "nexus.rotate", "nexus.rotate.hint");
+    }
+
+    private boolean trashIcon;
+
+    @Override
+    protected void renderSlot(GuiGraphics g, Slot s) {
+        super.renderSlot(g, s);
+        if (s.index == NexusMenu.TRASH && trashIcon) Ui.icon(g, "trash", s.x, s.y, Ui.dim());
+    }
+
+    private void drawPane(GuiGraphics g, int mx, int my) {
+        int x = leftPos, y = topPos + BODY, h = paneH();
+        Ui.sprite(g, "pane", x, y, LEFT_W, h);
+        switch (pane) {
+            case MODEL -> drawModel(g, x, y, h, mx, my);
+            case CRAFT -> {
+                g.drawString(font, "\u2193", x + 49, y + 74, Ui.dim(), Ui.glass());
+                if (!menu.largeGrid() && ServerConfig.crafting() == ServerConfig.CraftingGrid.NEEDS_CRAFTING_TABLE)
+                    g.drawWordWrap(font, Component.translatable("nexus.craft.hint"), x + 8, y + 116, LEFT_W - 16, Ui.dim());
+            }
+            case BACKPACK -> packPane.draw(g, mx, my, minecraft.getTimer().getGameTimeDeltaPartialTick(false), tip);
+            case SEARCH -> drawSearch(g, x, y, h, mx, my);
+            case ACCESSORIES -> {
+                if (page instanceof SlotPages.Accessories) g.drawWordWrap(font, Component.translatable("nexus.pane.shown_right"), x + 8, y + 10, LEFT_W - 16, Ui.dim());
+            }
+        }
+    }
+
+    private boolean previewing() {
+        var mode = ClientConfig.get(ClientConfig.PREVIEW);
+        return hoveredSlot != null && hoveredSlot.hasItem()
+                && (mode == ClientConfig.Preview.ALWAYS || mode == ClientConfig.Preview.SHIFT && hasShiftDown());
+    }
+
+    private void drawModel(GuiGraphics g, int x, int y, int h, int mx, int my) {
+        int left = x + 26, right = x + LEFT_W - (menu.group(NexusMenu.G_COSMETIC) == null ? 8 : 26);
+        if (previewing()) {
+            ItemStack s = hoveredSlot.getItem();
+            g.pose().pushPose();
+            g.pose().translate((left + right) / 2f - 24, y + 28, 0);
+            g.pose().scale(3f, 3f, 1f);
+            g.renderItem(s, 0, 0);
+            g.pose().popPose();
+            g.drawWordWrap(font, s.getHoverName(), x + 8, y + 104, LEFT_W - 14, Ui.text());
+            return;
+        }
+        List<MobEffectInstance> fx = ClientConfig.get(ClientConfig.EFFECTS) ? List.copyOf(menu.player.getActiveEffects()) : List.of();
+        if (ClientConfig.get(ClientConfig.MODEL)) {
+            int bottom = y + h - (fx.isEmpty() ? 8 : 30), size = Math.min((right - left) * 11 / 10, (bottom - y - 8) * 10 / 22);
+            InventoryScreen.renderEntityInInventoryFollowsMouse(g, left, y + 6, right, bottom, size, 0.0625f, mx, my, menu.player);
+        }
+        int shown = fx.size() > 5 ? 4 : fx.size();
+        for (int i = 0; i < shown; i++) {
+            int ex = x + 6 + i * 18, ey = y + h - 25;
+            MobEffectInstance e = fx.get(i);
+            g.blit(ex, ey, 0, 18, 18, minecraft.getMobEffectTextures().get(e.getEffect()));
+            if (e.getAmplifier() > 0) Ui.corner(g, Integer.toString(e.getAmplifier() + 1), ex + 18, ey + 18, 0xFFFFFFFF);
+            if (Ui.in(mx, my, ex, ey, 18, 18)) tip.lines = List.of(effectName(e),
+                    MobEffectUtil.formatDuration(e, 1f, minecraft.level.tickRateManager().tickrate()).copy().withStyle(ChatFormatting.GRAY));
+        }
+        if (shown < fx.size()) g.drawString(font, "+" + (fx.size() - shown), x + 6 + shown * 18 + 2, y + h - 20, Ui.dim(), Ui.glass());
+    }
+
+    public static Component effectName(MobEffectInstance e) {
+        var n = e.getEffect().value().getDisplayName().copy();
+        if (e.getAmplifier() > 0) n.append(" ").append(e.getAmplifier() < 10 ? Component.translatable("enchantment.level." + (e.getAmplifier() + 1)) : Component.literal("" + (e.getAmplifier() + 1)));
+        return n;
+    }
+
+    private static final int FOUND_COLS = 4;
+
+    private int foundRows() { return (paneH() - 34) / 20; }
+
+    private void drawSearch(GuiGraphics g, int x, int y, int h, int mx, int my) {
+        if (found.isEmpty()) {
+            g.drawWordWrap(font, Component.translatable(query.isBlank() ? "nexus.search.help" : "nexus.search.none"), x + 8, y + 30, LEFT_W - 16, Ui.dim());
+            return;
+        }
+        for (int i = paneScroll * FOUND_COLS; i < Math.min(found.size(), (paneScroll + foundRows()) * FOUND_COLS); i++) {
+            int n = i - paneScroll * FOUND_COLS, sx = x + 10 + n % FOUND_COLS * 21, sy = y + 28 + n / FOUND_COLS * 20;
+            ItemStack s = found.get(i);
+            Ui.slot(g, sx, sy);
+            g.renderItem(s, sx + 1, sy + 1);
+            if (s.getCount() > 1) Ui.corner(g, Ui.shortCount(s.getCount()), sx + 17, sy + 17, 0xFFFFFFFF);
+            if (Ui.in(mx, my, sx, sy, 18, 18)) {
+                g.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0x40FFFFFF);
+                tip.item = s;
+                tip.lines = List.of(Component.translatable("nexus.search.show").withStyle(ChatFormatting.GOLD));
+            }
+        }
+    }
+
+    /** Text without an item. The variant for items announces an empty item here, on which Obscure Tooltips 4.2.5 crashes. */
+    private void plainTooltip(GuiGraphics g, List<Component> l, int mx, int my) {
+        List<net.minecraft.util.FormattedCharSequence> lines = new ArrayList<>();
+        for (Component c : l) lines.addAll(font.split(c, 240));
+        if (!lines.isEmpty()) g.renderTooltip(font, lines, mx, my);
+    }
+
+    private void drawTooltips(GuiGraphics g, int mx, int my) {
+        for (SlotToggles.Toggle t : SlotToggles.of(menu))
+            if (Ui.in(mx, my, leftPos + t.slot().x + 11, topPos + t.slot().y - 2, 7, 7)) { plainTooltip(g, List.of(t.tip()), mx, my); return; }
+        if (hoveredSlot != null && !hoveredSlot.hasItem() && menu.getCarried().isEmpty()) {
+            Component n = SlotToggles.name(menu, hoveredSlot);
+            if (n != null) { g.renderTooltip(font, n, mx, my); return; }
+        }
+        if (tip.lines != null && menu.getCarried().isEmpty()) {
+            List<Component> l = new ArrayList<>();
+            if (!tip.item.isEmpty()) l.addAll(Screen.getTooltipFromItem(minecraft, tip.item));
+            l.addAll(tip.lines);
+            if (tip.item.isEmpty()) plainTooltip(g, l, mx, my);
+            else g.renderTooltip(font, l, tip.item.getTooltipImage(), tip.item, mx, my);
+            return;
+        }
+        renderTooltip(g, mx, my);
+    }
+
+    @Override
+    protected List<Component> getTooltipFromContainerItem(ItemStack s) {
+        List<Component> l = super.getTooltipFromContainerItem(s);
+        if (hoveredSlot instanceof NexusMenu.InventorySlot i && ServerConfig.on(ServerConfig.LOCKING) && (i.locked() || hasShiftDown()))
+            l.add(Component.translatable(i.locked() ? "nexus.locked" : "nexus.lock.hint", NexusClient.LOCK.getTranslatedKeyMessage()).withStyle(ChatFormatting.DARK_GRAY));
+        return l;
+    }
+
+    // ---- input ----
+
+    private static boolean down(net.minecraft.client.KeyMapping k) {
+        return !k.isUnbound() && k.getKey().getType() == InputConstants.Type.KEYSYM
+                && InputConstants.isKeyDown(Minecraft.getInstance().getWindow().getWindow(), k.getKey().getValue());
+    }
+
+    private Slot slotAt(double mx, double my) {
+        for (Slot s : menu.slots) if (s.x > -1000 && s.isActive() && isHovering(s.x, s.y, 16, 16, mx, my)) return s;
+        return null;
+    }
+
+    @Override
+    public boolean mouseClicked(double mx, double my, int button) {
+        if (popup() != null) { popup().mouseClicked(mx, my, button); swallowRelease = popup() == null; return true; }
+        if (handleClick(mx, my, button)) { swallowRelease = true; return true; }
+        swallowRelease = false;
+        if (search.isFocused() && !search.isMouseOver(mx, my)) { search.setFocused(false); setFocused(null); }
+        return super.mouseClicked(mx, my, button);
+    }
+
+    @Override
+    public boolean mouseReleased(double mx, double my, int button) {
+        if (popup() != null) { popup().mouseReleased(mx, my, button); return true; }
+        if (swallowRelease) { swallowRelease = false; return true; }
+        return super.mouseReleased(mx, my, button);
+    }
+
+    @Override
+    public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
+        if (popup() != null) { popup().mouseDragged(mx, my, button, dx, dy); return true; }
+        return super.mouseDragged(mx, my, button, dx, dy);
+    }
+
+    @Override
+    public boolean charTyped(char c, int mods) {
+        if (popup() != null) { popup().charTyped(c, mods); return true; }
+        return pane == Pane.BACKPACK && packPane.type(c, mods) || super.charTyped(c, mods);
+    }
+
+    private boolean pressed(double mx, double my, int x, int y, int w, int h) {
+        if (!Ui.in(mx, my, x, y, w, h)) return false;
+        Ui.click();
+        return true;
+    }
+
+    private boolean handleClick(double mx, double my, int button) {
+        if (pane == Pane.BACKPACK && packPane.click(mx, my, button)) return true;
+        for (SlotToggles.Toggle t : SlotToggles.of(menu))
+            if (button == 0 && pressed(mx, my, leftPos + t.slot().x + 11, topPos + t.slot().y - 2, 7, 7)) { t.click().run(); return true; }
+        if (button == 0 && down(NexusClient.LOCK) && slotAt(mx, my) instanceof NexusMenu.InventorySlot s && ServerConfig.on(ServerConfig.LOCKING)) {
+            act("lock", "", s.getContainerSlot());
+            Ui.click();
+            return true;
+        }
+        if (button == 0) {
+            for (int i = tabScroll; i < Math.min(pages.size(), tabScroll + tabsThatFit()); i++)
+                if (pressed(mx, my, leftPos + (i - tabScroll) * TAB, topPos, TAB, TAB)) { select(pages.get(i)); return true; }
+            if (pressed(mx, my, leftPos + RAIL_X, topPos - 1, RAIL, RAIL)) { NexusClient.launch(() -> minecraft.setScreen(new SettingsScreen(null))); return true; }
+            int y = topPos + BODY;
+            for (Pane p : panes()) {
+                if (pressed(mx, my, leftPos + RAIL_X, y, RAIL, RAIL)) { setPane(p); return true; }
+                y += RAIL + 2;
+            }
+            if (pressed(mx, my, leftPos + RAIL_X, topPos + invY + 54 + 2 * PAD - RAIL, RAIL, RAIL)) { NexusClient.openVanilla(); return true; }
+            if (pane == Pane.SEARCH) {
+                for (int i = paneScroll * FOUND_COLS; i < Math.min(found.size(), (paneScroll + foundRows()) * FOUND_COLS); i++) {
+                    int n = i - paneScroll * FOUND_COLS;
+                    if (pressed(mx, my, leftPos + 10 + n % FOUND_COLS * 21, topPos + BODY + 28 + n / FOUND_COLS * 20, 18, 18)) { revealItem(found.get(i)); return true; }
+                }
+            }
+        }
+        if (!guests.isEmpty() && dev.convergence.nexus.compat.SortedCompat.click(this, guests, page instanceof SlotPages.Pack, mx, my, button)) return true;
+        for (Small s : middle()) {
+            if (button != 0 || !pressed(mx, my, s.x, topPos + BODY + pageH - 1, 16, 16)) continue;
+            s.click.run();
+            return true;
+        }
+        if (button <= 1 && ServerConfig.on(ServerConfig.ROTATE) && pressed(mx, my, leftPos + (LEFT_W - RAIL) / 2, topPos + hotY + 5, RAIL, RAIL)) {
+            act("rotate", "", button == 0 ? 1 : -1);
+            return true;
+        }
+        return page.click(this, mx, my, button);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mx, double my, double dx, double dy) {
+        if (popup() != null) { popup().mouseScrolled(mx, my, dx, dy); return true; }
+        if (pane == Pane.BACKPACK && Ui.in(mx, my, leftPos, topPos + BODY, LEFT_W, paneH())) { packPane.scroll(dy); return true; }
+        if (Ui.in(mx, my, leftPos, topPos, WIDTH - RAIL, TAB)) {
+            int i = Math.clamp(pages.indexOf(page) - (long) Math.signum(dy), 0, pages.size() - 1);
+            if (pages.get(i) != page) { select(pages.get(i)); Ui.click(); }
+            return true;
+        }
+        if (Ui.in(mx, my, leftPos + MAIN_X, topPos + BODY, MAIN_W, pageH) && page.scroll(this, dy)) { placeAll(); return true; }
+        if (Ui.in(mx, my, leftPos, topPos + BODY, LEFT_W, paneH())) {
+            if (pane == Pane.SEARCH) {
+                paneScroll = Math.clamp(paneScroll - (long) Math.signum(dy), 0, Math.max(0, (found.size() + FOUND_COLS - 1) / FOUND_COLS - foundRows()));
+                return true;
+            }
+            if (pane == Pane.ACCESSORIES) {
+                int over = Math.max(0, (size(NexusMenu.G_CURIOS) + 4) / 5 * 18 - (paneH() - 14));
+                paneScroll = Math.clamp(paneScroll - (long) Math.signum(dy) * 18, 0, (over + 17) / 18 * 18);
+                placeAll();
+                return true;
+            }
+        }
+        return super.mouseScrolled(mx, my, dx, dy);
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scan, int mods) {
+        if (popup() != null) { popup().keyPressed(key, scan, mods); return true; }
+        if (pane == Pane.BACKPACK && packPane.key(key, scan, mods)) return true;
+        if (search.isFocused() && key != InputConstants.KEY_ESCAPE) {
+            search.keyPressed(key, scan, mods);
+            return true; // letters must not close the screen or throw items
+        }
+        if (ClientConfig.get(ClientConfig.BACKPACKED) && PackUi.isOpenKey(key, scan)) {
+            if (page instanceof SlotPages.Pack) { onClose(); return true; }
+            for (Page p : pages) if (p instanceof SlotPages.Pack) { select(p); return true; }
+        }
+        return super.keyPressed(key, scan, mods);
+    }
+
+    /** Used by the settings and by test tools. */
+    public Page currentPage() { return page; }
+}

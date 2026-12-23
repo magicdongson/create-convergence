@@ -1,0 +1,64 @@
+package dev.convergence.nexus.client.adapter;
+
+import dev.convergence.nexus.NexusMenu;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.inventory.Slot;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+/** Small show/hide switches on accessory and cosmetic slots, and names for empty slots. */
+public final class SlotToggles {
+    public record Toggle(Slot slot, boolean on, Component tip, Runnable click) {}
+
+    private static final boolean CURIOS = ModList.get().isLoaded("curios"), COSMETIC = ModList.get().isLoaded("cosmeticarmorreworked");
+
+    private SlotToggles() {}
+
+    public static List<Toggle> of(NexusMenu menu) {
+        List<Toggle> l = new ArrayList<>();
+        NexusMenu.Group c = menu.group(NexusMenu.G_CURIOS), a = menu.group(NexusMenu.G_COSMETIC);
+        if (CURIOS && c != null) for (int i = c.start(); i < c.end(); i++) if (menu.slots.get(i).x > -1000) Curios.add(l, menu.slots.get(i));
+        if (COSMETIC && a != null) for (int i = a.start(); i < a.end(); i++) if (menu.slots.get(i).x > -1000) Cosmetic.add(l, menu, menu.slots.get(i));
+        return l;
+    }
+
+    public static Component name(NexusMenu menu, Slot s) {
+        NexusMenu.Group g = menu.groupOf(s.index);
+        if (g == null) return null;
+        return switch (g.id()) {
+            case NexusMenu.G_CURIOS, NexusMenu.G_CURIOS_COSMETIC -> CURIOS ? Curios.name(s) : null;
+            case NexusMenu.G_ARMOR -> Component.translatable("nexus.armor");
+            case NexusMenu.G_COSMETIC -> Component.translatable("nexus.cosmetic");
+            case NexusMenu.G_OFFHAND -> Component.translatable("nexus.offhand");
+            case NexusMenu.G_PACK_EQUIP -> Component.translatable("nexus.pack.slot");
+            default -> null;
+        };
+    }
+
+    private static final class Curios {
+        static void add(List<Toggle> l, Slot s) {
+            if (!(s instanceof top.theillusivec4.curios.common.inventory.CurioSlot c) || !c.canToggleRender() || !c.hasItem()) return;
+            boolean on = c.getRenderStatus();
+            l.add(new Toggle(s, on, Component.translatable(on ? "nexus.render.on" : "nexus.render.off"), () -> PacketDistributor.sendToServer(
+                    new top.theillusivec4.curios.common.network.client.CPacketToggleRender(c.getIdentifier(), c.getSlotIndex()))));
+        }
+
+        static Component name(Slot s) {
+            return s instanceof top.theillusivec4.curios.common.inventory.CurioSlot c ? Component.literal(c.getSlotName()) : null;
+        }
+    }
+
+    private static final class Cosmetic {
+        static void add(List<Toggle> l, NexusMenu menu, Slot s) {
+            var inv = lain.mods.cos.api.CosArmorAPI.getCAStacksClient(menu.player.getUUID());
+            int i = s.getContainerSlot();
+            boolean skin = inv.isSkinArmor(i);
+            l.add(new Toggle(s, !skin, Component.translatable(skin ? "nexus.cosmetic.hidden" : "nexus.cosmetic.shown"), () -> {
+                inv.setSkinArmor(i, !skin);
+                PacketDistributor.sendToServer(new lain.mods.cos.impl.network.payload.PayloadSetSkinArmor(i, !skin));
+            }));
+        }
+    }
+}

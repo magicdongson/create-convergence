@@ -1,0 +1,80 @@
+package dev.convergence.nexus.client;
+
+import java.util.ArrayList;
+import java.util.List;
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+/** Personal look and behaviour, saved in config/nexus-client.toml. */
+public final class ClientConfig {
+    public enum Theme { DARK, VANILLA, TRANSPARENT, DARK_TRANSPARENT }
+    public enum Preview { OFF, SHIFT, ALWAYS }
+
+    public static final List<String> DEFAULT_ORDER = List.of("character", "equipment", "accessories", "backpacks", "magic", "skills",
+            "survival", "storage", "quests", "travel", "reference");
+
+    public static final ModConfigSpec SPEC;
+    public static final ModConfigSpec.BooleanValue REPLACE, BACKPACKED, OTHERS, RETURN, MODEL, EFFECTS, ACCESSORIES_PANE, PACK_TABS, SEARCH_DIM, SEARCH_TOOLTIPS,
+            SEARCH_FOCUS, PROTECT_LOCKED;
+    public static final ModConfigSpec.EnumValue<Theme> THEME;
+    public static final ModConfigSpec.EnumValue<Preview> PREVIEW;
+    public static final ModConfigSpec.IntValue SCALE, ROWS, OFFSET_X, OFFSET_Y;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> ORDER, HIDDEN, OFF;
+
+    static {
+        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
+        b.push("general");
+        REPLACE = b.comment("Open Nexus instead of the survival inventory. The vanilla one stays reachable from a button in Nexus.").define("replaceInventory", true);
+        RETURN = b.comment("Come back to Nexus after closing another mod's screen that was opened from it.").define("returnToNexus", true);
+        BACKPACKED = b.comment("Open worn backpacks in Nexus, also with Backpacked's own keys. Off: Backpacked opens its own screen.").define("openBackpacksHere", true);
+        OTHERS = b.comment("Open the skill tree and the body screen as Nexus pages, also with those mods' own keys.").define("openSkillsAndBodyHere", true);
+        PROTECT_LOCKED = b.comment("Also protect locked slots outside Nexus: shift-clicks in chests and the drop key.").define("protectLockedEverywhere", true);
+        b.pop().push("interface");
+        THEME = b.comment("Look of the screen.").defineEnum("theme", Theme.DARK);
+        SCALE = b.comment("GUI scale while Nexus is open. 0 uses the game's setting.").defineInRange("guiScale", 0, 0, 8);
+        ROWS = b.comment("Rows of the upper page. Fewer are used when the window is too low.").defineInRange("pageRows", 5, 4, 9);
+        OFFSET_X = b.comment("Move the screen sideways, in GUI pixels.").defineInRange("offsetX", 0, -400, 400);
+        OFFSET_Y = b.comment("Move the screen up or down, in GUI pixels.").defineInRange("offsetY", 0, -200, 200);
+        MODEL = b.comment("Show the character.").define("characterModel", true);
+        EFFECTS = b.comment("Show active effects under the character.").define("effects", true);
+        ACCESSORIES_PANE = b.comment("Offer the accessory slots in the left pane too.").define("accessoriesPane", true);
+        PACK_TABS = b.comment("One tab per equipped backpack. Off: a single tab for the first one.").define("tabPerBackpack", true);
+        PREVIEW = b.comment("Large preview of the item under the mouse, in the left pane.").defineEnum("itemPreview", Preview.SHIFT);
+        b.pop().push("tabs");
+        ORDER = b.comment("Tab order.").defineListAllowEmpty("order", DEFAULT_ORDER, () -> "", o -> o instanceof String);
+        HIDDEN = b.comment("Tabs that are turned off.").defineListAllowEmpty("hidden", List.of(), () -> "", o -> o instanceof String);
+        OFF = b.comment("Information panels that are turned off, by adapter id (irons_spellbooks, thaumaturge, waystones...).")
+                .defineListAllowEmpty("disabledPanels", List.of(), () -> "", o -> o instanceof String);
+        b.pop().push("search");
+        SEARCH_DIM = b.comment("Darken items that do not match the search.").define("dimOthers", true);
+        SEARCH_TOOLTIPS = b.comment("Search in tooltips as well as names.").define("searchTooltips", false);
+        SEARCH_FOCUS = b.comment("Put the cursor in the search box when its pane opens.").define("focusOnOpen", true);
+        b.pop();
+        SPEC = b.build();
+    }
+
+    private ClientConfig() {}
+
+    public static <T> T get(ModConfigSpec.ConfigValue<T> v) { return SPEC.isLoaded() ? v.get() : v.getDefault(); }
+
+    public static <T> void set(ModConfigSpec.ConfigValue<T> v, T value) {
+        if (!SPEC.isLoaded()) return;
+        v.set(value);
+        SPEC.save();
+    }
+
+    /** Saved order, with tabs added by an update appended at the end. */
+    public static List<String> order() {
+        List<String> l = new ArrayList<>();
+        for (String s : get(ORDER)) if (DEFAULT_ORDER.contains(s) && !l.contains(s)) l.add(s);
+        for (String s : DEFAULT_ORDER) if (!l.contains(s)) l.add(s);
+        return l;
+    }
+
+    public static boolean has(ModConfigSpec.ConfigValue<List<? extends String>> list, String id) { return get(list).contains(id); }
+
+    public static void toggle(ModConfigSpec.ConfigValue<List<? extends String>> list, String id) {
+        List<String> l = new ArrayList<>(get(list));
+        if (!l.remove(id)) l.add(id);
+        set(list, l);
+    }
+}

@@ -1,0 +1,14 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="nexustest"
+version="1.0.0"
+displayName="Nexus test driver"
+description="Runs scripted in-game checks of the Nexus inventory. Not part of the pack."
+[[dependencies.nexustest]]
+modId="nexus"
+type="required"
+versionRange="[1,)"
+ordering="AFTER"
+side="BOTH"

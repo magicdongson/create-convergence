@@ -1,0 +1,80 @@
+package dev.convergence.nexus.net;
+
+import dev.convergence.nexus.Locks;
+import dev.convergence.nexus.Nexus;
+import dev.convergence.nexus.NexusMenu;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+
+/** Packets. The registrar is optional, so a client with Nexus can still join a server without it. */
+public final class Net {
+    private Net() {}
+
+    /** Client asks for the Nexus menu. */
+    public record Open() implements CustomPacketPayload {
+        public static final Type<Open> TYPE = new Type<>(Nexus.rl("open"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Open> CODEC = StreamCodec.unit(new Open());
+        @Override public Type<Open> type() { return TYPE; }
+    }
+
+    /** A button in the open Nexus menu. The server checks the menu id, the group names and its own rules again. */
+    public record Action(int menuId, String kind, String group, int arg) implements CustomPacketPayload {
+        public static final Type<Action> TYPE = new Type<>(Nexus.rl("action"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Action> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Action::menuId, ByteBufCodecs.stringUtf8(32), Action::kind,
+                ByteBufCodecs.stringUtf8(64), Action::group, ByteBufCodecs.VAR_INT, Action::arg, Action::new);
+        @Override public Type<Action> type() { return TYPE; }
+    }
+
+    /** A request to a slot module that needs more than a number: a backpack's name or an augment. */
+    public record Data(int menuId, String kind, String group, CompoundTag data) implements CustomPacketPayload {
+        public static final Type<Data> TYPE = new Type<>(Nexus.rl("data"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Data> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Data::menuId, ByteBufCodecs.stringUtf8(32), Data::kind,
+                ByteBufCodecs.stringUtf8(64), Data::group, ByteBufCodecs.COMPOUND_TAG, Data::data, Data::new);
+        @Override public Type<Data> type() { return TYPE; }
+    }
+
+    /** The slots provided by integrations changed (a backpack was equipped, a curio added slots...). */
+    public record Layout(int menuId, CompoundTag layout) implements CustomPacketPayload {
+        public static final Type<Layout> TYPE = new Type<>(Nexus.rl("layout"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Layout> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Layout::menuId, ByteBufCodecs.TRUSTED_COMPOUND_TAG, Layout::layout, Layout::new);
+        @Override public Type<Layout> type() { return TYPE; }
+    }
+
+    public record LockSync(long mask) implements CustomPacketPayload {
+        public static final Type<LockSync> TYPE = new Type<>(Nexus.rl("locks"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, LockSync> CODEC =
+                StreamCodec.composite(ByteBufCodecs.VAR_LONG, LockSync::mask, LockSync::new);
+        @Override public Type<LockSync> type() { return TYPE; }
+    }
+
+    public static void register(RegisterPayloadHandlersEvent e) {
+        PayloadRegistrar r = e.registrar("1").optional();
+        r.playToServer(Open.TYPE, Open.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) NexusMenu.open(p); });
+        r.playToServer(Action.TYPE, Action.CODEC, (m, c) -> {
+            if (c.player() instanceof ServerPlayer p && p.containerMenu instanceof NexusMenu menu && menu.containerId == m.menuId())
+                menu.action(p, m.kind(), m.group(), m.arg());
+        });
+        r.playToServer(Data.TYPE, Data.CODEC, (m, c) -> {
+            if (c.player() instanceof ServerPlayer p && p.containerMenu instanceof NexusMenu menu && menu.containerId == m.menuId())
+                menu.moduleAction(p, m.kind(), m.group(), m.data());
+        });
+        r.playToClient(Layout.TYPE, Layout.CODEC, (m, c) -> {
+            if (c.player().containerMenu instanceof NexusMenu menu && menu.containerId == m.menuId()) menu.applyLayout(m.layout());
+        });
+        r.playToClient(LockSync.TYPE, LockSync.CODEC, (m, c) -> Locks.clientMask = m.mask());
+    }
+
+    public static void toPlayer(ServerPlayer p, CustomPacketPayload m) {
+        if (p.connection != null && p.connection.hasChannel(m)) PacketDistributor.sendToPlayer(p, m);
+    }
+}

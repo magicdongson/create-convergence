@@ -1,0 +1,8 @@
+{
+  "emi.reloading": "EMI Reloading",
+  "emi.reloading.waiting": "EMI waiting for recipe data from server",
+  "emi.reloading.still_baking_recipes": "§dBaking recipes",
+  "emi.search": "Search EMI",
+  "emi.search_config": "Search config",
+  "emi.no_tree": "You haven't set a recipe tree to view yet"
+}

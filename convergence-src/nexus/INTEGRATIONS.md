@@ -1,0 +1,35 @@
+# Nexus Inventory: integration notes
+
+"Embedded" means the feature
+works inside the Nexus screen. "Panel" means Nexus shows the mod's own synced data and buttons that open the mod's own screen.
+
+| Mod (installed version) | What it offers | How Nexus uses it | Limit |
+|---|---|---|---|
+| Curios 9.6.1 | `CuriosApi.getCuriosInventory`, `CurioSlot`, `CPacketToggleRender` | Embedded: real `CurioSlot`s for every visible slot type, cosmetic slots, render toggle | Slot order is the order Curios reports |
+| Cosmetic Armor Reworked v1 | `CosArmorAPI.getCAStacks` (a `Container`), `PayloadSetSkinArmor` | Embedded: four cosmetic slots and the "hide armor" toggle | - |
+| Backpacked 3.0.5 | `BackpackedInventoryAccess` (one live `BackpackInventory` per equipped backpack), `UnlockableSlot`, `MessageUnlockSlot`, `Augments` | Embedded: equip slots, one page per backpack, unlocking slots and bays, name, augments and their options. Its keys and its screens for worn backpacks open the Nexus page | Customize (the 3D look) opens Backpacked's own screen. Shelves, docks and other players' backpacks keep Backpacked's screens |
+| Augmented Backpacks 1.2.0 | Extra Backpacked augment types, no storage of its own | Embedded: chosen and configured with the other augments | - |
+| Wet Backpacks (`leans_extra_backpacks`) | Backpacked cosmetics only, no code | Works through Backpacked, nothing to integrate | - |
+| Ars Nouveau 5.14.0 | `CapabilityRegistry.getMana`, `SpellCasterRegistry`, `GuiSpellBook.open`, `DocClientUtils.openBook` | Panel: mana, spells, open book, open documentation | The spell book screen edits the book in hand, so it only opens for a held book |
+| Iron's Spells 3.16.5 | `ClientMagicData`, `Utils.getPlayerSpellbookStack`, `ISpellContainer` | Panel: mana, spellbook, spells. The book itself sits in its curio slot | Has no spellbook screen to open |
+| Ars 'n Spells 3.5.1 | Mana bridge and a settings screen | Panel: opens its settings | - |
+| Thaumaturge 1.1.1 | `PlayerResearchAccess`, `WarpHelper`, `ThaumonomiconBrowserScreen.reopen` | Panel: research count, warp, opens the Thaumonomicon | Its screen draws full window, so it is opened, not embedded |
+| Create: Thaumaturgy 1.0.0 | Aura view mode (client config). Its research is in the Thaumonomicon | Panel: aura view switch | - |
+| Occultism 1.228.0 | `MessageOpenSatchel`, `MessageOpenEnderSatchel`, `MessageOpenStorageRemote` | Buttons that send Occultism's own packets | The storage screens need Occultism's menus |
+| Ars Creo, Create: Ars Compat, Create: Wizardry, Farmer's Spell | Blocks, items and recipes; no player screen | Reference tab: opens EMI filtered to the mod | Nothing else exists to integrate |
+| Tyz's Skills 7.0.1 | `ClientCache` (predicts, then its own packets ask the server) | Embedded: categories, buy, refund, turn off, bookmark; spells and spell slots when the server has them on. Its key opens the page | Search, sorting, statistics and its settings are in its own tree, behind a button |
+| Legendary Survival Overhaul 2.4.7.2 | `AttachmentUtil`, `BodyDamageUtil`, `BodyDamageDataManager` | Embedded: treating body parts with items from the inventory, checked by the server. Bars for temperature, thirst, wetness. Its key opens the page | A healing item used from the hand opens that mod's own screen, because that item is spent |
+| TrimsEffects 2.1.1 | `TrimEffects2.createTrimDetails` | Character tab: effects of worn trims | - |
+| Legendary Shrines 1.0.3 | `ClientShrineState` | Travel tab: respawn state | The bound position is private, so only the state is shown |
+| Modonomicon 1.123.4 | `BookDataManager`, `BookGuiManager.openBook` | Reference tab: opens each book | - |
+| FTB Quests 2101.1.42 | `ClientQuestFile`, `TeamData` | Panel: progress, pinned quests, opens the book | - |
+| Waystones 21.1.48 | `WaystonesAPI.getActivatedWaystones`, `InventoryButtonMessage` | Panel: known waystones, and the return button when the pack enables it | Nexus never teleports by itself, so costs and cooldowns stay with Waystones |
+| Pack View | Panels on the vanilla inventory only | Opens its settings; still draws on the vanilla screen | Does not draw on Nexus, which shows the same data |
+| EMI 1.1.24, JEI 19.76 | Recipe handlers and GUI areas | Recipe transfer into the crafting grid; both stay clear of the screen | - |
+
+## Decisions
+- Nexus opens its own server menu. The vanilla inventory menu and screen are not modified, and a rail button still opens them.
+- No mixins. Slot positions are moved through reflection plus an access transformer.
+- A backpack's contents are written to its item stack once per tick by Backpacked. Nexus writes them immediately before each
+  click, so taking off a backpack right after changing it cannot lose or copy items.
+- Sorting is Sorted's job. Nexus registers its screen with Sorted and draws Sorted's buttons in the theme; it has no sorter of its own.

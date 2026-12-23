@@ -378,6 +378,17 @@ All three `claude/` branches are in main. Their notes stay at the root: `HANDOFF
 - `tools/qol_page.py <out.html> <instance>` draws the recipe list with sprites (set `PACK_MODS` to the instance's mods folder).
 - `package.py` needs `kaleidoscope_compat-*.jar` next to the output jar, or it leaves out `packs/zz_top` without an error.
 
+## 2026-12-23: Nexus Inventory
+New own mod `nexus` (`convergence-src/nexus`, read its `README.md` and `INTEGRATIONS.md`). It replaces the inventory screen: equipment,
+Curios, Backpacked storage with augments and options, crafting, Sorted's sorting, body healing, skills, and a tab per group of mods.
+- **Needed on the server too.** Without it there, players get the normal inventory.
+- **Tested** in the full pack (without Voxy, which stops at a warning on a windowless display) and in smaller sets: items, equipment,
+  accessories, backpacks, healing, skills, spells, themes, 1000 random clicks, save and reload, two players over LAN, only JEI, and with
+  Curios, Backpacked, Cosmetic Armor, Legendary Survival and Tyz's Skills missing, or every optional mod missing.
+- **Not tested:** a dedicated server, and Voxy together with it.
+- Test driver: `convergence-src/nexustest`. Never put its jar in the pack.
+- Obscure Tooltips 4.2.5 crashes when the first tooltip of a session is made for an empty item. Nexus avoids that call; other mods may not.
+
 ### Server zip (Crafty 4)
 - Contents: the NeoForge 21.1.268 server install, `config` without client files, and every mod except the client-only ones: IrisExtension, blurperfected, dioramaframed, dynamicsurroundings, emi_enchanting, emiffect, entity_model_features, entity_texture_features, immersiveoverlays, iris, livinghorizons, packview, remi, shaderfixes, sodium, sorted, thinoutline, voxy (not Voxy World Gen), weatherglass, Toadlib. Not in the repo; make a new one after every pack update.
 - Crafty always runs `java -jar <file> nogui` on an imported zip, so a small `server.jar` in the zip starts NeoForge with its argument files.
