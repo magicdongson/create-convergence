@@ -45,6 +45,27 @@ A = {
     "wan_ancient_beasts:toxlacanth": dict(bestia=5, aqua=5, aversio=5), "wan_ancient_beasts:raw_ancient_meat": dict(bestia=5, victus=5),
     "wan_ancient_beasts:glider_feather": dict(volatus=10, bestia=5), "wan_ancient_beasts:crusher_spike": dict(terra=5, aversio=10),
     "wan_ancient_beasts:eater_tooth": dict(bestia=10, aversio=5),
+    # materials of the magic mods and Cataclysm that no recipe makes (Thaumaturge works the rest out from recipes)
+    "ars_nouveau:magebloom": dict(herba=5, praecantatio=5), "ars_nouveau:drygmy_shard": dict(terra=5, bestia=5, praecantatio=5),
+    "ars_nouveau:starbuncle_shards": dict(motus=5, desiderium=5, praecantatio=5), "ars_nouveau:whirlisprig_shards": dict(herba=5, aer=5, praecantatio=5),
+    "ars_nouveau:wixie_shards": dict(alkimia=5, sensus=5, praecantatio=5), "ars_nouveau:bombegranate_pod": dict(herba=5, ignis=5),
+    "ars_nouveau:frostaya_pod": dict(herba=5, gelum=5), "ars_nouveau:mendosteen_pod": dict(herba=5, victus=5), "ars_nouveau:bastion_pod": dict(herba=5, praemunio=5),
+    "ars_nouveau:fire_essence": dict(ignis=10, praecantatio=4), "ars_nouveau:water_essence": dict(aqua=10, praecantatio=4),
+    "ars_nouveau:air_essence": dict(aer=10, praecantatio=4), "ars_nouveau:earth_essence": dict(terra=10, praecantatio=4),
+    "ars_nouveau:abjuration_essence": dict(praemunio=10, praecantatio=4), "ars_nouveau:conjuration_essence": dict(permutatio=10, praecantatio=4),
+    "ars_nouveau:manipulation_essence": dict(motus=10, praecantatio=4),
+    "irons_spellbooks:raw_mithril": dict(metallum=10, praecantatio=10), "irons_spellbooks:mithril_ore": dict(terra=5, metallum=10, praecantatio=10),
+    "irons_spellbooks:deepslate_mithril_ore": dict(terra=5, metallum=10, praecantatio=10), "irons_spellbooks:pyrium_ingot": dict(metallum=20, ignis=25),
+    "irons_spellbooks:cinder_essence": dict(ignis=10, praecantatio=5),
+    "irons_spellbooks:frozen_bone": dict(mortuus=5, gelum=10), "irons_spellbooks:permafrost_shard": dict(gelum=15, vitreus=5), "irons_spellbooks:icy_fang": dict(gelum=10, aversio=5),
+    "irons_spellbooks:hogskin": dict(bestia=5, praemunio=5), "irons_spellbooks:dragonskin": dict(bestia=15, praemunio=15, alienis=10),
+    "irons_spellbooks:ice_spider_egg": dict(bestia=5, gelum=5, victus=5), "irons_spellbooks:lightning_bottle": dict(potentia=15, aer=5),
+    "irons_spellbooks:bloody_vellum": dict(victus=5, cognitio=5), "irons_spellbooks:ancient_knowledge_fragment": dict(cognitio=15, alienis=5),
+    "irons_spellbooks:dead_king_phylactery_shard": dict(mortuus=15, spiritus=15), "irons_spellbooks:cinderous_soul_rune": dict(ignis=15, spiritus=15, praecantatio=10),
+    "cataclysm:azure_seastone": dict(terra=5, aqua=5), "cataclysm:void_stone": dict(terra=5, vacuos=10), "cataclysm:void_crystal": dict(vitreus=10, vacuos=10),
+    "cataclysm:void_shard": dict(vitreus=5, vacuos=5), "cataclysm:void_infused_end_stone_bricks": dict(terra=5, alienis=5, vacuos=5),
+    "cataclysm:enderite_ingot": dict(metallum=20, alienis=20, vacuos=10), "cataclysm:lionfish_spike": dict(aqua=5, aversio=5),
+    "cataclysm:pointed_icicle": dict(gelum=10, aversio=2), "cataclysm:strange_key": dict(alienis=10, instrumentum=10),
 }
 
 

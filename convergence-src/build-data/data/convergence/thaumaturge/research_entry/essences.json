@@ -1,0 +1,44 @@
+{
+  "category": "convergence:convergence_arcana",
+  "name": "research.convergence.essences.title",
+  "parents": [
+    "convergence:arcana"
+  ],
+  "column": -2,
+  "row": 1,
+  "icons": [
+    "ars_nouveau:fire_essence"
+  ],
+  "stages": [
+    {
+      "text": "research.convergence.essences.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.convergence.essences.stage_1",
+      "recipes": [
+        "convergence:crucible/fire_essence",
+        "convergence:crucible/water_essence",
+        "convergence:crucible/air_essence",
+        "convergence:crucible/earth_essence"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

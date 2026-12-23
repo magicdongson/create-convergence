@@ -427,6 +427,31 @@
 			y: -4.0d
 		}
 		{
+			dependencies: ["308AB6474AEA6EA6", "6D577AB12CA5F25B"]
+			id: "7BB3E02A290B6863"
+			optional: true
+			rewards: [
+				{
+					id: "57D432CB6701242C"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "73D0466D3C0C7B8E"
+					item: {
+						count: 1
+						id: "trading_floor:trading_depot"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -2.0d
+		}
+		{
 			dependencies: ["308AB6474AEA6EA6"]
 			id: "44B7924E36B8E38F"
 			optional: true

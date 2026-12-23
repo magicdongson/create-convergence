@@ -1,5 +1,7 @@
 # Handoff: cross-mod compat (Create, Ars Nouveau, Thaumaturge, Iron's, Cataclysm)
 
+> **Merged into main on 2026-12-22, with the generator items (2, 4, 5, 6, 8, 10) and the villager-trade audit done.** See "session 5" in `HANDOFF.md`. The notes below are from before the merge; only "check by hand" is still open.
+
 Branch `claude/crossmod-compat-4ac2af`, rebased on origin/main 2639453. Last updated 2026-12-22.
 The full research is in `CROSSMOD_AUDIT.md`. Its §9 gives the status of each item.
 

@@ -1,0 +1,15 @@
+{
+  "key": "convergence:f_other_magic",
+  "blocks": [
+    "ars_nouveau:imbuement_chamber",
+    "ars_nouveau:source_jar",
+    "ars_nouveau:arcane_pedestal",
+    "irons_spellbooks:inscription_table",
+    "irons_spellbooks:arcane_anvil",
+    "irons_spellbooks:alchemist_cauldron"
+  ],
+  "items": [
+    "ars_nouveau:source_gem",
+    "irons_spellbooks:arcane_essence"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "amount": 40,
+      "aspect": "thaumaturge:praemunio"
+    },
+    {
+      "amount": 20,
+      "aspect": "thaumaturge:praecantatio"
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:shield"
+  },
+  "components": [
+    {
+      "item": "cataclysm:ancient_metal_ingot"
+    },
+    {
+      "item": "ars_nouveau:source_gem_block"
+    },
+    {
+      "item": "cataclysm:ancient_metal_ingot"
+    },
+    {
+      "item": "ars_nouveau:source_gem_block"
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "convergence:shield"
+  },
+  "result": {
+    "count": 1,
+    "id": "ars_nouveau:enchanters_shield"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "category": "convergence:convergence_arcana",
+  "name": "research.convergence.shield.title",
+  "parents": [
+    "convergence:cloth"
+  ],
+  "column": 2,
+  "row": 3,
+  "icons": [
+    "ars_nouveau:enchanters_shield"
+  ],
+  "stages": [
+    {
+      "text": "research.convergence.shield.stage_0",
+      "recipes": [
+        "convergence:infusion/enchanters_shield"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

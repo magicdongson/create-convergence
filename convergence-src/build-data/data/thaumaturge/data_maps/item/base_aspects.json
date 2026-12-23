@@ -1857,6 +1857,788 @@
           "amount": 5
         }
       ]
+    },
+    "ars_nouveau:magebloom": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ars_nouveau"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 5
+        }
+      ]
+    },
+    "ars_nouveau:drygmy_shard": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ars_nouveau"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 5
+        }
+      ]
+    },
+    "ars_nouveau:starbuncle_shards": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ars_nouveau"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:motus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:desiderium",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 5
+        }
+      ]
+    },
+    "ars_nouveau:whirlisprig_shards": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ars_nouveau"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 5
+        }
+      ]
+    },
+    "ars_nouveau:wixie_shards": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ars_nouveau"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:alkimia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 5
+        }
+      ]
+    },
+    "ars_nouveau:bombegranate_pod": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ars_nouveau"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 5
+        }
+      ]
+    },
+    "ars_nouveau:frostaya_pod": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ars_nouveau"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:gelum",
+          "amount": 5
+        }
+      ]
+    },
+    "ars_nouveau:mendosteen_pod": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ars_nouveau"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 5
+        }
+      ]
+    },
+    "ars_nouveau:bastion_pod": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ars_nouveau"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 5
+        }
+      ]
+    },
+    "ars_nouveau:fire_essence": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ars_nouveau"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        }
+      ]
+    },
+    "ars_nouveau:water_essence": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ars_nouveau"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        }
+      ]
+    },
+    "ars_nouveau:air_essence": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ars_nouveau"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        }
+      ]
+    },
+    "ars_nouveau:earth_essence": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ars_nouveau"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        }
+      ]
+    },
+    "ars_nouveau:abjuration_essence": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ars_nouveau"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        }
+      ]
+    },
+    "ars_nouveau:conjuration_essence": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ars_nouveau"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:permutatio",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        }
+      ]
+    },
+    "ars_nouveau:manipulation_essence": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "ars_nouveau"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:motus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 4
+        }
+      ]
+    },
+    "irons_spellbooks:raw_mithril": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "irons_spellbooks"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 10
+        }
+      ]
+    },
+    "irons_spellbooks:mithril_ore": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "irons_spellbooks"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 10
+        }
+      ]
+    },
+    "irons_spellbooks:deepslate_mithril_ore": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "irons_spellbooks"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 10
+        }
+      ]
+    },
+    "irons_spellbooks:pyrium_ingot": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "irons_spellbooks"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 25
+        }
+      ]
+    },
+    "irons_spellbooks:cinder_essence": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "irons_spellbooks"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 5
+        }
+      ]
+    },
+    "irons_spellbooks:frozen_bone": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "irons_spellbooks"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:gelum",
+          "amount": 10
+        }
+      ]
+    },
+    "irons_spellbooks:permafrost_shard": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "irons_spellbooks"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:gelum",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        }
+      ]
+    },
+    "irons_spellbooks:icy_fang": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "irons_spellbooks"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:gelum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 5
+        }
+      ]
+    },
+    "irons_spellbooks:hogskin": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "irons_spellbooks"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 5
+        }
+      ]
+    },
+    "irons_spellbooks:dragonskin": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "irons_spellbooks"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:praemunio",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 10
+        }
+      ]
+    },
+    "irons_spellbooks:ice_spider_egg": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "irons_spellbooks"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:gelum",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 5
+        }
+      ]
+    },
+    "irons_spellbooks:lightning_bottle": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "irons_spellbooks"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:potentia",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 5
+        }
+      ]
+    },
+    "irons_spellbooks:bloody_vellum": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "irons_spellbooks"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:cognitio",
+          "amount": 5
+        }
+      ]
+    },
+    "irons_spellbooks:ancient_knowledge_fragment": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "irons_spellbooks"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:cognitio",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 5
+        }
+      ]
+    },
+    "irons_spellbooks:dead_king_phylactery_shard": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "irons_spellbooks"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 15
+        }
+      ]
+    },
+    "irons_spellbooks:cinderous_soul_rune": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "irons_spellbooks"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:ignis",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:spiritus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 10
+        }
+      ]
+    },
+    "cataclysm:azure_seastone": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 5
+        }
+      ]
+    },
+    "cataclysm:void_stone": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 10
+        }
+      ]
+    },
+    "cataclysm:void_crystal": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 10
+        }
+      ]
+    },
+    "cataclysm:void_shard": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 5
+        }
+      ]
+    },
+    "cataclysm:void_infused_end_stone_bricks": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 5
+        }
+      ]
+    },
+    "cataclysm:enderite_ingot": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:metallum",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 20
+        },
+        {
+          "aspect": "thaumaturge:vacuos",
+          "amount": 10
+        }
+      ]
+    },
+    "cataclysm:lionfish_spike": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 5
+        }
+      ]
+    },
+    "cataclysm:pointed_icicle": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:gelum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 2
+        }
+      ]
+    },
+    "cataclysm:strange_key": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "cataclysm"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:instrumentum",
+          "amount": 10
+        }
+      ]
     }
   }
 }

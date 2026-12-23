@@ -51,6 +51,10 @@ chapter("ars", "&dArs Nouveau", "ars_nouveau:archmage_spell_book", "magic", "Sou
     Q("ar.turret", "item:ars_nouveau:basic_spell_turret", None, "Automated spell casting. Pair with Sensors for traps.", "ar.table", 4, -3.2, opt=True),
     Q("ar.creo", "item:ars_creo:starbuncle_wheel", "Starbuncle wheel (Ars Creo)", "A Create-style wheel turned by a Starbuncle: stress from friendly magic.\n"
       "Link Ars Creo's kinetic glyphs to Create power as well.", ["ar.starby", "a.wheel"], 14, 3.5, sh="hexagon", xp=60),
+    Q("ar.fiber", "item:ars_nouveau:blank_parchment", "Machine-made parchment", "A &6Millstone&r pulls more fiber from Magebloom than your hands do. Then deploy fiber onto paper and press it: four rounds make a sheet with half the fiber.\n"
+      "@card:convergence:sequenced_assembly/blank_parchment", ["ar.apparatus", "b.deployer"], 8, -5.7, sh="gear", xp=50),
+    Q("ar.arm", "item:create:mechanical_arm", "Arms at the apparatus", "A &6Mechanical Arm&r can place items on &dArcane Pedestals&r and take them off, so an Enchanting Apparatus can run by itself.",
+      ["ar.apparatus", "b.arm"], 10, -5.7, opt=True),
     Q("ar.press", "item:ars_n_spells:glyph_press", None, "Ars 'n Spells: turns Ars Nouveau glyphs and Iron's Spells into each other's currency.", ["ar.table", "m.table"], 2, -4, sh="diamond", opt=True),
     Q("ar.loom", "item:ars_n_spells:spell_loom", None, "Weave Ars spells onto Iron's scrolls.", "ar.press", 0, -4, opt=True),
     Q("ar.well", "item:ars_n_spells:mana_well", None, "Mana source for Ars 'n Spells.", "ar.press", 0, -5.5, opt=True),
@@ -111,6 +115,14 @@ chapter("thaum", "&bThaumaturge", "thaumaturge:thaumonomicon", "magic", "Aspects
       ["th.crucible", "ar.imbue"], 6, 3, sh="hexagon", xp=80),
     Q("th.trophies", "check", "Trophies have aspects", "Boss drops, fossils and monster parts now hold aspects. Scan them for research, or melt spares in the crucible: a &cvoid core&r is full of Vacuos, &6ignitium&r of Ignis.",
       "th.meter", 4, 4.2, icon="cataclysm:void_core", opt=True),
+    # ---- Convergence Arcana (gen/modules/76b) and the parts Deployer API and Trading Floor switch on
+    Q("th.arcana", "item:ars_nouveau:fire_essence", "Convergence Arcana", "Scan an Ars Nouveau or Iron's Spells table with your &bThaumometer&r and a new tab opens in the Thaumonomicon.\n"
+      "Its first find: a &dsource gem&r in a crucible with the right aspect becomes a fire, water, air or earth essence.", ["th.exchange", "th.meter"], 8, 4.5, sh="hexagon", xp=80),
+    Q("th.cloth", "item:irons_spellbooks:magic_cloth", "Infused cloth", "Infuse Thaumaturge's &benchanted fabric&r with arcane essence. It takes half the essence of the crafting table recipe, which still works.",
+      ["th.arcana", "th.matrix"], 10, 4.5, opt=True),
+    Q("tc.packager", "item:create_thaumaturgy:essentia_packager", None, "Packs essentia into Create packages, so jars join your &6stock network&r. The Essentia Gauge orders more when a jar runs low.",
+      ["tc.engine", "t.ticker"], 10, 5.5, sh="gear", xp=90),
+    Q("tc.pech", "item:create_thaumaturgy:pech_trading_depot", None, "A Trading Depot for Pechs. Belts bring what they value and carry away what they give.", "tc.casing", 2, 7, opt=True),
 ], xp=40, accent=(110, 190, 220), icons=["thaumaturge:thaumonomicon", "create_thaumaturgy:thaumic_turbine"])
 
 # ================================================================== IRON'S SPELLS

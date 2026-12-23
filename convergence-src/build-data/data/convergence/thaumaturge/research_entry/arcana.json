@@ -1,0 +1,25 @@
+{
+  "category": "convergence:convergence_arcana",
+  "name": "research.convergence.arcana.title",
+  "parents": [
+    "convergence:unlock_arcana"
+  ],
+  "column": 0,
+  "row": 0,
+  "meta": [
+    "round",
+    "hidden"
+  ],
+  "icons": [
+    "ars_nouveau:textures/item/source_gem.png"
+  ],
+  "stages": [
+    {
+      "text": "research.convergence.arcana.stage_0",
+      "recipes": [
+        "convergence:crucible/source_gem",
+        "convergence:crucible/arcane_essence"
+      ]
+    }
+  ]
+}

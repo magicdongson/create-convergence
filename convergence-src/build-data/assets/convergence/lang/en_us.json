@@ -1,0 +1,15 @@
+{
+  "research_category.convergence.convergence_arcana": "Convergence Arcana",
+  "research.convergence.unlock_arcana.title": "Discovering Convergence Arcana",
+  "research.convergence.unlock_arcana.stage_0": "Other mages work with source and with mana. Both feel close to vis. I want to know how close.<BR>First I should scan one of their tables or gems with my thaumometer.",
+  "research.convergence.unlock_arcana.stage_1": "Source, mana and vis are one power in three shapes, and each can be turned into the others.<BR>I will keep my notes on this in a new section of the Thaumonomicon.",
+  "research.convergence.arcana.title": "Three Schools, One Power",
+  "research.convergence.arcana.stage_0": "My crucible can make what the other schools burn. Amethyst becomes a source gem, and lapis becomes arcane essence.<BR>An Imbuement Chamber goes the other way: it turns salis mundus into arcane essence, and arcane essence into source gems.",
+  "research.convergence.essences.title": "Distilled Essences",
+  "research.convergence.essences.stage_0": "An Imbuement Chamber needs three offerings to color a source gem with an element. I think a crucible full of the right aspect would do it alone.",
+  "research.convergence.essences.stage_1": "It works. A source gem dropped into a crucible takes on fire, water, air or earth. The chamber still works too, and needs no essentia.",
+  "research.convergence.cloth.title": "Infused Cloth",
+  "research.convergence.cloth.stage_0": "Enchanted fabric already holds vis. Infusing it with arcane essence makes the magic cloth that other mages wear, for half the essence.",
+  "research.convergence.shield.title": "Shield of the Ancients",
+  "research.convergence.shield.stage_0": "The metal that the desert guardians wear remembers how to protect. Infused into a shield with source, it makes an Enchanter's Shield without any gold."
+}

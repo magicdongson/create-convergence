@@ -1,0 +1,21 @@
+{
+  "category": "convergence:convergence_arcana",
+  "name": "research.convergence.cloth.title",
+  "parents": [
+    "convergence:arcana",
+    "~thaumaturge:infusion"
+  ],
+  "column": 2,
+  "row": 1,
+  "icons": [
+    "irons_spellbooks:magic_cloth"
+  ],
+  "stages": [
+    {
+      "text": "research.convergence.cloth.stage_0",
+      "recipes": [
+        "convergence:infusion/magic_cloth"
+      ]
+    }
+  ]
+}

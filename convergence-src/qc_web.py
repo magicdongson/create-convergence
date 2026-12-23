@@ -23,7 +23,7 @@ MODS = {
             "Airships and vehicles. Gyroscopes take Arcane Essence, Levitite takes amber, and Levitite makes the Void Eye."),
     "weather": ("Weather & Seasons", "aeronauticswinds:cotton_sail", TECH, ["aeronauticswinds", "sereneseasons"], ["w.seasons", "v.sail", "v.anem", "v.green", "v.anchor"],
                 "Create: Atmospherics and Serene Seasons. Weather moves ships, and seasons change crops and body temperature."),
-    "addons": ("Create Add-ons", "create_connected:brass_gearbox", TECH, ["create_connected", "create_dragons_plus"], ["v.hatch", "v.freeze", "v.ending", "v.clutch", "v.gearbox"],
+    "addons": ("Create Add-ons", "create_connected:brass_gearbox", TECH, ["create_connected", "create_dragons_plus", "trading_floor"], ["v.hatch", "v.freeze", "v.ending", "v.clutch", "v.gearbox"],
                "Create: Connected and Create: Dragons Plus. More parts, plus Bulk Freezing and Bulk Ending with fans."),
     "xp": ("Enchantment Ind.", "create_enchantment_industry:experience_cake", TECH, ["create_enchantment_industry"], ["ei.grind", "ei.xp", "ei.template", "ei.enchanter", "ei.forger", "ei.cake"],
            "Create: Enchantment Industry. Liquid experience and Blazes that enchant; its forger and printer are built on Iron's tables."),

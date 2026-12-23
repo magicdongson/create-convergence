@@ -338,14 +338,22 @@ Open questions for the user:
 - Recommended against: Wan's Skill Tree (keep Tyz's), Create: Progressive Engineering (64x machines; needs Wan's Skill Tree). Undecided: Wan's Mob Variants, an ETF texture pack that overlaps Ashen mobs; run modelcheck first.
 - The `villager-voices` branch was dropped: the port was DMCA'd and its audio is paid content.
 
-### Branches: how to continue (updated 2026-12-22)
-Each branch has its own handoff at its root. Check one out with `git checkout <branch>` and read `HANDOFF-<name>.md`. None is merged into main yet; merge only on the owner's say-so.
+## 2026-12-22 session 5: all branches merged
+All three `claude/` branches are in main. Their notes stay at the root: `HANDOFF-crossmod-compat.md`, `CROSSMOD_AUDIT.md`, `convergence-src/alloygear/DESIGN.md`, `HANDOFF-villager-voices.md` (idea dropped, nothing built).
 
-| Branch | Read | State |
-|---|---|---|
-| `claude/alloy-trims-6c6fe7` | `HANDOFF-alloy-trims.md`, `convergence-src/alloygear/DESIGN.md` | Alloy set bonuses, tool perks, tiered trim effects, Create Weaponry casting for every metal. In progress. |
-| `claude/crossmod-compat-4ac2af` | `HANDOFF-crossmod-compat.md`, `CROSSMOD_AUDIT.md` | Deployer API, Create: Ars Compat and Trading Floor added and load clean. Create Ars Nouveau is on hold: it breaks the starting spell book, has a dupe loop, and replaces 36 Ars recipes and 183 textures. |
-| `claude/villager-voices-6c2373` | `HANDOFF-villager-voices.md` | Dropped: the port was DMCA'd. Nothing to merge. |
+- **Alloy gear:** the branch had not rebuilt `minecraft/mods/alloygear.jar`; it is built now. `gen/run.py` stops with "no such item: alloygear:..._head" if the jar is older than the source.
+- **Cross-mod items 2, 4, 5, 6, 8 and 10 are done:**
+  - `71b_ars_create`: magebloom milling, machine-made parchment, crushing for three Cataclysm building blocks, a Void Prism from void stone. Ars's Crush glyph needed nothing more: Create or Immersive Engineering already covers every useful recipe.
+  - `77_aspects`: aspects for 40 Ars, Iron's and Cataclysm materials.
+  - `76b_convergence_arcana`: the Thaumonomicon tab "Convergence Arcana" (scan an Ars or Iron's table to open it), four crucible essences, infused magic cloth and Enchanter's Shield. The two crucible recipes of `76` now unlock with this tab instead of Hedge Alchemy.
+  - Quests: `th.arcana`, `th.cloth`, `tc.packager`, `tc.pech`, `ar.fiber`, `ar.arm`, `v.trade`.
+- **Villager trades (for Create: Trading Floor):** 807 offers read from a running server. No villager sells an item for less than another villager pays for it. The one margin is Iron's common ink on the wandering trader (buy at 2-3, sell at 2-3). Every offer has a stock limit, which depots obey. Best-paid sales: Bees' Pheromones 25 emeralds (3 per restock), IE Fluorescent Tube 16 (8 per restock).
+- **Building outside Prism's folder:** set `PRISM_DATA`. `96_spawns` now stops if it can't find Minecraft's biomes; before, it silently left 61 of them out.
+- **Known, left alone:** Kaleidoscope Compat has an always-on data pack above all mods, so `create:crafting/curiosities/cake`, `farmersdelight:cutting/tag_dough` and `farmersdelight:tomato_seeds` stay on although the generator turns them off.
 
-**On main since the last notes:** Create Central Kitchen and both Farmer's Cutting mods were removed (2639453).
-**Testing:** branch tests share the one game instance. Launch one at a time, with `tools/test_launch.sh` / `tools/test_stop.sh`.
+### Testing without opening the game
+A dedicated NeoForge server loads the pack with no window (about 100 s): install it from Prism's own `neoforge-21.1.268-installer.jar --installServer`, link in `minecraft/mods`, copy `minecraft/config`, bind it to 127.0.0.1.
+- Leave out: IrisExtension, blurperfected, dioramaframed, dynamicsurroundings, emi_enchanting, emiffect, entity_model_features, entity_texture_features, immersiveoverlays, iris, livinghorizons, packview, remi, shaderfixes, sodium, sorted, thinoutline, voxy (not voxyworldgen), weatherglass, Toadlib.
+- On Windows, if it dies with "Unable to establish loopback connection", add `-Djdk.net.unixdomain.tmpdir=C:/nonexistent` to the Java arguments.
+- Normal: 66 `Parsing error loading recipe` lines, all for mods that aren't installed.
+- It can't check menus, textures, shaders, sounds or keys.

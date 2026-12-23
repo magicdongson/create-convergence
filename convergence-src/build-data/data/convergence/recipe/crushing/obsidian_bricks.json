@@ -1,0 +1,24 @@
+{
+  "type": "create:crushing",
+  "processing_time": 200,
+  "ingredients": [
+    {
+      "item": "cataclysm:obsidian_bricks"
+    }
+  ],
+  "results": [
+    {
+      "id": "create:powdered_obsidian"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

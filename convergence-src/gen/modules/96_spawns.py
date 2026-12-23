@@ -26,11 +26,13 @@ SKIP_DIMS = ("nether", "end", "upfall")
 
 def _jars(g):
     out = []
-    base = os.path.abspath(os.path.join(g.mods_dir, "..", "..", "..", ".."))  # <Prism>/instances/<i>/minecraft/mods -> <Prism>
+    base = os.environ.get("PRISM_DATA") or os.path.abspath(os.path.join(g.mods_dir, "..", "..", "..", ".."))  # <Prism>/instances/<i>/minecraft/mods -> <Prism>
     env = os.environ.get("MC_EXTRA_JAR")
     out += [env] if env else sorted(glob.glob(os.path.join(base, "libraries/net/minecraft/client/*/client-*-extra.jar")))[-1:]
     out += sorted(glob.glob(os.path.join(base, "libraries/net/neoforged/neoforge/*/neoforge-*-universal.jar")))[-1:]
     out += [os.path.join(g.mods_dir, f) for f in sorted(os.listdir(g.mods_dir)) if f.endswith(".jar") and not f.startswith("convergence")]
+    if not any("extra.jar" in os.path.basename(j) for j in out if j) and not env:
+        raise SystemExit("96_spawns: Minecraft's own biomes not found; set PRISM_DATA to Prism's data folder")
     return [j for j in out if j and os.path.exists(j)]
 
 

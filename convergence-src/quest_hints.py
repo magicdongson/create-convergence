@@ -27,6 +27,7 @@ HINTS = {
     "u.citrine": "Break citrine clusters underground.",
     "ek.beet": "Seeds also drop now and then from grass cut with a &eHarvest Sickle&r.",
     "ek.egg": "Ice Spiders always drop one, Strays sometimes. It can be planted.",
+    "th.arcana": "Drop a source gem into a crucible holding 20 Ignis and 5 Praecantatio, or use an Imbuement Chamber.",
     "cg.tank": "Craft an empty Fluid Container, then fill it with water under a Spout.",
     "an.fly": "Use a &eCapture Net&r on one.",
     "ek.jam": "&eMendosteen Pods&r grow on green archwood trees.",
@@ -40,7 +41,7 @@ NEEDS = {
     "tc.ignis": "Needs an &eEssentia Tube&r, from its own quest in this chapter.",
 }
 # needed quests in the same chapter whose line would run through other quests; the text above names them instead
-SAID = {("oc.stab", "oc.gem"), ("e.alt", "e.rod"), ("e.tesla", "e.spool"), ("tc.assembler", "th.workbench"), ("tc.ignis", "th.tube")}
+SAID = {("oc.stab", "oc.gem"), ("e.alt", "e.rod"), ("e.tesla", "e.spool"), ("tc.assembler", "th.workbench"), ("tc.ignis", "th.tube"), ("tc.packager", "th.jar"), ("ar.well", "ar.fiber")}
 BASE = {"ec_ad:chorusoatl_egg", "occultism:book_of_binding_bound_foliot", "occultism:book_of_binding_bound_djinni", "occultism:book_of_binding_bound_afrit", "occultism:book_of_binding_bound_marid", "occultism:gambler", "ec_ad:obsidiceratops_egg", "ars_nouveau:frostaya_pod", "ars_nouveau:bombegranate_pod", "farmers_spell:amethyst_beetroot", "ars_nouveau:mendosteen_pod", "ars_nouveau:bastion_pod", "ars_nouveau:sourceberry_bush", "betternether:nether_reed_stem", "betternether:agave_leaf", "ars_nouveau:starbuncle_shards", "ars_nouveau:whirlisprig_shards", "ars_nouveau:drygmy_shard", "ars_nouveau:wixie_shards",
         "ars_nouveau:wilden_tribute", "ars_nouveau:bookwyrm_charm", "thaumaturge:arcane_workbench", "thaumaturge:golem_press",
         "thaumaturge:golem_builder", "thaumaturge:void_seed", "thaumaturge:rare_earth"}

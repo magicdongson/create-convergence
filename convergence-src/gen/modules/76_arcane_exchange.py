@@ -1,6 +1,6 @@
 """One magic economy: Iron's essence, Ars source gems and Thaumaturge salts convert into each other, each at the
 bench of the mod you are entering. Every step costs source, vis or aspects, and no pair of steps makes a profit."""
-REQUIRES = ["ars_nouveau", "irons_spellbooks", "thaumaturge"]
+REQUIRES = ["ars_nouveau", "irons_spellbooks", "thaumaturge", "cataclysm", "create"]
 
 
 def build(g):
@@ -19,7 +19,8 @@ def build(g):
                 raise SystemExit(f"no such aspect {a}")
         g.write(f"convergence:crucible/{name}", {"type": "thaumaturge:crucible", "catalyst": g.I(inp),
             "aspects": [{"aspect": f"thaumaturge:{a}", "amount": n} for a, n in aspects.items()],
-            "research": g.orig("thaumaturge:crucible/glowstone_dust")["research"], "result": {"count": count, "id": out}})
+            "research": {"entry": "convergence:arcana"}, "result": {"count": count, "id": out}})
 
+    # the research entry is written by 76b_convergence_arcana
     crucible("source_gem", "minecraft:amethyst_shard", "ars_nouveau:source_gem", 1, praecantatio=5, vitreus=5)
     crucible("arcane_essence", "minecraft:lapis_lazuli", "irons_spellbooks:arcane_essence", 1, praecantatio=5, spiritus=5)

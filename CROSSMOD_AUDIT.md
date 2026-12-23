@@ -161,7 +161,7 @@ The user approved items 1, 3, 7 and 9. Day-to-day detail is in `HANDOFF-crossmod
 | 1 | Create: Deployer API 1.3.0 | On the branch (`mods.lock.json` + `.index/deployer.pw.toml`). Test launch clean, on the pack rebased onto main 2639453. Essentia Packager and Gauge recipe conditions are met; not yet looked at in EMI. |
 | 3 | Create: Ars Compat 1.0.1 | On the branch. Test launch clean. Arm on Arcane Pedestal not yet tried by hand. |
 | 7 | Create Ars Nouveau 1.20.6 | **Left out** (the user's decision, 2026-12-22). Read from the jar: it replaces 36 Ars recipes (gold to brass); its novice spell book needs Just Dire Things (not installed), so the book becomes uncraftable; its mixing recipes need `sauce:source_fluid` (Sauce Lib, undeclared and absent); one recipe doubles essences; it replaces 183 Ars textures. |
-| 9 | Create: Trading Floor 3.0.16 | On the branch. Test launch clean. A villager-trade exploit audit is still needed before it reaches main. |
-| 2, 4, 5, 6, 8, 10 | Generator modules, quests | Not approved yet. |
+| 9 | Create: Trading Floor 3.0.16 | On the branch. Test launch clean. Villager-trade audit done 2026-12-22: no loops. |
+| 2, 4, 5, 6, 8, 10 | Generator modules, quests | Done 2026-12-22: `71b_ars_create`, `76b_convergence_arcana`, `77_aspects`, quests. See "session 5" in `HANDOFF.md`. |
 
 Test method: jars copied into the live instance only for the launch, then removed. The main checkout was restored from git each time. Baseline recipe parse errors: 66, unchanged with the new mods.

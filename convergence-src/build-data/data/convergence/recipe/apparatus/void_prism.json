@@ -1,0 +1,30 @@
+{
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "reagent": {
+    "item": "ars_nouveau:spell_prism"
+  },
+  "pedestalItems": [
+    {
+      "item": "cataclysm:void_stone"
+    },
+    {
+      "item": "cataclysm:void_stone"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ars_nouveau:void_prism"
+  },
+  "sourceCost": 500,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    }
+  ]
+}

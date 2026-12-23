@@ -1,4 +1,7 @@
 {
+ "ar.thread": [
+  "th.arcana"
+ ],
  "boss.cursed.eye": [
   "c.trophy.black_steel_ingot"
  ],
@@ -84,6 +87,9 @@
  "k.tire": [
   "a.belt"
  ],
+ "m.armor": [
+  "th.cloth"
+ ],
  "oc.miner": [
   "a.drill"
  ],
@@ -155,6 +161,9 @@
  ],
  "tc.drill": [
   "a.drill"
+ ],
+ "tc.pech": [
+  "v.trade"
  ],
  "v.cannon": [
   "b.precision"

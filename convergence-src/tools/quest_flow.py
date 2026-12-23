@@ -4,7 +4,7 @@ Usage (from convergence-src, after gen/run.py): python tools/quest_flow.py
  - writes quest_links.json (links to quests in OTHER chapters, which gen_quests.py adds) and mod_links.json (for qc_web.py)"""
 import collections, contextlib, glob, io, json, os, re, sys, tomllib, zipfile
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, HERE); os.chdir(HERE)
-from pack_paths import INST, MODS, need_vanilla
+from pack_paths import MODS, PRISM, need_vanilla
 from quest_hints import BASE, HINTS, NO_LINE, SAID
 
 recs, mods, loot, drops, tags = {}, {"minecraft", "neoforge"}, set(), set(), collections.defaultdict(set)
@@ -80,7 +80,8 @@ def alts(x):
 
 OUT = ("result", "results", "output", "outputs")
 SKIP = {"type", "requirement", "required_school", "category", "group", "neoforge:conditions", "show_notification", "pattern", "conditions", "experience",
-        "processing_time", "heat_requirement", "transitional_item", "pentacle_id", "ritual_type", "ritual_dummy", "entity_to_sacrifice", "entity_to_summon", "secondaries", "stripped", "mold", "fluid", "slag", "allowedTools", "anvilLevel", *OUT}
+        "processing_time", "heat_requirement", "transitional_item", "pentacle_id", "ritual_type", "ritual_dummy", "entity_to_sacrifice", "entity_to_summon", "secondaries", "stripped", "mold", "fluid", "slag", "allowedTools", "anvilLevel",
+        "model_id", "cooking_texture", "finished_texture", *OUT}
 
 
 def outs(d):
@@ -104,7 +105,7 @@ def ins(d):
 for f in sorted(glob.glob(MODS + "/*.jar")):
     if not os.path.basename(f).startswith("convergence"): scan(zipfile.ZipFile(f))
 scan(zipfile.ZipFile(need_vanilla()))
-for f in glob.glob(os.path.join(os.path.dirname(os.path.dirname(INST)), "libraries/net/neoforged/neoforge/*/*universal.jar")):
+for f in glob.glob(os.path.join(PRISM, "libraries/net/neoforged/neoforge/*/*universal.jar")):
     scan(zipfile.ZipFile(f))  # the shared c: tags
 ours = set()
 for p in glob.glob("build-data/data/*/**/*.json", recursive=True):

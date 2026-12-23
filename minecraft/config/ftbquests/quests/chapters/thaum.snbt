@@ -13,8 +13,8 @@
 			image: "convergence:textures/quests/bn_thaum.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: 9.5d
-			y: -9.327d
+			x: 8.0d
+			y: -11.327d
 		}
 	]
 	order_index: 10
@@ -43,8 +43,8 @@
 					type: "item"
 				}
 			]
-			x: 1.0d
-			y: -4.0d
+			x: 5.0d
+			y: -3.0d
 		}
 		{
 			dependencies: ["31D90437FD8A91C1"]
@@ -66,8 +66,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: -4.0d
+			x: 5.0d
+			y: -5.0d
 		}
 		{
 			dependencies: ["4D8C389C3462EE27"]
@@ -89,8 +89,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: 1.0d
+			x: 1.0d
+			y: -3.5d
 		}
 		{
 			dependencies: ["31D90437FD8A91C1"]
@@ -112,8 +112,8 @@
 					type: "item"
 				}
 			]
-			x: 3.0d
-			y: -0.5d
+			x: 1.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["724CA22E0FCD7929"]
@@ -136,8 +136,8 @@
 					type: "item"
 				}
 			]
-			x: -1.0d
-			y: -2.0d
+			x: -3.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["63FA26ED0BDA0B43", "4B76E2D62B219686"]
@@ -159,8 +159,8 @@
 					type: "item"
 				}
 			]
-			x: 1.0d
-			y: 0.5d
+			x: -1.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["63FA26ED0BDA0B43"]
@@ -184,8 +184,8 @@
 					type: "item"
 				}
 			]
-			x: -1.0d
-			y: 0.5d
+			x: -3.0d
+			y: 1.5d
 		}
 		{
 			dependencies: ["24215BD2019C8B06"]
@@ -208,7 +208,7 @@
 				}
 			]
 			x: 5.0d
-			y: -4.5d
+			y: -6.5d
 		}
 		{
 			dependencies: ["7C4803DCD118F9BD"]
@@ -230,8 +230,8 @@
 					type: "item"
 				}
 			]
-			x: 10.0d
-			y: -5.0d
+			x: 9.0d
+			y: -7.5d
 		}
 		{
 			dependencies: ["4D8C389C3462EE27"]
@@ -254,8 +254,8 @@
 					type: "item"
 				}
 			]
-			x: 7.0d
-			y: 2.0d
+			x: 3.0d
+			y: 4.0d
 		}
 		{
 			dependencies: ["2CEDA2B9D890B21A"]
@@ -277,7 +277,7 @@
 					type: "item"
 				}
 			]
-			x: 7.0d
+			x: 6.0d
 			y: 4.0d
 		}
 		{
@@ -303,7 +303,7 @@
 				}
 			]
 			x: 10.0d
-			y: 4.5d
+			y: 2.5d
 		}
 		{
 			dependencies: ["1C514FFD6FCC8FBB"]
@@ -327,8 +327,8 @@
 					type: "item"
 				}
 			]
-			x: 13.0d
-			y: 4.5d
+			x: 10.0d
+			y: 0.5d
 		}
 		{
 			dependencies: ["1C514FFD6FCC8FBB"]
@@ -350,8 +350,8 @@
 					type: "item"
 				}
 			]
-			x: 12.0d
-			y: 6.0d
+			x: 10.0d
+			y: 5.0d
 		}
 		{
 			dependencies: ["2CEDA2B9D890B21A"]
@@ -376,7 +376,7 @@
 				}
 			]
 			x: 8.0d
-			y: -1.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["6562C86FD01D796E"]
@@ -401,7 +401,7 @@
 				}
 			]
 			x: 8.0d
-			y: -2.5d
+			y: -2.0d
 		}
 		{
 			dependencies: ["6562C86FD01D796E"]
@@ -446,8 +446,8 @@
 					type: "item"
 				}
 			]
-			x: 12.0d
-			y: -5.5d
+			x: 10.0d
+			y: -9.0d
 		}
 		{
 			dependencies: ["09B98DBF1EEE6CCC", "1C514FFD6FCC8FBB"]
@@ -471,7 +471,7 @@
 				}
 			]
 			x: 12.0d
-			y: -1.5d
+			y: -3.5d
 		}
 		{
 			dependencies: ["7D3D332E1FE17E69"]
@@ -493,8 +493,8 @@
 					type: "item"
 				}
 			]
-			x: 13.0d
-			y: -3.5d
+			x: 14.0d
+			y: -4.0d
 		}
 		{
 			dependencies: ["72C689407DE3184E"]
@@ -518,8 +518,8 @@
 					type: "item"
 				}
 			]
-			x: 15.0d
-			y: -5.0d
+			x: 16.0d
+			y: -4.0d
 		}
 		{
 			dependencies: ["09B98DBF1EEE6CCC"]
@@ -543,8 +543,8 @@
 					type: "item"
 				}
 			]
-			x: 10.0d
-			y: -7.0d
+			x: 9.0d
+			y: -6.0d
 		}
 		{
 			dependencies: ["09B98DBF1EEE6CCC"]
@@ -592,7 +592,7 @@
 					value: 1L
 				}
 			]
-			x: 14.0d
+			x: 12.0d
 			y: -1.0d
 		}
 		{
@@ -615,7 +615,7 @@
 					value: 1L
 				}
 			]
-			x: 16.0d
+			x: 12.0d
 			y: 1.0d
 		}
 		{
@@ -638,7 +638,7 @@
 					value: 1L
 				}
 			]
-			x: 16.0d
+			x: 15.0d
 			y: -1.0d
 		}
 		{
@@ -661,8 +661,8 @@
 					value: 1L
 				}
 			]
-			x: 18.0d
-			y: -1.0d
+			x: 17.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["7487DAAE0DD0CD80", "53FCE9D4E524CFC2"]
@@ -684,8 +684,8 @@
 					value: 1L
 				}
 			]
-			x: 20.0d
-			y: -1.0d
+			x: 19.0d
+			y: -0.5d
 		}
 		{
 			dependencies: ["1C514FFD6FCC8FBB"]
@@ -707,7 +707,7 @@
 					value: 1L
 				}
 			]
-			x: 9.0d
+			x: 12.0d
 			y: 2.5d
 		}
 		{
@@ -732,7 +732,7 @@
 				}
 			]
 			x: 8.0d
-			y: 7.0d
+			y: 6.5d
 		}
 		{
 			dependencies: ["43170CAE236060C6"]
@@ -754,8 +754,8 @@
 					type: "item"
 				}
 			]
-			x: 8.0d
-			y: 8.5d
+			x: 5.0d
+			y: 10.0d
 		}
 		{
 			dependencies: ["3F9FF894C307C6C4", "570E53499C855CD5"]
@@ -779,7 +779,7 @@
 				}
 			]
 			x: 10.0d
-			y: 8.5d
+			y: 9.5d
 		}
 		{
 			dependencies: ["3F9FF894C307C6C4"]
@@ -801,8 +801,8 @@
 					type: "item"
 				}
 			]
-			x: 5.0d
-			y: 9.5d
+			x: 3.0d
+			y: 11.5d
 		}
 		{
 			dependencies: ["0942183D2EDA4CED"]
@@ -851,7 +851,7 @@
 				}
 			]
 			x: 5.0d
-			y: 8.0d
+			y: 12.0d
 		}
 		{
 			dependencies: ["1B9CD706FE05DA42"]
@@ -876,7 +876,7 @@
 				}
 			]
 			x: 14.0d
-			y: 8.5d
+			y: 9.0d
 		}
 		{
 			dependencies: ["1B9CD706FE05DA42", "5825D9A3D05CED6F"]
@@ -900,7 +900,7 @@
 					type: "item"
 				}
 			]
-			x: 14.0d
+			x: 13.0d
 			y: 10.5d
 		}
 		{
@@ -924,8 +924,8 @@
 					type: "item"
 				}
 			]
-			x: 5.0d
-			y: 4.5d
+			x: 3.0d
+			y: 2.0d
 		}
 		{
 			dependencies: ["4D8C389C3462EE27"]
@@ -948,8 +948,106 @@
 					type: "checkmark"
 				}
 			]
+			x: 1.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["1B13D87A9B93E2D6", "4D8C389C3462EE27"]
+			id: "214332398D092753"
+			rewards: [
+				{
+					id: "3D47FFDC7F4571CE"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "hexagon"
+			tasks: [
+				{
+					id: "004766A5E64AF9BF"
+					item: {
+						count: 1
+						id: "ars_nouveau:fire_essence"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["214332398D092753", "7D3D332E1FE17E69"]
+			id: "4A39C5BE0C81F758"
+			optional: true
+			rewards: [
+				{
+					id: "6D711C1D101C63C6"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "4B14E585A13C6672"
+					item: {
+						count: 1
+						id: "irons_spellbooks:magic_cloth"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["1B9CD706FE05DA42", "0B06AF67E3C23D55"]
+			id: "402A87B1407E9EA1"
+			rewards: [
+				{
+					id: "0A94A18633E27969"
+					type: "xp"
+					xp: 90
+				}
+			]
+			shape: "gear"
+			tasks: [
+				{
+					id: "2844728E3A475492"
+					item: {
+						count: 1
+						id: "create_thaumaturgy:essentia_packager"
+					}
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 6.5d
+		}
+		{
+			dependencies: ["3F9FF894C307C6C4", "7BB3E02A290B6863"]
+			id: "607B1B8F197AF40C"
+			optional: true
+			rewards: [
+				{
+					id: "654F25BE6B4489D9"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "73BCD2DF28258B1E"
+					item: {
+						count: 1
+						id: "create_thaumaturgy:pech_trading_depot"
+					}
+					type: "item"
+				}
+			]
 			x: 5.0d
-			y: 1.5d
+			y: 8.5d
 		}
 	]
 }

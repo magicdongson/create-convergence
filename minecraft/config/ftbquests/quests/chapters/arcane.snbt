@@ -280,7 +280,7 @@
 			y: -3.0d
 		}
 		{
-			dependencies: ["6D5C5742C4D89DE7"]
+			dependencies: ["6D5C5742C4D89DE7", "4A39C5BE0C81F758"]
 			id: "32987B3BBCD8EEC3"
 			optional: true
 			rewards: [

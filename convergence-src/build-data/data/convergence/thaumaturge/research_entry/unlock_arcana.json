@@ -1,0 +1,45 @@
+{
+  "category": "thaumaturge:basics",
+  "name": "research.convergence.unlock_arcana.title",
+  "parents": [
+    "thaumaturge:unlock_alchemy"
+  ],
+  "column": -2,
+  "row": 2,
+  "meta": [
+    "round",
+    "spiky"
+  ],
+  "icons": [
+    "ars_nouveau:textures/item/source_gem.png"
+  ],
+  "stages": [
+    {
+      "text": "research.convergence.unlock_arcana.stage_0",
+      "required_research": [
+        "convergence:f_other_magic"
+      ],
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:alchemy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.convergence.unlock_arcana.stage_1"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

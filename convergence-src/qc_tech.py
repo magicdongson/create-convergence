@@ -46,6 +46,7 @@ chapter("extras", "&3Create Extras", "create_connected:brass_gearbox", "tech", "
     Q("v.grip", "item:create:extendo_grip", None, "Reach farther: a fun mining aid.", "v.cannon", -4, 2, opt=True),
     Q("v.tank", "item:create:copper_backtank", None, "Air for diving gear and sprayers.", "v.link", -2, -2, opt=True),
     Q("v.clutch", "item:create_connected:centrifugal_clutch", "Create: Connected", "Add-on parts: centrifugal clutch, brake, crank wheel, cross connectors, brass gearbox, brass chute and copycats.", "v.piston", 4, -2),
+    Q("v.trade", "item:trading_floor:trading_depot", "Create: Trading Floor", "Put it next to a villager and pick a trade. Belts bring the payment and carry off the goods. The villager still runs out of stock and has to rest.", ["v.clutch", "b.brass"], 10, -2, opt=True),
     Q("v.gearbox", "item:create_connected:brass_gearbox", None, "A brass gearbox with 3-way splits.", "v.clutch", 6, -2, opt=True),
     Q("v.brake", "item:create_connected:brake", None, "Slows the shaft to a stop when powered.", "v.clutch", 6, -3.5, opt=True),
     Q("v.crank", "item:create_connected:crank_wheel", None, "Hand-powered wheel with big torque.", "v.clutch", 8, -3.5, opt=True),
