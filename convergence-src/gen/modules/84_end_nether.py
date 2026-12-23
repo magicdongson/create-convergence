@@ -52,3 +52,16 @@ def build(g):
         assert r["addition"] == {"item": "minecraft:sculk_catalyst"}, r
         r["addition"] = g.I("#c:ingots/netherite")
         g.write(rid, r)
+
+    # Kaleidoscope Nether names a loot modifier type its own cookery mod no longer has, My Nether's Delight an old field
+    # name: the game skips both, so their bastion chests and piglin barters gave nothing. Same tables, a type that loads.
+    # (Kaleidoscope's blocks/nether_wart modifier has the same fault but its loot table is not in the jar.)
+    def table(ns, name, adds, target):
+        g.file(f"data/{ns}/loot_modifiers/{name}.json", {"type": "neoforge:add_table", "table": f"{ns}:{adds}",
+               "conditions": [{"condition": "neoforge:loot_table_id", "loot_table_id": f"minecraft:{target}"}]})
+    for t in ("chests/bastion_treasure", "chests/bastion_hoglin_stable", "gameplay/piglin_bartering"):
+        if g.has("kaleidoscope_nether"):
+            table("kaleidoscope_nether", t, t, t)
+    for t in ("bastion_treasure", "bastion_hoglin_stable"):
+        if g.has("mynethersdelight"):
+            table("mynethersdelight", f"add_loot_{t}", f"chests/mnd_{t}", f"chests/{t}")

@@ -366,6 +366,13 @@ All three `claude/` branches are in main. Their notes stay at the root: `HANDOFF
 - `quest_hints.py` `COVERED`: quests whose own text says where the thing comes from.
 - `tools/build.sh` works with spaces in the path and Windows line endings in `deps`.
 
+- **Nether loot that never loaded:** Kaleidoscope Nether and My Nether's Delight describe their bastion chest and piglin barter loot in a form the game rejects. `84_end_nether.py` writes the same entries in one that loads.
+
+### Server zip (Crafty 4)
+- Contents: the NeoForge 21.1.268 server install, `config` without client files, and every mod except the client-only ones: IrisExtension, blurperfected, dioramaframed, dynamicsurroundings, emi_enchanting, emiffect, entity_model_features, entity_texture_features, immersiveoverlays, iris, livinghorizons, packview, remi, shaderfixes, sodium, sorted, thinoutline, voxy (not Voxy World Gen), weatherglass, Toadlib. Not in the repo; make a new one after every pack update.
+- Crafty always runs `java -jar <file> nogui` on an imported zip, so a small `server.jar` in the zip starts NeoForge with its argument files.
+- Linux hosts need `-Djava.awt.headless=true`: Create Aeronautics loads Java's desktop code and crashes the server without display libraries. The starter sets it.
+
 ### Testing without opening the game
 A dedicated NeoForge server loads the pack with no window (about 100 s): install it from Prism's own `neoforge-21.1.268-installer.jar --installServer`, link in `minecraft/mods`, copy `minecraft/config`, bind it to 127.0.0.1.
 - Leave out: IrisExtension, blurperfected, dioramaframed, dynamicsurroundings, emi_enchanting, emiffect, entity_model_features, entity_texture_features, immersiveoverlays, iris, livinghorizons, packview, remi, shaderfixes, sodium, sorted, thinoutline, voxy (not voxyworldgen), weatherglass, Toadlib.

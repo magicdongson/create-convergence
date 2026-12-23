@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "table": "kaleidoscope_nether:gameplay/piglin_bartering",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:gameplay/piglin_bartering"
+    }
+  ]
+}
