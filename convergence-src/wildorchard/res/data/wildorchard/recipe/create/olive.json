@@ -1,0 +1,29 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "natures_spirit"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:cutting",
+ "ingredients": [
+  {
+   "item": "natures_spirit:olives"
+  }
+ ],
+ "processing_time": 50,
+ "results": [
+  {
+   "id": "wildorchard:pitted_olives",
+   "count": 2
+  },
+  {
+   "id": "wildorchard:olive_pit",
+   "count": 1
+  }
+ ]
+}

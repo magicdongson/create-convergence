@@ -1,0 +1,34 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "natures_spirit"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "wildorchard:pitted_olives"
+  },
+  {
+   "item": "wildorchard:pitted_olives"
+  },
+  {
+   "tag": "c:crops/tomato"
+  },
+  {
+   "tag": "c:crops/cabbage"
+  },
+  {
+   "tag": "c:crops/onion"
+  },
+  {
+   "item": "minecraft:bowl"
+  }
+ ],
+ "result": {
+  "id": "wildorchard:olive_salad",
+  "count": 1
+ }
+}

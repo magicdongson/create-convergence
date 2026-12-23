@@ -1,0 +1,30 @@
+{
+ "type": "kaleidoscope_cookery:stockpot",
+ "ingredients": [
+  {
+   "item": "wildorchard:pitted_cherries"
+  },
+  {
+   "item": "wildorchard:pitted_cherries"
+  },
+  {
+   "item": "wildorchard:pitted_cherries"
+  },
+  {
+   "item": "wildorchard:pitted_cherries"
+  },
+  {
+   "item": "minecraft:sugar"
+  },
+  {
+   "item": "minecraft:sugar"
+  }
+ ],
+ "result": {
+  "id": "wildorchard:cherry_jam",
+  "count": 1
+ },
+ "carrier": {
+  "item": "minecraft:glass_bottle"
+ }
+}

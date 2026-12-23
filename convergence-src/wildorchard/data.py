@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Writes recipes, tags, loot tables, world generation and drink values of Wild Orchard into res/data: python3 data.py"""
+import json, os, shutil
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, "res", "data")
+W = "wildorchard:"
+# fruit item, slice, log of its own tree, wild leaves that can carry it ("?" = from a mod that may be missing)
+FRUIT = {
+    "apple": ("minecraft:apple", "apple_slice", "minecraft:oak_log", ["minecraft:oak_leaves"]),
+    "pear": (W + "pear", "pear_slice", "minecraft:birch_log", ["minecraft:birch_leaves", "?natures_spirit:aspen_leaves", "?natures_spirit:yellow_aspen_leaves"]),
+    "plum": (W + "plum", "plum_slice", "minecraft:dark_oak_log", ["minecraft:dark_oak_leaves", "?natures_spirit:red_maple_leaves", "?natures_spirit:orange_maple_leaves", "?natures_spirit:yellow_maple_leaves"]),
+    "orange": (W + "orange", "orange_slice", "minecraft:jungle_log", ["minecraft:jungle_leaves", "?natures_spirit:mahogany_leaves"]),
+    "lemon": (W + "lemon", "lemon_slice", "minecraft:acacia_log", ["minecraft:acacia_leaves", "?natures_spirit:palo_verde_leaves"]),
+    "cherry": (W + "cherries", "pitted_cherries", "minecraft:cherry_log", ["minecraft:cherry_leaves"]),
+}
+TREE = {  # trunk height, two random parts, crown
+    "apple": (4, 1, 0, dict(type="minecraft:blob_foliage_placer", radius=2, offset=0, height=3)),
+    "pear": (5, 2, 0, dict(type="minecraft:blob_foliage_placer", radius=2, offset=1, height=4)),
+    "plum": (4, 1, 0, dict(type="minecraft:fancy_foliage_placer", radius=2, offset=1, height=3)),
+    "orange": (4, 1, 0, dict(type="minecraft:fancy_foliage_placer", radius=2, offset=1, height=4)),
+    "lemon": (4, 0, 1, dict(type="minecraft:blob_foliage_placer", radius=2, offset=0, height=3)),
+    "cherry": (5, 1, 0, dict(type="minecraft:blob_foliage_placer", radius=3, offset=0, height=3)),
+}
+
+
+def save(path, data):
+    p = os.path.join(DATA, path)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w") as f: json.dump(data, f, indent=1)
+
+
+def recipe(name, data): save(f"wildorchard/recipe/{name}.json", data)
+def tag(path, values):
+    save(path + ".json", {"values": [{"id": v[1:], "required": False} if v[0] == "?" else v for v in values]})
+
+
+def item(i): return {"tag": i[1:]} if i[0] == "#" else {"item": i}
+def stack(i, n=1): return {"id": i, "count": n}
+def shapeless(name, parts, out, n=1): recipe(name, {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [item(p) for p in parts], "result": stack(out, n)})
+def pot(name, parts, out): recipe("stockpot/" + name, {"type": "kaleidoscope_cookery:stockpot", "ingredients": [item(p) for p in parts], "result": stack(out), "carrier": item("minecraft:glass_bottle")})
+def drops(name, *pools): save(f"wildorchard/loot_table/blocks/{name}.json", {"type": "minecraft:block", "pools": list(pools)})
+def pool(entry, *conditions): return {"rolls": 1, "entries": [entry], "conditions": list(conditions)}
+def drink(name, water, rest): save(f"wildorchard/legendarysurvivaloverhaul/thirst/consumables/{name}.json", [{"effects": [], "hydration": water, "properties": {}, "saturation": rest}])
+
+
+SHEARS = {"condition": "minecraft:any_of", "terms": [{"condition": "minecraft:match_tool", "predicate": {"items": "minecraft:shears"}},
+          {"condition": "minecraft:match_tool", "predicate": {"predicates": {"minecraft:enchantments": [{"enchantments": "minecraft:silk_touch", "levels": {"min": 1}}]}}}]}
+WHOLE = {"condition": "minecraft:survives_explosion"}
+
+
+def guests(slices, jams, compost):
+    """Fruit that other mods grow. Olives cannot be sliced, so the board takes out the stone instead."""
+    def when(mod, name, data): recipe(name, {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": m} for m in mod.split()], **data})
+
+    def cut(mod, fruit, model, *results):
+        when(mod, "chopping_board/" + model, {"type": "kaleidoscope_cookery:chopping_board", "ingredient": item(fruit), "cut_count": 3, "model_id": W + model, "result": list(results)})
+        when(mod + " create", "create/" + model, {"type": "create:cutting", "ingredients": [item(fruit)], "processing_time": 50, "results": list(results)})
+
+    def cook(mod, name, station, parts, out, n=1, carrier=None):
+        when(mod, f"{station}/{name}", {"type": "kaleidoscope_cookery:" + station, "ingredients": [item(p) for p in parts], "result": stack(out, n), **({"carrier": item(carrier)} if carrier else {})})
+
+    olive, coconut, glass = W + "pitted_olives", W + "coconut_slice", "minecraft:glass_bottle"
+    NS = "natures_spirit"
+    cut(NS, NS + ":olives", "olive", stack(olive, 2), stack(W + "olive_pit"))
+    cook(NS, "marinated_olives", "stockpot", [olive] * 4 + ["kaleidoscope_cookery:oil", "#c:crops/onion"], W + "marinated_olives", 1, glass)
+    cook(NS, "olive_focaccia", "pot", ["#c:foods/dough"] * 2 + [olive] * 3 + ["#c:crops/tomato"], W + "olive_focaccia", 2)
+    when(NS, "olive_salad", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [item(i) for i in (olive, olive, "#c:crops/tomato", "#c:crops/cabbage", "#c:crops/onion", "minecraft:bowl")], "result": stack(W + "olive_salad")})
+    # a coconut plants itself, so the board gives its two shells
+    cut(NS, NS + ":coconut", "coconut", stack(coconut, 4), stack(NS + ":coconut_shell", 2))
+    when(NS, "coconut_water", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [item(NS + ":coconut"), item(glass), item(glass)], "result": stack(W + "coconut_water", 2)})
+    when(NS, "coconut_macaroon", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [item(i) for i in (coconut, coconut, "minecraft:sugar", "#c:eggs")], "result": stack(W + "coconut_macaroon", 4)})
+    for mod, fruit, name, seed in (("betternether", "betternether:black_apple", "black_apple", "betternether:black_apple_seed"), ("upfall", "upfall:gildfruit", "gildfruit", W + "gildfruit_seeds")):
+        s = f"{W}{name}_slice"
+        cut(mod, fruit, name, stack(s, 4), stack(seed))
+        cook(mod, name + "_jam", "stockpot", [s] * 4 + ["minecraft:sugar"] * 2, f"{W}{name}_jam", 1, glass)
+        slices.append(s); jams.append(f"{W}{name}_jam"); compost[s] = .3; drink(name + "_slice", 1, .25)
+    slices.append(coconut)
+    compost.update({olive: .3, W + "olive_pit": .3, coconut: .3, W + "gildfruit_seeds": .3})
+    drink("coconut_slice", 1, .25); drink("coconut_water", 6, 2.5)
+
+
+def main():
+    shutil.rmtree(DATA, ignore_errors=True)
+    seeds_all, slices, jams, juices, pies, fruits, leaves, saplings, hanging, compost = [], [], [], [], [], [], [], [], [], {}
+    for name, (fruit, cut, log, hosts) in FRUIT.items():
+        s = W + cut
+        seeds = W + name + ("_pit" if name in ("plum", "cherry") else "_seeds")
+        tree = W + name + "_tree_leaves"
+        fid = fruit.split(":")[1]
+        seeds_all.append(seeds); slices.append(s); leaves.append(tree); saplings.append(W + name + "_sapling"); hanging.append(W + "hanging_" + fid)
+        compost.update({s: .3, seeds: .3, tree: .3})
+        tag(f"wildorchard/tags/block/bears/{name}", hosts)
+        # chopping: four pieces and always something to plant
+        recipe("chopping_board/" + cut, {"type": "kaleidoscope_cookery:chopping_board", "ingredient": item(fruit), "cut_count": 3, "model_id": W + name, "result": [stack(s, 4), stack(seeds)]})
+        recipe("create/" + cut, {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "create"}], "type": "create:cutting", "ingredients": [item(fruit)], "processing_time": 50, "results": [stack(s, 4), stack(seeds)]})
+        jam = W + name + "_jam"
+        jams.append(jam)
+        pot(name + "_jam", [s] * 4 + ["minecraft:sugar"] * 2, jam)
+        drink(cut, 1, .25)
+        if name != "apple":
+            fruits.append(fruit); compost[fruit] = .65
+            drink(fid, 2, .5)
+            juice = "lemonade" if name == "lemon" else name + "_juice"
+            juices.append(W + juice)
+            pot(juice, [s] * (3 if name == "lemon" else 4) + ["minecraft:sugar"] * (2 if name == "lemon" else 1), W + juice)
+            drink(juice, 5, 2)
+            pie = W + name + "_pie"
+            pies.append(pie); compost[pie] = 1; compost[pie + "_slice"] = .85
+            recipe(name + "_pie", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["sss", "sws", "xcx"],
+                                   "key": {"s": item(s), "w": item("#c:crops/wheat"), "x": item("minecraft:sugar"), "c": item("farmersdelight:pie_crust")}, "result": stack(pie)})
+            recipe(name + "_pie_from_slices", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["ss", "ss"], "key": {"s": item(pie + "_slice")}, "result": stack(pie)})
+            drops(name + "_pie", pool({"type": "minecraft:item", "name": pie}, {"condition": "minecraft:block_state_property", "block": pie, "properties": {"bites": "0"}}, WHOLE))
+        # blocks
+        drops("hanging_" + fid, pool({"type": "minecraft:item", "name": fruit}, {"condition": "minecraft:block_state_property", "block": W + "hanging_" + fid, "properties": {"age": "3"}}))
+        drops(name + "_sapling", pool({"type": "minecraft:item", "name": seeds}, WHOLE))
+        drops(name + "_tree_leaves", pool({"type": "minecraft:item", "name": tree}, SHEARS),
+              pool({"type": "minecraft:item", "name": seeds}, {"condition": "minecraft:inverted", "term": SHEARS}, {"condition": "minecraft:table_bonus", "enchantment": "minecraft:fortune", "chances": [.04, .05, .0625, .08]}),
+              pool({"type": "minecraft:item", "name": "minecraft:stick"}, {"condition": "minecraft:inverted", "term": SHEARS}, {"condition": "minecraft:random_chance", "chance": .02}))
+        # the planted tree
+        h, a, b, crown = TREE[name]
+        state = lambda n, **p: {"type": "minecraft:simple_state_provider", "state": {"Name": n, **({"Properties": p} if p else {})}}
+        save(f"wildorchard/worldgen/configured_feature/{name}_tree.json", {"type": "minecraft:tree", "config": {
+            "trunk_provider": state(log, axis="y"), "foliage_provider": state(tree, distance="7", persistent="false", waterlogged="false"), "dirt_provider": state("minecraft:dirt"),
+            "trunk_placer": {"type": "minecraft:straight_trunk_placer", "base_height": h, "height_rand_a": a, "height_rand_b": b}, "foliage_placer": crown,
+            "minimum_size": {"type": "minecraft:two_layers_feature_size", "limit": 1, "lower_size": 0, "upper_size": 1}, "decorators": [], "ignore_vines": True, "force_dirt": False}})
+
+    # apple pie, apple cider, apple juice and fruit salad already have a recipe elsewhere in the pack: no second one here
+    guests(slices, jams, compost)
+    tag("wildorchard/tags/item/slices", slices); tag("wildorchard/tags/item/jams", jams)
+    shapeless("jam_toast", ["minecraft:bread", "#wildorchard:jams"], W + "jam_toast", 2)
+    for kind, time in (("smelting", 200), ("smoking", 100), ("campfire_cooking", 600)):
+        recipe("dried_fruit_" + kind, {"type": "minecraft:" + kind, "category": "food", "ingredient": item("#wildorchard:slices"), "result": {"id": W + "dried_fruit"}, "experience": .1, "cookingtime": time})
+    compost[W + "dried_fruit"] = .3
+    save("neoforge/data_maps/item/compostables.json", {"values": {k: {"chance": v} for k, v in compost.items()}})
+
+    for t, v in {"c/tags/item/foods/fruit": fruits, "c/tags/item/foods/pie": [p + "_slice" for p in pies], "c/tags/item/foods/edible_when_placed": pies, "c/tags/item/drinks/juice": juices, "c/tags/item/seeds": seeds_all + [W + "olive_pit", W + "gildfruit_seeds"],
+                 "c/tags/item/foods": slices + jams + juices + [p + "_slice" for p in pies] + [W + n for n in ("dried_fruit", "jam_toast", "pitted_olives", "marinated_olives", "olive_focaccia", "olive_salad", "coconut_water", "coconut_macaroon")], "minecraft/tags/item/leaves": leaves,
+                 "minecraft/tags/block/leaves": leaves, "minecraft/tags/block/saplings": saplings, "minecraft/tags/block/mineable/hoe": leaves, "minecraft/tags/block/sword_efficient": hanging + saplings}.items(): tag(t, v)
+
+    # wild fruit: in one of twelve chunks, after all plants and trees; it only looks for leaves and never touches the ground
+    save("wildorchard/worldgen/configured_feature/wild_fruit.json", {"type": W + "wild_fruit", "config": {}})
+    save("wildorchard/worldgen/placed_feature/wild_fruit.json", {"feature": W + "wild_fruit", "placement": [{"type": "minecraft:rarity_filter", "chance": 12}, {"type": "minecraft:in_square"}]})
+    save("wildorchard/neoforge/biome_modifier/wild_fruit.json", {"type": "neoforge:add_features", "biomes": "#minecraft:is_overworld", "features": W + "wild_fruit", "step": "top_layer_modification"})
+
+
+if __name__ == "__main__": main()

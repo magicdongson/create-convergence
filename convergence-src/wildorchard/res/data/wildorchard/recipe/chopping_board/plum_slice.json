@@ -1,0 +1,18 @@
+{
+ "type": "kaleidoscope_cookery:chopping_board",
+ "ingredient": {
+  "item": "wildorchard:plum"
+ },
+ "cut_count": 3,
+ "model_id": "wildorchard:plum",
+ "result": [
+  {
+   "id": "wildorchard:plum_slice",
+   "count": 4
+  },
+  {
+   "id": "wildorchard:plum_pit",
+   "count": 1
+  }
+ ]
+}

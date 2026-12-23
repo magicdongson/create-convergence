@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "sss",
+  "sws",
+  "xcx"
+ ],
+ "key": {
+  "s": {
+   "item": "wildorchard:orange_slice"
+  },
+  "w": {
+   "tag": "c:crops/wheat"
+  },
+  "x": {
+   "item": "minecraft:sugar"
+  },
+  "c": {
+   "item": "farmersdelight:pie_crust"
+  }
+ },
+ "result": {
+  "id": "wildorchard:orange_pie",
+  "count": 1
+ }
+}

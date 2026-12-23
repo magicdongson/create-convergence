@@ -1,0 +1,18 @@
+{
+ "type": "kaleidoscope_cookery:chopping_board",
+ "ingredient": {
+  "item": "wildorchard:pear"
+ },
+ "cut_count": 3,
+ "model_id": "wildorchard:pear",
+ "result": [
+  {
+   "id": "wildorchard:pear_slice",
+   "count": 4
+  },
+  {
+   "id": "wildorchard:pear_seeds",
+   "count": 1
+  }
+ ]
+}

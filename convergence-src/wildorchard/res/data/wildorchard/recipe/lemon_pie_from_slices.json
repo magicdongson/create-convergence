@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ss",
+  "ss"
+ ],
+ "key": {
+  "s": {
+   "item": "wildorchard:lemon_pie_slice"
+  }
+ },
+ "result": {
+  "id": "wildorchard:lemon_pie",
+  "count": 1
+ }
+}

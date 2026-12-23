@@ -1,0 +1,17 @@
+{
+ "values": [
+  "minecraft:dark_oak_leaves",
+  {
+   "id": "natures_spirit:red_maple_leaves",
+   "required": false
+  },
+  {
+   "id": "natures_spirit:orange_maple_leaves",
+   "required": false
+  },
+  {
+   "id": "natures_spirit:yellow_maple_leaves",
+   "required": false
+  }
+ ]
+}

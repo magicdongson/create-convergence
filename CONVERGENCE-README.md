@@ -5,6 +5,7 @@
 - config/ftbquests/quests/: quest book, 25 chapters and 491 quests (open it with the FTB Quests book or the inventory button).
 - mods/blockxp.jar: XP for breaking blocks. Edit config/blockxp.json, then run /blockxp reload. /blockxp check shows the block you're looking at.
 - mods/flavorbuffs.jar: foods give effects that fit what they are. Edit config/flavorbuffs.json, then run /flavorbuffs reload. The effects show in food tooltips.
+- mods/wildorchard.jar: trees rarely carry fruit. Chop it on the chopping board for slices and a seed, and grow that fruit's own tree. Slices make jams, juices, pies and dried fruit. Olives are pitted, coconuts, black apples and gildfruit sliced. Edit config/wildorchard-common.toml.
 - mods/create_wizardry, ftb-quests/library/teams (copied from ATM10).
 
 ## Progression gates

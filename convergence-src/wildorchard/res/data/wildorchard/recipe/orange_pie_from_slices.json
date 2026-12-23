@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ss",
+  "ss"
+ ],
+ "key": {
+  "s": {
+   "item": "wildorchard:orange_pie_slice"
+  }
+ },
+ "result": {
+  "id": "wildorchard:orange_pie",
+  "count": 1
+ }
+}

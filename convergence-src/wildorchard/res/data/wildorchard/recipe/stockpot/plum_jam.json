@@ -1,0 +1,30 @@
+{
+ "type": "kaleidoscope_cookery:stockpot",
+ "ingredients": [
+  {
+   "item": "wildorchard:plum_slice"
+  },
+  {
+   "item": "wildorchard:plum_slice"
+  },
+  {
+   "item": "wildorchard:plum_slice"
+  },
+  {
+   "item": "wildorchard:plum_slice"
+  },
+  {
+   "item": "minecraft:sugar"
+  },
+  {
+   "item": "minecraft:sugar"
+  }
+ ],
+ "result": {
+  "id": "wildorchard:plum_jam",
+  "count": 1
+ },
+ "carrier": {
+  "item": "minecraft:glass_bottle"
+ }
+}

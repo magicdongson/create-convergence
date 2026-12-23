@@ -1,0 +1,136 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "wildorchard:cherry_tree_leaves"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:any_of",
+     "terms": [
+      {
+       "condition": "minecraft:match_tool",
+       "predicate": {
+        "items": "minecraft:shears"
+       }
+      },
+      {
+       "condition": "minecraft:match_tool",
+       "predicate": {
+        "predicates": {
+         "minecraft:enchantments": [
+          {
+           "enchantments": "minecraft:silk_touch",
+           "levels": {
+            "min": 1
+           }
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "wildorchard:cherry_pit"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:inverted",
+     "term": {
+      "condition": "minecraft:any_of",
+      "terms": [
+       {
+        "condition": "minecraft:match_tool",
+        "predicate": {
+         "items": "minecraft:shears"
+        }
+       },
+       {
+        "condition": "minecraft:match_tool",
+        "predicate": {
+         "predicates": {
+          "minecraft:enchantments": [
+           {
+            "enchantments": "minecraft:silk_touch",
+            "levels": {
+             "min": 1
+            }
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "condition": "minecraft:table_bonus",
+     "enchantment": "minecraft:fortune",
+     "chances": [
+      0.04,
+      0.05,
+      0.0625,
+      0.08
+     ]
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:stick"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:inverted",
+     "term": {
+      "condition": "minecraft:any_of",
+      "terms": [
+       {
+        "condition": "minecraft:match_tool",
+        "predicate": {
+         "items": "minecraft:shears"
+        }
+       },
+       {
+        "condition": "minecraft:match_tool",
+        "predicate": {
+         "predicates": {
+          "minecraft:enchantments": [
+           {
+            "enchantments": "minecraft:silk_touch",
+            "levels": {
+             "min": 1
+            }
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "condition": "minecraft:random_chance",
+     "chance": 0.02
+    }
+   ]
+  }
+ ]
+}

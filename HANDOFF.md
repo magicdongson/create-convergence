@@ -454,6 +454,13 @@ Findings and open decisions of the audit: `AUDIT.md`.
 - **Absorption that never ended** came from Legendary Survival Overhaul's `Absorption Effect Override`, which turned it into shield health. It is off now.
 - Test: `run.py foods foods --all ...`.
 
+### Wild Orchard (2026-12-23, own mod `convergence-src/wildorchard`)
+- **Wild fruit:** natural trees rarely carry fruit: oak apples, birch and aspen pears, dark oak and maple plums, jungle and mahogany oranges, acacia and palo verde lemons, cherry trees cherries. The lists are the block tags `wildorchard:bears/<fruit>`. A feature (no mixins) hangs them in one of twelve chunks after the trees stand; near players old chunks slowly get some too (`config/wildorchard-common.toml`).
+- **Orchards:** a fruit on the chopping board (or in a Create saw) gives 4 slices and a seed or pit. That grows a dedicated tree whose leaves bloom and bear again after picking.
+- **Fruit of other mods:** Nature's Spirit olives are pitted (the pit plants their olive tree) and coconuts are sliced; BetterNether's black apple and Upfall's gildfruit are sliced and give their own seed. Gildfruit seeds hang under Upfall soil like the gildroot sapling does.
+- **No second recipes:** apple pie, apple cider, apple juice and fruit salad exist elsewhere, so the mod adds none for them. Cooking is Kaleidoscope's stockpot and wok only.
+- **Generated, do not edit by hand:** `art.py` (with `art_guests.py` and `art_foliage.py`: bushy leaf blocks, flat saplings like Ashen's) writes all models, textures and names, `data.py` all recipes, tags, loot and world generation. Then `tools/build.sh wildorchard` and copy the jar to `minecraft/mods`.
+
 ### Tests (2026-12-23)
 - `run.py` stops when `nexus.jar`, `nexustest.jar` or `questitems.jar` in `convergence-src` is older than its source. They are not in git: after a pull, run `tools/build.sh nexus nexustest questitems`.
 - `run.py quests pages --all ...` opens every quest, lists the tallest, takes pictures of them and checks the metals.

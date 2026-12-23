@@ -1,0 +1,25 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:cutting",
+ "ingredients": [
+  {
+   "item": "wildorchard:orange"
+  }
+ ],
+ "processing_time": 50,
+ "results": [
+  {
+   "id": "wildorchard:orange_slice",
+   "count": 4
+  },
+  {
+   "id": "wildorchard:orange_seeds",
+   "count": 1
+  }
+ ]
+}

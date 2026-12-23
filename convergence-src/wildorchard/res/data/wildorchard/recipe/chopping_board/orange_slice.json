@@ -1,0 +1,18 @@
+{
+ "type": "kaleidoscope_cookery:chopping_board",
+ "ingredient": {
+  "item": "wildorchard:orange"
+ },
+ "cut_count": 3,
+ "model_id": "wildorchard:orange",
+ "result": [
+  {
+   "id": "wildorchard:orange_slice",
+   "count": 4
+  },
+  {
+   "id": "wildorchard:orange_seeds",
+   "count": 1
+  }
+ ]
+}

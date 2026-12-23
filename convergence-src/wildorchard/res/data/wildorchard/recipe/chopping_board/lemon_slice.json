@@ -1,0 +1,18 @@
+{
+ "type": "kaleidoscope_cookery:chopping_board",
+ "ingredient": {
+  "item": "wildorchard:lemon"
+ },
+ "cut_count": 3,
+ "model_id": "wildorchard:lemon",
+ "result": [
+  {
+   "id": "wildorchard:lemon_slice",
+   "count": 4
+  },
+  {
+   "id": "wildorchard:lemon_seeds",
+   "count": 1
+  }
+ ]
+}

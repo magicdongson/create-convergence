@@ -1,0 +1,25 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:cutting",
+ "ingredients": [
+  {
+   "item": "minecraft:apple"
+  }
+ ],
+ "processing_time": 50,
+ "results": [
+  {
+   "id": "wildorchard:apple_slice",
+   "count": 4
+  },
+  {
+   "id": "wildorchard:apple_seeds",
+   "count": 1
+  }
+ ]
+}

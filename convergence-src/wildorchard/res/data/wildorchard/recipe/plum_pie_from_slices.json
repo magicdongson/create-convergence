@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ss",
+  "ss"
+ ],
+ "key": {
+  "s": {
+   "item": "wildorchard:plum_pie_slice"
+  }
+ },
+ "result": {
+  "id": "wildorchard:plum_pie",
+  "count": 1
+ }
+}

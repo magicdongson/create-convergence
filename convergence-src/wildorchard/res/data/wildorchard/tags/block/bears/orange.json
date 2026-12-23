@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:jungle_leaves",
+  {
+   "id": "natures_spirit:mahogany_leaves",
+   "required": false
+  }
+ ]
+}

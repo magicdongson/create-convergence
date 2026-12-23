@@ -1,0 +1,124 @@
+{
+ "values": {
+  "wildorchard:apple_slice": {
+   "chance": 0.3
+  },
+  "wildorchard:apple_seeds": {
+   "chance": 0.3
+  },
+  "wildorchard:apple_tree_leaves": {
+   "chance": 0.3
+  },
+  "wildorchard:pear_slice": {
+   "chance": 0.3
+  },
+  "wildorchard:pear_seeds": {
+   "chance": 0.3
+  },
+  "wildorchard:pear_tree_leaves": {
+   "chance": 0.3
+  },
+  "wildorchard:pear": {
+   "chance": 0.65
+  },
+  "wildorchard:pear_pie": {
+   "chance": 1
+  },
+  "wildorchard:pear_pie_slice": {
+   "chance": 0.85
+  },
+  "wildorchard:plum_slice": {
+   "chance": 0.3
+  },
+  "wildorchard:plum_pit": {
+   "chance": 0.3
+  },
+  "wildorchard:plum_tree_leaves": {
+   "chance": 0.3
+  },
+  "wildorchard:plum": {
+   "chance": 0.65
+  },
+  "wildorchard:plum_pie": {
+   "chance": 1
+  },
+  "wildorchard:plum_pie_slice": {
+   "chance": 0.85
+  },
+  "wildorchard:orange_slice": {
+   "chance": 0.3
+  },
+  "wildorchard:orange_seeds": {
+   "chance": 0.3
+  },
+  "wildorchard:orange_tree_leaves": {
+   "chance": 0.3
+  },
+  "wildorchard:orange": {
+   "chance": 0.65
+  },
+  "wildorchard:orange_pie": {
+   "chance": 1
+  },
+  "wildorchard:orange_pie_slice": {
+   "chance": 0.85
+  },
+  "wildorchard:lemon_slice": {
+   "chance": 0.3
+  },
+  "wildorchard:lemon_seeds": {
+   "chance": 0.3
+  },
+  "wildorchard:lemon_tree_leaves": {
+   "chance": 0.3
+  },
+  "wildorchard:lemon": {
+   "chance": 0.65
+  },
+  "wildorchard:lemon_pie": {
+   "chance": 1
+  },
+  "wildorchard:lemon_pie_slice": {
+   "chance": 0.85
+  },
+  "wildorchard:pitted_cherries": {
+   "chance": 0.3
+  },
+  "wildorchard:cherry_pit": {
+   "chance": 0.3
+  },
+  "wildorchard:cherry_tree_leaves": {
+   "chance": 0.3
+  },
+  "wildorchard:cherries": {
+   "chance": 0.65
+  },
+  "wildorchard:cherry_pie": {
+   "chance": 1
+  },
+  "wildorchard:cherry_pie_slice": {
+   "chance": 0.85
+  },
+  "wildorchard:black_apple_slice": {
+   "chance": 0.3
+  },
+  "wildorchard:gildfruit_slice": {
+   "chance": 0.3
+  },
+  "wildorchard:pitted_olives": {
+   "chance": 0.3
+  },
+  "wildorchard:olive_pit": {
+   "chance": 0.3
+  },
+  "wildorchard:coconut_slice": {
+   "chance": 0.3
+  },
+  "wildorchard:gildfruit_seeds": {
+   "chance": 0.3
+  },
+  "wildorchard:dried_fruit": {
+   "chance": 0.3
+  }
+ }
+}

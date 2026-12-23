@@ -1,0 +1,9 @@
+{
+ "values": [
+  "minecraft:acacia_leaves",
+  {
+   "id": "natures_spirit:palo_verde_leaves",
+   "required": false
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "type": "kaleidoscope_cookery:stockpot",
+ "ingredients": [
+  {
+   "item": "wildorchard:orange_slice"
+  },
+  {
+   "item": "wildorchard:orange_slice"
+  },
+  {
+   "item": "wildorchard:orange_slice"
+  },
+  {
+   "item": "wildorchard:orange_slice"
+  },
+  {
+   "item": "minecraft:sugar"
+  },
+  {
+   "item": "minecraft:sugar"
+  }
+ ],
+ "result": {
+  "id": "wildorchard:orange_jam",
+  "count": 1
+ },
+ "carrier": {
+  "item": "minecraft:glass_bottle"
+ }
+}

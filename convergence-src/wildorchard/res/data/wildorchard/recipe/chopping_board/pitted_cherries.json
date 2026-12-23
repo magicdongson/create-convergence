@@ -1,0 +1,18 @@
+{
+ "type": "kaleidoscope_cookery:chopping_board",
+ "ingredient": {
+  "item": "wildorchard:cherries"
+ },
+ "cut_count": 3,
+ "model_id": "wildorchard:cherry",
+ "result": [
+  {
+   "id": "wildorchard:pitted_cherries",
+   "count": 4
+  },
+  {
+   "id": "wildorchard:cherry_pit",
+   "count": 1
+  }
+ ]
+}

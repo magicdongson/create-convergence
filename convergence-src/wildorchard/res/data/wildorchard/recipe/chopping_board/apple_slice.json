@@ -1,0 +1,18 @@
+{
+ "type": "kaleidoscope_cookery:chopping_board",
+ "ingredient": {
+  "item": "minecraft:apple"
+ },
+ "cut_count": 3,
+ "model_id": "wildorchard:apple",
+ "result": [
+  {
+   "id": "wildorchard:apple_slice",
+   "count": 4
+  },
+  {
+   "id": "wildorchard:apple_seeds",
+   "count": 1
+  }
+ ]
+}
