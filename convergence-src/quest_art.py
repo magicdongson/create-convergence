@@ -17,6 +17,7 @@ OUT = f"{BUILD}/assets/convergence/textures/quests"
 INV = f"{CACHE}/inv.json"  # item/tag index from tools/inventory.py; delete it after changing mods
 UNRESOLVED = {}
 MADE = {}  # name -> (w, h)
+SPOTS = {}  # name -> [[x, y, w, h, item id]]: where the items are on each picture, for the `questitems` mod
 
 BRASS, BRASS_D, BRASS_L = (203, 165, 76), (150, 108, 40), (240, 214, 130)
 ANDES, ANDES_D = (140, 140, 134), (86, 86, 82)
@@ -373,6 +374,19 @@ def panel(w, h, accent=BRASS):
     return im
 
 
+def spot(im, x, y, w, h, item):
+    """Remember that this part of a picture shows an item, so the game can treat it as one."""
+    if item != "minecraft:barrier":
+        im.spots = getattr(im, "spots", []) + [[int(x), int(y), int(w), int(h), item]]
+
+
+def put(im, item, x, y, size=32):
+    """An item's icon without a slot around it."""
+    ic = icon(item)
+    im.alpha_composite(ic if size == 32 else ic.resize((size, size), Image.NEAREST), (int(x), int(y)))
+    spot(im, x, y, size, size, item)
+
+
 def slot(im, x, y, item=None, count=1, size=36, label=None):
     d = ImageDraw.Draw(im)
     d.rectangle((x, y, x + size - 1, y + size - 1), fill=(139, 139, 139, 255))
@@ -383,6 +397,8 @@ def slot(im, x, y, item=None, count=1, size=36, label=None):
     if item:
         ic = icon(item) if isinstance(item, str) else item
         im.alpha_composite(ic, (x + (size - 32) // 2, y + (size - 32) // 2))
+        if isinstance(item, str):
+            spot(im, x, y, size, size, item)
         if count and count > 1:
             s = str(count)
             text(im, x + size - 3 - text_w(s), y + size - 11, s, (255, 255, 255), 1)
@@ -398,6 +414,8 @@ def _save(im, name):
     os.makedirs(OUT, exist_ok=True)
     im.save(f"{OUT}/{name}.png", optimize=True)
     MADE[name] = im.size
+    if getattr(im, "spots", None):
+        SPOTS[name] = im.spots
     return name, im.size[0], im.size[1]
 
 
@@ -619,7 +637,7 @@ def grid(name, title, sub, pattern, key, result, machine=None, note=None):
     cy = 30 + max(gh, 60) // 2
     arrow(im, ax + 6, cy + 10)
     if machine:
-        im.alpha_composite(icon(machine), (ax + 3, cy - 30))
+        put(im, machine, ax + 3, cy - 30)
     slot(im, W - 14 - 44, cy - 22, result[0], result[1], size=44)
     if note:
         text(im, 12, H - 22, note, ANDES)
@@ -660,11 +678,11 @@ def flow(name, title, sub, inputs, machine, mlabel, outputs, heat=None):
         slot(im, 14 + (i % cols) * 36, oy + (i // cols) * 36, it, c)
     mx = 14 + cols * 36 + 14
     cy = 30 + ih // 2
-    im.alpha_composite(icon(machine), (mx + 28, cy - 34))
+    put(im, machine, mx + 28, cy - 34)
     arrow(im, mx + 12, cy + 6, w=56)
     text_c(im, mx + 40, cy + 18, mlabel, BRASS_L)
     if heat:
-        im.alpha_composite(icon("create:blaze_burner"), (mx + 0, cy - 34))
+        put(im, "create:blaze_burner", mx, cy - 34)
     oy2 = 30 + (ih - len(outputs) * 40) // 2
     for i, (it, c) in enumerate(outputs):
         slot(im, W - 14 - 40, oy2 + i * 40, it, c, 40)
@@ -734,7 +752,7 @@ def banner(name, title, sub, icons, accent=BRASS):
     xs = [26, W - 26 - 64] if len(icons) >= 2 else [26]
     for ic, x in zip(icons[:2], xs):
         d.ellipse((x - 4, 14, x + 68, 86), fill=(24, 20, 16, 255), outline=accent + (255,), width=2)
-        im.alpha_composite(icon(ic).resize((64, 64), Image.NEAREST), (x, 18))
+        put(im, ic, x, 18, 64)
     tx0, tx1 = 112, W - 112
     sc = 3
     while sc > 1 and text_w(title, sc) > tx1 - tx0 - 8:
@@ -747,6 +765,14 @@ def banner(name, title, sub, icons, accent=BRASS):
     if sub:
         text_c(im, (tx0 + tx1) // 2, 60, sub[:48], CREAM, 1)
     return _save(im, name)
+
+
+def save_spots():
+    """The list of items on each picture still in use. A later item covers an earlier one, so the last comes first."""
+    path = f"{BUILD}/assets/convergence/quest_items.json"
+    rows = [f'  {json.dumps(n)}: {{"w": {MADE[n][0]}, "h": {MADE[n][1]}, "items": {json.dumps(SPOTS[n][::-1])}}}' for n in sorted(SPOTS)]
+    open(path, "w", encoding="utf-8", newline="\n").write("{\n" + ",\n".join(rows) + "\n}\n")
+    return sum(map(len, SPOTS.values()))
 
 
 PANEL = 194  # the quest window is 200 wide unless the title is longer; wider images get cut off on both sides

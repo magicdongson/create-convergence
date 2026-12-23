@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.convergence.questitems.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["EmiApiMixin", "ImageContentsMixin", "DescriptionTextMixin", "TaskButtonMixin", "QuestButtonMixin", "ChapterImageMixin"],
+  "injectors": {"defaultRequire": 1}
+}

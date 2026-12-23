@@ -140,7 +140,7 @@ def wheel():
         im.alpha_composite(layer)
     for k, (x, y) in at.items():
         art.ImageDraw.Draw(im).ellipse((x - 33, y - 33, x + 33, y + 33), fill=(24, 20, 16, 255), outline=MODS[k][2] + (255,), width=3)
-        im.alpha_composite(art.icon(MODS[k][1]).resize((48, 48), art.Image.NEAREST), (int(x - 24), int(y - 24)))
+        art.put(im, MODS[k][1], x - 24, y - 24, 48)
         words = art.wrap(MODS[k][0], 14)
         up = y < c - 400
         for i, w in enumerate(words):

@@ -5,6 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import quest_art as art
+import quest_items
 
 refs = {"items": set(), "entities": set()}
 GROUPS, CH = [], []
@@ -65,11 +66,15 @@ def esc(v):
     """FTB reads & as the start of a colour code, so a plain "&" (before a space or at the end) must be written \\&."""
     if isinstance(v, list):
         return [esc(x) for x in v]
+    if v.startswith('["",'):  # a text component: colours are not written as codes there
+        return v
     return re.sub(r"(?<!\\)&(?=\s|$)", r"\\&", v)
 
 
 def bad_text(s):
     """Why FTB's text parser would reject this line, or None."""
+    if s.startswith('["",'):
+        return None if isinstance(json.loads(s), list) else "broken text component"
     i = 0
     while i < len(s):
         if s[i] == "\\":
@@ -89,9 +94,11 @@ def nice(rid):
     return rid.split(":")[1].replace("_", " ").title()
 
 
-def expand_desc(d):
+def expand_desc(d, near=()):
+    """Description lines for the book. near: the mods to look in first when several items share a name."""
     out = []
     lines = d if isinstance(d, list) else d.split("\n")
+    lines = [x for ln in lines for x in ln.replace("{@pagebreak}", "\n---\n").split("\n")]
     for ln in lines:
         if ln == "---":
             out.append("{@pagebreak}")
@@ -108,7 +115,7 @@ def expand_desc(d):
         elif ln.startswith("@div"):
             out.append(art.tag("div_" + (ln[5:] or "brass")))
         else:
-            out.append(ln)
+            out.append(quest_items.link(ln, near))
     return out
 
 
@@ -235,7 +242,7 @@ def write_all(OUT, REFS):
             if q["sub"]:
                 LANG[f"quest.{qid}.quest_subtitle"] = q["sub"]
             if q["desc"]:
-                LANG[f"quest.{qid}.quest_desc"] = expand_desc(q["desc"])
+                LANG[f"quest.{qid}.quest_desc"] = expand_desc(q["desc"], list(dict.fromkeys(re.findall(r"item:(\w+):", q["task"]))))
             nq += 1
         # banner above the quests
         xs = [q["x"] for q in c["quests"]] + [l[1] for l in c["links"]]

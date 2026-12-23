@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="questitems"
+version="1.0.0"
+displayName="Quest Items"
+authors="Generated for this instance"
+description='''Every item in the quest book works like an item in EMI: hover for its tooltip, left-click or R for recipes, right-click or U for uses. That covers tasks, recipe cards, item names in the text and the art on the maps. Closing EMI goes back to the quest.'''
+
+[[dependencies.questitems]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.questitems]]
+modId="ftbquests"
+type="required"
+versionRange="[2101.1.42,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.questitems]]
+modId="emi"
+type="required"
+versionRange="[1.1.24,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[mixins]]
+config="questitems.mixins.json"

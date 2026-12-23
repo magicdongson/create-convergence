@@ -278,7 +278,7 @@ def build():
 
     def chip(x, y, k):
         d.rectangle((x, y, x + 17, y + 17), fill=(20, 18, 16, 255), outline=shade(NODES[group[k]][0], 1.0), width=1)
-        im.alpha_composite(art.icon(look_icon(k)).resize((14, 14), art.Image.NEAREST), (int(x) + 2, int(y) + 2))
+        art.put(im, look_icon(k), int(x) + 2, int(y) + 2, 14)
 
     n = 0
     for k, g in group.items():

@@ -40,10 +40,13 @@ nq, nimg, stats = E.write_all(OUT, REFS)
 for f in os.listdir(art.OUT):
     if f.endswith(".png") and f[:-4] not in art.MADE:
         os.remove(f"{art.OUT}/{f}")
+art.SPOTS = {n: s for n, s in art.SPOTS.items() if n in art.MADE}
+nspot = art.save_spots()
 errs, nids, ndeps = E.check(OUT)
 ov = E.overlaps()
 print(f"{len(CH)} chapters, {nq} quests, {nimg} chapter images, {len(art.MADE)} PNGs, {nids} ids, {ndeps} deps")
 for k, n in stats:
     print(f"  {k}: {n}")
 print("sanity errors:", errs or "none", "| overlaps:", ov or "none", "| tangled lines:", quest_layout.report(E.CH) or "none")
+print(f"live items: {nspot} on {len(art.SPOTS)} pictures, {sum(E.quest_items.LINKED.values())} in the text ({len(E.quest_items.LINKED)} different)")
 print("unresolved art:", art.UNRESOLVED or "none")
