@@ -144,8 +144,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
             if (ClientConfig.has(ClientConfig.HIDDEN, id)) continue;
             switch (id) {
                 case "equipment" -> pages.add(new SlotPages.Equipment());
-                case "accessories" -> { if (size(NexusMenu.G_CURIOS) > 0) pages.add(new SlotPages.Accessories()); }
-                case "tools" -> { if (size(NexusMenu.G_TOOLS) > 0) pages.add(new dev.convergence.nexus.client.tools.ToolsPage()); }
+                case "accessories" -> { if (size(NexusMenu.G_CURIOS) + size(NexusMenu.G_TOOLS) > 0) pages.add(new SlotPages.Accessories()); }
                 case "backpacks" -> {
                     int n = 0;
                     for (NexusMenu.Group g : menu.groups()) {
@@ -196,27 +195,26 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
                 pos(NexusMenu.OFFHAND, px + 6, py + 8 + 4 * 18 + 4);
                 NexusMenu.Group c = menu.group(NexusMenu.G_COSMETIC);
                 if (c != null) for (int i = 0; i < c.size(); i++) pos(c.start() + i, px + LEFT_W - 24, py + 8 + i * 18);
-                grid(NexusMenu.G_TOOLS, 5, px + 6, py + paneH() - toolsH() - 6, py, py + paneH());
             }
             case CRAFT -> {
                 for (int i = 0; i < 9; i++) if (menu.craftCellOpen(i) || menu.slots.get(NexusMenu.CRAFT + i).hasItem())
                     pos(NexusMenu.CRAFT + i, px + 24 + i % 3 * 18, py + 12 + i / 3 * 18);
                 pos(NexusMenu.RESULT, px + 42, py + 90);
             }
-            case ACCESSORIES -> grid(NexusMenu.G_CURIOS, 5, px + 6, py + 8 - paneScroll, py + 8, py + paneH() - 6);
+            case ACCESSORIES -> {
+                grid(NexusMenu.G_CURIOS, 5, px + 6, py + 8 - paneScroll, py + 8, py + paneH() - 6);
+                grid(NexusMenu.G_TOOLS, 5, px + 6, py + 12 - paneScroll + (size(NexusMenu.G_CURIOS) + 4) / 5 * 18, py + 8, py + paneH() - 6);
+            }
             case BACKPACK -> { if (page instanceof SlotPages.Pack p) packPane.place(p.index, px, py, LEFT_W, paneH()); }
             case SEARCH -> {}
         }
         page.place(this); // last: a page that shows the same slots wins
     }
 
-    /** Height of the tool slots under the character. */
-    private int toolsH() { return (size(NexusMenu.G_TOOLS) + 4) / 5 * 18; }
-
     private int paneH() { return invY + 54 + 2 * PAD - BODY; }
 
     private void setPane(Pane p) {
-        if (p == Pane.ACCESSORIES && (size(NexusMenu.G_CURIOS) == 0 || !ClientConfig.get(ClientConfig.ACCESSORIES_PANE))) p = Pane.MODEL;
+        if (p == Pane.ACCESSORIES && (size(NexusMenu.G_CURIOS) + size(NexusMenu.G_TOOLS) == 0 || !ClientConfig.get(ClientConfig.ACCESSORIES_PANE))) p = Pane.MODEL;
         if (p == Pane.BACKPACK && (packPane == null || !(page instanceof SlotPages.Pack))) p = Pane.MODEL;
         if (pane == Pane.BACKPACK && p != pane && packPane != null) packPane.commit();
         pane = p;
@@ -237,8 +235,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         NexusMenu.Group g = menu.groupOf(slot);
         if (g == null) return;
         String id = switch (g.id()) {
-            case NexusMenu.G_CURIOS, NexusMenu.G_CURIOS_COSMETIC -> "accessories";
-            case NexusMenu.G_TOOLS -> "tools";
+            case NexusMenu.G_CURIOS, NexusMenu.G_CURIOS_COSMETIC, NexusMenu.G_TOOLS -> "accessories";
             case NexusMenu.G_ARMOR, NexusMenu.G_OFFHAND, NexusMenu.G_COSMETIC, NexusMenu.G_PACK_EQUIP -> "equipment";
             default -> g.id();
         };
@@ -490,7 +487,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
 
     private List<Pane> panes() {
         List<Pane> l = new ArrayList<>(List.of(Pane.MODEL, Pane.SEARCH, Pane.CRAFT));
-        if (size(NexusMenu.G_CURIOS) > 0 && ClientConfig.get(ClientConfig.ACCESSORIES_PANE)) l.add(Pane.ACCESSORIES);
+        if (size(NexusMenu.G_CURIOS) + size(NexusMenu.G_TOOLS) > 0 && ClientConfig.get(ClientConfig.ACCESSORIES_PANE)) l.add(Pane.ACCESSORIES);
         if (packPane != null && page instanceof SlotPages.Pack) l.add(Pane.BACKPACK);
         return l;
     }
@@ -556,24 +553,24 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
             g.pose().scale(3f, 3f, 1f);
             g.renderItem(s, 0, 0);
             g.pose().popPose();
-            g.drawWordWrap(font, s.getHoverName(), x + 8, y + 104 - toolsH() / 2, LEFT_W - 14, Ui.text());
+            g.drawWordWrap(font, s.getHoverName(), x + 8, y + 104, LEFT_W - 14, Ui.text());
             return;
         }
         List<MobEffectInstance> fx = ClientConfig.get(ClientConfig.EFFECTS) ? List.copyOf(menu.player.getActiveEffects()) : List.of();
         if (ClientConfig.get(ClientConfig.MODEL)) {
-            int bottom = y + h - toolsH() - (fx.isEmpty() ? 8 : 30), size = Math.min((right - left) * 11 / 10, (bottom - y - 8) * 10 / 22);
+            int bottom = y + h - (fx.isEmpty() ? 8 : 30), size = Math.min((right - left) * 11 / 10, (bottom - y - 8) * 10 / 22);
             InventoryScreen.renderEntityInInventoryFollowsMouse(g, left, y + 6, right, bottom, size, 0.0625f, mx, my, menu.player);
         }
         int shown = fx.size() > 5 ? 4 : fx.size();
         for (int i = 0; i < shown; i++) {
-            int ex = x + 6 + i * 18, ey = y + h - toolsH() - 25;
+            int ex = x + 6 + i * 18, ey = y + h - 25;
             MobEffectInstance e = fx.get(i);
             g.blit(ex, ey, 0, 18, 18, minecraft.getMobEffectTextures().get(e.getEffect()));
             if (e.getAmplifier() > 0) Ui.corner(g, Integer.toString(e.getAmplifier() + 1), ex + 18, ey + 18, 0xFFFFFFFF);
             if (Ui.in(mx, my, ex, ey, 18, 18)) tip.lines = List.of(effectName(e),
                     MobEffectUtil.formatDuration(e, 1f, minecraft.level.tickRateManager().tickrate()).copy().withStyle(ChatFormatting.GRAY));
         }
-        if (shown < fx.size()) g.drawString(font, "+" + (fx.size() - shown), x + 6 + shown * 18 + 2, y + h - toolsH() - 20, Ui.dim(), Ui.glass());
+        if (shown < fx.size()) g.drawString(font, "+" + (fx.size() - shown), x + 6 + shown * 18 + 2, y + h - 20, Ui.dim(), Ui.glass());
     }
 
     public static Component effectName(MobEffectInstance e) {
@@ -741,7 +738,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
                 return true;
             }
             if (pane == Pane.ACCESSORIES) {
-                int over = Math.max(0, (size(NexusMenu.G_CURIOS) + 4) / 5 * 18 - (paneH() - 14));
+                int over = Math.max(0, ((size(NexusMenu.G_CURIOS) + 4) / 5 + (size(NexusMenu.G_TOOLS) + 4) / 5) * 18 + 4 - (paneH() - 14));
                 paneScroll = Math.clamp(paneScroll - (long) Math.signum(dy) * 18, 0, (over + 17) / 18 * 18);
                 placeAll();
                 return true;

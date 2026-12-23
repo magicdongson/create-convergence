@@ -407,8 +407,9 @@ A dedicated NeoForge server loads the pack with no window (about 100 s): install
 - New Tools tab with slots for compass, map, clock, calendar, thermometer, speedometer and wind compass. They drive the readings on that tab, the lines
   under Diorama's minimap, the F3 screen and Immersive Overlays. In Survival the minimap now needs a map, and F3 position/biome/day need compass/map/clock.
   Switches: `debugScreenNeedsTools` and `minimapNeedsTools` in `nexus-server.toml`. Details: `INTEGRATIONS.md`.
-- The tool slots are also under the character on the main Nexus view (tools 35/35, inventory 67/67 on that build, 48-mod set). Tabs added by an update now
-  go to their default place in a saved tab order; before, Tools ended up last. The user only cares about Nexus as inventory screen, not Curios' own.
+- **Newest layout:** the tool slots moved to the Accessories page (no Tools tab, nothing under the character). Each slot has an overlay switch, and F7 or
+  "Overlays: on" switches all of them. Tested with the 48-mod set: tools 49/49. Inventory (`a`) and pages (`b`) were not rerun on this build.
+  The user only cares about Nexus as inventory screen, not Curios' own.
 - Body panel redrawn (player skin, injury list), temperature is a cold-to-hot gauge (exact numbers need a thermometer), Thaumaturge panel fixed (warp overlap, 0 / 0).
 - Tested in-game with a 48-mod set (Diorama, Immersive Overlays, Serene Seasons, Living Wind): tools 32/32, without Curios 8/8. On the build just before two
   small display changes: inventory 67/67, body and skills 28/28. The pages/screens part (`b`) was still running at the push: 28 passed, none failed.

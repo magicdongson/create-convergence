@@ -34,7 +34,7 @@ works inside the Nexus screen. "Panel" means Nexus shows the mod's own synced da
   click, so taking off a backpack right after changing it cannot lose or copy items.
 - Sorting is Sorted's job. Nexus registers its screen with Sorted and draws Sorted's buttons in the theme; it has no sorter of its own.
 
-## Tools tab, F3 and minimap
+## Tools, F3 and minimap
 - Seven Curios slot types from `res/data/nexus/curios` (compass, map, clock, calendar, thermometer, speedometer, wind). What fits: item tags
   `curios:nexus_NAME` in `res/data/curios/tags/item`. Curios stores, syncs and drops the items. A tool also counts when carried in the inventory.
 - `client/tools/Readings` makes the texts, `client/tools/ToolHud` feeds them to F3, Diorama and Immersive Overlays. No mixins.
@@ -43,3 +43,6 @@ works inside the Nexus screen. "Panel" means Nexus shows the mod's own synced da
 - Diorama: no map, no minimap. Its settings are changed only while its layer draws and put back right after, so they are never saved.
 - Immersive Overlays: its public `show...` flags are set after its own scan. Boxes that repeat the minimap are hidden while the minimap shows.
 - Creative and spectator are exempt. Server config: `debugScreenNeedsTools`, `minimapNeedsTools`. Client config: section `tools`.
+- The slots and readings are on the Accessories page (`SlotPages.Accessories`) and in the Accessories pane; there is no Tools tab any more.
+- Overlay switches: a small one on each tool slot, "Overlays: on" for all, key F7 (`key.nexus.overlays`). Client config `showOverlays`, `overlaysOff`.
+  They hide the minimap or its lines, Immersive Overlays' and Living Wind's boxes and the survival mod's body temperature. F3 is not affected.

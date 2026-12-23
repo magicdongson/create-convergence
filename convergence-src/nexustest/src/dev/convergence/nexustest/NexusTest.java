@@ -451,26 +451,43 @@ public final class NexusTest {
     static boolean starts(List<String> l, String... any) { for (String a : any) if (l.stream().anyMatch(s -> s != null && s.startsWith(a) && !s.contains(": needs a "))) return true; return false; }
     static boolean equippedTool(dev.convergence.nexus.Tools.Tool t) { return server(p -> { int i = smenu(p).group(NexusMenu.G_TOOLS).start() + t.ordinal(); return smenu(p).slots.get(i).getItem().is(t.tag); }); }
 
+    static void press(net.minecraft.client.KeyMapping k) { run(() -> net.minecraft.client.KeyMapping.click(k.getKey())); sleep(900); }
+
+    static void switches(boolean dio, boolean io) {
+        var all = dev.convergence.nexus.client.ClientConfig.OVERLAYS;
+        press(dev.convergence.nexus.client.NexusClient.OVERLAYS);
+        check("the key hides all overlays", !client(all::get) && !(dio && client(dev.convergence.nexus.client.tools.ToolHud::minimapShown))
+                && !(io && client(() -> cc.cassian.immersiveoverlays.overlay.CompassOverlay.showX || cc.cassian.immersiveoverlays.overlay.ClockOverlay.showTime || cc.cassian.immersiveoverlays.overlay.TemperatureOverlay.showTemperature)));
+        shot("94b_hud_all_off");
+        press(dev.convergence.nexus.client.NexusClient.OVERLAYS);
+        check("the key shows them again", client(all::get) && (!dio || client(dev.convergence.nexus.client.tools.ToolHud::minimapShown)));
+        for (var t : dev.convergence.nexus.Tools.Tool.values()) {
+            open(); tab("accessories");
+            int i = start(NexusMenu.G_TOOLS) + t.ordinal();
+            double[] at = client(() -> new double[]{nexus().getGuiLeft() + menu().slots.get(i).x + 14, nexus().getGuiTop() + menu().slots.get(i).y + 1});
+            click(at[0], at[1], 0);
+            check("switch turns the " + t.id + " overlay off", !client(() -> dev.convergence.nexus.client.tools.ToolHud.shown(t)) && client(() -> java.util.Arrays.stream(dev.convergence.nexus.Tools.Tool.values()).filter(dev.convergence.nexus.client.tools.ToolHud::shown).count()) == 6);
+            if (t == dev.convergence.nexus.Tools.Tool.MAP) shot("94c_switch_off");
+            if (t == dev.convergence.nexus.Tools.Tool.MAP || t == dev.convergence.nexus.Tools.Tool.WIND || t == dev.convergence.nexus.Tools.Tool.THERMOMETER) {
+                close(); sleep(900);
+                if (dio && t == dev.convergence.nexus.Tools.Tool.MAP) check("no minimap with the map overlay off", !client(dev.convergence.nexus.client.tools.ToolHud::minimapShown));
+                shot("94d_without_" + t.id);
+                open(); tab("accessories");
+            }
+            click(at[0], at[1], 0);
+            check("and on again", client(() -> dev.convergence.nexus.client.tools.ToolHud.shown(t)));
+            close();
+        }
+        sleep(1500);
+    }
+
     static void tools() {
         boolean dio = ModList.get().isLoaded("diorama"), io = ModList.get().isLoaded("immersiveoverlays");
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent.DebugText.class, e -> f3 = new java.util.ArrayList<>(e.getLeft()));
         srv(p -> p.getInventory().clearContent());
         if (ModList.get().isLoaded("curios")) {
             check("seven tool slots", client(() -> menu().group(NexusMenu.G_TOOLS) == null ? 0 : menu().group(NexusMenu.G_TOOLS).size()) == 7);
-            tab("equipment");
-            check("tool slots are on the main view", client(() -> menu().slotsOf(NexusMenu.G_TOOLS).stream().allMatch(q -> q.x > -1000)));
-            srv(p -> { p.getInventory().add(new ItemStack(Items.COMPASS)); p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.LUCK, 400)); });
-            settle(); int put = start(NexusMenu.G_TOOLS);
-            clickSlot(find(Items.COMPASS), 0); clickSlot(put, 0); sleep(500);
-            check("a compass goes in by hand on the main view", sat(put).is(Items.COMPASS));
-            shot("89_main_tools");
-            quick(put); srv(p -> p.getInventory().clearContent()); settle();
-            var saved = dev.convergence.nexus.client.ClientConfig.ORDER;
-            var was = client(() -> List.copyOf(saved.get()));
-            run(() -> dev.convergence.nexus.client.ClientConfig.set(saved, List.of("character", "equipment", "accessories", "backpacks", "magic")));
-            check("a new tab lands behind Accessories", client(() -> dev.convergence.nexus.client.ClientConfig.order().indexOf("tools")) == 3);
-            run(() -> dev.convergence.nexus.client.ClientConfig.set(saved, was));
-            check("tools page opens", tab("tools"));
+            check("tools are on the accessories page", tab("accessories") && client(() -> menu().slotsOf(NexusMenu.G_TOOLS).stream().allMatch(q -> q.x > -1000)));
             shot("90_tools_empty");
         } else check("no tool slots without Curios", client(() -> menu().group(NexusMenu.G_TOOLS)) == null);
         close();
@@ -499,7 +516,7 @@ public final class NexusTest {
         check("carried tools count", client(() -> got.stream().allMatch(dev.convergence.nexus.client.tools.ToolHud::has)));
         open();
         if (ModList.get().isLoaded("curios")) {
-            tab("tools");
+            tab("accessories");
             var before = server(NexusTest::census);
             for (int i = NexusMenu.MAIN; i < NexusMenu.HOTBAR + 9; i++) if (!at(i).isEmpty()) quick(i);
             for (var t : got) check("shift-click equips the " + t.id, equippedTool(t));
@@ -522,6 +539,7 @@ public final class NexusTest {
         if (dio) check("the map turns the minimap on", client(dev.convergence.nexus.client.tools.ToolHud::minimapShown));
         if (dio) check("Diorama's own settings are untouched", client(() -> dev.diorama.Settings.get().gameTime == dev.diorama.Settings.GameTime.OFF && dev.diorama.Settings.get().coordinates && dev.diorama.Settings.get().compass));
         shot("94_hud_tools");
+        if (ModList.get().isLoaded("curios")) switches(dio, io);
         l = f3();
         log("f3 tools: " + l);
         check("F3 shows position, biome and day again", starts(l, "XYZ: ") && starts(l, "Facing: ") && starts(l, "Biome: ") && starts(l, "Local Difficulty: "));
@@ -530,7 +548,7 @@ public final class NexusTest {
         for (var t : got) log(t.id + " reads " + client(() -> { var c = dev.convergence.nexus.client.tools.Readings.of(mc.player, t); return c == null ? "nothing" : c.getString(); }));
         check("every tool has a reading", client(() -> got.stream().allMatch(t -> dev.convergence.nexus.client.tools.Readings.of(mc.player, t) != null)));
         if (ModList.get().isLoaded("curios")) {
-            open(); tab("tools");
+            open(); tab("accessories");
             int map = start(NexusMenu.G_TOOLS) + 1;
             quick(map);
             check("shift-click takes a tool out", sat(map).isEmpty() && find(Items.MAP) >= 0);
@@ -914,7 +932,7 @@ public final class NexusTest {
         for (String id : ClientConfig.order()) {
             if (id.equals("backpacks")) continue;
             boolean has = tab(id);
-            boolean want = switch (id) { case "equipment" -> true; case "accessories" -> start(NexusMenu.G_CURIOS) >= 0; case "tools" -> start(NexusMenu.G_TOOLS) >= 0; default -> Adapters.available(id); };
+            boolean want = switch (id) { case "equipment" -> true; case "accessories" -> start(NexusMenu.G_CURIOS) >= 0; default -> Adapters.available(id); };
             check("tab " + id + (want ? " is there" : " is left out"), has == want);
             if (has) { sleep(400); shot("30_page_" + id); }
         }

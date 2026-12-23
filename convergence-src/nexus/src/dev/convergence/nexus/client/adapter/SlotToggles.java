@@ -20,6 +20,12 @@ public final class SlotToggles {
         List<Toggle> l = new ArrayList<>();
         NexusMenu.Group c = menu.group(NexusMenu.G_CURIOS), a = menu.group(NexusMenu.G_COSMETIC);
         if (CURIOS && c != null) for (int i = c.start(); i < c.end(); i++) if (menu.slots.get(i).x > -1000) Curios.add(l, menu.slots.get(i));
+        NexusMenu.Group t = menu.group(NexusMenu.G_TOOLS);
+        if (t != null) for (int i = t.start(); i < Math.min(t.end(), t.start() + dev.convergence.nexus.Tools.Tool.values().length); i++) {
+            var tool = dev.convergence.nexus.Tools.Tool.values()[i - t.start()];
+            if (menu.slots.get(i).x > -1000) l.add(new Toggle(menu.slots.get(i), dev.convergence.nexus.client.tools.ToolHud.shown(tool),
+                    dev.convergence.nexus.client.tools.ToolHud.tip(tool), () -> dev.convergence.nexus.client.tools.ToolHud.toggle(tool)));
+        }
         if (COSMETIC && a != null) for (int i = a.start(); i < a.end(); i++) if (menu.slots.get(i).x > -1000) Cosmetic.add(l, menu, menu.slots.get(i));
         return l;
     }

@@ -248,7 +248,6 @@
   "nexus.body.injuries": "%s injuries",
   "nexus.body.need_items": "Carry a healing item to treat this.",
   "nexus.tab.tools": "Tools",
-  "nexus.tool.none": "Put a compass, map, clock, calendar, thermometer, speedometer or wind compass in these slots. What they measure shows up here, under the minimap and in F3. Tools in your inventory work too.",
   "nexus.tool.nothing": "Nothing to show here",
   "nexus.tool.no_day": "No day here",
   "nexus.tool.clock.value": "Day %s, %s",
@@ -304,5 +303,13 @@
   "nexus.tool.weather": "Weather",
   "nexus.tool.weather.clear": "Clear",
   "nexus.tool.weather.rain": "Rain",
-  "nexus.tool.weather.thunder": "Thunderstorm"
+  "nexus.tool.weather.thunder": "Thunderstorm",
+  "key.nexus.overlays": "Show or hide tool overlays",
+  "nexus.overlays.on": "Overlays: on",
+  "nexus.overlays.off": "Overlays: off",
+  "nexus.overlays.all.tip": "Show or hide all tool overlays",
+  "nexus.overlays.key": "Key: %s",
+  "nexus.overlay.on": "%s overlay: on",
+  "nexus.overlay.off": "%s overlay: off",
+  "nexus.overlay.all_off": "All overlays are off. Click to show them"
 }

@@ -7,6 +7,7 @@ import dev.convergence.nexus.client.adapter.PackUi;
 import dev.convergence.nexus.net.Net;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -36,6 +37,8 @@ public final class NexusClient {
     private static final String CATEGORY = "key.categories.nexus";
     public static final KeyMapping OPEN = new KeyMapping("key.nexus.open", KeyConflictContext.IN_GAME, InputConstants.UNKNOWN, CATEGORY);
     public static final KeyMapping OPEN_PACK = new KeyMapping("key.nexus.open_backpack", KeyConflictContext.IN_GAME, InputConstants.UNKNOWN, CATEGORY);
+    /** Shows or hides everything the tools draw on the screen. */
+    public static final KeyMapping OVERLAYS = new KeyMapping("key.nexus.overlays", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, InputConstants.KEY_F7, CATEGORY);
     public static final KeyMapping LOCK = new KeyMapping("key.nexus.lock", KeyConflictContext.GUI, InputConstants.Type.KEYSYM, InputConstants.KEY_LALT, CATEGORY);
 
     private enum Trip { NONE, LEAVING, AWAY }
@@ -51,7 +54,7 @@ public final class NexusClient {
         c.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC);
         c.registerExtensionPoint(IConfigScreenFactory.class, (mod, parent) -> new SettingsScreen(parent));
         bus.addListener((RegisterMenuScreensEvent e) -> e.register(Nexus.MENU.get(), NexusScreen::new));
-        bus.addListener((RegisterKeyMappingsEvent e) -> { e.register(OPEN); e.register(OPEN_PACK); e.register(LOCK); });
+        bus.addListener((RegisterKeyMappingsEvent e) -> { e.register(OPEN); e.register(OPEN_PACK); e.register(LOCK); e.register(OVERLAYS); });
         bus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             if (!ModList.get().isLoaded("sorted")) return;
             try {
@@ -150,6 +153,10 @@ public final class NexusClient {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) { trip = Trip.NONE; return; }
         while (OPEN.consumeClick()) if (mc.screen == null) open(null);
+        while (OVERLAYS.consumeClick()) {
+            dev.convergence.nexus.client.tools.ToolHud.toggleAll();
+            if (mc.player != null) mc.player.displayClientMessage(Component.translatable(ClientConfig.get(ClientConfig.OVERLAYS) ? "nexus.overlays.on" : "nexus.overlays.off"), true);
+        }
         while (OPEN_PACK.consumeClick()) if (mc.screen == null) open("backpacks");
         Screen s = mc.screen;
         if (s == null) wantOriginal = false;

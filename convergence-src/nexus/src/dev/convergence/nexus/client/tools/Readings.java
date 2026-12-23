@@ -55,6 +55,16 @@ public final class Readings {
 
     public static Component name(Tool tool) { return Component.translatable("curios.identifier." + tool.slot); }
 
+    /** The readings of every tool the player has, the temperature meter first. */
+    public static PageBuilder page() {
+        LocalPlayer p = net.minecraft.client.Minecraft.getInstance().player;
+        PageBuilder b = new PageBuilder();
+        if (p == null) return b;
+        if (Tools.has(p, Tool.THERMOMETER)) addTo(b, p, Tool.THERMOMETER);
+        for (Tool t : Tool.values()) if (t != Tool.THERMOMETER && Tools.has(p, t)) addTo(b, p, t);
+        return b;
+    }
+
     static void addTo(PageBuilder b, LocalPlayer p, Tool tool) {
         Component v = of(p, tool);
         if (v == null) { b.pair(name(tool), t("nothing")); return; }

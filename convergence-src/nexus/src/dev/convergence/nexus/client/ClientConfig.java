@@ -9,16 +9,16 @@ public final class ClientConfig {
     public enum Theme { DARK, VANILLA, TRANSPARENT, DARK_TRANSPARENT }
     public enum Preview { OFF, SHIFT, ALWAYS }
 
-    public static final List<String> DEFAULT_ORDER = List.of("character", "equipment", "accessories", "tools", "backpacks", "magic", "skills",
+    public static final List<String> DEFAULT_ORDER = List.of("character", "equipment", "accessories", "backpacks", "magic", "skills",
             "survival", "storage", "quests", "travel", "reference");
 
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.BooleanValue REPLACE, BACKPACKED, OTHERS, RETURN, MODEL, EFFECTS, ACCESSORIES_PANE, PACK_TABS, SEARCH_DIM, SEARCH_TOOLTIPS,
-            SEARCH_FOCUS, PROTECT_LOCKED, TOOL_LINES, TOOL_OVERLAYS;
+            SEARCH_FOCUS, PROTECT_LOCKED, TOOL_LINES, TOOL_OVERLAYS, OVERLAYS;
     public static final ModConfigSpec.EnumValue<Theme> THEME;
     public static final ModConfigSpec.EnumValue<Preview> PREVIEW;
     public static final ModConfigSpec.IntValue SCALE, ROWS, OFFSET_X, OFFSET_Y;
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> ORDER, HIDDEN, OFF;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> ORDER, HIDDEN, OFF, OVERLAYS_OFF;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -42,6 +42,9 @@ public final class ClientConfig {
         b.pop().push("tools");
         TOOL_LINES = b.comment("Show season, temperature, wind and speed under Diorama's minimap while those tools are equipped or carried.").define("linesUnderMinimap", true);
         TOOL_OVERLAYS = b.comment("Let Immersive Overlays see equipped tools, and hide its boxes for what the minimap already shows.").define("feedImmersiveOverlays", true);
+        OVERLAYS = b.comment("Show tool overlays at all: the minimap, the lines under it, Immersive Overlays' boxes and the body temperature. There is a key for this.").define("showOverlays", true);
+        OVERLAYS_OFF = b.comment("Tools whose overlay is turned off: compass, map, clock, calendar, thermometer, speedometer, wind.")
+                .defineListAllowEmpty("overlaysOff", List.of(), () -> "", o -> o instanceof String);
         b.pop().push("tabs");
         ORDER = b.comment("Tab order.").defineListAllowEmpty("order", DEFAULT_ORDER, () -> "", o -> o instanceof String);
         HIDDEN = b.comment("Tabs that are turned off.").defineListAllowEmpty("hidden", List.of(), () -> "", o -> o instanceof String);

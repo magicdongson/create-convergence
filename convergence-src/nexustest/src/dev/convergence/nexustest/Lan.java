@@ -135,7 +135,7 @@ final class Lan {
         sleep(700);
         check("the server moved the tools", !has("container.*", "minecraft:compass") && !has("container.*", "minecraft:map") && !has("container.*", "legendarysurvivaloverhaul:thermometer"));
         check("equipped tools count", client(() -> dev.convergence.nexus.client.tools.ToolHud.has(dev.convergence.nexus.Tools.Tool.COMPASS) && dev.convergence.nexus.client.tools.ToolHud.has(dev.convergence.nexus.Tools.Tool.THERMOMETER)));
-        tab("tools"); sleep(300); shot("91_dedicated_tools");
+        tab("accessories"); sleep(300); shot("91_dedicated_tools");
         // skills
         log("points: " + console("skills points add Guest 50").trim());
         var c = com.tyzsskills.impl.client.cache.ClientCache.get();

@@ -54,29 +54,63 @@ public final class SlotPages {
         }
     }
 
-    /** All Curios slots: worn ones first, then the cosmetic ones. */
+    /** All Curios slots: worn ones, the tools with their overlay switches, the cosmetic ones, then what the tools read. */
     public static final class Accessories extends Page {
+        private static final int LABEL = 12;
+        private PageBuilder readings = new PageBuilder();
+
         public Accessories() { super("accessories"); }
 
-        private int worn(NexusScreen s) { return rows(s.getMenu().group(NexusMenu.G_CURIOS)); }
-        private int cosmetic(NexusScreen s) { return rows(s.getMenu().group(NexusMenu.G_CURIOS_COSMETIC)); }
-        private static int rows(NexusMenu.Group g) { return g == null ? 0 : (g.size() + 8) / 9; }
+        private static int rows(NexusScreen s, String id) { NexusMenu.Group g = s.getMenu().group(id); return g == null ? 0 : (g.size() + 8) / 9; }
+        private int tools(NexusScreen s) { return rows(s, NexusMenu.G_CURIOS) * 18; }
+        private int cosmetic(NexusScreen s) { int t = rows(s, NexusMenu.G_TOOLS); return tools(s) + (t > 0 ? LABEL + t * 18 : 0); }
+        private int text(NexusScreen s) { int c = rows(s, NexusMenu.G_CURIOS_COSMETIC); return cosmetic(s) + (c > 0 ? LABEL + c * 18 : 0) + 3; }
 
-        @Override protected int contentHeight(NexusScreen s) {
-            int c = cosmetic(s);
-            return worn(s) * 18 + (c > 0 ? 12 + c * 18 : 0);
-        }
+        @Override protected int contentHeight(NexusScreen s) { return text(s) + readings.height(); }
 
         @Override
         public void place(NexusScreen s) {
-            s.grid(NexusMenu.G_CURIOS, 9, x, y - scroll, y, y + h);
-            s.grid(NexusMenu.G_CURIOS_COSMETIC, 9, x, y - scroll + worn(s) * 18 + 12, y, y + h);
+            collect();
+            int top = y - scroll;
+            s.grid(NexusMenu.G_CURIOS, 9, x, top, y, y + h);
+            s.grid(NexusMenu.G_TOOLS, 9, x, top + tools(s) + LABEL, y, y + h);
+            s.grid(NexusMenu.G_CURIOS_COSMETIC, 9, x, top + cosmetic(s) + LABEL, y, y + h);
         }
+
+        @Override public void tick(NexusScreen s) { collect(); }
+
+        private void collect() { readings = dev.convergence.nexus.client.tools.Readings.page(); }
+
+        private boolean shown(int ly) { return ly >= y && ly < y + h - 8; }
 
         @Override
         public void draw(NexusScreen s, GuiGraphics g, int mx, int my, PageBuilder.Tip tip) {
-            int ly = y - scroll + worn(s) * 18 + 2;
-            if (cosmetic(s) > 0 && ly >= y && ly < y + h - 8) Ui.label(g, t("nexus.cosmetic"), x, ly, w, Ui.dim());
+            int ly = y - scroll + cosmetic(s) + 2;
+            if (rows(s, NexusMenu.G_CURIOS_COSMETIC) > 0 && shown(ly)) Ui.label(g, t("nexus.cosmetic"), x, ly, w, Ui.dim());
+            ly = y - scroll + tools(s) + 2;
+            if (rows(s, NexusMenu.G_TOOLS) > 0 && shown(ly)) {
+                Ui.label(g, t("nexus.tab.tools"), x, ly, 60, Ui.dim());
+                Component c = all();
+                int cw = Minecraft.getInstance().font.width(c);
+                boolean hover = Ui.in(mx, my, x + w - cw, ly - 1, cw, 10);
+                g.drawString(Minecraft.getInstance().font, c, x + w - cw, ly, hover ? Ui.accent() : on() ? Ui.good() : Ui.bad(), Ui.glass());
+                if (hover) tip.lines = java.util.List.of(t("nexus.overlays.all.tip"), t("nexus.overlays.key", dev.convergence.nexus.client.NexusClient.OVERLAYS.getTranslatedKeyMessage()));
+            }
+            g.enableScissor(x, y, x + w, y + h);
+            readings.draw(g, x + 2, y - scroll + text(s), y, y + h, mx, my, tip);
+            g.disableScissor();
+        }
+
+        private static boolean on() { return dev.convergence.nexus.client.ClientConfig.get(dev.convergence.nexus.client.ClientConfig.OVERLAYS); }
+        private static Component all() { return t(on() ? "nexus.overlays.on" : "nexus.overlays.off"); }
+
+        @Override
+        public boolean click(NexusScreen s, double mx, double my, int button) {
+            int ly = y - scroll + tools(s) + 2, cw = Minecraft.getInstance().font.width(all());
+            if (button != 0 || rows(s, NexusMenu.G_TOOLS) == 0 || !shown(ly) || !Ui.in(mx, my, x + w - cw, ly - 1, cw, 10)) return false;
+            dev.convergence.nexus.client.tools.ToolHud.toggleAll();
+            Ui.click();
+            return true;
         }
     }
 
