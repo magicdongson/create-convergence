@@ -422,7 +422,7 @@ Findings and open decisions of the audit: `AUDIT.md`.
 **Left as they were:** Immersive, Occultism, Protection Pixel, Guns, Cast and Forge, Legendary Monsters, Kaleidoscope and Gear Extras already explain their steps. `quest_flow.py` prints 647 DEAD END lines for `convergence:qol/*`, probably blocks it does not count as found.
 
 ### What to do next (2026-12-23)
-1. **Test the quest book.** The in-game quest book test had not finished on these texts when they were pushed. The last full pass (44 of 44) was on commit 1fa15f0, before the rewrite. From `convergence-src`: `python3 nexustest/run.py quests quests --all --without voxy --without voxelsprout --heap 7 --timeout 330`. It needs about 10 GB of free memory, so do not run it beside other test games.
+1. **Quest book test: passed**, 44 of 44 on commit 339a1fc. Run it again after quest changes. From `convergence-src`: `python3 nexustest/run.py quests quests --all --without voxy --without voxelsprout --heap 7 --timeout 330`. It needs about 10 GB of free memory, so do not run it beside other test games.
 2. **Look at the pages.** Nobody has looked at the rewritten texts in game yet. Check that long ones fit, and the Thaumaturge chapter, where the Arcane Workbench now comes before the Thaumometer.
 3. **Check the mob tips.** Some fighting tips (The Undead Revamped, bosses) are general advice, not checked against how the mob behaves.
 4. **Replay in game:** the closed exploits in `AUDIT.md`, and pressing the first Iron Pickaxe Head.
