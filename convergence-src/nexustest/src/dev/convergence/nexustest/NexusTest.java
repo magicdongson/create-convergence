@@ -66,6 +66,7 @@ public final class NexusTest {
                     case "lanjoin" -> Lan.join();
                     case "dedicated" -> Lan.dedicated();
                     case "without" -> Lan.without();
+                    case "quests" -> Quests.main();
                     default -> main();
                 }
             } catch (Throwable x) {
