@@ -246,25 +246,31 @@ chapter("electric", "&bIII · Electric Age", "createaddition:electric_motor", "m
 
 # ================================================================== IV ARCANE
 chapter("arcane", "&dIV · Arcane Engineering", "irons_spellbooks:arcane_anvil", "main", "Iron's Spells 'n Spellbooks + Create: Wizardry", [
-    Q("m.essence", "item:irons_spellbooks:arcane_essence", None, "Dropped by mages and found in loot. Create: Wizardry automates it, see the Wizardry guide.", "b.brass", 0, 0, size=1.25, sub="Magic's raw material", xp=60),
-    Q("m.table", "item:irons_spellbooks:inscription_table", None, "Write scrolls into spell books.", "m.essence", 2, -2),
-    Q("m.book", "item:irons_spellbooks:iron_spell_book", "First Spell Book", "Holds the spells you have learned. Equip it and open the spell wheel.", "m.table", 4, -2),
-    Q("m.forge", "item:irons_spellbooks:scroll_forge", None, "Forge scrolls from ink and paper. Its frame is a &6Brass Casing&r.\n@recipe:irons_spellbooks:scroll_forge",
+    Q("m.essence", "item:irons_spellbooks:arcane_essence", None, "Kill a wizard, or raid a tower: every magic building has a chest with some. You can also mix lapis, amethyst shards and an experience nugget in a Basin.", "b.brass", 0, 0, size=1.25, sub="Magic's raw material", xp=60),
+    Q("m.table", "item:irons_spellbooks:inscription_table", None, "Put a spell book and a scroll on it, pick a slot and press the button. The spell now lives in the book and can be cast again and again.\n"
+      "So do not read your first scrolls. Save them for this.", "m.essence", 2, -2),
+    Q("m.book", "item:irons_spellbooks:iron_spell_book", "First Spell Book", "Wear it in the spell book slot: press &eG&r to open your Curios. Hold &e`&r (the key above Tab) to choose a spell and press &eV&r to cast it.", "m.table", 4, -2),
+    Q("m.forge", "item:irons_spellbooks:scroll_forge", None, "Makes new scrolls from ink, paper and a focus. The ink sets how strong the spell is. The focus sets its school: a blaze rod for fire, for example.\n"
+      "@recipe:irons_spellbooks:scroll_forge",
       ["m.essence", "b.casing"], 2, 0, sub="Brass-framed", xp=60),
-    Q("m.cauldron", "item:irons_spellbooks:alchemist_cauldron", None, "Brews inks and potions. Built around a &6Fluid Tank&r. Create: Wizardry can fill and drain it with pipes.\n"
+    Q("m.cauldron", "item:irons_spellbooks:alchemist_cauldron", None, "Set it over a campfire and pour water in. Boil a scroll and you may get its ink back. Four of one ink make one of the next. &6Create: Wizardry&r pipes can fill and drain it.\n"
       "@recipe:irons_spellbooks:alchemist_cauldron", ["m.essence", "b.tank"], 2, 2, sub="Tank-built", xp=60),
-    Q("m.mithril", "item:irons_spellbooks:mithril_ingot", None, "Deep underground. Crush it with Create for &aCrushed Mithril&r: more metal, and it can replace silver in electrum.",
+    Q("m.mithril", "item:irons_spellbooks:mithril_ingot", None, "Dig below &eY -38&r with a &6netherite pickaxe&r. The ore hides inside solid rock, so caves will not show it. Crush it with Create for &aCrushed Mithril&r: you get more metal, and it can replace silver in electrum.",
       "m.essence", 4, 0, size=1.25, sh="hexagon", sub="Deep ore", xp=90),
-    Q("m.anvil", "item:irons_spellbooks:arcane_anvil", None, "Upgrade and imbue gear.\n@recipe:irons_spellbooks:arcane_anvil", ["m.mithril", "b.precision"], 6, 0, size=1.25, sub="Precision-forged", xp=100),
-    Q("m.rune", "item:irons_spellbooks:blank_rune", None, "Runes take 8 focus items. Many drops now count:\n&cFire&r: Dying Ember, Burning Ashes. &bIce&r: Pointed Icicle. &eLightning&r: Sparkgel.\n"
-      "&aNature&r: Lush Core, Mossy Claw. &5Ender&r: Chorus Fossil, Void Shard. &4Blood&r: Raptor Talon.\n&6Evocation&r: Koboleton Bone. &3Eldritch&r: Sculk Toxin. &fHoly&r: Blessed Crab Meat.",
+    Q("m.anvil", "item:irons_spellbooks:arcane_anvil", None, "Your strongest workbench. Put two equal scrolls in to raise the spell by a level, a scroll and a sword to put the spell in the sword, or armor and an orb to upgrade it.\n"
+      "@recipe:irons_spellbooks:arcane_anvil", ["m.mithril", "b.precision"], 6, 0, size=1.25, sub="Precision-forged", xp=100),
+    Q("m.rune", "item:irons_spellbooks:blank_rune", None, "Pour mana over tuff on an assembly line to get a blank rune. Then ring it with eight focus items of one school. Many drops in this pack count:\n"
+      "&cFire&r: Dying Ember, Burning Ashes. &bIce&r: Pointed Icicle. &eLightning&r: Sparkgel.\n"
+      "&aNature&r: Lush Core, Mossy Claw. &5Ender&r: Chorus Fossil, Void Shard. &4Blood&r: Raptor Talon.\n"
+      "&6Evocation&r: Koboleton Bone. &3Eldritch&r: Sculk Toxin. &fHoly&r: Blessed Crab Meat.",
       "m.anvil", 8, -1.5, xp=70),
-    Q("m.orb", "item:irons_spellbooks:upgrade_orb", None, "Arcane ingots, cinder essence and mithril. Turn it into a &dschool orb&r in the Spellcraft guide.", "m.anvil", 8, 1.5, size=1.25, sub="The base of spell power", xp=120),
-    Q("m.core", "item:irons_spellbooks:energized_core", None, "8 lightning focus around a copper block. Needed for the &6Tesla Coil&r and the &cStorm Eye&r.", "m.essence", 0, -3, xp=60, sub="Eight sparks"),
-    Q("m.arcaneingot", "item:irons_spellbooks:arcane_ingot", None, "Forged from arcane salvage. A staple of armor and orbs.", "m.anvil", 10, 0),
-    Q("m.armor", "item:irons_spellbooks:wizard_chestplate", "Wizard armor", "Cloth robes that add max mana and spell power. Cheaper than school sets.", "m.book", 6, -3.5, opt=True),
-    Q("m.mana", "item:irons_spellbooks:mana_ring", None, "A starter accessory: more mana. Equip in a Curios slot.", ["m.armor", "m.arcaneingot"], 8, -3.5, opt=True),
-    Q("m.compass", "item:irons_spellbooks:wayward_compass", None, "Points to the nearest dungeon with a boss and its arcane salvage.", "m.rune", 10, -1.5, opt=True),
+    Q("m.orb", "item:irons_spellbooks:upgrade_orb", None, "Break the piles of armor in the Nether to wake an Ancient Knight: it drops &6Cinder Essence&r. Four of those, four arcane ingots and some mithril go into the Mechanical Crafter.\n"
+      "The &dSpellcraft&r guide turns this orb into one for your school.", "m.anvil", 8, 1.5, size=1.25, sub="The base of spell power", xp=120),
+    Q("m.core", "item:irons_spellbooks:energized_core", None, "Ring a copper block with eight lightning focus items. Sparkgel counts, so kill Sparkslimes in deep caves. The &6Tesla Coil&r and the &cStorm Eye&r both need this core.", "m.essence", 0, -3, xp=60, sub="Eight sparks"),
+    Q("m.arcaneingot", "item:irons_spellbooks:arcane_ingot", None, "Ring an ingot base with eight arcane essence. Keep a stack: armor, orbs and spell books all ask for it.", "m.anvil", 10, 0),
+    Q("m.armor", "item:irons_spellbooks:wizard_chestplate", "Wizard armor", "Weave eight pieces of Magic Cloth into a robe. It gives more mana and stronger spells, and later a rune turns it into the armor of your school.", "m.book", 6, -3.5, opt=True),
+    Q("m.mana", "item:irons_spellbooks:mana_ring", None, "Set a diamond in an arcane ingot, then wear the ring: press &eG&r and put it in a ring slot. More mana means more spells before you have to rest.", ["m.armor", "m.arcaneingot"], 8, -3.5, opt=True),
+    Q("m.compass", "item:irons_spellbooks:wayward_compass", None, "Fill a compass with mana and add a Soul Lantern. Hold it and follow the needle. It leads to a boss, so pack food first.", "m.rune", 10, -1.5, opt=True),
 ], xp=80, accent=(170, 110, 220), icons=["irons_spellbooks:arcane_anvil", "irons_spellbooks:upgrade_orb"])
 
 # ================================================================== V SKYWARD
@@ -272,59 +278,73 @@ art.strip("st_sky", "Getting airborne", [
     ("simulated:physics_assembler", "Assembler"), ("simulated:gyroscopic_mechanism", "Gyro mech"), ("aeronautics:propeller_bearing", "Propeller"),
     ("aeronautics:levitite", "Levitite"), ("aeronautics:white_envelope", "Envelope")])
 chapter("sky", "&3V · Skyward", "aeronautics:propeller_bearing", "main", "Create Aeronautics, Simulated, Offroad, Winds", [
-    Q("k.assembler", "item:simulated:physics_assembler", None, "Turns a built structure into a physics-driven vehicle. Place it, press, and the blocks around it become a ship.\n@img:st_sky",
+    Q("k.assembler", "item:simulated:physics_assembler", None, "Build a small platform with this block on it. Mark all of it with Super Glue, then hold right-click on the lever. The blocks come loose and move like a real vehicle.\n"
+      "Pull the lever of any assembler again to turn it back into blocks.\n"
+      "@img:st_sky",
       "b.brass", 0, 0, size=1.25, sub="Contraptions with real physics", xp=100),
-    Q("k.gyro", "item:simulated:gyroscopic_mechanism", None, "Sequenced assembly on an iron sheet; the last step deploys &dArcane Essence&r instead of brass.\n@card:simulated:sequenced_assembly/gyroscopic_mechanism",
+    Q("k.gyro", "item:simulated:gyroscopic_mechanism", None, "Start an assembly line with an iron sheet. The last step is a Deployer that adds &dArcane Essence&r, so bring some from the Arcane chapter.\n"
+      "@card:simulated:sequenced_assembly/gyroscopic_mechanism",
       ["k.assembler", "m.essence"], 2, 0, size=1.5, sh="gear", sub="Arcane-stabilised", xp=250),
-    Q("k.bearing", "item:aeronautics:propeller_bearing", None, "Spin a propeller for thrust.", "k.assembler", 2, -2),
-    Q("k.prop", "item:aeronautics:andesite_propeller", None, "The cheap blade set. Upgrade to brass for more lift.", "k.bearing", 4, -3),
-    Q("k.smart", "item:aeronautics:smart_propeller", None, "Self-orienting thrust.", "k.gyro", 4, -1, xp=100),
-    Q("k.gbearing", "item:aeronautics:gyroscopic_propeller_bearing", None, "Keeps your craft level.", "k.gyro", 4, 1, xp=100),
-    Q("k.levitite", "item:aeronautics:levitite", None, "Mix &eamber&r + 4 end stone powder + 2 zinc nuggets + water, heated. Amber comes from fossil ore or Archie.\n@card:aeronautics:mixing/levitite_blend\nThen &epress a bucket's worth of blend in a heated basin&r to cast a block you can carry. Blend poured out in the world hardens near heat too, but that Levitite cannot be picked up again.\n@card:convergence:compacting/levitite\n"
-      "---\nAlso part of the &5Void Eye&r.", ["k.gyro", "f.amber"], 6, 0, size=1.5, sh="hexagon", sub="Stone that floats", xp=250),
-    Q("k.envelope", "item:aeronautics:white_envelope", None, "Lift for airships. Dye them in any colour.", ["k.bearing", "k.levitite"], 6, -3),
-    Q("k.burner", "item:aeronautics:adjustable_burner", None, "Hot air for envelopes. Adjust the burn for altitude.", "k.envelope", 8, -3),
-    Q("k.wheel", "item:offroad:wheel_mount", None, "Springs + casing: Offroad's car chassis.", "k.assembler", 2, 2),
-    Q("k.tire", "item:offroad:large_tire", None, "Bigger tires climb rougher terrain.", "k.wheel", 4, 2.5, opt=True),
-    Q("k.rock", "item:offroad:rockcutting_wheel", None, "A mining wheel for drilling vehicles.", "k.tire", 6, 2.5, opt=True),
-    Q("k.sail", "item:aeronauticswinds:canvas_sail", None, "Sail ships and wind-driven craft.", "k.assembler", 0, 2, sub="Wind power"),
-    Q("k.steer", "item:simulated:steering_wheel", None, "A cab wheel: a joystick for vehicles you built.", "k.assembler", -2, 0),
-    Q("k.rope", "item:simulated:rope_winch", None, "Winch up cargo, anchor ships, lower yourself.", "k.steer", -2, -2, opt=True),
-    Q("k.goggles", "item:aeronautics:aviators_goggles", None, "Aviator style, for the captain.", "k.steer", -2, 2, opt=True),
-    Q("k.cannon", "item:aeronautics:mounted_potato_cannon", None, "A vehicle-mounted spud gun. Defend your airship.", "k.levitite", 8, 0, opt=True),
+    Q("k.bearing", "item:aeronautics:propeller_bearing", None, "Glue a few sails or planks around the block in front of it and give it rotation. The spinning blades push your vehicle. If it goes the wrong way, use a wrench on it.", "k.assembler", 2, -2),
+    Q("k.prop", "item:aeronautics:andesite_propeller", None, "A ready-made propeller: no sails to glue. Put it on your vehicle and turn it with a shaft.", "k.bearing", 4, -3),
+    Q("k.smart", "item:aeronautics:smart_propeller", None, "A propeller that turns itself to push the way you need. Use it when a fixed one keeps sending you sideways.", "k.gyro", 4, -1, xp=100),
+    Q("k.gbearing", "item:aeronautics:gyroscopic_propeller_bearing", None, "Put one on top with big blades and you have a helicopter. It keeps the blades level by itself, and more speed takes you higher.", "k.gyro", 4, 1, xp=100),
+    Q("k.levitite", "item:aeronautics:levitite", None, "Mix &eamber&r with four end stone powder, two zinc nuggets and water over heat. Amber comes from amber ore, or from Archie.\n"
+      "@card:aeronautics:mixing/levitite_blend\n"
+      "Then &epress a bucket of the blend in a heated Basin&r to cast a block you can carry. Do not pour it out in the world: it hardens near heat too, but that Levitite cannot be picked up again.\n"
+      "@card:convergence:compacting/levitite\n"
+      "---\n"
+      "Glue enough of it to a ship and the ship stays in the air by itself. It holds you up but does not lift you, so you still need a propeller or a balloon to climb.\n"
+      "&5The Void Eye&r needs some too.", ["k.gyro", "f.amber"], 6, 0, size=1.5, sh="hexagon", sub="Stone that floats", xp=250),
+    Q("k.envelope", "item:aeronautics:white_envelope", None, "Build a hollow balloon from these, open at the bottom and closed everywhere else. Right-click with dye to paint it. Bigger balloons lift more.", ["k.bearing", "k.levitite"], 6, -3),
+    Q("k.burner", "item:aeronautics:adjustable_burner", None, "Place it under the opening of your balloon and power it with redstone. It fills the balloon with hot air and you rise. Less redstone means less lift, so a dial lets you choose your height.", "k.envelope", 8, -3),
+    Q("k.wheel", "item:offroad:wheel_mount", None, "Put one at each corner of a car and right-click with a tire. Turn it with a shaft to drive. Redstone from the side steers the wheel.", "k.assembler", 2, 2),
+    Q("k.tire", "item:offroad:large_tire", None, "Right-click a Wheel Mount with it. Big tires roll over rocks that stop small ones.", "k.wheel", 4, 2.5, opt=True),
+    Q("k.rock", "item:offroad:rockcutting_wheel", None, "Place some in front of a digging machine with a chest on board. They cut every block around them, not only the one ahead, and they need no glue.", "k.tire", 6, 2.5, opt=True),
+    Q("k.sail", "item:aeronauticswinds:canvas_sail", None, "Deploy wool and string onto wool until it becomes a sail. Build a mast, hang a yard on it and use the sail on the yard. Now the wind moves your boat.", "k.assembler", 0, 2, sub="Wind power"),
+    Q("k.steer", "item:simulated:steering_wheel", None, "Set it in front of your seat and connect it to the wheels. Turn it by hand to steer. A comparator behind it can read the angle.", "k.assembler", -2, 0),
+    Q("k.rope", "item:simulated:rope_winch", None, "Winds a rope in and out. Lift cargo into your ship, tie the ship down, or let yourself into a cave.", "k.steer", -2, -2, opt=True),
+    Q("k.goggles", "item:aeronautics:aviators_goggles", None, "Engineer's Goggles with some leather. They look right at the helm.", "k.steer", -2, 2, opt=True),
+    Q("k.cannon", "item:aeronautics:mounted_potato_cannon", None, "Mount it on your ship, give it rotation to charge and redstone to fire. It eats the same ammo as the hand cannon, and hoppers can load it.", "k.levitite", 8, 0, opt=True),
 ], xp=100, accent=(90, 190, 220), icons=["aeronautics:propeller_bearing", "aeronautics:levitite"])
 
 # ================================================================== VI GAUNTLET
 # Easiest to hardest: each eye quest depends on the kill before it.
 BOSS = [
-    ("mech", "cataclysm:mech_eye", "cataclysm:the_harbinger", "The Harbinger", "&8Witherite&r: the Evocation orb, the Mechanical Fusion Anvil, the Monstrous Eye.", ["e.cap"], -1, -2),
-    ("abyss", "cataclysm:abyss_eye", "cataclysm:the_leviathan", "The Leviathan", "Abyssal Egg and Tidal Claws. Lacrima from ocean mobs powers the Holy orb.", ["boss.mech.kill", "b.crafter", "f.coral"], 3, -2),
-    ("flame", "cataclysm:flame_eye", "cataclysm:ignis", "Ignis", "&6Ignitium&r: the Fire orb and Ignitium gear.", ["boss.abyss.kill", "f.horn", "m.rune"], 7, -4),
-    ("cursed", "cataclysm:cursed_eye", "cataclysm:maledictus", "Maledictus", "&4Cursium&r: the Blood orb. Draugr in the Frosted Prison drop Black Steel (Ice orb).", ["boss.abyss.kill", "f.talon", "m.essence"], 7, 0),
-    ("storm", "cataclysm:storm_eye", "cataclysm:scylla", "Scylla", "&eEssence of the Storm&r: the Lightning orb.", ["boss.flame.kill", "boss.cursed.kill", "m.core", "f.coral"], 11, -2),
-    ("void", "cataclysm:void_eye", "cataclysm:ender_guardian", "Ender Guardian", "Gauntlet of Guard. Ender Golems in the Ruined Citadel drop the &5Void Core&r (Ender orb).", ["boss.storm.kill", "k.levitite", "f.chorus"], 13, 2.5),
-    ("desert", "cataclysm:desert_eye", "cataclysm:ancient_remnant", "Ancient Remnant", "Ancient Metal and the &eSandstorm in a Bottle&r (Cooldown orb).", ["boss.void.kill", "b.crafter", "f.amber"], 9, 2.5),
-    ("monstrous", "cataclysm:monstrous_eye", "cataclysm:netherite_monstrosity", "Netherite Monstrosity", "Monstrous Horn and the Infernal Forge. The hardest of them all.", ["boss.desert.kill", "f.horn"], 5, 2.5),
+    ("mech", "cataclysm:mech_eye", "cataclysm:the_harbinger", "The Harbinger", "A machine made from a Wither. Keep moving and do not stand in the open. It drops &8Witherite&r: you need that for the Evocation orb, the Mechanical Fusion Anvil and the Monstrous Eye.", ["e.cap"], -1, -2),
+    ("abyss", "cataclysm:abyss_eye", "cataclysm:the_leviathan", "The Leviathan", "You fight it under water, so bring water breathing and plenty of it. It drops the Abyssal Egg and Tidal Claws. Look for Lacrima from the sea creatures too: it makes the Holy orb.", ["boss.mech.kill", "b.crafter", "f.coral"], 3, -2),
+    ("flame", "cataclysm:flame_eye", "cataclysm:ignis", "Ignis", "Everything here burns. Drink Fire Resistance and carry more. It drops &6Ignitium&r for the Fire orb, armor and tools.", ["boss.abyss.kill", "f.horn", "m.rune"], 7, -4),
+    ("cursed", "cataclysm:cursed_eye", "cataclysm:maledictus", "Maledictus", "Clear the Draugr in the Frosted Prison first and keep their Black Steel for the Ice orb. Maledictus drops &4Cursium&r for the Blood orb.", ["boss.abyss.kill", "f.talon", "m.essence"], 7, 0),
+    ("storm", "cataclysm:storm_eye", "cataclysm:scylla", "Scylla", "The queen of the storm. She drops the &eEssence of the Storm&r for the Lightning orb. After her, the bosses of Iron's Spells are ready for you as well.", ["boss.flame.kill", "boss.cursed.kill", "m.core", "f.coral"], 11, -2),
+    ("void", "cataclysm:void_eye", "cataclysm:ender_guardian", "Ender Guardian", "It waits in the Ruined Citadel in the End. Beat the Ender Golems on your way for a &5Void Core&r, which makes the Ender orb. The Guardian drops the Gauntlet of Guard.", ["boss.storm.kill", "k.levitite", "f.chorus"], 13, 2.5),
+    ("desert", "cataclysm:desert_eye", "cataclysm:ancient_remnant", "Ancient Remnant", "It sleeps below the desert. It drops Ancient Metal for the Protection orb and the &eSandstorm in a Bottle&r for the Cooldown orb.", ["boss.void.kill", "b.crafter", "f.amber"], 9, 2.5),
+    ("monstrous", "cataclysm:monstrous_eye", "cataclysm:netherite_monstrosity", "Netherite Monstrosity", "The last and the hardest. Bring everything you have earned so far. It drops the Monstrous Horn and the Infernal Forge.", ["boss.desert.kill", "f.horn"], 5, 2.5),
 ]
 art.strip("st_eyes", "Eight eyes", [(b[1], b[3].replace("The ", "")) for b in BOSS[:7]])
-qs = [Q("g.intro", "check", "The Gauntlet", "@img:st_eyes\nEach &cCataclysm&r eye points to its boss structure and is built in a &6Mechanical Crafter&r from fossil, arcane and electric parts.\n"
-        "The bosses come from easiest to hardest: each eye quest opens after the boss before it. JEI shows every pattern. Bring food, a spare bed, and a backpack.",
+qs = [Q("g.intro", "check", "The Gauntlet", "Eight bosses wait for you. Build an &cEye&r in the &6Mechanical Crafter&r, throw it and follow it to the boss.\n@img:st_eyes\n"
+        "Start with The Harbinger. They get harder as you go, and each boss you beat opens the next. Pack food, a spare bed and your best armor.",
         "b.crafter", -3, 0, size=1.5, sh="octagon", icon="cataclysm:flame_eye", sub="Eight eyes, eight bosses", xp=60)]
 # the kill sits beside its eye, on the side the chain runs: right on the top rows, left on the bottom row
 for i, (key, eye, ent, name, trophy, extra, x, y) in enumerate(BOSS):
-    qs.append(Q(f"boss.{key}.eye", f"item:{eye}", f"{name}: the Eye", "Craft in a Mechanical Crafter, then throw it to find the structure.\n" + f"@card:{eye}",
+    qs.append(Q(f"boss.{key}.eye", f"item:{eye}", f"{name}: the Eye", f"Build it in the Mechanical Crafter. Go outside, throw it and walk where it flies. Throw it again now and then until it leads you to {name.replace('The ', 'the ')}.\n@card:{eye}",
                 (["g.intro"] if i == 0 else []) + extra, x, y, xp=150))
     qs.append(Q(f"boss.{key}.kill", f"kill:{ent}", f"Defeat {name}", trophy, f"boss.{key}.eye", x + (2 if y < 1 else -2), y, size=1.25, xp=500))
-qs.append(Q("boss.deadking", "kill:irons_spellbooks:dead_king", "Defeat the Dead King", "Guardian of the Catacombs, with 1000 health. Come after Scylla. Drops the Blood Staff and Necronomicon.",
+qs.append(Q("boss.deadking", "kill:irons_spellbooks:dead_king", "Defeat the Dead King", "He sits deep in the Catacombs and has 1000 health. Clear the undead around him first, so that you fight him alone. He drops the Blood Staff and the Necronomicon.",
             ["m.book", "boss.storm.kill"], 15, -4, size=1.25, sub="Iron's Spells", xp=450))
-qs.append(Q("boss.firelord", "kill:irons_spellbooks:fire_boss", "Defeat the Tyros Fire Lord", "A spell-casting fire boss with 1000 health. Come after Ignis and Scylla; Ignitium armor helps. Drops the &6Divine Soulshard&r needed for Convergence.",
+qs.append(Q("boss.firelord", "kill:irons_spellbooks:fire_boss", "Defeat the Tyros Fire Lord", "He throws fire and has 1000 health. Wear Ignitium armor, or drink Fire Resistance. He drops the &6Divine Soulshard&r, and you cannot finish the last chapter without it.",
             ["m.anvil", "boss.storm.kill"], 15, 0, size=1.25, sub="Iron's Spells", xp=450))
-qs.append(Q("boss.necro", "kill:irons_spellbooks:necromancer", "Necromancer", "Roams near the Dead King's lands. Drops arcane salvage.", "boss.deadking", 17, -4, opt=True))
-qs.append(Q("boss.cryo", "kill:irons_spellbooks:cryomancer", "Cryomancer", "A frost mage in snowy fortresses; good for Ice focus.", "boss.firelord", 17, 0, opt=True))
+qs.append(Q("boss.necro", "kill:irons_spellbooks:necromancer", "Necromancer", "A mage who calls the dead to help. Go for the mage, not the helpers. Drops arcane salvage.", "boss.deadking", 17, -4, opt=True))
+qs.append(Q("boss.cryo", "kill:irons_spellbooks:cryomancer", "Cryomancer", "A mage of ice. Keep moving, because its spells slow you down. Good for an Ice focus.", "boss.firelord", 17, 0, opt=True))
 chapter("gauntlet", "&cVI · The Boss Gauntlet", "cataclysm:flame_eye", "main", "L_Ender's Cataclysm + Iron's bosses", qs, xp=150,
         accent=(220, 80, 60), icons=["cataclysm:flame_eye", "cataclysm:void_eye"])
 
 # ================================================================== VII CONVERGENCE
+WIN = {
+    "ancient_metal_ingot": "Beat the Ancient Remnant or the Koboletons in the desert.", "ignitium_ingot": "Beat Ignis.", "witherite_ingot": "Beat The Harbinger.",
+    "cursium_ingot": "Beat Maledictus.", "black_steel_ingot": "Fight the Draugr in the Frosted Prison, or open the chests there.", "essence_of_the_storm": "Beat Scylla.",
+    "abyssal_egg": "Beat The Leviathan.", "gauntlet_of_guard": "Beat the Ender Guardian.", "monstrous_horn": "Beat the Netherite Monstrosity.",
+    "void_core": "Beat an Ender Golem in the Ruined Citadel.", "divine_soulshard": "Beat the Tyros Fire Lord.",
+}
 TROPHIES = ["cataclysm:ancient_metal_ingot", "cataclysm:ignitium_ingot", "cataclysm:witherite_ingot", "cataclysm:cursium_ingot",
             "cataclysm:black_steel_ingot", "cataclysm:essence_of_the_storm", "cataclysm:abyssal_egg", "cataclysm:gauntlet_of_guard",
             "cataclysm:monstrous_horn", "cataclysm:void_core", "irons_spellbooks:divine_soulshard"]
@@ -334,17 +354,18 @@ SLAYER = {"ancient_metal_ingot": "boss.desert.kill", "ignitium_ingot": "boss.fla
           "gauntlet_of_guard": "boss.void.kill", "monstrous_horn": "boss.monstrous.kill", "divine_soulshard": "boss.firelord"}
 art.strip("st_cake", "Capstone ingredients", [("cataclysm:void_core", "Trophies"), ("ec_ad:raptor_talon", "Fossils"), ("irons_spellbooks:upgrade_orb", "Orb"),
           ("irons_spellbooks:energized_core", "Core"), ("createaddition:electrum_ingot", "Electrum"), ("aeronautics:levitite", "Levitite"), ("create:creative_blaze_cake", "Cake")])
-qs = [Q("c.trophy." + t.split(":")[1], f"item:{t}", None, "One of the Creative Blaze Cake's trophies.", SLAYER.get(t.split(":")[1], "g.intro"), -3.6 + (i % 6) * 1.5, -3.5 + (i // 6) * 1.5, size=0.75, xp=60,
+qs = [Q("c.trophy." + t.split(":")[1], f"item:{t}", None, WIN[t.split(":")[1]] + " The Creative Blaze Cake needs one.", SLAYER.get(t.split(":")[1], "g.intro"), -3.6 + (i % 6) * 1.5, -3.5 + (i // 6) * 1.5, size=0.75, xp=60,
         sh="hexagon", hide=True) for i, t in enumerate(TROPHIES)]
 qs += [
-    Q("c.cake", "item:create:creative_blaze_cake", None, "The pack's capstone, built in a 5x5 Mechanical Crafter grid from every boss trophy, five fossil drops, an upgrade orb, an energized core, electrum, levitite, "
-      "a gyroscopic mechanism, precision mechanisms, a wolfram block and a blaze cake.\n@img:st_cake\n---\n@card:convergence:mechanical_crafting/creative_blaze_cake\nEach Creative item below consumes one cake.",
+    Q("c.cake", "item:create:creative_blaze_cake", None, "The last big build. Set up 25 Mechanical Crafters, five by five, and bring one trophy from every boss.\nYou also need five fossil drops, an upgrade orb, an energized core, electrum, levitite, a gyroscopic mechanism, precision mechanisms, a wolfram block and a blaze cake. Tick them off below.\n@img:st_cake\n---\n@card:convergence:mechanical_crafting/creative_blaze_cake\nEach Creative item below consumes one cake.",
       ["c.trophy." + t.split(":")[1] for t in TROPHIES] + ["e.electrum", "k.levitite", "m.orb"], 0, 0.5, size=2.5, sub="Convergence", xp=3000, hide=True),
-    Q("c.motor", "item:create:creative_motor", None, "Infinite rotation.\n@recipe:create:creative_motor", "c.cake", 3.5, -1.5, size=1.25, xp=600),
-    Q("c.energy", "item:createaddition:creative_energy", None, "Infinite FE.", "c.cake", 3.5, 1.5, size=1.25, xp=600),
-    Q("c.tank", "item:create:creative_fluid_tank", None, "Infinite fluid of your choice.", "c.cake", -3.5, 2.5, size=1.25, xp=600),
-    Q("c.crate", "item:create:creative_crate", None, "Infinite items for schematicannons.", "c.cake", -3.5, 4.5, size=1.25, xp=600),
-    Q("c.done", "check", "Convergence", "You have unified machine, magic and monster. The world is yours to build in; keep exploring the guides for everything you skipped.",
+    Q("c.motor", "item:create:creative_motor", None, "Place it and set the speed. It turns forever and asks for nothing.\n"
+      "@recipe:create:creative_motor", "c.cake", 3.5, -1.5, size=1.25, xp=600),
+    Q("c.energy", "item:createaddition:creative_energy", None, "Endless power for everything electric. Put it next to a connector and forget about fuel.", "c.cake", 3.5, 1.5, size=1.25, xp=600),
+    Q("c.tank", "item:create:creative_fluid_tank", None, "Click it with a full bucket. It gives that fluid forever.", "c.cake", -3.5, 2.5, size=1.25, xp=600),
+    Q("c.crate", "item:create:creative_crate", None, "Put an item in its slot and it never runs out. Set it beside a Schematicannon and print your biggest plans.", "c.cake", -3.5, 4.5, size=1.25, xp=600),
+    Q("c.done", "check", "Convergence", "You did it. Machine, magic and monster now work as one, and nothing in this world can stop you.\n"
+      "Build something big. The guides still have plenty of pages you skipped.",
       ["c.motor", "c.energy", "c.tank", "c.crate"], 3.5, 3.5, size=1.5, sh="gear", icon="create:creative_blaze_cake", xp=1000, sub="Pack complete"),
 ]
 chapter("convergence", "&6VII · Convergence", "create:creative_blaze_cake", "main", "The capstone", qs, xp=300,

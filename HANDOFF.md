@@ -415,4 +415,16 @@ Findings and open decisions of the audit: `AUDIT.md`.
 - **Items in quests answer to EMI:** mod `questitems`, see its README. It is client only.
 - The running game rewrites `config/ftbquests`, and `quest_flow.py`, `dupe_check.py` and `gen_quests.py` redraw the quest PNGs. Generate only while the game is closed.
 
-**Could come next:** the later chapters still describe more than they instruct (Arcane, Skyward, the magic and world guides). `quest_flow.py` prints 647 DEAD END lines for `convergence:qol/*`, probably blocks it does not count as found.
+- **Later chapters rewritten too** (about 550 texts): Arcane to Convergence, magic, survival, kitchen, world, Nether, End, Upfall and storage. Facts come from the live recipes, loot tables and the mods' own guides, tooltips and Ponder texts. Check there before you write how something works: several old texts were wrong (Ars glyphs are made at the Scribe's Table; Thaumaturge starts with Salis Mundus on a bookshelf, then the Arcane Workbench, then the Thaumometer).
+- `tools/quest_retext.py`: `retext({key: text}, "qc_x.py")` replaces quest texts in the source.
+- Key names in the texts (V, C, X, B, G, I, R, Alt + K, Alt + J) are the ones in this pack's `options.txt`.
+
+**Left as they were:** Immersive, Occultism, Protection Pixel, Guns, Cast and Forge, Legendary Monsters, Kaleidoscope and Gear Extras already explain their steps. `quest_flow.py` prints 647 DEAD END lines for `convergence:qol/*`, probably blocks it does not count as found.
+
+### What to do next (2026-12-23)
+1. **Test the quest book.** The in-game quest book test had not finished on these texts when they were pushed. The last full pass (44 of 44) was on commit 1fa15f0, before the rewrite. From `convergence-src`: `python3 nexustest/run.py quests quests --all --without voxy --without voxelsprout --heap 7 --timeout 330`. It needs about 10 GB of free memory, so do not run it beside other test games.
+2. **Look at the pages.** Nobody has looked at the rewritten texts in game yet. Check that long ones fit, and the Thaumaturge chapter, where the Arcane Workbench now comes before the Thaumometer.
+3. **Check the mob tips.** Some fighting tips (The Undead Revamped, bosses) are general advice, not checked against how the mob behaves.
+4. **Replay in game:** the closed exploits in `AUDIT.md`, and pressing the first Iron Pickaxe Head.
+5. **Ask the user** about the open decisions in `AUDIT.md`: budding amethyst, pickpocketing, Block XP on contraption blocks, the villager's Tesla Coil.
+6. **Not checked at all:** a dedicated server start, and villager trade prices.

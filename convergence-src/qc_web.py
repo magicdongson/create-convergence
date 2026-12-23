@@ -173,7 +173,7 @@ _q.append(Q("web.quiet", "check", "Mods without a tech tree", [
     "These change the world or the interface, so they have nothing to progress through or craft with.", "",
     "&6World&r: Tectonic, Terrain Slabs, YUNG's structures, Streams Reflowing, Traveler's Titles, TreeChop",
     "&6Combat and levels&r: Tyz's Skills, Combat Roll, Block XP",
-    "&6Handy&r: JEI, Jade, Mouse Tweaks, Klee Slabs, Sorted, Better Days, Advanced Loot Info, Cosmetic Armor (see Gear Extras)",
+    "&6Handy&r: EMI, Jade, Mouse Tweaks, Klee Slabs, Sorted, Better Days, Advanced Loot Info, Cosmetic Armor (see Gear Extras)",
     "&6Looks&r: Iris, Subtle Effects, Rustling Leaves, Item Physic, Diorama"],
     (), 0.95, _y, sh="gear", size=1.25, xp=0, icon="minecraft:map", opt=True))
 _im.append((wheel(), WIDTH + 1.5, -1, 27))

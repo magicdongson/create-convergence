@@ -66,29 +66,29 @@ chapter("castforge", "&6Cast and Forge", W + "iron_pickaxe_head", "tech", "Creat
 art.strip("st_oreg", "Oreganized", [(OG + "lead_bolt", "Lead"), (OG + "silver_mirror", "Silver"), (OG + "electrum_chestplate", "Electrum"),
           (OG + "glance", "Glance"), (OG + "dark_grimstone_bricks", "Grimstone")], (170, 175, 200))
 chapter("metals", "&7Lead, Silver and Alloys", OG + "silver_mirror", "world", "Oreganized and Alloyed", [
-    Q("og.intro", "check", "Two New Metals", "&6Oreganized&r imagines lead and silver as if Mojang had added them: each metal has its own uses, not just a tool set.\n@img:st_oreg\n"
-      "It ships with &6Ponder&r scenes. Hold &eW&r over one of its items to see how it works.", (), 0, 0, size=1.5, sh="gear", icon=OG + "silver_mirror", xp=30),
+    Q("og.intro", "check", "Two New Metals", "Lead and silver each have their own uses, not only tools. Hold &eW&r over one of the items here and a small scene shows you how it works.\n"
+      "@img:st_oreg", (), 0, 0, size=1.5, sh="gear", icon=OG + "silver_mirror", xp=30),
     Q("og.dust", "check", "Lead Dust", "Mining lead ore lets out a cloud of toxic dust, unless the ore touches water. Raw lead or lead ore in front of a fan blows a cloud too.\n"
       "The dust gives &cBrain Damage&r, which paralyses you at random moments. Glance, a stone found in surface boulders, holds lead ore; lead dripping onto glance slowly turns it into spotted glance.",
       "og.intro", 2, -2, icon=OG + "lead_ore", xp=30),
-    Q("og.bolt", f"item:{OG}lead_bolt", None, "Crossbow ammo made from lead. A bolt can knock the Ominous Banner off a pillager.", "og.dust", 4, -2),
-    Q("og.bomb", f"item:{OG}shrapnel_bomb", None, "Gunpowder packed with lead nuggets. Its Ponder scene shows what it does.", "og.bolt", 6, -2, opt=True),
+    Q("og.bolt", f"item:{OG}lead_bolt", None, "Two lead ingots. Load it in a crossbow. It can knock the Ominous Banner off a pillager.", "og.dust", 4, -2),
+    Q("og.bomb", f"item:{OG}shrapnel_bomb", None, "Five gunpowder and four lead nuggets. Light it and get behind something: the lead flies everywhere.", "og.bolt", 6, -2, opt=True),
     Q("og.molten", f"item:{OG}molten_lead_bucket", "Molten Lead", "Put a lead block in a cauldron over a campfire, then take the molten lead out with a bucket. It is a fluid with unusual physics. "
       "Lead blocks also heat up when they touch something hot.", "og.dust", 4, -4, xp=40),
-    Q("og.thermo", f"item:{OG}thermometer", None, "Shows how hot things are. Shake it to recalibrate. Cool it too fast in water and it breaks.", "og.molten", 6, -4, opt=True),
+    Q("og.thermo", f"item:{OG}thermometer", None, "Point it at something to see how hot it is. Shake it to reset it. Do not cool it quickly in water, or it breaks.", "og.molten", 6, -4, opt=True),
     Q("og.glass", f"item:{OG}white_crystal_glass", "Crystal Glass", "Lead (or quartz) around stained glass gives Crystal Glass in many colours. A Scribe changes its pattern.", "og.bolt", 4, 0, opt=True),
-    Q("og.mirror", f"item:{OG}silver_mirror", None, "Silver and gold. It glows when undead come near.", "og.intro", 2, 2, xp=40),
-    Q("og.scribe", f"item:{OG}scribe", None, "A silver tool for glass and crystal blocks: it mines them fast, changes the pattern of Crystal Glass and cuts grooves in ice.", "og.mirror", 4, 2),
+    Q("og.mirror", f"item:{OG}silver_mirror", None, "Keep it in your hand at night. It glows when the undead come near.", "og.intro", 2, 2, xp=40),
+    Q("og.scribe", f"item:{OG}scribe", None, "Use it on Crystal Glass to change the pattern, or on ice to cut lines in it. It mines glass and crystal quickly too.", "og.mirror", 4, 2),
     Q("og.gargoyle", f"item:{OG}gargoyle", None, "Feed it a silver ingot and it scares away nearby undead. A comparator reads a signal when undead are near, stronger the closer they are. "
       "Dispensers and Mechanical Arms can feed it, and a water source lets it spew even without rain.", "og.mirror", 2, 4, xp=60),
     Q("og.grim", "check", "Grimstone", "Use silver on dripstone to turn it into grimstone spyres: a dark and a pale block set for gothic builds.", "og.mirror", 0, 4,
       icon=OG + "dark_grimstone_bricks", opt=True),
     Q("og.electrum", f"item:{OG}electrum_chestplate", "Electrum Gear", "Electrum upgrades &bdiamond&r tools and armor at a Smithing Table, as an alternative to netherite. "
       "The armor makes you faster, and the tools hit harder the faster you move.\n"
-      "The &6Electrum Upgrade Template&r is in Woodland Mansion chests (70%), and diamonds copy it. JEI shows how this pack makes Electrum Ingots.",
+      "The &6Electrum Upgrade Template&r is in Woodland Mansion chests (70%), and diamonds copy it. EMI shows how this pack makes Electrum Ingots.",
       ["og.mirror", "og.template"], 4, 4, size=1.5, sh="gear", xp=200),
-    Q("og.template", f"item:{OG}electrum_upgrade_smithing_template", None, "Found in Woodland Mansion chests.", (), 6, 6, xp=80),
-    Q("og.speed", f"item:{OG}speedometer", None, "A compass with electrum in it: it shows how fast you are going.", "og.electrum", 6, 4, opt=True),
+    Q("og.template", f"item:{OG}electrum_upgrade_smithing_template", None, "Look in the chests of a Woodland Mansion. Copy it with seven diamonds, so one is enough for all your gear.", (), 6, 6, xp=80),
+    Q("og.speed", f"item:{OG}speedometer", None, "A compass and an electrum ingot. Hold it on a train to see how fast you go.", "og.electrum", 6, 4, opt=True),
 
     Q("al.forge", f"item:{AL}forge", "Alloy Forge", "&6Alloyed&r adds Bronze and Steel, made in this new workstation. Bronze is for decoration and instruments; steel for strong structures and tools.\n"
       "@card:alloyed:crafting/forge", "og.intro", -2.5, 0, size=1.25, sh="hexagon", xp=60),
@@ -97,7 +97,7 @@ chapter("metals", "&7Lead, Silver and Alloys", OG + "silver_mirror", "world", "O
     Q("al.bell", f"item:{AL}bronze_bell", None, "Rings a note when hit or powered by redstone. Tune it with a Wrench, and let a Deployer ring it for you.", "al.bronze", -6.5, -2, opt=True),
     Q("al.casing", f"item:{AL}bronze_casing", None, "Bronze on a stripped log, like Create's own casings. Shafts and cogwheels can be encased in bronze or steel.", "al.bronze", -4.5, -4, opt=True),
     Q("al.steel", "check", "Steel Building Kit", "Steel makes tools, armor, a knife, a fishing rod, horse armor, and blocks like catwalks, bars, mesh fences, scaffolding, ladders and doors. "
-      "A redstone torch on a steel door makes a Locked Steel Door. JEI shows which steel recipes this pack allows.", "al.forge", -4.5, 2, icon=AL + "steel_bars", opt=True, xp=30),
+      "A redstone torch on a steel door makes a Locked Steel Door. EMI shows which steel recipes this pack allows.", "al.forge", -4.5, 2, icon=AL + "steel_bars", opt=True, xp=30),
 ], xp=30, accent=(170, 175, 200), icons=[OG + "silver_mirror", AL + "bronze_bell"])
 
 # ================================================================== LEGENDARY MONSTERS
@@ -106,7 +106,7 @@ art.strip("st_legends", "Lairs in three worlds", [(LM + "eye_of_frost", "Overwor
 chapter("legends", "&cLegendary Monsters", LM + "eye_of_moss", "world", "Bosses in lairs, and the gear they drop", [
     Q("lm.intro", "check", "New Challenging Mobs", "&6Legendary Monsters&r puts bosses and tough mobs in lairs all over the Overworld, the Nether and the End. "
       "Each drops a material that crafts into its own weapon, shield or armor piece.\n@img:st_legends\n"
-      "---\nEvery lair has an &6Eye&r that flies toward it, like an Eye of Ender. JEI shows each recipe. Read a boss's notes below before you knock on its door.",
+      "---\nEvery lair has an &6Eye&r that flies toward it, like an Eye of Ender. EMI shows each recipe. Read a boss's notes below before you knock on its door.",
       (), 0, 0, size=1.5, sh="gear", icon=LM + "eye_of_moss", xp=40),
     Q("lm.eyes", f"item:{LM}eye_of_frost", "The Eyes", "&bFrost&r: Frostbitten Temple. &aMoss&r: Mossy Temple. &fAir&r: Cloudy Temple. &eSandstorm&r: Ruined Pyramid. "
       "&7Many Ribs&r: Ancient Stronghold. &7Ghost&r: the crypts of the Collapsed Kingdom.\n&cBones&r: Skeletosaurus Nest. &cSoul&r: Soul Fortress Remains. &cMagma&r: Lava Eater's Nest.\n"
@@ -172,7 +172,7 @@ chapter("kaleido", "&eKaleidoscope Kitchen", KC + "pot", "world", "The one kitch
     Q("kc.stove", f"item:{KC}stove", None, "Cobblestone around a campfire. Light it with flint and steel. Every cooking block here needs heat under it; a campfire works too.", "kc.intro", 2, -2),
     Q("kc.knife", f"item:{KC}iron_kitchen_knife", None, "Kill pigs, piglins or hoglins with it to get &6Oil&r. It also cuts meat on the Chopping Board. Gold, diamond and netherite knives exist.", "kc.intro", 2, 2),
     Q("kc.board", f"item:{KC}chopping_board", None, "Use a kitchen knife on food on the board: pork belly, lamb chops, small cuts of meat, offal, and noodles from dough. "
-      "Farmer's Delight's knife recipes (pie slices, flowers into dye, kelp rolls...) run here too.", "kc.knife", 4, 4),
+      "Farmer's Delight's knife recipes (pie slices, flowers into dye, kelp rolls and more) run here too.", "kc.knife", 4, 4),
     Q("kc.oil", f"item:{KC}oil", None, "From pigs killed with a kitchen knife, or from seeds on the Millstone. Keep it in an &6Oil Can&r or a &6Grease Crock&r.", "kc.knife", 4, 2),
     Q("kc.wok", f"item:{KC}pot", "The Wok", "Put it on a stove. Add oil (use an Oil Can on it, or scoop oil from a Grease Crock with the Kitchen Shovel), add the ingredients, "
       "stir with the &6Kitchen Shovel&r, and serve with a bowl when it is done. Taking a wrong ingredient back out burns your hand.",
@@ -246,7 +246,7 @@ chapter("gearx", "&bGear Extras", "minecraft:sentry_armor_trim_smithing_template
       "Its settings key (&eV&r) is also Iron's spell-cast key: rebind one in Controls.", "gx.cosmetic", 4, 2, icon="minecraft:iron_sword", xp=10, opt=True),
     Q("gx.ali", "check", "Recipes, Loot and Groups (EMI)", "The item list is &6EMI&r. Press &aR&r on an item for its recipes, &aU&r for its uses. "
       "&6EMI Loot&r adds tabs for the blocks, mobs and chests that drop it; &6EMI Ores&r shows where ores generate.{@pagebreak}"
-      "&6EMIxx&r folds similar items into groups (walls, planks, potions...): click a group to open or close it, and use the tabs at the top "
+      "&6EMIxx&r folds similar items into groups (walls, planks, potions and more): click a group to open or close it, and use the tabs at the top "
       "of the list for creative-style categories. EMI can also plan the whole crafting tree for an item and list the base materials it needs.", "gx.trim", -2, 2, icon="minecraft:chest", xp=10),
     Q("gx.mono", "check", "Ancient Monoliths", "&6Ancient Remnants&r hides rare monuments of a forgotten people, each design tied to a biome. Defeat the creatures guarding the "
       "&dElderheart&r at the centre to receive its blessing: Hunter Instincts, Warrior Wrath, Sentinel Aegis, Desperate Vitality, Architect Reach or Bountiful Harvest.\n"
