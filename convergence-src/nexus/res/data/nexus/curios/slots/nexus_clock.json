@@ -1,0 +1,9 @@
+{
+  "order": 902,
+  "size": 1,
+  "icon": "nexus:slot/tool_clock",
+  "render_toggle": false,
+  "validators": [
+    "curios:tag"
+  ]
+}

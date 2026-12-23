@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "legendarysurvivaloverhaul:thermometer",
+      "required": false
+    },
+    {
+      "id": "aeronauticswinds:thermometer",
+      "required": false
+    },
+    {
+      "id": "oreganized:thermometer",
+      "required": false
+    }
+  ]
+}

@@ -61,6 +61,7 @@ public final class NexusClient {
             }
         }));
         NeoForge.EVENT_BUS.register(NexusClient.class);
+        dev.convergence.nexus.client.tools.ToolHud.init();
     }
 
     public static boolean serverHasNexus() {

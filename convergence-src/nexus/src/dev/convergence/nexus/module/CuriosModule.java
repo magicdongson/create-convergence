@@ -43,12 +43,19 @@ public final class CuriosModule implements SlotModule {
     public void addSlots(NexusMenu menu, Player p, CompoundTag desc) {
         ICuriosItemHandler inv = CuriosApi.getCuriosInventory(p).orElse(null);
         List<Slot> worn = new ArrayList<>(), cosmetic = new ArrayList<>();
+        java.util.TreeMap<Integer, Slot> tools = new java.util.TreeMap<>();
         for (Tag t : desc.getList("types", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) t;
             ICurioStacksHandler h = inv == null ? null : inv.getCurios().get(c.getString("id"));
+            int tool = dev.convergence.nexus.Tools.order(c.getString("id")) * 100;
+            if (tool >= 0) {
+                for (int i = 0; i < Math.min(c.getInt("n"), 100); i++) tools.put(tool + i, slot(menu, p, h, c.getString("id"), i, false));
+                continue;
+            }
             for (int i = 0; i < c.getInt("n"); i++) worn.add(slot(menu, p, h, c.getString("id"), i, false));
             for (int i = 0; i < c.getInt("c"); i++) cosmetic.add(slot(menu, p, h, c.getString("id"), i, true));
         }
+        menu.addGroup(NexusMenu.G_TOOLS, List.copyOf(tools.values()));
         menu.addGroup(NexusMenu.G_CURIOS, worn);
         menu.addGroup(NexusMenu.G_CURIOS_COSMETIC, cosmetic);
     }

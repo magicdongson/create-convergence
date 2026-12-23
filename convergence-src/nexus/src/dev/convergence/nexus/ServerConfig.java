@@ -9,7 +9,7 @@ public final class ServerConfig {
 
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.EnumValue<CraftingGrid> CRAFTING;
-    public static final ModConfigSpec.BooleanValue TRASH, ROTATE, LOCKING;
+    public static final ModConfigSpec.BooleanValue TRASH, ROTATE, LOCKING, TOOLS_F3, TOOLS_MINIMAP;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> DISABLED_MODULES;
 
     static {
@@ -20,6 +20,10 @@ public final class ServerConfig {
         TRASH = b.comment("Show the trash slot. It keeps the last stack until another one replaces it or the screen closes.").define("trashSlot", true);
         ROTATE = b.comment("Allow rotating the inventory rows with one button.").define("rotateRows", true);
         LOCKING = b.comment("Allow players to lock inventory slots.").define("slotLocking", true);
+        TOOLS_F3 = b.comment("The F3 screen shows position, biome, day and so on only with the matching tool equipped or carried. Creative and spectator mode are exempt.")
+                .define("debugScreenNeedsTools", true);
+        TOOLS_MINIMAP = b.comment("Diorama's minimap needs a map, and its lines need their tools (compass, clock). Creative and spectator mode are exempt.")
+                .define("minimapNeedsTools", true);
         DISABLED_MODULES = b.comment("Integrations to turn off for everyone: curios, cosmetic_armor, backpacked, body_healing.")
                 .defineListAllowEmpty("disabledSlotIntegrations", List.of(), () -> "", o -> o instanceof String);
         SPEC = b.build();

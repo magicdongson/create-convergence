@@ -403,6 +403,18 @@ A dedicated NeoForge server loads the pack with no window (about 100 s): install
 - Normal: 66 `Parsing error loading recipe` lines, all for mods that aren't installed.
 - It can't check menus, textures, shaders, sounds or keys.
 
+### Nexus: Tools tab, F3 and minimap (2026-12-23, later)
+- New Tools tab with slots for compass, map, clock, calendar, thermometer, speedometer and wind compass. They drive the readings on that tab, the lines
+  under Diorama's minimap, the F3 screen and Immersive Overlays. In Survival the minimap now needs a map, and F3 position/biome/day need compass/map/clock.
+  Switches: `debugScreenNeedsTools` and `minimapNeedsTools` in `nexus-server.toml`. Details: `INTEGRATIONS.md`.
+- Body panel redrawn (player skin, injury list), temperature is a cold-to-hot gauge (exact numbers need a thermometer), Thaumaturge panel fixed (warp overlap, 0 / 0).
+- Tested in-game with a 48-mod set (Diorama, Immersive Overlays, Serene Seasons, Living Wind): tools 32/32, without Curios 8/8. On the build just before two
+  small display changes: inventory 67/67, body and skills 28/28. The pages/screens part (`b`) was still running at the push: 28 passed, none failed.
+- **Not tested yet:** this build with the full pack (so also Diorama Framed next to the new minimap lines), and tool slots on a dedicated server or LAN.
+  Next: from `convergence-src`, `python3 nexustest/run.py alle main --part e --all --without voxy --without voxelsprout --heap 7`, then the dedicated test
+  (`nexustest/server.py`, client `run.py NAME dedicated`; its tool checks are written but have never run). The test server folder needs the new `nexus.jar` first:
+  it was removed there for the "without Nexus" test. Tool drops on death are left to Curios and were not checked.
+
 ## 2026-12-23: full audit, quest update, no more mini picks
 Findings and open decisions of the audit: `AUDIT.md`.
 

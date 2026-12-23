@@ -129,6 +129,13 @@ final class Lan {
         console("give Guest minecraft:gold_ingot 3");
         check("items the server gives appear", find(Items.GOLD_INGOT) >= 0);
         shot("90_dedicated");
+        check("the server's tool slots arrive", client(() -> menu().group(NexusMenu.G_TOOLS) != null && menu().group(NexusMenu.G_TOOLS).size() == 7));
+        console("give Guest minecraft:compass", "give Guest legendarysurvivaloverhaul:thermometer", "give Guest minecraft:map");
+        quick(find(Items.COMPASS)); quick(find(Items.MAP)); quick(find(item("legendarysurvivaloverhaul:thermometer", 1).getItem()));
+        sleep(700);
+        check("the server moved the tools", !has("container.*", "minecraft:compass") && !has("container.*", "minecraft:map") && !has("container.*", "legendarysurvivaloverhaul:thermometer"));
+        check("equipped tools count", client(() -> dev.convergence.nexus.client.tools.ToolHud.has(dev.convergence.nexus.Tools.Tool.COMPASS) && dev.convergence.nexus.client.tools.ToolHud.has(dev.convergence.nexus.Tools.Tool.THERMOMETER)));
+        tab("tools"); sleep(300); shot("91_dedicated_tools");
         // skills
         log("points: " + console("skills points add Guest 50").trim());
         var c = com.tyzsskills.impl.client.cache.ClientCache.get();

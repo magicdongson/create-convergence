@@ -145,6 +145,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
             switch (id) {
                 case "equipment" -> pages.add(new SlotPages.Equipment());
                 case "accessories" -> { if (size(NexusMenu.G_CURIOS) > 0) pages.add(new SlotPages.Accessories()); }
+                case "tools" -> { if (size(NexusMenu.G_TOOLS) > 0) pages.add(new dev.convergence.nexus.client.tools.ToolsPage()); }
                 case "backpacks" -> {
                     int n = 0;
                     for (NexusMenu.Group g : menu.groups()) {
@@ -233,6 +234,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         if (g == null) return;
         String id = switch (g.id()) {
             case NexusMenu.G_CURIOS, NexusMenu.G_CURIOS_COSMETIC -> "accessories";
+            case NexusMenu.G_TOOLS -> "tools";
             case NexusMenu.G_ARMOR, NexusMenu.G_OFFHAND, NexusMenu.G_COSMETIC, NexusMenu.G_PACK_EQUIP -> "equipment";
             default -> g.id();
         };
@@ -611,6 +613,8 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
             if (Ui.in(mx, my, leftPos + t.slot().x + 11, topPos + t.slot().y - 2, 7, 7)) { plainTooltip(g, List.of(t.tip()), mx, my); return; }
         if (hoveredSlot != null && !hoveredSlot.hasItem() && menu.getCarried().isEmpty()) {
             Component n = SlotToggles.name(menu, hoveredSlot);
+            Component help = SlotToggles.help(menu, hoveredSlot);
+            if (help != null) { plainTooltip(g, List.of(n, help.copy().withStyle(net.minecraft.ChatFormatting.GRAY)), mx, my); return; }
             if (n != null) { g.renderTooltip(font, n, mx, my); return; }
         }
         if (tip.lines != null && menu.getCarried().isEmpty()) {

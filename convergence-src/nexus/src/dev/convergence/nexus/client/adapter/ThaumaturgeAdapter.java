@@ -25,12 +25,19 @@ public final class ThaumaturgeAdapter implements Adapter {
         ItemStack book = Kit.find(p, i -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(i.getItem()).toString().equals("thaumaturge:thaumonomicon"));
         b.header(Kit.item("thaumaturge:thaumonomicon"), Component.literal("Thaumaturge"));
         var r = PlayerResearchAccess.of(p);
-        var known = r.knownEntries();
-        b.pair(Kit.t("thaum.research"), Kit.n(known.stream().filter(r::hasCompleted).count() + " / " + known.size()));
+        long done = r.knownEntries().stream().filter(r::hasCompleted).count(), open = r.knownEntries().size() - done;
+        long all = p.registryAccess().registry(com.leclowndu93150.thaumaturge.api.research.IResearchEntry.REGISTRY_KEY).map(e -> (long) e.size()).orElse(0L);
+        if (all > 0) b.bar(Kit.t("thaum.research"), Kit.n(done + " / " + all), (float) done / all, 0xFF8E6BC0);
+        else b.pair(Kit.t("thaum.research"), Kit.n(done));
+        if (open > 0) b.pair(Kit.t("thaum.progress"), Kit.n(open));
         var w = WarpHelper.getWarp(p);
-        int perm = w.get(WarpType.PERMANENT), norm = w.get(WarpType.NORMAL), temp = w.get(WarpType.TEMPORARY);
-        b.pair(Kit.t("thaum.warp"), Kit.t("thaum.warp.value", perm, norm, temp));
-        b.buttons(Button.of("nexus.thaum.open", () -> NexusClient.launch(() -> Minecraft.getInstance().setScreen(
-                com.leclowndu93150.thaumaturge.client.screen.research.ThaumonomiconBrowserScreen.reopen()))).when(!book.isEmpty(), "nexus.thaum.need"));
+        int perm = w.get(WarpType.PERMANENT), norm = w.get(WarpType.NORMAL), temp = w.get(WarpType.TEMPORARY), sum = perm + norm + temp;
+        b.pair(Kit.t("thaum.warp"), sum == 0 ? Kit.t("thaum.warp.none") : Kit.n(sum), sum == 0 ? Ui.good() : Ui.bad());
+        if (perm > 0) b.pair(Kit.t("thaum.warp.permanent"), Kit.n(perm));
+        if (norm > 0) b.pair(Kit.t("thaum.warp.normal"), Kit.n(norm));
+        if (temp > 0) b.pair(Kit.t("thaum.warp.temporary"), Kit.n(temp));
+        if (book.isEmpty()) b.text(Kit.t("thaum.need"));
+        else b.buttons(Button.of("nexus.thaum.open", () -> NexusClient.launch(() -> Minecraft.getInstance().setScreen(
+                com.leclowndu93150.thaumaturge.client.screen.research.ThaumonomiconBrowserScreen.reopen()))));
     }
 }

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "create:speedometer",
+      "required": false
+    },
+    {
+      "id": "oreganized:speedometer",
+      "required": false
+    }
+  ]
+}

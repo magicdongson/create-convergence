@@ -28,7 +28,7 @@ public final class SlotToggles {
         NexusMenu.Group g = menu.groupOf(s.index);
         if (g == null) return null;
         return switch (g.id()) {
-            case NexusMenu.G_CURIOS, NexusMenu.G_CURIOS_COSMETIC -> CURIOS ? Curios.name(s) : null;
+            case NexusMenu.G_CURIOS, NexusMenu.G_CURIOS_COSMETIC, NexusMenu.G_TOOLS -> CURIOS ? Curios.name(s) : null;
             case NexusMenu.G_ARMOR -> Component.translatable("nexus.armor");
             case NexusMenu.G_COSMETIC -> Component.translatable("nexus.cosmetic");
             case NexusMenu.G_OFFHAND -> Component.translatable("nexus.offhand");
@@ -37,7 +37,17 @@ public final class SlotToggles {
         };
     }
 
+    /** What an empty tool slot is good for, or null. */
+    public static Component help(NexusMenu menu, Slot s) {
+        NexusMenu.Group g = menu.group(NexusMenu.G_TOOLS);
+        return CURIOS && g != null && g.has(s.index) ? Curios.help(s) : null;
+    }
+
     private static final class Curios {
+        static Component help(Slot s) {
+            return s instanceof top.theillusivec4.curios.common.inventory.CurioSlot c ? Component.translatable("nexus.tool." + c.getIdentifier() + ".help") : null;
+        }
+
         static void add(List<Toggle> l, Slot s) {
             if (!(s instanceof top.theillusivec4.curios.common.inventory.CurioSlot c) || !c.canToggleRender() || !c.hasItem()) return;
             boolean on = c.getRenderStatus();

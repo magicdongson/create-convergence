@@ -1,0 +1,9 @@
+{
+  "order": 901,
+  "size": 1,
+  "icon": "nexus:slot/tool_map",
+  "render_toggle": false,
+  "validators": [
+    "curios:tag"
+  ]
+}

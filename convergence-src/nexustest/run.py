@@ -15,10 +15,10 @@ shutil.rmtree(run, ignore_errors=True); os.makedirs(run + "/mods")
 jars = [j for j in os.listdir(src + "/mods") if j.endswith(".jar")] if a.all else open(a.mods).read().splitlines()
 jars = [j for j in jars if j and not any(w.lower() in j.lower() for w in a.without)]
 for j in jars: os.link(f"{src}/mods/{j}", f"{run}/mods/{j}")
-for j in ("nexus.jar", "nexustest.jar", "questitems.jar"):
+for j in ("nexus.jar", "nexustest.jar"):
     if os.path.exists(f"{run}/mods/{j}"): os.unlink(f"{run}/mods/{j}")
     shutil.copy(f"{inst}/convergence-src/{j[:-4]}/{j}", f"{run}/mods/{j}")
-shutil.copytree(src + "/config", run + "/config", ignore=shutil.ignore_patterns("nexus-*"))
+shutil.copytree(src + "/config", run + "/config", ignore=shutil.ignore_patterns("nexus*"))
 o = dict(l.split(":", 1) for l in open(src + "/options.txt").read().splitlines() if ":" in l)
 o.update(renderDistance="2", simulationDistance="5", pauseOnLostFocus="false", fullscreen="false", soundCategory_master="0.0", maxFps="30", guiScale="2", tutorialStep="none",
          onboardAccessibility="false", resourcePacks="[]", incompatibleResourcePacks="[]")

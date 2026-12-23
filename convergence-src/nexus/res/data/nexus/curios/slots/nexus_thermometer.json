@@ -1,0 +1,9 @@
+{
+  "order": 904,
+  "size": 1,
+  "icon": "nexus:slot/tool_thermometer",
+  "render_toggle": false,
+  "validators": [
+    "curios:tag"
+  ]
+}

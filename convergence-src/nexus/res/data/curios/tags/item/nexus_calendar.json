@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "sereneseasons:calendar",
+      "required": false
+    },
+    {
+      "id": "legendarysurvivaloverhaul:seasonal_calendar",
+      "required": false
+    }
+  ]
+}

@@ -54,6 +54,27 @@ public final class Ui {
         }
     }
 
+    private static final int[] HEAT = {0xFF4C8FD6, 0xFF7FC0DD, 0xFF7FA36A, 0xFFDDA24A, 0xFFC7472F};
+
+    /** Cold to hot scale, 6 high. */
+    public static void gauge(GuiGraphics g, int x, int y, int w, float at, float target) {
+        g.fill(x, y, x + w, y + 6, glass() ? 0x90000000 : 0xFF050506);
+        int in = w - 2;
+        for (int i = 0; i < in; i++) {
+            float f = (float) i / (in - 1) * (HEAT.length - 1);
+            int k = Math.min((int) f, HEAT.length - 2);
+            g.fill(x + 1 + i, y + 1, x + 2 + i, y + 5, net.minecraft.util.FastColor.ARGB32.lerp(f - k, HEAT[k], HEAT[k + 1]));
+        }
+        g.fill(x + 1, y + 1, x + w - 1, y + 2, 0x40FFFFFF);
+        if (target >= 0) {
+            int t = x + 1 + Math.round((in - 1) * Math.clamp(target, 0f, 1f));
+            g.fill(t, y + 1, t + 1, y + 5, 0xA0000000);
+        }
+        int m = x + 1 + Math.round((in - 1) * Math.clamp(at, 0f, 1f));
+        g.fill(m - 2, y - 1, m + 3, y + 7, 0xFF050506);
+        g.fill(m - 1, y, m + 2, y + 6, 0xFFFFFFFF);
+    }
+
     /** Draws a text that always stays whole: too long ones get smaller, and very long ones slide back and forth. Never cut with dots. */
     public static void label(GuiGraphics g, Component c, int x, int y, int maxWidth, int color) {
         Font f = Minecraft.getInstance().font;

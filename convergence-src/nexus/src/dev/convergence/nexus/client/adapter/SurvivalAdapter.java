@@ -32,9 +32,12 @@ public final class SurvivalAdapter implements Adapter {
         if (Config.Baked.temperatureEnabled) {
             var t = AttachmentUtil.getTempAttachment(p);
             var e = t.getTemperatureEnum();
-            int c = switch (e) { case FROSTBITE -> 0xFF5AA7E0; case COLD -> 0xFF8CC4DC; case NORMAL -> 0xFF7FA36A; case HOT -> 0xFFD79244; case HEAT_STROKE -> 0xFFC7472F; };
-            b.bar(Kit.t("temperature"), Kit.t("temperature." + e.name().toLowerCase(java.util.Locale.ROOT), Math.round(t.getTemperatureLevel())),
-                    t.getTemperatureLevel() / TemperatureEnum.getMax(), c, Kit.t("temperature.target", Math.round(t.getTargetTemperatureLevel())));
+            float at = t.getTemperatureLevel() / TemperatureEnum.getMax(), to = t.getTargetTemperatureLevel() / TemperatureEnum.getMax();
+            Component state = Kit.t("temperature." + e.name().toLowerCase(java.util.Locale.ROOT));
+            if (dev.convergence.nexus.Tools.has(p, dev.convergence.nexus.Tools.Tool.THERMOMETER))
+                b.gauge(Kit.t("temperature"), Kit.t("temperature.exact", state, Math.round(t.getTemperatureLevel())), at, to,
+                        Kit.t("temperature.target", Math.round(t.getTargetTemperatureLevel())));
+            else b.gauge(Kit.t("temperature"), state, e.getValue() / TemperatureEnum.getMax(), -1, Kit.t("temperature.need"));
         }
         if (Config.Baked.thirstEnabled) {
             var t = AttachmentUtil.getThirstAttachment(p);

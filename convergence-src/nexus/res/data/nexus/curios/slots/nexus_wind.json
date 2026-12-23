@@ -1,0 +1,9 @@
+{
+  "order": 906,
+  "size": 1,
+  "icon": "nexus:slot/tool_wind",
+  "render_toggle": false,
+  "validators": [
+    "curios:tag"
+  ]
+}

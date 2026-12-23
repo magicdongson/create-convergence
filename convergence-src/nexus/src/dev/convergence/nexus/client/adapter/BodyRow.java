@@ -25,17 +25,18 @@ import sfiomn.legendarysurvivaloverhaul.api.bodydamage.BodyPartEnum;
 
 /** A figure with one clickable area per body part, the healing items the player carries, and the button that uses one. */
 final class BodyRow implements PageBuilder.Row {
-    /** x, y, width, height of each part. Right is drawn on the right, as on the mod's own screen. */
+    /** x, y, width, height of each part with its outline, then u, v, width, height on the player's skin.
+        The figure is a mirror image: right is drawn on the right, as on the mod's own screen. */
     private static final int[][] AREA = new int[BodyPartEnum.values().length][];
     static {
-        AREA[BodyPartEnum.HEAD.ordinal()] = new int[]{21, 0, 16, 16};
-        AREA[BodyPartEnum.CHEST.ordinal()] = new int[]{19, 17, 20, 26};
-        AREA[BodyPartEnum.LEFT_ARM.ordinal()] = new int[]{8, 17, 10, 26};
-        AREA[BodyPartEnum.RIGHT_ARM.ordinal()] = new int[]{40, 17, 10, 26};
-        AREA[BodyPartEnum.LEFT_LEG.ordinal()] = new int[]{18, 44, 10, 24};
-        AREA[BodyPartEnum.RIGHT_LEG.ordinal()] = new int[]{30, 44, 10, 24};
-        AREA[BodyPartEnum.LEFT_FOOT.ordinal()] = new int[]{16, 69, 12, 9};
-        AREA[BodyPartEnum.RIGHT_FOOT.ordinal()] = new int[]{30, 69, 12, 9};
+        AREA[BodyPartEnum.HEAD.ordinal()] = new int[]{20, 0, 18, 18, 8, 8, 8, 8};
+        AREA[BodyPartEnum.CHEST.ordinal()] = new int[]{20, 19, 18, 26, 20, 20, 8, 12};
+        AREA[BodyPartEnum.LEFT_ARM.ordinal()] = new int[]{9, 19, 10, 26, 36, 52, 4, 12};
+        AREA[BodyPartEnum.RIGHT_ARM.ordinal()] = new int[]{39, 19, 10, 26, 44, 20, 4, 12};
+        AREA[BodyPartEnum.LEFT_LEG.ordinal()] = new int[]{18, 46, 10, 18, 20, 52, 4, 8};
+        AREA[BodyPartEnum.RIGHT_LEG.ordinal()] = new int[]{30, 46, 10, 18, 4, 20, 4, 8};
+        AREA[BodyPartEnum.LEFT_FOOT.ordinal()] = new int[]{18, 65, 10, 10, 20, 60, 4, 4};
+        AREA[BodyPartEnum.RIGHT_FOOT.ordinal()] = new int[]{30, 65, 10, 10, 4, 28, 4, 4};
     }
     private static final int ITEMS_X = 66, COLS = 4;
 
@@ -82,7 +83,7 @@ final class BodyRow implements PageBuilder.Row {
         return p.getHealth() < p.getMaxHealth();
     }
 
-    @Override public int height() { return 84; }
+    @Override public int height() { return 82; }
 
     @Override
     public void draw(GuiGraphics g, Font f, int x, int y, int mx, int my, PageBuilder.Tip tip) {
@@ -91,11 +92,21 @@ final class BodyRow implements PageBuilder.Row {
             int ax = x + a[0], ay = y + 2 + a[1];
             float ratio = BodyDamageUtil.getHealthRatio(p, b), max = BodyDamageUtil.getMaxHealth(p, b), soon = BodyDamageUtil.getTotalRemainingHealing(p, b);
             boolean hover = Ui.in(mx, my, ax, ay, a[2], a[3]), on = parts.contains(b);
-            g.fill(ax, ay, ax + a[2], ay + a[3], hover || on ? Ui.accent() : 0xFF08080A);
-            g.fill(ax + 1, ay + 1, ax + a[2] - 1, ay + a[3] - 1, 0xFF2A2826);
-            int in = a[3] - 2, now = Math.round(in * Math.clamp(ratio, 0f, 1f)), later = Math.round(in * Math.clamp(ratio + (max > 0 ? soon / max : 0), 0f, 1f));
-            g.fill(ax + 1, ay + 1 + in - later, ax + a[2] - 1, ay + 1 + in, color(ratio) & 0x70FFFFFF);
-            g.fill(ax + 1, ay + 1 + in - now, ax + a[2] - 1, ay + 1 + in, color(ratio));
+            g.fill(ax, ay, ax + a[2], ay + a[3], hover || on ? Ui.accent() : color(ratio));
+            var skin = p.getSkin();
+            int aw = a[6] == 4 && a[7] == 12 && skin.model() == net.minecraft.client.resources.PlayerSkin.Model.SLIM ? 3 : a[6];
+            int in = a[3] - 2, x0 = ax + 1, y0 = ay + 1, x1 = ax + a[2] - 1;
+            g.blit(skin.texture(), x0, y0, a[2] - 2, in, a[4] + aw, a[5], -aw, a[7], 64, 64);
+            if (b == BodyPartEnum.HEAD) {
+                com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+                g.blit(skin.texture(), x0, y0, a[2] - 2, in, 48f, 8f, -8, 8, 64, 64); // hat layer
+            }
+            if (ratio < 0.995f) {
+                int now = Math.round(in * Math.clamp(ratio, 0f, 1f)), later = Math.round(in * Math.clamp(ratio + (max > 0 ? soon / max : 0), 0f, 1f));
+                g.fill(x0, y0, x1, y0 + in, color(ratio) & 0x66FFFFFF);
+                g.fill(x0, y0, x1, y0 + in - now, 0xB0140808); // what is missing, from the top
+                if (later > now) g.fill(x0, y0 + in - later, x1, y0 + in - now, 0x908FCB84);
+            }
             if (!hover) continue;
             List<Component> l = new ArrayList<>(List.of(name(b), Component.literal(CoreAdapters.Attributes.num(ratio * max) + " / " + CoreAdapters.Attributes.num(max)).withStyle(ChatFormatting.GRAY)));
             if (soon > 0.05f) l.add(Kit.t("body.healing", CoreAdapters.Attributes.num(soon)).withStyle(ChatFormatting.GREEN));
@@ -103,9 +114,23 @@ final class BodyRow implements PageBuilder.Row {
             tip.lines = l;
         }
         int ix = x + ITEMS_X;
-        Ui.label(g, Kit.t("body.items"), ix, y + 1, PageBuilder.WIDTH - ITEMS_X, Ui.dim());
+        int iw = PageBuilder.WIDTH - ITEMS_X;
+        List<BodyPartEnum> hurt = new ArrayList<>();
+        for (BodyPartEnum b : BodyPartEnum.values()) if (SurvivalModule.hurt(p, b)) hurt.add(b);
+        hurt.sort(java.util.Comparator.comparingDouble(b -> BodyDamageUtil.getHealthRatio(p, b)));
+        Component state = hurt.isEmpty() ? Kit.t("body.fine") : hurt.size() == 1 ? Kit.t("body.injury") : Kit.t("body.injuries", hurt.size());
+        Ui.label(g, state, ix, y + 1, iw, hurt.isEmpty() ? Ui.good() : Ui.bad());
         if (heals.isEmpty()) {
-            g.drawWordWrap(f, Kit.t("body.no_items"), ix, y + 14, PageBuilder.WIDTH - ITEMS_X, Ui.dim());
+            int ly = y + 14;
+            for (int i = 0; i < Math.min(4, hurt.size()); i++, ly += 10) {
+                float r = BodyDamageUtil.getHealthRatio(p, hurt.get(i));
+                String n = Math.round(r * 100) + "%";
+                Ui.label(g, name(hurt.get(i)), ix, ly, iw - f.width(n) - 4, Ui.dim());
+                g.drawString(f, n, ix + iw - f.width(n), ly, Ui.text(), Ui.glass());
+            }
+            var hint = f.split(Kit.t(hurt.isEmpty() ? "body.no_items" : "body.need_items"), iw);
+            ly = Math.max(ly + 2, y + 78 - hint.size() * 10);
+            for (int i = 0; i < hint.size() && ly + 8 <= y + 82; i++, ly += 10) g.drawString(f, hint.get(i), ix, ly, Ui.dim(), Ui.glass());
             return;
         }
         for (int i = 0; i < Math.min(heals.size(), 8); i++) {

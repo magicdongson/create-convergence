@@ -1,0 +1,8 @@
+{
+  "values": [
+    {
+      "id": "livingwind:wind_compass",
+      "required": false
+    }
+  ]
+}

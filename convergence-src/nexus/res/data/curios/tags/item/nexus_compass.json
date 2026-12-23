@@ -1,0 +1,22 @@
+{
+  "values": [
+    "minecraft:compass",
+    "minecraft:recovery_compass",
+    {
+      "id": "irons_spellbooks:wayward_compass",
+      "required": false
+    },
+    {
+      "id": "occultism:vitality_compass",
+      "required": false
+    },
+    {
+      "id": "subterrous:transponder_compass",
+      "required": false
+    },
+    {
+      "id": "upfall:updraft_compass",
+      "required": false
+    }
+  ]
+}

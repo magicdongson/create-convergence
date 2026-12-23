@@ -66,7 +66,6 @@ public final class NexusTest {
                     case "lanjoin" -> Lan.join();
                     case "dedicated" -> Lan.dedicated();
                     case "without" -> Lan.without();
-                    case "quests" -> Quests.main();
                     default -> main();
                 }
             } catch (Throwable x) {
@@ -257,6 +256,11 @@ public final class NexusTest {
             if (packs) packPane();
             return;
         }
+        if (part.equals("e")) {
+            tools();
+            if (curios) reload(curios, packs);
+            return;
+        }
         if (part.equals("d")) {
             if (ModList.get().isLoaded("legendarysurvivaloverhaul")) body();
             if (ModList.get().isLoaded("tyzs_skills")) skills();
@@ -437,6 +441,124 @@ public final class NexusTest {
         click(o[0] + x, o[1] + y, b);
         settle();
     }
+    static volatile List<String> f3 = List.of();
+    static List<String> f3() {
+        f3 = List.of();
+        run(() -> { if (!mc.getDebugOverlay().showDebugScreen()) mc.getDebugOverlay().toggleOverlay(); });
+        sleep(700);
+        return f3;
+    }
+    static boolean starts(List<String> l, String... any) { for (String a : any) if (l.stream().anyMatch(s -> s != null && s.startsWith(a) && !s.contains(": needs a "))) return true; return false; }
+    static boolean equippedTool(dev.convergence.nexus.Tools.Tool t) { return server(p -> { int i = smenu(p).group(NexusMenu.G_TOOLS).start() + t.ordinal(); return smenu(p).slots.get(i).getItem().is(t.tag); }); }
+
+    static void tools() {
+        boolean dio = ModList.get().isLoaded("diorama"), io = ModList.get().isLoaded("immersiveoverlays");
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent.DebugText.class, e -> f3 = new java.util.ArrayList<>(e.getLeft()));
+        srv(p -> p.getInventory().clearContent());
+        if (ModList.get().isLoaded("curios")) {
+            check("seven tool slots", client(() -> menu().group(NexusMenu.G_TOOLS) == null ? 0 : menu().group(NexusMenu.G_TOOLS).size()) == 7);
+            check("tools page opens", tab("tools"));
+            shot("90_tools_empty");
+        } else check("no tool slots without Curios", client(() -> menu().group(NexusMenu.G_TOOLS)) == null);
+        close();
+        sleep(1500);
+        List<String> l = f3();
+        log("f3 bare: " + l);
+        check("F3 hides position, biome and day", !starts(l, "XYZ: ", "Block: ", "Chunk: ", "Facing: ", "Biome: ", "Local Difficulty: "));
+        shot("91_f3_bare");
+        run(() -> mc.getDebugOverlay().toggleOverlay());
+        sleep(500);
+        if (dio) check("no minimap without a map", !client(dev.convergence.nexus.client.tools.ToolHud::minimapShown));
+        shot("92_hud_bare");
+        String[][] ids = {{"minecraft:compass"}, {"minecraft:filled_map", "minecraft:map"}, {"minecraft:clock"}, {"sereneseasons:calendar", "legendarysurvivaloverhaul:seasonal_calendar"},
+                {"legendarysurvivaloverhaul:thermometer", "oreganized:thermometer"}, {"oreganized:speedometer", "create:speedometer"}, {"livingwind:wind_compass"}};
+        List<dev.convergence.nexus.Tools.Tool> got = new java.util.ArrayList<>();
+        for (var t : dev.convergence.nexus.Tools.Tool.values()) for (String id : ids[t.ordinal()]) {
+            var key = net.minecraft.resources.ResourceLocation.parse(id);
+            if (id.contains("filled") || !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(key)) continue;
+            srv(p -> p.getInventory().add(item(id, 1)));
+            got.add(t);
+            break;
+        }
+        log("tools: " + got);
+        for (var i : net.minecraft.core.registries.BuiltInRegistries.ITEM) for (var t : dev.convergence.nexus.Tools.Tool.values()) if (new ItemStack(i).is(t.tag)) log("fits " + t + ": " + i);
+        sleep(600);
+        check("carried tools count", client(() -> got.stream().allMatch(dev.convergence.nexus.client.tools.ToolHud::has)));
+        open();
+        if (ModList.get().isLoaded("curios")) {
+            tab("tools");
+            var before = server(NexusTest::census);
+            for (int i = NexusMenu.MAIN; i < NexusMenu.HOTBAR + 9; i++) if (!at(i).isEmpty()) quick(i);
+            for (var t : got) check("shift-click equips the " + t.id, equippedTool(t));
+            check("equipping keeps every item", before.equals(server(NexusTest::census)));
+            int first = start(NexusMenu.G_TOOLS);
+            srv(p -> p.getInventory().add(new ItemStack(Items.STONE, 5)));
+            settle();
+            clickSlot(find(Items.STONE), 0);
+            clickSlot(first, 0);
+            check("a tool slot refuses other items", sat(first).is(Items.COMPASS));
+            clickSlot(free(), 0);
+            check("in sync: " + desync(), desync().isEmpty());
+            check("accessories no longer list tools", client(() -> menu().group(NexusMenu.G_CURIOS) == null || menu().slotsOf(NexusMenu.G_CURIOS).stream().noneMatch(s -> s.getItem().is(Items.COMPASS))));
+            sleep(800);
+            shot("93_tools_page");
+            check("tools stay equipped and count", client(() -> got.stream().allMatch(dev.convergence.nexus.client.tools.ToolHud::has)));
+        }
+        close();
+        sleep(1500);
+        if (dio) check("the map turns the minimap on", client(dev.convergence.nexus.client.tools.ToolHud::minimapShown));
+        if (dio) check("Diorama's own settings are untouched", client(() -> dev.diorama.Settings.get().gameTime == dev.diorama.Settings.GameTime.OFF && dev.diorama.Settings.get().coordinates && dev.diorama.Settings.get().compass));
+        shot("94_hud_tools");
+        l = f3();
+        log("f3 tools: " + l);
+        check("F3 shows position, biome and day again", starts(l, "XYZ: ") && starts(l, "Facing: ") && starts(l, "Biome: ") && starts(l, "Local Difficulty: "));
+        shot("95_f3_tools");
+        run(() -> mc.getDebugOverlay().toggleOverlay());
+        for (var t : got) log(t.id + " reads " + client(() -> { var c = dev.convergence.nexus.client.tools.Readings.of(mc.player, t); return c == null ? "nothing" : c.getString(); }));
+        check("every tool has a reading", client(() -> got.stream().allMatch(t -> dev.convergence.nexus.client.tools.Readings.of(mc.player, t) != null)));
+        if (ModList.get().isLoaded("curios")) {
+            open(); tab("tools");
+            int map = start(NexusMenu.G_TOOLS) + 1;
+            quick(map);
+            check("shift-click takes a tool out", sat(map).isEmpty() && find(Items.MAP) >= 0);
+            int gone = find(Items.MAP);
+            run(() -> raw(gone, 0, ClickType.THROW));
+            settle();
+            close();
+            sleep(2500);
+            srv(p -> { p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, p.getBoundingBox().inflate(16)).forEach(e -> e.discard()); p.getInventory().clearOrCountMatchingItems(s -> s.is(Items.MAP), -1, p.inventoryMenu.getCraftSlots()); });
+            sleep(1000);
+            if (io) check("Immersive Overlays shows equipped tools", client(() -> cc.cassian.immersiveoverlays.overlay.CompassOverlay.showX && cc.cassian.immersiveoverlays.overlay.ClockOverlay.showTime));
+            shot("96_hud_no_map");
+            srv(p -> p.setGameMode(GameType.CREATIVE));
+            sleep(1200);
+            check("creative mode is exempt", starts(f3(), "Biome: "));
+            run(() -> mc.getDebugOverlay().toggleOverlay());
+            srv(p -> p.setGameMode(GameType.SURVIVAL));
+            sleep(600);
+        }
+        if (ModList.get().isLoaded("thaumaturge")) {
+            srv(p -> { com.leclowndu93150.thaumaturge.api.warp.WarpHelper.addWarp(p, 3, com.leclowndu93150.thaumaturge.api.warp.WarpType.PERMANENT);
+                com.leclowndu93150.thaumaturge.api.warp.WarpHelper.addWarp(p, 12, com.leclowndu93150.thaumaturge.api.warp.WarpType.TEMPORARY); });
+            open(); tab("magic");
+            run(() -> { var pg = nexus().currentPage(); while (pg.scroll(nexus(), -1)) {} for (int i = 0; i < 3; i++) pg.scroll(nexus(), 1); });
+            sleep(500);
+            shot("97_thaumaturge");
+        }
+        if (ModList.get().isLoaded("legendarysurvivaloverhaul")) {
+            if (nexus() == null) open();
+            tab("survival");
+            srv(p -> { for (var b : new sfiomn.legendarysurvivaloverhaul.api.bodydamage.BodyPartEnum[]{sfiomn.legendarysurvivaloverhaul.api.bodydamage.BodyPartEnum.LEFT_ARM, sfiomn.legendarysurvivaloverhaul.api.bodydamage.BodyPartEnum.RIGHT_FOOT})
+                sfiomn.legendarysurvivaloverhaul.api.bodydamage.BodyDamageUtil.hurtBodyPart(p, b, 3f); });
+            sleep(1500);
+            shot("98_body_hurt");
+            run(() -> { var pg = nexus().currentPage(); while (pg.scroll(nexus(), -1)) {} });
+            sleep(300);
+            shot("99_survival_bars");
+        }
+        if (nexus() == null) open();
+    }
+
     static void body() {
         var parts = sfiomn.legendarysurvivaloverhaul.api.bodydamage.BodyPartEnum.values();
         var arm = sfiomn.legendarysurvivaloverhaul.api.bodydamage.BodyPartEnum.LEFT_ARM;
@@ -779,7 +901,7 @@ public final class NexusTest {
         for (String id : ClientConfig.order()) {
             if (id.equals("backpacks")) continue;
             boolean has = tab(id);
-            boolean want = switch (id) { case "equipment" -> true; case "accessories" -> start(NexusMenu.G_CURIOS) >= 0; default -> Adapters.available(id); };
+            boolean want = switch (id) { case "equipment" -> true; case "accessories" -> start(NexusMenu.G_CURIOS) >= 0; case "tools" -> start(NexusMenu.G_TOOLS) >= 0; default -> Adapters.available(id); };
             check("tab " + id + (want ? " is there" : " is left out"), has == want);
             if (has) { sleep(400); shot("30_page_" + id); }
         }

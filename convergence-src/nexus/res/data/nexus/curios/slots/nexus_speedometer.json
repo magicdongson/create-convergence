@@ -1,0 +1,9 @@
+{
+  "order": 905,
+  "size": 1,
+  "icon": "nexus:slot/tool_speedometer",
+  "render_toggle": false,
+  "validators": [
+    "curios:tag"
+  ]
+}

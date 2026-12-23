@@ -1,0 +1,9 @@
+{
+  "order": 900,
+  "size": 1,
+  "icon": "nexus:slot/tool_compass",
+  "render_toggle": false,
+  "validators": [
+    "curios:tag"
+  ]
+}

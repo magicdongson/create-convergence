@@ -1,0 +1,14 @@
+{
+  "entities": [
+    "minecraft:player"
+  ],
+  "slots": [
+    "nexus_compass",
+    "nexus_map",
+    "nexus_clock",
+    "nexus_calendar",
+    "nexus_thermometer",
+    "nexus_speedometer",
+    "nexus_wind"
+  ]
+}

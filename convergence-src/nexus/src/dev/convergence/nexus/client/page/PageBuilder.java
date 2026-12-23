@@ -85,27 +85,55 @@ public final class PageBuilder {
         return this;
     }
 
-    /** Two texts on one line: a name on the left and a value on the right. */
-    public PageBuilder pair(Component name, Component value) {
+    /** Room the name keeps when a long value is squeezed next to it. */
+    private static final int NAME = 36;
+
+    /** Two texts on one line: a name on the left and a value on the right. A value that is too long goes on its own lines below. */
+    public PageBuilder pair(Component name, Component value) { return pair(name, value, Ui.text()); }
+
+    public PageBuilder pair(Component name, Component value, int color) {
+        Font font = Minecraft.getInstance().font;
+        int w = font.width(value);
+        if (w > WIDTH - 6 - Math.min(font.width(name), NAME)) {
+            List<FormattedCharSequence> lines = font.split(value, WIDTH - 8);
+            add(new Row() {
+                @Override public int height() { return 11 + lines.size() * 10; }
+                @Override public void draw(GuiGraphics g, Font f, int x, int y, int mx, int my, Tip tip) {
+                    Ui.label(g, name, x, y + 1, WIDTH, Ui.dim());
+                    for (int i = 0; i < lines.size(); i++) g.drawString(f, lines.get(i), x + 8, y + 11 + i * 10, color, Ui.glass());
+                }
+            });
+            return this;
+        }
         add(new Row() {
             @Override public int height() { return 10; }
             @Override public void draw(GuiGraphics g, Font f, int x, int y, int mx, int my, Tip tip) {
-                int w = f.width(value);
                 Ui.label(g, name, x, y + 1, WIDTH - w - 6, Ui.dim());
-                g.drawString(f, value, x + WIDTH - w, y + 1, Ui.text(), Ui.glass());
+                g.drawString(f, value, x + WIDTH - w, y + 1, color, Ui.glass());
             }
         });
         return this;
     }
 
     public PageBuilder bar(Component name, Component value, float fraction, int argb, Component... tips) {
+        return meter(name, value, tips, (g, x, y) -> Ui.bar(g, x, y, WIDTH, 6, fraction, argb));
+    }
+
+    /** A scale from cold to hot with a marker at the value and a small notch at the value it moves towards (below 0: none). */
+    public PageBuilder gauge(Component name, Component value, float at, float target, Component... tips) {
+        return meter(name, value, tips, (g, x, y) -> Ui.gauge(g, x, y, WIDTH, at, target));
+    }
+
+    private interface Meter { void draw(GuiGraphics g, int x, int y); }
+
+    private PageBuilder meter(Component name, Component value, Component[] tips, Meter m) {
         add(new Row() {
             @Override public int height() { return 18; }
             @Override public void draw(GuiGraphics g, Font f, int x, int y, int mx, int my, Tip tip) {
-                int w = f.width(value);
+                int w = Math.min(f.width(value), WIDTH - 6 - Math.min(f.width(name), NAME));
                 Ui.label(g, name, x, y + 1, WIDTH - w - 6, Ui.dim());
-                g.drawString(f, value, x + WIDTH - w, y + 1, Ui.text(), Ui.glass());
-                Ui.bar(g, x, y + 10, WIDTH, 6, fraction, argb);
+                Ui.label(g, value, x + WIDTH - w, y + 1, w, Ui.text());
+                m.draw(g, x, y + 10);
                 if (tips.length > 0 && Ui.in(mx, my, x, y, WIDTH, 17)) tip.lines = List.of(tips);
             }
         });
@@ -183,7 +211,7 @@ public final class PageBuilder {
         return this;
     }
 
-    void draw(GuiGraphics g, int x, int y, int top, int bottom, int mx, int my, Tip tip) {
+    public void draw(GuiGraphics g, int x, int y, int top, int bottom, int mx, int my, Tip tip) {
         Font f = Minecraft.getInstance().font;
         boolean inside = my >= top && my < bottom;
         for (Row r : rows) {
