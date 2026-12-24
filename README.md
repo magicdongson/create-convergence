@@ -1,7 +1,7 @@
 <!-- Made by tools/showcase.py after every push. Do not edit. -->
 # Create: Convergence
 
-Everything runs on gears. **185** mods, **953** quests, **3,076** custom recipes, **15** mods made for this pack.
+Everything runs on gears. **186** mods, **953** quests, **3,076** custom recipes, **15** mods made for this pack.
 
 This is the short version. **[Download the full interactive page](../../releases/download/showcase-page/create-convergence.html)** and open it in a browser. Both are rebuilt after every push.
 
@@ -12,6 +12,7 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-24**
 
+- Fix see-through particles, add keybind search, remove The Ravenous
 - Guide book slots and lying down in Nexus, a title screen, a visible eclipse, and a recipe explorer
 - One setup command: downloads the mods, resource packs and shader from their authors and applies our changes
 - The Convergence Armor: a nearly unkillable last set, made from every big mod's best armor
@@ -26,7 +27,6 @@ This is the short version. **[Download the full interactive page](../../releases
 
 - Sleeping bags and beds heal again: the night passes a little slower
 - Fix storing in nearby chests that somebody else has changed, and add a chest button for when a backpack is open
-- Add the Crafting Tree: everything an item is made from and used in, on the Y key
 
 ## What do you want to do?
 
@@ -524,6 +524,7 @@ Waste Not, Chop Chop, Unravelling, Take It Apart, Out in the Rain, Laundry Day, 
 | [Configurable](https://modrinth.com/mod/configurable) | Config library that allows decentralised settings in a mod |
 | Configured | Creates a simple GUI config for every mod! |
 | [Continuity](https://modrinth.com/mod/continuity) | A Minecraft mod that allows for efficient connected textures |
+| [Controlling](https://modrinth.com/mod/controlling) | Adds a search bar to the Key-Bindings menu |
 | CosmeticArmorReworked | This mod allows you to wear two sets of armor, one for display, one for function. You can also hide armor for your skin. For PVP, you can stop the mod from functioning on your client side. |
 | [Countered's Terrain Slabs](https://modrinth.com/mod/countereds-terrain-slabs) | A world generation mod that improves the terrain by adding slabs |
 | [Create](https://modrinth.com/mod/create) | Aesthetic Technology that empowers the Player |
@@ -627,6 +628,7 @@ Waste Not, Chop Chop, Unravelling, Take It Apart, Out in the Rain, Laundry Day, 
 | [Roxy](https://modrinth.com/mod/roxy) | Roxy is a translation layer that allows the Fabric-only LOD rendering mod Voxy to function on older versions of Minecraft on Neoforge, Forge, and Fabric. |
 | [Rustling Leaves](https://modrinth.com/mod/rustling-leaves) | Physically simulated leaves: falling leaves, leaf piles you can wade through and rake, gusts and whirlwinds. Client-side, works on any server. |
 | [Sable](https://modrinth.com/mod/sable) | A library mod for interactive moving block structures, or "sub-levels" |
+| [Searchables](https://modrinth.com/mod/searchables) | Searchables is a library mod that adds helper methods that allow for searching and filtering elements based on components, as well as offering built in auto-complete functionality. |
 | [Serene Seasons](https://modrinth.com/mod/serene-seasons) | Seasons with changing colors, shifting temperatures, and more! |
 | [Serene Seasons Plus](https://modrinth.com/mod/serene-seasons-plus) | SereneSeason Plus (formerly Extended Fix) enhances seasonal immersion with sub season based day/night speed and improved snow piling/melting logic, delivering smoother and more natural seasonal block behavior. |
 | [ShatterLib \| OctoLib](https://modrinth.com/mod/shatterbyte-lib) | Collection of shared code for OctoStudios' mods |
@@ -640,7 +642,6 @@ Waste Not, Chop Chop, Unravelling, Take It Apart, Out in the Rain, Laundry Day, 
 | [Subtle Effects](https://modrinth.com/mod/subtle-effects) | Adding many new subtle details through particles and a few sounds |
 | [Tectonic](https://modrinth.com/mod/tectonic) | Terrain shaping brought to new heights, grander and more varied than ever before! |
 | Thaumaturge | Become a thaumaturge: fill your journal with the secrets of the aura, bend vis to your will, and discover what the Crimson Cult already knows about the eldritch. |
-| The Ravenous |  |
 | [THE UNDEAD REVAMPED](https://modrinth.com/mod/the-undead-revamped) | This mod add some new types of undeads. |
 | [ToadLib](https://modrinth.com/mod/toadlib) | Library - mod. Needed for my mods. Contains a set of utilities, custom config, abstractions and more. |
 | [Traveler's Titles](https://modrinth.com/mod/travelers-titles) | Epic, RPG-like titles when entering biomes & dimensions! |

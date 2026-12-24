@@ -1053,6 +1053,16 @@
   "slug": "mossylib",
   "text": "Library with basic utilities for Mossy projects."
  },
+ "fuuu3xnx": {
+  "cats": [
+   "library",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/fuuu3xnx/206971d54b37b30a2e728b1c194f7f096963d05a_96.webp",
+  "name": "Searchables",
+  "slug": "searchables",
+  "text": "Searchables is a library mod that adds helper methods that allow for searching and filtering elements based on components, as well as offering built in auto-complete functionality."
+ },
  "fxX3RlL5": {
   "cats": [
    "decoration",
@@ -1501,6 +1511,15 @@
   "name": "Voxygen",
   "slug": "voxy-worldgen",
   "text": "A extremely efficent and optimized generator for voxy, with SERVER support! Previously \"Voxy WorldGen\""
+ },
+ "xv94TkTM": {
+  "cats": [
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/xv94TkTM/bdb6feb3d04ca37da4ed5aa73fef062a39d8b3e5_96.webp",
+  "name": "Controlling",
+  "slug": "controlling",
+  "text": "Adds a search bar to the Key-Bindings menu"
  },
  "yHN0njMr": {
   "cats": [
