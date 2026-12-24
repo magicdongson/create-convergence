@@ -16,6 +16,7 @@ import net.minecraft.world.item.TooltipFlag;
  *  open (Nexus)   tab id   close          click x y [button] hover x y      in gui pixels
  *  key name       presses a key mapping   scale n            gui scale
  *  text words     types into the screen   look yaw pitch
+ *  infuse recipe  EMI's fill button for this recipe, with a crafting table open
  *  recipes item   uses item   category id   EMI's pages, items may have [components] */
 final class Script {
     static void main() throws Exception {
@@ -52,6 +53,15 @@ final class Script {
             case "recipes" -> { var i = parse(l.substring(8)); run(() -> dev.emi.emi.api.EmiApi.displayRecipes(dev.emi.emi.api.stack.EmiStack.of(i))); settle(); }
             case "uses" -> { var i = parse(l.substring(5)); run(() -> dev.emi.emi.api.EmiApi.displayUses(dev.emi.emi.api.stack.EmiStack.of(i))); settle(); }
             case "category" -> { run(() -> dev.emi.emi.api.EmiApi.displayRecipeCategory(dev.emi.emi.api.EmiApi.getRecipeManager().getCategories().stream().filter(c -> c.getId().toString().equals(w[1])).findFirst().orElseThrow())); settle(); }
+            case "infuse" -> {
+                run(() -> {
+                    var r = dev.emi.emi.api.EmiApi.getRecipeManager().getRecipes().stream().filter(x -> x.getId() != null && x.getId().toString().equals(w[1])).findFirst().orElseThrow();
+                    dev.emi.emi.registry.EmiRecipeFiller.performFill(r, dev.emi.emi.api.EmiApi.getHandledScreen(), dev.emi.emi.api.recipe.handler.EmiCraftContext.Type.FILL_BUTTON, dev.emi.emi.api.recipe.handler.EmiCraftContext.Destination.NONE, 1);
+                });
+                sleep(500);
+                String made = server(p -> p.containerMenu.getSlot(0).getItem().getHoverName().getString());
+                check("the recipe fills the table and makes " + made, !server(p -> p.containerMenu.getSlot(0).getItem().isEmpty()));
+            }
             default -> check("known line: " + l, false);
         }
     }
