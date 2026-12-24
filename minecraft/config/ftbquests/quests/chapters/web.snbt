@@ -322,11 +322,19 @@
 		}
 		{
 			height: 2.334d
-			image: "convergence:textures/quests/web_framed.png"
+			image: "convergence:textures/quests/web_brew.png"
 			rotation: 0.0d
 			width: 30.8d
 			x: 13.2d
 			y: 85.5d
+		}
+		{
+			height: 2.334d
+			image: "convergence:textures/quests/web_framed.png"
+			rotation: 0.0d
+			width: 30.8d
+			x: 13.2d
+			y: 87.75d
 		}
 		{
 			height: 31.5d
@@ -337,7 +345,7 @@
 			y: 12.5d
 		}
 	]
-	order_index: 45
+	order_index: 46
 	progression_mode: "flexible"
 	quest_links: [
 		{
@@ -1798,31 +1806,73 @@
 		}
 		{
 			hide_dependency_lines: true
-			id: "56A000E749C2814E"
-			linked_quest: "0916C56C20DA2939"
+			id: "23D6084A15EA5642"
+			linked_quest: "1E39C3C3DCADB49D"
 			x: 7.4d
 			y: 85.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "7191A91B49951FD8"
-			linked_quest: "28085EAF0CD8990E"
+			id: "2ED35C47F1A63ECB"
+			linked_quest: "172C4D2D622F7369"
 			x: 9.200000000000001d
 			y: 85.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "3D1F52DEA3F10C7F"
-			linked_quest: "525F8A0AF31469FE"
+			id: "162D227E11285E34"
+			linked_quest: "29BC695461FB84FF"
 			x: 11.0d
 			y: 85.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "1C87140968C0B179"
-			linked_quest: "22B3E177912E6EA3"
+			id: "58E1B21D7C633886"
+			linked_quest: "5A5ADE0C3CBD959A"
 			x: 12.8d
 			y: 85.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "34C475486A1EB923"
+			linked_quest: "4AAF4DCC05B793DF"
+			x: 14.600000000000001d
+			y: 85.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "17B69F9BD52AC638"
+			linked_quest: "548331F8484E3C82"
+			x: 16.4d
+			y: 85.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3C474BEAE9862179"
+			linked_quest: "0916C56C20DA2939"
+			x: 7.4d
+			y: 87.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3E4C8776D79D5F22"
+			linked_quest: "28085EAF0CD8990E"
+			x: 9.200000000000001d
+			y: 87.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "10308333573EF048"
+			linked_quest: "525F8A0AF31469FE"
+			x: 11.0d
+			y: 87.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "4698B579962DB9E3"
+			linked_quest: "22B3E177912E6EA3"
+			x: 12.8d
+			y: 87.75d
 		}
 	]
 	quests: [
@@ -2474,6 +2524,23 @@
 		}
 		{
 			icon: {
+				id: "wildorchard:coffee"
+			}
+			id: "7457F98909E5A3E4"
+			optional: true
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4682056045AEC80A"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 85.5d
+		}
+		{
+			icon: {
 				id: "framedblocks:framing_saw"
 			}
 			id: "0874C8872CF38315"
@@ -2487,7 +2554,7 @@
 				}
 			]
 			x: 0.95d
-			y: 85.5d
+			y: 87.75d
 		}
 		{
 			icon: {
@@ -2504,7 +2571,7 @@
 				}
 			]
 			x: 0.95d
-			y: 87.75d
+			y: 90.0d
 		}
 	]
 }

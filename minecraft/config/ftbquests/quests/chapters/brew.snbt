@@ -1,0 +1,674 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "brew"
+	group: "72D36FC47BA7FB60"
+	icon: {
+		id: "wildorchard:coffee"
+	}
+	id: "36CAFA7BCFB0ADDE"
+	images: [
+		{
+			height: 1.805d
+			image: "convergence:textures/quests/bn_brew.png"
+			rotation: 0.0d
+			width: 9.625d
+			x: 3.75d
+			y: -6.577d
+		}
+	]
+	order_index: 45
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["17932F051861A622"]
+			icon: {
+				id: "minecraft:bread"
+			}
+			id: "1E39C3C3DCADB49D"
+			rewards: [
+				{
+					id: "51782425185E1E4A"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "416C1741105E367D"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1E39C3C3DCADB49D"]
+			id: "45CF6A77FE29E9DF"
+			rewards: [
+				{
+					id: "7FF95CF2F6C2F32A"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "5B8382715A37B53E"
+					item: {
+						count: 1
+						id: "wildorchard:coffee_cherries"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["45CF6A77FE29E9DF"]
+			id: "171838175E98B164"
+			rewards: [
+				{
+					id: "79231C642E74724E"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "79878297DDBE1E7C"
+					item: {
+						count: 4
+						id: "wildorchard:coffee_beans"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["171838175E98B164"]
+			id: "5A1102D436DE0347"
+			rewards: [
+				{
+					id: "4543EDF9B6A963A2"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "66F2270735359370"
+					item: {
+						count: 1
+						id: "wildorchard:roasted_coffee_beans"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["5A1102D436DE0347"]
+			id: "555318C97E242D9D"
+			rewards: [
+				{
+					id: "5DBF9F0C8B7D56BF"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "19F53CCED5BFBA73"
+					item: {
+						count: 1
+						id: "wildorchard:ground_coffee"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["555318C97E242D9D"]
+			id: "172C4D2D622F7369"
+			rewards: [
+				{
+					id: "12C75DAACA472BA3"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "40E9826E7CD00C26"
+					item: {
+						count: 1
+						id: "wildorchard:coffee"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["172C4D2D622F7369"]
+			id: "11659A8390BDBBCA"
+			rewards: [
+				{
+					id: "13B21E3CAA8EEC6C"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "759D1CB47137E5A4"
+					item: {
+						count: 1
+						id: "wildorchard:espresso"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: -4.25d
+		}
+		{
+			dependencies: ["172C4D2D622F7369"]
+			id: "41652764438A2356"
+			rewards: [
+				{
+					id: "554D3E6270D5872B"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "5AA176C724EA66E2"
+					item: {
+						count: 1
+						id: "wildorchard:latte"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: -2.75d
+		}
+		{
+			dependencies: ["172C4D2D622F7369"]
+			id: "6B324E29682D79F5"
+			rewards: [
+				{
+					id: "46C5C107F7EF358A"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "410384E1D4D4078F"
+					item: {
+						count: 1
+						id: "wildorchard:mocha"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: -1.25d
+		}
+		{
+			dependencies: ["172C4D2D622F7369"]
+			id: "0221E08B90CF3D96"
+			rewards: [
+				{
+					id: "7551610AFF594E5E"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					id: "6C215FF320F811EA"
+					item: {
+						count: 1
+						id: "wildorchard:iced_coffee"
+					}
+					type: "item"
+				}
+			]
+			x: 12.5d
+			y: 0.25d
+		}
+		{
+			dependencies: ["172C4D2D622F7369"]
+			id: "7A6046F7DAF11A28"
+			optional: true
+			rewards: [
+				{
+					id: "37F5FA7CA001D4DB"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "7BA876CA728C4EBD"
+					item: {
+						count: 1
+						id: "wildorchard:tiramisu"
+					}
+					type: "item"
+				}
+				{
+					id: "78929B43DD001E8A"
+					item: {
+						count: 1
+						id: "wildorchard:chocolate_coffee_beans"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["1E39C3C3DCADB49D"]
+			icon: {
+				id: "minecraft:redstone"
+			}
+			id: "11B3C8EF7CC8D1D1"
+			rewards: [
+				{
+					id: "5F78AF811C05DD86"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/lasting"
+					criterion: ""
+					id: "18DD3A1430A2E277"
+					type: "advancement"
+				}
+			]
+			x: -2.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["1E39C3C3DCADB49D"]
+			icon: {
+				id: "minecraft:glowstone_dust"
+			}
+			id: "3D4BCB0CD4C0FEB4"
+			rewards: [
+				{
+					id: "1E051D8734624740"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/potent"
+					criterion: ""
+					id: "2E3F4667C4810FA0"
+					type: "advancement"
+				}
+			]
+			x: -2.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["11B3C8EF7CC8D1D1"]
+			icon: {
+				id: "minecraft:gold_ingot"
+			}
+			id: "4AA126579CD5CCF0"
+			rewards: [
+				{
+					id: "49A7E0A7C60BDFCD"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/gilded"
+					criterion: ""
+					id: "2D1B9BA60D38E485"
+					type: "advancement"
+				}
+			]
+			x: -5.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["11B3C8EF7CC8D1D1"]
+			icon: {
+				id: "minecraft:packed_ice"
+			}
+			id: "7A801FB17330C35F"
+			rewards: [
+				{
+					id: "04BFD6C6E79AA7E7"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/frosted"
+					criterion: ""
+					id: "09C3255289FE69A3"
+					type: "advancement"
+				}
+			]
+			x: -5.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["3D4BCB0CD4C0FEB4"]
+			icon: {
+				id: "minecraft:blaze_powder"
+			}
+			id: "48CB543CBC50A501"
+			rewards: [
+				{
+					id: "6A0830944910D794"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/fiery"
+					criterion: ""
+					id: "670D0AC4E6B6A8F4"
+					type: "advancement"
+				}
+			]
+			x: -5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3D4BCB0CD4C0FEB4"]
+			icon: {
+				id: "minecraft:ghast_tear"
+			}
+			id: "4FA5F8DE8C5C4409"
+			rewards: [
+				{
+					id: "245B676D258DBF73"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/vital"
+					criterion: ""
+					id: "46046AF6B4BFB737"
+					type: "advancement"
+				}
+			]
+			x: -5.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["3D4BCB0CD4C0FEB4"]
+			icon: {
+				id: "ars_nouveau:source_gem"
+			}
+			id: "71F1C00D7952EE19"
+			rewards: [
+				{
+					id: "360146A5C88309D1"
+					type: "xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/arcane"
+					criterion: ""
+					id: "2EFE494B8C7C17D1"
+					type: "advancement"
+				}
+			]
+			x: -5.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["555318C97E242D9D"]
+			icon: {
+				id: "wildorchard:ground_coffee"
+			}
+			id: "29BC695461FB84FF"
+			rewards: [
+				{
+					id: "6ACA0C504C1D35F3"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/caffeinated"
+					criterion: ""
+					id: "44CFCE2281E452E6"
+					type: "advancement"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1E39C3C3DCADB49D"]
+			id: "5A5ADE0C3CBD959A"
+			rewards: [
+				{
+					id: "7FF49482E73BE4C5"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "56BA05C9A874FB72"
+					item: {
+						count: 4
+						id: "flavorbuffs:washed_redstone"
+					}
+					type: "item"
+				}
+			]
+			x: 3.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["5A5ADE0C3CBD959A"]
+			icon: {
+				id: "flavorbuffs:washed_redstone"
+			}
+			id: "54F89E106ED5A689"
+			rewards: [
+				{
+					id: "592D4680958C93FC"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/energized"
+					criterion: ""
+					id: "717F0035981827F2"
+					type: "advancement"
+				}
+			]
+			x: 5.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["29BC695461FB84FF", "54F89E106ED5A689"]
+			icon: {
+				id: "flavorbuffs:washed_redstone"
+			}
+			id: "4AAF4DCC05B793DF"
+			rewards: [
+				{
+					id: "78F8188A97B182DB"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/overcharged"
+					criterion: ""
+					id: "5B39591CEDB2B383"
+					type: "advancement"
+				}
+			]
+			x: 8.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["1E39C3C3DCADB49D"]
+			icon: {
+				id: "minecraft:wither_rose"
+			}
+			id: "548331F8484E3C82"
+			rewards: [
+				{
+					id: "6D15AAD5F772E5B1"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					id: "2504E5E027DDFEA7"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["548331F8484E3C82"]
+			icon: {
+				id: "minecraft:ender_pearl"
+			}
+			id: "237FC74D687899DB"
+			rewards: [
+				{
+					id: "1DD42BCF7F5897FF"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/phased"
+					criterion: ""
+					id: "3E1AD40B485F213D"
+					type: "advancement"
+				}
+			]
+			x: -3.0d
+			y: 5.5d
+		}
+		{
+			dependencies: ["548331F8484E3C82"]
+			icon: {
+				id: "minecraft:echo_shard"
+			}
+			id: "15A2F1F39BF76199"
+			rewards: [
+				{
+					id: "38DA97481F8F17D4"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/hushed"
+					criterion: ""
+					id: "3DF2E17C2C45D436"
+					type: "advancement"
+				}
+			]
+			x: -1.0d
+			y: 5.5d
+		}
+		{
+			dependencies: ["548331F8484E3C82"]
+			icon: {
+				id: "minecraft:wither_rose"
+			}
+			id: "5344CD343E5B21D0"
+			rewards: [
+				{
+					id: "1DDB41F6BF84D0D1"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/withered"
+					criterion: ""
+					id: "051894C24EE73803"
+					type: "advancement"
+				}
+			]
+			x: 1.0d
+			y: 5.5d
+		}
+		{
+			dependencies: ["548331F8484E3C82"]
+			icon: {
+				id: "minecraft:gunpowder"
+			}
+			id: "31F81EED5146B07B"
+			rewards: [
+				{
+					id: "58406F27AB201A74"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/volatile"
+					criterion: ""
+					id: "572A39C12B9A726A"
+					type: "advancement"
+				}
+			]
+			x: 3.0d
+			y: 5.5d
+		}
+	]
+}
