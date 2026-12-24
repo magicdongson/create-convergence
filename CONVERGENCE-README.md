@@ -4,8 +4,10 @@
 - mods/convergence-1.0.0.jar: data-only progression (230 recipes, plus tags, aspects and temperatures). It loads after every mod it changes.
 - config/ftbquests/quests/: quest book, 25 chapters and 491 quests (open it with the FTB Quests book or the inventory button).
 - mods/blockxp.jar: XP for breaking blocks. Edit config/blockxp.json, then run /blockxp reload. /blockxp check shows the block you're looking at.
-- mods/flavorbuffs.jar: foods give effects that fit what they are. Edit config/flavorbuffs.json, then run /flavorbuffs reload. The effects show in food tooltips. Craft a drink with redstone to make it last longer, with glowstone to make it stronger.
+- mods/flavorbuffs.jar: foods give effects that fit what they are. Edit config/flavorbuffs.json, then run /flavorbuffs reload. The effects show in food tooltips.
 - mods/wildorchard.jar: trees rarely carry fruit. Chop it on the chopping board for slices and a seed, and grow that fruit's own tree. Slices make jams, juices, pies and dried fruit. A picked wild fruit may grow back after some days. Olives are pitted; coconuts, carrots, black apples, gildfruit, root fruit and golden, enchanted and honeyed apples are sliced and keep what is special about them. Edit config/wildorchard-common.toml.
+- Coffee: coffee bushes grow wild in jungles and savannas (new areas; traders also sell beans). Roast, grind and brew it for Speed, Haste and Quick Hands.
+- Infusions: put any food or drink in the crafting grid with a reagent: redstone, glowstone, coffee, washed redstone, gold, blaze powder, packed ice, ghast tear, source gem, ender pearl, echo shard, wither rose, or blaze powder with gunpowder. Strong ones cost you something when they end. Coffee and washed redstone together are dangerous. See the quest chapter "Coffee & Infusions".
 - mods/create_wizardry, ftb-quests/library/teams (copied from ATM10).
 
 ## Progression gates

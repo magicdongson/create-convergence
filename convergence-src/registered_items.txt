@@ -5823,6 +5823,7 @@ flavorbuffs:shark_fin_soup
 flavorbuffs:sky_fillet_roll
 flavorbuffs:skygrazer_skewer
 flavorbuffs:toxlacanth_roll
+flavorbuffs:washed_redstone
 framedblocks:framed_activator_rail_slope
 framedblocks:framed_adj_double_copycat_panel
 framedblocks:framed_adj_double_copycat_slab

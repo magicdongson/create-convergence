@@ -109,6 +109,41 @@ def guests(slices, jams, juices, dried, compost):
     drink("coconut_slice", 1, .25); drink("coconut_water", 6, 2.5)
 
 
+def coffee(compost):
+    """Bush to cup: cherry, green bean, roasted bean, grounds, and what the stockpot makes of them."""
+    B = {n: W + n for n in ("coffee_cherries", "coffee_beans", "roasted_coffee_beans", "ground_coffee", "coffee", "espresso", "latte", "mocha", "iced_coffee", "chocolate_coffee_beans", "tiramisu")}
+    grounds, milk, cocoa, sugar = B["ground_coffee"], "#c:drinks/milk", "minecraft:cocoa_beans", "minecraft:sugar"
+    when = lambda mod, name, data: recipe(name, {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": mod}], **data})
+    shapeless("coffee_beans", [B["coffee_cherries"]], B["coffee_beans"])
+    for kind, time in (("smelting", 200), ("smoking", 100), ("campfire_cooking", 600)):
+        recipe("coffee/roasted_" + kind, {"type": "minecraft:" + kind, "category": "food", "ingredient": item(B["coffee_beans"]), "result": {"id": B["roasted_coffee_beans"]}, "experience": .1, "cookingtime": time})
+    recipe("coffee/ground_millstone", {"type": "kaleidoscope_cookery:millstone", "ingredient": item(B["roasted_coffee_beans"]), "result": stack(grounds)})
+    when("create", "coffee/ground_milling", {"type": "create:milling", "ingredients": [item(B["roasted_coffee_beans"])], "processing_time": 60, "results": [stack(grounds), {**stack(grounds), "chance": .25}]})
+    when("create", "coffee/beans_milling", {"type": "create:milling", "ingredients": [item(B["coffee_cherries"])], "processing_time": 50, "results": [stack(B["coffee_beans"]), {**stack(B["coffee_beans"]), "chance": .25}]})
+    for name, base, parts, n in (("coffee", "water", [grounds] * 3, 3), ("espresso", "water", [grounds] * 4, 2), ("latte", "milk", [grounds] * 3 + [sugar], 3), ("mocha", "milk", [grounds] * 3 + [cocoa, cocoa, sugar], 3)):
+        recipe("stockpot/" + name, {"type": "kaleidoscope_cookery:stockpot", "soup_base": "minecraft:" + base, "ingredients": [item(p) for p in parts], "result": stack(B[name], n), "carrier": item("minecraft:glass_bottle")})
+        drink(name, 2 if name == "espresso" else 5, 2)
+    shapeless("iced_coffee", [B["coffee"], "minecraft:ice", sugar], B["iced_coffee"]); drink("iced_coffee", 7, 3)
+    shapeless("chocolate_coffee_beans", [B["roasted_coffee_beans"]] * 2 + [cocoa, sugar], B["chocolate_coffee_beans"], 4)
+    shapeless("tiramisu", [grounds, grounds, milk, "#c:eggs", sugar, "minecraft:bread", cocoa], B["tiramisu"], 2)
+    compost.update({B["coffee_cherries"]: .3, B["coffee_beans"]: .3, grounds: .3})
+    age = lambda **a: {"condition": "minecraft:block_state_property", "block": W + "coffee_bush", "properties": a}
+    ripe = age(age="4")
+    drops("coffee_bush", pool({"type": "minecraft:item", "name": B["coffee_beans"]}),
+          pool({"type": "minecraft:item", "name": B["coffee_cherries"], "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 3}}]}, ripe))
+    tag("c/tags/item/crops", ["#c:crops/coffee"]); tag("c/tags/item/crops/coffee", [B["coffee_cherries"]])
+    tag("minecraft/tags/block/bee_growables", [W + "coffee_bush"])
+    # a few ripe bushes in warm, green places
+    save("wildorchard/worldgen/configured_feature/wild_coffee.json", {"type": "minecraft:random_patch", "config": {"tries": 24, "xz_spread": 4, "y_spread": 2, "feature": {
+        "feature": {"type": "minecraft:simple_block", "config": {"to_place": {"type": "minecraft:simple_state_provider", "state": {"Name": W + "coffee_bush", "Properties": {"age": "4"}}}}},
+        "placement": [{"type": "minecraft:block_predicate_filter", "predicate": {"type": "minecraft:all_of", "predicates": [{"type": "minecraft:matching_blocks", "blocks": ["minecraft:air", "minecraft:short_grass", "minecraft:fern"]},
+                      {"type": "minecraft:matching_blocks", "offset": [0, -1, 0], "blocks": "minecraft:grass_block"}]}}]}}})
+    save("wildorchard/worldgen/placed_feature/wild_coffee.json", {"feature": W + "wild_coffee", "placement": [{"type": "minecraft:rarity_filter", "chance": 12}, {"type": "minecraft:in_square"}, {"type": "minecraft:heightmap", "heightmap": "MOTION_BLOCKING_NO_LEAVES"}, {"type": "minecraft:biome"}]})
+    tag("wildorchard/tags/worldgen/biome/has_coffee", ["#minecraft:is_jungle", "#minecraft:is_savanna", "?#c:is_jungle", "?#c:is_savanna"])
+    save("wildorchard/neoforge/biome_modifier/wild_coffee.json", {"type": "neoforge:add_features", "biomes": "#wildorchard:has_coffee", "features": W + "wild_coffee", "step": "vegetal_decoration"})
+    return [B["coffee_beans"]], [B[n] for n in ("coffee", "espresso", "latte", "mocha", "iced_coffee", "chocolate_coffee_beans", "tiramisu", "coffee_cherries")]
+
+
 def main():
     shutil.rmtree(DATA, ignore_errors=True)
     seeds_all, slices, jams, juices, pies, fruits, leaves, saplings, hanging, dried, compost = [], [], [], [], [], [], [], [], [], [], {}
@@ -157,14 +192,15 @@ def main():
 
     # apple pie, apple cider, apple juice and fruit salad already have a recipe elsewhere in the pack: no second one here
     guests(slices, jams, juices, dried, compost)
+    coffee_seeds, coffee_foods = coffee(compost)
     tag("wildorchard/tags/item/dried_fruit", dried)
     tag("wildorchard/tags/item/slices", slices); tag("wildorchard/tags/item/jams", jams)
     shapeless("jam_toast", ["minecraft:bread", "#wildorchard:jams"], W + "jam_toast", 2)
     compost.update({d: .3 for d in dried})
     save("neoforge/data_maps/item/compostables.json", {"values": {k: {"chance": v} for k, v in compost.items()}})
 
-    for t, v in {"c/tags/item/foods/fruit": fruits, "c/tags/item/foods/pie": [p + "_slice" for p in pies], "c/tags/item/foods/edible_when_placed": pies, "c/tags/item/drinks/juice": juices, "c/tags/item/seeds": seeds_all + [W + "olive_pit", W + "gildfruit_seeds"],
-                 "c/tags/item/foods": slices + jams + juices + dried + [p + "_slice" for p in pies] + [W + n for n in ("enchanted_golden_apple_jam", "honey_glazed_carrots", "black_apple_crumble", "root_fruit_stew", "golden_fruit_salad", "jam_toast", "pitted_olives", "marinated_olives", "olive_focaccia", "olive_salad", "coconut_water", "coconut_macaroon")], "minecraft/tags/item/leaves": leaves,
+    for t, v in {"c/tags/item/foods/fruit": fruits, "c/tags/item/foods/pie": [p + "_slice" for p in pies], "c/tags/item/foods/edible_when_placed": pies, "c/tags/item/drinks/juice": juices, "c/tags/item/seeds": seeds_all + [W + "olive_pit", W + "gildfruit_seeds"] + coffee_seeds,
+                 "c/tags/item/foods": coffee_foods + slices + jams + juices + dried + [p + "_slice" for p in pies] + [W + n for n in ("enchanted_golden_apple_jam", "honey_glazed_carrots", "black_apple_crumble", "root_fruit_stew", "golden_fruit_salad", "jam_toast", "pitted_olives", "marinated_olives", "olive_focaccia", "olive_salad", "coconut_water", "coconut_macaroon")], "minecraft/tags/item/leaves": leaves,
                  "minecraft/tags/block/leaves": leaves, "minecraft/tags/block/saplings": saplings, "minecraft/tags/block/mineable/hoe": leaves, "minecraft/tags/block/sword_efficient": hanging + saplings}.items(): tag(t, v)
 
     # wild fruit: in one of six chunks, after all plants and trees; it only looks for leaves and never touches the ground

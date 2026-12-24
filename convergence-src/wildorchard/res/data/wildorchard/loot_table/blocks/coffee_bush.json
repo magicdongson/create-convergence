@@ -1,0 +1,43 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "wildorchard:coffee_beans"
+    }
+   ],
+   "conditions": []
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "wildorchard:coffee_cherries",
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 2,
+        "max": 3
+       }
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "wildorchard:coffee_bush",
+     "properties": {
+      "age": "4"
+     }
+    }
+   ]
+  }
+ ]
+}

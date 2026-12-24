@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "wildorchard:ground_coffee"
+  },
+  {
+   "item": "wildorchard:ground_coffee"
+  },
+  {
+   "tag": "c:drinks/milk"
+  },
+  {
+   "tag": "c:eggs"
+  },
+  {
+   "item": "minecraft:sugar"
+  },
+  {
+   "item": "minecraft:bread"
+  },
+  {
+   "item": "minecraft:cocoa_beans"
+  }
+ ],
+ "result": {
+  "id": "wildorchard:tiramisu",
+  "count": 2
+ }
+}

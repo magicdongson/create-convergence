@@ -690,10 +690,11 @@ def main():
         for n, img in things.items(): store(img, "item/" + n); flat(n)
     store(pie_crust(), "block/pie_crust")
     store(item_toast(), "item/jam_toast"); flat("jam_toast")
-    import art_foliage, art_guests, art_variants
+    import art_foliage, art_guests, art_variants, art_coffee
     art_foliage.main(lang)
     art_guests.main(lang)
     art_variants.main(lang)
+    art_coffee.main(lang)
     save("lang/en_us.json", dict(sorted(lang.items())))
 
 

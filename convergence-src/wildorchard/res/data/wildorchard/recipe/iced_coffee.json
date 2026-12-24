@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "wildorchard:coffee"
+  },
+  {
+   "item": "minecraft:ice"
+  },
+  {
+   "item": "minecraft:sugar"
+  }
+ ],
+ "result": {
+  "id": "wildorchard:iced_coffee",
+  "count": 1
+ }
+}

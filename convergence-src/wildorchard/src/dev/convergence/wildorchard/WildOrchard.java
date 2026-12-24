@@ -34,6 +34,8 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.BasicItemListing;
+import net.neoforged.neoforge.event.village.WandererTradesEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import vectorwing.farmersdelight.common.block.PieBlock;
@@ -46,6 +48,10 @@ public final class WildOrchard {
     private static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, ID);
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
     private static final List<Supplier<Item>> SHOWN = new ArrayList<>();
+    static final DeferredHolder<Block, CoffeeBushBlock> COFFEE_BUSH = BLOCKS.register("coffee_bush", () -> new CoffeeBushBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT)
+        .noCollission().noOcclusion().instabreak().randomTicks().sound(SoundType.SWEET_BERRY_BUSH).ignitedByLava().pushReaction(PushReaction.DESTROY)));
+    static final DeferredHolder<Item, Item> COFFEE_CHERRIES = item("coffee_cherries", p -> new Item(p.food(food(1, 0.2F).fast().build())));
+    static final DeferredHolder<Item, Item> COFFEE_BEANS = item("coffee_beans", p -> new ItemNameBlockItem(COFFEE_BUSH.get(), p));
 
     static {
         FEATURES.register("wild_fruit", Wild.FruitFeature::new);
@@ -105,6 +111,12 @@ public final class WildOrchard {
         guest("betternether", "black_apple_crumble", p -> new Item(p.stacksTo(16).craftRemainder(Items.BOWL).food(food(8, 0.6F).usingConvertsTo(Items.BOWL).build())));
         guest("subterrous", "root_fruit_stew", p -> new Item(p.stacksTo(16).craftRemainder(Items.BOWL).food(food(9, 0.7F).usingConvertsTo(Items.BOWL).build())));
         item("golden_fruit_salad", p -> new Item(p.stacksTo(16).craftRemainder(Items.BOWL).food(blessed(food(9, 1F).alwaysEdible().usingConvertsTo(Items.BOWL), 2, 0).build())));
+        for (String n : List.of("roasted_coffee_beans", "ground_coffee")) item(n, Item::new);
+        for (String n : List.of("coffee", "espresso", "iced_coffee")) item(n, p -> new Drink(p, bottled(1, 0.2F)));
+        item("latte", p -> new Drink(p, bottled(3, 0.4F)));
+        item("mocha", p -> new Drink(p, bottled(4, 0.4F)));
+        item("chocolate_coffee_beans", p -> new Item(p.food(food(2, 0.3F).fast().alwaysEdible().build())));
+        item("tiramisu", p -> new Item(p.food(food(8, 0.6F).build())));
         item("jam_toast", p -> new Item(p.food(food(7, 0.6F).build())));
         TABS.register("main", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.wildorchard")).icon(() -> new ItemStack(Fruit.PEAR.item()))
             .displayItems((params, out) -> SHOWN.forEach(i -> out.accept(i.get()))).build());
@@ -117,6 +129,8 @@ public final class WildOrchard {
         TABS.register(bus);
         container.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
         NeoForge.EVENT_BUS.addListener(Wild::tick);
+        // coffee only grows wild in new chunks; an old world gets it from the trader
+        NeoForge.EVENT_BUS.addListener((WandererTradesEvent e) -> e.getGenericTrades().add(new BasicItemListing(3, new ItemStack(COFFEE_BEANS.get(), 2), 6, 1)));
     }
 
     public static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(ID, path); }

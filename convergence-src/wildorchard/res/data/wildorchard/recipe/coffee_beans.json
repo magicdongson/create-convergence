@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "wildorchard:coffee_cherries"
+  }
+ ],
+ "result": {
+  "id": "wildorchard:coffee_beans",
+  "count": 1
+ }
+}

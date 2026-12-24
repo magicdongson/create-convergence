@@ -1,0 +1,7 @@
+{
+ "criteria": {
+  "eaten": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

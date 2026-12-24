@@ -1,0 +1,32 @@
+{
+ "values": [
+  {
+   "id": "wildorchard:coffee",
+   "required": false
+  },
+  {
+   "id": "wildorchard:espresso",
+   "required": false
+  },
+  {
+   "id": "wildorchard:latte",
+   "required": false
+  },
+  {
+   "id": "wildorchard:mocha",
+   "required": false
+  },
+  {
+   "id": "wildorchard:iced_coffee",
+   "required": false
+  },
+  {
+   "id": "wildorchard:chocolate_coffee_beans",
+   "required": false
+  },
+  {
+   "id": "wildorchard:tiramisu",
+   "required": false
+  }
+ ]
+}

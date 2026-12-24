@@ -1,0 +1,26 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:milling",
+ "ingredients": [
+  {
+   "item": "wildorchard:coffee_cherries"
+  }
+ ],
+ "processing_time": 50,
+ "results": [
+  {
+   "id": "wildorchard:coffee_beans",
+   "count": 1
+  },
+  {
+   "id": "wildorchard:coffee_beans",
+   "count": 1,
+   "chance": 0.25
+  }
+ ]
+}

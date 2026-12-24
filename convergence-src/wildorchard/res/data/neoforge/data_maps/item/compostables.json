@@ -138,6 +138,15 @@
   "wildorchard:gildfruit_seeds": {
    "chance": 0.3
   },
+  "wildorchard:coffee_cherries": {
+   "chance": 0.3
+  },
+  "wildorchard:coffee_beans": {
+   "chance": 0.3
+  },
+  "wildorchard:ground_coffee": {
+   "chance": 0.3
+  },
   "wildorchard:dried_apple": {
    "chance": 0.3
   },

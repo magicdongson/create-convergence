@@ -1,0 +1,25 @@
+{
+ "type": "kaleidoscope_cookery:stockpot",
+ "soup_base": "minecraft:water",
+ "ingredients": [
+  {
+   "item": "wildorchard:ground_coffee"
+  },
+  {
+   "item": "wildorchard:ground_coffee"
+  },
+  {
+   "item": "wildorchard:ground_coffee"
+  },
+  {
+   "item": "wildorchard:ground_coffee"
+  }
+ ],
+ "result": {
+  "id": "wildorchard:espresso",
+  "count": 2
+ },
+ "carrier": {
+  "item": "minecraft:glass_bottle"
+ }
+}

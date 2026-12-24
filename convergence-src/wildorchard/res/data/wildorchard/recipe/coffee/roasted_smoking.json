@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:smoking",
+ "category": "food",
+ "ingredient": {
+  "item": "wildorchard:coffee_beans"
+ },
+ "result": {
+  "id": "wildorchard:roasted_coffee_beans"
+ },
+ "experience": 0.1,
+ "cookingtime": 100
+}

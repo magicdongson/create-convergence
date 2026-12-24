@@ -1,0 +1,13 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "c:gems/source"
+   }
+  }
+ ],
+ "type": "flavorbuffs:infusing",
+ "infusion": "arcane"
+}

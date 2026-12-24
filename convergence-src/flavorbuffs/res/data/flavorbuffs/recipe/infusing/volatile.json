@@ -1,0 +1,20 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "flavorbuffs:reagents/blaze_powder"
+   }
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "flavorbuffs:reagents/gunpowder"
+   }
+  }
+ ],
+ "type": "flavorbuffs:infusing",
+ "infusion": "volatile"
+}

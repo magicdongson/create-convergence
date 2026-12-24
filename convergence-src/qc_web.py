@@ -84,6 +84,8 @@ MODS = {
                 "Bosses in lairs across all three worlds. Each drops the material for its own weapon or armor."),
     "kaleido": ("Kaleidoscope Kitchen", "kaleidoscope_cookery:pot", FOOD, ["kaleidoscope_cookery", "kaleidoscope_nether", "kaleidoscope_chinesefood"], ["kc.stove", "kc.wok", "kc.stockpot", "kc.teapot", "kn.intro", "kf.intro"],
                 "The pack's one kitchen: a hands-on wok, stockpot, steamer and teapot, with Nether and Chinese dishes."),
+    "brew": ("Orchard & Infusions", "wildorchard:coffee", FOOD, ["wildorchard", "flavorbuffs"], ["cb.intro", "cb.coffee", "cb.caffeinated", "cb.washed", "cb.over", "cb.price"],
+             "Wild fruit, coffee and infused food. Redstone washed by a Create fan, Source Gems and ghast tears all go into lunch."),
     "framed": ("FramedBlocks", "framedblocks:framing_saw", HOME, ["framedblocks"], ["d.cube", "d.saw", "d.power", "d.paste"],
                "Blocks in any shape that copy any texture. Use them to dress up machines."),
 }

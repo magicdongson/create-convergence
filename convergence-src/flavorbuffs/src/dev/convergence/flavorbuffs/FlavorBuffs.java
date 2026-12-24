@@ -55,7 +55,7 @@ public final class FlavorBuffs {
         });
         Dishes.register(modBus);
         Overeating.register(modBus);
-        Drinks.register(modBus);
+        Infusions.register(modBus);
         if (FMLEnvironment.dist.isClient()) FlavorBuffsClient.init(modBus, container);
         NeoForge.EVENT_BUS.addListener(FlavorBuffs::onEat);
         NeoForge.EVENT_BUS.addListener(FlavorBuffs::onCommands);
@@ -107,8 +107,11 @@ public final class FlavorBuffs {
         }
     }
 
+    /** Steps behind a food, or -1 where they do not count: a coffee is as strong as its rule says, whatever went into it. */
+    private static int steps(ItemStack stack) { return stack.is(Drinks.COFFEE) ? -1 : Sources.steps(stack.getItem()); }
+
     static Tier tierFor(ItemStack stack) {
-        int src = config.sourceScaling ? Sources.of(stack.getItem()) : 0, steps = Sources.steps(stack.getItem());
+        int src = config.sourceScaling ? Sources.of(stack.getItem()) : 0, steps = steps(stack);
         Tier t = !config.depthScaling || steps < 0 ? Tier.of(1, "") : Tier.of(steps, BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
         return t.withSource(src);
     }
@@ -125,50 +128,64 @@ public final class FlavorBuffs {
         if (!c.enabled) return;
         FoodProperties food = Drinks.food(stack);
         if (food == null) return;
-        Drinks.Infusion by = Drinks.infusion(stack);
-        // the game has just given the drink's own effects; an infusion tops them up
+        Infusion by = Infusions.on(stack);
+        // the game has just given the food's own effects; an infusion tops them up
         if (by != null) for (var p : food.effects()) {
-            if (player.getRandom().nextFloat() < p.probability() && !p.effect().getEffect().value().isInstantenous()) player.addEffect(Drinks.infused(p.effect(), by));
+            if (player.getRandom().nextFloat() < p.probability() && !p.effect().getEffect().value().isInstantenous()) player.addEffect(Infusion.on(p.effect(), by));
         }
-        List<Eff> effs = c.effectsFor(stack);
-        if (effs.isEmpty()) return;
+        for (Given g : given(stack, food, by)) if (g.chance >= 1 || player.getRandom().nextDouble() < g.chance) player.addEffect(new MobEffectInstance(g.effect));
+        if (by != null) Infusions.eaten(player, by);
+    }
+
+    private record Given(MobEffectInstance effect, double chance) {}
+
+    /** The flavor of a food and what its infusion adds. Where both give the same effect the stronger one counts, then the longer. */
+    private static java.util.Collection<Given> given(ItemStack stack, FoodProperties food, Infusion by) {
+        Map<Holder<MobEffect>, Given> all = new LinkedHashMap<>();
         Tier tier = tierFor(stack);
-        for (Eff eff : effs) {
-            if (eff.chance < 1.0 && player.getRandom().nextDouble() >= eff.chance) continue;
-            player.addEffect(Drinks.infused(new MobEffectInstance(eff.effect, eff.ticks(food, c, tier), eff.amplifier + tier.bonusAmp, false, true, true), by));
-        }
+        for (Eff eff : config.effectsFor(stack))
+            all.put(eff.effect, new Given(Infusion.on(new MobEffectInstance(eff.effect, eff.ticks(food, config, tier), eff.amplifier + tier.bonusAmp, false, true, true), by), eff.chance));
+        if (by != null) for (MobEffectInstance i : by.given()) all.merge(i.getEffect(), new Given(i, 1), (a, b) ->
+                a.effect.getAmplifier() > b.effect.getAmplifier() || a.effect.getAmplifier() == b.effect.getAmplifier() && a.effect.getDuration() > b.effect.getDuration() ? a : b);
+        return all.values();
     }
 
     private static void onTooltip(ItemTooltipEvent e) {
         Config c = config;
         if (!c.enabled || !c.showTooltips) return;
         ItemStack stack = e.getItemStack();
+        List<Component> tip = e.getToolTip();
+        MutableComponent makes = Component.empty();
+        for (Infusion i : Infusion.ALL.values()) if (i.reagents().stream().anyMatch(stack::is))
+            makes.append(makes.getSiblings().isEmpty() ? "" : ", ").append(Component.translatable("flavorbuffs.infusion." + i.id()).withColor(i.colour()));
+        if (!makes.getSiblings().isEmpty()) tip.add(Component.translatable("flavorbuffs.reagent", makes).withStyle(ChatFormatting.GRAY));
         FoodProperties food = Drinks.food(stack);
         if (food == null) return;
-        List<Component> tip = e.getToolTip();
         List<Component> add = new ArrayList<>();
-        Drinks.Infusion by = Drinks.infusion(stack);
-        if (by != null) add.add(Component.translatable("flavorbuffs.infusion." + by.id).withStyle(by == Drinks.Infusion.POTENT ? ChatFormatting.YELLOW : ChatFormatting.RED));
-        List<Eff> effs = c.effectsFor(stack);
+        Infusion by = Infusions.on(stack);
+        if (by != null) for (String part : List.of("", ".how", ".price")) {
+            String key = "flavorbuffs.infusion." + by.id() + part;
+            MutableComponent text = Component.translatable(key);
+            if (net.minecraft.locale.Language.getInstance().has(key) && !text.getString().isEmpty())
+                add.add(part.isEmpty() ? Component.literal("Infused: ").append(text).withColor(by.colour()) : Component.literal(" ").append(text).withStyle(part.equals(".price") ? ChatFormatting.RED : ChatFormatting.GRAY));
+        }
+        var effs = given(stack, food, by);
         if (!effs.isEmpty()) {
             Tier tier = tierFor(stack);
             String head = "Flavor:";
-            if (c.depthScaling && Sources.steps(stack.getItem()) >= 0) {
+            if (c.depthScaling && steps(stack) >= 0) {
                 String steps = tier.depth == 0 ? "raw, weaker" : tier.depth == 1 ? "1 step"
                         : tier.depth + (tier.depth >= Depth.MAX ? "+" : "") + " steps, " + tier.label;
                 head = "Flavor (" + steps + (tier.source > 0 ? "; " + Sources.LABELS[tier.source] : "") + "):";
             }
             add.add(Component.literal(head).withStyle(ChatFormatting.GOLD));
-            for (Eff eff : effs) {
-                MobEffectInstance i = Drinks.infused(new MobEffectInstance(eff.effect, eff.ticks(food, c, tier), eff.amplifier + tier.bonusAmp), by);
-                add.add(line(i.getEffect(), i.getAmplifier(), i.getDuration(), eff.chance));
-            }
+            for (Given g : effs) add.add(line(g.effect.getEffect(), g.effect.getAmplifier(), g.effect.getDuration(), g.chance));
         }
         // what the food does by itself (golden apples and most modded meals), unless its own mod already says so
         String said = tip.stream().skip(1).map(Component::getString).collect(java.util.stream.Collectors.joining("\n"));
         List<Component> own = new ArrayList<>();
         for (var p : food.effects()) {
-            MobEffectInstance i = p.effect().getEffect().value().isInstantenous() ? p.effect() : Drinks.infused(p.effect(), by);
+            MobEffectInstance i = Infusion.on(p.effect(), by);
             if (!said.contains(i.getEffect().value().getDisplayName().getString())) own.add(line(i.getEffect(), i.getAmplifier(), i.getDuration(), p.probability()));
         }
         if (!own.isEmpty()) {

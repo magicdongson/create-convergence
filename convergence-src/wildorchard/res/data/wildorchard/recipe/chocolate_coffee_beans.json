@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "wildorchard:roasted_coffee_beans"
+  },
+  {
+   "item": "wildorchard:roasted_coffee_beans"
+  },
+  {
+   "item": "minecraft:cocoa_beans"
+  },
+  {
+   "item": "minecraft:sugar"
+  }
+ ],
+ "result": {
+  "id": "wildorchard:chocolate_coffee_beans",
+  "count": 4
+ }
+}

@@ -1,5 +1,13 @@
 {
  "values": [
+  "wildorchard:coffee",
+  "wildorchard:espresso",
+  "wildorchard:latte",
+  "wildorchard:mocha",
+  "wildorchard:iced_coffee",
+  "wildorchard:chocolate_coffee_beans",
+  "wildorchard:tiramisu",
+  "wildorchard:coffee_cherries",
   "wildorchard:apple_slice",
   "wildorchard:pear_slice",
   "wildorchard:plum_slice",

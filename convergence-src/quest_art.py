@@ -724,8 +724,8 @@ def flow(name, title, sub, inputs, machine, mlabel, outputs, heat=None):
     return _save(im, name)
 
 
-def strip(name, title, nodes, accent=BRASS):
-    """Row of (item_id, label) with arrows. Up to 7 nodes."""
+def strip(name, title, nodes, accent=BRASS, arrows=True):
+    """Row of (item_id, label), with arrows if they are steps. Up to 7 nodes."""
     n = len(nodes)
     nw = 60 if n <= 7 else 52
     W = 16 + n * nw + (n - 1) * 14 + 16
@@ -738,7 +738,7 @@ def strip(name, title, nodes, accent=BRASS):
         slot(im, x + (nw - 36) // 2, 30, it, 1, 36)
         for j, line in enumerate(wrap(lbl, nw // 7)[:maxl]):
             text_c(im, x + nw // 2, 72 + j * 10, line, CREAM)
-        if i < n - 1:
+        if arrows and i < n - 1:
             arrow(im, x + nw - 2, 49, accent, w=16)
     return _save(im, name)
 

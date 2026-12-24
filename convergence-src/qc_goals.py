@@ -8,8 +8,8 @@ GOLD = (255, 220, 110)
 WISHES = [  # band, colour, then: key, icon, title, hint, quests from easiest to most advanced
     ("Getting around", (100, 195, 230), [
         ("travel", "minecraft:leather_boots", "I want to travel faster",
-         "A good horse beats walking. Later, wind, wheels and rails can all carry you.",
-         "n.horse k.sail k.wheel v.track"),
+         "A strong coffee helps, a good horse helps more. Later, wind, wheels and rails can all carry you.",
+         "cb.coffee n.horse k.sail k.wheel v.track"),
         ("fly", "minecraft:feather", "I want to fly",
          "A few feathers can carry you down a mountain. A ritual, a balloon or a pair of wings can carry you up.",
          "f.glider ar.flight k.envelope be.elytra x.elytra"),
@@ -70,7 +70,7 @@ WISHES = [  # band, colour, then: key, icon, title, hint, quests from easiest to
     ]),
 ]
 LABEL = {
-    "oc.djinni": "Bound Djinni",    "oc.remote": "Storage Remote", "oc.storage": "Spirit Storage", "oc.familiar": "Familiars", "ie.crusher": "Big Crusher", "ie.excavator": "Excavator", "ie.diesel": "Diesel Power", "pp.chest": "Steam Armor",  # short names under the pictures, where the quest's own title is long or unclear
+    "cb.coffee": "Coffee", "oc.djinni": "Bound Djinni",    "oc.remote": "Storage Remote", "oc.storage": "Spirit Storage", "oc.familiar": "Familiars", "ie.crusher": "Big Crusher", "ie.excavator": "Excavator", "ie.diesel": "Diesel Power", "pp.chest": "Steam Armor",  # short names under the pictures, where the quest's own title is long or unclear
     "p.augment": "Backpack Upgrades", "p.token": "Bigger Backpack", "n.horse": "Better Horses", "n.cart": "Horse Cart", "k.sail": "Sailing", "k.wheel": "Cars",
     "v.track": "Trains", "ar.flight": "Flight Ritual", "k.envelope": "Airships", "x.elytra": "Ignitium Elytra", "th.grapple": "Grapple Gun",
     "f.sculkarmor": "Silent Armor", "bn.intro": "The Nether", "be.intro": "The End", "be.portal": "Eternal Portal", "uf.enter": "The Upfall",

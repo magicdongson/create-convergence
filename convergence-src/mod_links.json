@@ -503,7 +503,7 @@
 ]
 ],
 "betternether create": [
-38,
+39,
 [
 "cataclysm:flame_eye",
 "alloygear:molten_cincinnasite",
@@ -547,7 +547,7 @@
 ]
 ],
 "betternether kaleidoscope_cookery": [
-6,
+7,
 [
 "kaleidoscope_nether:black_apple_salad",
 "kaleidoscope_nether:ruby_steak",
@@ -566,6 +566,13 @@
 1,
 [
 "betternether:nether_ruby"
+]
+],
+"betternether wildorchard": [
+2,
+[
+"betternether:black_apple_seed",
+"betternether:black_apple_seed"
 ]
 ],
 "bioscanner create": [
@@ -831,6 +838,12 @@
 "firebox:firebox"
 ]
 ],
+"create flavorbuffs": [
+1,
+[
+"flavorbuffs:washed_redstone"
+]
+],
 "create framedblocks": [
 44,
 [
@@ -880,7 +893,7 @@
 ]
 ],
 "create kaleidoscope_cookery": [
-33,
+35,
 [
 "ends_delight:ender_noodle",
 "farmersdelight:dumplings",
@@ -944,7 +957,7 @@
 ]
 ],
 "create natures_spirit": [
-54,
+56,
 [
 "createaddition:seed_oil",
 "createaddition:seed_oil",
@@ -1006,7 +1019,7 @@
 ]
 ],
 "create subterrous": [
-53,
+55,
 [
 "cataclysm:mech_eye",
 "subterrous:wolfram_axe",
@@ -1043,7 +1056,7 @@
 ]
 ],
 "create upfall": [
-20,
+21,
 [
 "alloygear:molten_levitite",
 "alloygear:molten_nimbusite",
@@ -1064,6 +1077,14 @@
 "waystones:blackstone_waystone",
 "waystones:deepslate_waystone",
 "waystones:end_stone_waystone"
+]
+],
+"create wildorchard": [
+21,
+[
+"wildorchard:honeyed_apple_slice",
+"wildorchard:coffee_beans",
+"wildorchard:ground_coffee"
 ]
 ],
 "create_dragons_plus create_enchantment_industry": [
@@ -1377,7 +1398,7 @@
 ]
 ],
 "farmersdelight kaleidoscope_cookery": [
-76,
+78,
 [
 "arsdelight:frostaya_mutton",
 "arsdelight:wilden_stew",
@@ -1481,8 +1502,16 @@
 "flavorbuffs:primal_skewer"
 ]
 ],
+"farmersdelight wildorchard": [
+8,
+[
+"wildorchard:cherry_pie",
+"wildorchard:lemon_pie",
+"wildorchard:olive_salad"
+]
+],
 "flavorbuffs kaleidoscope_cookery": [
-9,
+10,
 [
 "flavorbuffs:clam_chowder",
 "flavorbuffs:cloudgrazer_stew",
@@ -1760,6 +1789,13 @@
 "flavorbuffs:mammoth_pot_roast"
 ]
 ],
+"kaleidoscope_cookery natures_spirit": [
+2,
+[
+"natures_spirit:coconut_shell",
+"wildorchard:olive_pit"
+]
+],
 "kaleidoscope_cookery oceansdelight": [
 9,
 [
@@ -1776,10 +1812,18 @@
 "oreganized:electrum_knife"
 ]
 ],
-"kaleidoscope_cookery upfall": [
-1,
+"kaleidoscope_cookery subterrous": [
+2,
 [
-"flavorbuffs:cloudgrazer_stew"
+"wildorchard:golden_root_fruit_slice",
+"wildorchard:root_fruit_slice"
+]
+],
+"kaleidoscope_cookery upfall": [
+2,
+[
+"flavorbuffs:cloudgrazer_stew",
+"wildorchard:gildfruit_seeds"
 ]
 ],
 "kaleidoscope_cookery wan_ancient_beasts": [
@@ -1788,6 +1832,14 @@
 "flavorbuffs:dino_roast",
 "flavorbuffs:primal_stew",
 "flavorbuffs:toxlacanth_roll"
+]
+],
+"kaleidoscope_cookery wildorchard": [
+68,
+[
+"wildorchard:apple_seeds",
+"betternether:black_apple_seed",
+"wildorchard:carrot_slice"
 ]
 ],
 "kaleidoscope_nether mynethersdelight": [
@@ -1824,6 +1876,14 @@
 "legendarysurvivaloverhaul:seasonal_calendar"
 ]
 ],
+"natures_spirit wildorchard": [
+5,
+[
+"natures_spirit:coconut_shell",
+"wildorchard:olive_pit",
+"wildorchard:coconut_water"
+]
+],
 "occultism thaumaturge": [
 2,
 [
@@ -1852,6 +1912,14 @@
 "protection_pixel:maneuveringwing"
 ]
 ],
+"subterrous wildorchard": [
+4,
+[
+"wildorchard:golden_root_fruit_slice",
+"wildorchard:root_fruit_slice",
+"wildorchard:golden_root_fruit_slice"
+]
+],
 "thaumaturge trading_floor": [
 1,
 [
@@ -1864,6 +1932,13 @@
 "waystones:blackstone_waystone",
 "waystones:deepslate_waystone",
 "waystones:end_stone_waystone"
+]
+],
+"upfall wildorchard": [
+2,
+[
+"wildorchard:gildfruit_seeds",
+"wildorchard:gildfruit_seeds"
 ]
 ]
 }

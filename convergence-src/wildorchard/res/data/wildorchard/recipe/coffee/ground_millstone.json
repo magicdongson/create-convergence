@@ -1,0 +1,10 @@
+{
+ "type": "kaleidoscope_cookery:millstone",
+ "ingredient": {
+  "item": "wildorchard:roasted_coffee_beans"
+ },
+ "result": {
+  "id": "wildorchard:ground_coffee",
+  "count": 1
+ }
+}

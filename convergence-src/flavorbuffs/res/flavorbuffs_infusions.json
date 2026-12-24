@@ -1,0 +1,223 @@
+{
+ "lasting": {
+  "last": 2.5,
+  "level": 0,
+  "gives": [],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "c:dusts/redstone"
+  ],
+  "colour": "c81414"
+ },
+ "potent": {
+  "last": 0.5,
+  "level": 1,
+  "gives": [],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "c:dusts/glowstone"
+  ],
+  "colour": "f0c040"
+ },
+ "caffeinated": {
+  "last": 1.5,
+  "level": 0,
+  "gives": [
+   "speed:90",
+   "haste:90",
+   "flavorbuffs:quick_hands:90"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/coffee"
+  ],
+  "colour": "b07a4a"
+ },
+ "energized": {
+  "last": 2,
+  "level": 0,
+  "gives": [
+   "speed:180:1",
+   "haste:180:1",
+   "flavorbuffs:quick_hands:180:1"
+  ],
+  "lasts": 180,
+  "after": [
+   "flavorbuffs:energy_crash:60"
+  ],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/washed_redstone"
+  ],
+  "colour": "ff4a4a"
+ },
+ "overcharged": {
+  "last": 2,
+  "level": 1,
+  "gives": [
+   "speed:240:2",
+   "haste:240:2",
+   "flavorbuffs:quick_hands:240:2"
+  ],
+  "lasts": 240,
+  "after": [
+   "flavorbuffs:energy_crash:120:1",
+   "nausea:10",
+   "darkness:10"
+  ],
+  "special": "heart",
+  "reagents": [
+   "flavorbuffs:reagents/coffee",
+   "flavorbuffs:reagents/washed_redstone"
+  ],
+  "colour": "ff40a0"
+ },
+ "gilded": {
+  "last": 1.5,
+  "level": 0,
+  "gives": [
+   "luck:180",
+   "absorption:120"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "c:ingots/gold"
+  ],
+  "colour": "fbcf57"
+ },
+ "fiery": {
+  "last": 1,
+  "level": 0,
+  "gives": [
+   "strength:90",
+   "legendarysurvivaloverhaul:cold_resistance:180"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/blaze_powder"
+  ],
+  "colour": "ff8a20"
+ },
+ "frosted": {
+  "last": 1,
+  "level": 0,
+  "gives": [
+   "fire_resistance:60",
+   "legendarysurvivaloverhaul:heat_resistance:180"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/packed_ice"
+  ],
+  "colour": "8ad4ff"
+ },
+ "vital": {
+  "last": 1,
+  "level": 0,
+  "gives": [
+   "regeneration:30",
+   "health_boost:180"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/ghast_tear"
+  ],
+  "colour": "ff9ac0"
+ },
+ "arcane": {
+  "last": 1,
+  "level": 0,
+  "gives": [
+   "ars_nouveau:mana_regen:180:1"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "c:gems/source"
+  ],
+  "colour": "c080ff"
+ },
+ "phased": {
+  "last": 1,
+  "level": 0,
+  "gives": [
+   "slow_falling:90",
+   "jump_boost:90:1"
+  ],
+  "lasts": 90,
+  "after": [],
+  "special": "teleport",
+  "reagents": [
+   "c:ender_pearls"
+  ],
+  "colour": "30c8a0"
+ },
+ "hushed": {
+  "last": 1,
+  "level": 0,
+  "gives": [
+   "invisibility:120",
+   "night_vision:120"
+  ],
+  "lasts": 120,
+  "after": [
+   "darkness:20",
+   "slowness:10"
+  ],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/echo_shard"
+  ],
+  "colour": "2aa0b4"
+ },
+ "withered": {
+  "last": 1,
+  "level": 0,
+  "gives": [
+   "strength:120:1",
+   "resistance:120"
+  ],
+  "lasts": 120,
+  "after": [
+   "wither:8:1",
+   "weakness:30"
+  ],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/wither_rose"
+  ],
+  "colour": "8a8a9a"
+ },
+ "volatile": {
+  "last": 1,
+  "level": 0,
+  "gives": [
+   "strength:90:2",
+   "speed:90:1",
+   "fire_resistance:90"
+  ],
+  "lasts": 90,
+  "after": [],
+  "special": "burst",
+  "reagents": [
+   "flavorbuffs:reagents/blaze_powder",
+   "flavorbuffs:reagents/gunpowder"
+  ],
+  "colour": "ff5a14"
+ }
+}
