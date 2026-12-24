@@ -12,6 +12,7 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-24**
 
+- Fix glowing mobs drawn as a solid colour with a shader pack
 - Website: link the recipe explorer from the main page, refresh its recipes
 - Fix see-through particles, add keybind search, remove The Ravenous
 - Guide book slots and lying down in Nexus, a title screen, a visible eclipse, and a recipe explorer
@@ -23,10 +24,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - Fern teas instead of fern potions, Iraqi chai, and Essences that add a potion's effect to any food
 - Fix the crash when opening a Walker that carries a chest
 - Give the shader packs readable names: Eclipse Convergence and Eclipse Original
-
-**2026-12-23**
-
-- Sleeping bags and beds heal again: the night passes a little slower
 
 ## What do you want to do?
 
