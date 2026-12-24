@@ -53,6 +53,10 @@ public final class FlavorBuffs {
         modBus.addListener((net.neoforged.fml.event.config.ModConfigEvent e) -> {
             if (e.getConfig().getSpec() == Spec.SPEC && !(e instanceof net.neoforged.fml.event.config.ModConfigEvent.Unloading)) config = Config.fromSpec();
         });
+        modBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent e) -> e.enqueueWork(() -> {
+            perLevel("heat_resistance");
+            perLevel("cold_resistance");
+        }));
         Dishes.register(modBus);
         Overeating.register(modBus);
         Infusions.register(modBus);
@@ -78,6 +82,18 @@ public final class FlavorBuffs {
             boolean flat = flat(effect);
             return new MobEffectInstance(effect, (int) Math.round(seconds * 20 * scale * (flat ? t.flat() : t.duration)), flat ? 0 : amplifier + t.bonusAmp, false, true, true);
         }
+    }
+
+    /** Degrees one level of heat or cold resistance takes off. Legendary Survival Overhaul's own 1 is lost in a Nether 25 degrees too hot. */
+    private static final double DEGREES = 7.5;
+
+    private static void perLevel(String name) {
+        var id = ResourceLocation.fromNamespaceAndPath("legendarysurvivaloverhaul", name);
+        var effect = BuiltInRegistries.MOB_EFFECT.getHolder(id);
+        var attribute = BuiltInRegistries.ATTRIBUTE.getHolder(id);
+        if (effect.isEmpty() || attribute.isEmpty()) return;
+        // the same attribute again replaces what the effect had
+        effect.get().value().addAttributeModifier(attribute.get(), id.withSuffix("_modifier"), DEGREES, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE);
     }
 
     /** Effects that do the same on every level: where a better food would raise the level, these last longer instead. */

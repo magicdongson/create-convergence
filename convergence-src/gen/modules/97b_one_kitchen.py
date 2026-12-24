@@ -32,8 +32,8 @@ STATIONS = {FD + "cooking_pot": KC + "stockpot", FD + "skillet": KC + "pot", FD 
             FD + "stove": KC + "stove", MND + "blackstone_cooking_pot": KC + "stockpot", MND + "nether_bricks_stove": KC + "stove",
             MND + "nether_bricks_soul_stove": KC + "stove", "ends_delight:end_stove": KC + "stove",
             "farmers_spell:cinderous_stove": KC + "stove"}
-HIDE_ALSO = [FD + "wild_tomatoes", FD + "wild_cabbages", FD + "skillet_cooking", FD + "rotten_tomato"]
-WILD_OFF = ["wild_tomatoes", "wild_rice", "wild_cabbages"]  # farmersdelight biome modifiers (worldgen)
+HIDE_ALSO = [FD + "wild_tomatoes", FD + "skillet_cooking", FD + "rotten_tomato"]
+WILD_OFF = ["wild_tomatoes", "wild_rice"]  # farmersdelight biome modifiers (worldgen)
 # loot modifiers that would now double a Kaleidoscope Nether drop on hoglins (it adds its own hide and ham)
 LOOT_OFF = ["mynethersdelight:scavenging_hoglin_hide", "farmersdelight:scavenging_ham_from_hoglin",
             "farmersdelight:scavenging_smoked_ham_from_hoglin"]
@@ -435,6 +435,21 @@ def build(g):
     # worldgen: Farmer's Delight's wild crops that Kaleidoscope covers
     for w in WILD_OFF:
         g.file(f"data/farmersdelight/neoforge/biome_modifier/{w}.json", {"type": "neoforge:none"})
+    # wild cabbages stay: they drop Kaleidoscope's lettuce seeds. Farmer's Delight puts them on beaches only, so meadows get them too
+    def patch(block, ground):
+        return {"feature": {"type": "minecraft:simple_block", "config": {"to_place": {"type": "minecraft:simple_state_provider", "state": {"Name": block}}}},
+                "placement": [{"type": "minecraft:block_predicate_filter", "predicate": {"type": "minecraft:all_of", "predicates": [
+                    {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"},
+                    {"type": "minecraft:matching_block_tag", "offset": [0, -1, 0], "tag": ground}]}}]}
+    g.file("data/convergence/worldgen/configured_feature/wild_cabbages_inland.json", {"type": "farmersdelight:wild_crop", "config": {
+        "primary_feature": patch(FD + "wild_cabbages", "minecraft:dirt"), "secondary_feature": patch("minecraft:short_grass", "minecraft:dirt"),
+        "tries": 64, "xz_spread": 6, "y_spread": 3}})
+    g.file("data/convergence/worldgen/placed_feature/wild_cabbages_inland.json", {"feature": "convergence:wild_cabbages_inland", "placement": [
+        {"type": "minecraft:rarity_filter", "chance": 80}, {"type": "minecraft:in_square"},
+        {"type": "minecraft:heightmap", "heightmap": "MOTION_BLOCKING_NO_LEAVES"}, {"type": "minecraft:biome"}]})
+    g.file("data/convergence/neoforge/biome_modifier/wild_cabbages_inland.json", {"type": "farmersdelight:add_features_by_filter",
+        "allowed_biomes": "#minecraft:is_overworld", "denied_biomes": ["minecraft:lush_caves", "minecraft:mushroom_fields"],
+        "features": "convergence:wild_cabbages_inland", "min_temperature": 0.3, "max_temperature": 0.9, "step": "vegetal_decoration"})
 
     # tags: the loser counts wherever the winner does, knives of every kitchen work on the board, Create heats the wok
     g.tag("item", "c:hidden_from_recipe_viewers", sorted(set(canon) | set(stations) | {h for h in HIDE_ALSO if h in g.items}))

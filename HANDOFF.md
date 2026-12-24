@@ -656,3 +656,6 @@ Test: `run.py NAME script --shaders PACK.zip ...`. After changing the pack: `too
 - **The Ravenous is removed** on request. Our recipes and aspects that name it are conditional on the mod, so they simply switch off; Bio-Scanner uses its own recipe without it.
 - **Lootr** is in `mods.lock.json` (client and server): each player gets their own loot from world chests, and BetterEnd/BetterNether chests convert too.
 - **Glowing mobs were solid colour** with a shader pack (own Iron's Spells summons, spectral arrows): `LateDraws` painted the outline mask on the screen. It now leaves `rendertype_outline` alone.
+- **Heat and Cold Resistance take off 7.5 degrees a level** (`FlavorBuffs.perLevel`), not Legendary Survival Overhaul's 1: next to Nether lava it is 45, heat stroke starts at 32.5, so Sun Fern Tea (level II) did nothing you could notice. Now 30 with the tea, 23 with desert armor too. Test: `nexustest/run.py NAME heat`.
+- **Lettuce grows wild:** Farmer's Delight's wild cabbages are back (beaches, plus our own `wild_cabbages_inland` in mild biomes, about 1 patch in 65 chunks) and drop lettuce seeds. New chunks only. Test: `nexustest/run.py NAME wild`.
+- Rebuilding the pack jar on this PC re-renders the quest pictures differently; keep the published ones.

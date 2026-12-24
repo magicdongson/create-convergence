@@ -87,6 +87,8 @@ public final class NexusTest {
                     case "recipes" -> Recipes.main();
                     case "store" -> Store.main();
                     case "teas" -> Teas.main();
+                    case "heat" -> Heat.main();
+                    case "wild" -> Heat.wild();
                     case "superarmor" -> SuperArmor.main();
                     case "mounts" -> Mounts.main();
                     case "storages" -> Storages.storages(false);

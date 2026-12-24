@@ -3100,24 +3100,6 @@
         }
       ]
     },
-    "the_ravenous:screecher_echolocation_organ": {
-      "neoforge:conditions": [
-        {
-          "type": "neoforge:mod_loaded",
-          "modid": "the_ravenous"
-        }
-      ],
-      "value": [
-        {
-          "aspect": "thaumaturge:bestia",
-          "amount": 10
-        },
-        {
-          "aspect": "thaumaturge:sensus",
-          "amount": 20
-        }
-      ]
-    },
     "yagm:ghost_pearl": {
       "neoforge:conditions": [
         {
