@@ -27,7 +27,7 @@ chapter("brew", "&6Coffee & Infusions", W + "coffee", "world", "Wake up, dig fas
     Q("cb.iced", f"item:{W}iced_coffee", None, "Coffee, ice and sugar, in the crafting grid. Keeps the heat off you too.", "cb.coffee", 12.5, 0.25),
     Q("cb.sweets", f"item:{W}tiramisu+item:{W}chocolate_coffee_beans", "Dessert Counts", "Coffee you can chew. Both hold caffeine, so be careful with washed redstone.", "cb.coffee", 10, -4, opt=True),
     # infusions without a price --------------------------------------------------------------------------------
-    Q("cb.lasting", EAT + "lasting", "Lasting", "Eat a food infused with &credstone&r. Its own effects last two and a half times as long.", "cb.intro", -2.5, -1.5, icon="minecraft:redstone"),
+    Q("cb.lasting", EAT + "lasting", "Lasting", "Eat a food infused with &credstone&r. Its own effects last almost twice as long.", "cb.intro", -2.5, -1.5, icon="minecraft:redstone"),
     Q("cb.potent", EAT + "potent", "Potent", "Eat a food infused with &eglowstone dust&r. Its own effects are one level stronger, for half the time.", "cb.intro", -2.5, 1.5, icon="minecraft:glowstone_dust"),
     Q("cb.gilded", EAT + "gilded", "Gilded", "A &6gold ingot&r brings luck and extra hearts.", "cb.lasting", -5, -3, icon="minecraft:gold_ingot"),
     Q("cb.frosted", EAT + "frosted", "Frosted", "&bPacked ice&r keeps off heat, and fire for a short while.", "cb.lasting", -5, -1.5, icon="minecraft:packed_ice"),
@@ -38,10 +38,10 @@ chapter("brew", "&6Coffee & Infusions", W + "coffee", "world", "Wake up, dig fas
     Q("cb.caffeinated", EAT + "caffeinated", "Caffeinated", "Eat a food infused with &6ground coffee&r. A steak that makes you dig faster.", "cb.ground", 8, 0, icon=W + "ground_coffee", xp=40),
     Q("cb.washed", f"item:{FB}washed_redstone*4", "Clean Redstone", "Use redstone on a &9water cauldron&r: each level of water washes four. A Bamboo Tray in the wetting stage works too, and so does Create's fan blowing through water.\n"
       "Washed redstone works like coffee, only much harder.", "cb.intro", 3, 1.5, xp=30),
-    Q("cb.energized", EAT + "energized", "Energized", "Eat a food infused with &cwashed redstone&r: Speed II, Haste II and Quick Hands II for three minutes.\n---\nThen comes the &4Energy Crash&r: one minute of slow steps, slow swings and slow digging. Milk does not help.",
+    Q("cb.energized", EAT + "energized", "Energized", "Eat a food infused with &cwashed redstone&r: Speed II, Haste II and Quick Hands II for two minutes.\n---\nThen comes the &4Energy Crash&r: one minute of slow steps, slow swings and slow digging. Milk does not help.",
       "cb.washed", 5.5, 1.5, icon=FB + "washed_redstone", xp=50),
     Q("cb.over", EAT + "overcharged", "Overcharged", "Put ground coffee &6and&r washed redstone on one food, together or one after the other. A coffee drink needs only the redstone.\n"
-      "Level III of everything for four minutes, and a stronger food on top.\n---\n&4This is dangerous.&r Your heart takes one heart of damage every ten seconds. Another energized or overcharged food before it ends can kill you. "
+      "Level III of everything for more than two and a half minutes, and a stronger food on top.\n---\n&4This is dangerous.&r Your heart takes one heart of damage every ten seconds. Another energized or overcharged food before it ends can kill you. "
       "The crash is twice as bad and brings nausea and darkness. Bring healing.",
       ["cb.caffeinated", "cb.energized"], 8, 2.5, size=1.5, sh="gear", icon=FB + "washed_redstone", xp=150),
     # infusions with a price ----------------------------------------------------------------------------------
@@ -49,5 +49,5 @@ chapter("brew", "&6Coffee & Infusions", W + "coffee", "world", "Wake up, dig fas
     Q("cb.phased", EAT + "phased", "Phased", "An &3Ender Pearl&r gives high jumps and soft landings. When it ends you are thrown somewhere nearby.", "cb.price", -3, 5.5, icon="minecraft:ender_pearl", xp=40),
     Q("cb.hushed", EAT + "hushed", "Hushed", "An &3Echo Shard&r makes you invisible and lets you see at night. When it ends, darkness closes in.", "cb.price", -1, 5.5, icon="minecraft:echo_shard", xp=50),
     Q("cb.withered", EAT + "withered", "Withered", "A &8Wither Rose&r gives Strength II and Resistance. Then you wither.", "cb.price", 1, 5.5, icon="minecraft:wither_rose", xp=50),
-    Q("cb.volatile", EAT + "volatile", "Volatile", "&6Blaze powder and gunpowder&r: Strength III for a minute and a half, then you go off like a small bomb. Blocks are safe. Friends are not.", "cb.price", 3, 5.5, icon="minecraft:gunpowder", xp=60),
+    Q("cb.volatile", EAT + "volatile", "Volatile", "&6Blaze powder and gunpowder&r: Strength III for a minute, then you go off like a small bomb. Blocks are safe. Friends are not.", "cb.price", 3, 5.5, icon="minecraft:gunpowder", xp=60),
 ], xp=25, accent=(190, 130, 80), icons=[W + "coffee", FB + "washed_redstone"])

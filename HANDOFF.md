@@ -454,8 +454,12 @@ Findings and open decisions of the audit: `AUDIT.md`.
 - **Coffee and washed redstone add up:** caffeinated plus washed redstone, energized plus coffee, or a coffee drink (tag `flavorbuffs:coffee`) plus washed redstone is overcharged. Every other infusion replaces the old one.
 - **Prices:** energized, overcharged, phased, hushed, withered and volatile leave a marker effect that milk does not cure; when it runs out, `Infusions.price` acts. Quick Hands raises attack speed and shortens the pause between placed blocks (`FlavorBuffsClient`, a mixin accessor).
 - **Washed redstone:** four per level of a water cauldron, one each on a wetting bamboo tray or with Create's fan through water. It is not in `c:dusts/redstone`.
-- **Rules:** `when=none` makes a rule count only for foods without a flavor, `keywords=*` fits all. The defaults in `Spec.java` and `config/flavorbuffs-common.toml` must be changed together.
-- **Overeating** (`Overeating.java`, two mixins): players can eat when full, by hand or from a placed dish. They get a flat 10% slowness and nausea, both for 5 s per drumstick over the limit; eating on adds time. Switch: `overeating`.
+- **Rules:** the one table is `tools/flavor_rules.py`. Run it after a change: it writes the defaults (`flavorbuffs_rules.json`) and the list in `config/flavorbuffs-common.toml`, and stops when two fruits share a set of effects. `when=none` makes a rule count only for foods without a flavor, `keywords=*` fits all.
+- **Forms:** a rule can scale the time for jam, juice, dried and so on. Jams last longer than the juice of the same fruit. Effects without useful levels (night vision, vigor, water breathing) get more time instead of a level.
+- **Stacking (`Stacking.java`):** eating the same effect again adds its time, up to twice what one portion gives (`stackTime`), and never raises the level. It covers the effects other mods' foods give too. Exceptions, both by their own mods: the Hot Cream Cone climbs in fixed steps, mooncakes give a random effect.
+- **Infusing in EMI:** the tab "Food Infusion" (`InfusionEmi`) has one recipe per food and infusion, showing the infused food itself.
+- **Hunger icons:** `HungerTip` draws what a food fills in its tooltip, saturation as a gold rim, above Legendary Survival's water drops.
+- **Overeating** (`Overeating.java`, two mixins): players can eat when full, by hand or from a placed dish. They get a flat 10% slowness and nausea, both for 5 s per drumstick over the limit; eating on adds time. Switch: `overeating`. The bite that fills the bar is free however much it goes over; only a meal begun with a full bar counts.
 - **Absorption that never ended** came from Legendary Survival Overhaul's `Absorption Effect Override`, which turned it into shield health. It is off now.
 - Test: `run.py foods foods --all ...`.
 

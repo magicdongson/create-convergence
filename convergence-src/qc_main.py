@@ -32,7 +32,7 @@ chapter("welcome", "&6Welcome to Convergence", "create:creative_blaze_cake", "gu
       "Edit values in game: &eMods > Block XP > Config&r, or &7config/blockxp-common.toml&r. XP feeds your level, the Tyz's Skills tree and enchanting.", sub="Mining pays", deps="w.start", x=2.5, y=2, icon="minecraft:experience_bottle", xp=10),
     Q("w.flavor", "check", "Flavor Buffs", "Every food gives a buff that suits it: fish helps you breathe water, bread gives extra hearts. Hover a food to see which.\n"
       "&6More work, better buffs.&r Slicing, milling, mixing and cooking each count as a step, and meat from rare creatures and bosses does even more.\n"
-      "&cFull?&r You can eat on, but you get 10% slower and dizzy for 5 seconds per drumstick over the limit.", sub="Eat to be effective", deps="w.blockxp", x=5, y=2, icon="minecraft:cooked_cod", xp=10),
+      "Eat the same thing again and the time adds up, to twice its length. Every fruit does something else, and its juice, jam and pie do it longer.\n---\n&cFull?&r Whatever fills the bar is fine. Eat on after that and you get 10% slower and dizzy for 5 seconds per drumstick.", sub="Eat to be effective", deps="w.blockxp", x=5, y=2, icon="minecraft:cooked_cod", xp=10),
     Q("w.jade", "check", "Jade", "Look at any block or creature: &aJade&r shows its name, mod, harvest tool, crop growth and machine contents. "
       "Open its settings from the Mods screen to move or trim the tooltip.", sub="Know what you are looking at", deps="w.start", x=5, y=-2,
       icon="minecraft:spyglass", xp=10),

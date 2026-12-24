@@ -90,7 +90,9 @@ final class Foods {
 
         fresh(18, "minecraft:bread");
         hold(1900);
-        check("2 missing: 5 points are 2 over (" + bars() + ")", bars() == 2);
+        check("2 missing: the food that fills the bar is fine (" + bars() + ")", bars() == 0 && server(p -> !p.hasEffect(MobEffects.CONFUSION)));
+        hold(1900);
+        check("but the next one is too much (" + bars() + ")", bars() == 3);
 
         // dishes eaten where they stand
         for (String dish : new String[]{"minecraft:cake", DISH}) {

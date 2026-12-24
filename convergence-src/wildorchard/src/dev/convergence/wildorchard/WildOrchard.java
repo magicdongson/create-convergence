@@ -75,7 +75,7 @@ public final class WildOrchard {
             var slice = DeferredHolder.<Item, Item>create(Registries.ITEM, id(f.id + "_pie_slice"));
             var pie = BLOCKS.register(f.id + "_pie", () -> new PieBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAKE), slice));
             item(f.id + "_pie", p -> new BlockItem(pie.get(), p));
-            item(f.id + "_pie_slice", p -> new Item(p.food(food(3, 0.3F).fast().effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 0, false, false), 1).build())));
+            item(f.id + "_pie_slice", p -> new Item(p.food(food(3, 0.3F).fast().build())));
         }
         // fruit of other mods: olives are pitted, the rest is sliced; what grows them already exists
         guest("natures_spirit", "pitted_olives", p -> new Item(p.food(food(1, 0.4F).fast().build())));

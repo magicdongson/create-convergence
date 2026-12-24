@@ -22,21 +22,21 @@ COFFEE = ["wildorchard:" + n for n in "coffee espresso latte mocha iced_coffee c
 # reagents: item tags, one item of each per food. last: how much longer the food's own effects last. level: levels added to them.
 # gives: extra effects (id:seconds[:level from 0]). lasts: how long the price waits. after: what comes then. special: heart, teleport, burst.
 INFUSIONS = {
-    "lasting": dict(reagents=["c:dusts/redstone"], last=2.5, colour="c81414"),
+    "lasting": dict(reagents=["c:dusts/redstone"], last=1.75, colour="c81414"),
     "potent": dict(reagents=["c:dusts/glowstone"], last=.5, level=1, colour="f0c040"),
-    "caffeinated": dict(reagents=["flavorbuffs:reagents/coffee"], last=1.5, colour="b07a4a", gives=["speed:90", "haste:90", "flavorbuffs:quick_hands:90"]),
-    "energized": dict(reagents=["flavorbuffs:reagents/washed_redstone"], last=2, colour="ff4a4a", gives=["speed:180:1", "haste:180:1", "flavorbuffs:quick_hands:180:1"], lasts=180, after=["flavorbuffs:energy_crash:60"]),
-    "overcharged": dict(reagents=["flavorbuffs:reagents/coffee", "flavorbuffs:reagents/washed_redstone"], last=2, level=1, colour="ff40a0", gives=["speed:240:2", "haste:240:2", "flavorbuffs:quick_hands:240:2"],
-                        lasts=240, after=["flavorbuffs:energy_crash:120:1", "nausea:10", "darkness:10"], special="heart"),
-    "gilded": dict(reagents=["c:ingots/gold"], last=1.5, colour="fbcf57", gives=["luck:180", "absorption:120"]),
-    "fiery": dict(reagents=["flavorbuffs:reagents/blaze_powder"], colour="ff8a20", gives=["strength:90", "legendarysurvivaloverhaul:cold_resistance:180"]),
-    "frosted": dict(reagents=["flavorbuffs:reagents/packed_ice"], colour="8ad4ff", gives=["fire_resistance:60", "legendarysurvivaloverhaul:heat_resistance:180"]),
-    "vital": dict(reagents=["flavorbuffs:reagents/ghast_tear"], colour="ff9ac0", gives=["regeneration:30", "health_boost:180"]),
-    "arcane": dict(reagents=["c:gems/source"], colour="c080ff", gives=["ars_nouveau:mana_regen:180:1"]),
-    "phased": dict(reagents=["c:ender_pearls"], colour="30c8a0", gives=["slow_falling:90", "jump_boost:90:1"], lasts=90, special="teleport"),
-    "hushed": dict(reagents=["flavorbuffs:reagents/echo_shard"], colour="2aa0b4", gives=["invisibility:120", "night_vision:120"], lasts=120, after=["darkness:20", "slowness:10"]),
-    "withered": dict(reagents=["flavorbuffs:reagents/wither_rose"], colour="8a8a9a", gives=["strength:120:1", "resistance:120"], lasts=120, after=["wither:8:1", "weakness:30"]),
-    "volatile": dict(reagents=["flavorbuffs:reagents/blaze_powder", "flavorbuffs:reagents/gunpowder"], colour="ff5a14", gives=["strength:90:2", "speed:90:1", "fire_resistance:90"], lasts=90, special="burst"),
+    "caffeinated": dict(reagents=["flavorbuffs:reagents/coffee"], last=1.25, colour="b07a4a", gives=["speed:60", "haste:60", "flavorbuffs:quick_hands:60"]),
+    "energized": dict(reagents=["flavorbuffs:reagents/washed_redstone"], last=1.5, colour="ff4a4a", gives=["speed:120:1", "haste:120:1", "flavorbuffs:quick_hands:120:1"], lasts=120, after=["flavorbuffs:energy_crash:60"]),
+    "overcharged": dict(reagents=["flavorbuffs:reagents/coffee", "flavorbuffs:reagents/washed_redstone"], last=1.5, level=1, colour="ff40a0", gives=["speed:160:2", "haste:160:2", "flavorbuffs:quick_hands:160:2"],
+                        lasts=160, after=["flavorbuffs:energy_crash:120:1", "nausea:10", "darkness:10"], special="heart"),
+    "gilded": dict(reagents=["c:ingots/gold"], last=1.25, colour="fbcf57", gives=["luck:120", "absorption:80"]),
+    "fiery": dict(reagents=["flavorbuffs:reagents/blaze_powder"], colour="ff8a20", gives=["strength:60", "legendarysurvivaloverhaul:cold_resistance:120"]),
+    "frosted": dict(reagents=["flavorbuffs:reagents/packed_ice"], colour="8ad4ff", gives=["fire_resistance:40", "legendarysurvivaloverhaul:heat_resistance:120"]),
+    "vital": dict(reagents=["flavorbuffs:reagents/ghast_tear"], colour="ff9ac0", gives=["regeneration:20", "health_boost:120"]),
+    "arcane": dict(reagents=["c:gems/source"], colour="c080ff", gives=["ars_nouveau:mana_regen:120:1"]),
+    "phased": dict(reagents=["c:ender_pearls"], colour="30c8a0", gives=["slow_falling:60", "jump_boost:60:1"], lasts=60, special="teleport"),
+    "hushed": dict(reagents=["flavorbuffs:reagents/echo_shard"], colour="2aa0b4", gives=["invisibility:80", "night_vision:80"], lasts=80, after=["darkness:20", "slowness:10"]),
+    "withered": dict(reagents=["flavorbuffs:reagents/wither_rose"], colour="8a8a9a", gives=["strength:80:1", "resistance:80"], lasts=80, after=["wither:8:1", "weakness:30"]),
+    "volatile": dict(reagents=["flavorbuffs:reagents/blaze_powder", "flavorbuffs:reagents/gunpowder"], colour="ff5a14", gives=["strength:60:2", "speed:60:1", "fire_resistance:60"], lasts=60, special="burst"),
 }
 OWN_TAGS = {"coffee": ["?wildorchard:ground_coffee"], "washed_redstone": ["flavorbuffs:washed_redstone"], "blaze_powder": ["minecraft:blaze_powder"], "gunpowder": ["minecraft:gunpowder"], "packed_ice": ["minecraft:packed_ice"],
             "ghast_tear": ["minecraft:ghast_tear"], "echo_shard": ["minecraft:echo_shard"], "wither_rose": ["minecraft:wither_rose"]}
@@ -162,6 +162,30 @@ WASHED = """
 """
 
 
+# what a food fills beyond hunger: a gold rim around the hunger icon of the Ashen pack, like the water mod rims its drops
+RIM = """
+.....00..
+....0000.
+...0...00
+..0.....0
+.0.....0.
+0.....0..
+0....0...
+00..0....
+.000.....
+"""
+
+
+def saturation():
+    """The rim as an icon for the tooltip (HungerTip.java), whole and left half dim."""
+    for name, pal in (("saturation_full", ("f4d35e", "f4d35e")), ("saturation_half", ("6e5a2a", "f4d35e"))):
+        img = Image.new("RGBA", (9, 9), (0, 0, 0, 0))
+        for y, row in enumerate(RIM.strip("\n").split("\n")):
+            for x, ch in enumerate(row):
+                if ch == "0": img.putpixel((x, y), rgb(pal[x > 4]))
+        picture("gui/" + name, img)
+
+
 def main():
     for d in ("recipe", "advancement", "tags", "damage_type"): shutil.rmtree(os.path.join(RES, "data", "flavorbuffs", d), ignore_errors=True)
     shutil.rmtree(os.path.join(RES, "assets", "flavorbuffs", "textures", "gui"), ignore_errors=True)
@@ -188,7 +212,7 @@ def main():
             lang[f"flavorbuffs.infusion.{n}.price"] = PRICE[n]
             lang["effect.flavorbuffs." + n] = name; lang[f"effect.flavorbuffs.{n}.description"] = FEEL[n]
             picture("mob_effect/" + n, icon(n))
-    lang.update({"flavorbuffs.reagent": "Craft with any food: %s", "effect.flavorbuffs.quick_hands": "Quick Hands", "effect.flavorbuffs.quick_hands.description": "Attacks and places blocks faster.",
+    lang.update({"emi.category.flavorbuffs.infusing": "Food Infusion", "flavorbuffs.reagent": "Craft with any food: %s", "effect.flavorbuffs.quick_hands": "Quick Hands", "effect.flavorbuffs.quick_hands.description": "Attacks and places blocks faster.",
                  "effect.flavorbuffs.energy_crash": "Energy Crash", "effect.flavorbuffs.energy_crash.description": "Slower steps, swings and digging. Milk does not help.", "item.flavorbuffs.washed_redstone": "Washed Redstone",
                  "death.attack.flavorbuffs.overcharge": "%1$s's heart could not keep up", "death.attack.flavorbuffs.overcharge.player": "%1$s's heart could not keep up while fighting %2$s"})
     json.dump(lang, open(lang_file, "w"), indent=1, ensure_ascii=False)
@@ -196,6 +220,7 @@ def main():
     picture("mob_effect/energy_crash", drawn("\n".join(r[:18] for r in CRASH.strip("\n").split("\n")), {"0": "1c1418", "1": "3a3038", "2": "8a8088", "3": "e03838", "4": "e03838"}))
     w = drawn(WASHED, {"0": "47020e", "1": "730a0a", "2": "a3241c", "3": "c8452e", "4": "e58a68", "5": "718aa4", "6": "a6bccb"}).crop((0, 0, 16, 16))
     picture("item/washed_redstone", w)
+    saturation()
     save("assets/flavorbuffs/models/item/washed_redstone.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "flavorbuffs:item/washed_redstone"}})
     save("data/flavorbuffs/damage_type/overcharge.json", {"message_id": "flavorbuffs.overcharge", "exhaustion": 0.1, "scaling": "never"})
     tag("minecraft/tags/damage_type/bypasses_armor", ["flavorbuffs:overcharge"]); tag("minecraft/tags/damage_type/no_knockback", ["flavorbuffs:overcharge"])

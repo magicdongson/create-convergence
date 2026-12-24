@@ -26,7 +26,7 @@ import java.util.WeakHashMap;
 
 /**
  * Eating with a full hunger bar. The food still gives its buffs, but the player is 10% slower and nauseous for 5 seconds per
- * drumstick over the limit (2 points, a half counts as one). Eating on while still stuffed adds time, never more slowness.
+ * drumstick of that food (2 points, a half counts as one). The bite that fills the bar is always fine, however much is left over. Eating on while still stuffed adds time, never more slowness.
  * Only food the player eats by hand counts, from the hand or from a placed dish: charms and machines that feed ask canEat too.
  */
 public final class Overeating {
@@ -56,6 +56,7 @@ public final class Overeating {
         if (p instanceof FakePlayer) return;
         CLICK.put(p, p.tickCount);
         if (p instanceof ServerPlayer) ((Stomach) p.getFoodData()).flavorbuffs$sit(dish);
+        if (dish != null && Drinks.consumable(dish)) Stacking.begin(p);  // a dish eaten where it stands
     }
 
     /** Player.canEat said no because the player is full. */
@@ -70,6 +71,7 @@ public final class Overeating {
         int over = s.flavorbuffs$over();
         if (over > 0 && FlavorBuffs.config.overeating && !p.isCreative()) stuff(p, (over + BAR - 1) / BAR);
         if (s.flavorbuffs$ate() && s.flavorbuffs$dish() != null) FlavorBuffs.flavor(sp, new ItemStack(s.flavorbuffs$dish()));
+        Stacking.end(p);
         s.flavorbuffs$clear(!p.isUsingItem());
     }
 

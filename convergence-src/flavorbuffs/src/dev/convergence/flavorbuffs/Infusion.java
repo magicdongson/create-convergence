@@ -62,8 +62,10 @@ record Infusion(String id, List<TagKey<Item>> reagents, double last, int level, 
     /** A food's own effect as this infusion changes it. */
     static MobEffectInstance on(MobEffectInstance e, Infusion by) {
         if (by == null || e.getEffect().value().isInstantenous()) return new MobEffectInstance(e);
-        int ticks = e.isInfiniteDuration() ? e.getDuration() : Math.max(1, (int) (e.getDuration() * by.last));
-        return new MobEffectInstance(e.getEffect(), ticks, e.getAmplifier() + by.level, e.isAmbient(), e.isVisible(), e.showIcon());
+        boolean flat = FlavorBuffs.flat(e.getEffect());  // no level to gain: at least it does not get shorter for it
+        double last = flat && by.level > 0 ? Math.max(1, by.last) : by.last;
+        int ticks = e.isInfiniteDuration() ? e.getDuration() : Math.max(1, (int) (e.getDuration() * last));
+        return new MobEffectInstance(e.getEffect(), ticks, flat ? e.getAmplifier() : e.getAmplifier() + by.level, e.isAmbient(), e.isVisible(), e.showIcon());
     }
 
     /** What comes of a food when this is added to it, or null if that would change nothing. Caffeine and energy add up. */

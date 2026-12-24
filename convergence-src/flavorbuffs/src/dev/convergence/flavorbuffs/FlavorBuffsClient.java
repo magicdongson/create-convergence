@@ -16,6 +16,9 @@ final class FlavorBuffsClient {
 
     static void init(IEventBus bus, ModContainer c) {
         bus.addListener(InfusionBadge::register);
+        bus.addListener((net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent e) -> e.register(HungerTip.class, HungerTip.Icons::new));
+        // first, so that hunger stands above the water Legendary Survival Overhaul adds
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, HungerTip::add);
         c.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         NeoForge.EVENT_BUS.addListener(FlavorBuffsClient::placeFaster);
     }

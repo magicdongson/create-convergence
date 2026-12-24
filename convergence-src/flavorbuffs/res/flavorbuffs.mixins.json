@@ -2,7 +2,7 @@
   "required": true,
   "package": "dev.convergence.flavorbuffs.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["FoodDataMixin", "PlayerMixin"],
+  "mixins": ["FoodDataMixin", "LivingEntityMixin", "PlayerMixin"],
   "client": ["MinecraftAccessor"],
   "injectors": {"defaultRequire": 1}
 }

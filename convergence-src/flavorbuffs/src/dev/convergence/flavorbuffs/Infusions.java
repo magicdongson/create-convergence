@@ -99,6 +99,7 @@ final class Infusions {
         Infusion over = Infusion.of("overcharged"), energy = Infusion.of("energized");
         if ((by == over || by == energy) && p.hasEffect(MARKERS.get(over))) strain(p, 12);
         if (by == over) p.removeEffect(MARKERS.get(energy));
+        // its time adds up like the buffs it stands for, so the price is due when they end
         if (by.hasPrice()) p.addEffect(new MobEffectInstance(MARKERS.get(by), by.lasts() * 20, 0, false, false, true));
     }
 

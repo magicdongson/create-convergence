@@ -11,11 +11,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Counts the hunger points of a meal that do not fit. */
+/** Counts the hunger points of a meal that a player with a full bar eats. The meal that fills the bar may go past it. */
 @Mixin(FoodData.class)
 abstract class FoodDataMixin implements Overeating.Stomach {
     @Shadow private int foodLevel;
-    @Unique private boolean flavorbuffs$sitting, flavorbuffs$ate;
+    @Unique private boolean flavorbuffs$sitting, flavorbuffs$ate, flavorbuffs$hungry;
     @Unique private int flavorbuffs$over;
     @Unique private Item flavorbuffs$dish;
 
@@ -23,7 +23,8 @@ abstract class FoodDataMixin implements Overeating.Stomach {
     private void flavorbuffs$count(int points, float saturation, CallbackInfo ci) {
         if (!flavorbuffs$sitting || points <= 0) return;
         flavorbuffs$ate = true;
-        flavorbuffs$over += Math.max(0, foodLevel + points - 20);
+        if (foodLevel < 20) flavorbuffs$hungry = true;  // some foods feed in two parts: the second belongs to the same meal
+        if (!flavorbuffs$hungry) flavorbuffs$over += points;
     }
 
     @Inject(method = "tick", at = @At("HEAD"))
@@ -36,6 +37,7 @@ abstract class FoodDataMixin implements Overeating.Stomach {
     @Override public void flavorbuffs$clear(boolean leave) {
         flavorbuffs$over = 0;
         flavorbuffs$ate = false;
+        flavorbuffs$hungry = false;
         if (leave) { flavorbuffs$sitting = false; flavorbuffs$dish = null; }
     }
 }

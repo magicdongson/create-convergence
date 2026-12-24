@@ -18,7 +18,7 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.ShapelessRecipe;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -28,10 +28,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Any one food with the reagents of an infusion. It is a shapeless recipe only so that recipe viewers show it. Every other
- * recipe that fits the same grid goes first.
+ * Any one food with the reagents of an infusion. The result depends on the food, so it is a special recipe like dyeing or
+ * repairing; InfusionEmi shows the recipe viewer every food by itself. Every other recipe that fits the same grid goes first.
  */
-final class InfusingRecipe extends ShapelessRecipe {
+final class InfusingRecipe implements CraftingRecipe {
     private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, FlavorBuffs.MODID);
     private static final DeferredHolder<RecipeSerializer<?>, Serializer> SERIALIZER = SERIALIZERS.register("infusing", Serializer::new);
     private static final ThreadLocal<Boolean> ASKING = ThreadLocal.withInitial(() -> false);
@@ -39,24 +39,19 @@ final class InfusingRecipe extends ShapelessRecipe {
 
     static void register(IEventBus bus) { SERIALIZERS.register(bus); }
 
-    private InfusingRecipe(Infusion adds) {
-        super("infusing", CraftingBookCategory.MISC, infuse(new ItemStack(Items.BREAD), adds), shown(adds));
-        this.adds = adds;
-    }
+    private InfusingRecipe(Infusion adds) { this.adds = adds; }
 
-    private static NonNullList<Ingredient> shown(Infusion adds) {
-        NonNullList<Ingredient> l = NonNullList.create();
-        l.add(Ingredient.of(BuiltInRegistries.ITEM.stream().filter(Drinks::consumable).map(ItemStack::new)));
-        adds.reagents().forEach(t -> l.add(Ingredient.of(t)));
-        return l;
-    }
-
-    private static ItemStack infuse(ItemStack food, Infusion by) {
+    static ItemStack infuse(ItemStack food, Infusion by) {
         ItemStack out = food.copyWithCount(1);
         out.set(Infusions.INFUSION.get(), by);
         out.set(DataComponents.ITEM_NAME, Component.translatable("flavorbuffs.infused." + by.id(), food.getItem().getName(food)));
         return out;
     }
+
+    @Override public CraftingBookCategory category() { return CraftingBookCategory.MISC; }
+    @Override public boolean isSpecial() { return true; }
+    @Override public boolean canCraftInDimensions(int w, int h) { return w * h > adds.reagents().size(); }
+    @Override public ItemStack getResultItem(HolderLookup.Provider registries) { return ItemStack.EMPTY; }
 
     /** The slot of the food if the rest of the grid is exactly the reagents, else -1. */
     private int food(CraftingInput in) {
@@ -91,7 +86,7 @@ final class InfusingRecipe extends ShapelessRecipe {
 
     /** The food keeps its bottle or bowl, so crafting must not hand out a second one. */
     @Override public NonNullList<ItemStack> getRemainingItems(CraftingInput in) {
-        NonNullList<ItemStack> left = super.getRemainingItems(in);
+        NonNullList<ItemStack> left = CraftingRecipe.super.getRemainingItems(in);
         int i = food(in);
         if (i >= 0) left.set(i, ItemStack.EMPTY);
         return left;

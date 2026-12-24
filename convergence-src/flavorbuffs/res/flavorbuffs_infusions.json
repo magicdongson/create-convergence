@@ -1,6 +1,6 @@
 {
  "lasting": {
-  "last": 2.5,
+  "last": 1.75,
   "level": 0,
   "gives": [],
   "lasts": 0,
@@ -24,12 +24,12 @@
   "colour": "f0c040"
  },
  "caffeinated": {
-  "last": 1.5,
+  "last": 1.25,
   "level": 0,
   "gives": [
-   "speed:90",
-   "haste:90",
-   "flavorbuffs:quick_hands:90"
+   "speed:60",
+   "haste:60",
+   "flavorbuffs:quick_hands:60"
   ],
   "lasts": 0,
   "after": [],
@@ -40,14 +40,14 @@
   "colour": "b07a4a"
  },
  "energized": {
-  "last": 2,
+  "last": 1.5,
   "level": 0,
   "gives": [
-   "speed:180:1",
-   "haste:180:1",
-   "flavorbuffs:quick_hands:180:1"
+   "speed:120:1",
+   "haste:120:1",
+   "flavorbuffs:quick_hands:120:1"
   ],
-  "lasts": 180,
+  "lasts": 120,
   "after": [
    "flavorbuffs:energy_crash:60"
   ],
@@ -58,14 +58,14 @@
   "colour": "ff4a4a"
  },
  "overcharged": {
-  "last": 2,
+  "last": 1.5,
   "level": 1,
   "gives": [
-   "speed:240:2",
-   "haste:240:2",
-   "flavorbuffs:quick_hands:240:2"
+   "speed:160:2",
+   "haste:160:2",
+   "flavorbuffs:quick_hands:160:2"
   ],
-  "lasts": 240,
+  "lasts": 160,
   "after": [
    "flavorbuffs:energy_crash:120:1",
    "nausea:10",
@@ -79,11 +79,11 @@
   "colour": "ff40a0"
  },
  "gilded": {
-  "last": 1.5,
+  "last": 1.25,
   "level": 0,
   "gives": [
-   "luck:180",
-   "absorption:120"
+   "luck:120",
+   "absorption:80"
   ],
   "lasts": 0,
   "after": [],
@@ -97,8 +97,8 @@
   "last": 1,
   "level": 0,
   "gives": [
-   "strength:90",
-   "legendarysurvivaloverhaul:cold_resistance:180"
+   "strength:60",
+   "legendarysurvivaloverhaul:cold_resistance:120"
   ],
   "lasts": 0,
   "after": [],
@@ -112,8 +112,8 @@
   "last": 1,
   "level": 0,
   "gives": [
-   "fire_resistance:60",
-   "legendarysurvivaloverhaul:heat_resistance:180"
+   "fire_resistance:40",
+   "legendarysurvivaloverhaul:heat_resistance:120"
   ],
   "lasts": 0,
   "after": [],
@@ -127,8 +127,8 @@
   "last": 1,
   "level": 0,
   "gives": [
-   "regeneration:30",
-   "health_boost:180"
+   "regeneration:20",
+   "health_boost:120"
   ],
   "lasts": 0,
   "after": [],
@@ -142,7 +142,7 @@
   "last": 1,
   "level": 0,
   "gives": [
-   "ars_nouveau:mana_regen:180:1"
+   "ars_nouveau:mana_regen:120:1"
   ],
   "lasts": 0,
   "after": [],
@@ -156,10 +156,10 @@
   "last": 1,
   "level": 0,
   "gives": [
-   "slow_falling:90",
-   "jump_boost:90:1"
+   "slow_falling:60",
+   "jump_boost:60:1"
   ],
-  "lasts": 90,
+  "lasts": 60,
   "after": [],
   "special": "teleport",
   "reagents": [
@@ -171,10 +171,10 @@
   "last": 1,
   "level": 0,
   "gives": [
-   "invisibility:120",
-   "night_vision:120"
+   "invisibility:80",
+   "night_vision:80"
   ],
-  "lasts": 120,
+  "lasts": 80,
   "after": [
    "darkness:20",
    "slowness:10"
@@ -189,10 +189,10 @@
   "last": 1,
   "level": 0,
   "gives": [
-   "strength:120:1",
-   "resistance:120"
+   "strength:80:1",
+   "resistance:80"
   ],
-  "lasts": 120,
+  "lasts": 80,
   "after": [
    "wither:8:1",
    "weakness:30"
@@ -207,11 +207,11 @@
   "last": 1,
   "level": 0,
   "gives": [
-   "strength:90:2",
-   "speed:90:1",
-   "fire_resistance:90"
+   "strength:60:2",
+   "speed:60:1",
+   "fire_resistance:60"
   ],
-  "lasts": 90,
+  "lasts": 60,
   "after": [],
   "special": "burst",
   "reagents": [

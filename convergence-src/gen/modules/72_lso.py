@@ -21,6 +21,16 @@ DRINKS = {
     "farmers_spell:catacombs_wine": (3, 1.0), "farmers_spell:ice_venom_wine": (4, 1.5), "farmers_spell:original_nectar": (5, 2.0), "farmers_spell:bowl_of_pumpkin_soup": (4, 1.5),
     **{f"arsdelight:{b}_tea": (6, 3.0) for b in ("source_berry", "mendosteen", "bastion", "frostaya", "bombegrante")},
     "arsdelight:arch_soup": (4, 1.5), "arsdelight:wilden_stew": (3, 1.0),
+    # drinks that had no water in them, and the soups of the Kaleidoscope kitchens
+    **{f"arsdelight:{b}_hornbeer": (5, 2.0) for b in ("source_berry", "mendosteen", "bastion", "frostaya", "bombegrante")}, "arsdelight:unstable_cocktail": (4, 1.5), "betterend:umbrella_cluster_juice": (6, 3.0),
+    "betternether:agave_medicine": (3, 1.0), "betternether:herbal_medicine": (3, 1.0), "undead_revamp2:spittea": (4, 1.0), "farmers_spell:wine_beef_stew": (2, 1.0),
+    **{f"kaleidoscope_nether:{s}": (3, 1.0) for s in ("star_stew", "soul_soup", "wither_bone_soup", "strider_nether_wart_stew", "blaze_soup", "magma_cream_soup", "crimson_magma_stew", "nether_reed_stew",
+       "warped_hoglin_tenderloin_stew", "forgetfulness_soup", "pepper_pork_belly_chicken_soup", "corn_carrot_pork_rib_soup")},
+    **{f"kaleidoscope_cookery:{s}": (3, 1.0) for s in ("pork_bone_soup", "seafood_miso_soup", "fearsome_thick_soup", "lamb_and_radish_soup", "wild_mushroom_rabbit_soup", "pufferfish_soup", "beef_meatball_soup",
+       "chicken_and_mushroom_stew", "dough_drop_soup", "four_joy_meatball_soup", "spicy_blood_stew", "brown_mushroom_pot_soup", "red_mushroom_pot_soup", "warped_fungus_pot_soup", "crimson_fungus_pot_soup", "borscht")},
+    **{f"kaleidoscope_chinesefood:{s}": (3, 1.0) for s in ("yellow_croaker_tofu_soup", "yellow_croaker_soup", "seaweed_egg_drop_soup", "tomato_egg_drop_soup")},
+    **{f"flavorbuffs:{s}": (3, 1.0) for s in ("primal_stew", "hunters_stew", "cloudgrazer_stew", "shark_fin_soup", "clam_chowder")},
+    "minecraft:mushroom_stew": (3, 1.0), "minecraft:rabbit_stew": (2, 1.0), "minecraft:beetroot_soup": (4, 1.5),
 }
 
 

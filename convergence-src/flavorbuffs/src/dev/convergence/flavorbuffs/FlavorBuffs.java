@@ -72,12 +72,23 @@ public final class FlavorBuffs {
     }
 
     record Eff(Holder<MobEffect> effect, int seconds, int amplifier, double chance) {
-        int ticks(FoodProperties food, Config c, Tier t) {
-            double scale = 1.0;
-            if (c.scaleWithNutrition) scale = Math.max(0.5, Math.min(c.maxScale, 0.5 + food.nutrition() / 8.0));
-            return (int) Math.round(seconds * 20 * scale * t.duration);
+        MobEffectInstance on(FoodProperties food, Config c, Tier t, double time) {
+            double scale = time;
+            if (c.scaleWithNutrition) scale *= Math.max(0.5, Math.min(c.maxScale, 0.5 + food.nutrition() / 8.0));
+            boolean flat = flat(effect);
+            return new MobEffectInstance(effect, (int) Math.round(seconds * 20 * scale * (flat ? t.flat() : t.duration)), flat ? 0 : amplifier + t.bonusAmp, false, true, true);
         }
     }
+
+    /** Effects that do the same on every level: where a better food would raise the level, these last longer instead. */
+    private static final Set<String> FLAT = Set.of("minecraft:fire_resistance", "minecraft:water_breathing", "minecraft:night_vision", "minecraft:invisibility", "minecraft:slow_falling", "minecraft:dolphins_grace",
+            "farmersdelight:comfort", "farmersdelight:nourishment", "kaleidoscope_cookery:vigor", "kaleidoscope_cookery:preservation", "kaleidoscope_cookery:sulfur", "kaleidoscope_cookery:mustard",
+            "kaleidoscope_cookery:tundra_strider", "ars_nouveau:magic_find");
+
+    static boolean flat(Holder<MobEffect> effect) { return FLAT.contains(effect.getRegisteredName()); }
+
+    /** The flavor of an item: its effects, how much longer this kind of food holds them, and what cooking steps do to it. */
+    record Flavor(List<Eff> effects, double time, String how) {}
 
     /**
      * What processing does to a food's flavor. Raw is weaker, one step is the base; from two steps a food gets EITHER a
@@ -95,8 +106,15 @@ public final class FlavorBuffs {
                 default -> this;
             };
         }
-        static Tier of(int depth, String id) {
-            boolean stronger = (id.hashCode() & 1) == 1;
+        /** The time for an effect without levels. */
+        double flat() {
+            boolean either = depth == 2 || depth == 3;  // these got a level instead of double the time
+            return duration * (label.equals("stronger") && either ? 2 * Math.pow(1.25, bonusAmp - 1) : Math.pow(1.25, bonusAmp));
+        }
+
+        static Tier of(int depth, String id, String how) {
+            if (how.equals("fixed")) return new Tier(1, 1.0, 0, "");
+            boolean stronger = !how.equals("longer") && (id.hashCode() & 1) == 1;
             return switch (Math.min(depth, 4)) {
                 case 0 -> new Tier(0, 0.75, 0, "raw");
                 case 1 -> new Tier(1, 1.0, 0, "");
@@ -112,7 +130,7 @@ public final class FlavorBuffs {
 
     static Tier tierFor(ItemStack stack) {
         int src = config.sourceScaling ? Sources.of(stack.getItem()) : 0, steps = steps(stack);
-        Tier t = !config.depthScaling || steps < 0 ? Tier.of(1, "") : Tier.of(steps, BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
+        Tier t = !config.depthScaling || steps < 0 ? Tier.of(1, "", "") : Tier.of(steps, BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(), config.flavorOf(stack).how);
         return t.withSource(src);
     }
 
@@ -129,10 +147,7 @@ public final class FlavorBuffs {
         FoodProperties food = Drinks.food(stack);
         if (food == null) return;
         Infusion by = Infusions.on(stack);
-        // the game has just given the food's own effects; an infusion tops them up
-        if (by != null) for (var p : food.effects()) {
-            if (player.getRandom().nextFloat() < p.probability() && !p.effect().getEffect().value().isInstantenous()) player.addEffect(Infusion.on(p.effect(), by));
-        }
+        // the food's own effects are there already, with their infusion; time adds up in Stacking
         for (Given g : given(stack, food, by)) if (g.chance >= 1 || player.getRandom().nextDouble() < g.chance) player.addEffect(new MobEffectInstance(g.effect));
         if (by != null) Infusions.eaten(player, by);
     }
@@ -143,8 +158,8 @@ public final class FlavorBuffs {
     private static java.util.Collection<Given> given(ItemStack stack, FoodProperties food, Infusion by) {
         Map<Holder<MobEffect>, Given> all = new LinkedHashMap<>();
         Tier tier = tierFor(stack);
-        for (Eff eff : config.effectsFor(stack))
-            all.put(eff.effect, new Given(Infusion.on(new MobEffectInstance(eff.effect, eff.ticks(food, config, tier), eff.amplifier + tier.bonusAmp, false, true, true), by), eff.chance));
+        Flavor flavor = config.flavorOf(stack);
+        for (Eff eff : flavor.effects) all.put(eff.effect, new Given(Infusion.on(eff.on(food, config, tier, flavor.time), by), eff.chance));
         if (by != null) for (MobEffectInstance i : by.given()) all.merge(i.getEffect(), new Given(i, 1), (a, b) ->
                 a.effect.getAmplifier() > b.effect.getAmplifier() || a.effect.getAmplifier() == b.effect.getAmplifier() && a.effect.getDuration() > b.effect.getDuration() ? a : b);
         return all.values();
@@ -219,7 +234,7 @@ public final class FlavorBuffs {
             int d = Sources.steps(it);
             hist[d]++;
             String id = BuiltInRegistries.ITEM.getKey(it).toString();
-            if (want.contains(id)) samples.add(id + "=" + d + "(" + Tier.of(d, id).label + ")/src" + Sources.of(it));
+            if (want.contains(id)) samples.add(id + "=" + d + "(" + Tier.of(d, id, "").label + ")/src" + Sources.of(it));
         }
         StringBuilder h = new StringBuilder();
         for (int i = 0; i <= Depth.MAX; i++) h.append(i).append(i == Depth.MAX ? "+" : "").append(':').append(hist[i]).append(' ');
@@ -245,7 +260,7 @@ public final class FlavorBuffs {
     /** Every food with its steps, creature, flavor and own effects, to look over in a table. */
     private static int list(Path file) {
         List<String> out = new ArrayList<>();
-        out.add("id\tblock\tnutrition\tsteps\tsource\tdropped\tflavor\town\tmade by\tmakes");
+        out.add("id\tblock\tnutrition\tsteps\tsource\tdropped\tflavor\town\tmade by\tmakes\tgives");
         var made = Sources.last;
         for (Item it : BuiltInRegistries.ITEM) {
             FoodProperties food = Drinks.food(new ItemStack(it));
@@ -253,10 +268,11 @@ public final class FlavorBuffs {
             var route = made == null ? null : made.route().get(it);
             out.add(String.join("\t", BuiltInRegistries.ITEM.getKey(it).toString(), it instanceof net.minecraft.world.item.BlockItem ? "block" : "", "" + food.nutrition(), "" + Sources.steps(it), "" + Sources.of(it),
                     "" + Sources.lastDrops.getOrDefault(it, -1),
-                    config.effectsFor(new ItemStack(it)).stream().map(x -> x.effect.getRegisteredName()).collect(java.util.stream.Collectors.joining(",")),
+                    config.flavorOf(new ItemStack(it)).effects.stream().map(x -> x.effect.getRegisteredName()).collect(java.util.stream.Collectors.joining(",")),
                     food.effects().stream().map(x -> x.effect().getEffect().getRegisteredName()).collect(java.util.stream.Collectors.joining(",")),
                     route == null ? "" : route.type(),
-                    made == null ? "" : made.steps().getOrDefault(it, Set.of()).stream().map(x -> BuiltInRegistries.ITEM.getKey(x).toString()).collect(java.util.stream.Collectors.joining(" "))));
+                    made == null ? "" : made.steps().getOrDefault(it, Set.of()).stream().map(x -> BuiltInRegistries.ITEM.getKey(x).toString()).collect(java.util.stream.Collectors.joining(" ")),
+                    given(new ItemStack(it), food, null).stream().map(g -> g.effect.getEffect().getRegisteredName() + ":" + g.effect.getDuration() / 20 + ":" + g.effect.getAmplifier()).collect(java.util.stream.Collectors.joining(","))));
         }
         if (made != null) made.unread().forEach((k, v) -> out.add("#unread\t" + k + "\t" + v));
         try { Files.write(file, out); } catch (java.io.IOException x) { LOG.warn("Could not write {}", file, x); }
@@ -272,6 +288,11 @@ public final class FlavorBuffs {
         final List<String> keywords = new ArrayList<>();
         final List<String> requireKeywords = new ArrayList<>();
         final List<Eff> effects = new ArrayList<>();
+        double time = 1;
+        String how = "";
+
+        /** Says something about a kind of food instead of giving an effect. */
+        boolean isForm() { return effects.isEmpty() && (time != 1 || !how.isEmpty()); }
 
         boolean matches(ItemStack stack, String id, List<String> tokens) {
             if (items.contains(id)) return true;
@@ -293,31 +314,41 @@ public final class FlavorBuffs {
 
     static final class Config {
         boolean enabled = true, showTooltips = true, scaleWithNutrition = true, depthScaling = true, sourceScaling = true;
-        double maxScale = 2.0;
+        double maxScale = 2.0, stackTime = 2.0;
         boolean overeating = true;
         int maxEffectsPerFood = 2;
         final Set<String> exclude = new HashSet<>();
         final List<String> excludeKeywords = new ArrayList<>();
         final List<Rule> rules = new ArrayList<>();
-        final Map<Item, List<Eff>> cache = new ConcurrentHashMap<>();
+        final Map<Item, Flavor> cache = new ConcurrentHashMap<>();
         final Map<String, Rule> dishRules = new LinkedHashMap<>();
 
-        List<Eff> effectsFor(ItemStack stack) {
+        Flavor flavorOf(ItemStack stack) {
             return cache.computeIfAbsent(stack.getItem(), it -> compute(stack));
         }
 
-        private List<Eff> compute(ItemStack stack) {
+        private Flavor compute(ItemStack stack) {
             ResourceLocation key = BuiltInRegistries.ITEM.getKey(stack.getItem());
             String id = key.toString();
-            if (exclude.contains(id)) return List.of();
+            if (exclude.contains(id)) return new Flavor(List.of(), 1, "");
             List<String> tokens = List.of(key.getPath().split("[_/]"));
-            for (String k : excludeKeywords) if (Rule.hit(tokens, k)) return List.of();
+            for (String k : excludeKeywords) if (Rule.hit(tokens, k)) return new Flavor(List.of(), 1, "");
             Map<Holder<MobEffect>, Eff> out = new LinkedHashMap<>();
             // Exact-item rules take over completely.
-            for (Rule r : rules) if (r.items.contains(id)) r.effects.forEach(e -> out.merge(e.effect, e, FlavorBuffs::stronger));
+            double time = 1;
+            String how = "";
+            for (Rule r : rules) if (r.items.contains(id)) {
+                r.effects.forEach(e -> out.merge(e.effect, e, FlavorBuffs::stronger));
+                time *= r.time;
+                if (!r.how.isEmpty()) how = r.how;
+            }
             // this mod's own dishes carry their flavor in flavorbuffs_foods.json (a config 'items=' rule still wins)
             if (out.isEmpty() && dishRules.containsKey(id)) dishRules.get(id).effects.forEach(e -> out.merge(e.effect, e, FlavorBuffs::stronger));
             if (out.isEmpty()) {
+                for (Rule r : rules) if (r.isForm() && r.matches(stack, id, tokens)) {
+                    time *= r.time;
+                    if (!r.how.isEmpty()) how = r.how;
+                }
                 for (Rule r : rules) {
                     if (out.size() >= maxEffectsPerFood) break;
                     if (r.onlyIfNone && !out.isEmpty() || !r.matches(stack, id, tokens)) continue;
@@ -327,7 +358,7 @@ public final class FlavorBuffs {
                     }
                 }
             }
-            return List.copyOf(out.values());
+            return new Flavor(List.copyOf(out.values()), time, how);
         }
 
         static Config fromSpec() {
@@ -339,12 +370,13 @@ public final class FlavorBuffs {
             c.sourceScaling = Spec.SOURCE.get();
             c.overeating = Spec.OVEREATING.get();
             c.maxScale = Spec.MAX_SCALE.get();
+            c.stackTime = Spec.STACK.get();
             c.maxEffectsPerFood = Spec.MAX_EFFECTS.get();
             Spec.EXCLUDE.get().forEach(x -> c.exclude.add(x.trim()));
             Spec.EXCLUDE_KEYWORDS.get().forEach(x -> c.excludeKeywords.add(x.trim().toLowerCase()));
             for (String line : Spec.RULES.get()) {
                 Rule r = parse(line);
-                if (r != null && !r.effects.isEmpty()) c.rules.add(r);
+                if (r != null && (!r.effects.isEmpty() || r.isForm())) c.rules.add(r);
             }
             Dishes.EFFECTS.forEach((id, effs) -> {
                 Rule r = parse(id + " | effects=" + String.join(",", effs));
@@ -368,6 +400,8 @@ public final class FlavorBuffs {
                     try {
                         switch (key) {
                             case "keywords" -> r.keywords.add(v.toLowerCase());
+                            case "time" -> r.time = Double.parseDouble(v);
+                            case "how" -> r.how = v.toLowerCase();
                             case "when" -> r.onlyIfNone = v.equals("none");
                             case "require" -> r.requireKeywords.add(v.toLowerCase());
                             case "items" -> r.items.add(ResourceLocation.parse(v).toString());
