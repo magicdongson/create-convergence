@@ -1,8 +1,8 @@
 # Create: Convergence (this instance)
 
 ## Installed
-- mods/convergence-1.0.0.jar: data-only progression (230 recipes, plus tags, aspects and temperatures). It loads after every mod it changes.
-- config/ftbquests/quests/: quest book, 25 chapters and 491 quests (open it with the FTB Quests book or the inventory button).
+- mods/convergence-1.0.0.jar: data-only progression (more than 3,000 recipes, plus tags, aspects and temperatures). It loads after every mod it changes.
+- config/ftbquests/quests/: quest book, 48 chapters and 1,013 quests (open it with the FTB Quests book or the inventory button).
 - mods/blockxp.jar: XP for breaking blocks. Edit config/blockxp.json, then run /blockxp reload. /blockxp check shows the block you're looking at.
 - mods/flavorbuffs.jar: foods give effects that fit what they are. Edit config/flavorbuffs.json, then run /flavorbuffs reload. The effects show in food tooltips.
 - mods/wildorchard.jar: trees rarely carry fruit. Chop it on the chopping board for slices and a seed, and grow that fruit's own tree. Slices make jams, juices, pies and dried fruit. A picked wild fruit may grow back after some days. Olives are pitted; coconuts, carrots, black apples, gildfruit, root fruit and golden, enchanted and honeyed apples are sliced and keep what is special about them. Edit config/wildorchard-common.toml.

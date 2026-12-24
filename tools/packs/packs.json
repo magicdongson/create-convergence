@@ -1,0 +1,201 @@
+{
+ "sources": {
+  "ashen": {
+   "name": "Ashen 16x",
+   "page": "https://modrinth.com/resourcepack/ashen/version/xiwrkYeI",
+   "version": "1.17.2 (Minecraft 1.20.3 and up)",
+   "file": "Ashen_16x.zip",
+   "size": 12629401,
+   "sha1": "a3645a8233ee6acbb4206cba7a411af15867729b",
+   "url": "https://cdn.modrinth.com/data/LSmohupN/versions/xiwrkYeI/Ashen_16x.zip",
+   "licence": "All rights reserved; page allows use in a modpack, forbids redistributing the files, edited or not"
+  },
+  "bushy_leaves": {
+   "name": "Bushy Leaves",
+   "page": "https://modrinth.com/resourcepack/bushy-leaves/version/Nx48HzUJ",
+   "version": "1.6.5",
+   "file": "bushy-leaves-1-6-5.zip",
+   "size": 2460827,
+   "sha1": "65bf56acef3b53441422fe4b342783cef0cc1628",
+   "url": "https://cdn.modrinth.com/data/XSSmFELw/versions/Nx48HzUJ/bushy-leaves-1-6-5.zip",
+   "licence": "All rights reserved"
+  },
+  "autumn": {
+   "name": "Ashen Autumn Forest",
+   "page": "https://modrinth.com/resourcepack/ashen-autumn-forest/version/ZzkNMsP3",
+   "version": "1.1",
+   "file": "Ashen_Autumn_Forest.zip",
+   "size": 61929,
+   "sha1": "2dd83466ec747b6aacf1ead845e79c40c4718eab",
+   "url": "https://cdn.modrinth.com/data/fudlOqjK/versions/ZzkNMsP3/Ashen_Autumn_Forest.zip",
+   "licence": "All rights reserved"
+  },
+  "natures_spirit": {
+   "name": "Ashen + Nature's Spirit",
+   "page": "https://modrinth.com/resourcepack/ashen-plus-natures-spirit/version/j5hEVfUl",
+   "version": "1.0",
+   "file": "Ashen + Nature's Spirit 1.21.1.zip",
+   "size": 54641,
+   "sha1": "2ac5aef95680db89dd56d05325770b7ca5b22454",
+   "url": "https://cdn.modrinth.com/data/MDaXvAUb/versions/j5hEVfUl/Ashen%20%2B%20Nature%27s%20Spirit%201.21.1.zip",
+   "licence": "All rights reserved"
+  },
+  "curios": {
+   "name": "Ashen Curios Compat",
+   "page": "https://modrinth.com/resourcepack/ashen-curios-compat/version/aU3DcFSF",
+   "version": "1.0",
+   "file": "Ashen - Curios Compat.zip",
+   "size": 8141,
+   "sha1": "3dd391e218e6cd7c5133435de6331f9e16ac1a28",
+   "url": "https://cdn.modrinth.com/data/g3wn1zD2/versions/aU3DcFSF/Ashen%20-%20Curios%20Compat.zip",
+   "licence": "All rights reserved"
+  },
+  "farmers_delight": {
+   "name": "Farmer's Delight Refabricated Ashen Compat",
+   "page": "https://modrinth.com/resourcepack/farmers-delight-refabricated-ashen-compat/version/6AYL7JGD",
+   "version": "2.0.3",
+   "file": "Farmer's Delight Refabricated Ashen Compat.zip",
+   "size": 280917,
+   "sha1": "89a34beafba7bdd5006fa5cab92ed6b78e990e72",
+   "url": "https://cdn.modrinth.com/data/dd3llRe9/versions/6AYL7JGD/Farmer%27s%20Delight%20Refabricated%20Ashen%20Compat.zip",
+   "licence": "MIT"
+  },
+  "fresh_animations": {
+   "name": "Fresh Animations",
+   "page": "https://modrinth.com/resourcepack/fresh-animations/version/HC1XRKGD",
+   "version": "1.11.2 (1.20 and up)",
+   "file": "FreshAnimations_v1.11.2_1.20+.zip",
+   "size": 742790,
+   "sha1": "c0f564f3b9c12762923015eefad53edbdbbd3d96",
+   "url": "https://cdn.modrinth.com/data/50dA9Sha/versions/HC1XRKGD/FreshAnimations_v1.11.2_1.20%2B.zip",
+   "licence": "Own terms: modpack use allowed, redistribution forbidden"
+  },
+  "fa_extensions": {
+   "name": "Fresh Animations: Extensions",
+   "page": "https://modrinth.com/resourcepack/fresh-animations-extensions/version/zphVu6Oe",
+   "version": "1.10.1",
+   "file": "FA+All_Extensions-v1.10.1.zip",
+   "size": 548952,
+   "sha1": "33c6cc4d621ba7f27e2d5c45269ac28f2287deae",
+   "url": "https://cdn.modrinth.com/data/YAVTU8mK/versions/zphVu6Oe/FA%2BAll_Extensions-v1.10.1.zip",
+   "licence": "All rights reserved; own terms forbid redistribution"
+  },
+  "custom_mobs": {
+   "name": "Ashen Custom Mobs",
+   "page": "https://modrinth.com/resourcepack/ashen-custom-mobs/version/ac8YfeEi",
+   "version": "1.3",
+   "file": "Ashen_Custom_Mobs.zip",
+   "size": 119013,
+   "sha1": "c27a40d6b6e788e3f69632f6e7a3863ce942ca2a",
+   "url": "https://cdn.modrinth.com/data/GQGN9FhO/versions/ac8YfeEi/Ashen_Custom_Mobs.zip",
+   "licence": "All rights reserved"
+  },
+  "custom_mobs_fa": {
+   "name": "Ashen Custom Mobs x Fresh Animations",
+   "page": "https://modrinth.com/resourcepack/ashen-custom-mobs-x-fresh-animations/version/iuyrtcku",
+   "version": "1.3 (1.21)",
+   "file": "Ashen_Custom_Mobs_x_Fresh_Animations.zip",
+   "size": 84041,
+   "sha1": "e0f50e82f534e269540876cd6201c6d0062bc5c6",
+   "url": "https://cdn.modrinth.com/data/rpaqVyiI/versions/iuyrtcku/Ashen_Custom_Mobs_x_Fresh_Animations.zip",
+   "licence": "All rights reserved"
+  },
+  "blaze": {
+   "name": "Torrezx-Blaze rework",
+   "page": "https://modrinth.com/resourcepack/torrezx-blaze-rework/version/Kruyzpll",
+   "version": "2025-12-26",
+   "file": "Torrezx-Blaze_rework.zip",
+   "size": 77197,
+   "sha1": "4d426a9b7b263db45d71d81581cfe60e53896b64",
+   "url": "https://cdn.modrinth.com/data/Y5uLwiGF/versions/Kruyzpll/Torrezx-Blaze_rework.zip",
+   "licence": "All rights reserved"
+  },
+  "effect_icons": {
+   "name": "Effect Icons Recrafted",
+   "page": "https://modrinth.com/resourcepack/effect-icons-recrafted/version/JOiXulBp",
+   "version": "1.2",
+   "file": "§6Effect Icons Recrafted§8.zip",
+   "size": 28113,
+   "sha1": "cb717bd57e7236fdb048468e94651c1f15c3ef6f",
+   "url": "https://cdn.modrinth.com/data/HOL4k8xg/versions/JOiXulBp/%C2%A76Effect%20Icons%20Recrafted%C2%A78.zip",
+   "licence": "All rights reserved"
+  },
+  "eclipse": {
+   "name": "Eclipse shader",
+   "page": "https://github.com/Merlin1809/Eclipse-Shader/tree/e89e6c6eda248ae946480bd131db1b2a0a0f5c9e",
+   "version": "commit e89e6c6 (Unstable branch, 2026-10-16); green Code button, Download ZIP",
+   "file": "Eclipse-Shader-e89e6c6eda248ae946480bd131db1b2a0a0f5c9e.zip",
+   "size": 47106109,
+   "tree": "bf4dbaa8ff175f629548adc6b833b71d279fc0b5",
+   "strip_root": true,
+   "also": [
+    "minecraft/shaderpacks/Eclipse Original.zip"
+   ],
+   "url": "https://codeload.github.com/Merlin1809/Eclipse-Shader/zip/e89e6c6eda248ae946480bd131db1b2a0a0f5c9e",
+   "licence": "LICENSE.md in the zip: (c) 2020 Chocapic13, all rights reserved"
+  },
+  "minecraft": {
+   "name": "Minecraft 1.21.1",
+   "page": "https://www.minecraft.net",
+   "version": "1.21.1 client",
+   "file": "client.jar",
+   "size": 26836906,
+   "sha1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+   "url": "https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar",
+   "prism": "libraries/com/mojang/minecraft/1.21.1/minecraft-1.21.1-client.jar",
+   "licence": "Minecraft EULA"
+  }
+ },
+ "outputs": [
+  {
+   "file": "minecraft/shaderpacks/Eclipse Convergence.zip",
+   "patch": "eclipse.patch",
+   "from": [
+    "eclipse"
+   ],
+   "root": "Eclipse-Shader-Unstable/"
+  },
+  {
+   "file": "minecraft/resourcepacks/Ashen Bundle (dino magic).zip",
+   "patch": "ashen.patch",
+   "from": [
+    "ashen",
+    "bushy_leaves",
+    "autumn",
+    "natures_spirit",
+    "curios",
+    "farmers_delight",
+    "fresh_animations",
+    "fa_extensions",
+    "custom_mobs",
+    "custom_mobs_fa",
+    "blaze",
+    "effect_icons",
+    "mods"
+   ],
+   "own": "^(pack\\.mcmeta|bundle-contents\\.txt|convergence_added\\.txt|assets/terrain_slabs/(models/block/ashen|blockstates)/.*\\.json)$",
+   "look": {
+    "assets/aces_spell_utils/textures/item/scroll_ritual.png": "assets/aces_spell_utils/textures/item/ritual_scroll.png"
+   },
+   "patchwork": {
+    "assets/natures_spirit/textures/block/frosty_larch_leaves.png": [
+     "assets/natures_spirit/textures/block/larch_leaves.png",
+     "assets/natures_spirit/textures/block/fir_leaves.png",
+     "assets/natures_spirit/textures/block/frosty_fir_leaves.png"
+    ]
+   },
+   "drop": "^assets/(create_central_kitchen|discerning_the_eldritch)/",
+   "map_icons": true,
+   "paint": {
+    "assets/ec_ad/textures/block/amber_ore.png": [
+     "assets/minecraft/textures/block/stone.png",
+     "art/amber_ore.png"
+    ]
+   }
+  },
+  {
+   "file": "minecraft/resourcepacks/Effect Icons Recrafted.zip",
+   "original": "effect_icons"
+  }
+ ]
+}

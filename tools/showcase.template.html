@@ -97,15 +97,12 @@ dialog{border:0;padding:0;width:min(820px,100vw - 24px);max-height:min(88vh,1000
 <section id="join" class="band"><div class="in"><h2>Install it</h2><p class="lead">You need Prism Launcher, Git and Python 3. Run this inside Prism's instances folder, with Prism closed.</p>
 <h3>First time</h3><pre id="c1">git clone https://github.com/magicdongson/create-convergence.git "Create Convergence"
 cd "Create Convergence"
-cp instance.portable.cfg instance.cfg
-python3 tools/fetch_mods.py
-sh tools/fetch_external.sh</pre><button class="copy" data-c="c1">Copy</button>
+python3 tools/setup.py</pre><button class="copy" data-c="c1">Copy</button>
 <h3>Update, with the game closed</h3><pre id="c2">cp minecraft/options.txt ../options-backup.txt
 git stash
 git pull
 cp ../options-backup.txt minecraft/options.txt
-python3 tools/fetch_mods.py
-sh tools/fetch_external.sh</pre><button class="copy" data-c="c2">Copy</button>
+python3 tools/setup.py</pre><button class="copy" data-c="c2">Copy</button>
 <p style="margin-top:14px">On Windows use <code>python</code> instead of <code>python3</code>, and run it in Git Bash. Run the update inside the Create Convergence folder. It keeps your keys and video settings, but resets mod settings you changed.</p></div></section>
 </main>
 <dialog id="dlg" aria-labelledby="dt"><div id="dh"><h3 id="dt"></h3><button id="dx">Close</button></div><div id="db"></div></dialog>

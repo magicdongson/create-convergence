@@ -242,7 +242,7 @@ Done and pushed:
   - By source-mob tier (`Sources.java`): common, uncommon, rare and boss. Bosses give the biggest buffs.
   - 15 custom meat dishes come from `res/flavorbuffs_foods.json`, with art from `tools/dish_art.py` and recipes from `gen/modules/97_dishes.py`.
 - **Recipe clutter**: `gen/modules/98_dedupe.py` disables 61 duplicate routes and fixes Cataclysm's azure seastone wall. The audit files are in the scratchpad: `duplicates_report.md` and `disable_proposal.json`.
-- **Map icons**: `gen/modules/99_map_icons.py` builds Xaero-format radar icons for 44 GeckoLib mobs; Diorama reads that format. Each icon is the head face cut from the geo plus the texture (Ashen version first). Mobs with vanilla-style models already get faces from Diorama itself.
+- **Map icons**: `tools/map_icons.py` finds Xaero-format radar icons for 44 GeckoLib mobs; Diorama reads that format. Each icon is the head face cut from the geo plus the texture (Ashen version first). They are cut on the player's PC (see "map icons", 2026-12-24). Mobs with vanilla-style models already get faces from Diorama itself.
 PENDING:
 - **Progression fixes DONE**:
   - Quests:
@@ -370,7 +370,7 @@ The final super armor that was saved for last is done; see "Convergence Armor" a
   - Own mod `convergence-src/firebox`: the Firebox, a coal burner for the Basin before the Nether. Needs an Encased Fan (64 RPM or more, up to 4 blocks) at its side, warms up in 30 s. It only reaches Create's "smouldering" level, so heated recipes do not run on it. Its own recipes (`gen/modules/85g_firebox.py`: copper, zinc, iron, gold, silver, bronze) are written without a heat requirement, and `BasinRecipeMixin` lets recipes that output a `firebox:melts` fluid without heat run only over a hot Firebox.
   - Molten diamond is gone: a Mechanical Press sets diamonds into the cast iron head (same module). The Brass Age chapter starts with Firebox, casting and the Nether.
   - YAGM (owner-only for 15 minutes), Legendary Shrines, The Ravenous.
-  - **After cloning, run `sh tools/fetch_external.sh`**: The Ravenous's licence forbids committing its jar.
+  - The Ravenous's licence forbids committing its jar; `tools/setup.py` downloads it.
 - Recommended against: Wan's Skill Tree (keep Tyz's), Create: Progressive Engineering (64x machines; needs Wan's Skill Tree). Undecided: Wan's Mob Variants, an ETF texture pack that overlaps Ashen mobs; run modelcheck first.
 - The `villager-voices` branch was dropped: the port was DMCA'd and its audio is paid content.
 
@@ -602,3 +602,21 @@ Stats without a display name (they showed as `attribute.name...` in Nexus) are n
 - Chests, barrels, shulker boxes, hoppers, crates, satchels and the like open as the first tab of Nexus. "Show its own screen" at the side opens the original.
   How it works, what was left out and the traps: end of `nexus/INTEGRATIONS.md`. Test: `run.py storages storages`.
 - The shader zips are now `Eclipse Convergence.zip` (edited, in use) and `Eclipse Original.zip`; `tools/patch_shader_ids.py` makes the first from the second.
+
+## Third-party files: downloaded by the setup, not stored here
+- **One command after cloning or pulling:** `python3 tools/setup.py` (instance.cfg, `fetch_mods.py`, `build_packs.py`). `fetch_external.sh` is gone.
+- `mods.lock.json` has two kinds of entries: Modrinth (`project`, `version`) and CurseForge (`page`, `name`, `text`; the last two feed the showcase, which
+  has no jar to read). `lock_mods.py` keeps CurseForge entries as long as the jar is unchanged; a new one needs its page, see the top of that file.
+- **Iris Extension** is changed on the player's PC: `drop_mixins` takes `DragonFightMixin` and `PlayerJoinMixin` out of `iris-extension.mixins.json`
+  (they crash through Sinytra Connector). Its `sha1` in the list is that of the author's file, not of the changed one.
+- The links go to CurseForge's file server. On 2026-12-24 its API gave a direct link for each of these mods. If an author switches that off, take the
+  mod off the list and have players download it by hand.
+
+## 2026-12-24: packs and map icons are built on the player's PC
+- `tools/build_packs.py` downloads the authors' packs and applies `tools/packs/*.patch` (sources: `tools/packs/packs.json`). After changing the bundle, or adding or
+  updating a mod with recoloured textures or GeckoLib mobs: put the 12 originals into `tools/packs/cache`, then `python tools/make_pack_patch.py "Ashen Bundle"` and commit the patch.
+  It stops when it cannot name the source of a picture.
+- **Map icons:** the 48 radar icons are cut from mod textures, so they are no longer in `build-data` or our jar. `convergence-src/tools/map_icons.py` finds the mobs, the patch
+  stores only where to cut, and the icons end up inside the Ashen bundle. The generator module `99_map_icons.py` is gone.
+- **Amber ore** (Archie's Dinosaurs): `fix_art.py` stores only our amber pixels (`tools/packs/art/amber_ore.png`); the build paints them on the player's stone, inside
+  the Ashen bundle (`paint` in `packs.json`). It is no longer in Convergence Fixes, which would cover it. After changing it, remake the patch.

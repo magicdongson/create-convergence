@@ -114,7 +114,7 @@ def mod_list(offline):
     lock = json.loads(read("mods.lock.json"))
     cache_file = os.path.join(OUT, "mods.json")
     cache = json.load(open(cache_file, encoding="utf-8")) if os.path.exists(cache_file) else {}
-    ids = sorted({m["project"] for m in lock})
+    ids = sorted({m["project"] for m in lock if "project" in m})  # the others are from CurseForge and bring their name and text along
     if not offline:
         try:
             for i in range(0, len(ids), 60):
@@ -127,6 +127,9 @@ def mod_list(offline):
         json.dump(cache, open(cache_file, "w", encoding="utf-8", newline="\n"), indent=1, sort_keys=True, ensure_ascii=False)
     mods = []
     for m in lock:
+        if "project" not in m:
+            mods.append({"file": m["file"], "name": m["name"], "text": m["text"], "cats": m.get("cats", []), "icon": "", "url": ""})
+            continue
         c = cache.get(m["project"], {})
         mods.append({"file": m["file"], "name": c.get("name") or re.split(r"[-_ ]\d", m["file"])[0], "text": c.get("text", ""), "cats": c.get("cats", []), "icon": c.get("icon", ""),
                      "url": f"https://modrinth.com/mod/{c['slug']}" if c.get("slug") else ""})
@@ -135,8 +138,9 @@ def mod_list(offline):
     for p in glob.glob(os.path.join(SRC, "*", "res", "META-INF", "neoforge.mods.toml")):
         t = tomllib.loads(open(p, encoding="utf-8").read())["mods"][0]
         tomls[os.path.basename(os.path.dirname(os.path.dirname(os.path.dirname(p))))] = t
+    locked = {m["file"] for m in lock}
     for f in git("ls-files", "minecraft/mods").split("\n"):
-        if not f.endswith(".jar"): continue
+        if not f.endswith(".jar") or os.path.basename(f) in locked: continue
         stem = os.path.basename(f)[:-4]
         if stem in tomls:
             t = tomls[stem]
@@ -146,9 +150,6 @@ def mod_list(offline):
         elif not stem.startswith("convergence"):
             n, d = jar_info(os.path.join(ROOT, f))
             mods.append({"file": os.path.basename(f), "name": n or stem, "text": d, "cats": [], "icon": "", "url": ""})
-    ext = os.path.join(ROOT, "tools", "fetch_external.sh")
-    if os.path.exists(ext) and "ravenous" in open(ext, encoding="utf-8").read().lower():
-        mods.append({"file": "the_ravenous", "name": "The Ravenous", "text": "", "cats": ["mobs"], "icon": "", "url": ""})
     for m in mods:
         m["kind"] = next((k for k, f in KINDS if f(m)), "More")
         if len(m["text"]) >= 230:  # whole sentences only: as many as fit, at least one
@@ -258,7 +259,9 @@ def build(argv):
     data = {"groups": groups, "mods": [{k: m[k] for k in ("name", "text", "icon", "url", "kind")} for m in mods], "own": own, "nodes": nodes, "links": links,
             "wishes": wish, "news": news(), "notes": notes(),
             "stats": [[f"{len(mods) + len(own)}", "mods"], [f"{nq}", "quests"], [f"{recipes:,}", "custom recipes"], [f"{len(own)}", "mods made for this pack"]]}
-    looks = {"ashen": "/Ashen" in git("ls-files", "minecraft/resourcepacks"), "eclipse": "Eclipse Convergence.zip" in git("ls-files", "minecraft/shaderpacks")}
+    built = os.path.join(ROOT, "tools", "packs", "packs.json")  # made on the player's PC by build_packs.py
+    built = "\n".join(o["file"] for o in json.load(open(built, encoding="utf-8"))["outputs"]) if os.path.exists(built) else ""
+    looks = {"ashen": "/Ashen" in git("ls-files", "minecraft/resourcepacks") + built, "eclipse": "Eclipse Convergence.zip" in git("ls-files", "minecraft/shaderpacks") + built}
     data["looks"] = looks
     page = open(os.path.join(ROOT, "tools", "showcase.template.html"), encoding="utf-8").read()
     blob = lambda d: json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

@@ -1,14 +1,18 @@
 """Minimap/map radar icons for GeckoLib mobs. Diorama draws a face from the entity model for mobs with ordinary Minecraft
 models, but GeckoLib mobs (Undead Revamped, Iron's Spellbooks, Wan's Ancient Beasts...) have no such model and showed as
-plain dots. For each GeckoLib mob with a spawn egg, find its .geo.json, take the head bone's front face from its texture
-(the Ashen bundle's version when it has one) and ship it as a Xaero-format icon, which Diorama reads:
+plain dots. For each GeckoLib mob with a spawn egg, find its .geo.json and the head bone's front face in its texture (the
+Ashen bundle's version when it has one). Diorama reads Xaero's format:
 assets/xaerominimap/entity/icon/definition/<ns>/<mob>.json -> "outlined_sprite:<ns>/<mob>.png". Mobs that already have
-an icon file (Naturalist's) are left alone."""
-import glob, io, json, os, re, zipfile
+an icon file (Naturalist's) are left alone.
+
+The icons are cut from the mods' own art, so they are not in the repo or our jar. tools/make_pack_patch.py calls picks()
+and stores only where to cut; tools/build_packs.py cuts them on the player's PC, into the Ashen bundle.
+After a mod with such mobs is added or updated:  python tools/make_pack_patch.py "Ashen Bundle"
+To see what is found:  python convergence-src/tools/map_icons.py"""
+import io, json, os, re, sys, zipfile
 from PIL import Image
 
-REQUIRES = []
-BUNDLE = os.path.join("..", "minecraft", "resourcepacks", "Ashen Bundle (dino magic).zip")
+ROOT = "assets/xaerominimap/entity/icon/"
 HEAD = re.compile(r"^(head|skull|face|hed|helmet)(_?\d*)?$|head$", re.I)
 MIN_FACE = 4
 
@@ -71,10 +75,10 @@ def _class_pairs(z, ns):
     return out
 
 
-def build(g):
-    # skip our own jar: it holds the icons this module made last time
-    jars = [zipfile.ZipFile(os.path.join(g.mods_dir, f)) for f in sorted(os.listdir(g.mods_dir)) if f.endswith(".jar") and not f.startswith("convergence-")]
-    bundle = zipfile.ZipFile(BUNDLE) if os.path.exists(BUNDLE) else None
+def picks(jars, bundle):
+    """{"ns/mob": (texture path, CRC in the mod jar or None if the bundle has it, box to cut, the finished icon)}, [skipped]"""
+    # skip our own jar: older ones hold icons made by this script
+    jars = [zipfile.ZipFile(j) for j in sorted(jars, key=os.path.basename) if not os.path.basename(j).startswith("convergence-")]
     eggs, geos, texs, have = set(), {}, {}, set()
     for z in jars:
         for n in z.namelist():
@@ -100,9 +104,7 @@ def build(g):
                 if gp in z.namelist() and tp:
                     for key in {_norm(stem), _norm(gp.rsplit("/", 1)[-1][:-9]), _norm(tp[0].rsplit("/", 1)[-1][:-4])}:
                         pairs.setdefault((ns, key), (z, gp, tp))
-    import shutil
-    shutil.rmtree(os.path.join(g.out, "assets", "xaerominimap"), ignore_errors=True)
-    made, skipped = 0, []
+    made, skipped = {}, []
     for ns, mob in sorted(eggs):
         if (ns, mob) in have:
             continue
@@ -138,10 +140,11 @@ def build(g):
                 img = Image.open(io.BytesIO(data)).convert("RGBA")
                 sx, sy = img.width / tw, img.height / th       # HD textures: scale the UVs
                 for u, v, w, h in faces:
-                    c = img.crop((round(u * sx), round(v * sy), round((u + w) * sx), round((v + h) * sy)))
+                    box = [round(u * sx), round(v * sy), round((u + w) * sx), round((v + h) * sy)]
+                    c = img.crop(box)
                     a = c.getchannel("A").histogram()
                     if sum(a[128:]) >= 0.5 * c.width * c.height:
-                        crop = c
+                        crop, found = c, (tpath, None if bundle is not None and tpath in bundle.namelist() else tz.getinfo(tpath).CRC, box)
                         break
                 if crop is not None:
                     break
@@ -154,9 +157,20 @@ def build(g):
         except Exception as e:
             skipped.append(f"{ns}:{mob} ({type(e).__name__})")
             continue
-        out = os.path.join(g.out, "assets", "xaerominimap", "entity", "icon", "sprite", ns, mob + ".png")
-        os.makedirs(os.path.dirname(out), exist_ok=True)
-        crop.save(out, optimize=True)
-        g.file(f"assets/xaerominimap/entity/icon/definition/{ns}/{mob}.json", {"variants": {"default": f"outlined_sprite:{ns}/{mob}.png"}})
-        made += 1
-    print(f"     map icons: {made} GeckoLib mobs, {len(skipped)} skipped: {', '.join(skipped[:12])}{' ...' if len(skipped) > 12 else ''}")
+        made[f"{ns}/{mob}"] = found + (crop,)
+    return made, skipped
+
+
+def definition(key):
+    return json.dumps({"variants": {"default": f"outlined_sprite:{key}.png"}}).encode()
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import glob
+    from pack_paths import INST, MODS
+    path = f"{INST}/minecraft/resourcepacks/Ashen Bundle (dino magic).zip"
+    made, skipped = picks(glob.glob(os.path.join(glob.escape(MODS), "*.jar")), zipfile.ZipFile(path) if os.path.exists(path) else None)
+    for k, (tex, crc, box, icon) in made.items():
+        print(f"{k:45} {tex} {box} -> {icon.width}x{icon.height}")
+    print(f"{len(made)} GeckoLib mobs, {len(skipped)} skipped: {', '.join(skipped)}")

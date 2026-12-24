@@ -48,7 +48,7 @@ mouseSensitivity:0.5
 damageTiltStrength:1.0
 highContrast:false
 narratorHotkey:true
-resourcePacks:["vanilla","fabric","generated/fragmentum_layer","mod_resources","file/Ashen Bundle (dino magic).zip","subterrous:st_vanilla_asset_override","moonlight:merged_pack","mod/livinghorizons:resourcepacks/living_world","file/Convergence Fixes"]
+resourcePacks:["vanilla","fabric","generated/fragmentum_layer","mod_resources","file/Ashen Bundle (dino magic).zip","subterrous:st_vanilla_asset_override","moonlight:merged_pack","mod/livinghorizons:resourcepacks/living_world","file/Convergence Fixes","file/Effect Icons Recrafted.zip"]
 incompatibleResourcePacks:[]
 lastServer:
 lang:en_us

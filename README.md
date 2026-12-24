@@ -1,35 +1,67 @@
-# Create: Convergence (Minecraft 1.21.1 · NeoForge 21.1.268 · Prism Launcher instance)
+# Create: Convergence
 
-Create-centred modpack: cross-mod progression, custom mods (Brass Terminal, Block XP, Flavor Buffs, Convergence Armor), FTB Quests book,
-Ashen-styled resource bundle. Full technical notes: **HANDOFF.md**. Player overview: **CONVERGENCE-README.md**.
+A Minecraft 1.21.1 modpack (NeoForge 21.1.268, Prism Launcher) where every mod feeds the same machine: Create, magic, monsters,
+cooking and flight share recipes, and it all leads to one very expensive cake.
 
-**See everything in the pack:** [read it on GitHub](https://github.com/magicdongson/create-convergence/tree/showcase#readme), or
-[download the interactive page](https://github.com/magicdongson/create-convergence/releases/download/showcase-page/create-convergence.html) and open it in a browser.
-Both rebuild themselves after every push to `main`.
+**[Explore the pack](https://magicdongson.github.io/create-convergence/)**: every mod, how they connect, what to do first, and what is new.
+You can also [read it on GitHub](https://github.com/magicdongson/create-convergence/tree/showcase#readme) or
+[download it as one file](https://github.com/magicdongson/create-convergence/releases/download/showcase-page/create-convergence.html).
 
-## Set up (friend / new machine)
-1. Clone this repo **into Prism's instances folder** (Prism → Folders → Instances), e.g.
-   `git clone <repo-url> "Create Convergence"`
-2. In that folder: `cp instance.portable.cfg instance.cfg` (Windows: `copy instance.portable.cfg instance.cfg`)
-3. Download the third-party mods: `python3 tools/fetch_mods.py` (needs Python 3; verifies every file's SHA-1).
-   Then run `sh tools/fetch_external.sh` (Windows: from Git Bash) for The Ravenous, which may only come from CurseForge.
-4. Restart Prism if the instance does not show up (it only rescans when that folder changes). Pick your Java 21 in instance settings if Prism asks. Memory is set to 10 GB.
+## What is in it
+- About 180 mods, joined by more than 3,000 recipes of our own.
+- A quest book with about 1,000 quests, from the first shaft to the last boss.
+- Mods made for this pack, among them:
+  - **Nexus:** one screen for your inventory, backpacks, trinkets, armor, crafting, and the animals and chests you open.
+  - **Convergence Armor:** the last armor set, nearly unkillable, in any colors you like.
+  - **Wild Orchard, Flavor Buffs:** fruit trees, coffee, tea, and food that does what it tastes like.
+  - **Brass Terminal, Block XP, Alloy Gear:** storage for Create, experience for digging, and gear from every metal.
+- One look for all of it: the Ashen textures, extended to the mods, and a tuned Eclipse shader.
 
-Worlds (`minecraft/saves`) are not in the repo. Share a world separately or play on a server.
+## Install
+You need [Prism Launcher](https://prismlauncher.org), [Python 3.11 or newer](https://www.python.org/downloads/), Git, and memory to give the game 10 GB.
 
-## Working on it together
-- `git pull` before starting, then rerun `python3 tools/fetch_mods.py` if `mods.lock.json` changed.
-- Added or updated a mod? Put the jar in `minecraft/mods`, run `python3 tools/lock_mods.py`, and commit
-  `mods.lock.json`. Jars it reports as "not on Modrinth" get committed directly (add a `!minecraft/mods/<file>` line to `.gitignore`).
-- Recipes/compat: edit `convergence-src/gen/modules/*.py`, then (in `convergence-src`)
-  `python3 gen/run.py ../minecraft/mods build-data && python3 validate.py build-data && python3 package.py build-data ../minecraft/mods/convergence-1.0.0.jar`.
-- Quests: `convergence-src/gen_quests.py` (+ `qc_*.py`). Don't edit quests in-game and in the generator at the same time.
-- Custom Java mods: `convergence-src/tools/build.sh <mod>` (JDK 21 or newer; on Windows run it from Git Bash). The jar lands in
-  `convergence-src/<mod>/<mod>.jar`; copy it to `minecraft/mods` with the game closed.
-- All tools find the instance and Prism's libraries by themselves (`convergence-src/pack_paths.py`). Launch the instance once
-  first so Prism has downloaded them. If the repo is not inside Prism's instances folder, set `PRISM_DATA`.
-- On Windows use `python` instead of `python3`. The quest generator needs Pillow; if it is a per-user install, leave out `-I`.
-- Resource bundle: `build_ashen_bundle.py` needs the source packs from the original machine (point `ASHEN_SOURCES` at their folder);
-  the built zip is committed, so you only need this to change the bundle.
+1. Clone this repo **into Prism's instances folder** (in Prism: Folders > Instances):
+   `git clone https://github.com/magicdongson/create-convergence.git "Create Convergence"`
+2. Go into that folder and run `python tools/setup.py` (Linux and Mac: `python3`). It downloads the mods, resource packs and shader from
+   their authors' pages, checks every file, and applies our changes. If a file has to be downloaded by hand, it says which one and where to put it.
+   Then run it again: it only does what is missing.
+3. Restart Prism if the pack does not show up, and play. If Prism asks for Java, pick version 21.
 
-Keep this repository **private**: it contains some third-party mod jars that are not on Modrinth.
+Run the setup **before the first start**, because Minecraft forgets resource packs that are not there yet.
+
+**To update:** close the game, `git pull`, and run `python tools/setup.py` again.
+
+Worlds are not in the repo. Share a world separately, or play on a server.
+
+## Work on it
+- **Read first:** [HANDOFF.md](HANDOFF.md) has the technical notes, [CONVERGENCE-README.md](CONVERGENCE-README.md) the pack's rules.
+- **Never commit other people's mods, resource packs or shaders.** Put a new mod's jar in `minecraft/mods`, run `python tools/lock_mods.py`, and commit
+  `mods.lock.json`. If it is not on Modrinth, the tool tells you what to do.
+- **Recipes:** edit `convergence-src/gen/modules/*.py`. Then, in `convergence-src`:
+  `python gen/run.py ../minecraft/mods build-data && python validate.py build-data && python package.py build-data ../minecraft/mods/convergence-1.0.0.jar`
+- **Quests:** edit `convergence-src/qc_*.py` and run `gen_quests.py` (needs Pillow). Do not edit quests in the game as well.
+- **Our own mods:** `convergence-src/tools/build.sh <mod>` (JDK 21; on Windows from Git Bash). Copy the jar to `minecraft/mods` with the game closed.
+- **Resource bundle:** change it with `build_ashen_bundle.py` and `convergence-src/extend_ashen.py`, then run `python tools/make_pack_patch.py "Ashen Bundle"`
+  and commit `tools/packs`. The patch holds only our changes.
+- **Paths:** the tools find the instance and Prism's libraries themselves once the pack has been started. If the repo is not in Prism's instances folder, set `PRISM_DATA`.
+- Every push to `main` rebuilds the website. Commit titles show up there as news, so write them for players.
+
+## Credits
+All mods, resource packs and shaders belong to their authors, and their licences apply. This repo holds our own mods, recipes, quests and settings,
+plus patches that change the originals on your own PC. The website links to every mod's page. The look of the pack builds on:
+
+- [Ashen 16x](https://modrinth.com/resourcepack/ashen/version/xiwrkYeI)
+- [Bushy Leaves](https://modrinth.com/resourcepack/bushy-leaves/version/Nx48HzUJ)
+- [Ashen Autumn Forest](https://modrinth.com/resourcepack/ashen-autumn-forest/version/ZzkNMsP3)
+- [Ashen + Nature's Spirit](https://modrinth.com/resourcepack/ashen-plus-natures-spirit/version/j5hEVfUl)
+- [Ashen Curios Compat](https://modrinth.com/resourcepack/ashen-curios-compat/version/aU3DcFSF)
+- [Farmer's Delight Refabricated Ashen Compat](https://modrinth.com/resourcepack/farmers-delight-refabricated-ashen-compat/version/6AYL7JGD)
+- [Fresh Animations](https://modrinth.com/resourcepack/fresh-animations/version/HC1XRKGD)
+- [Fresh Animations: Extensions](https://modrinth.com/resourcepack/fresh-animations-extensions/version/zphVu6Oe)
+- [Ashen Custom Mobs](https://modrinth.com/resourcepack/ashen-custom-mobs/version/ac8YfeEi)
+- [Ashen Custom Mobs x Fresh Animations](https://modrinth.com/resourcepack/ashen-custom-mobs-x-fresh-animations/version/iuyrtcku)
+- [Torrezx-Blaze rework](https://modrinth.com/resourcepack/torrezx-blaze-rework/version/Kruyzpll)
+- [Effect Icons Recrafted](https://modrinth.com/resourcepack/effect-icons-recrafted/version/JOiXulBp)
+- [Eclipse shader](https://github.com/Merlin1809/Eclipse-Shader/tree/e89e6c6eda248ae946480bd131db1b2a0a0f5c9e)
+
+Are you an author and something here is not right? Please open an issue, and we will fix or remove it.

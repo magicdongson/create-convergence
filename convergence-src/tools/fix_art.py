@@ -21,7 +21,9 @@ What it fixes:
   * Thaumaturge Eldritch Altar: its cap (entity/obelisk_cap_altar.png and its mesh) was plain purple speckle beside the
     redrawn obelisk. Now it has the same stone, inlay and trim band, and a plate of its own on top.
   * Archie's Dinosaurs Amber Ore: drawn as red on purple stone, which Ashen turned pink. Now amber (orange to yellow)
-    in the stone that wins in game.
+    in the stone that wins in game. Only the amber is ours, so only that is stored (tools/packs/art/amber_ore.png);
+    tools/build_packs.py paints it on the player's own stone, inside the Ashen bundle. If it changed, remake the patch:
+    python tools/make_pack_patch.py "Ashen Bundle"
 """
 import io, json, math, os, sys, zipfile
 import numpy as np
@@ -35,6 +37,7 @@ MODS = pack_paths.MODS
 PACKS = os.path.join(INST, "minecraft", "resourcepacks")
 BUNDLE = os.path.join(PACKS, "Ashen Bundle (dino magic).zip")
 OUT = os.path.join(PACKS, "Convergence Fixes")
+ART = os.path.join(INST, "tools", "packs", "art")
 THAUM = "thaumaturge-1.21.1-NeoForge-1.1.1.jar"
 ECAD = "ec_ad-neoforge-1.21.1-1.0.10.jar"
 
@@ -387,8 +390,8 @@ def draw_shard(sheet, x, y, w, h):
 
 # ---------------------------------------------------------------- amber ore
 def amber_ore():
-    stone = winning("assets/minecraft/textures/block/stone.png")
-    out = np.array(stone)
+    """The amber alone, on nothing."""
+    out = np.zeros((16, 16, 4), np.uint8)
     amber = [hexc("6e3608"), hexc("a8560e"), hexc("d4801c"), hexc("eeaa36"), hexc("fad672")]
     # blobs, vanilla-ore style: dark rim below/right, light core, one highlight
     blobs = [
@@ -446,16 +449,20 @@ def main():
     mesh_entry = "assets/thaumaturge/models/mesh/crystal.ttmesh"
     sheet, mesh = crystal_sheet_and_mesh(json.loads(read(mesh_entry, [_mod(THAUM)])))
     made[T + "block/crystal.png"] = sheet
-    made["assets/ec_ad/textures/block/amber_ore.png"] = amber_ore()
 
     os.makedirs(OUT, exist_ok=True)  # the pack also holds files made by hand (names of stats, glass panes): never empty it
     write_json("pack.mcmeta", {"pack": {"pack_format": 34, "description":
                                         "Convergence Fixes: pixel-art repairs above the Ashen bundle (tools/fix_art.py)"}})
     for rel, im in made.items():
         write_png(rel, im)
+    amber = amber_ore()
+    os.makedirs(ART, exist_ok=True)
+    amber.save(os.path.join(ART, "amber_ore.png"))
+    stone = winning("assets/minecraft/textures/block/stone.png")
+    made["assets/ec_ad/textures/block/amber_ore.png"] = Image.alpha_composite(stone, amber)  # for the contact sheet
     write_json(mesh_entry, mesh, compact=True)
     write_json(altar_entry, altar, compact=True)
-    print(f"wrote {len(made)} textures + crystal mesh to {OUT}")
+    print(f"wrote {len(made) - 1} textures + crystal mesh to {OUT}")
 
     if sheet_dir:
         contact_sheets(sheet_dir, made, mesh)
