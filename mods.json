@@ -1,0 +1,1501 @@
+{
+ "19o1esLS": {
+  "cats": [
+   "game-mechanics"
+  ],
+  "icon": "",
+  "name": "Create: Ars Compat",
+  "slug": "create-ars-noua",
+  "text": "Simple compatability mod for Create x Ars Nouveau"
+ },
+ "1IjD5062": {
+  "cats": [
+   "decoration",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/1IjD5062/icon.png",
+  "name": "Continuity",
+  "slug": "continuity",
+  "text": "A Minecraft mod that allows for efficient connected textures"
+ },
+ "1eAoo2KR": {
+  "cats": [
+   "library",
+   "management",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/1eAoo2KR/08c0cd32515e260f4bb20bbc0696510041523f9a_96.webp",
+  "name": "YetAnotherConfigLib (YACL)",
+  "slug": "yacl",
+  "text": "A builder-based configuration library for Minecraft!"
+ },
+ "1s5x833P": {
+  "cats": [
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/1s5x833P/b7e3cf809f07d3cad88a60834c3e4e7248021744_96.webp",
+  "name": "Neruina - Ticking Entity Fixer",
+  "slug": "neruina",
+  "text": "A Mod that prevents ticking-related crashes from bricking worlds"
+ },
+ "2FJutzEL": {
+  "cats": [
+   "equipment",
+   "game-mechanics",
+   "worldgen"
+  ],
+  "icon": "https://cdn.modrinth.com/data/2FJutzEL/91477db5e5ae1dd45dee19aec340739b6180e15b_96.webp",
+  "name": "Oreganized",
+  "slug": "oreganized",
+  "text": "Oreganized is a mod that adds two new metals to minecraft, Lead, Silver, and the alloy Electrum.\n\nAll with their unique uses and abilities and not just a new meaningless toolset."
+ },
+ "46KJle7n": {
+  "cats": [
+   "adventure",
+   "equipment",
+   "mobs"
+  ],
+  "icon": "https://cdn.modrinth.com/data/46KJle7n/4de43b519c4b4ce09c5a3155e908da446dbf455a_96.webp",
+  "name": "L_Ender's Cataclysm",
+  "slug": "l_enders-cataclysm",
+  "text": "Cataclysm is a mod that adds difficult dungeons, challenging boss-fights and powerful items."
+ },
+ "49C5QgTK": {
+  "cats": [
+   "library"
+  ],
+  "icon": "https://cdn.modrinth.com/data/49C5QgTK/f434c2e5058fa28cf87aeec43e6680a6ca48178e_96.webp",
+  "name": "Fragmentum",
+  "slug": "fragmentum",
+  "text": "The lightweight framework for the Obscuria Collection multi-loader mods"
+ },
+ "4Al4H3t9": {
+  "cats": [
+   "adventure",
+   "game-mechanics",
+   "worldgen"
+  ],
+  "icon": "https://cdn.modrinth.com/data/4Al4H3t9/1343e8a822a8450d7ede985886181ba7cb90e3ad_96.webp",
+  "name": "Serene Seasons Plus",
+  "slug": "serene-seasons-plus",
+  "text": "SereneSeason Plus (formerly Extended Fix) enhances seasonal immersion with sub season based day/night speed and improved snow piling/melting logic, delivering smoother and more natural seasonal block behavior."
+ },
+ "4I1XuqiY": {
+  "cats": [
+   "mobs",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/4I1XuqiY/6e5bbd0d06b1741bfdab6c0cfab6de8fdaf0064c_96.webp",
+  "name": "[EMF] Entity Model Features",
+  "slug": "entity-model-features",
+  "text": "EMF is an, OptiFine format, Custom Entity Model replacement mod available for Fabric and Forge."
+ },
+ "4q8UOK1d": {
+  "cats": [
+   "adventure",
+   "decoration",
+   "game-mechanics"
+  ],
+  "icon": "https://cdn.modrinth.com/data/4q8UOK1d/8a5d3febe9a9badba435a3f66a49668d04ada01f_96.webp",
+  "name": "Subtle Effects",
+  "slug": "subtle-effects",
+  "text": "Adding many new subtle details through particles and a few sounds"
+ },
+ "4rKNK5O2": {
+  "cats": [
+   "equipment",
+   "magic",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/4rKNK5O2/b7e132a1987ecbaf6be8f9a6506b0d9b16b7cccb_96.webp",
+  "name": "Tyz's Skills",
+  "slug": "tyzs-skills",
+  "text": "Level up naturally as you play, earn Skill Points, and shape your playstyle with passive skills and active spells. Built with a sleek custom interface and a deeply customizable system for both players and modpack makers."
+ },
+ "5CTSrY8X": {
+  "cats": [
+   "library",
+   "optimization",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/5CTSrY8X/da829c3d25f976da539f41c3eae3d1ebe6c27e5e_96.webp",
+  "name": "GPUBooster",
+  "slug": "gputape",
+  "text": "Provides DSA & fastest math formulas to game render system for best perfomance!\n\nCompatible with Sodium/Embeddium, Iris and shaders."
+ },
+ "5m2kV8xK": {
+  "cats": [
+   "equipment",
+   "library",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/5m2kV8xK/e169a08ad425b5a37fe922c8f4ea4806979d4d54.png",
+  "name": "[NTGL] NukaTeam's Gun Lib",
+  "slug": "ntgl",
+  "text": "Allows you to add animated weapons to the game"
+ },
+ "5vetjDBY": {
+  "cats": [],
+  "icon": "https://cdn.modrinth.com/data/5vetjDBY/7d706ce2240d73d5f1480fb5dd647041c69da30a_96.webp",
+  "name": "Obscure Tooltips",
+  "slug": "obscure-tooltips",
+  "text": "Stylized tooltips with beautiful effects and smooth animations!"
+ },
+ "692GClaE": {
+  "cats": [
+   "game-mechanics",
+   "library",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/692GClaE/2ff28ac59b51945e62f2680166dc8322f112be2c.png",
+  "name": "Modonomicon",
+  "slug": "modonomicon",
+  "text": "Modonomicon is an in-game documentation mod inspired by Thaumcraft's Thaumonomicon and Patchouli, and aims to provide the best of both, with some unique flavors."
+ },
+ "705gWllI": {
+  "cats": [
+   "magic",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/705gWllI/e940511ee36de841ea1c55777a27f06cf0cff5e6.png",
+  "name": "EMIffect",
+  "slug": "emiffect",
+  "text": "EMI addon that appends status effects in EMI and provides information about each status effect."
+ },
+ "7Jy4rK9m": {
+  "cats": [
+   "magic",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/7Jy4rK9m/e00b20c59a80c51509bcd027966c91c686a97110_96.webp",
+  "name": "Ace's Spell Utils",
+  "slug": "aces-spell-utils",
+  "text": "A util API for making Iron's Spells and Spellbooks addons"
+ },
+ "7KCNsGPM": {
+  "cats": [
+   "equipment",
+   "game-mechanics"
+  ],
+  "icon": "https://cdn.modrinth.com/data/7KCNsGPM/6c8790f0bbefb391661f2ac1e2f3b6dbd0549207_96.webp",
+  "name": "Create: Gunsmithing",
+  "slug": "cgs",
+  "text": "Adds steampunk guns to the Create mod"
+ },
+ "7bdKEtKC": {
+  "cats": [
+   "library",
+   "utility",
+   "worldgen"
+  ],
+  "icon": "https://cdn.modrinth.com/data/7bdKEtKC/8a80718d41d2db87c82f35c39a356395a3b637b5_96.webp",
+  "name": "BCLib: New Dawn",
+  "slug": "bclib-neoforge",
+  "text": "An unofficially maintained continuation of BCLib for Fabric and NeoForge, providing core utilities and shared functionality for BetterX mods"
+ },
+ "7tEfOcA7": {
+  "cats": [
+   "library"
+  ],
+  "icon": "https://cdn.modrinth.com/data/7tEfOcA7/afd8afef2372805ff11f89425284129eebf87a1c_96.webp",
+  "name": "MezzConfig",
+  "slug": "mezzconfig",
+  "text": "Simple configuration library for Minecraft Mods"
+ },
+ "7uh75ruZ": {
+  "cats": [
+   "game-mechanics",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/7uh75ruZ/9d54dccb63b8fcb7fa0782ba42bfa771a7778d1f_96.webp",
+  "name": "KleeSlabs",
+  "slug": "kleeslabs",
+  "text": "Break only the half of a double slab that you're looking at."
+ },
+ "7zlUOZvb": {
+  "cats": [
+   "game-mechanics",
+   "library",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/7zlUOZvb/8b2cb16452c1d3bb33574519a6f5cf4ce86f13a3_96.webp",
+  "name": "AzureLib",
+  "slug": "azurelib",
+  "text": "Java Minecraft mod using Bedrock models to create custom models and animations for items, blocks, entities"
+ },
+ "82BWabBj": {
+  "cats": [
+   "equipment",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/82BWabBj/b4d4d9cbfc75c82314d29886d5c77e99f0c43630.png",
+  "name": "Enchantment Level Cap Indicator",
+  "slug": "enchantment-level-cap-indicator",
+  "text": "⭐ Displays a symbol next to enchanted item tooltips when they reach their max level."
+ },
+ "8BmcQJ2H": {
+  "cats": [
+   "game-mechanics",
+   "library",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/8BmcQJ2H/012d1aadbc754995de66e8c149a56aa10b63fe05_96.webp",
+  "name": "Geckolib",
+  "slug": "geckolib",
+  "text": "A 3D animation library for entities, blocks, items, armor, and more!"
+ },
+ "9d9Bkqva": {
+  "cats": [
+   "adventure",
+   "equipment",
+   "mobs"
+  ],
+  "icon": "https://cdn.modrinth.com/data/9d9Bkqva/4dfd4a6931d719569104c5d4cdafb7238e272cf2.png",
+  "name": "Legendary Monsters",
+  "slug": "legendary-monsters",
+  "text": "New early, middle, late game bosses"
+ },
+ "9k1pAsfR": {
+  "cats": [
+   "game-mechanics",
+   "technology"
+  ],
+  "icon": "https://cdn.modrinth.com/data/9k1pAsfR/904e6311ef61f595854d872a7248a43fcbc9140d_96.webp",
+  "name": "Create: Integrated Farming",
+  "slug": "create-integrated-farming",
+  "text": "Integrated farming automation for Create"
+ },
+ "9nfaJPtX": {
+  "cats": [],
+  "icon": "https://cdn.modrinth.com/data/9nfaJPtX/0141eb545faba9513512f751fd48d426b407a8ea_96.webp",
+  "name": "Iron's Lib",
+  "slug": "irons-lib",
+  "text": "Provides common functionality and content for Iron's mods"
+ },
+ "9s6osm5g": {
+  "cats": [
+   "library"
+  ],
+  "icon": "https://cdn.modrinth.com/data/9s6osm5g/ed8a2316cbb6f4fc5f510e8e13a59a85cbbbff4d_96.webp",
+  "name": "Cloth Config API",
+  "slug": "cloth-config",
+  "text": "Configuration Library for Minecraft Mods"
+ },
+ "A7BK3BVe": {
+  "cats": [
+   "decoration",
+   "equipment",
+   "storage"
+  ],
+  "icon": "https://cdn.modrinth.com/data/A7BK3BVe/84d853febe71c3d40871c64ae68dac6d6202a1a8_96.webp",
+  "name": "Backpacked: World of Color",
+  "slug": "backpacked-world-of-color",
+  "text": "Add-on for Backpacked! Adds 16 dye variants to the Standard Backpack!"
+ },
+ "AANobbMI": {
+  "cats": [
+   "optimization"
+  ],
+  "icon": "https://cdn.modrinth.com/data/AANobbMI/295862f4724dc3f78df3447ad6072b2dcd3ef0c9_96.webp",
+  "name": "Sodium",
+  "slug": "sodium",
+  "text": "A high-performance rendering engine replacement for Minecraft, which greatly improves frame rates and reduces micro-stutter."
+ },
+ "AWMWYMwC": {
+  "cats": [
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/AWMWYMwC/bb47df8d0c8652acc565b171ddd039e08a825508_96.webp",
+  "name": "EMI++",
+  "slug": "emixx",
+  "text": "A mod that added many features to EMI!"
+ },
+ "Adega8YN": {
+  "cats": [
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/Adega8YN/f5e7ffbd18426c584bd43b59770fb2965d420c9f.png",
+  "name": "MmmMmmMmmMmm",
+  "slug": "mmmmmmmmmmmm",
+  "text": "Target Dummy that show damage dealt and can be equipped with armor"
+ },
+ "Ap78bKTp": {
+  "cats": [
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/Ap78bKTp/bd413007e2272caa0daa56fcd8eddb85d6116a9b_96.webp",
+  "name": "Roxy",
+  "slug": "roxy",
+  "text": "Roxy is a translation layer that allows the Fabric-only LOD rendering mod Voxy to function on older versions of Minecraft on Neoforge, Forge, and Fabric."
+ },
+ "Aqlf1Shp": {
+  "cats": [
+   "library"
+  ],
+  "icon": "https://cdn.modrinth.com/data/Aqlf1Shp/bcdcfed483b0365807f75181eea89b7960cd3b1b_96.webp",
+  "name": "Forgified Fabric API",
+  "slug": "forgified-fabric-api",
+  "text": "Fabric API implemented on top of NeoForge"
+ },
+ "AwyCtnoK": {
+  "cats": [],
+  "icon": "https://cdn.modrinth.com/data/AwyCtnoK/2614f876505a6a49a5eeb95399486ee280f1232e_96.webp",
+  "name": "Create Weaponry",
+  "slug": "create-weaponry",
+  "text": "Weapon making through molten metals w/ casts and custom weapons"
+ },
+ "BL7ADJ7w": {
+  "cats": [
+   "equipment",
+   "game-mechanics",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/BL7ADJ7w/d6bb8b999a44d6bb8a354aae1d00edcf85e04804_96.webp",
+  "name": "TrimsEffects",
+  "slug": "trimseffects",
+  "text": "The objective of this mod is none other than to expand the world of trims added by Mojang in the latest versions, since now, each of them will be able to grant an effect."
+ },
+ "BVzZfTc1": {
+  "cats": [
+   "decoration",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/BVzZfTc1/af683d206d50b05258d865b0d6e4aa2f2cee12f2_96.webp",
+  "name": "[ETF] Entity Texture Features",
+  "slug": "entitytexturefeatures",
+  "text": "Emissive, Random & Custom texture support for entities in resourcepacks just like Optifine but for Fabric"
+ },
+ "Bh6ZOMvp": {
+  "cats": [
+   "food"
+  ],
+  "icon": "https://cdn.modrinth.com/data/Bh6ZOMvp/b2ae7d685a0e2e2d8cce0a1e8e103b5583b8bc53_96.webp",
+  "name": "Smarter Farmers (farmers replant)",
+  "slug": "smarter-farmers-farmers-replant",
+  "text": "Allows villagers to replant the correct seed & allows them to use modded ones"
+ },
+ "BwbT0OZE": {
+  "cats": [
+   "food"
+  ],
+  "icon": "https://cdn.modrinth.com/data/BwbT0OZE/67bde05717d6b46b70e169e09152604cb928e4fb.png",
+  "name": "Ars Nouveau's Flavors & Delight",
+  "slug": "arsdelight",
+  "text": "Adding 49+ food made with Ars Nouveau's ingredients in Farmer's Delight style, and mechanics that interacts with spells and rituals"
+ },
+ "CFX9ftUJ": {
+  "cats": [
+   "adventure",
+   "equipment",
+   "library"
+  ],
+  "icon": "https://cdn.modrinth.com/data/CFX9ftUJ/7b013fed831aa73654edaaff022455543f301468.gif",
+  "name": "Advanced Netherite",
+  "slug": "advanced-netherite",
+  "text": "A vanilla and add-on friendly, open-source mod that adds in more tiers of Netherite!"
+ },
+ "COlSi5iR": {
+  "cats": [
+   "optimization"
+  ],
+  "icon": "https://cdn.modrinth.com/data/COlSi5iR/3c2ce471054466712a44c8758a03e03bb868f93b_96.webp",
+  "name": "Concurrent Chunk Management Engine (NeoForge)",
+  "slug": "c2me-neoforge",
+  "text": "A mod designed to improve the chunk performance of Minecraft."
+ },
+ "CYQ7VYrM": {
+  "cats": [
+   "library",
+   "optimization",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/CYQ7VYrM/e689fd733420cf32bbea82bc5e470f5ed0c1f461_96.webp",
+  "name": "ToadLib",
+  "slug": "toadlib",
+  "text": "Library - mod. Needed for my mods.\nContains a set of utilities, custom config, abstractions and more."
+ },
+ "DGiq4ZSW": {
+  "cats": [
+   "adventure",
+   "decoration",
+   "food"
+  ],
+  "icon": "https://cdn.modrinth.com/data/DGiq4ZSW/949ba66d6fffb5a984fbb70e3ef4a51f15be3191.png",
+  "name": "Ocean's Delight",
+  "slug": "oceans-delight",
+  "text": "Ocean's Delight is an addon mod for Farmer's Delight based around adding culinary content to the ocean!"
+ },
+ "Dt7yoh6Y": {
+  "cats": [
+   "decoration"
+  ],
+  "icon": "https://cdn.modrinth.com/data/Dt7yoh6Y/44d8b277e5ca26e73e69cc2cfc1a758b9f123227_96.webp",
+  "name": "Blur Perfected",
+  "slug": "blur-perfected",
+  "text": "Adds blur to GUIs, a fork of Blur+ that fixes blur animation calculation bugs and simplifies the logic"
+ },
+ "F8BQNPWX": {
+  "cats": [
+   "adventure",
+   "mobs",
+   "worldgen"
+  ],
+  "icon": "https://cdn.modrinth.com/data/F8BQNPWX/e52917ba0f5ecc1d827f0d4465a15422e0584bf5_96.webp",
+  "name": "Naturalist",
+  "slug": "naturalist",
+  "text": "Adds 47 animals *(and 66 variants)* to your world with immersive behaviors and drops."
+ },
+ "FoVacERa": {
+  "cats": [
+   "library",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/FoVacERa/7b51d905c1cb378b9fa99327107b9d518effe54e.png",
+  "name": "Lionfish-API",
+  "slug": "lionfish-api",
+  "text": "Very Light Animation Api"
+ },
+ "GmjmRQ0A": {
+  "cats": [
+   "food",
+   "technology"
+  ],
+  "icon": "https://cdn.modrinth.com/data/GmjmRQ0A/d2d4a1a5cfc7f1ececf50dc977021c62654ccdc8_96.webp",
+  "name": "Create Slice & Dice",
+  "slug": "slice-and-dice",
+  "text": "Making automation for Farmers Delight more sensible"
+ },
+ "H7fshfpD": {
+  "cats": [
+   "adventure"
+  ],
+  "icon": "https://cdn.modrinth.com/data/H7fshfpD/32645cba83aa040ff7d803ae97f7709251abaeb0_96.webp",
+  "name": "Dynamic Surroundings",
+  "slug": "dynamicsurroundingsfabric",
+  "text": "Alters the fabric of Minecraft experience by weaving a tapestry of sound and visual effects"
+ },
+ "HZmhgdJk": {
+  "cats": [
+   "library",
+   "technology",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/HZmhgdJk/7aa077cc9d0a861abda3a0a774a23be9b1fa4e7d_96.webp",
+  "name": "WunderLib: New Dawn",
+  "slug": "wunderlib-neoforge",
+  "text": "An unofficially maintained continuation of WunderLib for Fabric and NeoForge, providing automated configuration screens, grid-based UI layouts, simplified networking, and other utilities used by BetterX mods"
+ },
+ "I6BSgJNV": {
+  "cats": [
+   "decoration"
+  ],
+  "icon": "https://cdn.modrinth.com/data/I6BSgJNV/b5f04446ad4555509d134dee3a610656620189f3.png",
+  "name": "wind chimes",
+  "slug": "windchime",
+  "text": "gentle windchimes with smooth animations that sway and ring in the breeze"
+ },
+ "Iawrz1d2": {
+  "cats": [
+   "decoration",
+   "game-mechanics"
+  ],
+  "icon": "https://cdn.modrinth.com/data/Iawrz1d2/8b632bb198d2a554c24f39ff2b2ccec62547dda0.gif",
+  "name": "Rustling Leaves",
+  "slug": "rustling-leaves",
+  "text": "Physically simulated leaves: falling leaves, leaf piles you can wade through and rake, gusts and whirlwinds. Client-side, works on any server."
+ },
+ "IcERKldh": {
+  "cats": [
+   "decoration",
+   "game-mechanics",
+   "worldgen"
+  ],
+  "icon": "https://cdn.modrinth.com/data/IcERKldh/28eed11be5d7344f8482ed18c32d1530d6458453_96.webp",
+  "name": "BetterEnd: New Dawn",
+  "slug": "betterend-neoforge",
+  "text": "An unofficially maintained continuation of BetterEnd for Fabric and NeoForge, bringing the latest BetterEnd content to every supported Minecraft version alongside bug fixes, compatibility improvements, and expanded End world generation"
+ },
+ "JCCAvv9N": {
+  "cats": [
+   "technology",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/JCCAvv9N/f2686c7703dbc5a348d08ade8ea8a365ed391edf.png",
+  "name": "Kaleidoscope Contraption",
+  "slug": "kaleidoscope-contraption",
+  "text": "Kaleidoscope Compat With Create Contraption."
+ },
+ "JWGBpFUP": {
+  "cats": [
+   "storage",
+   "technology"
+  ],
+  "icon": "https://cdn.modrinth.com/data/JWGBpFUP/9571cd419c5eee9f2017f0b6f7cf6e81c665723b_96.webp",
+  "name": "Create: Enchantment Industry",
+  "slug": "create-enchantment-industry",
+  "text": "Automatic Enchanting, with Create"
+ },
+ "JtifUr64": {
+  "cats": [
+   "adventure",
+   "decoration",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/JtifUr64/e7743f2d78a52a1af0ebe5aacbfa940094c63dff_96.webp",
+  "name": "Traveler's Titles",
+  "slug": "travelers-titles",
+  "text": "Epic, RPG-like titles when entering biomes & dimensions!"
+ },
+ "KUInlTFo": {
+  "cats": [
+   "equipment",
+   "technology"
+  ],
+  "icon": "https://cdn.modrinth.com/data/KUInlTFo/c151c9071b198689c3659a838b006f9956b689a9_96.webp",
+  "name": "Alloyed",
+  "slug": "create-alloyed",
+  "text": "A mod adding Bronze and Steel, crafted in a Forge and used for compatibility and decoration!"
+ },
+ "LNytGWDc": {
+  "cats": [
+   "decoration",
+   "technology",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/LNytGWDc/61d716699bcf1ec42ed4926a9e1c7311be6087e2_96.webp",
+  "name": "Create",
+  "slug": "create",
+  "text": "Aesthetic Technology that empowers the Player"
+ },
+ "LOpKHB2A": {
+  "cats": [
+   "adventure",
+   "magic",
+   "transportation"
+  ],
+  "icon": "https://cdn.modrinth.com/data/LOpKHB2A/d56c030a875582aff5bab477ddcfec317a1610f0_96.webp",
+  "name": "Waystones",
+  "slug": "waystones",
+  "text": "Teleport from waystone to waystone or craft magical scrolls to warp."
+ },
+ "MBAkmtvl": {
+  "cats": [
+   "library"
+  ],
+  "icon": "https://cdn.modrinth.com/data/MBAkmtvl/285b7bcfd6e525c043e640b08f3efc0cde90f7dd_96.webp",
+  "name": "Balm",
+  "slug": "balm",
+  "text": "Abstraction Layer for Multi-Loader Mods"
+ },
+ "N8aGZtvj": {
+  "cats": [],
+  "icon": "https://cdn.modrinth.com/data/N8aGZtvj/8a276e5ec1099b82104655dfb229a31bb0600a53_96.webp",
+  "name": "Gabou's Libs",
+  "slug": "gabous-libs",
+  "text": "A shared library that provides core functionality for my mods"
+ },
+ "N9WucjHL": {
+  "cats": [
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/N9WucjHL/57861773d6606669a41671a60934781f1dc36e87.png",
+  "name": "Reliable EMI (REMI)",
+  "slug": "reliable-emi",
+  "text": "A mod adding many configurable features to EMI!"
+ },
+ "NSsApNCB": {
+  "cats": [
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/NSsApNCB/dc2df2d0deec6c005a2c0b05bcd3c5de0b2b4b92_96.webp",
+  "name": "Diorama framed",
+  "slug": "diorama-framed",
+  "text": "Diorama add-on that paints Framed Blocks with their camouflage colors on your map, plus an optional automatic indoor zoom for houses and caves."
+ },
+ "O4YuhMsI": {
+  "cats": [
+   "food"
+  ],
+  "icon": "https://cdn.modrinth.com/data/O4YuhMsI/9586e860e6e5f1cc449a61fb4eae85fc62ab45a1.png",
+  "name": "Kaleidoscope Nether",
+  "slug": "kaleidoscope-nether",
+  "text": "Brought an expansion about the Nether to Kaleidoscope Cookery."
+ },
+ "O53VhQoZ": {
+  "cats": [
+   "decoration",
+   "food"
+  ],
+  "icon": "https://cdn.modrinth.com/data/O53VhQoZ/184e0171d3c0b308ea6e6abd766e60eaa22af652.png",
+  "name": "My Nether's Delight",
+  "slug": "my-nethers-delight",
+  "text": "New Nether addon for Farmer's Delight"
+ },
+ "OZhUIuou": {
+  "cats": [
+   "management"
+  ],
+  "icon": "https://cdn.modrinth.com/data/OZhUIuou/62f8268c78cafc3bc26f02fa4d1cee52fc973e0c_96.webp",
+  "name": "Create: Deployer API",
+  "slug": "deployer",
+  "text": "Deployer is a Create library addon that extends logistics, gauges, and fluid systems while prioritizing stability over compatibility."
+ },
+ "OeGdeWEj": {
+  "cats": [
+   "magic",
+   "technology",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/OeGdeWEj/c3a7a57658b5fc2a53709662ed6a39b3e6fcedc9_96.webp",
+  "name": "Create: Wizardry",
+  "slug": "create-wizardry",
+  "text": "This is an addon mod for Create adding enhanced compatibility with Iron's Spells and Spellbooks. Happy spellcasting!"
+ },
+ "OsZiaDHq": {
+  "cats": [
+   "library"
+  ],
+  "icon": "https://cdn.modrinth.com/data/OsZiaDHq/4953ecd3c0c8b185b2a56d64cdb104b03f3e5038_96.webp",
+  "name": "CreativeCore",
+  "slug": "creativecore",
+  "text": "A core mod"
+ },
+ "PKoLkD98": {
+  "cats": [
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/PKoLkD98/ccfa9d0ddbf9298948bbddfa07ecc29a315dcef1_96.webp",
+  "name": "Immersive Overlays",
+  "slug": "immersive-overlays",
+  "text": "Overlays useful info like coordinates and the time onto your HUD - as long as you have the right item in your inventory (or bundle!)"
+ },
+ "PuyPazRT": {
+  "cats": [
+   "library",
+   "mobs",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/PuyPazRT/a03ec1aee313af28b1b782668870c8ee058e9faf_96.webp",
+  "name": "SmartBrainLib",
+  "slug": "smartbrainlib",
+  "text": "A brain library for Minecraft, making the brain system easier to use and manage"
+ },
+ "R2OftAxM": {
+  "cats": [
+   "decoration",
+   "equipment",
+   "food"
+  ],
+  "icon": "https://cdn.modrinth.com/data/R2OftAxM/8e7aa38ab94d94bb0a2894a218b69beb49002b34.png",
+  "name": "Farmer's Delight",
+  "slug": "farmers-delight",
+  "text": "A cozy expansion to farming and cooking!"
+ },
+ "R8uGDQpB": {
+  "cats": [
+   "library",
+   "utility",
+   "worldgen"
+  ],
+  "icon": "https://cdn.modrinth.com/data/R8uGDQpB/60774985d4b507cb96d27e6ccde6358387e86a86_96.webp",
+  "name": "WorldWeaver: New Dawn",
+  "slug": "worldweaver-neoforge",
+  "text": "An unofficially maintained continuation of the BetterX Team's utility library for Fabric and NeoForge, designed to streamline common modding tasks, especially those related to world generation"
+ },
+ "RH2KUdKJ": {
+  "cats": [
+   "library"
+  ],
+  "icon": "https://cdn.modrinth.com/data/RH2KUdKJ/a4043436fa16d40de4faa032b08e0879b8397259_96.webp",
+  "name": "ShatterLib | OctoLib",
+  "slug": "shatterbyte-lib",
+  "text": "Collection of shared code for OctoStudios' mods"
+ },
+ "RQU6eQq9": {
+  "cats": [
+   "mobs"
+  ],
+  "icon": "https://cdn.modrinth.com/data/RQU6eQq9/bebab4b647350146d5513b9fb5f79163e975683c_96.webp",
+  "name": "Archie's Dinosaurs",
+  "slug": "archies-dinosaurs",
+  "text": "Archie's Dinosaurs is finally here. Tame, ride, and battle ancient predators fused with Minecraft biomes."
+ },
+ "S5OkaSK0": {
+  "cats": [
+   "adventure",
+   "equipment"
+  ],
+  "icon": "https://cdn.modrinth.com/data/S5OkaSK0/0059493211617bbbb62b304a8efabd8811183946_96.webp",
+  "name": "Cataclysm Weaponery",
+  "slug": "cataclysm-weaponery",
+  "text": "New ignitium weapons for L_Ender's Cataclysm mod"
+ },
+ "SJu6sklj": {
+  "cats": [
+   "adventure",
+   "utility",
+   "worldgen"
+  ],
+  "icon": "https://cdn.modrinth.com/data/SJu6sklj/a7a5b6f0524c9a89a8feeb262c00e1383ec8d986_96.webp",
+  "name": "Countered's Terrain Slabs",
+  "slug": "countereds-terrain-slabs",
+  "text": "A world generation mod that improves the terrain by adding slabs"
+ },
+ "T9PomCSv": {
+  "cats": [
+   "library"
+  ],
+  "icon": "https://cdn.modrinth.com/data/T9PomCSv/8c0a8c64c9a5a8d446d0aa23d244cb9b52314a1d.png",
+  "name": "Sable",
+  "slug": "sable",
+  "text": "A library mod for interactive moving block structures, or \"sub-levels\""
+ },
+ "TKAMHvcV": {
+  "cats": [
+   "decoration"
+  ],
+  "icon": "https://cdn.modrinth.com/data/TKAMHvcV/216055db9152be9d51865520e9e88bf354bdba30_96.webp",
+  "name": "Backpacked: Shells",
+  "slug": "backpacked-shells",
+  "text": "Add-on for Backpacked! Adds two backpacks, the natulis shell, and the snail shell!"
+ },
+ "TKB6INcv": {
+  "cats": [],
+  "icon": "https://cdn.modrinth.com/data/TKB6INcv/7ccd369857b70b16e0fbd3f10e5278b0f75c7772_96.webp",
+  "name": "Ars Nouveau",
+  "slug": "ars-nouveau",
+  "text": "Craft spells and construct magical automations"
+ },
+ "TQr3t8Sb": {
+  "cats": [
+   "adventure",
+   "game-mechanics"
+  ],
+  "icon": "https://cdn.modrinth.com/data/TQr3t8Sb/fded157d76cfbe1200a4cb0f22f5460e92bcd9e3.gif",
+  "name": "Legendary Survival Overhaul",
+  "slug": "legendary-survival-overhaul",
+  "text": "Temperature, thirst, limbs management, health overhaul for Survival game!"
+ },
+ "UWV8H4F4": {
+  "cats": [
+   "food",
+   "magic"
+  ],
+  "icon": "https://cdn.modrinth.com/data/UWV8H4F4/81aebf8054ed4cb09ac21e059e3a80963c4ba796.png",
+  "name": "Farmer's Spell 'n Spell Book",
+  "slug": "farmers-spell",
+  "text": "A dual crossover addon for both Iron's Spells 'n Spellbooks and Farmer's Delight, featuring magical culinary recipes and the brand-new School of Gluttony."
+ },
+ "Ua7DFN59": {
+  "cats": [
+   "library",
+   "worldgen"
+  ],
+  "icon": "https://cdn.modrinth.com/data/Ua7DFN59/0fab1c351bf00926a8e1c91dc64b7c88832c3e1f_96.webp",
+  "name": "YUNG's API",
+  "slug": "yungs-api",
+  "text": "Library mod for YUNG's mods."
+ },
+ "Vg5TIO6d": {
+  "cats": [
+   "decoration",
+   "technology",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/Vg5TIO6d/2e69151b9664c7f03f0568c5fdf1d44aa98db452_96.webp",
+  "name": "Create: Connected",
+  "slug": "create-connected",
+  "text": "QoL blocks that you wish existed in Create - Highly configurable, disable what you don't need"
+ },
+ "VsM5EDoI": {
+  "cats": [
+   "library"
+  ],
+  "icon": "https://cdn.modrinth.com/data/VsM5EDoI/4b63af9de8986dabc0bbbb11b82a09709280a795_96.webp",
+  "name": "Blueprint",
+  "slug": "blueprint",
+  "text": "Library that implements the framework of all Abnormals mods!"
+ },
+ "WBvnqHfV": {
+  "cats": [
+   "adventure",
+   "decoration",
+   "worldgen"
+  ],
+  "icon": "https://cdn.modrinth.com/data/WBvnqHfV/18a231be7363cacb9411c5dd5f0e803f3bbf9997.webp",
+  "name": "Nature's Spirit",
+  "slug": "natures-spirit",
+  "text": "A minecraft mod which enhances world generation with new biomes, blocks, and items"
+ },
+ "WROfLLvn": {
+  "cats": [
+   "economy",
+   "technology",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/WROfLLvn/4573807702d15fb8529af62a393c85fd5b62b486_96.webp",
+  "name": "Create: Trading floor",
+  "slug": "create-trading-floor",
+  "text": "Automate trading with villagers using create!"
+ },
+ "XaDC71GB": {
+  "cats": [
+   "library",
+   "utility",
+   "worldgen"
+  ],
+  "icon": "https://cdn.modrinth.com/data/XaDC71GB/bc3425bcb318176adc7da99b6eec48787eed98d3.png",
+  "name": "Lithostitched",
+  "slug": "lithostitched",
+  "text": "Library mod with new configurability and compatibility enhancements for worldgen"
+ },
+ "XlUm5I57": {
+  "cats": [
+   "mobs",
+   "transportation",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/XlUm5I57/2183d1d20b79b41253e1cb5dcd5c1e6eabc3e120.gif",
+  "name": "Icy's Better Horses",
+  "slug": "icys-better-horses",
+  "text": "Better Horses reworks horses into long-term companions through better traversal, progression, and utility systems."
+ },
+ "Xm1eP54z": {
+  "cats": [
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/Xm1eP54z/5a0a0a1d226d5881c8108244dd0d3b6b3dc5dc8d.png",
+  "name": "Kaleidoscope Compat",
+  "slug": "kaleidoscope-compat",
+  "text": "Provide compatibility for Kaleidoscope."
+ },
+ "YL57xq9U": {
+  "cats": [
+   "decoration",
+   "optimization"
+  ],
+  "icon": "https://cdn.modrinth.com/data/YL57xq9U/18d0e7f076d3d6ed5bedd472b853909aac5da202_96.webp",
+  "name": "Iris Shaders",
+  "slug": "iris",
+  "text": "A modern shader pack loader for Minecraft intended to be compatible with existing OptiFine shader packs"
+ },
+ "ZLBHdIxU": {
+  "cats": [
+   "library"
+  ],
+  "icon": "https://cdn.modrinth.com/data/ZLBHdIxU/c39dfc87f37d798d6186afab710b8e7aaa54d554_96.webp",
+  "name": "Asphodel API",
+  "slug": "asphodel-api",
+  "text": "Reuseable logic and mod compatibility, multiversioned helpers, and more utils for Cassian's mods."
+ },
+ "a48R8AGk": {
+  "cats": [
+   "decoration",
+   "equipment",
+   "food"
+  ],
+  "icon": "https://cdn.modrinth.com/data/a48R8AGk/995821dbc453458e83fe9dc7dfcd962cc9073701.png",
+  "name": "L_Ender 's Cataclysm Delight",
+  "slug": "l_enders-cataclysm-delight",
+  "text": "Adds 50+ dishes, linking L_Ender's Cataclysm and Farmer's Delight in a Vanilla style."
+ },
+ "aC3cM3Vq": {
+  "cats": [
+   "storage",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/aC3cM3Vq/6c0eaa4e60a9c87f4766f222ff63286f09da32c0_96.webp",
+  "name": "Mouse Tweaks",
+  "slug": "mouse-tweaks",
+  "text": "Enhances inventory management by adding various functions to the mouse buttons. "
+ },
+ "aT8BzaOj": {
+  "cats": [
+   "game-mechanics"
+  ],
+  "icon": "https://cdn.modrinth.com/data/aT8BzaOj/0b6af647b8bd2f5b7230b86566311692273f3360_96.webp",
+  "name": "ItemPhysic",
+  "slug": "itemphysic",
+  "text": "Items lay on the ground, wood swims in water, stone does not burn in lava, enable right click to pick items, ..."
+ },
+ "awpf4dXe": {
+  "cats": [
+   "adventure",
+   "decoration",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/awpf4dXe/2372a15c7ef49ba2938563d1ea40ed736fdc24a9_96.webp",
+  "name": "Luminous loot",
+  "slug": "luminous-loot",
+  "text": "Adds glowing effects to rare loot drops so you never miss valuable items!"
+ },
+ "bgDhVmqz": {
+  "cats": [
+   "library"
+  ],
+  "icon": "https://cdn.modrinth.com/data/bgDhVmqz/3bb4988f67edc80cca649dd17f6eba5b0e94d35c.png",
+  "name": "NexusLib",
+  "slug": "nexuslib",
+  "text": "A multiloader general-purpose library mod"
+ },
+ "bpRHnWUb": {
+  "cats": [],
+  "icon": "https://cdn.modrinth.com/data/bpRHnWUb/9add5839ec6212d291da16c50e6fd7327e993b2c.png",
+  "name": "EMI Addon: Extra Mod Integrations",
+  "slug": "extra-mod-integrations",
+  "text": "EMI addon adding support for as many mods as possible"
+ },
+ "c7m1mi73": {
+  "cats": [
+   "optimization",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/c7m1mi73/388af00d61fa57e7e10612bcc099bf6ee0794e5e.png",
+  "name": "Packet Fixer",
+  "slug": "packet-fixer",
+  "text": "A simple mod to fix various problems with packets, nbt and timeouts."
+ },
+ "codAaoxh": {
+  "cats": [
+   "library",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/codAaoxh/76ce92742fea39dadbf9a68a389b4690f10ebd52_96.webp",
+  "name": "MidnightLib",
+  "slug": "midnightlib",
+  "text": "Common library providing a lightweight configuration system"
+ },
+ "cuIIkdlx": {
+  "cats": [
+   "decoration",
+   "food"
+  ],
+  "icon": "https://cdn.modrinth.com/data/cuIIkdlx/748a556a3658f0a5f67068f4d8d5cf0041b794a7.png",
+  "name": "KaleidoscopeChineseFood",
+  "slug": "kaleidoscopechinesefood",
+  "text": "Adds more Chinese dishes to Kaleidoscope Cookery."
+ },
+ "dzb1a5WV": {
+  "cats": [
+   "game-mechanics",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/dzb1a5WV/b31b508ca740a1f8eadc18c753190f2605cb6651_96.webp",
+  "name": "Create: Dragons Plus",
+  "slug": "create-dragons-plus",
+  "text": "Provide convenient features to players and dev utilities for Create addon developers."
+ },
+ "e0M1UDsY": {
+  "cats": [
+   "library"
+  ],
+  "icon": "https://cdn.modrinth.com/data/e0M1UDsY/f5e4fe9ac298e2c14591920d6bda937c566accd0_96.webp",
+  "name": "Collective",
+  "slug": "collective",
+  "text": "🎓 Collective is a shared library with common code for all of Serilum's mods."
+ },
+ "e0bNACJD": {
+  "cats": [
+   "food",
+   "game-mechanics"
+  ],
+  "icon": "https://cdn.modrinth.com/data/e0bNACJD/f8b292ea53e0a0ea908570defddc48673d16d7d6.png",
+  "name": "Serene Seasons",
+  "slug": "serene-seasons",
+  "text": "Seasons with changing colors, shifting temperatures, and more!"
+ },
+ "fRiHVvU7": {
+  "cats": [
+   "library",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/fRiHVvU7/395fe5302b2bab612ef0623509f768f3c5a5ee0f.webp",
+  "name": "EMI",
+  "slug": "emi",
+  "text": "A featureful and accessible item and recipe viewer"
+ },
+ "fZ324GMc": {
+  "cats": [
+   "magic",
+   "technology"
+  ],
+  "icon": "https://cdn.modrinth.com/data/fZ324GMc/31b96eea911803df8192de94e1f7d42b2ce3f8f3_96.webp",
+  "name": "Ars Creo",
+  "slug": "ars-creo",
+  "text": "An addon for Ars Nouveau and Create"
+ },
+ "ffLDUGbm": {
+  "cats": [
+   "library"
+  ],
+  "icon": "https://cdn.modrinth.com/data/ffLDUGbm/1787470c1ca81b2d0e0b3a9370d6f039d4f13207_96.webp",
+  "name": "MossyLib",
+  "slug": "mossylib",
+  "text": "Library with basic utilities for Mossy projects."
+ },
+ "fxX3RlL5": {
+  "cats": [
+   "decoration",
+   "game-mechanics",
+   "worldgen"
+  ],
+  "icon": "https://cdn.modrinth.com/data/fxX3RlL5/1b3aceebcfb0c1bdcf426a7f1c0de8011cd67550_96.webp",
+  "name": "BetterNether: New Dawn",
+  "slug": "betternether-neoforge",
+  "text": "An unofficially maintained continuation of BetterNether for Fabric and NeoForge, bringing the latest BetterNether content to every supported Minecraft version alongside bug fixes, compatibility improvements, and expanded Nether world generation"
+ },
+ "fxxUqruK": {
+  "cats": [
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/fxxUqruK/2a4159b1ff6ecba43bf895d6abee6f724a0e03c0_96.webp",
+  "name": "voxy",
+  "slug": "voxy",
+  "text": "A Level of Detail rendering mod"
+ },
+ "gHoB7SHO": {
+  "cats": [
+   "game-mechanics",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/gHoB7SHO/58692ff7dc6cc327291e8aac195cf44545b87f23_96.webp",
+  "name": "HT's TreeChop",
+  "slug": "treechop",
+  "text": "Take down trees chop-by-chop instead of block-by-block."
+ },
+ "gP8Rl27v": {
+  "cats": [
+   "decoration",
+   "game-mechanics",
+   "technology"
+  ],
+  "icon": "https://cdn.modrinth.com/data/gP8Rl27v/e758169a2f688c588fd5f3953a7dde70a054c9f0.gif",
+  "name": "Living Wind",
+  "slug": "living-wind",
+  "text": "A complete wind system featuring realistic wind behavior, atmospheric effects, interactive blocks, and integration with other mods."
+ },
+ "gedNE4y2": {
+  "cats": [
+   "library"
+  ],
+  "icon": "",
+  "name": "playerAnimator",
+  "slug": "playeranimator",
+  "text": "animate the player"
+ },
+ "hYykXjDp": {
+  "cats": [
+   "game-mechanics",
+   "library"
+  ],
+  "icon": "https://cdn.modrinth.com/data/hYykXjDp/11f469b1bf1f201a95c2e3ddc09ca47d85c3ed53.png",
+  "name": "Fzzy Config",
+  "slug": "fzzy-config",
+  "text": "Config API with automatic GUIs, powerful validation options, server-client sync, and more!"
+ },
+ "hhfNpvRV": {
+  "cats": [
+   "equipment",
+   "mobs"
+  ],
+  "icon": "https://cdn.modrinth.com/data/hhfNpvRV/9e451b01968deb6383c92840af37cea770aa3d1a_96.webp",
+  "name": "THE UNDEAD REVAMPED",
+  "slug": "the-undead-revamped",
+  "text": "This mod add some new types of undeads."
+ },
+ "kU1G12Nn": {
+  "cats": [
+   "storage",
+   "technology",
+   "transportation"
+  ],
+  "icon": "https://cdn.modrinth.com/data/kU1G12Nn/d8d1ec226747a800ba175f70ad00a80f37047cb6_96.webp",
+  "name": "Create Crafts & Additions",
+  "slug": "createaddition",
+  "text": "Create Crafts & Additions extends Create and acts as a bridge between electricity and kinetic energy"
+ },
+ "kwpTgbCk": {
+  "cats": [
+   "transportation",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/kwpTgbCk/878184495f64705ac4d69e9ee62b7a0eac2a5139_96.webp",
+  "name": "Diorama",
+  "slug": "diorama-map",
+  "text": "A minimap and world map drawn at an angle, like a model of your world on a table. Towers stand up, cliffs have faces and trees cast shadows."
+ },
+ "lGffrQ3O": {
+  "cats": [],
+  "icon": "https://cdn.modrinth.com/data/lGffrQ3O/ba01416a5f946b64040cc6a48e3456e351e73762.png",
+  "name": "Configurable",
+  "slug": "configurable",
+  "text": "Config library that allows decentralised settings in a mod"
+ },
+ "lWDHr9jE": {
+  "cats": [
+   "adventure",
+   "worldgen"
+  ],
+  "icon": "https://cdn.modrinth.com/data/lWDHr9jE/d8b3413f797479dcc0d8764756613e449a358a2e_96.webp",
+  "name": "Tectonic",
+  "slug": "tectonic",
+  "text": "Terrain shaping brought to new heights, grander and more varied than ever before!"
+ },
+ "lgqEhwGc": {
+  "cats": [
+   "decoration",
+   "social",
+   "storage"
+  ],
+  "icon": "https://cdn.modrinth.com/data/lgqEhwGc/4f01e270f9df9ad73054576224da4385fbc1e6c9_96.webp",
+  "name": "Wet Backapacks",
+  "slug": "wet-backapacks",
+  "text": "A Backpacked addon, adding many different backpacks with their own themes and challenges to unlock!"
+ },
+ "lhGA9TYQ": {
+  "cats": [
+   "library"
+  ],
+  "icon": "https://cdn.modrinth.com/data/lhGA9TYQ/05fe3a61c28faaccaec3533b92e1b321edde7bf6_96.webp",
+  "name": "Architectury API",
+  "slug": "architectury-api",
+  "text": "An intermediary api aimed to ease developing multiplatform mods."
+ },
+ "ljHsmMQM": {
+  "cats": [
+   "adventure",
+   "game-mechanics",
+   "worldgen"
+  ],
+  "icon": "https://cdn.modrinth.com/data/ljHsmMQM/8133573d4165a39f7fe17a6ecfa2e389f390f05a_96.webp",
+  "name": "Subterrous",
+  "slug": "subterrous",
+  "text": "Journey into the depths of the Overworld!"
+ },
+ "lkwjObIy": {
+  "cats": [
+   "game-mechanics",
+   "storage",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/lkwjObIy/e7132918fa2eeb8e23f987c3dcf81259e99f6215.gif",
+  "name": "Yet Another Gravestone Mod [YAGM]",
+  "slug": "yagm",
+  "text": "Seals your items and XP in a gravestone when you die, with biome-themed graves, naturally forming cemeteries, and tameable Ghost companions."
+ },
+ "nWC3kyL3": {
+  "cats": [
+   "adventure",
+   "equipment",
+   "mobs"
+  ],
+  "icon": "https://cdn.modrinth.com/data/nWC3kyL3/59faa5f33da848252911f05f17746619c03a6769_96.webp",
+  "name": "Wan's Ancient Beasts",
+  "slug": "wab",
+  "text": "Are you ready to meet all the beasts of Minecraft's ancient past? Like the Sniffer, they are all creatures from prehistory and each one brings with it amazing new features!"
+ },
+ "nmDcB62a": {
+  "cats": [
+   "optimization",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/nmDcB62a/2af94de5e08ae54567ee86b968fc7ce076d9fee5_96.webp",
+  "name": "ModernFix",
+  "slug": "modernfix",
+  "text": "All-in-one mod that improves performance, reduces memory usage, and fixes many bugs. Compatible with all your favorite performance mods!"
+ },
+ "nvQzSEkH": {
+  "cats": [
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/nvQzSEkH/b04217bc2b7dc524c4d12f81ff42cc1cefb9b0fc_96.webp",
+  "name": "Jade 🔍",
+  "slug": "jade",
+  "text": "Shows information about what you are looking at. (Hwyla/Waila fork for Minecraft 1.16+)"
+ },
+ "oLS8HdJ1": {
+  "cats": [
+   "adventure",
+   "worldgen"
+  ],
+  "icon": "https://cdn.modrinth.com/data/oLS8HdJ1/0486c1c7025e0fe7d82a2f2219bb735227f66089.png",
+  "name": "Streams Reflowing",
+  "slug": "streams-reflowing",
+  "text": "Adds beautiful flowing streams to your world."
+ },
+ "oWaK0Q19": {
+  "cats": [
+   "adventure",
+   "technology",
+   "transportation"
+  ],
+  "icon": "https://cdn.modrinth.com/data/oWaK0Q19/f66b5589924884ffd81acb27f3ccb775867a962e_96.webp",
+  "name": "Create Aeronautics",
+  "slug": "create-aeronautics",
+  "text": "Build anything from airships to planes and cars!"
+ },
+ "ojKP4ZTu": {
+  "cats": [
+   "adventure",
+   "decoration",
+   "worldgen"
+  ],
+  "icon": "https://cdn.modrinth.com/data/ojKP4ZTu/ec9be76594e98467ca1fa61220693d848bb3e187_96.webp",
+  "name": "Upfall",
+  "slug": "upfall",
+  "text": "Upfall adds an endgame sky dimension where gravity\nis upside down in places. Archipelagos drift above a sea of condensed clouds, inverted islands carry forests that hang\ntoward the abyss, and waterfalls fall upward into the rock."
+ },
+ "ordsPcFz": {
+  "cats": [
+   "library"
+  ],
+  "icon": "https://cdn.modrinth.com/data/ordsPcFz/064b8f129b776eb303f7f8b1a610e21d153c74b9_96.webp",
+  "name": "Kotlin for Forge",
+  "slug": "kotlin-for-forge",
+  "text": "Adds a Kotlin language loader and provides some optional utilities."
+ },
+ "qYtXvlBc": {
+  "cats": [
+   "adventure",
+   "game-mechanics",
+   "worldgen"
+  ],
+  "icon": "https://cdn.modrinth.com/data/qYtXvlBc/9ac2461f46d299399db53f5405db1411cf11c318_96.webp",
+  "name": "Ancient Remnants: Monoliths",
+  "slug": "ancient-remnants",
+  "text": "Discover mysterious monoliths and uncover the ancient powers hidden within!"
+ },
+ "qbbO7Jns": {
+  "cats": [
+   "library",
+   "management",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/qbbO7Jns/dec44ad1547e774b6fce97a5268f6ff6309ec40a.png",
+  "name": "EMI Loot",
+  "slug": "emi-loot",
+  "text": "A loot drop (chest, block, entity) plugin for the EMI Recipe and Item viewer."
+ },
+ "qi1sj2da": {
+  "cats": [
+   "decoration"
+  ],
+  "icon": "https://cdn.modrinth.com/data/qi1sj2da/b148e3355d9667d21310156d954a4d826e2baf7f_96.webp",
+  "name": "YDM's Weapon Master",
+  "slug": "weaponmaster",
+  "text": "With this Mod your Hotbar items will be visible on your Character, with a unique location for a Shield and Banner."
+ },
+ "s3dmwKy5": {
+  "cats": [
+   "library"
+  ],
+  "icon": "https://cdn.modrinth.com/data/s3dmwKy5/76dd9e7bc737a02b723730ab34f536ab43936980.png",
+  "name": "GlitchCore",
+  "slug": "glitchcore",
+  "text": "A library mod aimed at abstracting mod loaders and providing various utilities for our mods."
+ },
+ "s4OWxYQQ": {
+  "cats": [
+   "adventure",
+   "equipment",
+   "magic"
+  ],
+  "icon": "https://cdn.modrinth.com/data/s4OWxYQQ/6a1f5c6adb434a6c56c1975af6f4fbde3ba907ff.png",
+  "name": "Iron's Spells 'n Spellbooks",
+  "slug": "irons-spells-n-spellbooks",
+  "text": "A magic mod bringing back the classic RPG spellcasting fantasy. (irons spells and spellbooks)"
+ },
+ "sG4TqDb8": {
+  "cats": [
+   "utility",
+   "worldgen"
+  ],
+  "icon": "https://cdn.modrinth.com/data/sG4TqDb8/c5e85bcf5c2ac92ebffbd01f0e97c38fd9bc9743.png",
+  "name": "EMI Ores",
+  "slug": "emi-ores",
+  "text": "Easily view ore generation information from inside EMI."
+ },
+ "sbJh4AZw": {
+  "cats": [
+   "magic",
+   "mobs",
+   "storage"
+  ],
+  "icon": "https://cdn.modrinth.com/data/sbJh4AZw/682613d6915cc19cee17a95b73f954ae6353a515_96.webp",
+  "name": "Occultism",
+  "slug": "occultism",
+  "text": "A ritual magic system centered around summonable spirits allows you to automate various tasks, store vast amounts of items, let demons mine in void dimensions, create powerful enchanted tools and jewelry, get support from familiars, and much much more."
+ },
+ "tIm2nV03": {
+  "cats": [
+   "equipment",
+   "technology"
+  ],
+  "icon": "https://cdn.modrinth.com/data/tIm2nV03/icon.png",
+  "name": "Immersive Engineering",
+  "slug": "immersiveengineering",
+  "text": "Retrofuturism, industry and multiblocks!"
+ },
+ "tPLE214j": {
+  "cats": [
+   "game-mechanics",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/tPLE214j/a808b6d89eddc9acc0f9c99c67f47643502afa34_96.webp",
+  "name": "Better Days",
+  "slug": "betterdays",
+  "text": "Gives you control over the passage of time by allowing you to customize the length of the day-night cycle and alters the Minecraft sleep mechanic by accelerating the speed of time."
+ },
+ "twkfQtEc": {
+  "cats": [
+   "library"
+  ],
+  "icon": "https://cdn.modrinth.com/data/twkfQtEc/icon.png",
+  "name": "Moonlight Lib",
+  "slug": "moonlight",
+  "text": "dynamic data pack and registration, villager activities, custom map marker and a lot more"
+ },
+ "u58R1TMW": {
+  "cats": [
+   "cursed",
+   "library",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/u58R1TMW/cc0775e1d038b26b7c91144fe4c5ee3b21d3a6a3_96.webp",
+  "name": "Sinytra Connector",
+  "slug": "connector",
+  "text": "Lets you play Fabric mods on NeoForge"
+ },
+ "u6dRKJwZ": {
+  "cats": [
+   "library",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/u6dRKJwZ/4a3f18ac0d096c9f8e9176984c44be4e58f94c89_96.webp",
+  "name": "Just Enough Items (JEI)",
+  "slug": "jei",
+  "text": "View Items and Recipes"
+ },
+ "uXXizFIs": {
+  "cats": [
+   "optimization",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/uXXizFIs/222a126f26f8f9ae1eb339f3b767677f18bff31f_96.webp",
+  "name": "FerriteCore",
+  "slug": "ferrite-core",
+  "text": "Memory usage optimizations"
+ },
+ "v17FatAc": {
+  "cats": [
+   "decoration",
+   "food"
+  ],
+  "icon": "https://cdn.modrinth.com/data/v17FatAc/7cd3074a15fb2027083b79fb54f6563cd49958ab.png",
+  "name": "Kaleidoscope Cookery",
+  "slug": "kaleidoscope-cookery",
+  "text": "Cook all kinds of delicious food!"
+ },
+ "vh6aSn2S": {
+  "cats": [
+   "adventure",
+   "game-mechanics",
+   "technology"
+  ],
+  "icon": "https://cdn.modrinth.com/data/vh6aSn2S/21b3c909d5ffea796f643b33c1008dab98a121cb_96.webp",
+  "name": "Create: Atmospherics",
+  "slug": "aeronautics-winds-and-weather",
+  "text": "Adds waves, sails, seasons, weather and agriculture to the create mod!"
+ },
+ "vtsGVHan": {
+  "cats": [
+   "management",
+   "storage",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/vtsGVHan/7e005164c4eaed8c0e93c611413d97405388e9bc_96.webp",
+  "name": "Sorted - Inventory & Chest Sorting, Quick Stack",
+  "slug": "sorted",
+  "text": "Sort chests and your inventory in one click, Quick Stack everything into the right chests, find any item in your base, and label chests with what is inside. Client-side: works on vanilla servers and Realms, on Fabric, NeoForge and Forge."
+ },
+ "vvuO3ImH": {
+  "cats": [
+   "equipment",
+   "library",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/vvuO3ImH/2a7323ca80849de0bcb50299e18acdf8bf394682.png",
+  "name": "Curios API",
+  "slug": "curios",
+  "text": "A flexible and expandable accessory/equipment API for users and developers."
+ },
+ "wGKYL7st": {
+  "cats": [
+   "adventure",
+   "game-mechanics",
+   "library"
+  ],
+  "icon": "https://cdn.modrinth.com/data/wGKYL7st/0958df960eca663066fa1cd821e75ff9c44ab716_96.webp",
+  "name": "Combat Roll",
+  "slug": "combat-roll",
+  "text": "🧶 Adds combat roll ability, with related attributes and enchantments."
+ },
+ "wbWoo11W": {
+  "cats": [
+   "library",
+   "management",
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/wbWoo11W/67f7bec961dee33edd40f0578d952b31302606e7.png",
+  "name": "EMI Enchanting",
+  "slug": "emi-enchanting",
+  "text": "EMI Plugin that gives basic enchantment information; valid items, exlcusions, etc."
+ },
+ "wbgfS34j": {
+  "cats": [
+   "decoration"
+  ],
+  "icon": "https://cdn.modrinth.com/data/wbgfS34j/9e1c5293570d9822e51b99a385e25835f2ee6b1d.png",
+  "name": "FramedBlocks",
+  "slug": "framedblocks",
+  "text": "Fancy building blocks"
+ },
+ "xMZpvyiF": {
+  "cats": [
+   "library",
+   "mobs",
+   "worldgen"
+  ],
+  "icon": "https://cdn.modrinth.com/data/xMZpvyiF/dbb52b74757dd0b23026692867e97ebb34ad5f0e_96.webp",
+  "name": "Astemir Re Lib",
+  "slug": "astemir-re-lib",
+  "text": "The latest version of my library for all upcoming mods."
+ },
+ "xT0lnNE9": {
+  "cats": [
+   "management",
+   "optimization",
+   "worldgen"
+  ],
+  "icon": "https://cdn.modrinth.com/data/xT0lnNE9/74f6937f324bf5b5f390d925676dc764a1a05c59.png",
+  "name": "Voxygen",
+  "slug": "voxy-worldgen",
+  "text": "A extremely efficent and optimized generator for voxy, with SERVER support! Previously \"Voxy WorldGen\""
+ },
+ "yHN0njMr": {
+  "cats": [
+   "food"
+  ],
+  "icon": "https://cdn.modrinth.com/data/yHN0njMr/bc333fa34161b1e4d3c2e185210bb558aa1d480a.png",
+  "name": "End's Delight",
+  "slug": "ends-delight",
+  "text": "End's Delight is an addon mod for Farmer's Delight based around adding culinary content to the end!"
+ },
+ "yOy4oSzi": {
+  "cats": [],
+  "icon": "https://cdn.modrinth.com/data/yOy4oSzi/4167149f037a53de50785ff3860f52da7bacfa86_96.webp",
+  "name": "Iron's Arms 'n Artifice",
+  "slug": "irons-artifice",
+  "text": "Historical-Fantasy Firearms meet Artificer Buildcrafting"
+ }
+}
