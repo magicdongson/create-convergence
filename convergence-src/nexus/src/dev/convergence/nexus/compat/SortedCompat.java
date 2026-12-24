@@ -2,6 +2,9 @@ package dev.convergence.nexus.compat;
 
 import com.sorted.api.SortedProtection;
 import com.sorted.api.SortedStorage;
+import com.sorted.cache.ContainerCacheManager;
+import com.sorted.cache.ContainerSnapshot;
+import com.sorted.client.CacheWorlds;
 import com.sorted.client.SortedClient;
 import com.sorted.client.gui.SortButtonWidget;
 import dev.convergence.nexus.Locks;
@@ -22,6 +25,9 @@ import net.neoforged.fml.ModList;
  */
 public final class SortedCompat {
     private SortedCompat() {}
+
+    /** What a chest held this long ago is still taken for true. */
+    private static final long SEEN_MS = 15_000;
 
     public static void register() {
         SortedProtection.register(Nexus.ID, slot -> {
@@ -87,12 +93,38 @@ public final class SortedCompat {
             if (!w.visible || !k.equals("quick_stack") && !k.equals("quick_fill") || !w.isMouseOver(mx, my)) continue;
             int mode = button == 1 || AbstractContainerScreen.hasControlDown() ? 2 : AbstractContainerScreen.hasShiftDown() ? 1 : 0;
             w.playDownSound(Minecraft.getInstance().getSoundManager());
-            if (k.equals("quick_fill")) SortedClient.startNearbyQuickFill(mode);
-            else if (screen.getMenu().getCarried().isEmpty()) SortedClient.startNearbyQuickStack(mode);
-            else SortedClient.startNearbyQuickStackHeld(screen, mode == 1);
+            nearby(screen, k.equals("quick_fill"), mode);
             return true;
         }
         return false;
+    }
+
+    /** Stores in the chests around, or takes from them. mode: 0 matching items, 1 more freely, 2 everything. */
+    public static void nearby(AbstractContainerScreen<?> screen, boolean take, int mode) {
+        fresh(() -> {
+            if (take) SortedClient.startNearbyQuickFill(mode);
+            else if (screen.getMenu().getCarried().isEmpty()) SortedClient.startNearbyQuickStack(mode);
+            else SortedClient.startNearbyQuickStackHeld(screen, mode == 1);
+        });
+    }
+
+    /**
+     * Sorted leaves out a chest that held nothing suitable when it was last opened, even if that was days ago and another
+     * player or a hopper has changed it since. While it picks the chests to open, those it has not seen for a moment count as
+     * unknown, so it opens them and looks. Nothing is forgotten: the old contents are put back before any chest answers.
+     */
+    private static void fresh(Runnable start) {
+        var mc = Minecraft.getInstance();
+        var known = new java.util.IdentityHashMap<ContainerSnapshot, java.util.List<com.sorted.cache.ItemEntry>>();
+        var cache = ContainerCacheManager.getActive();
+        if (cache != null && mc.level != null && mc.player != null) {
+            String here = CacheWorlds.key(mc.level);
+            long before = System.currentTimeMillis() - SEEN_MS;
+            for (ContainerSnapshot c : cache.allWorldContainers())
+                if (c.items != null && c.lastSeen < before && c.dimension.equals(here) && c.pos().closerToCenterThan(mc.player.position(), 10)) known.put(c, c.items);
+        }
+        known.keySet().forEach(c -> c.items = null);
+        try { start.run(); } finally { known.forEach((c, items) -> { if (c.items == null) c.items = items; }); }
     }
 
     public static String icon(AbstractWidget w) {

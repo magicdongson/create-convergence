@@ -522,6 +522,17 @@ Stats without a display name (they showed as `attribute.name...` in Nexus) are n
 - EMI's own recipe tree and the mods found on Modrinth and CurseForge only show "made from"; that is why it is our own.
 - Test: `nexustest` test `tree`, 21 of 21 with a small mod list; not yet with the whole pack. New pages that are no recipes: add their id to `HIDDEN` in `Tree.java`.
 
+## 2026-12-23: Sorted, storing in nearby chests
+- Only on a server or LAN does Sorted open real chests and trust its own memory of them; singleplayer takes another path. So test it on a server.
+- **Cause (reproduced):** a chest whose remembered contents had nothing suitable was not opened, even when another player or a hopper had changed it since.
+  `SortedCompat.fresh` (Nexus) now treats what was last seen over 15 seconds ago as unknown while Sorted picks the chests. This covers the buttons in
+  Nexus only, not Sorted's own key or its buttons on other screens.
+- `config/sorted.json`: `scanFreshnessSeconds` 0. `walkQuickStack` was a suspect too, but storing worked 6 of 6 times with it on, so it stays on.
+- With a backpack open the store button fills the backpack, as before. A chest button next to it stores in the chests around.
+- Still so by design: hotbar and locked slots stay, only chests, barrels and shulker boxes within reach and sight, and only where the same item already is.
+- Sorted 0.5.0 (2026-12-23) does not mention this, so the pack stays on 0.4.0.
+- Test: `nexustest` test `store` with a small dedicated server; it stands in `Store.java`. 8 of 8 (the old build fails the changed chest).
+
 ## 2026-12-23: sleeping bags (Comforts 9.0.5, from Modrinth)
 - A bag is used on the ground at night: it unrolls, you sleep, and in the morning it is packed up again. The bed's spawn point stays. Hammocks do the
   opposite, day to dusk, which nothing else in the pack does early on, so they were kept.

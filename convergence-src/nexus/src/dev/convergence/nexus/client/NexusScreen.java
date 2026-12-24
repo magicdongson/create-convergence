@@ -472,8 +472,11 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     /** The small buttons between the page and the inventory. */
     private List<Small> middle() {
         List<Small> l = new ArrayList<>();
+        // with a backpack open Sorted's own button fills the backpack, so the chests around get a button too
+        if (page instanceof SlotPages.Pack && !guests.isEmpty())
+            l.add(new Small("storage", leftPos + MAIN_X + 80, "nexus.store.nearby", Component.translatable("nexus.store.nearby.hint"), () -> dev.convergence.nexus.compat.SortedCompat.nearby(this, false, hasControlDown() ? 2 : hasShiftDown() ? 1 : 0)));
         if (page instanceof SlotPages.Pack p)
-            l.add(new Small("settings", leftPos + MAIN_X + 71, "nexus.pack.open", Component.translatable("nexus.pack.open.hint"), () -> setPane(pane == Pane.BACKPACK ? Pane.MODEL : Pane.BACKPACK)));
+            l.add(new Small("settings", leftPos + MAIN_X + (guests.isEmpty() ? 71 : 62), "nexus.pack.open", Component.translatable("nexus.pack.open.hint"), () -> setPane(pane == Pane.BACKPACK ? Pane.MODEL : Pane.BACKPACK)));
         return l;
     }
 

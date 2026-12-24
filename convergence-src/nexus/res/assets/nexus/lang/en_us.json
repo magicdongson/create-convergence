@@ -213,6 +213,8 @@
   "nexus.pack.turn_off": "Turn off",
   "nexus.pack.options": "Options",
   "nexus.pack.customize": "Customize",
+  "nexus.store.nearby": "Store in nearby chests",
+  "nexus.store.nearby.hint": "Puts items where the same ones already are",
   "nexus.pack.looks": "Look",
   "nexus.pack.original": "Backpacked screen",
   "nexus.pack.original.hint": "Open Backpacked's own screen",

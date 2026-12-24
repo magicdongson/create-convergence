@@ -12,7 +12,7 @@
   "containerStalenessHours": 72,
   "stalenessClock": "AUTO",
   "invalidateOnOthersOpen": true,
-  "scanFreshnessSeconds": 30,
+  "scanFreshnessSeconds": 0,
   "singleplayerNearbyRange": 4,
   "walkQuickStack": true,
   "sortActionsPerTick": 15,
