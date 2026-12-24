@@ -36,6 +36,8 @@ jobs:
           else
             git worktree add --orphan -b showcase showcase
           fi
+          # the main checkout is partial; this branch must be complete or git refuses art/
+          git -C showcase sparse-checkout disable
       - name: Build
         run: python tools/showcase.py
       - name: Update the page to download
