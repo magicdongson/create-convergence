@@ -6,6 +6,8 @@ import hashlib, io, json, os, sys, urllib.parse, urllib.request, zipfile
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 mods = os.path.join(root, "minecraft", "mods")
+# mods that left the pack, with their SHA-1: taken out of the player's folder too
+REMOVED = {"the_ravenous-3.0-neoforge-1.21.1.jar": "3435c7341f2b774940bada6cd50ff2a566358efe"}
 
 
 def sha1(data):
@@ -71,6 +73,14 @@ def main():
             print("missing or different:", e["file"])
         print(f"{len(lock) - len(todo)} of {len(lock)} mods ready")
         return 1 if todo else 0
+    for name, known in REMOVED.items():
+        p = os.path.join(mods, name)
+        if os.path.exists(p):
+            with open(p, "rb") as f:
+                same = sha1(f.read()) == known
+            if same:
+                os.remove(p)
+                print("removed", name, "(no longer in the pack)")
     bad = []
     for e in todo:
         print("downloading", e["file"], flush=True)

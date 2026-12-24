@@ -647,3 +647,10 @@ Test: `run.py NAME script --shaders PACK.zip ...`. After changing the pack: `too
 - The recipes are EMI's, so they are what the game shows. `EVERY` in `recipe_book.py` lists the kinds that are left out because they repeat for every tool, food or scroll.
 - The tree picks the cheapest way by itself (`price` in the template): things you gather are cheap, a block that only unpacks costs extra, loot comes last.
 - Villager trades have no profession: the game's recipe pages do not say it.
+
+## 2026-12-24: see-through particles, missing beacon beams (Eclipse Convergence)
+- With the shader option `RESOURCEPACK_SKY` on, `dimensions/deferred2.fsh` emptied `colortex2` for the whole screen. Solid particles, beacon beams and other glowing parts are drawn there before that step,
+  so only their depth was left: holes that showed the ground, or black shapes against the sky. It now keeps that layer wherever something was drawn. Test it with the option on; with it off, the bug never shows.
+- `controlling` (search in Key Binds) and its library `searchables` are in `mods.lock.json`. Client only.
+- Test script line `keybinds` opens that screen.
+- **The Ravenous is removed** on request. Our recipes and aspects that name it are conditional on the mod, so they simply switch off; Bio-Scanner uses its own recipe without it. The website's recipes still list it until they are refreshed.

@@ -25,6 +25,14 @@
   "version": "21.0.35"
  },
  {
+  "file": "Controlling-neoforge-1.21.1-19.0.7.jar",
+  "sha1": "64b06920d5af018ae39f95fb32543e25f620e093",
+  "size": 77540,
+  "url": "https://cdn.modrinth.com/data/xv94TkTM/versions/oxEkNE0l/Controlling-neoforge-1.21.1-19.0.7.jar",
+  "project": "xv94TkTM",
+  "version": "19.0.7"
+ },
+ {
   "file": "CreateDragonsPlus-1.11.9.jar",
   "sha1": "67ffcb61207a7dbc6b1e70f0473ddbacb19d44eb",
   "size": 1085674,
@@ -173,6 +181,14 @@
   "url": "https://cdn.modrinth.com/data/2FJutzEL/versions/7XRFCBPV/Oreganized%205.7.0%2Bmc1.21.1.jar",
   "project": "2FJutzEL",
   "version": "5.7.0"
+ },
+ {
+  "file": "Searchables-neoforge-1.21.1-1.0.2.jar",
+  "sha1": "5b8a0b43a474c066371b2e16f9bfb88622552a74",
+  "size": 77326,
+  "url": "https://cdn.modrinth.com/data/fuuu3xnx/versions/iEE85X0w/Searchables-neoforge-1.21.1-1.0.2.jar",
+  "project": "fuuu3xnx",
+  "version": "1.0.2"
  },
  {
   "file": "SereneSeasons-neoforge-1.21.1-10.1.0.9.jar",
@@ -1251,18 +1267,6 @@
   "page": "https://www.curseforge.com/minecraft/mc-mods/thaumaturge/files/9815157",
   "name": "Thaumaturge",
   "text": "Become a thaumaturge: fill your journal with the secrets of the aura, bend vis to your will, and discover what the Crimson Cult already knows about the eldritch."
- },
- {
-  "file": "the_ravenous-3.0-neoforge-1.21.1.jar",
-  "sha1": "3435c7341f2b774940bada6cd50ff2a566358efe",
-  "size": 4569485,
-  "url": "https://mediafilez.forgecdn.net/files/8742/945/the_ravenous-3.0-neoforge-1.21.1.jar",
-  "page": "https://www.curseforge.com/minecraft/mc-mods/ravenous/files/8742945",
-  "name": "The Ravenous",
-  "text": "",
-  "cats": [
-   "mobs"
-  ]
  },
  {
   "file": "theundeadrevamped-1.8f-1.21.1-neoforge.jar",

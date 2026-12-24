@@ -47,6 +47,7 @@ final class Script {
             case "scale" -> { run(() -> { mc.options.guiScale().set(Integer.parseInt(w[1])); mc.resizeDisplay(); }); settle(); }
             case "look" -> run(() -> { mc.player.setYRot(Float.parseFloat(w[1])); mc.player.setXRot(Float.parseFloat(w[2])); });
             case "key" -> { run(() -> KeyMapping.click(java.util.Arrays.stream(mc.options.keyMappings).filter(k -> k.getName().equals(w[1])).findFirst().orElseThrow().getKey())); settle(); }
+            case "keybinds" -> { run(() -> mc.setScreen(new net.minecraft.client.gui.screens.options.controls.KeyBindsScreen(null, mc.options))); settle(); }
             case "press" -> { run(() -> mc.screen.keyPressed(Integer.parseInt(w[1]), 0, 0)); settle(); }
             case "text" -> { String t = l.substring(5); run(() -> { for (char c : t.toCharArray()) mc.screen.charTyped(c, 0); }); settle(); }
             case "tips" -> tips(w);
