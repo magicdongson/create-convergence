@@ -1,7 +1,7 @@
 <!-- Made by tools/showcase.py after every push. Do not edit. -->
 # Create: Convergence
 
-Everything runs on gears. **182** mods, **935** quests, **3,046** custom recipes, **12** mods made for this pack.
+Everything runs on gears. **183** mods, **936** quests, **3,062** custom recipes, **12** mods made for this pack.
 
 This is the short version. **[Download the full interactive page](../../releases/download/showcase-page/create-convergence.html)** and open it in a browser. Both are rebuilt after every push.
 
@@ -12,6 +12,7 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-23**
 
+- Add sleeping bags: a night anywhere, without moving your spawn point
 - Add a showcase page that rebuilds after every push, name eight unnamed stats
 - Add the Coffee & Infusions quests and the coffee food rules
 - Add coffee and infusions for every food
@@ -23,7 +24,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - Nexus: tool slots on the main view, new tabs keep their place
 - Nexus: tool slots that drive F3, the minimap and overlays; better body and Thaumaturge panels
 - Quests: rewrite the later chapters as clear steps, fix the Thaumaturge order, add next steps to the handoff
-- Quests: First Steps, Nexus, Handy Recipes, The Collection, clearer early tiers, Next links, items that open EMI
 
 ## What do you want to do?
 
@@ -79,9 +79,9 @@ Create: Convergence, Using this Book, EMI: Your Recipe Book, The Gates, Block XP
 
 <img src="art/bn_first.png" width="420" alt="First Steps">
 
-<details><summary>First Steps: 16 quests</summary>
+<details><summary>First Steps: 17 quests</summary>
 
-Knock on Wood, Table Manners, First Pick, Rock Beats Wood, Pointy End Out, Some Like It Hot, Let There Be Light, Dinner Is Served, Think Before You Drink, Sleep on It, Irony, Better Safe, One for the Road, Grey Matter, When It Goes Wrong, The World Is Yours
+Knock on Wood, Table Manners, First Pick, Rock Beats Wood, Pointy End Out, Some Like It Hot, Let There Be Light, Dinner Is Served, Think Before You Drink, Sleep on It, Home Is Elsewhere, Irony, Better Safe, One for the Road, Grey Matter, When It Goes Wrong, The World Is Yours
 
 </details>
 
@@ -513,6 +513,7 @@ Waste Not, Chop Chop, Unravelling, Take It Apart, Out in the Rain, Laundry Day, 
 | [Cloth Config API](https://modrinth.com/mod/cloth-config) | Configuration Library for Minecraft Mods |
 | [Collective](https://modrinth.com/mod/collective) | 🎓 Collective is a shared library with common code for all of Serilum's mods. |
 | [Combat Roll](https://modrinth.com/mod/combat-roll) | 🧶 Adds combat roll ability, with related attributes and enchantments. |
+| [Comforts](https://modrinth.com/mod/comforts) | Adds sleeping bags and hammocks for, respectively, portability and turning day to night, without setting new spawns. Comes in 16 different colors! |
 | [Concurrent Chunk Management Engine (NeoForge)](https://modrinth.com/mod/c2me-neoforge) | A mod designed to improve the chunk performance of Minecraft. |
 | [Configurable](https://modrinth.com/mod/configurable) | Config library that allows decentralised settings in a mod |
 | Configured | Creates a simple GUI config for every mod! |

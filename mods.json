@@ -741,6 +741,16 @@
   "slug": "countereds-terrain-slabs",
   "text": "A world generation mod that improves the terrain by adding slabs"
  },
+ "SaCpeal4": {
+  "cats": [
+   "adventure",
+   "decoration"
+  ],
+  "icon": "https://cdn.modrinth.com/data/SaCpeal4/ed4840f0c9a30e04ad88413bd82cd762dd6ec95d.png",
+  "name": "Comforts",
+  "slug": "comforts",
+  "text": "Adds sleeping bags and hammocks for, respectively, portability and turning day to night, without setting new spawns. Comes in 16 different colors!"
+ },
  "T9PomCSv": {
   "cats": [
    "library"
