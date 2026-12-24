@@ -12,6 +12,7 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-24**
 
+- Website: link the recipe explorer from the main page, refresh its recipes
 - Fix see-through particles, add keybind search, remove The Ravenous
 - Guide book slots and lying down in Nexus, a title screen, a visible eclipse, and a recipe explorer
 - One setup command: downloads the mods, resource packs and shader from their authors and applies our changes
@@ -26,7 +27,6 @@ This is the short version. **[Download the full interactive page](../../releases
 **2026-12-23**
 
 - Sleeping bags and beds heal again: the night passes a little slower
-- Fix storing in nearby chests that somebody else has changed, and add a chest button for when a backpack is open
 
 ## What do you want to do?
 
