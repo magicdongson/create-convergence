@@ -72,6 +72,7 @@ public final class NexusTest {
                     case "foods+trades" -> { Trades.main(); Foods.eat(); }
                     case "trades" -> Trades.main();
                     case "bags" -> Bags.main();
+                    case "script" -> Script.main();
                     default -> main();
                 }
             } catch (Throwable x) {

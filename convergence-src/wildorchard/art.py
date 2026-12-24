@@ -20,17 +20,17 @@ CRUST = ramp("6d4420 a06f35 c4934e ddb26c efcf92")
 GLASS = ramp("5b7690 8fabbf b9d0dd dcebf2 ffffff")
 FRUIT = {
     "apple": dict(item="apple", slice="apple_slice", skin=ramp("5a0f16 951a22 c82d2c e4543d f9a27c"), raw=ramp("2f4a17 4f7a26 77a437 9cc452 cfe58a"), petal=ramp("c98a9c e8b4c0 f7dbe0 fff3f4 ffffff"),
-                  leaf=ramp("1b3a1c 2a5626 3d7431 56913f 7aae56"), flesh=CREAM),
+                  leaf=ramp("26351f 35492a 4a6632 5f7a3b 758a4a"), flesh=CREAM),
     "pear": dict(item="pear", slice="pear_slice", skin=ramp("5c5a16 8c9127 b7bb3d d6d65f f3efa2"), raw=ramp("2c4a1b 48742a 6a983a 8cb653 bcd886"), petal=ramp("b9bfae dde2d2 f2f5ea fdfefa ffffff"),
-                 leaf=ramp("1d3f22 2d5f2f 447f3b 61a04b 8abf67"), flesh=ramp("9d9a4e d3cd88 e9e4ab f5f1cb fefce8")),
+                 leaf=ramp("34452a 445933 5d7541 768e4f 8fa263"), flesh=ramp("9d9a4e d3cd88 e9e4ab f5f1cb fefce8")),
     "plum": dict(item="plum", slice="plum_slice", skin=ramp("241034 43205c 663581 8854a3 bd94d2"), raw=ramp("34481f 57702f 7d9445 a2b25e d0d793"), petal=ramp("b98aa8 dcb4cc f0d6e4 fbeef4 ffffff"),
-                 leaf=ramp("1f3326 304d36 456b45 5f8756 83a570"), flesh=ramp("8a3a35 c9683d e59a4c f3bd69 fbdf9c")),
+                 leaf=ramp("2b2230 3e3142 58455a 71586b 8d7281"), flesh=ramp("8a3a35 c9683d e59a4c f3bd69 fbdf9c")),
     "orange": dict(item="orange", slice="orange_slice", skin=ramp("8a3a08 c4590c ea7f1a f9a236 ffd080"), raw=ramp("26481a 3f7024 5f9632 86b647 b9d97c"), petal=ramp("bdbf9f e3e4cb f7f7ea ffffff ffffff"),
-                   leaf=ramp("12331b 1c4f27 2b6d32 41893f 68a958"), flesh=ramp("d06a10 ee8d1f fbab3c ffc96b ffe6ad")),
+                   leaf=ramp("1b2e20 263f2b 37573a 4b6d45 628255"), flesh=ramp("d06a10 ee8d1f fbab3c ffc96b ffe6ad")),
     "lemon": dict(item="lemon", slice="lemon_slice", skin=ramp("8f6c0c c79d17 ecc72c f9e152 fff6ad"), raw=ramp("30501a 4f7a26 78a035 a0bf4d d0dd87"), petal=ramp("b39cbd dccbe0 f4ecf4 ffffff ffffff"),
-                  leaf=ramp("1b4020 2b602a 418135 5e9f45 88bd62"), flesh=ramp("c9a81c e8cf3f f7e56a fdf29b fffcd6")),
+                  leaf=ramp("3b4820 4c5b28 677633 82903f 9ca454"), flesh=ramp("c9a81c e8cf3f f7e56a fdf29b fffcd6")),
     "cherry": dict(item="cherries", slice="pitted_cherries", skin=ramp("3f0713 74101f a81b2b cf3b41 f58f86"), raw=ramp("3c4f1c 647a2c 93a03f bdbb5b e6db96"), petal=ramp("c4708f e79db6 f6c4d3 fde4ea ffffff"),
-                   leaf=ramp("243a1f 37562b 4f753a 6d934c 95b268"), flesh=ramp("74101f a92638 cf4650 e97475 fbb0a4")),
+                   leaf=ramp("2a3a22 3a4e2a 51682f 6a7f3c 879650"), flesh=ramp("74101f a92638 cf4650 e97475 fbb0a4")),
 }
 FILL = {f: v["skin"] for f, v in FRUIT.items()}
 FILL["pear"] = ramp("8a6a20 bd9a3a dcbf5c edd98a faf0bd")

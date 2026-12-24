@@ -3,13 +3,20 @@ import math, random
 import art as A
 from art import new, ramp, rgb, store, save, el, NS, WOOD, FRUIT
 
-# leaf shapes, light from the top left: 4 tip .. 1 shaded base
+# Leaves in Ashen's manner: a few flat tones, every leaf one tone with a darker edge, gaps between them, no light from one side.
+# 2 the leaf, 1 its shaded edge, 3 a lit tip. Each fruit has its own shape; the second one hangs the other way.
 SHAPES = {
-    "round": (".43.\n4332\n3321\n.21.", ".34.\n2334\n1233\n.12."),
-    "long": ("..44\n.433\n3322\n221.\n1...", "44..\n334.\n2233\n.122\n...1"),
-    "broad": (".443.\n43332\n33221\n.211.", ".344.\n23334\n12233\n.112."),
+    "apple": (".22.\n2232\n1221\n.11.", ".22.\n2322\n1221\n.11."),          # round
+    "pear": (".3.\n222\n.1.", "22\n21"),                                       # small, on long stalks: airy
+    "plum": ("..23\n.222\n222.\n11..", "32..\n222.\n.222\n..11"),            # pointed oval
+    "orange": (".2222.\n223322\n122221\n.1111.", ".222.\n23322\n12221\n.111."),  # broad and dense
+    "lemon": ("..222.\n223322\n.1111.", ".222..\n223322\n.1111."),             # long, level
+    "cherry": (".2.\n232\n222\n121\n.1.", "2..\n232\n222\n.21\n..1"),        # long, hanging
 }
-KIND = {"apple": "round", "pear": "round", "plum": "long", "orange": "broad", "lemon": "long", "cherry": "long"}
+# how far leaves keep apart, how many, how often a leaf is one tone up or down
+LOOK = {"apple": (3.7, 46), "pear": (2.7, 74), "plum": (3.5, 50), "orange": (4.0, 44), "lemon": (3.6, 48), "cherry": (3.6, 50)}
+# of twelve leaf blocks, how many bloom
+BLOOM = 2
 # Saplings are flat crossed sprites: chunky leaves without an outline, trunk and branches showing through.
 # 1-4 leaves from shaded to lit, a-c bark from shaded to lit, p blossom
 YOUNG = {
@@ -131,33 +138,34 @@ def sapling(name):
     return img
 
 
-def bushy(name):
-    """A ragged ball of single leaves, 32x32: the shaded ones behind, the lit ones in front, a few blossoms on top."""
-    img, rng = new(32), random.Random(name + "bush")
+def bushy(name, kind):
+    """A ragged ball of single leaves, 32x32, as in Ashen's own leaf blocks. kind 0 and 1 are plain, 2 blooms."""
+    img, rng = new(32), random.Random(f"{name}bush{kind}")
     c, petal = FRUIT[name]["leaf"], FRUIT[name]["petal"]
-    stamps = [s.split("\n") for s in SHAPES[KIND[name]]]
-
-    def stamp(cx, cy, dim):
-        art = stamps[cx < 16]
-        for j, row in enumerate(art):
-            for i, ch in enumerate(row):
-                x, y = int(cx) + i - 2, int(cy) + j - 2
-                if ch != "." and 0 <= x < 32 and 0 <= y < 32: img.putpixel((x, y), c[max(0, min(4, int(ch) - dim))])
+    stamps = [s.split("\n") for s in SHAPES[name]]
+    gap, count = LOOK[name]
 
     def spots(n, reach, gap):
         got = []
-        for _ in range(4000):
+        for _ in range(6000):
             if len(got) == n: break
             a, r = rng.random() * math.tau, math.sqrt(rng.random()) * reach
             p = (16 + math.cos(a) * r, 16 + math.sin(a) * r)
             if all(math.hypot(p[0] - q[0], p[1] - q[1]) > gap for q in got): got.append(p)
-        return sorted(got, key=lambda p: -p[1])
-    for x, y in spots(34, 12.5, 3.6): stamp(x, y, 2)
-    for x, y in spots(30, 13.4, 4.1): stamp(x, y, 1 if y > 12 + rng.random() * 8 else 0)
-    for x, y in spots(5, 11.5, 7):
-        x, y = int(x), int(y)
-        for i, j, k in ((0, -1, 3), (-1, 0, 3), (1, 0, 2), (0, 1, 1)): img.putpixel((x + i, y + j), petal[k])
-        img.putpixel((x, y), rgb("e9b93a"))
+        return got
+    def leaf(x, y, tone):
+        art = rng.choice(stamps)
+        for j, row in enumerate(art):
+            for i, ch in enumerate(row):
+                px, py = round(x) + i - len(row) // 2, round(y) + j - len(art) // 2
+                if ch != "." and 0 <= px < 32 and 0 <= py < 32: img.putpixel((px, py), c[max(1, min(4, int(ch) + tone))])
+    for x, y in spots(count * 3 // 4, 12.6, gap): leaf(x, y, -1)  # the shade behind
+    for n, (x, y) in enumerate(spots(count, 13.6, gap)): leaf(x, y, (0, 1, 0, 1, 0, 0)[n % 6])
+    if kind == 2:
+        for n, (x, y) in enumerate(spots(8, 12, 6)):
+            x, y = int(x), int(y)
+            for i, j, k in ((0, -1, 2), (-1, 0, 2), (1, 0, 1), (0, 1, 1)): img.putpixel((x + i, y + j), petal[k])
+            img.putpixel((x, y), rgb("c9a24a"))
     return img
 
 
@@ -176,11 +184,15 @@ def bush(x, y, z, size):
 def main(lang):
     for name in FRUIT:
         if name not in YOUNG: continue
-        store(bushy(name), f"block/{name}_bushy")
         model = NS + f"block/{name}_tree_leaves"
-        save(f"models/block/{name}_tree_leaves.json", {"parent": "minecraft:block/block", "render_type": "minecraft:cutout_mipped",
-             "textures": {"bushy": f"{NS}block/{name}_bushy", "particle": f"{NS}block/{name}_bushy"}, "elements": bush(8, 8, 8, 27)})
-        save(f"blockstates/{name}_tree_leaves.json", {"variants": {"": [{"model": model, **t} for t in ({}, {"y": 90}, {"x": 90}, {"x": 90, "y": 90})]}})
+        turns = ({}, {"y": 90}, {"x": 90}, {"x": 90, "y": 90})
+        seen = []
+        for kind, end, weight in ((0, "", 5), (1, "_2", 5), (2, "_blooming", BLOOM)):
+            store(bushy(name, kind), f"block/{name}_bushy{end}")
+            save(f"models/block/{name}_tree_leaves{end}.json", {"parent": "minecraft:block/block", "render_type": "minecraft:cutout_mipped",
+                 "textures": {"bushy": f"{NS}block/{name}_bushy{end}", "particle": f"{NS}block/{name}_bushy"}, "elements": bush(8, 8, 8, 27)})
+            seen += [{"model": model + end, **t, "weight": weight} for t in turns]
+        save(f"blockstates/{name}_tree_leaves.json", {"variants": {"": seen}})
         save(f"models/item/{name}_tree_leaves.json", {"parent": model, "display": {"gui": {"rotation": [30, 225, 0], "scale": [.42, .42, .42]}, "ground": {"translation": [0, 3, 0], "scale": [.2, .2, .2]},
              "fixed": {"scale": [.4, .4, .4]}, "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [.3, .3, .3]}, "firstperson_righthand": {"rotation": [0, 45, 0], "scale": [.3, .3, .3]}}})
         store(sapling(name), f"block/{name}_sapling")

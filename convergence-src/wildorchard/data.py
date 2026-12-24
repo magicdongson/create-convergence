@@ -15,13 +15,22 @@ FRUIT = {
     "lemon": (W + "lemon", "lemon_slice", "minecraft:acacia_log", ["minecraft:acacia_leaves", "?natures_spirit:palo_verde_leaves", "?natures_spirit:ghaf_leaves"]),
     "cherry": (W + "cherries", "pitted_cherries", "minecraft:cherry_log", ["minecraft:cherry_leaves", "minecraft:azalea_leaves", "minecraft:flowering_azalea_leaves", "?subterrous:white_azalea_leaves", "?subterrous:yellow_azalea_leaves"]),
 }
-TREE = {  # trunk height, two random parts, crown
-    "apple": (4, 1, 0, dict(type="minecraft:blob_foliage_placer", radius=2, offset=0, height=3)),
-    "pear": (5, 2, 0, dict(type="minecraft:blob_foliage_placer", radius=2, offset=1, height=4)),
-    "plum": (4, 1, 0, dict(type="minecraft:fancy_foliage_placer", radius=2, offset=1, height=3)),
-    "orange": (4, 1, 0, dict(type="minecraft:fancy_foliage_placer", radius=2, offset=1, height=4)),
-    "lemon": (4, 0, 1, dict(type="minecraft:blob_foliage_placer", radius=2, offset=0, height=3)),
-    "cherry": (5, 1, 0, dict(type="minecraft:blob_foliage_placer", radius=3, offset=0, height=3)),
+def blob(radius, height, offset=0): return dict(type="minecraft:blob_foliage_placer", radius=radius, offset=offset, height=height)
+def ball(radius, height, offset=1): return dict(type="minecraft:fancy_foliage_placer", radius=radius, offset=offset, height=height)
+def straight(base, a=1, b=0): return dict(type="minecraft:straight_trunk_placer", base_height=base, height_rand_a=a, height_rand_b=b)
+def branched(base, a=2, b=0): return dict(type="minecraft:fancy_trunk_placer", base_height=base, height_rand_a=a, height_rand_b=b)
+def forked(base, a=1, b=1): return dict(type="minecraft:forking_trunk_placer", base_height=base, height_rand_a=a, height_rand_b=b)
+
+
+# Every fruit grows in three sizes: (chance, trunk, crown); the last one takes the rest. Low branches stay within reach of a player
+# on the ground (6 blocks) on every size, and no leaf is more than 6 blocks from the trunk, or it would decay.
+TREE = {
+    "apple": [(.3, straight(4), ball(2, 3)), (.4, straight(6), ball(3, 5)), (1, branched(8, 3), ball(2, 6, 4))],     # round and broad, old ones branch
+    "pear": [(.3, straight(5), ball(2, 5)), (.4, straight(7), ball(2, 7)), (1, straight(10, 2), ball(2, 10))],     # a slim column
+    "plum": [(.35, forked(4, 1, 0), ball(2, 3)), (.4, forked(5), ball(2, 4)), (1, branched(8, 1), ball(2, 6, 3))],   # splits low, spreads
+    "orange": [(.3, straight(4), ball(2, 4)), (.4, straight(6), ball(3, 5)), (1, straight(8), ball(3, 7))],          # a dense ball
+    "lemon": [(.4, straight(3), blob(2, 3, 1)), (.4, straight(5), blob(2, 4, 1)), (1, forked(6), ball(2, 5))],       # small and pointed, old ones split
+    "cherry": [(.3, straight(5), ball(2, 4)), (.4, forked(7, 1, 0), ball(2, 5)), (1, branched(11, 3), ball(2, 7, 4))],  # the biggest of all
 }
 
 
@@ -183,12 +192,12 @@ def main():
               pool({"type": "minecraft:item", "name": seeds}, {"condition": "minecraft:inverted", "term": SHEARS}, {"condition": "minecraft:table_bonus", "enchantment": "minecraft:fortune", "chances": [.04, .05, .0625, .08]}),
               pool({"type": "minecraft:item", "name": "minecraft:stick"}, {"condition": "minecraft:inverted", "term": SHEARS}, {"condition": "minecraft:random_chance", "chance": .02}))
         # the planted tree
-        h, a, b, crown = TREE[name]
         state = lambda n, **p: {"type": "minecraft:simple_state_provider", "state": {"Name": n, **({"Properties": p} if p else {})}}
-        save(f"wildorchard/worldgen/configured_feature/{name}_tree.json", {"type": "minecraft:tree", "config": {
+        sizes = [{"chance": chance, "feature": {"placement": [], "feature": {"type": "minecraft:tree", "config": {
             "trunk_provider": state(log, axis="y"), "foliage_provider": state(tree, distance="7", persistent="false", waterlogged="false"), "dirt_provider": state("minecraft:dirt"),
-            "trunk_placer": {"type": "minecraft:straight_trunk_placer", "base_height": h, "height_rand_a": a, "height_rand_b": b}, "foliage_placer": crown,
-            "minimum_size": {"type": "minecraft:two_layers_feature_size", "limit": 1, "lower_size": 0, "upper_size": 1}, "decorators": [], "ignore_vines": True, "force_dirt": False}})
+            "trunk_placer": trunk, "foliage_placer": crown,
+            "minimum_size": {"type": "minecraft:two_layers_feature_size", "limit": 1, "lower_size": 0, "upper_size": 1}, "decorators": [], "ignore_vines": True, "force_dirt": False}}}} for chance, trunk, crown in TREE[name]]
+        save(f"wildorchard/worldgen/configured_feature/{name}_tree.json", {"type": "minecraft:random_selector", "config": {"features": sizes[:-1], "default": sizes[-1]["feature"]}})
 
     # apple pie, apple cider, apple juice and fruit salad already have a recipe elsewhere in the pack: no second one here
     guests(slices, jams, juices, dried, compost)

@@ -132,6 +132,30 @@
     {
       "id": "thaumaturge:leaves_silverwood",
       "required": false
+    },
+    {
+      "id": "wildorchard:apple_tree_leaves",
+      "required": false
+    },
+    {
+      "id": "wildorchard:cherry_tree_leaves",
+      "required": false
+    },
+    {
+      "id": "wildorchard:lemon_tree_leaves",
+      "required": false
+    },
+    {
+      "id": "wildorchard:orange_tree_leaves",
+      "required": false
+    },
+    {
+      "id": "wildorchard:pear_tree_leaves",
+      "required": false
+    },
+    {
+      "id": "wildorchard:plum_tree_leaves",
+      "required": false
     }
   ]
 }

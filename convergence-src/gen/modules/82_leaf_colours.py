@@ -23,6 +23,10 @@ COLOURED = {
     "thaumaturge": (
         "leaves_silverwood "
     ),
+    "wildorchard": (
+        "apple_tree_leaves cherry_tree_leaves lemon_tree_leaves orange_tree_leaves pear_tree_leaves "
+        "plum_tree_leaves "
+    ),
 }
 
 
