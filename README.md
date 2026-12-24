@@ -1,7 +1,7 @@
 <!-- Made by tools/showcase.py after every push. Do not edit. -->
 # Create: Convergence
 
-Everything runs on gears. **184** mods, **953** quests, **3,076** custom recipes, **14** mods made for this pack.
+Everything runs on gears. **185** mods, **953** quests, **3,076** custom recipes, **15** mods made for this pack.
 
 This is the short version. **[Download the full interactive page](../../releases/download/showcase-page/create-convergence.html)** and open it in a browser. Both are rebuilt after every push.
 
@@ -12,6 +12,7 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-24**
 
+- Guide book slots and lying down in Nexus, a title screen, a visible eclipse, and a recipe explorer
 - One setup command: downloads the mods, resource packs and shader from their authors and applies our changes
 - The Convergence Armor: a nearly unkillable last set, made from every big mod's best armor
 - Website: a third smaller, easier on phones and with the keyboard
@@ -26,7 +27,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - Sleeping bags and beds heal again: the night passes a little slower
 - Fix storing in nearby chests that somebody else has changed, and add a chest button for when a backpack is open
 - Add the Crafting Tree: everything an item is made from and used in, on the Y key
-- Nexus: recipe book, a slot for a crafting table, player level, and backpack looks without leaving the inventory
 
 ## What do you want to do?
 
@@ -59,6 +59,7 @@ Easiest first.
 - **Block XP:** Configurable experience for breaking any block, vanilla or modded.
 - **Brass Terminal:** A Create-styled storage network: Storage Links connect Item Vaults, chests and barrels to a Storage Terminal or Crafting Terminal with search, sorting and a network-refilling crafting grid.
 - **Convergence Armor:** The last armor of the pack, made of the best set of every big mod. Wear all four pieces and almost nothing can kill you. Each part has colors of its own.
+- **Convergence Title Screen:** The pack's own title screen. Client side.
 - **Crafting Tree:** Shows everything an item is made from and everything it is used in, as one tree. Client side; reads the recipes from EMI and uses the look of Nexus.
 - **Firebox:** An early burner for Create's Basin: burns coal, needs an Encased Fan blowing into it, and gets hot enough to melt soft metals. Brass, steel and the hotter metals still need a Blaze Burner.
 - **Flavor Buffs:** Foods grant fitting potion effects (fish: water breathing, chili: fire resistance), works on modded foods by keywords and tags.
@@ -348,7 +349,7 @@ Cooking by Hand, Stove, Iron Kitchen Knife, Chopping Board, Oil, The Wok, Kitche
 
 <details><summary>Coffee &amp; Infusions: 34 quests</summary>
 
-Spike Your Lunch, Red Cherries, Your Own Plantation, Roasted Coffee Beans, Ground Coffee, First Cup, Espresso, Latte, Mocha, Iced Coffee, Dessert Counts, Iraqi Chai, Lasting, Potent, Gilded, Frosted, Fiery, Vital, Arcane, Caffeinated, Clean Redstone, Energized, Overcharged, Everything Has a Price, Phased, Hushed, Withered, Volatile, Bottled Power, Mighty, Swift, Renewing, Fireproof, Nocturnal
+Spike Your Lunch, Red Cherries, Your Own Plantation, Roasted Coffee Beans, Ground Coffee, First Cup, Espresso, Latte, Mocha, Iced Coffee, Dessert Counts, Arabic Chai, Lasting, Potent, Gilded, Frosted, Fiery, Vital, Arcane, Caffeinated, Clean Redstone, Energized, Overcharged, Everything Has a Price, Phased, Hushed, Withered, Volatile, Bottled Power, Mighty, Swift, Renewing, Fireproof, Nocturnal
 
 </details>
 
