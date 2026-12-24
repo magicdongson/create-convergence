@@ -31,6 +31,7 @@ minecraft/mods/*.jar
 !minecraft/mods/craftingtree.jar
 !minecraft/mods/supergear.jar
 !minecraft/mods/thinoutline.jar
+!minecraft/mods/titlescreen.jar
 !minecraft/mods/shaderfixes.jar
 minecraft/mods/*.disabled
 # build outputs

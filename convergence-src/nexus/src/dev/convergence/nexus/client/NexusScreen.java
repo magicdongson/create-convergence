@@ -45,6 +45,8 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     private enum Pane { MODEL, SEARCH, CRAFT, ACCESSORIES, BACKPACK }
 
     static String lastPage = "equipment";
+    /** Page the next opening was asked for, or null for the start page of the settings. */
+    static String ask;
     private static Pane pane = Pane.MODEL;
     private static String query = "";
 
@@ -156,6 +158,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
             switch (id) {
                 case "equipment" -> pages.add(new SlotPages.Equipment());
                 case "accessories" -> { if (size(NexusMenu.G_CURIOS) + size(NexusMenu.G_TOOLS) > 0) pages.add(new SlotPages.Accessories()); }
+                case "books" -> { if (size(NexusMenu.G_BOOKS) > 0) pages.add(new SlotPages.Books()); }
                 case "backpacks" -> {
                     int n = 0;
                     for (NexusMenu.Group g : menu.groups()) {
@@ -173,6 +176,11 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         Page opened = store != null ? store : mount;
         if (opened != null) pages.add(0, opened);
         boolean first = builtRevision < 0;
+        if (first) {
+            String start = ask == null ? ClientConfig.get(ClientConfig.START) : ask;
+            if (!start.equals("last")) lastPage = start;
+            ask = null;
+        }
         if (!first && !guests.isEmpty()) dev.convergence.nexus.compat.SortedCompat.slotsMoved();
         builtRevision = menu.revision;
         Page want = first || ofOpened(page) ? opened : null;
@@ -265,6 +273,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         if (g == null) return;
         String id = switch (g.id()) {
             case NexusMenu.G_CURIOS, NexusMenu.G_CURIOS_COSMETIC, NexusMenu.G_TOOLS -> "accessories";
+            case NexusMenu.G_BOOKS -> "books";
             case NexusMenu.G_TABLE -> { setPane(Pane.CRAFT); yield ""; }
             case NexusMenu.G_ARMOR, NexusMenu.G_OFFHAND, NexusMenu.G_COSMETIC, NexusMenu.G_PACK_EQUIP -> "equipment";
             default -> g.id();
@@ -539,6 +548,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
             iconButton(g, iconOf(p), x, y, p == pane, mx, my, "nexus.pane." + iconOf(p));
             y += RAIL + 2;
         }
+        if (proneFits()) iconButton(g, "prone", x, proneY(), dev.convergence.nexus.Prone.is(menu.player), mx, my, "nexus.prone", "nexus.prone.hint");
         iconButton(g, "vanilla", x, topPos + invY + 54 + 2 * PAD - RAIL, false, mx, my, ofOpened(page) ? "nexus.mount.original" : "nexus.vanilla");
         if (ServerConfig.on(ServerConfig.TRASH)) {
             Ui.sprite(g, "panel", x - 1, topPos + hotY + PAD - 3, 24, 24);
@@ -550,6 +560,10 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         if (ServerConfig.on(ServerConfig.ROTATE))
             iconButton(g, "rotate", leftPos + (LEFT_W - RAIL) / 2, topPos + hotY + 5, false, mx, my, "nexus.rotate", "nexus.rotate.hint");
     }
+
+    private int proneY() { return topPos + invY + 54 + 2 * PAD - 2 * RAIL - 2; }
+    /** A very low window with every pane button has no room for it; the key still works. */
+    private boolean proneFits() { return proneY() >= topPos + BODY + panes().size() * (RAIL + 2); }
 
     private boolean trashIcon;
 
@@ -755,6 +769,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
                 if (pressed(mx, my, leftPos + RAIL_X, y, RAIL, RAIL)) { setPane(p); return true; }
                 y += RAIL + 2;
             }
+            if (proneFits() && pressed(mx, my, leftPos + RAIL_X, proneY(), RAIL, RAIL)) { NexusClient.toggleProne(); return true; }
             if (pressed(mx, my, leftPos + RAIL_X, topPos + invY + 54 + 2 * PAD - RAIL, RAIL, RAIL)) {
                 if (page instanceof SlotPages.Store) NexusClient.openStorageScreen(menu.containerId);
                 else if (page instanceof SlotPages.Mount) NexusClient.openMountScreen(menu.containerId);

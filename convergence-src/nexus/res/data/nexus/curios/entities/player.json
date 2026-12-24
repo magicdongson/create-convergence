@@ -10,6 +10,18 @@
     "nexus_thermometer",
     "nexus_speedometer",
     "nexus_wind",
-    "nexus_crafting_table"
+    "nexus_crafting_table",
+    "nexus_book_quests",
+    "nexus_book_engineer",
+    "nexus_book_thaumonomicon",
+    "nexus_book_ars",
+    "nexus_book_irons",
+    "nexus_book_occultism",
+    "nexus_book_horses",
+    "nexus_book_dinosaurs",
+    "nexus_book_weather",
+    "nexus_book_upfall",
+    "nexus_book_monsters",
+    "nexus_book_remnants"
   ]
 }

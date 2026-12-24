@@ -143,6 +143,69 @@ public final class SlotPages {
         }
     }
 
+    /** One slot for every mod's guide book, with its name beside it. A click on the name reads the book without taking it out. */
+    public static final class Books extends Page {
+        private static final int COL = 82;
+        /** Books of the installed mods, in the order of their slots. */
+        private final List<ItemStack> samples = dev.convergence.nexus.Books.ALL.stream().filter(dev.convergence.nexus.Books.Book::exists).map(dev.convergence.nexus.Books.Book::sample).toList();
+
+        public Books() { super("books"); }
+
+        private static List<Slot> slots(NexusScreen s) { return s.getMenu().slotsOf(NexusMenu.G_BOOKS); }
+        private int sx(int i) { return x + i % 2 * COL; }
+        private int sy(int i) { return y - scroll + i / 2 * 18; }
+        private boolean shown(int i) { return sy(i) >= y && sy(i) + 18 <= y + h; }
+
+        @Override protected int contentHeight(NexusScreen s) { return (slots(s).size() + 1) / 2 * 18; }
+
+        @Override
+        public void place(NexusScreen s) {
+            var g = s.getMenu().group(NexusMenu.G_BOOKS);
+            if (g != null) for (int i = 0; i < g.size(); i++) if (shown(i)) s.pos(g.start() + i, sx(i), sy(i));
+        }
+
+        @Override
+        public void draw(NexusScreen s, GuiGraphics g, int mx, int my, PageBuilder.Tip tip) {
+            List<Slot> l = slots(s);
+            for (int i = 0; i < l.size(); i++) {
+                if (!shown(i)) continue;
+                ItemStack in = l.get(i).getItem(), sample = i < samples.size() ? samples.get(i) : ItemStack.EMPTY;
+                boolean hover = over(i, mx, my);
+                if (in.isEmpty()) {
+                    g.renderItem(sample, sx(i) + 1, sy(i) + 1);
+                    g.pose().pushPose();
+                    g.pose().translate(0, 0, 200);
+                    g.fill(sx(i) + 1, sy(i) + 1, sx(i) + 17, sy(i) + 17, Ui.dark() ? 0xB0202022 : 0xB08B8B8B);
+                    g.pose().popPose();
+                }
+                Ui.label(g, (in.isEmpty() ? sample : in).getHoverName(), sx(i) + 21, sy(i) + 5, COL - 24, in.isEmpty() ? Ui.dim() : hover ? Ui.accent() : Ui.text());
+                if (hover) tip.lines = List.of((in.isEmpty() ? sample : in).getHoverName(), from(i), t(in.isEmpty() ? "nexus.books.empty" : "nexus.books.read").copy().withStyle(net.minecraft.ChatFormatting.GRAY));
+            }
+        }
+
+        /** The mod the book is about; two of them are only called "Guide Book" and "Tattered Tome". */
+        private Component from(int i) {
+            var b = dev.convergence.nexus.Books.ALL.stream().filter(dev.convergence.nexus.Books.Book::exists).skip(i).findFirst().orElse(null);
+            String mod = b == null ? "" : b.value() == null ? b.item().getNamespace() : net.minecraft.resources.ResourceLocation.parse(b.value()).getNamespace();
+            return Component.literal(net.neoforged.fml.ModList.get().getModContainerById(mod.replace('-', '_')).map(c -> c.getModInfo().getDisplayName()).orElse(mod)).withStyle(net.minecraft.ChatFormatting.BLUE);
+        }
+
+        private boolean over(int i, double mx, double my) { return shown(i) && Ui.in(mx, my, sx(i) + 19, sy(i), COL - 20, 18); }
+
+        @Override
+        public boolean click(NexusScreen s, double mx, double my, int button) {
+            List<Slot> l = slots(s);
+            for (int i = 0; i < l.size(); i++) {
+                boolean name = button == 0 && over(i, mx, my), slot = button == 1 && shown(i) && Ui.in(mx, my, sx(i), sy(i), 18, 18);
+                if (!name && !slot || !l.get(i).hasItem() || !s.getMenu().getCarried().isEmpty()) continue;
+                Ui.click();
+                dev.convergence.nexus.client.NexusClient.read(s.getMenu().containerId, i, l.get(i).getItem());
+                return true;
+            }
+            return false;
+        }
+    }
+
     /** The animal whose inventory was opened: what it wears, how it does, and its bags. */
     public static final class Mount extends Page {
         private static final int BOX = 58, PER_ROW = 5;

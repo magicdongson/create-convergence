@@ -82,6 +82,9 @@ public final class NexusTest {
                     case "bags" -> Bags.main();
                     case "script" -> Script.main();
                     case "tree" -> Trees.main();
+                    case "title" -> Title.main();
+                    case "guides" -> Guides.main();
+                    case "recipes" -> Recipes.main();
                     case "store" -> Store.main();
                     case "teas" -> Teas.main();
                     case "superarmor" -> SuperArmor.main();
@@ -346,7 +349,7 @@ public final class NexusTest {
         clickSlot(NexusMenu.ARMOR + 1, 0);
         check("chestplate by hand", server(p -> p.getInventory().getArmor(2).is(Items.DIAMOND_CHESTPLATE)));
         quick(find(Items.SHIELD));
-        check("shield goes to the offhand", server(p -> p.getOffhandItem().is(Items.SHIELD)));
+        check("a shift-click never fills the offhand", server(p -> p.getOffhandItem().isEmpty()) && find(Items.SHIELD) >= 0);
         int boots = find(Items.IRON_BOOTS), cosmetic = start(NexusMenu.G_COSMETIC);
         if (cosmetic >= 0) {
             clickSlot(boots, 0);
@@ -998,7 +1001,7 @@ public final class NexusTest {
         for (String id : ClientConfig.order()) {
             if (id.equals("backpacks")) continue;
             boolean has = tab(id);
-            boolean want = switch (id) { case "equipment" -> true; case "accessories" -> start(NexusMenu.G_CURIOS) >= 0; default -> Adapters.available(id); };
+            boolean want = switch (id) { case "equipment" -> true; case "accessories" -> start(NexusMenu.G_CURIOS) >= 0; case "books" -> start(NexusMenu.G_BOOKS) >= 0; default -> Adapters.available(id); };
             check("tab " + id + (want ? " is there" : " is left out"), has == want);
             if (has) { sleep(400); shot("30_page_" + id); }
         }

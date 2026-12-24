@@ -4,6 +4,7 @@
   "package": "dev.convergence.shaderfixes.mixin",
   "plugin": "dev.convergence.shaderfixes.mixin.Plugin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["ThaumaturgeLateQueueMixin", "ThaumaturgeObeliskMixin", "BclibAutoFixMixin", "ExmiUpgradeOrbMixin", "AtmosphericsSunBeamsMixin", "AtmosphericsFoamLightMixin"],
+  "client": ["ThaumaturgeLateQueueMixin", "ThaumaturgeObeliskMixin", "BclibAutoFixMixin", "ExmiUpgradeOrbMixin", "AtmosphericsSunBeamsMixin", "AtmosphericsFoamLightMixin",
+    "AtmosphericsEclipseMixin", "AtmosphericsPackTypeMixin", "AtmosphericsRealShadersMixin", "IrisEclipseUniformMixin", "LateDrawsMixin"],
   "injectors": {"defaultRequire": 1}
 }

@@ -46,7 +46,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 public final class NexusMenu extends AbstractContainerMenu {
     public static final int RESULT = 0, CRAFT = 1, ARMOR = 10, OFFHAND = 14, MAIN = 15, HOTBAR = 42, TRASH = 51, MODULES = 52;
     public static final String G_MAIN = "main", G_HOTBAR = "hotbar", G_CRAFT = "craft", G_ARMOR = "armor", G_OFFHAND = "offhand";
-    public static final String G_CURIOS = "curios", G_TOOLS = "tools", G_TABLE = "crafting_table", G_CURIOS_COSMETIC = "curios_cosmetic", G_COSMETIC = "cosmetic_armor";
+    public static final String G_CURIOS = "curios", G_TOOLS = "tools", G_BOOKS = "books", G_TABLE = "crafting_table", G_CURIOS_COSMETIC = "curios_cosmetic", G_COSMETIC = "cosmetic_armor";
     public static final String G_PACK_EQUIP = "backpack_equip", G_PACK = "backpack/", G_MOUNT = "mount", G_STORE = "store";
     public static final EquipmentSlot[] ARMOR_SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
@@ -424,8 +424,8 @@ public final class NexusMenu extends AbstractContainerMenu {
             int a = ARMOR + 3 - es.getIndex();
             if (!slots.get(a).hasItem() && moveItemStackTo(stack, a, a + 1, false)) return true;
         }
-        if (moveTo(stack, G_PACK_EQUIP) || moveTo(stack, G_TOOLS) || moveTo(stack, G_CURIOS)) return true;
-        if (es == EquipmentSlot.OFFHAND && !slots.get(OFFHAND).hasItem() && moveItemStackTo(stack, OFFHAND, OFFHAND + 1, false)) return true;
+        if (moveTo(stack, G_PACK_EQUIP) || moveTo(stack, G_TOOLS) || moveTo(stack, G_BOOKS) || moveTo(stack, G_CURIOS)) return true;
+        // never into the offhand, not even a shield: it is wanted there far less often than it is moved around
         return index >= HOTBAR ? moveTo(stack, G_MAIN) : moveTo(stack, G_HOTBAR);
     }
 
@@ -447,6 +447,7 @@ public final class NexusMenu extends AbstractContainerMenu {
             case "view" -> setView(group);
             case "lock" -> Locks.toggle(p, arg);
             case "trash" -> trash.clearContent();
+            case "read" -> Books.read(p, this, arg);
             case "rotate" -> { if (ServerConfig.on(ServerConfig.ROTATE)) rotate(p, arg < 0 ? 3 : 1); }
             default -> Nexus.LOG.debug("Nexus: unknown action {}", kind);
         }

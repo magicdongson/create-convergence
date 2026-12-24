@@ -1,0 +1,9 @@
+{
+  "order": 956,
+  "size": 1,
+  "icon": "nexus:slot/tool_book",
+  "render_toggle": false,
+  "validators": [
+    "nexus:book"
+  ]
+}

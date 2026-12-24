@@ -35,6 +35,7 @@ public final class SlotToggles {
         if (g == null) return null;
         return switch (g.id()) {
             case NexusMenu.G_CURIOS, NexusMenu.G_CURIOS_COSMETIC, NexusMenu.G_TOOLS, NexusMenu.G_TABLE -> CURIOS ? Curios.name(s) : null;
+            case NexusMenu.G_BOOKS -> dev.convergence.nexus.Books.ALL.stream().filter(b -> CURIOS && b.id().equals(Curios.book(s))).findFirst().map(b -> b.sample().getHoverName()).orElse(null);
             case NexusMenu.G_ARMOR -> Component.translatable("nexus.armor");
             case NexusMenu.G_COSMETIC -> Component.translatable("nexus.cosmetic");
             case NexusMenu.G_OFFHAND -> Component.translatable("nexus.offhand");
@@ -51,6 +52,7 @@ public final class SlotToggles {
     }
 
     private static final class Curios {
+        static String book(Slot s) { return s instanceof top.theillusivec4.curios.common.inventory.CurioSlot c ? c.getIdentifier().substring(dev.convergence.nexus.Books.SLOT.length()) : ""; }
         static Component help(Slot s) {
             return s instanceof top.theillusivec4.curios.common.inventory.CurioSlot c ? Component.translatable("nexus.tool." + c.getIdentifier() + ".help") : null;
         }

@@ -39,6 +39,8 @@ public final class NexusClient {
     public static final KeyMapping OPEN_PACK = new KeyMapping("key.nexus.open_backpack", KeyConflictContext.IN_GAME, InputConstants.UNKNOWN, CATEGORY);
     /** Shows or hides everything the tools draw on the screen. */
     public static final KeyMapping OVERLAYS = new KeyMapping("key.nexus.overlays", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, InputConstants.KEY_F7, CATEGORY);
+    /** Lies down until it is pressed again. */
+    public static final KeyMapping PRONE = new KeyMapping("key.nexus.prone", KeyConflictContext.IN_GAME, net.neoforged.neoforge.client.settings.KeyModifier.SHIFT, InputConstants.Type.KEYSYM, InputConstants.KEY_Z, CATEGORY);
     public static final KeyMapping LOCK = new KeyMapping("key.nexus.lock", KeyConflictContext.GUI, InputConstants.Type.KEYSYM, InputConstants.KEY_LALT, CATEGORY);
 
     private enum Trip { NONE, LEAVING, AWAY }
@@ -59,7 +61,7 @@ public final class NexusClient {
         c.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC);
         c.registerExtensionPoint(IConfigScreenFactory.class, (mod, parent) -> new SettingsScreen(parent));
         bus.addListener((RegisterMenuScreensEvent e) -> e.register(Nexus.MENU.get(), NexusScreen::new));
-        bus.addListener((RegisterKeyMappingsEvent e) -> { e.register(OPEN); e.register(OPEN_PACK); e.register(LOCK); e.register(OVERLAYS); });
+        bus.addListener((RegisterKeyMappingsEvent e) -> { e.register(OPEN); e.register(OPEN_PACK); e.register(LOCK); e.register(OVERLAYS); e.register(PRONE); });
         bus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             if (!ModList.get().isLoaded("sorted")) return;
             try {
@@ -78,7 +80,7 @@ public final class NexusClient {
     }
 
     public static void open(String page) {
-        if (page != null) NexusScreen.lastPage = page;
+        NexusScreen.ask = page;
         if (serverHasNexus()) PacketDistributor.sendToServer(new Net.Open());
     }
 
@@ -217,6 +219,7 @@ public final class NexusClient {
             dev.convergence.nexus.client.tools.ToolHud.toggleAll();
             if (mc.player != null) mc.player.displayClientMessage(Component.translatable(ClientConfig.get(ClientConfig.OVERLAYS) ? "nexus.overlays.on" : "nexus.overlays.off"), true);
         }
+        while (PRONE.consumeClick()) if (mc.screen == null) toggleProne();
         while (OPEN_PACK.consumeClick()) if (mc.screen == null) open("backpacks");
         Screen s = mc.screen;
         if (s == null) wantOriginal = false;
@@ -228,9 +231,25 @@ public final class NexusClient {
                 trip = Trip.NONE;
             } else if (s == null && mc.getOverlay() == null) {
                 trip = Trip.NONE;
-                open(null);
+                open(NexusScreen.lastPage); // back to where the player came from, not to the start page
             }
         }
+    }
+
+    public static void toggleProne() {
+        Minecraft mc = Minecraft.getInstance();
+        var con = mc.getConnection();
+        if (mc.player == null || con == null || !con.hasChannel(Net.Prone.TYPE)) return;
+        boolean on = !dev.convergence.nexus.Prone.is(mc.player);
+        dev.convergence.nexus.Prone.set(mc.player, on);
+        if (dev.convergence.nexus.Prone.is(mc.player) == on) PacketDistributor.sendToServer(new Net.Prone(on));
+    }
+
+    /** Opens a guide book that lies in its slot. The server goes first: some mods send the pages from there. */
+    public static void read(int menuId, int n, net.minecraft.world.item.ItemStack book) {
+        var copy = book.copy();
+        PacketDistributor.sendToServer(new Net.Action(menuId, "read", "", n));
+        launch(() -> dev.convergence.nexus.Books.read(Minecraft.getInstance().player, copy));
     }
 
     /** Shift-clicking a locked slot in a chest or any other container does nothing. */

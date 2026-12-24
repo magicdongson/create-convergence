@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Start a private test game, without Prism and without a window on the desktop.
-usage: run.py <name> <what> [--mods list.txt | --all | --only modid,modid] [--without substring]... [--heap GB] [--user Name] [--sync dir] [--packs] [--script file] [--jar file]...
---only takes the named mods and whatever they require. --packs loads the pack's resource packs. "script" plays the lines of a file, see Script.java.
+usage: run.py <name> <what> [--mods list.txt | --all | --only modid,modid] [--without substring]... [--heap GB] [--user Name] [--sync dir] [--packs] [--script file] [--shaders zip] [--jar file]...
+--only takes the named mods and whatever they require. --packs loads the pack's resource packs, --shaders FILE plays with that shader pack. "script" plays the lines of a file, see Script.java.
 The game folder is <instance>/testrun/<name>. Only the game started here is ever stopped.
 Linux needs gamescope. On Windows the game runs on a desktop of its own that is never shown, at idle priority on half of the processors.
 PRISM_DATA is Prism's folder if this is not an instance in it, PACK_MODS the mods folder to use instead of minecraft/mods."""
@@ -10,7 +10,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("name"); ap.add_argument("what"); ap.add_argument("--mods"); ap.add_argument("--all", action="store_true")
 ap.add_argument("--without", action="append", default=[]); ap.add_argument("--heap", default="4"); ap.add_argument("--user", default="NexusTester")
 ap.add_argument("--sync", default=""); ap.add_argument("--timeout", type=int, default=900); ap.add_argument("--part", default="")
-ap.add_argument("--only", default=""); ap.add_argument("--jar", action="append", default=[]); ap.add_argument("--packs", action="store_true"); ap.add_argument("--script", default="")
+ap.add_argument("--only", default=""); ap.add_argument("--jar", action="append", default=[]); ap.add_argument("--packs", action="store_true"); ap.add_argument("--script", default=""); ap.add_argument("--shaders", default="")
 a = ap.parse_args()
 inst = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 win = os.name == "nt"
@@ -56,6 +56,9 @@ for j in ("nexus.jar", "nexustest.jar", "questitems.jar"):
     shutil.copy(f"{inst}/convergence-src/{j[:-4]}/{j}", f"{run}/mods/{j}")
 for j in a.jar: shutil.copy(j, run + "/mods/")
 shutil.copytree(src + "/config", run + "/config", ignore=shutil.ignore_patterns("nexus-*"))
+if a.shaders:
+    pack = "Eclipse Convergence.zip"; os.makedirs(run + "/shaderpacks"); shutil.copy(a.shaders, f"{run}/shaderpacks/{pack}")
+    open(f"{run}/shaderpacks/{pack}.txt", "w").write(open(f"{src}/shaderpacks/{pack}.txt").read() + "\n" + os.environ.get("SHADER_OPTIONS", "").replace(",", "\n"))
 o = dict(l.split(":", 1) for l in open(src + "/options.txt", encoding="utf-8").read().splitlines() if ":" in l)
 o.update(renderDistance=os.environ.get("RD", "2"), simulationDistance="5", pauseOnLostFocus="false", fullscreen="false", soundCategory_master="0.0", maxFps="30", guiScale="2", tutorialStep="none",
          onboardAccessibility="false", incompatibleResourcePacks="[]", **({} if a.packs else {"resourcePacks": "[]"}))
@@ -89,7 +92,7 @@ def s(x):
     for k, v in sub.items(): x = x.replace(k, v)
     return x
 java = prism + "/java/java-runtime-delta/bin/java" + (".exe" if win else "")
-cmd = [java, f"-Xmx{a.heap}g", "-Xms1g", "-XX:+UseG1GC", "-XX:+IgnoreUnrecognizedVMOptions", "-XX:-UseBASE64Intrinsics", f"-Dnexustest={a.what}", f"-Dnexustest.sync={a.sync}", f"-Dnexustest.part={a.part}", *(["-Dnexustest.script=" + os.path.abspath(a.script)] if a.script else []), *(["-Djdk.net.unixdomain.tmpdir=C:/nonexistent"] if win else []), *map(s, ver["arguments"]["jvm"]),
+cmd = [java, f"-Xmx{a.heap}g", "-Xms1g", "-XX:+UseSerialGC" if float(a.heap) < 3 else "-XX:+UseG1GC", "-XX:+IgnoreUnrecognizedVMOptions", "-XX:-UseBASE64Intrinsics", f"-Dnexustest={a.what}", f"-Dnexustest.sync={a.sync}", f"-Dnexustest.part={a.part}", *(["-Dnexustest.script=" + os.path.abspath(a.script)] if a.script else []), *(["-Djdk.net.unixdomain.tmpdir=C:/nonexistent"] if win else []), *map(s, ver["arguments"]["jvm"]),
        "-cp", os.pathsep.join(cp), ver["mainClass"], "--username", a.user, "--version", "1.21.1", "--gameDir", run, "--assetsDir", prism + "/assets", "--assetIndex", "17",
        "--uuid", "0" * 31 + str(len(a.user) % 10), "--accessToken", "0", "--userType", "legacy", "--versionType", "test", "--width", "1280", "--height", "720", *(["--resourcePackDir", src + "/resourcepacks"] if a.packs else []), *ver["arguments"]["game"]]
 def windows():

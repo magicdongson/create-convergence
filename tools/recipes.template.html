@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Convergence recipes</title>
+<meta name="description" content="Every recipe of the Create: Convergence Minecraft modpack: search an item, see how it is made, where it drops and what it is used in, and open its whole crafting tree with a shopping list.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Create: Convergence recipes">
+<meta property="og:description" content="Search any item, follow what it is made from and what it makes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='%23d1902b' stroke-width='4' stroke-dasharray='3 1.71'/%3E%3Ccircle cx='8' cy='8' r='4' fill='none' stroke='%23d1902b' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Jersey+10&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1815);--ink:light-dark(#2a1f14,#f3eadb);--soft:light-dark(#655646,#bfb09c);--line:light-dark(#dccfb8,#443a2f);
+--brass:light-dark(#e2ab3f,#b98226);--onbrass:light-dark(#2a1b08,#1d1204);--patina:light-dark(#1f5c55,#12403b);--onpatina:#eefaf5;--pink:#e24fb4;--card:light-dark(#f6efe2,#272219);--slot:light-dark(#e6dac3,#3a3227);--wire:light-dark(#b48a3c,#8a6a30)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Jersey 10",Figtree,system-ui,sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,44px)}h2{font-size:clamp(34px,4.4vw,50px)}h3{font-size:28px}
+p{margin:0;max-width:70ch}a{color:inherit}
+button,input,select{font:inherit;color:inherit;min-height:44px}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--brass);color:var(--onbrass);padding:12px max(3vw,16px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 24px;align-items:center}
+header a{color:inherit;font-weight:500;padding:10px 0}
+header h1 a{text-decoration:none;padding:0;font:inherit}
+#q{width:100%;border:0;border-radius:6px;background:var(--bg);color:var(--ink);padding:0 14px;font-size:17px;min-height:48px}
+main{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
+aside{border-right:1px solid var(--line);padding:16px 12px 40px max(3vw,16px);position:sticky;top:72px;height:calc(100vh - 72px);overflow-y:auto}
+#view{padding:24px max(3vw,16px) 60px clamp(16px,3vw,40px);min-height:80vh}
+select{border:2px solid var(--line);border-radius:6px;background:var(--bg);padding:0 8px;max-width:100%}
+select:hover,#q:hover{border-color:var(--brass)}
+#modpick{width:100%}
+#count{color:var(--soft);font-size:14px;margin:10px 0 4px}
+.hit{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;width:100%;border:0;background:none;text-align:start;padding:5px 6px;border-radius:6px;line-height:1.2}
+.hit:hover,.hit.on{background:var(--card)}.hit.on{box-shadow:inset 0 0 0 2px var(--brass)}.hit small{display:block;color:var(--soft);font-size:13px}
+/* pictures: 32 to a row, a sheet for each mod */
+.ic{display:inline-block;flex:none;width:32px;height:32px;background-repeat:no-repeat;image-rendering:pixelated;font:400 24px/32px "Jersey 10",sans-serif;text-align:center;color:var(--soft)}
+.ic.big{width:96px;height:96px;font-size:64px;line-height:96px}
+/* item */
+.top{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;align-items:center}
+.top>.well{background:var(--card);border-radius:8px;display:grid;place-items:center;height:112px}
+.facts{color:var(--soft);margin-top:6px}.facts b{color:var(--ink);font-weight:500}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 18px;border-bottom:3px solid var(--patina)}
+.tabs button{border:0;border-radius:6px 6px 0 0;background:var(--card);padding:0 18px;font-weight:500}.tabs [aria-selected=true]{background:var(--patina);color:var(--onpatina)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}.chips button{border:0;border-radius:4px;background:var(--card);padding:0 12px;display:flex;gap:6px;align-items:center;font-size:15px}.chips [aria-pressed=true]{background:var(--patina);color:var(--onpatina)}.chips .ic{zoom:.75}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:14px}
+.card{background:var(--card);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.st{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;font-weight:500;line-height:1.2}.st button{border:0;background:none;padding:0;text-align:start;font-weight:500;display:flex;gap:6px;align-items:center;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.st button:hover{text-decoration-color:currentColor}.st .ic{zoom:.75}
+.flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;gap:3px}.slots{display:flex;flex-wrap:wrap;gap:3px;max-width:190px}
+.slot{position:relative;width:44px;height:44px;border:0;border-radius:4px;background:var(--slot);padding:0;display:grid;place-items:center}
+button.slot:hover{outline:2px solid var(--brass)}.slot.me{box-shadow:inset 0 0 0 2px var(--brass)}
+.slot b{position:absolute;right:2px;bottom:0;font:400 19px/1 "Jersey 10",sans-serif;color:#fff;text-shadow:1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000;pointer-events:none}
+.slot .any{position:absolute;left:2px;top:2px;width:9px;height:9px;border-radius:50%;background:var(--pink)}
+.slot em{position:absolute;left:2px;top:0;font:400 16px/1 "Jersey 10",sans-serif;color:#fff;text-shadow:1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000}
+.arrow{width:26px;height:16px;flex:none;background:var(--wire);clip-path:polygon(0 35%,55% 35%,55% 0,100% 50%,55% 100%,55% 65%,0 65%)}
+.note{font-size:14px;color:var(--soft);line-height:1.35}.tool{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.more{margin-top:16px;border:0;border-radius:6px;background:var(--brass);color:var(--onbrass);padding:0 20px;font-weight:700}
+/* tree */
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:14px}.bar button{border:0;border-radius:6px;background:var(--card);padding:0 14px;font-weight:500}.bar button:hover{background:var(--slot)}
+.bar input{width:84px;border:2px solid var(--line);border-radius:6px;background:var(--bg);padding:0 8px}.bar label{display:flex;gap:8px;align-items:center}
+.seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0}.seg [aria-pressed=true]{background:var(--patina);color:var(--onpatina)}
+.scroll{overflow:auto;max-height:78vh;border:1px solid var(--line);border-radius:8px;padding:18px;background:var(--card)}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree{width:max-content}
+.tree li{display:flex;align-items:center;position:relative}
+.tree ul{padding-inline-start:44px;position:relative}
+.tree ul::before{content:"";position:absolute;left:0;top:50%;width:22px;border-top:3px solid var(--wire)}
+.tree ul>li{padding-block:4px}
+.tree ul>li::before{content:"";position:absolute;left:-22px;top:50%;width:22px;border-top:3px solid var(--wire)}
+.tree ul>li::after{content:"";position:absolute;left:-22px;top:0;bottom:0;border-inline-start:3px solid var(--wire)}
+.tree ul>li:first-child::after{top:50%}.tree ul>li:last-child::after{bottom:50%}.tree ul>li:only-child::after{display:none}
+.node{width:236px;flex:none;background:var(--bg);border-radius:8px;padding:8px 8px 8px 10px;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:2px 8px;align-items:center;box-shadow:0 1px 0 2px var(--line)}
+.node.root{box-shadow:0 0 0 3px var(--brass)}
+.node .nm{border:0;background:none;padding:0;text-align:start;line-height:1.15;min-height:36px;font-weight:500;overflow-wrap:anywhere}.node .nm:hover{text-decoration:underline}
+.node .nm b{font:400 22px/1 "Jersey 10",sans-serif}
+.node .tg{width:36px;min-height:36px;border:0;border-radius:4px;background:var(--slot);font:400 26px/1 "Jersey 10",sans-serif;padding:0}.node .tg[aria-expanded=true]{background:var(--patina);color:var(--onpatina)}
+.node select{grid-column:1/-1;font-size:14px;min-height:34px;border-width:1px;width:100%}.node p{grid-column:1/-1;font-size:13.5px;line-height:1.3;color:var(--soft)}
+.shop{margin-top:22px}.shop ul{list-style:none;margin:12px 0 0;padding:0;columns:3 230px;column-gap:28px}.shop li{break-inside:avoid;display:flex;gap:10px;align-items:center;padding:3px 0}.shop li button{border:0;background:none;padding:0;text-align:start;line-height:1.2}.shop li button:hover{text-decoration:underline}.shop li b{font:400 24px/1 "Jersey 10",sans-serif;min-width:52px;text-align:end}
+/* choose from a list */
+dialog{border:0;padding:0;width:min(620px,100vw - 24px);max-height:min(84vh,800px);background:var(--bg);color:var(--ink);border-radius:8px;box-shadow:0 20px 60px #0008}dialog::backdrop{background:#120c06b0}
+#dh{position:sticky;top:0;background:var(--brass);color:var(--onbrass);padding:12px 12px 12px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:1}#dh button{border:0;border-radius:4px;background:var(--onbrass);color:#ffe3a4;padding:0 16px}
+#db{padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.start{display:grid;gap:18px}.start ul{margin:0;padding-inline-start:20px}.start li{margin-bottom:8px;max-width:80ch}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:4px 14px}
+progress{width:min(420px,100%);height:16px;accent-color:var(--patina)}
+@media(max-width:900px){
+header{grid-template-columns:minmax(0,1fr) auto}header #q{grid-column:1/-1;grid-row:2}
+main{display:block}aside{position:static;height:auto;border:0;padding:12px max(3vw,16px) 0}#hits{max-height:46vh;overflow-y:auto}body.item:not(.find) #side2{display:none}#view{padding-inline:max(3vw,16px)}}
+@media(max-width:700px){
+.top{grid-template-columns:76px minmax(0,1fr);gap:14px}.top>.well{height:76px}.top .ic.big{zoom:.66}
+.tabs button{padding:0 12px}
+/* on a phone the tree grows downwards */
+.scroll{padding:10px;max-height:none;overflow:visible}.tree{width:auto}.tree li{display:block}.node{width:100%}
+.tree ul{padding-inline-start:16px}.tree ul::before{display:none}.tree ul>li::before{left:-10px;top:26px;width:10px}.tree ul>li::after,.tree ul>li:first-child::after{left:-10px;top:0;bottom:0}.tree ul>li:last-child::after,.tree ul>li:only-child::after{display:block;top:0;bottom:auto;height:28px}}
+</style>
+</head>
+<body>
+<header><h1><a href="#">Recipe explorer</a></h1><input id="q" type="search" placeholder="Search 0 items" aria-label="Search items" autocomplete="off" spellcheck="false" aria-controls="hits"><a href="index.html">About the pack</a></header>
+<main>
+<aside aria-label="Items"><div id="side2"><select id="modpick" aria-label="Show one mod"><option value="">All mods</option></select><p id="count" role="status"></p><div id="hits"></div></div></aside>
+<section id="view" aria-live="off"><h2>Loading the recipes</h2><p id="load" style="margin:12px 0">Starting</p><progress id="pg" max="100"></progress></section>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><div id="dh"><h3 id="dt"></h3><button id="dx">Close</button></div><div id="db"></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const START=/*START*/[];
+let D,I,L,K,M,by,made,uses,key,keys,word;
+const fmt=n=>n>=1e6?+(n/1e6).toFixed(1)+'M':n>=1e4?+(n/1e3).toFixed(1)+'k':String(+(+n).toFixed(2));
+
+/* ---- small parts ---- */
+const kindOf=i=>(I[i][3]||{}).k||'',modOf=i=>D.mods[I[i][1]][1];
+const amount=(i,n)=>kindOf(i)==='Fluid'?(n>=1000?fmt(n/1000)+(n===1000?' bucket':' buckets'):fmt(n)+' mB'):fmt(n);
+const pic=(i,big)=>{const it=I[i],s=big?3:1,n=by[i];
+  if(it[3]&&(it[3].k==='Biome'))return `<i class="ic${big?' big':''}" aria-hidden="true">${E(it[0][0]||'?')}</i>`;
+  return `<i class="ic${big?' big':''}" aria-hidden="true" style="background-image:url('recipes/icons/${D.mods[it[1]][0]}.webp?v=VERSION');background-size:${1024*s}px auto;background-position:-${n%32*32*s}px -${(n>>5)*32*s}px"></i>`};
+const ids=s=>s<0?L[~s].slice(1):[s];                        // the items a slot takes
+const norm=x=>Array.isArray(x)?[x[0],x[1]??1,x[2]??1]:[x,1,1];
+const list=l=>(l||[]).filter(x=>x!==null&&x!==0||typeof x==='number').map(norm);
+const best=s=>{const l=ids(s);return s<0?front[~s]??=l.find(i=>I[i][1]===mc)??l[0]:s};const front=[];let mc=0;
+const tagName=s=>{const t=L[~s][0];return t?t.split(':').pop().replace(/[\/_]/g,' '):''};
+const slot=(x,me)=>{if(x===null)return '<span class="slot"></span>';const[r,n,c]=norm(x),l=ids(r),i=me!==undefined&&l.includes(me)?me:best(r),many=l.length>1;
+  const nm=many?`Any of ${l.length}${tagName(r)?', '+tagName(r):''}: ${I[i][0]}`:I[i][0],q=n!==1?amount(i,n):'',p=c<1?` ${fmt(c*100)}% chance`:'';
+  return `<button class="slot${l.includes(me)?' me':''}" ${many?`data-l="${r}"`:`data-i="${i}"`} title="${E(nm+(q?', '+q:'')+p)}" aria-label="${E(nm+(q?', '+q:'')+p)}">${pic(i)}${many?'<span class="any"></span>':''}${c<1?`<em>${fmt(c*100)}%</em>`:''}${q?`<b>${E(q.replace(' buckets','B').replace(' bucket','B').replace(' mB','mB'))}</b>`:''}</button>`};
+const station=k=>{const s=K[k];return `<button data-s="${k}">${s[2].length?pic(s[2][0]):''}${E(s[1])}</button>`};
+const card=(n,me)=>{const[ks,a,o,c,w,t,where]=D.recipes[n];
+  const ins=w?`<div class="grid" style="grid-template-columns:repeat(${w},44px)">${(a||[]).map(x=>slot(x,me)).join('')}</div>`:(a||[]).length?`<div class="slots">${a.map(x=>slot(x,me)).join('')}</div>`:'';
+  return `<div class="card"><div class="st">${ks.map(station).join('')}</div>${where?`<p><b>${E(where)}</b></p>`:''}<div class="flow">${ins}${ins?'<span class="arrow" aria-label="makes"></span>':''}<div class="slots">${o.map(x=>slot(x,me)).join('')}</div></div>${(c||[]).length?`<div class="tool">Needs, but keeps: <div class="slots">${c.map(x=>slot(x,me)).join('')}</div></div>`:''}${(t||[]).length?`<p class="note">${t.map(E).join(' · ')}</p>`:''}</div>`};
+
+/* ---- search ---- */
+let found=[],at=-1,shown=0;
+const score=(w,s,t)=>w===s?0:w.startsWith(s)?1:t.every(x=>w.split(' ').some(y=>y.startsWith(x)))?2:t.every(x=>w.includes(x))?3:9;
+const search=()=>{const s=$('q').value.trim().toLowerCase(),t=s.split(/\s+/),m=$('modpick').value;
+  document.body.classList.toggle('find',!!(s||m));
+  found=[];if(s||m)for(let i=0;i<I.length;i++){if(m!==''&&I[i][1]!=m)continue;const p=s?score(word[i],s,t):0;if(p<9)found.push([p,word[i].length,i])}
+  found.sort((a,b)=>a[0]-b[0]||(s?a[1]-b[1]:0)||word[a[2]].localeCompare(word[b[2]]));found=found.map(x=>x[2]);
+  if(!s&&!m)found=START.map(k=>key[k]).filter(i=>i!==undefined);
+  $('count').textContent=s||m?(found.length?`${found.length.toLocaleString()} ${found.length===1?'item':'items'}`:'Nothing has that name. Try a shorter word.'):'Good places to start';
+  at=-1;shown=0;$('hits').innerHTML='';grow();$('hits').scrollTop=0;document.querySelector('aside').scrollTop=0};
+const hit=i=>`<button class="hit" data-i="${i}">${pic(i)}<span>${E(I[i][0])}<small>${E(modOf(i))}${kindOf(i)?', '+kindOf(i).toLowerCase():''}</small></span></button>`;
+const grow=()=>{document.getElementById('hm')?.remove();const n=found.slice(shown,shown+60);shown+=n.length;$('hits').insertAdjacentHTML('beforeend',n.map(hit).join('')+(shown<found.length?'<button class="more" id="hm">Show more</button>':''))};
+const mark=d=>{const b=[...document.querySelectorAll('#hits .hit')];if(!b.length)return;at=Math.max(0,Math.min(b.length-1,at+d));b.forEach((x,j)=>x.classList.toggle('on',j===at));b[at].scrollIntoView({block:'nearest'})};
+
+/* ---- which way of making something comes first ---- */
+const BASE={'minecraft:crafting':0,'thaumaturge:arcane_workbench':2,'create:mechanical_crafting':2,'create:pressing':3,'create:mixing':4,'create:sequenced_assembly':2,'minecraft:smelting':6,'minecraft:blasting':7,'emi_loot:block_drops':9,'emi_ores:oregen':8,'emi_ores:geode':8,'emi_loot:mob_drops':14,'minecraft:stonecutting':1,
+ 'emi:composting':80,'trading_floor:potential_villager_trade':70,'emi_loot:chest_loot':50,'emi_loot:gameplay_drops':60,'emi_loot:archaeology_drops':55,'thaumaturge:infernal_furnace':30,'occultism:miner':45,'create:crushing':16,'immersiveengineering:crusher':18,'occultism:crushing':20,'create:item_application':1,'create:fan_washing':25,'kaleidoscope_nether:star_dust':70,'emi:world_interaction':22,'create_enchantment_industry:printing':60,'thaumaturge:multiblock_dust_trigger':1,'create:mystery_conversion':60};
+// What an item costs in effort: things you gather are cheap, each step adds a little, things nobody can get are very dear.
+// Going over all recipes until nothing gets cheaper also sorts out the circles (ingot, block, ingot).
+const NATURAL=/^(cobblestone|cobbled_deepslate|stone|deepslate|sand|red_sand|gravel|dirt|grass_block|clay_ball|clay|flint|granite|diorite|andesite|tuff|calcite|netherrack|soul_sand|soul_soil|end_stone|basalt|blackstone|snowball|ice|obsidian|wheat|wheat_seeds|carrot|potato|beetroot|sugar_cane|kelp|bamboo|cactus|apple|melon_slice|pumpkin|cocoa_beans|sweet_berries|glow_berries|nether_wart|brown_mushroom|red_mushroom|egg|milk_bucket|water_bucket|lava_bucket|water|lava|milk|honeycomb|honey_bottle|bone|string|gunpowder|feather|leather|rotten_flesh|spider_eye|slime_ball|ink_sac|coal|raw_iron|raw_gold|raw_copper|redstone|lapis_lazuli|diamond|emerald|amethyst_shard|quartz|glowstone_dust|blaze_rod|ender_pearl)$/;
+let cost=[],natural=[];
+const base=r=>Math.min(...r[0].map(k=>BASE[K[k][0]]??10))+1;
+const sizeOf=(i,n)=>kindOf(i)==='Fluid'?n/250:n;
+// Block to ingot and back is storage, not a way to make something
+const back=new Map(),turns=(a,i)=>{const k=a*1e6+i;if(!back.has(k))back.set(k,(made[a]||[]).some(n=>{const l=list(D.recipes[n][1]);return l.length&&l.every(x=>ids(x[0]).includes(i))}));return back.get(k)};
+const price=(n,i)=>{const r=D.recipes[n],f=K[r[0][0]][3],b=base(r);let s=0,u=0;
+  if(!f)for(const x of list(r[1])){let c=1e9,at=0;for(const j of ids(x[0]))if(cost[j]<c){c=cost[j];at=j}s+=c*sizeOf(at,x[1])}
+  const l=list(r[1]);if(!f&&l.length&&l.every(x=>x[0]===l[0][0])&&ids(l[0][0]).some(a=>/block/.test(I[a][2])&&turns(a,i)))u=400;
+  if(!f)for(const x of list(r[3]))s+=Math.min(60,...ids(x[0]).map(j=>cost[j]))*.05;
+  if(f)return b;                                                 // drops and loot: how many come at once does not matter
+  let o=0;for(const x of list(r[2]))if(ids(x[0]).includes(i))o+=sizeOf(i,x[1])*Math.min(1,x[2]);return b+u+s/Math.max(o,.02)};
+const value=()=>{cost=I.map((it,i)=>{const m=M[it[1]][0],k=kindOf(i);natural[i]=k==='Aspect'||k==='Biome'||(m==='minecraft'&&NATURAL.test(it[2]))||/(^|_)(log|stem|sapling)$/.test(it[2])&&!/stripped/.test(it[2]);
+    return k==='Aspect'?.3:natural[i]?3:(made[i]||[]).length?1e6:m==='minecraft'?40:/spawn_egg/.test(it[2])?300:3000});
+  for(let pass=0,ch=1;ch&&pass<30;pass++){ch=0;for(let i=0;i<I.length;i++)if(!natural[i])for(const n of made[i]||[]){const c=price(n,i);if(c<cost[i]-1e-6){cost[i]=c;ch++}}}};
+// In the tree a recipe comes before luck: loot is only the way where nothing else is
+const ways=(i,up)=>(made[i]||[]).map(n=>{let p=price(n,i);if(list(D.recipes[n][1]).some(x=>ids(x[0]).every(j=>j===i||up&&up.has(j))))p+=1e6;const f=K[D.recipes[n][0][0]][3];if(f&&f!=='ore'&&!natural[i])p+=5000;return[p,n]}).sort((a,b)=>a[0]-b[0]);
+
+/* ---- item page ---- */
+let cur=-1,tab='made',only=null,page=0;
+const facts=i=>{const x=I[i][3]||{},f=[];if(x.k)f.push(E(x.k));if(x.f)f.push(`Food: <b>${x.f[0]/2}</b> drumsticks, <b>${x.f[1]}</b> saturation`);if(x.u)f.push(`<b>${x.u.toLocaleString()}</b> uses`);if(x.b)f.push(`Burns for <b>${x.b}</b> items`);
+  return `<p class="facts">${[`<b>${E(modOf(i))}</b>`,...f].join(' · ')}</p>${x.t?`<p class="facts">${x.t.map(E).join(' · ')}</p>`:''}${x.a?`<p class="facts">Aspects: ${x.a.map(([a,n])=>`<b>${n}</b> ${E(a)}`).join(', ')}</p>`:''}`};
+const item=i=>{const a=(made[i]||[]).length,b=(uses[i]||[]).length;
+  return `<div class="top"><div class="well">${pic(i,1)}</div><div><h2 id="h" tabindex="-1">${E(I[i][0])}</h2>${facts(i)}</div></div>
+  <div class="tabs" role="tablist">${[['made',`How to get it (${a})`],['used',`Used in (${b})`],['tree','Tree']].map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="${tab===k}">${n}</button>`).join('')}</div><div id="body"></div>`};
+const cards=(l,me)=>{const by=new Map();l.forEach(n=>D.recipes[n][0].forEach(k=>by.set(k,(by.get(k)||0)+1)));
+  if(only!==null&&!by.has(only))only=null;const v=only===null?l:l.filter(n=>D.recipes[n][0].includes(only)),end=(page+1)*24;
+  return (by.size>1?`<div class="chips"><button data-o="" aria-pressed="${only===null}">All</button>${[...by].sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<button data-o="${k}" aria-pressed="${only===k}">${K[k][2].length?pic(K[k][2][0]):''}${E(K[k][1])} ${n}</button>`).join('')}</div>`:'')+
+  `<div class="cards">${v.slice(0,end).map(n=>card(n,me)).join('')}</div>`+(v.length>end?`<button class="more" id="pm">Show ${Math.min(24,v.length-end)} more of ${(v.length-end).toLocaleString()}</button>`:'')};
+const body=()=>{const i=cur,b=$('body');
+  if(tab==='tree'){if(!T||T.i!==i)plant(i);tree();return}
+  if(tab==='made')b.innerHTML=(made[i]||[]).length?cards(ways(i).map(x=>x[1]),i):`<p>No recipe makes this. ${kindOf(i)==='Aspect'?'Aspects come out of things: melt or smelt an item that has it.':'It is found, grown or traded, or it is only in creative mode.'}</p>`;
+  else b.innerHTML=(uses[i]||[]).length?cards(uses[i],i):'<p>No recipe uses this.</p>'};
+
+/* ---- tree ---- */
+let T=null,down=true,nodes=[],want=1;
+const above=n=>{const s=new Set();for(let p=n;p;p=p.up)s.add(p.i);return s};
+const node=(i,need,up,ref)=>({i,need,up,ref,open:false,kids:[],r:null,more:0});
+const plant=i=>{T=node(i,want,null);T.i=i;const q=[T];let n=0;open(T);for(const x of T.kids)q.push(x);q.shift();
+  if(down)while(q.length&&n<26){const x=q.shift();if(x.d>=3||!easy(x))continue;open(x);n+=x.kids.length;q.push(...x.kids)}};
+const easy=n=>{if(natural[n.i]||n.up&&above(n.up).has(n.i))return false;const w=ways(n.i,n.up?above(n.up):null)[0];return !!w&&w[0]<1e5&&!K[D.recipes[w[1]][0][0]][3]&&list(D.recipes[w[1]][1]).length>0};
+const open=n=>{n.open=true;
+  if(!down){fill(n);return}
+  if(n.r===null){const w=ways(n.i,n.up?above(n.up):null)[0];n.r=w?w[1]:-1}
+  fill(n)};
+const per=n=>{const o=list(D.recipes[n.r][2]).filter(x=>ids(x[0]).includes(n.i));return o.reduce((s,x)=>s+x[1]*x[2],0)||1};
+const fill=n=>{const d=(n.d||0)+1;
+  if(!down){const s=above(n),o=new Map();for(const r of uses[n.i]||[])for(const x of list(D.recipes[r][2])){const j=best(x[0]);if(!s.has(j)&&!o.has(j))o.set(j,r)}
+    n.all=[...o].sort((a,b)=>(uses[b[0]]||[]).length-(uses[a[0]]||[]).length);n.kids=n.all.slice(0,8+n.more).map(([j,r])=>{const k=n.kids.find(x=>x.i===j)||node(j,1,n);k.r=r;k.d=d;return k});return}
+  if(n.r<0||K[D.recipes[n.r][0][0]][3]){n.kids=[];n.runs=1;return}
+  const runs=Math.ceil(n.need/per(n)-1e-9),sum=new Map();for(const[r,c]of list(D.recipes[n.r][1]))sum.set(r,(sum.get(r)||0)+c);
+  const up=above(n);n.runs=runs;n.kids=[...sum].map(([r,c])=>{const old=n.kids.find(k=>k.ref===r),l=ids(r),i=old?old.i:l.filter(j=>!up.has(j)).reduce((b,j)=>b===undefined||cost[j]<cost[b]?j:b,undefined)??l[0];const k=old||node(i,0,n,r);k.need=c*runs;k.d=d;if(k.open)fill(k);return k})};
+const line=n=>{const r=D.recipes[n],l=(K[r[0][0]][3]?[]:list(r[1])).reduce((m,x)=>m.set(x[0],(m.get(x[0])||0)+x[1]),new Map());return `${K[r[0][0]][1]}${r[6]?', '+r[6]:''}${l.size?': ':''}${[...l].slice(0,5).map(([s,c])=>amount(best(s),c)+' '+I[best(s)][0]).join(', ')}${l.size>5?' and more':''}`};
+const draw=n=>{const id=nodes.push(n)-1,i=n.i,loop=n.up&&above(n.up).has(i),many=n.ref!==undefined&&n.ref<0,can=down?(made[i]||[]).length>0:(uses[i]||[]).length>0;
+  let extra='';
+  if(down&&n.open&&n.r>=0){const w=ways(i,n.up?above(n.up):null).slice(0,80);if(!w.some(x=>x[1]===n.r))w.unshift([0,n.r]);const r=D.recipes[n.r];
+    extra=w.length>1?`<select data-w="${id}" aria-label="Way to get ${E(I[i][0])}">${w.map(([,x])=>`<option value="${x}"${x===n.r?' selected':''}>${E(line(x))}</option>`).join('')}</select>`:`<p>${E(line(n.r).split(': ')[0])}</p>`;
+    const nt=[...(n.runs>1?[`${fmt(n.runs)} times`]:[]),...(list(r[3]).length?['Keeps '+list(r[3]).slice(0,2).map(x=>I[best(x[0])][0]).join(', ')]:[]),...(r[5]||[]).slice(0,3)];if(nt.length)extra+=`<p>${nt.map(E).join(' · ')}</p>`}
+  else if(!down&&n.up)extra=`<p>${E(K[D.recipes[n.r][0][0]][1])}</p>`;
+  else if(down&&!n.open){const w=can?ways(i,n.up?above(n.up):null)[0]:null;extra=`<p>${loop?'Already in this branch':natural[i]?'Found or grown':w?E(line(w[1]).split(': ')[0]):'No recipe'}</p>`}
+  if(many&&down)extra+=`<select data-p="${id}" aria-label="Choose the item">${ids(n.ref).slice(0,200).map(j=>`<option value="${j}"${j===i?' selected':''}>${E(I[j][0])}</option>`).join('')}</select>`;
+  const kids=n.open?n.kids.map(draw).join('')+(!down&&n.all&&n.all.length>n.kids.length?`<li><div class="node" style="display:block"><button class="nm" data-m="${id}">${n.all.length-n.kids.length} more</button></div></li>`:''):'';
+  return `<li><div class="node${n.up?'':' root'}">${pic(i)}<button class="nm" data-i="${i}">${down?`<b>${E(amount(i,n.need))}</b> `:''}${E(I[i][0])}</button>${can?`<button class="tg" data-g="${id}" aria-expanded="${n.open}" aria-label="${n.open?'Close':'Open'} ${E(I[i][0])}">${n.open?'−':'+'}</button>`:'<span></span>'}${extra}</div>${kids?`<ul>${kids}</ul>`:''}</li>`};
+const leaves=()=>{const m=new Map(),go=n=>{if(n.open&&n.kids.length)n.kids.forEach(go);else m.set(n.i,(m.get(n.i)||0)+n.need)};go(T);return [...m].sort((a,b)=>b[1]-a[1])};
+const tree=()=>{nodes=[];const s=document.querySelector('.scroll'),x=s?s.scrollLeft:0,y=s?s.scrollTop:0,html=draw(T),l=down?leaves():[];
+  $('body').innerHTML=`<div class="bar"><div class="seg"><button data-d="1" aria-pressed="${down}">Made from</button><button data-d="0" aria-pressed="${!down}">Turns into</button></div>${down?`<label for="want">How many <input id="want" type="number" inputmode="numeric" min="1" max="99999" value="${want}"></label><button data-a="all">Open everything</button>`:''}<button data-a="none">Close all</button></div>
+  <div class="scroll" tabindex="0" aria-label="Crafting tree"><ul class="tree">${html}</ul></div>${down&&l.length&&T.kids.length?`<div class="shop"><h3>Shopping list</h3><p class="facts">What is left at the ends of the tree. Open or close branches to change it.</p><ul>${l.map(([i,n])=>`<li><b>${E(amount(i,n))}</b>${pic(i)}<button data-i="${i}">${E(I[i][0])}</button></li>`).join('')}</ul></div>`:''}`;
+  const t=document.querySelector('.scroll');t.scrollLeft=x;t.scrollTop=y;if(!s)t.scrollTop=(t.scrollHeight-t.clientHeight)/2};
+
+/* ---- pages ---- */
+const home=()=>`<div class="start"><h2 id="h" tabindex="-1">What do you want to make?</h2><p>Search for an item, or pick a mod to see everything in it. Each item shows every way to get it, everything it is used in, and a tree that goes all the way down to what you dig up, with a shopping list.</p>
+ <p>A pink dot means that any of several items will do. Press it to see which. Press / to search from anywhere.</p>
+ <h3>Every kind of recipe</h3><div class="chips">${K.map((k,n)=>[n,k,count[n]]).sort((a,b)=>b[2]-a[2]).map(([n,k,c])=>`<button data-s="${n}">${k[2].length?pic(k[2][0]):''}${E(k[1])} ${c.toLocaleString()}</button>`).join('')}</div>
+ <h3>Not listed one by one</h3><p>${D.left.toLocaleString()} recipes say the same about every tool, food or scroll, so here they are in a line each.</p><ul>${D.every.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div>`;
+let count=[],kindAt=-1;
+const go=(focus)=>{let h=decodeURIComponent(location.hash.slice(1));page=0;only=null;const k=h.startsWith('with/')?K.findIndex(x=>x[0]===h.slice(5)):-1;kindAt=k;
+  if(h.startsWith('find/')){$('q').value=h.slice(5);search();h=''}
+  if(k>=0){cur=-1;document.body.classList.remove('item');$('view').innerHTML=`<h2 id="h" tabindex="-1">${E(K[k][1])}</h2><p class="facts" style="margin-bottom:18px">${count[k].toLocaleString()} recipes${K[k][2].length?', made with '+K[k][2].slice(0,6).map(i=>`<b>${E(I[i][0])}</b>`).join(', '):''}</p><div id="body"></div>`;kindPage();document.title=K[k][1]+', Convergence recipes'}
+  else{const m=h.match(/^(.*?)(?:\/(made|used|tree|into))?$/),i=key[m[1]];
+    if(i===undefined){cur=-1;document.body.classList.remove('item');$('view').innerHTML=(h?`<p style="margin-bottom:16px">There is no item called ${E(h)} here.</p>`:'')+home();document.title='Convergence recipes'}
+    else{const d=m[2]!=='into',t=m[2]==='into'?'tree':m[2]||((made[i]||[]).length||!(uses[i]||[]).length?'made':'used');if(i!==cur||d!==down)T=null;if(i!==cur)want=1;cur=i;down=d;tab=t;document.body.classList.add('item');$('view').innerHTML=item(i);body();document.title=I[i][0]+', Convergence recipes'}}
+  if(focus){scrollTo(0,0);$('h')?.focus({preventScroll:true})}};
+const kindPage=()=>{const l=[];D.recipes.forEach((r,n)=>{if(r[0].includes(kindAt))l.push(n)});const end=(page+1)*24;$('body').innerHTML=`<div class="cards">${l.slice(0,end).map(n=>card(n)).join('')}</div>`+(l.length>end?`<button class="more" id="pm">Show ${Math.min(24,l.length-end)} more of ${(l.length-end).toLocaleString()}</button>`:'')};
+const to=(i,t)=>{if(innerWidth<=900){$('q').value='';$('modpick').value='';search();$('q').blur()}location.hash=keys[i]+(t?'/'+t:'')};
+const swap=t=>{history.replaceState(null,'','#'+keys[cur]+'/'+t);go()};
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!D)return;const d=b.dataset;
+  if(b.id==='dx')$('dlg').close();
+  else if(b.id==='hm')grow();
+  else if(b.id==='pm'){page++;const y=scrollY,n=document.querySelectorAll('.cards .card').length;kindAt>=0?kindPage():body();scrollTo(0,y);document.querySelectorAll('.cards .card')[n]?.querySelector('button')?.focus({preventScroll:true})}
+  else if(d.l){const l=ids(+d.l);$('dt').textContent=tagName(+d.l)?`Any of ${l.length}: ${tagName(+d.l)}`:`Any of ${l.length}`;$('db').innerHTML=l.map(hit).join('');$('dlg').showModal();$('dlg').scrollTop=0}
+  else if(d.i){$('dlg').open&&$('dlg').close();to(+d.i,b.classList.contains('nm')?(down?'tree':'into'):'')}
+  else if(d.s){location.hash='with/'+K[d.s][0]}
+  else if(d.t)swap(d.t);
+  else if(d.o!==undefined){only=d.o===''?null:+d.o;page=0;body();document.querySelector(`.chips [data-o="${d.o}"]`)?.focus()}
+  else if(d.d!==undefined)swap(d.d==='1'?'tree':'into');
+  else if(d.g){const n=nodes[d.g];if(n.open)n.open=false;else open(n);tree();document.querySelector(`[data-g="${d.g}"]`)?.focus({preventScroll:true})}
+  else if(d.m){const n=nodes[d.m];n.more+=16;fill(n);tree()}
+  else if(d.a==='none'){T.kids.forEach(function f(k){k.open=false;k.kids.forEach(f)});T.open=false;tree()}
+  else if(d.a==='all'){const q=[T];let n=0;while(q.length&&n<300){const x=q.shift();if(!x.open&&(x===T||easy(x)))open(x);if(x.open){n+=x.kids.length;q.push(...x.kids)}}tree()}});
+document.addEventListener('change',e=>{const d=e.target.dataset;
+  if(e.target.id==='modpick')search();
+  else if(e.target.id==='want'){want=Math.max(1,Math.min(99999,Math.round(+e.target.value)||1));T.need=want;if(T.open)fill(T);tree();$('want').focus()}
+  else if(d.w){const n=nodes[d.w];n.r=+e.target.value;n.kids=[];fill(n);tree();document.querySelector(`[data-w="${d.w}"]`)?.focus({preventScroll:true})}
+  else if(d.p){const n=nodes[d.p],o=n.open;n.i=+e.target.value;n.r=null;n.kids=[];n.open=false;if(o)open(n);tree();document.querySelector(`[data-p="${d.p}"]`)?.focus({preventScroll:true})}});
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+let wait;$('q').oninput=()=>{clearTimeout(wait);wait=setTimeout(()=>{if(!D)return;search();if(innerWidth<=900)scrollTo(0,0)},70)};
+$('q').onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();mark(e.key==='ArrowDown'?1:-1)}else if(e.key==='Enter'){clearTimeout(wait);if(D){if(at<0)search();const i=found[Math.max(0,at)];if(i!==undefined&&($('q').value||at>=0))to(i)}}};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('q').focus();$('q').select()}});
+addEventListener('hashchange',()=>D&&go(true));
+
+(async()=>{try{
+  const r=await fetch('recipes/recipes.json?v=VERSION');if(!r.ok)throw Error(r.status);const rd=r.body.getReader(),parts=[];let n=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$('load').textContent=`${(n/1e6).toFixed(1)} MB`;$('pg').value=Math.min(98,n/SIZE*100)}
+  D=JSON.parse(await new Blob(parts).text())}catch(e){$('view').innerHTML='<h2>The recipes did not load</h2><p style="margin-top:12px">Check your connection and reload the page. If you opened this file from your computer, use the website instead.</p>';return}
+  I=D.items;L=D.lists;K=D.kinds;M=D.mods;mc=M.findIndex(m=>m[0]==='minecraft');by=[];made=[];uses=[];key={};keys=[];word=[];count=K.map(()=>0);
+  const c=M.map(()=>0);I.forEach((it,i)=>{by[i]=c[it[1]]++;word[i]=it[0].toLowerCase();let k=M[it[1]][0]+':'+it[2],n=k,j=2;while(n in key)n=k+'~'+j++;key[n]=i;keys[i]=n});
+  D.recipes.forEach((r,n)=>{r[0].forEach(k=>count[k]++);const o=new Set(),a=new Set();for(const x of list(r[2]))ids(x[0]).forEach(i=>o.add(i));for(const x of[...list(r[1]),...list(r[3])])ids(x[0]).forEach(i=>a.add(i));o.forEach(i=>(made[i]??=[]).push(n));a.forEach(i=>(uses[i]??=[]).push(n))});
+  $('q').placeholder=`Search ${I.length.toLocaleString()} items`;
+  $('modpick').insertAdjacentHTML('beforeend',M.map((m,i)=>[m[1],i,c[i]]).sort((a,b)=>a[0].localeCompare(b[0])).map(([n,i,k])=>`<option value="${i}">${E(n)} (${k})</option>`).join(''));
+  value();search();go()})();
+}
+</script>
+</body>
+</html>

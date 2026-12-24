@@ -2110,7 +2110,7 @@
 	quest.0221E08B90CF3D96.quest_desc: ["Coffee, ice and sugar, in the crafting grid. Keeps the heat off you too."]
 	quest.7A6046F7DAF11A28.title: "Dessert Counts"
 	quest.7A6046F7DAF11A28.quest_desc: ["Coffee you can chew. Both hold caffeine, so be careful with washed redstone."]
-	quest.7540B9AFB1E25C19.title: "Iraqi Chai"
+	quest.7540B9AFB1E25C19.title: "Arabic Chai"
 	quest.7540B9AFB1E25C19.quest_desc: ["Three dried tea leaves and a lot of sugar, in a stockpot of water or a heated Create mixer. Strong, sweet and served in a small glass. Offer one to every guest."]
 	quest.11B3C8EF7CC8D1D1.title: "Lasting"
 	quest.11B3C8EF7CC8D1D1.quest_desc: ["Eat a food infused with &credstone&r. Its own effects last almost twice as long.", "", "[\"\",{\"text\":\"Next: \",\"color\":\"gold\"},{\"text\":\"Gilded\",\"color\":\"#9FD8E8\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"4AA126579CD5CCF0\"}},\", \",{\"text\":\"Frosted\",\"color\":\"#9FD8E8\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"7A801FB17330C35F\"}}]"]

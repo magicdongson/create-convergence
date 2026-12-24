@@ -135,6 +135,21 @@ final class Lan {
         quick(find(Items.COMPASS));
         sleep(500);
         check("with the backpack open a tool goes into the backpack", !has("container.*", "minecraft:compass") && client(() -> menu().slots.stream().anyMatch(q -> q.getItem().is(Items.COMPASS))));
+        console("give Guest ars_nouveau:worn_notebook", "give Guest minecraft:shield");
+        check("books tab on a server", tab("books")); sleep(300);
+        var notebook = item("ars_nouveau:worn_notebook", 1);
+        quick(find(notebook.getItem())); quick(find(Items.SHIELD)); sleep(700);
+        check("the server put the book in its slot", !has("container.*", "ars_nouveau:worn_notebook"));
+        check("the shield stays out of the offhand", !has("weapon.offhand", "minecraft:shield"));
+        int books = start(NexusMenu.G_BOOKS);
+        int place = client(() -> { for (int i = 0; i < menu().group(NexusMenu.G_BOOKS).size(); i++) if (menu().slots.get(books + i).getItem().is(notebook.getItem())) return i; return -1; });
+        run(() -> dev.convergence.nexus.client.NexusClient.read(menu().containerId, place, notebook));
+        check("the book opens on a server", until(() -> mc.screen != null && nexus() == null, 4000));
+        for (int k = 0; k < 3 && client(() -> mc.screen != null); k++) { run(() -> mc.screen.keyPressed(256, 0, 0)); settle(); }
+        run(dev.convergence.nexus.client.NexusClient::toggleProne); sleep(1500);
+        check("lying down lasts on a server", client(() -> mc.player.getPose() == net.minecraft.world.entity.Pose.SWIMMING));
+        run(dev.convergence.nexus.client.NexusClient::toggleProne); sleep(500);
+        open();
         console("give Guest minecraft:compass");
         tab("accessories"); sleep(300);
         quick(find(Items.COMPASS)); quick(find(Items.MAP)); quick(find(item("legendarysurvivaloverhaul:thermometer", 1).getItem()));

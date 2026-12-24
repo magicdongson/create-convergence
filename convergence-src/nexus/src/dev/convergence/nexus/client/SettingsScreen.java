@@ -72,6 +72,10 @@ public final class SettingsScreen extends Screen {
                 bool(l, "pack_tabs", ClientConfig.PACK_TABS);
             }
             case "tabs" -> {
+                List<String> starts = new ArrayList<>(ClientConfig.order());
+                starts.add("last");
+                l.add(new Line(t("start"), () -> ClientConfig.get(ClientConfig.START).equals("last") ? t("start.last") : Component.translatable("nexus.tab." + ClientConfig.get(ClientConfig.START)),
+                        d -> ClientConfig.set(ClientConfig.START, starts.get(Math.floorMod(starts.indexOf(ClientConfig.get(ClientConfig.START)) + d, starts.size()))), t("start.tip"), null));
                 for (String id : ClientConfig.order())
                     l.add(new Line(Component.translatable("nexus.tab." + id), () -> t(ClientConfig.has(ClientConfig.HIDDEN, id) ? "off" : "on"),
                             d -> ClientConfig.toggle(ClientConfig.HIDDEN, id), t("tab.tip"), id));

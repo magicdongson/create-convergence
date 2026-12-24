@@ -575,10 +575,10 @@ Stats without a display name (they showed as `attribute.name...` in Nexus) are n
   or more, and the night passed in about 95. Now about 175 from dusk, near 100 when going to bed at midnight. Tested: health 8 to 20 after a bag and a bed.
 - A cut-down `convergence` jar for tests must name `comforts` with `ordering="AFTER"`, or Comforts' own textures win.
 
-## 2026-12-23: fern teas, Iraqi chai, Essences
+## 2026-12-23: fern teas, Arabic chai, Essences
 - **Legendary Survival's fern leaves no longer brew into potions** (`worldrules` `FernBrewingMixin`). They make teas in `wildorchard` instead, in the
   stockpot or a heated Create mixer, three at a time: Sun and Ice Fern Tea (heat or cold resistance II, 3 min), Golden ones (immunity, 4 min), Twin Fern
-  Tea (temperature immunity, 3 min). Iraqi Chai (dried tea leaves and sugar) gives Comfort 2 min and Haste 1 min; the pack has no cardamom, so it is not in the recipe.
+  Tea (temperature immunity, 3 min). Arabic Chai (dried tea leaves and sugar) gives Comfort 2 min and Haste 1 min; the pack has no cardamom, so it is not in the recipe.
 - **Essences** (`tools/infusions.py`, `ESSENCES`): an upgraded potion, dragon's breath and netherite scrap make two. Crafted with any food they add the
   potion's effect: Mighty, Swift, Renewing, Fireproof, Nocturnal. Each needs the strong or the long potion; a plain one does nothing.
   If food and Essence give the same effect, the stronger one runs first and the longer one after it (`FlavorBuffs.given`).
@@ -620,3 +620,30 @@ Stats without a display name (they showed as `attribute.name...` in Nexus) are n
   stores only where to cut, and the icons end up inside the Ashen bundle. The generator module `99_map_icons.py` is gone.
 - **Amber ore** (Archie's Dinosaurs): `fix_art.py` stores only our amber pixels (`tools/packs/art/amber_ore.png`); the build paints them on the player's stone, inside
   the Ashen bundle (`paint` in `packs.json`). It is no longer in Convergence Fixes, which would cover it. After changing it, remake the patch.
+
+## 2026-12-24: Title screen (own mod `convergence-src/titlescreen`, read its `README.md`)
+- Replaces the resource pack's title art with our own scene. Client only, so it does not go on the server.
+- Tested with a small set of mods, not yet with the whole pack.
+
+## Effects a shader pack cannot show (`convergence-src/shaderfixes`)
+Iris hides everything drawn with a shader a mod brings itself (`allowUnknownShaders=false`), without a message. `LateDraws` catches those draws in `RenderType.draw` and draws them after the pack's picture, behind whatever is in front; `latest.log` names each one once ("The shader pack cannot show ..."). It covers draws through a `RenderType` only, not a mod's own vertex buffers, and late effects do not go behind the pack's clouds.
+Create: Atmospherics' solar eclipse is drawn by the pack itself: `lib/convergence_eclipse.glsl` in Eclipse Convergence, fed by the uniform `convergenceEclipse` from `PackEclipse`. To see one: `/atmospherics event start solar_eclipse`, darkest about halfway (2 minutes); `/tick rate 200` hurries it.
+Test: `run.py NAME script --shaders PACK.zip ...`. After changing the pack: `tools/make_pack_patch.py "Eclipse Convergence"`.
+
+## 2026-12-24: guide book slots, lying down, start page, offhand (Nexus)
+- `Books.java` is the one list of guide books. Each has its own Curios slot (`nexus_book_*`); `tools/nexus_books.py` writes the slot files from that list. A book whose mod is missing has no slot.
+  Left out by hand: nothing. Iron's Spells' book needs Patchouli, which is not in the pack; Upfall's Sky Almanac has a slot, but opens only with GuideME; Legendary Monsters' book opens nothing by itself.
+- Nexus opens on the equipment page. The setting is "Opens on" under Tabs (`ClientConfig.START`).
+- `Prone.java`: the button beside the inventory or Shift+Z. The memory is the forced pose itself. Do not keep players in a set: client and server player are equal in single player.
+- Shift-click never fills the offhand, in Nexus or in the inventories of Minecraft, Curios and Cosmetic Armor (`OffhandMixin`). F or a click into the slot still does.
+- Test on a server: `nexustest/server.py` with a **new world each time** (the player keeps worn things) and `--only ...,tyzs_skills`. Alone: `run.py NAME guides`; the test `recipes` sweeps every item of the whole pack over the offhand.
+- "Iraqi Chai" is called Arabic Chai now. The item id stays `wildorchard:iraqi_chai`, or players would lose theirs.
+
+## 2026-12-24: recipe explorer on the website
+- `recipes.html` next to the showcase: search, how to get it, used in, crafting tree both ways, shopping list. The look and all logic are in `tools/recipes.template.html`.
+- Its data is committed in `tools/recipes/` (recipes.json, one picture sheet for each mod), because the website is built without the mods. **It does not update by itself.** After adding mods or recipes:
+  1. `python convergence-src/nexustest/run.py recipes recipes --all --without voxy --without hdr_mod --heap 9` (about 2 minutes; starts the whole pack, hidden)
+  2. `python tools/recipe_book.py testrun/recipes/recipes` (needs Pillow), then `python tools/showcase.py --offline` and look at `showcase/recipes.html` through `python -m http.server`.
+- The recipes are EMI's, so they are what the game shows. `EVERY` in `recipe_book.py` lists the kinds that are left out because they repeat for every tool, food or scroll.
+- The tree picks the cheapest way by itself (`price` in the template): things you gather are cheap, a block that only unpacks costs extra, loot comes last.
+- Villager trades have no profession: the game's recipe pages do not say it.

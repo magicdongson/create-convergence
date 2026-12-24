@@ -180,7 +180,7 @@ def tea(c, leaf=False, other=None):
 
 
 def istikan():
-    """Iraqi chai: strong and red, in the small waisted glass, on its saucer with a spoon."""
+    """Arabic chai: strong and red, in the small waisted glass, on its saucer with a spoon."""
     img, red = new(), ramp("2e0c08 5c1a0e 8e2e16 b84e22 d88a48")
     dots(img, """
 ...c.......

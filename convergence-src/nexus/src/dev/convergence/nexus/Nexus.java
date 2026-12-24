@@ -41,6 +41,8 @@ public final class Nexus {
         bus.addListener(Net::register);
         container.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);
         NeoForge.EVENT_BUS.register(Locks.class);
+        NeoForge.EVENT_BUS.register(Prone.class);
+        if (net.neoforged.fml.ModList.get().isLoaded("curios")) Books.register();
     }
 
     public static ResourceLocation rl(String path) { return ResourceLocation.fromNamespaceAndPath(ID, path); }

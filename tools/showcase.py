@@ -262,7 +262,7 @@ def build(argv):
     built = os.path.join(ROOT, "tools", "packs", "packs.json")  # made on the player's PC by build_packs.py
     built = "\n".join(o["file"] for o in json.load(open(built, encoding="utf-8"))["outputs"]) if os.path.exists(built) else ""
     looks = {"ashen": "/Ashen" in git("ls-files", "minecraft/resourcepacks") + built, "eclipse": "Eclipse Convergence.zip" in git("ls-files", "minecraft/shaderpacks") + built}
-    data["looks"] = looks
+    data["looks"], data["look"] = looks, recipe_page()
     page = open(os.path.join(ROOT, "tools", "showcase.template.html"), encoding="utf-8").read()
     blob = lambda d: json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     used = sorted(({c["b"] for g in groups for c in g["chapters"]} | {p for g in groups for c in g["chapters"] for q in c["quests"] for p in q["p"]}) - {""})
@@ -274,6 +274,29 @@ def build(argv):
         if n.startswith("bn_"): shutil.copy(os.path.join(ROOT, ART, n + ".png"), os.path.join(OUT, "art"))
     open(os.path.join(OUT, "README.md"), "w", encoding="utf-8", newline="\n").write(markdown(data))
     print(f"showcase/: {len(mods)} mods, {len(own)} own, {nq} quests in {nc} chapters, {len(nodes)} map entries, {len(links)} links, {len(data['news'])} news")
+
+
+# The items the explorer offers before anything is typed
+START = """create:precision_mechanism create:andesite_alloy create:brass_ingot create:goggles create:blaze_burner thaumaturge:salis_mundus thaumaturge:thaumonomicon ars_nouveau:source_gem
+immersiveengineering:cokebrick create:steam_engine minecraft:ender_eye create:track_station""".split()
+
+
+def recipe_page():
+    """Writes recipes.html with its data and pictures, which tools/recipe_book.py made on a player's PC."""
+    src = os.path.join(ROOT, "tools", "recipes")
+    page = open(os.path.join(ROOT, "tools", "recipes.template.html"), encoding="utf-8").read()
+    data = open(os.path.join(src, "recipes.json"), "rb").read()
+    open(os.path.join(OUT, "recipes.html"), "w", encoding="utf-8", newline="\n").write(page.replace("/*START*/[]", json.dumps(START)).replace("SIZE*100", f"{len(data)}*100")
+        .replace("VERSION", f"{zlib.crc32(data):x}"))  # browsers must not mix old data with new pictures
+    shutil.rmtree(os.path.join(OUT, "recipes"), ignore_errors=True)
+    shutil.copytree(src, os.path.join(OUT, "recipes"))
+    d = json.loads(data)
+    names = {f"{d['mods'][i[1]][0]}:{i[2]}": i[0] for i in reversed(d["items"])}
+    pic = lambda k: os.path.join(src, "start", k.replace(":", "_") + ".png")
+    png = lambda k: "data:image/png;base64," + base64.b64encode(open(pic(k), "rb").read()).decode()
+    owner, _, repo = os.environ.get("GITHUB_REPOSITORY", "magicdongson/create-convergence").partition("/")
+    return {"recipes": len(d["recipes"]), "items": len(d["items"]), "site": f"https://{owner}.github.io/{repo}/",
+            "start": [[k, names[k], png(k)] for k in START if k in names and os.path.exists(pic(k))]}
 
 
 def markdown(d):

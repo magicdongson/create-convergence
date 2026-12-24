@@ -28,7 +28,7 @@ r("Mocha", items="wildorchard:mocha", gives="speed:90 haste:90 flavorbuffs:quick
 r("Iced coffee", items="wildorchard:iced_coffee", gives=f"speed:90 haste:90 flavorbuffs:quick_hands:90 {LSO}heat_resistance:90")
 for tea, kind, secs in (("sun_fern", "heat_resistance", "180:1"), ("ice_fern", "cold_resistance", "180:1"), ("golden_sun", "heat_immunity", "240"), ("golden_ice", "cold_immunity", "240"), ("twin_fern", "temperature_immunity", "180")):
     r(tea.replace("_", " ").capitalize() + " tea", items=f"wildorchard:{tea}_tea", gives=f"{LSO}{kind}:{secs}", how="fixed")
-r("Iraqi chai", items="wildorchard:iraqi_chai", gives=FD + "comfort:120 haste:60", how="fixed")
+r("Arabic chai", items="wildorchard:iraqi_chai", gives=FD + "comfort:120 haste:60", how="fixed")
 r("Coffee sweets", items="wildorchard:chocolate_coffee_beans wildorchard:tiramisu", gives="speed:60 haste:60 flavorbuffs:quick_hands:60")
 r("Ender pearl candy", items=KC + "sweet_and_sour_ender_pearls", gives="slow_falling:20 speed:30")
 

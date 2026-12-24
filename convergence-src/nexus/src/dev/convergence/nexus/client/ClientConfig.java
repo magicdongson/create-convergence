@@ -9,7 +9,7 @@ public final class ClientConfig {
     public enum Theme { DARK, VANILLA, TRANSPARENT, DARK_TRANSPARENT }
     public enum Preview { OFF, SHIFT, ALWAYS }
 
-    public static final List<String> DEFAULT_ORDER = List.of("character", "equipment", "accessories", "backpacks", "magic", "skills",
+    public static final List<String> DEFAULT_ORDER = List.of("character", "equipment", "accessories", "books", "backpacks", "magic", "skills",
             "survival", "storage", "quests", "travel", "reference");
 
     public static final ModConfigSpec SPEC;
@@ -18,6 +18,8 @@ public final class ClientConfig {
     public static final ModConfigSpec.EnumValue<Theme> THEME;
     public static final ModConfigSpec.EnumValue<Preview> PREVIEW;
     public static final ModConfigSpec.IntValue SCALE, ROWS, OFFSET_X, OFFSET_Y;
+    /** Page Nexus opens on: a tab id, or "last". */
+    public static final ModConfigSpec.ConfigValue<String> START;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> ORDER, HIDDEN, OFF, OVERLAYS_OFF;
 
     static {
@@ -48,6 +50,7 @@ public final class ClientConfig {
         OVERLAYS_OFF = b.comment("Tools whose overlay is turned off: compass, map, clock, calendar, thermometer, speedometer, wind.")
                 .defineListAllowEmpty("overlaysOff", List.of(), () -> "", o -> o instanceof String);
         b.pop().push("tabs");
+        START = b.comment("Page the inventory opens on: one of the tabs below, or last for the one that was open before.").define("openOn", "equipment");
         ORDER = b.comment("Tab order.").defineListAllowEmpty("order", DEFAULT_ORDER, () -> "", o -> o instanceof String);
         HIDDEN = b.comment("Tabs that are turned off.").defineListAllowEmpty("hidden", List.of(), () -> "", o -> o instanceof String);
         OFF = b.comment("Information panels that are turned off, by adapter id (irons_spellbooks, thaumaturge, waystones...).")

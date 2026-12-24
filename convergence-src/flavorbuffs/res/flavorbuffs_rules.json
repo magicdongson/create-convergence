@@ -10,7 +10,7 @@
  "Golden sun tea | items=wildorchard:golden_sun_tea | effects=legendarysurvivaloverhaul:heat_immunity:240 | how=fixed",
  "Golden ice tea | items=wildorchard:golden_ice_tea | effects=legendarysurvivaloverhaul:cold_immunity:240 | how=fixed",
  "Twin fern tea | items=wildorchard:twin_fern_tea | effects=legendarysurvivaloverhaul:temperature_immunity:180 | how=fixed",
- "Iraqi chai | items=wildorchard:iraqi_chai | effects=farmersdelight:comfort:120,haste:60 | how=fixed",
+ "Arabic chai | items=wildorchard:iraqi_chai | effects=farmersdelight:comfort:120,haste:60 | how=fixed",
  "Coffee sweets | items=wildorchard:chocolate_coffee_beans,wildorchard:tiramisu | effects=speed:60,haste:60,flavorbuffs:quick_hands:60",
  "Ender pearl candy | items=kaleidoscope_cookery:sweet_and_sour_ender_pearls | effects=slow_falling:20,speed:30",
  "Juice | keywords=juice,lemonade,cider | how=longer",

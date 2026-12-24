@@ -24,6 +24,7 @@ works inside the Nexus screen. "Panel" means Nexus shows the mod's own synced da
 | Modonomicon 1.123.4 | `BookDataManager`, `BookGuiManager.openBook` | Reference tab: opens each book | - |
 | FTB Quests 2101.1.42 | `ClientQuestFile`, `TeamData` | Panel: progress, pinned quests, opens the book | - |
 | Waystones 21.1.48 | `WaystonesAPI.getActivatedWaystones`, `InventoryButtonMessage` | Panel: known waystones, and the return button when the pack enables it | Nexus never teleports by itself, so costs and cooldowns stay with Waystones |
+| Guide books of 12 mods (`Books.java`) | The book items themselves | Embedded: a Curios slot for each, read with a click on the name or a right-click. The server opens it through the item's own `use` | Upfall's needs GuideME, Iron's needs Patchouli; without the mod there is no slot or no page |
 | Pack View | Panels on the vanilla inventory only | Opens its settings; still draws on the vanilla screen | Does not draw on Nexus, which shows the same data |
 | EMI 1.1.24, JEI 19.76 | Recipe handlers and GUI areas | Recipe transfer into the crafting grid; both stay clear of the screen. Food infusions (`flavorbuffs:infusing`) can be filled too | - |
 

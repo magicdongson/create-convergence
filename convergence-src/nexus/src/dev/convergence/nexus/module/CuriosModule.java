@@ -44,13 +44,18 @@ public final class CuriosModule implements SlotModule {
         ICuriosItemHandler inv = CuriosApi.getCuriosInventory(p).orElse(null);
         List<Slot> worn = new ArrayList<>(), cosmetic = new ArrayList<>();
         List<Slot> table = new ArrayList<>();
-        java.util.TreeMap<Integer, Slot> tools = new java.util.TreeMap<>();
+        java.util.TreeMap<Integer, Slot> tools = new java.util.TreeMap<>(), books = new java.util.TreeMap<>();
         for (Tag t : desc.getList("types", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) t;
             ICurioStacksHandler h = inv == null ? null : inv.getCurios().get(c.getString("id"));
             int tool = dev.convergence.nexus.Tools.order(c.getString("id")) * 100;
             if (tool >= 0) {
                 for (int i = 0; i < Math.min(c.getInt("n"), 100); i++) tools.put(tool + i, slot(menu, p, h, c.getString("id"), i, false));
+                continue;
+            }
+            if (c.getString("id").startsWith(dev.convergence.nexus.Books.SLOT)) {
+                int book = dev.convergence.nexus.Books.order(c.getString("id"));
+                if (book >= 0) books.put(book, slot(menu, p, h, c.getString("id"), 0, false));
                 continue;
             }
             if (c.getString("id").equals(NexusMenu.TABLES.location().getPath())) {
@@ -62,6 +67,7 @@ public final class CuriosModule implements SlotModule {
         }
         menu.addGroup(NexusMenu.G_TABLE, table);
         menu.addGroup(NexusMenu.G_TOOLS, List.copyOf(tools.values()));
+        menu.addGroup(NexusMenu.G_BOOKS, List.copyOf(books.values()));
         menu.addGroup(NexusMenu.G_CURIOS, worn);
         menu.addGroup(NexusMenu.G_CURIOS_COSMETIC, cosmetic);
     }
@@ -74,6 +80,9 @@ public final class CuriosModule implements SlotModule {
         }
         return new CurioSlot(p, stacks, i, id, 0, 0, h.getRenders(), h.getActiveStates(), h.canToggleRendering(), cosmetic, cosmetic) {
             private boolean one() { return id.startsWith(dev.convergence.nexus.Tools.SLOT); } // a tool, not a pile of them
+            @Override public com.mojang.datafixers.util.Pair<net.minecraft.resources.ResourceLocation, net.minecraft.resources.ResourceLocation> getNoItemIcon() {
+                return id.startsWith(dev.convergence.nexus.Books.SLOT) ? null : super.getNoItemIcon(); // the page draws the book itself
+            }
             @Override public int getMaxStackSize() { return one() ? 1 : super.getMaxStackSize(); }
             @Override public int getMaxStackSize(net.minecraft.world.item.ItemStack s) { return one() ? 1 : super.getMaxStackSize(s); }
         };

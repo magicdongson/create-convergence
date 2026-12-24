@@ -50,6 +50,9 @@ nav a:first-child{margin-left:-12px}nav a{flex:none;padding:12px;text-decoration
 .wish{padding:18px 0;border-top:1px solid var(--line)}.wish h4{margin:0;font-size:19px;line-height:1.25}.wish p{color:var(--soft);margin-top:4px}
 .wish{display:grid;grid-template-rows:auto 1fr auto}
 .steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:12px 0 0;padding:0;list-style:none}.steps button{width:100%;height:100%;line-height:1.2;border:0;border-radius:4px;background:var(--card);padding:6px;min-height:52px;font-size:14px;font-weight:500}.steps li:last-child button{background:var(--pink);color:#2b0620}.steps button:hover{text-decoration:underline}
+/* recipes */
+#look{background:var(--brass);color:var(--onbrass)}#look .lead{color:inherit}#look input{border-color:var(--onbrass);color:var(--ink)}#look button{border:0;border-radius:6px;background:var(--onbrass);color:#ffe3a4;padding:0 22px;font-weight:700}
+#look a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:4px;background:var(--onbrass);color:#ffe3a4;text-decoration:none;font-size:15px}#look a:hover{text-decoration:underline}#look i{width:32px;height:32px;image-rendering:pixelated}
 /* own mods */
 #own{background:var(--card)}.own{columns:3 300px;column-gap:44px;margin-top:26px}.own div{break-inside:avoid;padding-bottom:26px}.own h3{color:var(--pinkink)}.own p{margin-top:6px}
 /* quests */
@@ -85,10 +88,11 @@ dialog{border:0;padding:0;width:min(820px,100vw - 24px);max-height:min(88vh,1000
   <div id="info" aria-live="polite"><select id="pick" aria-label="Choose a mod"></select><div id="what"></div></div></div>
   <svg id="wheel" viewBox="0 0 900 900" role="group" aria-label="Wheel of mods. Lines join mods that share recipes. Arrow keys move around it."></svg>
 </div></header>
-<nav aria-label="Sections"><div><a href="#ages">Seven ages</a><a href="#wish">What to do</a><a href="#own">Made for this pack</a><a href="#book">Quest book</a><a href="#mods">Every mod</a><a href="#how">How it connects</a><a href="#new">What's new</a><a href="#join">Install</a></div></nav>
+<nav aria-label="Sections"><div><a href="#ages">Seven ages</a><a href="#wish">What to do</a><a href="#look">Recipes</a><a href="#own">Made for this pack</a><a href="#book">Quest book</a><a href="#mods">Every mod</a><a href="#how">How it connects</a><a href="#new">What's new</a><a href="#join">Install</a></div></nav>
 <main>
 <section id="ages" class="band"><div class="in"><h2>The main road, start to cake</h2><p class="lead">Each age opens the next. Pick one to read its quests.</p><ol class="ages" id="agelist"></ol></div></section>
 <section id="wish" class="band"><div class="in"><h2>What do you want to do?</h2><p class="lead">Ways to get there, easiest first. The pink one is the best.</p><div id="wishes"></div></div></section>
+<section id="look" class="band"><div class="in"><h2>Look up any recipe</h2><p class="lead" id="looktext"></p><form class="tools" id="lookform"><input id="lq" type="search" placeholder="What do you want to make?" aria-label="Search items"><button>Find it</button></form><div class="mini" id="lookpics"></div></div></section>
 <section id="own" class="band"><div class="in"><h2>Mods you won't find anywhere else</h2><p class="lead">Written for this pack.</p><div class="own" id="ownlist"></div></div></section>
 <section id="book" class="band"><div class="in"><h2>The whole quest book</h2><p class="lead">Open a chapter, or search every quest at once.</p><div class="tools"><input id="qs" type="search" placeholder="Search quests, like airship or coffee" aria-label="Search quests"></div><div id="found"></div><div id="chapters"></div></div></section>
 <section id="mods" class="band"><div class="in"><h2>Every mod in the pack</h2><p class="lead" id="modcount" role="status"></p><div class="tools"><input id="ms" type="search" placeholder="Search mods" aria-label="Search mods"></div><div class="chips" id="kinds"></div><div class="mods" id="modlist"></div></div></section>
@@ -152,6 +156,12 @@ $('chapters').innerHTML=D.groups.map(g=>`<h3 class="gname">${E(g.name)}</h3><div
 $('qs').oninput=e=>{const s=e.target.value.trim().toLowerCase();$('chapters').hidden=s.length>1;if(s.length<2){$('found').innerHTML='';return}
   const h=chaps.flatMap(c=>c.quests.map(q=>[c,q,q.t.toLowerCase().includes(s)?0:(q.s+' '+q.d.join(' ')).toLowerCase().includes(s)?1:2])).filter(x=>x[2]<2).sort((a,b)=>a[2]-b[2]);
   $('found').innerHTML=`<p class="lead">${h.length?h.length+(h.length===1?' quest':' quests')+(h.length>60?', first 60 shown':''):'No quest mentions that. Try a shorter word.'}</p>`+h.slice(0,60).map(([c,q])=>`<button data-k="${c.key}" data-q="${q.id}"><b>${E(q.t)}</b> <span>in ${E(c.name)}</span></button>`).join('')};
+
+// recipes: on the website they are next to this page; a downloaded page goes to the website
+const book=(location.protocol==='file:'?D.look.site:'')+'recipes.html';
+$('looktext').textContent=`${D.look.recipes.toLocaleString()} recipes and ${D.look.items.toLocaleString()} items from every mod: how to get each one, what it is used in, and its whole crafting tree with a shopping list.`;
+$('lookform').onsubmit=e=>{e.preventDefault();const s=$('lq').value.trim();location.href=book+(s?'#find/'+encodeURIComponent(s):'')};
+$('lookpics').innerHTML=D.look.start.map(([k,n,p])=>`<a href="${E(book)}#${k}/tree"><i aria-hidden="true" style="background-image:url('${p}')"></i>${E(n)}</a>`).join('');
 
 // wishes, own mods, notes
 $('wishes').innerHTML=D.wishes.map(b=>`<div class="wishband"><h3>${E(b.band)}</h3><div class="wishes">${b.cards.map(c=>`<div class="wish"><h4>${E(c.t)}</h4><p>${E(c.d)}</p><ol class="steps">${c.s.map(([t,k,q])=>`<li><button data-k="${k}" data-q="${q}">${E(t)}</button></li>`).join('')}</ol></div>`).join('')}</div></div>`).join('');

@@ -79,6 +79,13 @@ public final class Net {
         @Override public Type<Looks> type() { return TYPE; }
     }
 
+    /** Lie down or get up. To the server: the player asks. To the client: the server made the player get up. */
+    public record Prone(boolean on) implements CustomPacketPayload {
+        public static final Type<Prone> TYPE = new Type<>(Nexus.rl("prone"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Prone> CODEC = StreamCodec.composite(ByteBufCodecs.BOOL, Prone::on, Prone::new);
+        @Override public Type<Prone> type() { return TYPE; }
+    }
+
     public static void register(RegisterPayloadHandlersEvent e) {
         PayloadRegistrar r = e.registrar("1").optional();
         r.playToServer(Open.TYPE, Open.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) NexusMenu.open(p); });
@@ -100,6 +107,10 @@ public final class Net {
         });
         r.playToClient(Looks.TYPE, Looks.CODEC, (m, c) -> {
             if (c.player().containerMenu instanceof NexusMenu menu && menu.containerId == m.menuId()) menu.looks = m.progress();
+        });
+        r.playBidirectional(Prone.TYPE, Prone.CODEC, (m, c) -> {
+            dev.convergence.nexus.Prone.set(c.player(), m.on());
+            if (c.player() instanceof ServerPlayer p && dev.convergence.nexus.Prone.is(p) != m.on()) toPlayer(p, new Prone(!m.on()));
         });
         r.playToClient(LockSync.TYPE, LockSync.CODEC, (m, c) -> Locks.clientMask = m.mask());
     }

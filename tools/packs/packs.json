@@ -153,7 +153,8 @@
    "from": [
     "eclipse"
    ],
-   "root": "Eclipse-Shader-Unstable/"
+   "root": "Eclipse-Shader-Unstable/",
+   "own": "^(Eclipse-Shader-Unstable/)?shaders/lib/convergence_eclipse\\.glsl$"
   },
   {
    "file": "minecraft/resourcepacks/Ashen Bundle (dino magic).zip",
