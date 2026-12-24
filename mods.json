@@ -720,6 +720,16 @@
   "slug": "archies-dinosaurs",
   "text": "Archie's Dinosaurs is finally here. Tame, ride, and battle ancient predators fused with Minecraft biomes."
  },
+ "ReJLtXi4": {
+  "cats": [
+   "decoration",
+   "optimization"
+  ],
+  "icon": "https://cdn.modrinth.com/data/ReJLtXi4/5dd6bbedb46dfa774940fea599ee21ee0740174d_96.webp",
+  "name": "Iris Extension",
+  "slug": "iris-extension",
+  "text": "An extension for the Minecraft shader loader Iris with some useful features for shader developers."
+ },
  "S5OkaSK0": {
   "cats": [
    "adventure",

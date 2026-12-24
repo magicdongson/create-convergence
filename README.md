@@ -1,7 +1,7 @@
 <!-- Made by tools/showcase.py after every push. Do not edit. -->
 # Create: Convergence
 
-Everything runs on gears. **184** mods, **953** quests, **3,076** custom recipes, **13** mods made for this pack.
+Everything runs on gears. **184** mods, **953** quests, **3,076** custom recipes, **14** mods made for this pack.
 
 This is the short version. **[Download the full interactive page](../../releases/download/showcase-page/create-convergence.html)** and open it in a browser. Both are rebuilt after every push.
 
@@ -12,6 +12,7 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-24**
 
+- One setup command: downloads the mods, resource packs and shader from their authors and applies our changes
 - The Convergence Armor: a nearly unkillable last set, made from every big mod's best armor
 - Website: a third smaller, easier on phones and with the keyboard
 - Animals, chests and other mods' storage open inside Nexus
@@ -26,7 +27,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - Fix storing in nearby chests that somebody else has changed, and add a chest button for when a backpack is open
 - Add the Crafting Tree: everything an item is made from and used in, on the Y key
 - Nexus: recipe book, a slot for a crafting table, player level, and backpack looks without leaving the inventory
-- Fix pink blocks on the chopping board, the storage link and terminals, the Eldritch Altar's look and washed-out dishes
 
 ## What do you want to do?
 
@@ -59,6 +59,7 @@ Easiest first.
 - **Block XP:** Configurable experience for breaking any block, vanilla or modded.
 - **Brass Terminal:** A Create-styled storage network: Storage Links connect Item Vaults, chests and barrels to a Storage Terminal or Crafting Terminal with search, sorting and a network-refilling crafting grid.
 - **Convergence Armor:** The last armor of the pack, made of the best set of every big mod. Wear all four pieces and almost nothing can kill you. Each part has colors of its own.
+- **Crafting Tree:** Shows everything an item is made from and everything it is used in, as one tree. Client side; reads the recipes from EMI and uses the look of Nexus.
 - **Firebox:** An early burner for Create's Basin: burns coal, needs an Encased Fan blowing into it, and gets hot enough to melt soft metals. Brass, steel and the hotter metals still need a Blaze Burner.
 - **Flavor Buffs:** Foods grant fitting potion effects (fish: water breathing, chili: fire resistance), works on modded foods by keywords and tags.
 - **Nexus Inventory:** One inventory screen for equipment, accessories, backpacks, crafting, magic, skills, survival, quests and travel. Every integration is optional.
@@ -575,7 +576,7 @@ Waste Not, Chop Chop, Unravelling, Take It Apart, Out in the Rain, Laundry Day, 
 | [Icy's Better Horses](https://modrinth.com/mod/icys-better-horses) | Better Horses reworks horses into long-term companions through better traversal, progression, and utility systems. |
 | [Immersive Engineering](https://modrinth.com/mod/immersiveengineering) | Retrofuturism, industry and multiblocks! |
 | [Immersive Overlays](https://modrinth.com/mod/immersive-overlays) | Overlays useful info like coordinates and the time onto your HUD - as long as you have the right item in your inventory (or bundle!) |
-| iris extension | An extension for the Minecraft shader loader Iris. |
+| [Iris Extension](https://modrinth.com/mod/iris-extension) | An extension for the Minecraft shader loader Iris with some useful features for shader developers. |
 | [Iris Shaders](https://modrinth.com/mod/iris) | A modern shader pack loader for Minecraft intended to be compatible with existing OptiFine shader packs |
 | [Iron's Arms 'n Artifice](https://modrinth.com/mod/irons-artifice) | Historical-Fantasy Firearms meet Artificer Buildcrafting |
 | [Iron's Lib](https://modrinth.com/mod/irons-lib) | Provides common functionality and content for Iron's mods |
@@ -655,7 +656,6 @@ Waste Not, Chop Chop, Unravelling, Take It Apart, Out in the Rain, Laundry Day, 
 | [WorldWeaver: New Dawn](https://modrinth.com/mod/worldweaver-neoforge) | An unofficially maintained continuation of the BetterX Team's utility library for Fabric and NeoForge, designed to streamline common modding tasks, especially those related to world generation |
 | [WunderLib: New Dawn](https://modrinth.com/mod/wunderlib-neoforge) | An unofficially maintained continuation of WunderLib for Fabric and NeoForge, providing automated configuration screens, grid-based UI layouts, simplified networking, and other utilities used by BetterX mods |
 | [YDM's Weapon Master](https://modrinth.com/mod/weaponmaster) | With this Mod your Hotbar items will be visible on your Character, with a unique location for a Shield and Banner. |
-| YDM's Weapon Master | With this Mod your Hotbar items will be visible on your Character, with a unique location for a your Shield, Banner and offhand item. You can turn on or off the visibility for all of them one-by-one. |
 | [Yet Another Gravestone Mod [YAGM]](https://modrinth.com/mod/yagm) | Seals your items and XP in a gravestone when you die, with biome-themed graves, naturally forming cemeteries, and tameable Ghost companions. |
 | [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/yacl) | A builder-based configuration library for Minecraft! |
 | [YUNG's API](https://modrinth.com/mod/yungs-api) | Library mod for YUNG's mods. |
