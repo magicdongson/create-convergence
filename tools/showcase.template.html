@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Create: Convergence</title>
-<meta name="claude:search" content="Showcase of the Create: Convergence Minecraft modpack. An interactive wheel shows how its mods share recipes, with the quest book, custom mods, full mod list and latest changes. Brass and verdigris colours, pixel lettering.">
+<meta name="description" content="Showcase of the Create: Convergence Minecraft modpack. An interactive wheel shows how its mods share recipes, with the quest book, custom mods, full mod list and latest changes. Brass and verdigris colours, pixel lettering.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Jersey+10&display=swap" rel="stylesheet">
@@ -32,7 +32,7 @@ nav a:first-child{margin-left:-12px}nav a{flex:none;padding:12px;text-decoration
 .stats b{font:400 46px/1 "Jersey 10",Figtree,sans-serif}.stats span{font-size:15px}
 #wheel{width:100%;display:block;touch-action:manipulation}
 #wheel .n{cursor:pointer}#wheel text{font:500 17px Figtree,sans-serif;fill:#f3e6cc}#wheel .n.dim{opacity:.28}#wheel .n:focus{outline:none}#wheel .n:focus circle{stroke:#fff;stroke-width:4}
-#info{margin-top:26px;background:var(--onbrass);color:#f6e9cf;border-radius:6px;padding:18px 20px;min-height:236px}
+#info{margin-top:26px;background:var(--onbrass);color:#f6e9cf;border-radius:6px;padding:18px 20px}
 #info h3{color:#fff}#info p{font-size:16px;margin-top:8px}#info select{width:100%;margin-bottom:14px;background:#3a2a14;color:#fff;border:1px solid #7a5b2a;border-radius:4px;padding:0 10px}
 .mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.mini button{background:#3a2a14;border:0;border-radius:4px;padding:0 12px;color:#ffe3a4;font-size:14px}.mini button:hover{background:#574021}
 /* ages */
@@ -45,7 +45,8 @@ nav a:first-child{margin-left:-12px}nav a{flex:none;padding:12px;text-decoration
 /* wishes */
 .wishband{margin-top:30px}.wishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:6px}
 .wish{padding:18px 0;border-top:1px solid var(--line)}.wish h4{margin:0;font-size:19px;line-height:1.25}.wish p{color:var(--soft);margin-top:4px}
-.steps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}.steps button{border:0;border-radius:4px;background:var(--card);padding:0 12px;min-height:44px;font-size:15px;font-weight:500}.steps li:last-child button{background:var(--pink);color:#2b0620}.steps button:hover{text-decoration:underline}
+.wish{display:grid;grid-template-rows:auto 1fr auto}
+.steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:12px 0 0;padding:0;list-style:none}.steps button{width:100%;height:100%;line-height:1.2;border:0;border-radius:4px;background:var(--card);padding:6px;min-height:52px;font-size:14px;font-weight:500}.steps li:last-child button{background:var(--pink);color:#2b0620}.steps button:hover{text-decoration:underline}
 /* own mods */
 #own{background:var(--card)}.own{columns:3 300px;column-gap:44px;margin-top:26px}.own div{break-inside:avoid;padding-bottom:26px}.own h3{color:var(--pinkink)}.own p{margin-top:6px}
 /* quests */
@@ -62,14 +63,14 @@ dialog{border:0;padding:0;width:min(820px,100vw - 24px);max-height:min(88vh,1000
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chips button{border:0;border-radius:4px;background:var(--card);padding:0 14px}.chips [aria-pressed=true]{background:var(--patina);color:var(--onpatina)}
 .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:4px 32px;margin-top:20px}
 .mod{display:grid;grid-template-columns:48px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.mod img,.mod i{width:48px;height:48px;border-radius:6px;background:var(--card);object-fit:cover}.mod i{display:grid;place-items:center;font:400 32px "Jersey 10",sans-serif;color:var(--soft)}
-.mod b{display:block;line-height:1.25}.mod p{font-size:15px;line-height:1.4;color:var(--soft);margin-top:3px;overflow-wrap:anywhere}
+.mod b{display:block;line-height:1.25;overflow-wrap:anywhere}.mod p{font-size:15px;line-height:1.4;color:var(--soft);margin-top:3px;overflow-wrap:anywhere}
 /* rest */
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 56px;margin-top:24px}.two ul{margin:12px 0 0;padding-left:20px}.two li{margin-bottom:9px;overflow-wrap:anywhere}
 #new{background:var(--brass);color:var(--onbrass)}#new .lead{color:inherit}.day{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px;padding:18px 0;border-top:2px solid var(--onbrass)}.day h3{font-size:27px}
 .day details,.day p{padding:4px 0}.day summary{cursor:pointer;font-weight:500}.day ul{margin:6px 0 8px;padding-left:20px;font-size:15px}
 #join{background:var(--onbrass);color:#f6e9cf}#join .lead,#join p{color:#d9c39b}pre{overflow-x:auto;background:#0d0803;color:#ffe3a4;padding:14px;border-radius:6px;font:14px/1.5 ui-monospace,Consolas,monospace;margin:10px 0 0}#join h3{margin-top:22px}#join .copy{margin-top:8px;border:0;border-radius:4px;background:var(--brass);color:#1d1204;padding:0 18px;font-weight:700}
 @media(max-width:900px){#top .in{grid-template-columns:minmax(0,1fr)}.ages{grid-template-columns:minmax(0,1fr)}.ages button{flex-direction:row;text-align:start;flex-wrap:wrap}.ages button>div:not(.ico){flex:1}.ages li:not(:last-child) button::after{display:none}.ages .ico{width:64px;height:64px;background-size:372px 70px;background-position:-10px -3px}.wishes,.two{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){#wheel text{display:none}#info{min-height:300px}}
+@media(max-width:600px){#wheel text{display:none}.steps{grid-auto-flow:row}.steps button{min-height:44px;text-align:start;padding:6px 12px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -90,7 +91,7 @@ dialog{border:0;padding:0;width:min(820px,100vw - 24px);max-height:min(88vh,1000
 <section id="mods" class="band"><div class="in"><h2>Every mod in the pack</h2><p class="lead" id="modcount"></p><div class="tools"><input id="ms" type="search" placeholder="Search mods" aria-label="Search mods"></div><div class="chips" id="kinds"></div><div class="mods" id="modlist"></div></div></section>
 <section id="how" class="band" style="background:var(--card)"><div class="in"><h2>How it all connects</h2><div class="two" id="notes"></div></div></section>
 <section id="new" class="band"><div class="in"><h2>What's new</h2><p class="lead">Straight from the pack's change history.</p><div id="news" style="margin-top:24px"></div></div></section>
-<section id="join" class="band"><div class="in"><h2>Install it</h2><p class="lead">You need Prism Launcher, Git, Python 3 and access to the repository. Run this inside Prism's instances folder, with Prism closed.</p>
+<section id="join" class="band"><div class="in"><h2>Install it</h2><p class="lead">You need Prism Launcher, Git and Python 3. Run this inside Prism's instances folder, with Prism closed.</p>
 <h3>First time</h3><pre id="c1">git clone https://github.com/magicdongson/create-convergence.git "Create Convergence"
 cd "Create Convergence"
 cp instance.portable.cfg instance.cfg
@@ -123,21 +124,24 @@ $('wheel').innerHTML='<circle cx="450" cy="450" r="446" fill="#2a1b08"/><circle 
   return `<g class="n" data-i="${i}" tabindex="0" role="button" aria-label="${E(m.n)}"><circle cx="${x}" cy="${y}" r="${r}" fill="${col(i)}"/><circle cx="${x}" cy="${y}" r="24" fill="#0000"/><text transform="translate(${C+q*Math.cos(t)} ${C+q*Math.sin(t)}) rotate(${flip?d+180:d})" dy=".35em" text-anchor="${flip?'end':'start'}">${E(m.n)}</text></g>`}).join('');
 const line=([a,b,n],on)=>`<path d="M${pos[a][0]} ${pos[a][1]}Q450 450 ${pos[b][0]} ${pos[b][1]}" stroke="${on===undefined?'#c9952f':col(on)}" stroke-width="${Math.min(11,1+Math.sqrt(n)*.6)}" opacity="${on===undefined?.2:.85}"/>`;
 let cur=-1;
+const about=i=>`<h3>${E(N[i].n)}</h3><p>${E(N[i].t)}</p><p>${near[i].length?`Shares recipes with ${near[i].length} others. Most with:`:'Stands on its own.'}</p><div class="mini">${near[i].slice(0,5).map(([j,n])=>`<button data-i="${j}">${E(N[j].n)}, ${n}</button>`).join('')}</div>`;
+// as tall as the longest text needs, so nothing on the page moves when another mod is picked
+const fit=()=>{const w=$('what');w.style.minHeight='';let h=0;N.forEach((_,i)=>{w.innerHTML=about(i);h=Math.max(h,w.offsetHeight)});w.style.minHeight=h+'px';if(cur>=0)w.innerHTML=about(cur)};
 const show=i=>{cur=i;const mine=D.links.filter(l=>l[0]===i||l[1]===i),keep=new Set([i,...near[i].map(x=>x[0])]);
   $('ln').innerHTML=D.links.filter(l=>!mine.includes(l)).map(l=>line(l).replace('.2"','.06"')).join('')+mine.map(l=>line(l,l[0]===i?l[1]:l[0])).join('');
   document.querySelectorAll('#wheel .n').forEach((g,j)=>g.classList.toggle('dim',!keep.has(j)));
-  $('pick').value=i;$('what').innerHTML=`<h3>${E(N[i].n)}</h3><p>${E(N[i].t)}</p><p>${near[i].length?`Shares recipes with ${near[i].length} others. Most with:`:'Stands on its own.'}</p><div class="mini">${near[i].slice(0,5).map(([j,n])=>`<button data-i="${j}">${E(N[j].n)}, ${n}</button>`).join('')}</div>`};
+  $('pick').value=i;$('what').innerHTML=about(i)};
 $('pick').innerHTML=N.map((m,i)=>[m.n,i]).sort((a,b)=>a[0].localeCompare(b[0])).map(([n,i])=>`<option value="${i}">${E(n)}</option>`).join('');
 $('pick').onchange=e=>show(+e.target.value);
 $('wheel').onclick=$('what').onclick=e=>{const g=e.target.closest('[data-i]');if(g)show(+g.dataset.i)};
 $('wheel').onkeydown=e=>{const g=e.target.closest('[data-i]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(+g.dataset.i)}};
 $('wheel').onpointerover=e=>{if(e.pointerType==='mouse'){const g=e.target.closest('[data-i]');if(g&&+g.dataset.i!==cur)show(+g.dataset.i)}};
-if(N.length)show(Math.max(0,N.findIndex(m=>m.k==='create')));
+if(N.length){show(Math.max(0,N.findIndex(m=>m.k==='create')));fit();document.fonts.ready.then(fit);let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;fit()}})}
 
 // chapters
 const open=(k,id)=>{const c=byKey[k];if(!c)return;$('dt').textContent=c.name;
   $('db').innerHTML=c.quests.map(q=>`<div class="q${q.id===id?' hit':''}" id="q${q.id}"><h4>${E(q.t)}</h4>${q.s?`<em>${E(q.s)}</em>`:''}${q.d.map(p=>`<p>${E(p)}</p>`).join('')}${q.p.map(p=>`<img loading="lazy" src="${src(p)}" alt="">`).join('')}</div>`).join('');
-  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;const h=id&&$('q'+id);if(h)h.scrollIntoView({block:'center'})};
+  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;const h=id&&$('q'+id);if(h){const go=()=>h.isConnected&&h.scrollIntoView({block:'center',behavior:'instant'});$('db').querySelectorAll('img').forEach(m=>m.loading='eager');go();Promise.allSettled([...$('db').querySelectorAll('img')].map(m=>m.decode())).then(go)}};
 $('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)open(b.dataset.k,b.dataset.q)});
 const road=(D.groups.find(g=>/main/i.test(g.name))||D.groups[0]).chapters.filter(c=>/^[IVX]+\b/.test(c.name));
@@ -148,14 +152,14 @@ $('qs').oninput=e=>{const s=e.target.value.trim().toLowerCase();$('chapters').hi
   $('found').innerHTML=`<p class="lead">${h.length?h.length+(h.length===1?' quest':' quests')+(h.length>60?', first 60 shown':''):'No quest mentions that. Try a shorter word.'}</p>`+h.slice(0,60).map(([c,q])=>`<button data-k="${c.key}" data-q="${q.id}"><b>${E(q.t)}</b> <span>in ${E(c.name)}</span></button>`).join('')};
 
 // wishes, own mods, notes
-$('wishes').innerHTML=D.wishes.map(b=>`<div class="wishband"><h3>${E(b.band)}</h3><div class="wishes">${b.cards.map(c=>`<div class="wish"><h4>${E(c.t)}</h4><p>${E(c.d)}</p><ol class="steps">${c.s.map(([t,k])=>`<li><button data-k="${k}">${E(t)}</button></li>`).join('')}</ol></div>`).join('')}</div></div>`).join('');
+$('wishes').innerHTML=D.wishes.map(b=>`<div class="wishband"><h3>${E(b.band)}</h3><div class="wishes">${b.cards.map(c=>`<div class="wish"><h4>${E(c.t)}</h4><p>${E(c.d)}</p><ol class="steps">${c.s.map(([t,k,q])=>`<li><button data-k="${k}" data-q="${q}">${E(t)}</button></li>`).join('')}</ol></div>`).join('')}</div></div>`).join('');
 $('ownlist').innerHTML=D.own.map(m=>`<div><h3>${E(m.name)}</h3><p>${E(m.text)}</p></div>`).join('')+(D.looks.ashen?'<div><h3>Its own look</h3><p>A bundle of Ashen textures reworked so that modded blocks, creatures and items match the rest'+(D.looks.eclipse?', and an Eclipse shader adjusted for the mods in this pack, with HDR support':'')+'.</p></div>':'');
 $('notes').innerHTML=Object.entries(D.notes).map(([h,l])=>`<div><h3>${E(h)}</h3><ul>${l.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div>`).join('');
 
 // mods
 let kind='All';const kinds=['All',...new Set(D.mods.map(m=>m.kind))].sort((a,b)=>a==='All'?-1:b==='All'?1:(a==='More')-(b==='More')||a.localeCompare(b));
 const mods=()=>{const s=$('ms').value.trim().toLowerCase(),l=D.mods.filter(m=>(kind==='All'||m.kind===kind)&&(m.name+' '+m.text).toLowerCase().includes(s));
-  $('kinds').innerHTML=kinds.map(k=>`<button aria-pressed="${k===kind}">${E(k)}</button>`).join('');$('modcount').textContent=l.length===D.mods.length?`${l.length} mods by other authors. Names link to their pages.`:`${l.length} of ${D.mods.length} mods`;
+  $('kinds').innerHTML=kinds.map(k=>`<button aria-pressed="${k===kind}">${E(k)}</button>`).join('');$('modcount').textContent=l.length===D.mods.length?`${l.length} mods by other authors. Most names link to their pages.`:`${l.length} of ${D.mods.length} mods`;
   $('modlist').innerHTML=l.map(m=>`<div class="mod">${m.icon?`<img loading="lazy" src="${E(m.icon)}" alt="">`:`<i aria-hidden="true">${E(m.name[0])}</i>`}<div><b>${m.url?`<a href="${E(m.url)}" target="_blank" rel="noopener">${E(m.name)}</a>`:E(m.name)}</b><p>${E(m.text)}</p></div></div>`).join('')};
 $('kinds').onclick=e=>{if(e.target.matches('button')){kind=e.target.textContent;mods()}};$('ms').oninput=mods;mods();
 

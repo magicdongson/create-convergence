@@ -60,7 +60,7 @@ def quest_book():
             desc = lang.get(f"quest.{q}.quest_desc") or []
             desc = [desc] if isinstance(desc, str) else desc
             pics = [p for d in desc for p in re.findall(r"\{image:convergence:textures/quests/([\w]+)\.png", d) if not p.startswith("div_")]
-            text = [p for p in (plain(d) for d in desc if "{image:" not in d and d.strip() != "---") if p and not p.startswith("Next: ")]
+            text = [p for p in (plain(d) for d in desc if "{image:" not in d and d.strip() not in ("---", "{@pagebreak}")) if p and not p.startswith("Next: ")]
             sub = lang.get(f"quest.{q}.quest_subtitle") or ""
             qs.append({"id": q, "t": plain(title), "s": plain(sub), "d": text, "p": pics})
         sub = lang.get(f"chapter.{cid}.chapter_subtitle") or ""
@@ -149,7 +149,8 @@ def mod_list(offline):
         mods.append({"file": "the_ravenous", "name": "The Ravenous", "text": "", "cats": ["mobs"], "icon": "", "url": ""})
     for m in mods:
         m["kind"] = next((k for k, f in KINDS if f(m)), "More")
-        m["text"] = m["text"] if len(m["text"]) < 230 else m["text"][:220].rsplit(" ", 1)[0] + " ..."
+        m["text"] = m["text"] if len(m["text"]) < 230 else m["text"][:220].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    for m in mods + own: m["text"] = re.sub(r"[,\s]*(\.{3}|\u2026)", "", m["text"])
     return sorted(mods, key=lambda m: re.sub(r"^\[\w+\] ", "", m["name"]).lower()), sorted(own, key=lambda m: m["name"])
 
 
@@ -174,7 +175,7 @@ def mod_map(titles):
 
 
 def news():
-    skip = re.compile(r"^(handoff|readme|status|restore|take |merge|update the showcase|rebuild showcase)", re.I)
+    skip = re.compile(r"^(handoff|readme|status|restore|take |merge|update the showcase|rebuild showcase|test |docs|create ars nouveau left out)", re.I)
     out = []
     for c in git("log", "-80", "--format=%ad%x1f%s%x1f%b%x1e", "--date=format:%Y-%m-%d").split("\x1e"):
         p = c.strip("\n").split("\x1f")
@@ -202,7 +203,7 @@ def build(argv):
     mods, own = mod_list("--offline" in argv)
     nodes, links = mod_map(titles)
     wishes, label = constants("convergence-src/qc_goals.py", "WISHES", "LABEL")
-    wish = [{"band": b, "cards": [{"t": t, "d": d, "s": [[(label or {}).get(k) or titles.get(hid(k), k), where.get(hid(k), "")] for k in ks.split() if hid(k) in titles]}
+    wish = [{"band": b, "cards": [{"t": t, "d": d, "s": [[(label or {}).get(k) or titles.get(hid(k), k), where.get(hid(k), ""), hid(k)] for k in ks.split() if hid(k) in titles]}
                                   for _, _, t, d, ks in cards]} for b, _, cards in wishes or []]
     art = {f[:-4] for f in os.listdir(os.path.join(ROOT, ART)) if f.endswith(".png")}
     for g in groups:
@@ -215,7 +216,7 @@ def build(argv):
     data = {"groups": groups, "mods": [{k: m[k] for k in ("name", "text", "icon", "url", "kind")} for m in mods], "own": own, "nodes": nodes, "links": links,
             "wishes": wish, "news": news(), "notes": notes(),
             "stats": [[f"{len(mods) + len(own)}", "mods"], [f"{nq}", "quests"], [f"{recipes:,}", "custom recipes"], [f"{len(own)}", "mods made for this pack"]]}
-    looks = {"ashen": "/Ashen" in git("ls-files", "minecraft/resourcepacks"), "eclipse": "convergence.zip" in git("ls-files", "minecraft/shaderpacks")}
+    looks = {"ashen": "/Ashen" in git("ls-files", "minecraft/resourcepacks"), "eclipse": "Eclipse Convergence.zip" in git("ls-files", "minecraft/shaderpacks")}
     data["looks"] = looks
     page = open(os.path.join(ROOT, "tools", "showcase.template.html"), encoding="utf-8").read()
     blob = lambda d: json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
