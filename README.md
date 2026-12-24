@@ -12,18 +12,18 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-23**
 
+- Test tool: try EMI's fill button from a script
+- Sleeping bags and beds heal again: the night passes a little slower
+- Fix storing in nearby chests that somebody else has changed, and add a chest button for when a backpack is open
+- Add the Crafting Tree: everything an item is made from and used in, on the Y key
+- Nexus: recipe book, a slot for a crafting table, player level, and backpack looks without leaving the inventory
+- Fix pink blocks on the chopping board, the storage link and terminals, the Eldritch Altar's look and washed-out dishes
+- Fruit trees: own leaves for every fruit in Ashen's muted colours, few of them blooming, three sizes
+- Give every fruit its own effect, stack food buffs up to double, infuse each food, show hunger icons
 - Add sleeping bags: a night anywhere, without moving your spawn point
 - Add a showcase page that rebuilds after every push, name eight unnamed stats
 - Add the Coffee & Infusions quests and the coffee food rules
 - Add coffee and infusions for every food
-- Add fruit variants, dried fruits and infused drinks; spread wild fruit
-- Add Wild Orchard: wild fruit, orchards, slices and dishes
-- Remove the Tesla Coil trade, make overeating slowness a flat 10%
-- Food overhaul, one of each metal, quest corrections
-- Nexus: tools in Accessories, overlay switch per tool and F7 for all
-- Nexus: tool slots on the main view, new tabs keep their place
-- Nexus: tool slots that drive F3, the minimap and overlays; better body and Thaumaturge panels
-- Quests: rewrite the later chapters as clear steps, fix the Thaumaturge order, add next steps to the handoff
 
 ## What do you want to do?
 
@@ -35,7 +35,7 @@ Easiest first.
 | **I want to fly** | Hang Glider → Flight Ritual → Airships → Crystalite Elytra → Ignitium Elytra |
 | **I want to brave the dark** | Backpack Upgrades → Citrine Torch → Grapple Gun → Rope Winch → Silent Armor |
 | **I want to see other worlds** | The Nether → The End → Eternal Portal → Skyward Key → The Upfall |
-| **I want to stop freezing** | Fur → Desert Gear → Boiler → Thermal Coat → Thermal Ring |
+| **I want to stop freezing** | Fur → Desert Gear → Heater → Thermal Coat → Thermal Ring |
 | **I want to never go hungry** | Stockpot → Sprinkler → Vacuum Harvester → Robot Cook → Whirlisprig |
 | **I want to stop dying** | Combat Roll → Bandage → Reinforced Shield → Extra Hearts → Oakskin Elixir |
 | **I want to sleep in peace** | Harder Nights → Spell Turret → Barbed Wire → Tesla Coil |
@@ -123,7 +123,7 @@ Basin, Firebox, Mechanical Mixer, Fluid Tank, Mechanical Pump, Spout, Item Drain
 
 <details><summary>III · Electric Age: 18 quests</summary>
 
-Rolling Mill, Copper Wire, Copper Spool, Capacitor, Wolfram Rod, Alternator, Electric Motor, Small Connector, Accumulator, Portable Energy Interface, Electrum Ingot, Electrum Wire, Tesla Coil, Electric Pump, Servo Motor, Biomass Pellet, Liquid Blaze Burner, Barbed Wire
+Rolling Mill, Copper Wire, Copper Spool, Capacitor, Wolfram Rod, Alternator, Electric Motor, Connector, Modular Accumulator, Portable Energy Interface, Electrum Ingot, Electrum Wire, Tesla Coil, Electric Pump, Servo Motor, Biomass Pellet, Liquid Blaze Burner, Barbed Wire
 
 </details>
 
@@ -131,7 +131,7 @@ Rolling Mill, Copper Wire, Copper Spool, Capacitor, Wolfram Rod, Alternator, Ele
 
 <details><summary>IV · Arcane Engineering: 14 quests</summary>
 
-Arcane Essence, Inscription Table, First Spell Book, Scroll Forge, Alchemist Cauldron, Mithril Ingot, Arcane Anvil, Blank Runestone, Empty Upgrade Orb, Energized Core, Arcane Ingot, Wizard armor, Ring of Mana, Wayward Compass
+Arcane Essence, Inscription Table, First Spell Book, Scroll Forge, Alchemist Cauldron, Mithril Ingot, Arcane Anvil, Blank Rune, Upgrade Orb, Energized Core, Arcane Ingot, Wizard armor, Mana Ring, Wayward Compass
 
 </details>
 
@@ -139,7 +139,7 @@ Arcane Essence, Inscription Table, First Spell Book, Scroll Forge, Alchemist Cau
 
 <details><summary>V · Skyward: 17 quests</summary>
 
-Physics Assembler, Gyroscopic Mechanism, Propeller Bearing, Andesite Propeller, Smart Propeller, Gyroscopic Propeller Bearing, Levitite, Hot Air Envelope, Hot Air Burner, Wheel Mount, Large Tire, Rock Cutting Wheel, Canvas Sail, Steering Wheel, Rope Winch, Aviator's Goggles, Mounted Potato Cannon
+Physics Assembler, Gyroscopic Mechanism, Propeller Bearing, Andesite Propeller, Smart Propeller, Gyroscopic Propeller Bearing, Levitite, White Envelope, Adjustable Burner, Wheel Mount, Large Tire, Rockcutting Wheel, Canvas Sail, Steering Wheel, Rope Winch, Aviators Goggles, Mounted Potato Cannon
 
 </details>
 
@@ -155,7 +155,7 @@ The Gauntlet, The Harbinger: the Eye, Defeat The Harbinger, The Leviathan: the E
 
 <details><summary>VII · Convergence: 17 quests</summary>
 
-Ancient Metal Ingot, Ignitium Ingot, Witherite Ingot, Cursium Ingot, Black Steel Ingot, Essence of the Storm, Abyssal Egg, Gauntlet of Guard, Monstrous Horn, Void Core, Divine Soulshard, Creative Blaze Cake, Creative Motor, Creative Generator, Creative Fluid Tank, Creative Crate, Convergence
+Ancient Metal Ingot, Ignitium Ingot, Witherite Ingot, Cursium Ingot, Black Steel Ingot, Essence Of The Storm, Abyssal Egg, Gauntlet Of Guard, Monstrous Horn, Void Core, Divine Soulshard, Creative Blaze Cake, Creative Motor, Creative Energy, Creative Fluid Tank, Creative Crate, Convergence
 
 </details>
 
@@ -165,7 +165,7 @@ Ancient Metal Ingot, Ignitium Ingot, Witherite Ingot, Cursium Ingot, Black Steel
 
 <details><summary>Ars Nouveau: 38 quests</summary>
 
-Source Gem, Tattered Tome, Source Jar, Volcanic Sourcelink, Agronomic Sourcelink, Vitalic Sourcelink, Mycelial Sourcelink, Alchemical Sourcelink, Novice Spell Book, Scribe's Table, Arcane Pedestal, Enchanting Apparatus, Imbuement Chamber, Arcane Core, Source Relay, Sorceror's Wrap, Mage's Spell Book, Archmage Spell Book, Wilden Chimera, The Wither, Spell power thread, Alteration Table, Starbuncle Charm, Whirlisprig Charm, Drygmy Charm, Wixie Charm, Bookwyrm Charm, Dominion Wand, Ritual Brazier, Ritual of Flight, Basic Spell Turret, Starbuncle wheel (Ars Creo), Machine-made parchment, Arms at the apparatus, Glyph Press, Spell Loom, Mana Well, Spell Transcription
+Source Gem, Worn Notebook, Source Jar, Volcanic Sourcelink, Agronomic Sourcelink, Vitalic Sourcelink, Mycelial Sourcelink, Alchemical Sourcelink, Novice Spell Book, Scribes Table, Arcane Pedestal, Enchanting Apparatus, Imbuement Chamber, Arcane Core, Relay, Sorcerer Robes, Apprentice Spell Book, Archmage Spell Book, Wilden Chimera, The Wither, Spell power thread, Alteration Table, Starbuncle Charm, Whirlisprig Charm, Drygmy Charm, Wixie Charm, Bookwyrm Charm, Dominion Wand, Ritual Brazier, Ritual of Flight, Basic Spell Turret, Starbuncle wheel (Ars Creo), Machine-made parchment, Arms at the apparatus, Glyph Press, Spell Loom, Mana Well, Spell Transcription
 
 </details>
 
@@ -181,7 +181,7 @@ Thaumonomicon, Scribing Tools, Goggles of Revealing, Thaumometer, Cinnabar and A
 
 <details><summary>Spellcraft: Iron&#x27;s Spells: 27 quests</summary>
 
-Spell book tiers, Scroll, Rare Ink, Arcane Ingot, Mana ring, Ring of Recovery, Graybeard Staff, Ice Staff, The Blood Staff, Oakskin Elixir, Pyromancer set, Netherite Battlemage Robes, Amethyst Rapier, School orbs, Fire orb, Ice orb, Lightning orb, Holy orb, Ender orb, Blood orb, Evocation orb, Nature orb, Cooldown orb, Protection orb, Catacombs Zombie, Apothecarist, Pyromancer
+Spell book tiers, Scroll, Rare Ink, Arcane Ingot, Mana ring, Cooldown Ring, Graybeard Staff, Ice Staff, Blood Staff, Oakskin Elixir, Pyromancer set, Netherite Mage Chestplate, Amethyst Rapier, School orbs, Fire orb, Ice orb, Lightning orb, Holy orb, Ender orb, Blood orb, Evocation orb, Nature orb, Cooldown orb, Protection orb, Catacombs Zombie, Apothecarist, Pyromancer
 
 </details>
 
@@ -189,7 +189,7 @@ Spell book tiers, Scroll, Rare Ink, Arcane Ingot, Mana ring, Ring of Recovery, G
 
 <details><summary>Create: Wizardry: 12 quests</summary>
 
-Wizardry Casing, Arcane Pipe, Arcane Pump, Mana Siphon, Bucket of Mana, Crushed Raw Mithril, Mithril Nugget, Arcane Sheet, Blaze Caster, Channeler, Caster's Scone, Arcane Block
+Wizardry Casing, Arcane Pipe, Arcane Pump, Mana Siphon, Mana Bucket, Crushed Mithril, Mithril Nugget, Arcane Sheet, Blaze Caster, Channeler, Casters Scone, Arcane Block
 
 </details>
 
@@ -197,7 +197,7 @@ Wizardry Casing, Arcane Pipe, Arcane Pump, Mana Siphon, Bucket of Mana, Crushed 
 
 <details><summary>Iron&#x27;s Artifice: 14 quests</summary>
 
-Simple Mechanical Components, Blackpowder, Bullet, Bullet Box, Flintlock, Musket, Six-Shooter, Blunderbuss, Mechanical Components, Clockwork Rifle, Lead Core Modifier, Cowboy Hat, Gunslinger, Illificer
+Simple Mechanical Components, Blackpowder, Bullet, Bullet Box, Flintlock, Musket, Six Shooter, Blunderbuss, Mechanical Components, Clockwork Rifle, Lead Core Modifier, Cowboy Hat, Gunslinger, Illificer
 
 </details>
 
@@ -205,7 +205,7 @@ Simple Mechanical Components, Blackpowder, Bullet, Bullet Box, Flintlock, Musket
 
 <details><summary>The Enchanted Kitchen: 23 quests</summary>
 
-Two Kinds of Magic Food, Flourishing Bark, Activated Mendosteen Jam, Mendosteen Jelly, Arch Soup, Wilden Meat, Wilden Stew, Chimera Meat, Honey Glazed Chimera, Enchanter's Knife, Arcane Cooking Pot, Foodgeist Spice Vial, Foodgeist Cheese, Mithril Cheese, Tattered Scrap, Mithril Knife, Dragon-Skin Blackhole Pizza, Glutton Rune, Foodgeist Ring, Gluttony Upgrade Orb, Amethyst Beetroot, Amethyst Burger, Frost Egg
+Two Kinds of Magic Food, Flourishing Bark, Activated Mendosteen Jam, Mendosteen Jelly, Arch Soup, Wilden Meat, Wilden Stew, Chimera Meat, Honey Glazed Chimera, Enchanters Knife, Alchemist Pot, Foodgeist Seasoning, Foodgeist Cheese, Mithril Cheese, Decrepit Scrap, Mithril Knife, Dragon Pizza, Glutton Rune, Foodgeist Ring, Upgrade Orb Gluttony, Amethyst Beetroot, Amethyst Burger, Icy Egg
 
 </details>
 
@@ -213,7 +213,7 @@ Two Kinds of Magic Food, Flourishing Bark, Activated Mendosteen Jam, Mendosteen 
 
 <details><summary>Occultism: 28 quests</summary>
 
-Dictionary Of Spirits, Demon's Dream Fruit, Spiritfire, Otherworld Ashes, White Chalk, Bowls and Candles, Bind a Foliot, Your First Spirit, Foliot Lumberjack, Yellow and Purple, Spirit Attuned Gem, Divination Rod, Otherworld Goggles, Bind a Djinni, Infused Pickaxe, Iesnium Ingot, Dimensional Crystal Matrix, Dimensional Storage Actuator, Storage Stabilizers, Storage Accessor, Dimensional Mineshaft, Miner Spirits, Soul Gem, Familiar Ring, Time and Weather, Unbound Afrit, Unbound Marid, Cruelty Essence
+Dictionary Of Spirits, Datura, Spiritfire, Otherworld Ashes, Chalk White, Bowls and Candles, Bind a Foliot, Your First Spirit, Foliot Lumberjack, Yellow and Purple, Spirit Attuned Gem, Divination Rod, Otherworld Goggles, Bind a Djinni, Infused Pickaxe, Iesnium Ingot, Dimensional Matrix, Storage Controller, Storage Stabilizers, Storage Remote, Dimensional Mineshaft, Miner Spirits, Soul Gem, Familiar Ring, Time and Weather, Unbound Afrit, Unbound Marid, Cruelty Essence
 
 </details>
 
@@ -223,7 +223,7 @@ Dictionary Of Spirits, Demon's Dream Fruit, Spiritfire, Otherworld Ashes, White 
 
 <details><summary>Legendary Survival: 25 quests</summary>
 
-Survival overhaul, Canteen, Large Canteen, Water Purifier, Purified Water Bottle, Apple Juice, Thermometer, Snow gear, Desert gear, Sewing Table, Common Thermal Coat, Boiler, Ice Box, Thermal Resistance Ring, Warm String, First Aid Supplies, Bandage, Medkit, Healing Herbs, Crystal Heart, Sun Fern Seeds, Season calendar, Season Sensor, Seasonal Calendar, Nether Chalice
+Survival overhaul, Canteen, Large Canteen, Water Purifier, Purified Water Bottle, Apple Juice, Thermometer, Snow gear, Desert gear, Sewing Table, Thermal Coat 1, Heater, Cooler, Thermal Resistance Ring, Warm String, First Aid Supplies, Bandage, Medkit, Healing Herbs, Heart Container, Sun Fern Seeds, Season calendar, Season Sensor, Seasonal Calendar, Nether Chalice
 
 </details>
 
@@ -247,7 +247,7 @@ Amber, Mossy Claw, Lush Core, Coral Rib, Obsidian Horn, Raptor Talon, Sculk Toxi
 
 <details><summary>Cataclysm Spoils: 19 quests</summary>
 
-Boss loot, Ancient Metal Ingot, Black Steel Ingot, Witherite Ingot, Cursium Ingot, Ignitium Ingot, Infernal Forge, Ignitium armor, Ignitium Elytra Chestplate, Cursium armor, Bulwark of the Flame, Gauntlet of Guard, The Annihilator, The Incinerator, Abyssal Egg, Amethyst Crab, Ender Golem, Koboleton, Coral Golem
+Boss loot, Ancient Metal Ingot, Black Steel Ingot, Witherite Ingot, Cursium Ingot, Ignitium Ingot, Infernal Forge, Ignitium armor, Ignitium Elytra Chestplate, Cursium armor, Bulwark Of The Flame, Gauntlet Of Guard, The Annihilator, The Incinerator, Abyssal Egg, Amethyst Crab, Ender Golem, Koboleton, Coral Golem
 
 </details>
 
@@ -263,7 +263,7 @@ Raw Wolfram, Wolfram Nugget, Wolfram Tools, Wolfram Rod, Sparkgel, Sparkslime, C
 
 <details><summary>The Wilds: 15 quests</summary>
 
-Exploring, Coconut, Cattail, Flaxen Fern, Hibiscus, Blue Paper Lantern, Chert, Coconut Thatch, Cheese, Better Horses, Hearthlight, Horse Cart, Elder Guardian, TreeChop, Biome titles
+Exploring, Coconut, Cattail, Flaxen Fern, Hibiscus, Blue Paper Lantern, Chert, Coconut Thatch, Cheese, Better Horses, Hearthlight, Horse Cart Gear, Elder Guardian, TreeChop, Biome titles
 
 </details>
 
@@ -271,7 +271,7 @@ Exploring, Coconut, Cattail, Flaxen Fern, Hibiscus, Blue Paper Lantern, Chert, C
 
 <details><summary>Kitchen &amp; Farm: 33 quests</summary>
 
-Chopping Board, Iron Kitchen Knife, Stove, Wok Meals, Stockpot, Rice Panicle, Tomato, Rich Soil, Bamboo Basket, Beef Stew, Vegetable Soup, Builder's Tea, Apple Pie, Slicer, Sprinkler, Bucket of Liquid Fertilizer, Guardian Soup, Squid Rings, Fugu Roll, Hoglin Loin, Bullet Pepper, Roast Stuffed Hoglin, Chorus Fruit Milk Tea, Dragon Leg, Shulker Meat, Kitchens on Contraptions, Saw and Deployer cutting, Roost, Fishing Net, Vacuum Harvester, Ignitium Knife, Cooked Leviathan, Ender Blood Glazed Maledictus Heart
+Chopping Board, Iron Kitchen Knife, Stove, Wok Meals, Stockpot, Rice Panicle, Tomato, Rich Soil, Bamboo Basket, Beef Stew, Vegetable Soup, Builders Tea, Apple Pie, Slicer, Sprinkler, Fertilizer Bucket, Guardian Soup, Squid Rings, Fugu Roll, Hoglin Loin, Bullet Pepper, Roast Stuffed Hoglin, Chorus Fruit Milk Tea, Dragon Leg, Shulker Meat, Kitchens on Contraptions, Saw and Deployer cutting, Roost, Fishing Net, Vacuum Harvester, Ignitium Knife, Cooked Leviathan, Ender Blood Glazed Maledictus Heart
 
 </details>
 
@@ -279,7 +279,7 @@ Chopping Board, Iron Kitchen Knife, Stove, Wok Meals, Stockpot, Rice Panicle, To
 
 <details><summary>The Undead: 29 quests</summary>
 
-A worse night, The Hunter, Hunter's Eye Ball, The Spitter, Acid Sack, The Heavy, Heavy Tooth, Tooth Mace, The Wheezer, Sleeping Smoke Bomb, The Swarmer, The Pregnant, Bone Dagger, Bostrox ore, Bostrox Ingot, Bostrox Sword, Bostrox armor, The Clogger, Clogger Chestplate, The Immortal, The Somnolence, The Somnolence Extract, The Horrors, Primordial armor, Chain Sword, The Moonflower, The Wolf, The Bruin, Nothing is wasted
+A worse night, Thehunter, Huntereye, Thespitter, Acidsack, Theheavy, Heavytooth, Toothmace, Thesmoker, Sleepingsmokebomb, Theswarmer, Thepregnant, Bonedagger, Bostrox ore, Bostroxingot, Bostroxsword, Bostrox armor, Clogger, Cloggerarmor Chestplate, Theimmortal, Thesomnolence, The Somnolenceextract, Thehorrors, Primordial armor, Chainsword, The Moonflower, Thewolf, Thebeartamer, Nothing is wasted
 
 </details>
 
@@ -295,7 +295,7 @@ A Living Nether, Cincinnasite, Cincinnasite Ingot, Cincinnasite Forge, Cincinnas
 
 <details><summary>The Far End: 28 quests</summary>
 
-A New End, The Ender Dragon, Raw Thallasium, Thallasium Ingot, End Stone Smelter, Ender Dust, Terminite Ingot, Terminite Knife, Terminite Armor, Aeternium Ingot, Aeternium Anvil, Aeternium Sword, Aeternium Armor, Amber Gem, Aurora Crystal Shards, Infusion Pedestal, Crystalite Armor, Crystalite Elytra, Eternal Crystal, The Eternal Portal, Silk Moth, Silk Fiber, End Slime, Shadow Walker, Cooked End Fish, Blossom Berry Jelly, Cave Pumpkin Pie, End Villages
+A New End, The Ender Dragon, Thallasium Raw, Thallasium Ingot, End Stone Smelter, Ender Dust, Terminite Ingot, Terminite Knife, Terminite Armor, Aeternium Ingot, Aeternium Anvil, Aeternium Sword, Aeternium Armor, Amber Gem, Crystal Shards, Infusion Pedestal, Crystalite Armor, Crystalite Elytra, Eternal Crystal, The Eternal Portal, Silk Moth, Silk Fiber, End Slime, Shadow Walker, End Fish Cooked, Blossom Berry Jelly, Cave Pumpkin Pie, End Villages
 
 </details>
 
@@ -335,7 +335,7 @@ New Challenging Mobs, The Eyes, Frostbitten Golem, The Great Frost, Overgrown Co
 
 <details><summary>Kaleidoscope Kitchen: 36 quests</summary>
 
-Cooking by Hand, Stove, Iron Kitchen Knife, Chopping Board, Oil, The Wok, Kitchen Shovel, Egg Fried Rice, Stockpot, Borscht, Straw Hat, Rice Paddies, Millstone, Raw Dough, Steamer, Teapot, Transmutation Lunch Bag, Scarecrow, Farmer's Set, Dish Effects, Kaleidoscope Nether, Knife Drops, Soul Pepper, Nether Fruits, Nether Caterpillar, Soul Return Rice, Star Food, Ghast Pendant, Kaleidoscope Chinese Food, Salt, Pickling Jar, Century Egg, Eggplant, Large Yellow Croaker, Refrigerator, Hong Kong Milk Tea
+Cooking by Hand, Stove, Iron Kitchen Knife, Chopping Board, Oil, The Wok, Kitchen Shovel, Egg Fried Rice, Stockpot, Borscht, Straw Hat, Rice Paddies, Millstone, Raw Dough, Steamer, Teapot, Transmutation Lunch Bag, Scarecrow, Farmer's Set, Dish Effects, Kaleidoscope Nether, Knife Drops, Soul Pepper, Nether Fruits, Nether Caterpillar, Soul Return Rice, Star Food, Ghast Pendant, Kaleidoscope Chinese Food, Salt, Pickle Jar, Century Egg, Eggplant, Yellow Croaker, Freezer, Hk Milk Tea
 
 </details>
 
@@ -361,7 +361,7 @@ A better storage system, Storage Link, Storage Terminal, Crafting Terminal, What
 
 <details><summary>Create Extras: 32 quests</summary>
 
-More ways to build, Cart Assembler, Mechanical Bearing, Mechanical Piston, Rope Pulley, Hose Pulley, Super Glue, Schematicannon, Train Track, Steam Engine, Display Link, Redstone Link, Linked Controller, Potato Cannon, Extendo Grip, Copper Backtank, Create: Connected, Create: Trading Floor, Brass Gearbox, Brake, Crank Wheel, Blue Fan Dyeing Catalyst, Create Atmospherics, Cotton Seeds, Greenhouse Radiator, Horticultural Grow Light, Anemometer, Anchor Winch, Fluid Hatch, Fragile Fluid Tank, Bulk freezing, Bulk ending
+More ways to build, Cart Assembler, Mechanical Bearing, Mechanical Piston, Rope Pulley, Hose Pulley, Super Glue, Schematicannon, Track, Steam Engine, Display Link, Redstone Link, Linked Controller, Potato Cannon, Extendo Grip, Copper Backtank, Create: Connected, Create: Trading Floor, Brass Gearbox, Brake, Crank Wheel, Blue Fan Dyeing Catalyst, Create Atmospherics, Cotton Seeds, Greenhouse Radiator, Grow Light, Anemometer, Anchor Winch, Fluid Hatch, Fragile Fluid Tank, Bulk freezing, Bulk ending
 
 </details>
 
@@ -369,7 +369,7 @@ More ways to build, Cart Assembler, Mechanical Bearing, Mechanical Piston, Rope 
 
 <details><summary>Home &amp; Decor: 14 quests</summary>
 
-Framing Saw, Powered Framing Saw, Phantom Paste, Framed Cube, Copycat Panel, Copycat Board, Copycat Beam, Thaumium Window, Arcane Lantern, Slabs & terrain, Diorama, Canvas Rug, Wind Chimes, Tatami Block
+Framing Saw, Powered Framing Saw, Phantom Paste, Framed Cube, Copycat Panel, Copycat Board, Copycat Beam, Thaumium Window, Arcane Lantern, Slabs & terrain, Diorama, Canvas Rug, Wind Chimes, Tatami
 
 </details>
 
@@ -385,7 +385,7 @@ Skill points, The Skill Menu, Statistics, Spend wisely, Combat Roll, Immersive o
 
 <details><summary>Enchantment Industry: 10 quests</summary>
 
-Mechanical Grindstone, Bucket o' Enchanting, Experience Hatch, Experience Lantern, Enchanting Template, Blaze Upgrade Smithing Template, Blaze Enchanter, Blaze Forger, Printer, Cake o' Enchanting
+Mechanical Grindstone, Experience Bucket, Experience Hatch, Experience Lantern, Enchanting Template, Blaze Upgrade Smithing Template, Blaze Enchanter, Blaze Forger, Printer, Experience Cake
 
 </details>
 
@@ -393,7 +393,7 @@ Mechanical Grindstone, Bucket o' Enchanting, Experience Hatch, Experience Lanter
 
 <details><summary>Immersive Engineering: 32 quests</summary>
 
-Engineer's Manual, Engineer's Hammer, Coal Coke, Treated Wood, Blast Furnace, Steel Ingot, Four New Ores, Engineer's Workbench, Iron Mechanical Component, Engineering Blocks, Heavy Engineering Block, Low Voltage, LV Accumulator, Transformer, Metal Press Molds, Metal Press, Crusher, Sawmill, Squeezer, Fermenter, Refinery, Diesel Generator, Graphite Electrode, Arc Furnace, Core Sample Drill, Excavator, Mining Drill, Revolver, Loaded Cartridges, Better Rounds, Railgun, Steel Armor
+Manual, Hammer, Coal Coke, Treated Wood, Blast Furnace, Ingot Steel, Four New Ores, Workbench, Component Iron, Engineering Blocks, Heavy Engineering, Low Voltage, Capacitor Lv, Transformer, Metal Press Molds, Metal Press, Crusher, Sawmill, Squeezer, Fermenter, Refinery, Diesel Generator, Graphite Electrode, Arc Furnace, Sample Drill, Excavator, Mining Drill, Revolver, Loaded Cartridges, Better Rounds, Railgun, Steel Armor
 
 </details>
 
@@ -409,7 +409,7 @@ Armor That Runs on Steam, Link-plate Armor, Armor Hanger, Combustion Reactor, Wa
 
 <details><summary>Create: Gunsmithing: 22 quests</summary>
 
-The Gunsmith's Trade, Gunsmith's Flintlock, Paper Cartridge, Musket Barrel, Press Forms, Blank Rounds, Loaded Rounds, Piercing Rounds, Gunsmith's Revolver, Auto Fire, Gunsmith's Shotgun, Nailgun, Fluid Container, Weapon Steam Engine, Gatling Gun, Drum Magazine, Pneumatic Hammer, Blazegun, Homemade Gunpowder, Frag Grenade, Rocket, Rocket Launcher
+The Gunsmith's Trade, Gunsmith's Flintlock, Paper Cartridge, Musket Barrel, Press Forms, Blank Rounds, Loaded Rounds, Piercing Rounds, Gunsmith's Revolver, Auto Fire, Gunsmith's Shotgun, Nailgun, Fluid Container, Weapon Steam Engine, Gatling Gun, Drum Magazine, Hammer, Blazegun, Homemade Gunpowder, Frag Grenade, Rocket, Rocket Launcher
 
 </details>
 
@@ -417,7 +417,7 @@ The Gunsmith's Trade, Gunsmith's Flintlock, Paper Cartridge, Musket Barrel, Pres
 
 <details><summary>Cast and Forge: 21 quests</summary>
 
-Tools Are Cast Here, Handle, Blank Pattern, Head Patterns, Molten Metal, Ingot Casts, Casting a Head, Handle plus Head, Four New Weapons, Diamond Mace, Advanced Netherite, Smithing Up, Netherite-Gold Ingot, Netherite-Emerald Ingot, Netherite-Diamond Ingot, Netherite-Diamond Armor, Ignitium Tools, Wither's Soul, Spade of Incandescence, Nether Reaper, Crimson Hammer
+Tools Are Cast Here, Handle, Blank Pattern, Head Patterns, Molten Metal, Ingot Casts, Casting a Head, Handle plus Head, Four New Weapons, Diamond Mace, Advanced Netherite, Smithing Up, Netherite Gold Ingot, Netherite Emerald Ingot, Netherite Diamond Ingot, Netherite-Diamond Armor, Ignitium Tools, Wither's Soul, Spade of Incandescence, Nether Reaper, Crimson Hammer
 
 </details>
 
