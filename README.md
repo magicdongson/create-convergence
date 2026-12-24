@@ -3,6 +3,10 @@
 Create-centred modpack: cross-mod progression, custom mods (Brass Terminal, Block XP, Flavor Buffs), FTB Quests book,
 Ashen-styled resource bundle. Full technical notes: **HANDOFF.md**. Player overview: **CONVERGENCE-README.md**.
 
+**See everything in the pack:** [read it on GitHub](https://github.com/magicdongson/create-convergence/tree/showcase#readme), or
+[download the interactive page](https://github.com/magicdongson/create-convergence/releases/download/showcase/create-convergence.html) and open it in a browser.
+Both rebuild themselves after every push to `main`.
+
 ## Set up (friend / new machine)
 1. Clone this repo **into Prism's instances folder** (Prism → Folders → Instances), e.g.
    `git clone <repo-url> "Create Convergence"`

@@ -485,3 +485,14 @@ Findings and open decisions of the audit: `AUDIT.md`.
 1. **Replay in game:** the closed exploits in `AUDIT.md`, and pressing the first Iron Pickaxe Head.
 2. **Ask the user** about the open decisions in `AUDIT.md`: budding amethyst, pickpocketing, Block XP on contraption blocks.
 3. **Not checked:** villager trade prices, and tool slots over LAN.
+
+## 2026-12-23: showcase page
+`tools/showcase.py` builds a page of the whole pack from committed files (quest book, mod map, wishes, mods, git log); the look is in
+`tools/showcase.template.html`. `.github/workflows/showcase.yml` runs it after each push to `main` and puts the page in the `showcase`
+release and a readable version on the `showcase` branch. It never commits to `main`. Do not edit that branch by hand.
+- It reads `MODS` in `qc_web.py`, and `WISHES` and `LABEL` in `qc_goals.py`, without running those files: keep them plain data.
+- "What's new" is the commit list, so a clear commit title is also the patch note.
+- Preview: `python tools/showcase.py`, then open `showcase/index.html` (ignored by git).
+
+Stats without a display name (they showed as `attribute.name...` in Nexus) are named in
+`minecraft/resourcepacks/Convergence Fixes/assets/convergence/lang/en_us.json`. Add new ones there.

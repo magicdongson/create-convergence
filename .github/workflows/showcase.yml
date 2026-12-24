@@ -1,0 +1,54 @@
+# Rebuilds the showcase after every push to main. It never commits to main:
+# the page goes to the "showcase" release, the version you can read on GitHub to the "showcase" branch.
+name: Showcase
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: showcase
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 100
+          filter: blob:none
+          sparse-checkout: |
+            tools
+            convergence-src
+            minecraft/mods
+            minecraft/config/ftbquests
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Get the current showcase branch
+        run: |
+          if git fetch --depth 1 origin showcase; then
+            git worktree add -B showcase showcase FETCH_HEAD
+          else
+            git worktree add --orphan -b showcase showcase
+          fi
+      - name: Build
+        run: python tools/showcase.py
+      - name: Update the page to download
+        run: |
+          cp showcase/index.html create-convergence.html
+          gh release view showcase >/dev/null 2>&1 || gh release create showcase --latest=false --title "Showcase page" \
+            --notes "Everything in the pack on one page. Download create-convergence.html and open it in a browser. Rebuilt after every push to main."
+          gh release upload showcase create-convergence.html --clobber
+      - name: Update the version on GitHub
+        working-directory: showcase
+        run: |
+          rm index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || { git commit -qm "Update the showcase"; git push origin HEAD:showcase; }
