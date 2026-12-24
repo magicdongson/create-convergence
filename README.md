@@ -1,7 +1,7 @@
 <!-- Made by tools/showcase.py after every push. Do not edit. -->
 # Create: Convergence
 
-Everything runs on gears. **187** mods, **953** quests, **3,076** custom recipes, **15** mods made for this pack.
+Everything runs on gears. **187** mods, **953** quests, **3,075** custom recipes, **15** mods made for this pack.
 
 This is the short version. **[Download the full interactive page](../../releases/download/showcase-page/create-convergence.html)** and open it in a browser. Both are rebuilt after every push.
 
@@ -12,6 +12,7 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-24**
 
+- Fern teas and cooling food really work against heat and cold, lettuce grows wild
 - Add Lootr: every player gets their own loot from world chests
 - Fix glowing mobs drawn as a solid colour with a shader pack
 - Website: link the recipe explorer from the main page, refresh its recipes
@@ -23,7 +24,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - Animals, chests and other mods' storage open inside Nexus
 - Showcase page: steadier layout, working wish buttons, and ready to be a website
 - Fern teas instead of fern potions, Iraqi chai, and Essences that add a potion's effect to any food
-- Fix the crash when opening a Walker that carries a chest
 
 ## What do you want to do?
 
