@@ -1,7 +1,7 @@
 <!-- Made by tools/showcase.py after every push. Do not edit. -->
 # Create: Convergence
 
-Everything runs on gears. **186** mods, **953** quests, **3,076** custom recipes, **15** mods made for this pack.
+Everything runs on gears. **187** mods, **953** quests, **3,076** custom recipes, **15** mods made for this pack.
 
 This is the short version. **[Download the full interactive page](../../releases/download/showcase-page/create-convergence.html)** and open it in a browser. Both are rebuilt after every push.
 
@@ -12,6 +12,7 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-24**
 
+- Add Lootr: every player gets their own loot from world chests
 - Fix glowing mobs drawn as a solid colour with a shader pack
 - Website: link the recipe explorer from the main page, refresh its recipes
 - Fix see-through particles, add keybind search, remove The Ravenous
@@ -23,7 +24,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - Showcase page: steadier layout, working wish buttons, and ready to be a website
 - Fern teas instead of fern potions, Iraqi chai, and Essences that add a potion's effect to any food
 - Fix the crash when opening a Walker that carries a chest
-- Give the shader packs readable names: Eclipse Convergence and Eclipse Original
 
 ## What do you want to do?
 
@@ -599,6 +599,7 @@ Waste Not, Chop Chop, Unravelling, Take It Apart, Out in the Rain, Laundry Day, 
 | [Lithostitched](https://modrinth.com/mod/lithostitched) | Library mod with new configurability and compatibility enhancements for worldgen |
 | Living Horizons | Vanilla-style atmosphere for Minecraft without shaders: depth haze, sun glare, swaying grass, water ripples, wildlife and weather details. |
 | [Living Wind](https://modrinth.com/mod/living-wind) | A complete wind system featuring realistic wind behavior, atmospheric effects, interactive blocks, and integration with other mods. |
+| [Lootr](https://modrinth.com/mod/lootr) | A mod that makes it so nobody misses out on Loot! All loot chests are instanced per player and visually unique. |
 | [Luminous loot](https://modrinth.com/mod/luminous-loot) | Adds glowing effects to rare loot drops so you never miss valuable items! |
 | [MezzConfig](https://modrinth.com/mod/mezzconfig) | Simple configuration library for Minecraft Mods |
 | [MidnightLib](https://modrinth.com/mod/midnightlib) | Common library providing a lightweight configuration system |

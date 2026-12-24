@@ -434,6 +434,15 @@
   "slug": "blur-perfected",
   "text": "Adds blur to GUIs, a fork of Blur+ that fixes blur animation calculation bugs and simplifies the logic"
  },
+ "EltpO5cN": {
+  "cats": [
+   "utility"
+  ],
+  "icon": "https://cdn.modrinth.com/data/EltpO5cN/3dc915eb1bbcd65654c17eb3870de4aba055d0c6_96.webp",
+  "name": "Lootr",
+  "slug": "lootr",
+  "text": "A mod that makes it so nobody misses out on Loot! All loot chests are instanced per player and visually unique."
+ },
  "F8BQNPWX": {
   "cats": [
    "adventure",
