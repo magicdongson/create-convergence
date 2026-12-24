@@ -1,0 +1,24 @@
+{
+  "parent": "minecraft:adventure/sleep_in_bed",
+  "display": {
+    "icon": {
+      "id": "comforts:sleeping_bag_red"
+    },
+    "title": "Home Is Elsewhere",
+    "description": "Make a Sleeping Bag",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "bag": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#comforts:sleeping_bags"
+          }
+        ]
+      }
+    }
+  }
+}

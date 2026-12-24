@@ -153,7 +153,7 @@ chapter("under", "&bThe Underground", "subterrous:wolfram_ingot", "world", "Subt
 
 # ================================================================== WILDS
 chapter("wilds", "&2The Wilds", "natures_spirit:coconut", "world", "Nature's Spirit, Tectonic terrain, horses, titles", [
-    Q("n.intro", "check", "Exploring", "Walk until the land changes. The oceans are wider here and the mountains higher, and new biomes wait behind them. Take a canteen, some food and a bed.", "w.world", 0, 0, size=1.5, sh="gear", icon="minecraft:compass", xp=30),
+    Q("n.intro", "check", "Exploring", "Walk until the land changes. The oceans are wider here and the mountains higher, and new biomes wait behind them. Take a canteen, some food and a sleeping bag.", "w.world", 0, 0, size=1.5, sh="gear", icon="minecraft:compass", xp=30),
     Q("n.coconut", "item:natures_spirit:coconut", None, "Look for palms on warm beaches. Eat it, or press the halves for &6oil&r in a Basin or an Industrial Squeezer. Olives work too.", "n.intro", 2, -1.5),
     Q("n.cattail", "item:natures_spirit:cattail", None, "Pick the tall brown reeds at the edge of rivers and ponds.", "n.intro", 2, 0),
     Q("n.fern", "item:natures_spirit:flaxen_fern", None, "Pick one up on your travels. New plants grow in almost every biome, so fill your pockets.", "n.intro", 2, 1.5),

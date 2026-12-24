@@ -36,7 +36,7 @@ for _n in ast.parse(open(f"{HERE}/../build_ashen_bundle.py", encoding="utf-8").r
     if _id in _want:
         exec(compile(ast.Module([_n], []), "build_ashen_bundle.py", "exec"), globals())
 
-EXCLUDE = {"minecraft", "convergence", "ftbquests", "delicate_dyes", "moonlight", "iris", "sodium", "ars_n_spells"}
+EXCLUDE = {"minecraft", "convergence", "ftbquests", "delicate_dyes", "moonlight", "iris", "sodium", "ars_n_spells", "comforts"}
 SKIP = re.compile(r"(leaves|leaf|grass|foliage|vine|moss_carpet|tint|glow|emissive|eyes|overlay|mask|lightmap|frame_data|_mcm|atlas|"
                   r"(^|[_/])water(?!_wheel)|water_(still|flow))", re.I)
 W = np.array([.299, .587, .114])

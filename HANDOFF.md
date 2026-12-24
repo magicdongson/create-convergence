@@ -496,3 +496,16 @@ release and a readable version on the `showcase` branch. It never commits to `ma
 
 Stats without a display name (they showed as `attribute.name...` in Nexus) are named in
 `minecraft/resourcepacks/Convergence Fixes/assets/convergence/lang/en_us.json`. Add new ones there.
+
+## 2026-12-23: sleeping bags (Comforts 9.0.5, from Modrinth)
+- A bag is used on the ground at night: it unrolls, you sleep, and in the morning it is packed up again. The bed's spawn point stays. Hammocks do the
+  opposite, day to dusk, which nothing else in the pack does early on, so they were kept.
+- `gen/modules/73b_sleeping_bags.py`: three wool, two string, one leather. It also writes the advancement `convergence:sleeping_bag`, so the quest
+  `fs.bag` (`qc_main.py`) counts a bag of any colour.
+- `tools/bag_art.py` draws bags and hammocks in the shades of Ashen's beds into `build-data/assets/comforts`. `extend_ashen.py` must leave `comforts`
+  out (its `EXCLUDE`), or its recoloured originals would cover them.
+- Test: `run.py NAME bags` with a small mod list (Comforts, Better Days, LSO, Curios, Backpacked, Framework, EMI, FTB). 18 of 18 passed: night skipped,
+  spawn point kept, bag back in the hand, textures of all colours, recipes in EMI. The small list cannot load the full `convergence` jar (its biomes need
+  their mods), so the run used a copy with only the Comforts files. Not tested: the full pack, and more than one player.
+- Known, not caused by Comforts: Legendary Survival's healing from sleep did not happen after a bag or a bed at 13500-14000. Better Days passes
+  the night in about 95 ticks, and Legendary Survival only counts sleep of 100 or more. Lowering `sleepSpeedMax` in `betterdays-common.toml` should fix it.

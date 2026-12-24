@@ -258,6 +258,32 @@
 			y: -2.0d
 		}
 		{
+			dependencies: ["30A44D102D41633D"]
+			icon: {
+				id: "comforts:sleeping_bag_red"
+			}
+			id: "161FED2DC9441E63"
+			optional: true
+			rewards: [
+				{
+					id: "7A62B90609986FCC"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "convergence:sleeping_bag"
+					criterion: ""
+					id: "09781DD42CABFE2F"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
 			dependencies: ["341217BE515D4098"]
 			id: "3E22A438717FD663"
 			rewards: [

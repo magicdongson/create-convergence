@@ -82,6 +82,9 @@ chapter("first", "&aFirst Steps", "minecraft:oak_sapling", "guide", "Your first 
       "fs.furnace", 8, 2, sub="Boil it first", xp=30, nxt="l.intro"),
     Q("fs.bed", "adv:minecraft:adventure/sleep_in_bed", "Sleep on It", "Three wool of one colour and three planks make a bed. No sheep? Four string from spiders make one wool. If you die, you wake up at the last bed you slept in.\n@recipe:minecraft:white_bed",
       "fs.table", 2, -2, icon="minecraft:red_bed", sub="Sets where you come back", xp=20, nxt="gx.shrine"),
+    Q("fs.bag", "adv:convergence:sleeping_bag", "Home Is Elsewhere", "Three wool of one colour, two string and a leather. Use it on the ground at night and you are asleep at once; in the morning it is back in your hand. "
+      "It never changes where you come back, so your bed at home keeps that job.\n@recipe:comforts:sleeping_bag_red",
+      "fs.bed", 4, -2, icon="comforts:sleeping_bag_red", sub="Skips the night, keeps your bed", xp=20, opt=True, nxt="n.intro"),
     Q("fs.iron", "item:minecraft:iron_ingot*3", "Irony", "Look for stone with light orange specks, in hills or a little below ground. Mine it with a stone pickaxe and melt the raw iron in the Furnace.",
       "fs.furnace", 10, 0, size=1.25, sh="hexagon", sub="Your first real metal", xp=30),
     Q("fs.shield", "item:minecraft:shield", "Better Safe", "One iron ingot and six planks. Hold right-click to block. An arrow in a shield is an arrow that is not in you.\n@recipe:minecraft:shield",

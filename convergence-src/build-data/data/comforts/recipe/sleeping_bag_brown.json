@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "comforts:sleeping_bag_enabled"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "comforts:sleeping_bag",
+  "key": {
+    "#": {
+      "item": "minecraft:brown_wool"
+    },
+    "S": {
+      "tag": "c:strings"
+    },
+    "L": {
+      "tag": "c:leathers"
+    }
+  },
+  "pattern": [
+    "###",
+    "SLS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "comforts:sleeping_bag_brown"
+  }
+}
