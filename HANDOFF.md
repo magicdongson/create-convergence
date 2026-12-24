@@ -543,5 +543,6 @@ Stats without a display name (they showed as `attribute.name...` in Nexus) are n
 - Test: `run.py NAME bags` with a small mod list (Comforts, Better Days, LSO, Curios, Backpacked, Framework, EMI, FTB). 18 of 18 passed: night skipped,
   spawn point kept, bag back in the hand, textures of all colours, recipes in EMI. The small list cannot load the full `convergence` jar (its biomes need
   their mods), so the run used a copy with only the Comforts files. Not tested: the full pack, and more than one player.
-- Known, not caused by Comforts: Legendary Survival's healing from sleep did not happen after a bag or a bed at 13500-14000. Better Days passes
-  the night in about 95 ticks, and Legendary Survival only counts sleep of 100 or more. Lowering `sleepSpeedMax` in `betterdays-common.toml` should fix it.
+- Healing from sleep (Legendary Survival) works since `sleepSpeedMax` in `betterdays-common.toml` went from 110 to 60: it only counts sleep of 100 ticks
+  or more, and the night passed in about 95. Now about 175 from dusk, near 100 when going to bed at midnight. Tested: health 8 to 20 after a bag and a bed.
+- A cut-down `convergence` jar for tests must name `comforts` with `ordering="AFTER"`, or Comforts' own textures win.
