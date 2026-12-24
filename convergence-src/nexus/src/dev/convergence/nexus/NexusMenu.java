@@ -47,7 +47,7 @@ public final class NexusMenu extends AbstractContainerMenu {
     public static final int RESULT = 0, CRAFT = 1, ARMOR = 10, OFFHAND = 14, MAIN = 15, HOTBAR = 42, TRASH = 51, MODULES = 52;
     public static final String G_MAIN = "main", G_HOTBAR = "hotbar", G_CRAFT = "craft", G_ARMOR = "armor", G_OFFHAND = "offhand";
     public static final String G_CURIOS = "curios", G_TOOLS = "tools", G_TABLE = "crafting_table", G_CURIOS_COSMETIC = "curios_cosmetic", G_COSMETIC = "cosmetic_armor";
-    public static final String G_PACK_EQUIP = "backpack_equip", G_PACK = "backpack/";
+    public static final String G_PACK_EQUIP = "backpack_equip", G_PACK = "backpack/", G_MOUNT = "mount", G_STORE = "store";
     public static final EquipmentSlot[] ARMOR_SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
     /** A run of slots: start inclusive, end exclusive. */
@@ -69,6 +69,12 @@ public final class NexusMenu extends AbstractContainerMenu {
     public int revision;
     /** Client: some described slots had no client data yet and were filled with placeholders. */
     public boolean incomplete;
+    /** Entity id of the animal whose slots are shown, or -1, and how many of its slots are for gear; they come first. */
+    public int mount = -1, mountGear;
+    /** Container id of the chest or other storage whose slots are shown, or -1, and how many stand in a row. */
+    public int store = -1, storeCols = 9;
+    /** Where it stands, or null. */
+    public net.minecraft.core.BlockPos storePos;
     /** Client: progress towards locked backpack looks, once the server has answered. */
     public CompoundTag looks = new CompoundTag();
 
@@ -141,6 +147,9 @@ public final class NexusMenu extends AbstractContainerMenu {
         groups.put(G_MAIN, new Group(G_MAIN, MAIN, MAIN + 27));
         groups.put(G_HOTBAR, new Group(G_HOTBAR, HOTBAR, HOTBAR + 9));
         cursor = MODULES;
+        mount = -1;
+        mountGear = 0;
+        store = -1;
         incomplete = false;
     }
 
@@ -166,6 +175,7 @@ public final class NexusMenu extends AbstractContainerMenu {
     }
 
     private void rebuildServer(ServerPlayer p, CompoundTag desc) {
+        resetQuickCraft(); // a drag in progress remembers the old slots
         beginRebuild();
         ListTag list = new ListTag();
         for (SlotModule m : Modules.active()) {
@@ -247,7 +257,10 @@ public final class NexusMenu extends AbstractContainerMenu {
 
     @Override
     public void broadcastChanges() {
-        if (player instanceof ServerPlayer p) refresh(p);
+        if (player instanceof ServerPlayer p) {
+            refresh(p);
+            dev.convergence.nexus.module.StorageModule.changed(p);
+        }
         super.broadcastChanges();
     }
 
@@ -266,7 +279,7 @@ public final class NexusMenu extends AbstractContainerMenu {
     }
 
     @Override
-    public boolean stillValid(Player p) { return p.isAlive(); }
+    public boolean stillValid(Player p) { return p.isAlive() && (!(p instanceof ServerPlayer sp) || dev.convergence.nexus.module.StorageModule.stillValid(sp)); }
 
     @Override
     public void removed(Player p) {
@@ -276,6 +289,13 @@ public final class NexusMenu extends AbstractContainerMenu {
         if (p instanceof ServerPlayer sp) {
             clearContainer(p, craft);
             flush(sp);
+            for (SlotModule m : Modules.ever()) {
+                try {
+                    m.closed(sp);
+                } catch (Throwable t) {
+                    Modules.drop(m, t);
+                }
+            }
         }
     }
 
@@ -341,6 +361,16 @@ public final class NexusMenu extends AbstractContainerMenu {
         return g != null && g.size() > 0 && moveItemStackTo(stack, g.start(), g.end(), false);
     }
 
+    /** Saddle, armor and the like first, then the animal's bags. */
+    private boolean moveToMount(ItemStack stack) {
+        Group g = groups.get(G_MOUNT);
+        if (g == null) return false;
+        int bag = g.start() + mountGear;
+        for (int i = g.start(); i < bag; i++)
+            if (!slots.get(i).hasItem() && slots.get(i).mayPlace(stack) && moveItemStackTo(stack, i, i + 1, false)) return true;
+        return bag < g.end() && moveItemStackTo(stack, bag, g.end(), false);
+    }
+
     private boolean toInventory(ItemStack stack, boolean reverse) { return moveItemStackTo(stack, MAIN, HOTBAR + 9, reverse); }
 
     @Override
@@ -351,7 +381,17 @@ public final class NexusMenu extends AbstractContainerMenu {
         ItemStack stack = slot.getItem();
         ItemStack before = stack.copy();
         boolean fromInventory = index >= MAIN && index < HOTBAR + 9;
-        if (fromInventory && !view.startsWith(G_PACK) && stack.is(TABLES) && slotsOf(G_TABLE).stream().noneMatch(Slot::hasItem) && moveTo(stack, G_TABLE)) {
+        Group animal = groups.get(G_MOUNT);
+        if (animal != null && index >= animal.start() && index < animal.start() + mountGear) {
+            // taken like a click takes it: a chest that comes off a horse has to know that it did, or what it holds stays hidden
+            if (slots.subList(MAIN, HOTBAR + 9).stream().noneMatch(s -> !s.hasItem() && s.mayPlace(before))) return ItemStack.EMPTY;
+            ItemStack taken = slot.remove(stack.getCount());
+            slot.onTake(p, taken);
+            toInventory(taken, false);
+            if (!taken.isEmpty()) p.drop(taken, false);
+            return ItemStack.EMPTY;
+        }
+        if (fromInventory && !view.startsWith(G_PACK) && !view.equals(G_STORE) && stack.is(TABLES) && slotsOf(G_TABLE).stream().noneMatch(Slot::hasItem) && moveTo(stack, G_TABLE)) {
             if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY, before); else slot.setChanged();
             return ItemStack.EMPTY; // one is enough: a stack's other tables stay where they are
         }
@@ -373,6 +413,11 @@ public final class NexusMenu extends AbstractContainerMenu {
     private boolean moveFromInventory(Player p, int index, ItemStack stack) {
         // an open page acts like an open chest: it comes first
         if (view.startsWith(G_PACK) && moveTo(stack, view)) return true;
+        if (view.equals(G_STORE) && moveTo(stack, G_STORE)) return true;
+        if (view.equals(G_MOUNT)) {
+            if (!(p instanceof ServerPlayer)) return false; // only the server knows what the animal wears
+            if (moveToMount(stack)) return true;
+        }
         if (view.equals(G_CRAFT) && moveTo(stack, G_CRAFT)) return true;
         EquipmentSlot es = p.getEquipmentSlotForItem(stack);
         if (es.getType() == EquipmentSlot.Type.HUMANOID_ARMOR) {
@@ -389,14 +434,14 @@ public final class NexusMenu extends AbstractContainerMenu {
     /** Client side of the page change, so quick moves are predicted like the server does them. */
     public void setView(String group) { view = groups.containsKey(group) ? group : ""; }
 
-    /** Client: the slot is part of the backpack page that is open. */
+    /** Client: the slot is part of the backpack or storage page that is open. */
     public boolean inOpenPack(int slot) {
-        Group g = view.startsWith(G_PACK) ? groups.get(view) : null;
+        Group g = view.startsWith(G_PACK) || view.equals(G_STORE) ? groups.get(view) : null;
         return g != null && g.has(slot);
     }
 
     public void action(ServerPlayer p, String kind, String group, int arg) {
-        if (refresh(p) && !kind.equals("view")) return;
+        if (!stillValid(p) || refresh(p) && !kind.equals("view")) return;
         flush(p);
         switch (kind) {
             case "view" -> setView(group);
@@ -409,11 +454,11 @@ public final class NexusMenu extends AbstractContainerMenu {
     }
 
     public void moduleAction(ServerPlayer p, String kind, String group, CompoundTag data) {
-        if (refresh(p) || !groups.containsKey(group)) return;
+        if (!stillValid(p) || refresh(p) && !kind.endsWith("_original") || !groups.containsKey(group)) return;
         flush(p);
         if (kind.equals("recipe")) RecipeFill.fill(p, this, ResourceLocation.tryParse(data.getString("id")), data.getBoolean("most"));
         else for (SlotModule m : Modules.active()) if (m.action(p, kind, group, data)) break;
-        broadcastChanges();
+        if (p.containerMenu == this) broadcastChanges();
     }
 
     public List<Slot> slotsOf(String group) {

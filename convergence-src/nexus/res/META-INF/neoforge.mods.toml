@@ -9,6 +9,9 @@ displayName="Nexus Inventory"
 authors="Convergence"
 description='''One inventory screen for equipment, accessories, backpacks, crafting, magic, skills, survival, quests and travel. Every integration is optional.'''
 
+[[mixins]]
+config="nexus.mixins.json"
+
 [[dependencies.nexus]]
 modId="neoforge"
 type="required"

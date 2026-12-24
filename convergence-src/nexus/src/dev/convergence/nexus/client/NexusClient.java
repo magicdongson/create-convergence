@@ -45,6 +45,11 @@ public final class NexusClient {
     private static Trip trip = Trip.NONE;
     private static int tripTicks;
     private static boolean wantVanilla;
+    /** Ticks in which an animal's own screen may still open, after the player asked for it. */
+    private static int wantMount;
+    /** The storage's own screen, kept while its slots are shown here. */
+    private static AbstractContainerScreen<?> held;
+    private static boolean wantHeld;
     static ModContainer container;
     /** True while the player asked for another mod's own screen; otherwise it is replaced by the page here. */
     public static boolean wantOriginal;
@@ -103,6 +108,48 @@ public final class NexusClient {
         wantVanilla = false;
     }
 
+    /** The animal's own screen instead of its page here. */
+    public static void openMountScreen(int menuId) {
+        wantMount = 60;
+        PacketDistributor.sendToServer(new Net.Data(menuId, "mount_original", dev.convergence.nexus.NexusMenu.G_MOUNT, new net.minecraft.nbt.CompoundTag()));
+    }
+
+    /** What the storage calls itself. */
+    public static Component storageTitle() { return held == null ? Component.translatable("nexus.tab.store") : held.getTitle(); }
+
+    /** The storage's own screen. Its menu never closed on either side, so both only go back to it. */
+    public static void openStorageScreen(int menuId) {
+        Minecraft mc = Minecraft.getInstance();
+        if (held == null || mc.player == null) return;
+        PacketDistributor.sendToServer(new Net.Data(menuId, "store_original", dev.convergence.nexus.NexusMenu.G_STORE, new net.minecraft.nbt.CompoundTag()));
+        mc.player.containerMenu = held.getMenu();
+        showHeld(held.getMenu().containerId);
+    }
+
+    private static int recorded;
+
+    /** Sorted's item search learns from the chest's own menu what is in it, so that menu gets what is shown here. */
+    static void record(dev.convergence.nexus.NexusMenu menu) {
+        if (held == null || menu.storePos == null || held.getMenu().containerId != menu.store || !net.neoforged.fml.ModList.get().isLoaded("sorted")) return;
+        var shown = menu.slotsOf(dev.convergence.nexus.NexusMenu.G_STORE);
+        int hash = 31 * menu.store + net.minecraft.world.item.ItemStack.hashStackList(shown.stream().map(Slot::getItem).toList());
+        if (hash == recorded) return;
+        recorded = hash;
+        int n = 0;
+        for (Slot s : held.getMenu().slots) if (!(s.container instanceof Inventory) && n < shown.size()) s.set(shown.get(n++).getItem().copy());
+        dev.convergence.nexus.compat.SortedCompat.record(held.getMenu(), menu.storePos);
+    }
+
+    /** The screen that was held back, now after all. */
+    public static void showHeld(int menuId) {
+        Minecraft mc = Minecraft.getInstance();
+        if (held == null || mc.player == null || held.getMenu().containerId != menuId || mc.player.containerMenu != held.getMenu()) return;
+        wantHeld = true;
+        mc.setScreen(held);
+        wantHeld = false;
+        held = null;
+    }
+
     /** The page that does the same as this screen, or null. Named by class, so nothing of a missing mod is loaded. */
     private static String replacement(Screen s) {
         String page = switch (s.getClass().getName()) {
@@ -133,6 +180,18 @@ public final class NexusClient {
             open(page);
             return;
         }
+        boolean storage = e.getNewScreen() instanceof AbstractContainerScreen<?> c && !wantHeld && dev.convergence.nexus.module.StorageModule.takes(c.getMenu());
+        if (e.getNewScreen() instanceof AbstractContainerScreen<?> s && (storage || !wantHeld && dev.convergence.nexus.module.MountModule.takes(s.getMenu()))) {
+            if (!storage && wantMount > 0) { wantMount = 0; return; }
+            var con = mc.getConnection();
+            if (mc.player == null || mc.player.isSpectator() || s.getMenu() != mc.player.containerMenu || con == null || !con.hasChannel(Net.Mount.TYPE)
+                    || !dev.convergence.nexus.ServerConfig.moduleOn(storage ? "storage" : "mounts") || !ClientConfig.get(storage ? ClientConfig.STORAGE : ClientConfig.MOUNTS)) return;
+            held = s;
+            mc.options.keyUse.setDown(false); // opening a screen does the same; else a held button opens it again and again
+            e.setCanceled(true);
+            PacketDistributor.sendToServer(new Net.Mount());
+            return;
+        }
         if (e.getNewScreen() == null || e.getNewScreen().getClass() != InventoryScreen.class || wantVanilla) return;
         if (mc.gameMode == null || mc.gameMode.hasInfiniteItems() || !ClientConfig.get(ClientConfig.REPLACE) || !serverHasNexus()) return;
         e.setCanceled(true);
@@ -152,6 +211,7 @@ public final class NexusClient {
     public static void tick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) { trip = Trip.NONE; return; }
+        if (wantMount > 0) wantMount--;
         while (OPEN.consumeClick()) if (mc.screen == null) open(null);
         while (OVERLAYS.consumeClick()) {
             dev.convergence.nexus.client.tools.ToolHud.toggleAll();
@@ -187,5 +247,6 @@ public final class NexusClient {
     public static void logout(ClientPlayerNetworkEvent.LoggingOut e) {
         Locks.clientMask = 0;
         trip = Trip.NONE;
+        held = null;
     }
 }

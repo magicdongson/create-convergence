@@ -57,3 +57,31 @@ works inside the Nexus screen. "Panel" means Nexus shows the mod's own synced da
 ## Backpack looks
 - "Customize" opens inside Nexus. The choice is sent with Backpacked's own `MessageBackpackCosmetics`, whose handler checks that the look is unlocked.
 - Progress towards locked looks is only known on the server: action `pack_looks`, answer `Net.Looks`.
+
+## Animal inventories
+- `module/MountModule.java`: the animal's own menu is made as always. The client cancels its screen and asks for `Net.Mount`; the server keeps that menu
+  (it is not closed) and Nexus shows its slots, wrapped. So what fits, what is locked and whether the animal is near are still decided by its mod.
+- Covered: vanilla horses, donkeys, mules, llamas and camels (with Icy's Better Horses' extra places), Walker, Soarer and Surfer (Wan's Ancient Beasts), Elephant
+  (Naturalist), Therimoss, Lushsaur, Obsidiceratops and Chorusoatl (Archie's dinosaurs, only while ridden), Netherite Ministrosity (Cataclysm). New ones: add the menu class to `MENUS`.
+- Left alone, because their screens do more than hold items: horse carts, the Coralosaur (its places are chests of their own), Occultism's spirits.
+  Chest minecarts and chest boats count as storage, see below.
+- `compat/HorseCompat.java`: Icy's bond line and a button for the horse cart, which opens the mod's own cart screen.
+- The server tells the client for each slot how much fits and one item that does, which is drawn faded. The client does not guess shift-clicks into the animal.
+- Shift-clicking gear off uses `remove` and `onTake` with the whole stack: a horse's chest empties itself on the ground only if it sees which item left.
+- The page is always the first tab, and the inventory key does not remember it. "Show its own screen" at the side opens the original. Client setting
+  `openMountsHere`, server module `mounts`.
+
+## Chests and other storage
+- `module/StorageModule.java`: works like the animals. The chest's own menu is made and stays open on the server, so its lid, its watchers and its rules
+  behave as always; Nexus shows its slots. New ones: add the menu class to `MENUS`. Only exact classes count, since a subclass may do more than hold items.
+- Covered: everything that opens a vanilla chest, shulker box, hopper or dispenser menu (barrels, ender chests, chest carts and boats, Farmer's Delight, Ars,
+  BetterNether, Thaumaturge's Hungry Chest and so on), Framed Blocks, Immersive Engineering crates, Occultism satchels.
+- Left alone: anything with progress, fuel, search or buttons (furnaces, refrigerators, storage networks, toolboxes, package ports), the Backpacked shelf and
+  Thaumaturge's Focus Pouch. Never call `createMenu` on Protection Pixel's armor hanger: its menu holds a throwaway inventory and eats what is put in.
+- Chests count who has them open by looking at each player's open menu. `OpenersCounterMixin` hands them the chest's own menu for that moment; without it
+  the lid shuts and later never opens again.
+- Satchels write into their item only in `broadcastChanges`, so the held menu gets that every tick and once before it closes.
+- Sorted's item search never sees the chest's screen. `SortedCompat.record` hands it the contents by reflection and logs at debug level if Sorted changes.
+  Never leave Sorted's open position set while Nexus is open: it would store `nexus:nexus` as the menu of that block in its config.
+- If the server refuses (module off, something on the cursor) it answers `Net.Refused` and the client shows the screen it had held back.
+- Client setting `openStorageHere`, server module `storage`. Test: `run.py storages storages`.

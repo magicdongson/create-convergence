@@ -222,7 +222,7 @@ Backup: `build_ashen_bundle.py.bak3`. New "ASHENIFY" stage (before the JSON repa
 ## 2026-12-22: few animals + snow-slab SSS (Claude)
 - **Animals, cause:** vanilla biomes/Nature's Spirit biomes are fine (farm animals at prob 0.1). No mod removes creature spawns except Naturalist's deliberate savanna/swamp farm-animal and forest-pig removals. Naturalist adds ~40 CREATURE entries (weight ~10) to the same pool (plus Ars Nouveau starbuncle/whirlisprig/drygmy at weight 5 in every overworld biome), and those animals also fill the shared creature cap. In a test world (512 entity chunks) there were 74 cow/sheep/pig/chicken vs ~300 Naturalist critters. Undead Revamped mobs are MONSTER (not diluting). No config toggles/caps found.
 - **Fix:** `gen/modules/96_spawns.py`: `neoforge:add_spawns` for sheep/cow/chicken/pig (extra weights 24/16/20/20; same exclusions as Naturalist: savanna/swamp, pigs in forests) in biome tags `convergence:farm_homes/*` (scanned from all mods), and doubles `creature_spawn_probability` to 0.2 by shipping copies of those biomes (vanilla, Nature's Spirit, Ars/Thaumaturge ones) with only that field changed. Tune `PROB`/`WEIGHTS`. Regenerate/validate/package as above. **Only NEW chunks** get more animals (use a new world or unexplored terrain); the creature cap is not configurable.
-- **SSS:** `tools/patch_shader_ids.py` writes `shaderpacks/Eclipse-Shader-Unstable(2)-convergence.zip` (original untouched) with ids prefixed onto block.79 (packed/blue ice slabs), block.82 (terrain_slabs snow_slab/snow_on_top/moss_slab), block.336 (ice_slab) and block.56 (28 modded `*_leaves` found in mod jars). `config/iris.properties` now points at it (backup `iris.properties.bak-claude`). Rerun the script after adding mods with leaves.
+- **SSS:** `tools/patch_shader_ids.py` writes `shaderpacks/Eclipse Convergence.zip` (original untouched) with ids prefixed onto block.79 (packed/blue ice slabs), block.82 (terrain_slabs snow_slab/snow_on_top/moss_slab), block.336 (ice_slab) and block.56 (28 modded `*_leaves` found in mod jars). `config/iris.properties` now points at it (backup `iris.properties.bak-claude`). Rerun the script after adding mods with leaves.
 
 ## Mob / ore / cloud repairs (agent, 2026-12-22)
 Backup: `build_ashen_bundle.py.bak4`. Rebuild: `python3 build_ashen_bundle.py out.zip` (source packs from `../1.21.1/minecraft/resourcepacks`), then `python3 -I convergence-src/extend_ashen.py` with the game closed. New checker: `python3 -I convergence-src/tools/modelcheck.py <zip>` (RATIO / UVFIT per .jem, VARIANT sizes of `optifine/random/entity` files). Fix lines are in the zip's `bundle-contents.txt` ("variant fix", "cloud fix", "ashenify").
@@ -546,3 +546,31 @@ Stats without a display name (they showed as `attribute.name...` in Nexus) are n
 - Healing from sleep (Legendary Survival) works since `sleepSpeedMax` in `betterdays-common.toml` went from 110 to 60: it only counts sleep of 100 ticks
   or more, and the night passed in about 95. Now about 175 from dusk, near 100 when going to bed at midnight. Tested: health 8 to 20 after a bag and a bed.
 - A cut-down `convergence` jar for tests must name `comforts` with `ordering="AFTER"`, or Comforts' own textures win.
+
+## 2026-12-23: fern teas, Iraqi chai, Essences
+- **Legendary Survival's fern leaves no longer brew into potions** (`worldrules` `FernBrewingMixin`). They make teas in `wildorchard` instead, in the
+  stockpot or a heated Create mixer, three at a time: Sun and Ice Fern Tea (heat or cold resistance II, 3 min), Golden ones (immunity, 4 min), Twin Fern
+  Tea (temperature immunity, 3 min). Iraqi Chai (dried tea leaves and sugar) gives Comfort 2 min and Haste 1 min; the pack has no cardamom, so it is not in the recipe.
+- **Essences** (`tools/infusions.py`, `ESSENCES`): an upgraded potion, dragon's breath and netherite scrap make two. Crafted with any food they add the
+  potion's effect: Mighty, Swift, Renewing, Fireproof, Nocturnal. Each needs the strong or the long potion; a plain one does nothing.
+  If food and Essence give the same effect, the stronger one runs first and the longer one after it (`FlavorBuffs.given`).
+- Quests: `l.tea`, `l.goldtea` (`qc_world.py`), `cb.chai`, `cb.essence` and one per Essence (`qc_brew.py`).
+- `registered_items.txt` has no `wildorchard` items on purpose: once one is listed, `validate.py` wants all of them.
+- Test: `run.py teas teas` with Legendary Survival, Kaleidoscope, Create, Farmer's Delight and EMI. 37 of 37 passed.
+
+## 2026-12-23: showcase page as a website
+- The info box at the top keeps the height of the longest text, so the page no longer jumps, and the wish buttons open their own quest.
+- `showcase.yml` also publishes to GitHub Pages, but only while the repo is public and the owner has chosen Settings > Pages > Source: GitHub Actions.
+  Until then it skips that step.
+
+## 2026-12-24: animal inventories in Nexus, Walker fix
+- Horses, llamas, elephants, dinosaurs and others open as the first tab of Nexus: model, health, speed, jump, gear, bags. Also with the inventory key while riding.
+  List, reasons and what was left out: end of `nexus/INTEGRATIONS.md`. Test: `run.py mounts mounts`.
+- **Wan's Ancient Beasts bug:** a Walker with a chest threw the player out of the world when opened: 49 places in its menu, room for 21. `worldrules`
+  `WalkerChestMixin` gives it the room. Remove it when the mod fixes this.
+- `nexustest` no longer takes the mouse or counts as the active window, so tests can run while someone uses the computer.
+
+## 2026-12-24: chests and modded storage in Nexus, shader names
+- Chests, barrels, shulker boxes, hoppers, crates, satchels and the like open as the first tab of Nexus. "Show its own screen" at the side opens the original.
+  How it works, what was left out and the traps: end of `nexus/INTEGRATIONS.md`. Test: `run.py storages storages`.
+- The shader zips are now `Eclipse Convergence.zip` (edited, in use) and `Eclipse Original.zip`; `tools/patch_shader_ids.py` makes the first from the second.

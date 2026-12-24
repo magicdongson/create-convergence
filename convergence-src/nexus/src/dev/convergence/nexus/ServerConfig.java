@@ -24,7 +24,7 @@ public final class ServerConfig {
                 .define("debugScreenNeedsTools", true);
         TOOLS_MINIMAP = b.comment("Diorama's minimap needs a map, and its lines need their tools (compass, clock). Creative and spectator mode are exempt.")
                 .define("minimapNeedsTools", true);
-        DISABLED_MODULES = b.comment("Integrations to turn off for everyone: curios, cosmetic_armor, backpacked, body_healing.")
+        DISABLED_MODULES = b.comment("Integrations to turn off for everyone: curios, cosmetic_armor, backpacked, body_healing, mounts, storage.")
                 .defineListAllowEmpty("disabledSlotIntegrations", List.of(), () -> "", o -> o instanceof String);
         SPEC = b.build();
     }

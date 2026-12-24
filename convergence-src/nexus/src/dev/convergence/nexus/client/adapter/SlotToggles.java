@@ -38,6 +38,7 @@ public final class SlotToggles {
             case NexusMenu.G_ARMOR -> Component.translatable("nexus.armor");
             case NexusMenu.G_COSMETIC -> Component.translatable("nexus.cosmetic");
             case NexusMenu.G_OFFHAND -> Component.translatable("nexus.offhand");
+            case NexusMenu.G_MOUNT -> s instanceof dev.convergence.nexus.module.MountModule.Shown m && !m.hint.isEmpty() ? m.hint.getHoverName() : null;
             case NexusMenu.G_PACK_EQUIP -> Component.translatable("nexus.pack.slot");
             default -> null;
         };

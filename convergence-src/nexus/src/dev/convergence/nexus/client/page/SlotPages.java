@@ -143,6 +143,87 @@ public final class SlotPages {
         }
     }
 
+    /** The animal whose inventory was opened: what it wears, how it does, and its bags. */
+    public static final class Mount extends Page {
+        private static final int BOX = 58, PER_ROW = 5;
+        private final NexusMenu menu;
+
+        public Mount(NexusMenu menu) { super(NexusMenu.G_MOUNT); this.menu = menu; }
+
+        public net.minecraft.world.entity.Entity animal() { var l = Minecraft.getInstance().level; return l == null ? null : l.getEntity(menu.mount); }
+        private int bags() { return menu.slotsOf(NexusMenu.G_MOUNT).size() - menu.mountGear; }
+        private int gearH() { return (menu.mountGear + PER_ROW - 1) / PER_ROW * 18; }
+        /** Height of everything above the bags. Without bags the picture gets the whole page. */
+        private int head() {
+            int info = dev.convergence.nexus.compat.HorseCompat.bond(animal()) >= 0 ? 44 : 34;
+            return bags() == 0 ? Math.max(h, info + gearH()) : Math.max(54, info + gearH());
+        }
+
+        @Override public String view() { return id; }
+        @Override public Component title() { var e = animal(); return e == null ? t("nexus.tab.mount") : e.getDisplayName(); }
+        @Override protected int contentHeight(NexusScreen s) { return head() + (bags() + 8) / 9 * 18; }
+
+        @Override
+        public void place(NexusScreen s) {
+            NexusMenu.Group g = menu.group(id);
+            if (g == null) return;
+            for (int i = 0; i < g.size(); i++) {
+                int n = i - menu.mountGear;
+                int sx = n < 0 ? x + BOX + 6 + i % PER_ROW * 18 : x + n % 9 * 18;
+                int sy = y - scroll + (n < 0 ? 10 + i / PER_ROW * 18 : head() + n / 9 * 18);
+                if (sy >= y && sy + 18 <= y + h) s.pos(g.start() + i, sx, sy);
+            }
+        }
+
+        @Override
+        public void draw(NexusScreen s, GuiGraphics g, int mx, int my, PageBuilder.Tip tip) {
+            int top = y - scroll, tx = x + BOX + 6, tw = w - BOX - 6;
+            var e = animal();
+            g.enableScissor(x, y, x + w, y + h);
+            Ui.label(g, title(), x, top, w, Ui.text());
+            if (e instanceof net.minecraft.world.entity.LivingEntity a) {
+                int boxH = head() - 14;
+                g.fill(x, top + 10, x + BOX, top + 10 + boxH, 0x50000000);
+                int size = (int) Math.max(4, Math.min(BOX * 0.5f / a.getBbWidth(), boxH * 0.72f / a.getBbHeight()));
+                net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventoryFollowsMouse(g, x, top + 10, x + BOX, top + 10 + boxH, size, 0.0625f, mx, my, a);
+                int ty = top + 13 + gearH();
+                stat(g, tx, ty, tw, "nexus.mount.health", number(a.getHealth()) + " / " + number(a.getMaxHealth()));
+                String speed = a.getAttributes().hasAttribute(Attributes.MOVEMENT_SPEED) ? number(a.getAttributeValue(Attributes.MOVEMENT_SPEED) * 43.17) : "";
+                if (a instanceof net.minecraft.world.entity.animal.horse.AbstractHorse) {
+                    double j = a.getAttributeValue(Attributes.JUMP_STRENGTH);
+                    String jump = number(Math.max(0, -0.1817584952 * j * j * j + 3.689713992 * j * j + 2.128599134 * j - 0.343930367));
+                    stat(g, tx, ty + 10, tw / 2 - 3, "nexus.mount.speed", speed);
+                    stat(g, tx + tw / 2 + 3, ty + 10, tw / 2 - 3, "nexus.mount.jump", jump);
+                    if (Ui.in(mx, my, tx + tw / 2 + 3, ty + 9, tw / 2 - 3, 10)) tip.lines = List.of(t("nexus.mount.jump.tip", jump));
+                    int bond = dev.convergence.nexus.compat.HorseCompat.bond(a);
+                    if (bond >= 0) stat(g, tx, ty + 20, tw / 2 - 3, "nexus.mount.bond", Integer.toString(bond));
+                } else if (!speed.isEmpty()) stat(g, tx, ty + 10, tw / 2 - 3, "nexus.mount.speed", speed);
+                if (!speed.isEmpty() && Ui.in(mx, my, tx, ty + 9, tw / 2 - 3, 10)) tip.lines = List.of(t("nexus.mount.speed.tip", speed));
+            }
+            g.disableScissor();
+            NexusMenu.Group gr = menu.group(id);
+            if (gr == null) return;
+            for (int i = gr.start(); i < gr.start() + menu.mountGear; i++) {
+                Slot slot = menu.slots.get(i);
+                if (slot.x < -1000 || slot.hasItem() || !(slot instanceof dev.convergence.nexus.module.MountModule.Shown m) || m.hint.isEmpty()) continue;
+                int sx = s.getGuiLeft() + slot.x, sy = s.getGuiTop() + slot.y;
+                g.renderItem(m.hint, sx, sy);
+                g.pose().pushPose();
+                g.pose().translate(0, 0, 200);
+                g.fill(sx, sy, sx + 16, sy + 16, Ui.dark() ? 0xB0202022 : 0xB08B8B8B);
+                g.pose().popPose();
+            }
+        }
+
+        private static String number(double v) { return v >= 100 || v == Math.rint(v) ? Long.toString(Math.round(v)) : String.format(java.util.Locale.ROOT, "%.1f", v); }
+
+        private static void stat(GuiGraphics g, int x, int y, int w, String key, String n) {
+            int nw = Minecraft.getInstance().font.width(n);
+            Ui.label(g, t(key), x, y, w - nw - 3, Ui.dim());
+            g.drawString(Minecraft.getInstance().font, n, x + w - nw, y, Ui.text(), Ui.glass());
+        }
+    }
+
     /** One equipped backpack. */
     public static final class Pack extends Page {
         public final int index;
@@ -178,4 +259,20 @@ public final class SlotPages {
         }
     }
 
+    /** The chest, barrel, crate or other storage that was opened. */
+    public static final class Store extends Page {
+        public static final int HEAD = 11;
+        private final NexusMenu menu;
+
+        public Store(NexusMenu menu) { super(NexusMenu.G_STORE); this.menu = menu; }
+
+        public static int rows(NexusMenu menu) { return (menu.slotsOf(NexusMenu.G_STORE).size() + menu.storeCols - 1) / menu.storeCols; }
+
+        @Override public String view() { return id; }
+        @Override public String icon() { return "storage"; }
+        @Override public Component title() { return dev.convergence.nexus.client.NexusClient.storageTitle(); }
+        @Override protected int contentHeight(NexusScreen s) { return HEAD + rows(menu) * 18; }
+        @Override public void place(NexusScreen s) { s.grid(id, menu.storeCols, x + (w - menu.storeCols * 18) / 2, y + HEAD - scroll, y + HEAD, y + h); }
+        @Override public void draw(NexusScreen s, GuiGraphics g, int mx, int my, PageBuilder.Tip tip) { Ui.label(g, title(), x, y, w, Ui.text()); }
+    }
 }

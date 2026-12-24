@@ -51,7 +51,15 @@ public final class NexusTest {
     static boolean started;
     static int passed, failed;
 
-    public NexusTest() { if (!WHAT.isEmpty()) NeoForge.EVENT_BUS.addListener(NexusTest::opened); }
+    public NexusTest() {
+        if (WHAT.isEmpty()) return;
+        NeoForge.EVENT_BUS.addListener(NexusTest::opened);
+        // someone may be working at this computer: a window that counts as inactive never takes the mouse
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Pre e) -> {
+            mc.setWindowActive(false);
+            if (mc.mouseHandler.isMouseGrabbed()) mc.mouseHandler.releaseMouse();
+        });
+    }
 
     @SubscribeEvent
     public static void opened(ScreenEvent.Init.Post e) {
@@ -75,6 +83,10 @@ public final class NexusTest {
                     case "script" -> Script.main();
                     case "tree" -> Trees.main();
                     case "store" -> Store.main();
+                    case "teas" -> Teas.main();
+                    case "mounts" -> Mounts.main();
+                    case "storages" -> Storages.storages(false);
+                    case "storages2" -> Storages.storages(true);
                     default -> main();
                 }
             } catch (Throwable x) {

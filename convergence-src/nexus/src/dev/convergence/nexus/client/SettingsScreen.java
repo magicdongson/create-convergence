@@ -92,6 +92,8 @@ public final class SettingsScreen extends Screen {
                 if (net.neoforged.fml.ModList.get().isLoaded("backpacked")) bool(l, "backpacks_here", ClientConfig.BACKPACKED);
                 var mods = net.neoforged.fml.ModList.get();
                 if (mods.isLoaded("tyzs_skills") || mods.isLoaded("legendarysurvivaloverhaul")) bool(l, "others_here", ClientConfig.OTHERS);
+                bool(l, "mounts_here", ClientConfig.MOUNTS);
+                bool(l, "storage_here", ClientConfig.STORAGE);
                 bool(l, "return", ClientConfig.RETURN);
                 bool(l, "protect", ClientConfig.PROTECT_LOCKED);
                 if (mods.isLoaded("diorama")) bool(l, "tool_lines", ClientConfig.TOOL_LINES);

@@ -51,6 +51,31 @@ public final class SortedCompat {
         }
     }
 
+    /** Its queued clicks were meant for the slots as they were. */
+    public static void slotsMoved() { com.sorted.sort.SortQueue.cancel(); }
+
+    private static java.lang.reflect.Method record;
+
+    /** Has Sorted note down what a chest holds, as it does while the chest's own screen is open. */
+    public static void record(AbstractContainerMenu chest, net.minecraft.core.BlockPos pos) {
+        if (!(chest instanceof net.minecraft.world.inventory.ChestMenu) && !(chest instanceof net.minecraft.world.inventory.ShulkerBoxMenu)) return;
+        var mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null || ContainerCacheManager.getActive() == null) return;
+        var now = mc.player.containerMenu;
+        try {
+            if (record == null) {
+                record = SortedClient.class.getDeclaredMethod("recordOpenContainer", Minecraft.class, net.minecraft.core.BlockPos.class, String.class);
+                record.setAccessible(true);
+            }
+            mc.player.containerMenu = chest; // it reads the open menu
+            record.invoke(null, mc, pos, CacheWorlds.key(mc.level));
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            Nexus.LOG.debug("Nexus: Sorted did not note the chest at {}: {}", pos, e.toString());
+        } finally {
+            mc.player.containerMenu = now;
+        }
+    }
+
     /** Name of the button's own sprite, such as sort_container. */
     private static String kind(AbstractWidget w) {
         try {

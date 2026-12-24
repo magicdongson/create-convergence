@@ -13,8 +13,10 @@ public final class Modules {
             {"cosmetic_armor", "cosmeticarmorreworked", "dev.convergence.nexus.module.CosmeticArmorModule"},
             {"backpacked", "backpacked", "dev.convergence.nexus.module.BackpackedModule"},
             {"body_healing", "legendarysurvivaloverhaul", "dev.convergence.nexus.module.SurvivalModule"},
+            {"mounts", "minecraft", "dev.convergence.nexus.module.MountModule"},
+            {"storage", "minecraft", "dev.convergence.nexus.module.StorageModule"},
     };
-    private static List<SlotModule> all;
+    private static List<SlotModule> all, ever = List.of();
 
     private Modules() {}
 
@@ -29,7 +31,7 @@ public final class Modules {
                     Nexus.LOG.warn("Nexus: {} integration is not compatible with the installed version: {}", k[0], t.toString());
                 }
             }
-            all = List.copyOf(l);
+            all = ever = List.copyOf(l);
         }
         return all;
     }
@@ -37,6 +39,11 @@ public final class Modules {
     public static List<SlotModule> active() {
         return loaded().stream().filter(m -> ServerConfig.moduleOn(m.id())).toList();
     }
+
+    /** Also the ones that were switched off or dropped since: what they hold open still has to be closed. */
+    public static List<SlotModule> ever() { loaded(); return ever; }
+
+    public static boolean active(String id) { return ServerConfig.moduleOn(id) && byId(id) != null; }
 
     public static SlotModule byId(String id) {
         for (SlotModule m : loaded()) if (m.id().equals(id)) return m;

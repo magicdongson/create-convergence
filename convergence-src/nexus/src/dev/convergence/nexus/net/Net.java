@@ -24,6 +24,20 @@ public final class Net {
         @Override public Type<Open> type() { return TYPE; }
     }
 
+    /** Client asks for the animal inventory or the storage that is open on the server as a page of Nexus. */
+    public record Mount() implements CustomPacketPayload {
+        public static final Type<Mount> TYPE = new Type<>(Nexus.rl("mount"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Mount> CODEC = StreamCodec.unit(new Mount());
+        @Override public Type<Mount> type() { return TYPE; }
+    }
+
+    /** The server cannot show the menu that is open as a page: the client opens the screen it held back. */
+    public record Refused(int menuId) implements CustomPacketPayload {
+        public static final Type<Refused> TYPE = new Type<>(Nexus.rl("refused"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Refused> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Refused::menuId, Refused::new);
+        @Override public Type<Refused> type() { return TYPE; }
+    }
+
     /** A button in the open Nexus menu. The server checks the menu id, the group names and its own rules again. */
     public record Action(int menuId, String kind, String group, int arg) implements CustomPacketPayload {
         public static final Type<Action> TYPE = new Type<>(Nexus.rl("action"));
@@ -68,6 +82,11 @@ public final class Net {
     public static void register(RegisterPayloadHandlersEvent e) {
         PayloadRegistrar r = e.registrar("1").optional();
         r.playToServer(Open.TYPE, Open.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) NexusMenu.open(p); });
+        r.playToServer(Mount.TYPE, Mount.CODEC, (m, c) -> { 
+            if (!(c.player() instanceof ServerPlayer p) || dev.convergence.nexus.module.MountModule.adopt(p) || dev.convergence.nexus.module.StorageModule.adopt(p)) return;
+            if (!(p.containerMenu instanceof NexusMenu) && p.containerMenu != p.inventoryMenu) toPlayer(p, new Refused(p.containerMenu.containerId));
+        });
+        r.playToClient(Refused.TYPE, Refused.CODEC, (m, c) -> dev.convergence.nexus.client.NexusClient.showHeld(m.menuId()));
         r.playToServer(Action.TYPE, Action.CODEC, (m, c) -> {
             if (c.player() instanceof ServerPlayer p && p.containerMenu instanceof NexusMenu menu && menu.containerId == m.menuId())
                 menu.action(p, m.kind(), m.group(), m.arg());

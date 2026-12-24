@@ -13,7 +13,7 @@ public final class ClientConfig {
             "survival", "storage", "quests", "travel", "reference");
 
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue REPLACE, BACKPACKED, OTHERS, RETURN, MODEL, EFFECTS, ACCESSORIES_PANE, PACK_TABS, SEARCH_DIM, SEARCH_TOOLTIPS,
+    public static final ModConfigSpec.BooleanValue REPLACE, BACKPACKED, OTHERS, MOUNTS, STORAGE, RETURN, MODEL, EFFECTS, ACCESSORIES_PANE, PACK_TABS, SEARCH_DIM, SEARCH_TOOLTIPS,
             SEARCH_FOCUS, PROTECT_LOCKED, TOOL_LINES, TOOL_OVERLAYS, OVERLAYS;
     public static final ModConfigSpec.EnumValue<Theme> THEME;
     public static final ModConfigSpec.EnumValue<Preview> PREVIEW;
@@ -27,6 +27,8 @@ public final class ClientConfig {
         RETURN = b.comment("Come back to Nexus after closing another mod's screen that was opened from it.").define("returnToNexus", true);
         BACKPACKED = b.comment("Open worn backpacks in Nexus, also with Backpacked's own keys. Off: Backpacked opens its own screen.").define("openBackpacksHere", true);
         OTHERS = b.comment("Open the skill tree and the body screen as Nexus pages, also with those mods' own keys.").define("openSkillsAndBodyHere", true);
+        MOUNTS = b.comment("Open the inventories of horses, llamas, elephants and other animals as a Nexus page.").define("openMountsHere", true);
+        STORAGE = b.comment("Open chests, barrels, shulker boxes, hoppers and other plain storage as a Nexus page.").define("openStorageHere", true);
         PROTECT_LOCKED = b.comment("Also protect locked slots outside Nexus: shift-clicks in chests and the drop key.").define("protectLockedEverywhere", true);
         b.pop().push("interface");
         THEME = b.comment("Look of the screen.").defineEnum("theme", Theme.DARK);

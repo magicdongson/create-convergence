@@ -20,4 +20,7 @@ public interface SlotModule {
 
     /** Server, before anything moves: write pending state so slots about to change hold the full truth. */
     default void flush(ServerPlayer p) {}
+
+    /** Server: the Nexus menu was closed. */
+    default void closed(ServerPlayer p) {}
 }
