@@ -1,7 +1,7 @@
 <!-- Made by tools/showcase.py after every push. Do not edit. -->
 # Create: Convergence
 
-Everything runs on gears. **183** mods, **936** quests, **3,062** custom recipes, **12** mods made for this pack.
+Everything runs on gears. **183** mods, **945** quests, **3,062** custom recipes, **12** mods made for this pack.
 
 This is the short version. **[Download the full interactive page](../../releases/download/showcase-page/create-convergence.html)** and open it in a browser. Both are rebuilt after every push.
 
@@ -10,9 +10,16 @@ This is the short version. **[Download the full interactive page](../../releases
 ## What's new
 
 
+**2026-12-24**
+
+- Animals, chests and other mods' storage open inside Nexus
+- Showcase page: steadier layout, working wish buttons, and ready to be a website
+- Fern teas instead of fern potions, Iraqi chai, and Essences that add a potion's effect to any food
+- Fix the crash when opening a Walker that carries a chest
+- Give the shader packs readable names: Eclipse Convergence and Eclipse Original
+
 **2026-12-23**
 
-- Test tool: try EMI's fill button from a script
 - Sleeping bags and beds heal again: the night passes a little slower
 - Fix storing in nearby chests that somebody else has changed, and add a chest button for when a backpack is open
 - Add the Crafting Tree: everything an item is made from and used in, on the Y key
@@ -20,10 +27,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - Fix pink blocks on the chopping board, the storage link and terminals, the Eldritch Altar's look and washed-out dishes
 - Fruit trees: own leaves for every fruit in Ashen's muted colours, few of them blooming, three sizes
 - Give every fruit its own effect, stack food buffs up to double, infuse each food, show hunger icons
-- Add sleeping bags: a night anywhere, without moving your spawn point
-- Add a showcase page that rebuilds after every push, name eight unnamed stats
-- Add the Coffee & Infusions quests and the coffee food rules
-- Add coffee and infusions for every food
 
 ## What do you want to do?
 
@@ -56,7 +59,7 @@ Easiest first.
 - **Block XP:** Configurable experience for breaking any block, vanilla or modded.
 - **Brass Terminal:** A Create-styled storage network: Storage Links connect Item Vaults, chests and barrels to a Storage Terminal or Crafting Terminal with search, sorting and a network-refilling crafting grid.
 - **Firebox:** An early burner for Create's Basin: burns coal, needs an Encased Fan blowing into it, and gets hot enough to melt soft metals. Brass, steel and the hotter metals still need a Blaze Burner.
-- **Flavor Buffs:** Foods grant fitting potion effects (fish: water breathing, chili: fire resistance...), works on modded foods by keywords and tags.
+- **Flavor Buffs:** Foods grant fitting potion effects (fish: water breathing, chili: fire resistance), works on modded foods by keywords and tags.
 - **Nexus Inventory:** One inventory screen for equipment, accessories, backpacks, crafting, magic, skills, survival, quests and travel. Every integration is optional.
 - **Pack View:** Side panels beside the player inventory: equipped curios, backpacks, Tyz's skills, Iron's spellbook and Ars Nouveau spell book. Read-only, except the backpack button, which uses Backpacked's own open message.
 - **Quest Items:** Every item in the quest book works like an item in EMI: hover for its tooltip, left-click or R for recipes, right-click or U for uses. That covers tasks, recipe cards, item names in the text and the art on the maps. Closing EMI goes back to the quest.
@@ -221,9 +224,9 @@ Dictionary Of Spirits, Datura, Spiritfire, Otherworld Ashes, Chalk White, Bowls 
 
 <img src="art/bn_lso.png" width="420" alt="Legendary Survival">
 
-<details><summary>Legendary Survival: 25 quests</summary>
+<details><summary>Legendary Survival: 27 quests</summary>
 
-Survival overhaul, Canteen, Large Canteen, Water Purifier, Purified Water Bottle, Apple Juice, Thermometer, Snow gear, Desert gear, Sewing Table, Thermal Coat 1, Heater, Cooler, Thermal Resistance Ring, Warm String, First Aid Supplies, Bandage, Medkit, Healing Herbs, Heart Container, Sun Fern Seeds, Season calendar, Season Sensor, Seasonal Calendar, Nether Chalice
+Survival overhaul, Canteen, Large Canteen, Water Purifier, Purified Water Bottle, Apple Juice, Thermometer, Snow gear, Desert gear, Sewing Table, Thermal Coat 1, Heater, Cooler, Thermal Resistance Ring, Warm String, First Aid Supplies, Bandage, Medkit, Healing Herbs, Heart Container, Sun Fern Seeds, Sun Fern Tea, Twin Fern Tea, Season calendar, Season Sensor, Seasonal Calendar, Nether Chalice
 
 </details>
 
@@ -341,9 +344,9 @@ Cooking by Hand, Stove, Iron Kitchen Knife, Chopping Board, Oil, The Wok, Kitche
 
 <img src="art/bn_brew.png" width="420" alt="Coffee &amp; Infusions">
 
-<details><summary>Coffee &amp; Infusions: 27 quests</summary>
+<details><summary>Coffee &amp; Infusions: 34 quests</summary>
 
-Spike Your Lunch, Red Cherries, Your Own Plantation, Roasted Coffee Beans, Ground Coffee, First Cup, Espresso, Latte, Mocha, Iced Coffee, Dessert Counts, Lasting, Potent, Gilded, Frosted, Fiery, Vital, Arcane, Caffeinated, Clean Redstone, Energized, Overcharged, Everything Has a Price, Phased, Hushed, Withered, Volatile
+Spike Your Lunch, Red Cherries, Your Own Plantation, Roasted Coffee Beans, Ground Coffee, First Cup, Espresso, Latte, Mocha, Iced Coffee, Dessert Counts, Iraqi Chai, Lasting, Potent, Gilded, Frosted, Fiery, Vital, Arcane, Caffeinated, Clean Redstone, Energized, Overcharged, Everything Has a Price, Phased, Hushed, Withered, Volatile, Bottled Power, Mighty, Swift, Renewing, Fireproof, Nocturnal
 
 </details>
 
@@ -490,7 +493,7 @@ Waste Not, Chop Chop, Unravelling, Take It Apart, Out in the Rain, Laundry Day, 
 | [Ancient Remnants: Monoliths](https://modrinth.com/mod/ancient-remnants) | Discover mysterious monoliths and uncover the ancient powers hidden within! |
 | [Archie's Dinosaurs](https://modrinth.com/mod/archies-dinosaurs) | Archie's Dinosaurs is finally here. Tame, ride, and battle ancient predators fused with Minecraft biomes. |
 | [Architectury API](https://modrinth.com/mod/architectury-api) | An intermediary api aimed to ease developing multiplatform mods. |
-| Ars 'n' Spells | Bridges Ars Nouveau and Iron's Spells 'n Spellbooks into one magic system. Five mana-unification modes decide which pool your spells actually draw from, with configurable conversion rates and dual-cost splits. Spell ... |
+| Ars 'n' Spells | Bridges Ars Nouveau and Iron's Spells 'n Spellbooks into one magic system. Five mana-unification modes decide which pool your spells actually draw from, with configurable conversion rates and dual-cost splits. Spell |
 | [Ars Creo](https://modrinth.com/mod/ars-creo) | An addon for Ars Nouveau and Create |
 | [Ars Nouveau](https://modrinth.com/mod/ars-nouveau) | Craft spells and construct magical automations |
 | [Ars Nouveau's Flavors & Delight](https://modrinth.com/mod/arsdelight) | Adding 49+ food made with Ars Nouveau's ingredients in Farmer's Delight style, and mechanics that interacts with spells and rituals |
@@ -504,8 +507,8 @@ Waste Not, Chop Chop, Unravelling, Take It Apart, Out in the Rain, Laundry Day, 
 | [Balm](https://modrinth.com/mod/balm) | Abstraction Layer for Multi-Loader Mods |
 | [BCLib: New Dawn](https://modrinth.com/mod/bclib-neoforge) | An unofficially maintained continuation of BCLib for Fabric and NeoForge, providing core utilities and shared functionality for BetterX mods |
 | [Better Days](https://modrinth.com/mod/betterdays) | Gives you control over the passage of time by allowing you to customize the length of the day-night cycle and alters the Minecraft sleep mechanic by accelerating the speed of time. |
-| [BetterEnd: New Dawn](https://modrinth.com/mod/betterend-neoforge) | An unofficially maintained continuation of BetterEnd for Fabric and NeoForge, bringing the latest BetterEnd content to every supported Minecraft version alongside bug fixes, compatibility improvements, and expanded End ... |
-| [BetterNether: New Dawn](https://modrinth.com/mod/betternether-neoforge) | An unofficially maintained continuation of BetterNether for Fabric and NeoForge, bringing the latest BetterNether content to every supported Minecraft version alongside bug fixes, compatibility improvements, and ... |
+| [BetterEnd: New Dawn](https://modrinth.com/mod/betterend-neoforge) | An unofficially maintained continuation of BetterEnd for Fabric and NeoForge, bringing the latest BetterEnd content to every supported Minecraft version alongside bug fixes, compatibility improvements, and expanded End |
+| [BetterNether: New Dawn](https://modrinth.com/mod/betternether-neoforge) | An unofficially maintained continuation of BetterNether for Fabric and NeoForge, bringing the latest BetterNether content to every supported Minecraft version alongside bug fixes, compatibility improvements, and |
 | Bio-Scanner | Uno scanner da campo che legge tutto quello che vive: creature, piante, blocchi organici. Quello che legge e quello che scrive a schermo lo decidono i datapack, quindi ogni mod puo' aggiungerci le sue cose. |
 | [Blueprint](https://modrinth.com/mod/blueprint) | Library that implements the framework of all Abnormals mods! |
 | [Blur Perfected](https://modrinth.com/mod/blur-perfected) | Adds blur to GUIs, a fork of Blur+ that fixes blur animation calculation bugs and simplifies the logic |
@@ -578,7 +581,7 @@ Compatible with Sodium/Embeddium, Iris and shaders. |
 | [Iron's Arms 'n Artifice](https://modrinth.com/mod/irons-artifice) | Historical-Fantasy Firearms meet Artificer Buildcrafting |
 | [Iron's Lib](https://modrinth.com/mod/irons-lib) | Provides common functionality and content for Iron's mods |
 | [Iron's Spells 'n Spellbooks](https://modrinth.com/mod/irons-spells-n-spellbooks) | A magic mod bringing back the classic RPG spellcasting fantasy. (irons spells and spellbooks) |
-| [ItemPhysic](https://modrinth.com/mod/itemphysic) | Items lay on the ground, wood swims in water, stone does not burn in lava, enable right click to pick items, ... |
+| [ItemPhysic](https://modrinth.com/mod/itemphysic) | Items lay on the ground, wood swims in water, stone does not burn in lava, enable right click to pick items |
 | [Jade 🔍](https://modrinth.com/mod/jade) | Shows information about what you are looking at. (Hwyla/Waila fork for Minecraft 1.16+) |
 | [Just Enough Items (JEI)](https://modrinth.com/mod/jei) | View Items and Recipes |
 | [Kaleidoscope Compat](https://modrinth.com/mod/kaleidoscope-compat) | Provide compatibility for Kaleidoscope. |
@@ -591,7 +594,7 @@ Compatible with Sodium/Embeddium, Iris and shaders. |
 | [L_Ender 's Cataclysm Delight](https://modrinth.com/mod/l_enders-cataclysm-delight) | Adds 50+ dishes, linking L_Ender's Cataclysm and Farmer's Delight in a Vanilla style. |
 | [L_Ender's Cataclysm](https://modrinth.com/mod/l_enders-cataclysm) | Cataclysm is a mod that adds difficult dungeons, challenging boss-fights and powerful items. |
 | [Legendary Monsters](https://modrinth.com/mod/legendary-monsters) | New early, middle, late game bosses |
-| Legendary Shrines | Adds rare shrines that generate across the overworld. Walk near one and it binds to you, letting you choose it over your bed when you die. Each shrine works for the player it is bound to, and the link breaks if you ... |
+| Legendary Shrines | Adds rare shrines that generate across the overworld. Walk near one and it binds to you, letting you choose it over your bed when you die. Each shrine works for the player it is bound to, and the link breaks if you |
 | [Legendary Survival Overhaul](https://modrinth.com/mod/legendary-survival-overhaul) | Temperature, thirst, limbs management, health overhaul for Survival game! |
 | [Lionfish-API](https://modrinth.com/mod/lionfish-api) | Very Light Animation Api |
 | [Lithostitched](https://modrinth.com/mod/lithostitched) | Library mod with new configurability and compatibility enhancements for worldgen |
@@ -613,7 +616,7 @@ Compatible with Sodium/Embeddium, Iris and shaders. |
 | [NexusLib](https://modrinth.com/mod/nexuslib) | A multiloader general-purpose library mod |
 | [[NTGL] NukaTeam's Gun Lib](https://modrinth.com/mod/ntgl) | Allows you to add animated weapons to the game |
 | [Obscure Tooltips](https://modrinth.com/mod/obscure-tooltips) | Stylized tooltips with beautiful effects and smooth animations! |
-| [Occultism](https://modrinth.com/mod/occultism) | A ritual magic system centered around summonable spirits allows you to automate various tasks, store vast amounts of items, let demons mine in void dimensions, create powerful enchanted tools and jewelry, get support ... |
+| [Occultism](https://modrinth.com/mod/occultism) | A ritual magic system centered around summonable spirits allows you to automate various tasks, store vast amounts of items, let demons mine in void dimensions, create powerful enchanted tools and jewelry, get support |
 | [Ocean's Delight](https://modrinth.com/mod/oceans-delight) | Ocean's Delight is an addon mod for Farmer's Delight based around adding culinary content to the ocean! |
 | [Oreganized](https://modrinth.com/mod/oreganized) | Oreganized is a mod that adds two new metals to minecraft, Lead, Silver, and the alloy Electrum.
 
@@ -632,7 +635,7 @@ All with their unique uses and abilities and not just a new meaningless toolset.
 | [SmartBrainLib](https://modrinth.com/mod/smartbrainlib) | A brain library for Minecraft, making the brain system easier to use and manage |
 | [Smarter Farmers (farmers replant)](https://modrinth.com/mod/smarter-farmers-farmers-replant) | Allows villagers to replant the correct seed & allows them to use modded ones |
 | [Sodium](https://modrinth.com/mod/sodium) | A high-performance rendering engine replacement for Minecraft, which greatly improves frame rates and reduces micro-stutter. |
-| [Sorted - Inventory & Chest Sorting, Quick Stack](https://modrinth.com/mod/sorted) | Sort chests and your inventory in one click, Quick Stack everything into the right chests, find any item in your base, and label chests with what is inside. Client-side: works on vanilla servers and Realms, on Fabric, ... |
+| [Sorted - Inventory & Chest Sorting, Quick Stack](https://modrinth.com/mod/sorted) | Sort chests and your inventory in one click, Quick Stack everything into the right chests, find any item in your base, and label chests with what is inside. Client-side: works on vanilla servers and Realms, on Fabric |
 | [Streams Reflowing](https://modrinth.com/mod/streams-reflowing) | Adds beautiful flowing streams to your world. |
 | [Subterrous](https://modrinth.com/mod/subterrous) | Journey into the depths of the Overworld! |
 | [Subtle Effects](https://modrinth.com/mod/subtle-effects) | Adding many new subtle details through particles and a few sounds |
@@ -658,7 +661,7 @@ toward the abyss, and waterfalls fall upward into the rock. |
 | [WorldWeaver: New Dawn](https://modrinth.com/mod/worldweaver-neoforge) | An unofficially maintained continuation of the BetterX Team's utility library for Fabric and NeoForge, designed to streamline common modding tasks, especially those related to world generation |
 | [WunderLib: New Dawn](https://modrinth.com/mod/wunderlib-neoforge) | An unofficially maintained continuation of WunderLib for Fabric and NeoForge, providing automated configuration screens, grid-based UI layouts, simplified networking, and other utilities used by BetterX mods |
 | [YDM's Weapon Master](https://modrinth.com/mod/weaponmaster) | With this Mod your Hotbar items will be visible on your Character, with a unique location for a Shield and Banner. |
-| YDM's Weapon Master | With this Mod your Hotbar items will be visible on your Character, with a unique location for a your Shield, Banner and offhand item. You can turn on or off the visibility for all of them one-by-one. There you can set ... |
+| YDM's Weapon Master | With this Mod your Hotbar items will be visible on your Character, with a unique location for a your Shield, Banner and offhand item. You can turn on or off the visibility for all of them one-by-one. There you can set |
 | [Yet Another Gravestone Mod [YAGM]](https://modrinth.com/mod/yagm) | Seals your items and XP in a gravestone when you die, with biome-themed graves, naturally forming cemeteries, and tameable Ghost companions. |
 | [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/yacl) | A builder-based configuration library for Minecraft! |
 | [YUNG's API](https://modrinth.com/mod/yungs-api) | Library mod for YUNG's mods. |
