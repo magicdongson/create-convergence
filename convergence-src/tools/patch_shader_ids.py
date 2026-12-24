@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """Patch the Eclipse shader pack so modded snow/ice/moss slabs and modded leaves get the same SSS ids as their vanilla
-counterparts. Reads the original zip, writes "<name>-convergence.zip" (and a copy of its .zip.txt option file) next to it;
+counterparts. Reads the original zip, writes "Eclipse Convergence.zip" (and a copy of its .zip.txt option file) next to it;
 the original is never touched. New ids are PREFIXED to the matching `block.N=` line (always safe, even with `\\` continuations
 or `#define` macros).
 Usage: patch_shader_ids.py [shaderpacks dir] [mods dir]   (defaults relative to this file: ../../minecraft/...)
-Then set  shaderPack=<name>-convergence.zip  in minecraft/config/iris.properties (back it up first)."""
+Then set  shaderPack=Eclipse Convergence.zip  in minecraft/config/iris.properties (back it up first)."""
 import glob, os, re, shutil, sys, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MC = os.path.normpath(os.path.join(HERE, "..", "..", "minecraft"))
 SP = sys.argv[1] if len(sys.argv) > 1 else os.path.join(MC, "shaderpacks")
 MODS = sys.argv[2] if len(sys.argv) > 2 else os.path.join(MC, "mods")
-SRC = next(p for p in sorted(glob.glob(os.path.join(SP, "Eclipse*.zip"))) if "-convergence" not in p)
-DST = SRC[:-4] + "-convergence.zip"
+SRC = os.path.join(SP, "Eclipse Original.zip")
+DST = os.path.join(SP, "Eclipse Convergence.zip")
 
 # block.N -> what it means in Eclipse's block.properties (see its section comments)
 EXTRA = {
