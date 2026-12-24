@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "supergear:item/convergence_boots_plate",
+    "layer1": "supergear:item/convergence_boots_trim",
+    "layer2": "supergear:item/convergence_boots_glow",
+    "layer3": "supergear:item/convergence_boots_shine"
+  }
+}

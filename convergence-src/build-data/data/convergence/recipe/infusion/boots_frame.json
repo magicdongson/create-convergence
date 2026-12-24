@@ -1,0 +1,84 @@
+{
+  "type": "thaumaturge:infusion",
+  "aspects": [
+    {
+      "amount": 200,
+      "aspect": "thaumaturge:praemunio"
+    },
+    {
+      "amount": 150,
+      "aspect": "thaumaturge:metallum"
+    },
+    {
+      "amount": 150,
+      "aspect": "thaumaturge:praecantatio"
+    },
+    {
+      "amount": 100,
+      "aspect": "thaumaturge:alienis"
+    },
+    {
+      "amount": 100,
+      "aspect": "thaumaturge:vacuos"
+    },
+    {
+      "amount": 100,
+      "aspect": "thaumaturge:potentia"
+    }
+  ],
+  "catalyst": {
+    "item": "supergear:convergence_boots_frame"
+  },
+  "catalyst_patch": {
+    "minecraft:enchantment_glint_override": true,
+    "minecraft:item_name": "{\"translate\":\"item.convergence.infused_boots_frame\"}"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:void_boots"
+    },
+    {
+      "item": "thaumaturge:traveller_boots"
+    },
+    {
+      "item": "irons_spellbooks:netherite_mage_boots"
+    },
+    {
+      "item": "thaumaturge:eldritch_eye"
+    },
+    {
+      "item": "occultism:spirit_attuned_crystal"
+    },
+    {
+      "item": "irons_spellbooks:energized_core"
+    },
+    {
+      "item": "supergear:convergent_alloy"
+    },
+    {
+      "item": "supergear:convergent_alloy"
+    }
+  ],
+  "instability": 10,
+  "research": {
+    "entry": "thaumaturge:void_robe_armor"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "supergear"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "protection_pixel:breakeras_chestplate",
+      "required": false
+    },
+    {
+      "id": "protection_pixel:falconnestas_chestplate",
+      "required": false
+    },
+    {
+      "id": "protection_pixel:hellsnakeas_chestplate",
+      "required": false
+    },
+    {
+      "id": "protection_pixel:magneticstormas_chestplate",
+      "required": false
+    },
+    {
+      "id": "protection_pixel:pioneeras_chestplate",
+      "required": false
+    },
+    {
+      "id": "protection_pixel:typhoonas_chestplate",
+      "required": false
+    },
+    {
+      "id": "protection_pixel:wingsofprismas_chestplate",
+      "required": false
+    },
+    {
+      "id": "protection_pixel:workerhornetas_chestplate",
+      "required": false
+    }
+  ]
+}

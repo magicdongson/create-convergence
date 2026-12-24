@@ -1,0 +1,17 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="supergear"
+version="1.0.0"
+displayName="Convergence Armor"
+authors="Convergence"
+description='''The last armor of the pack, made of the best set of every big mod. Wear all four pieces and almost nothing can kill you. Each part has colors of its own.'''
+
+[[dependencies.supergear]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"

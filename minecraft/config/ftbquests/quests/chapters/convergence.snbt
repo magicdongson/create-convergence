@@ -453,5 +453,246 @@
 			x: 0.0d
 			y: 3.5d
 		}
+		{
+			dependencies: ["0E1C2953255FC04E"]
+			icon: {
+				id: "supergear:convergence_chestplate"
+			}
+			id: "714C5E6A56619716"
+			rewards: [
+				{
+					id: "4912803F2385A49E"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "gear"
+			size: 1.75d
+			tasks: [
+				{
+					id: "3635E534D6EDB7BA"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 8.5d
+		}
+		{
+			dependencies: ["714C5E6A56619716"]
+			id: "49BCD9010EB2D798"
+			rewards: [
+				{
+					id: "52EC96B1144DF83C"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "7447D75AD5BDC13C"
+					item: {
+						count: 8
+						id: "supergear:convergent_alloy"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 10.5d
+		}
+		{
+			dependencies: ["49BCD9010EB2D798"]
+			id: "69D7951500775DC2"
+			rewards: [
+				{
+					id: "659011B69C79065A"
+					type: "xp"
+					xp: 2000
+				}
+			]
+			shape: "octagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "1E519114F76B597D"
+					item: {
+						count: 1
+						id: "supergear:convergence_core"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 12.5d
+		}
+		{
+			dependencies: ["69D7951500775DC2"]
+			id: "156A219BB144C189"
+			rewards: [
+				{
+					id: "50C8ECC1D6466A9E"
+					type: "xp"
+					xp: 2500
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "290B90529F346B43"
+					item: {
+						count: 1
+						id: "supergear:convergence_helmet"
+					}
+					type: "item"
+				}
+			]
+			x: -3.75d
+			y: 14.5d
+		}
+		{
+			dependencies: ["69D7951500775DC2"]
+			id: "140AE0101FC31580"
+			rewards: [
+				{
+					id: "7C864D9F26A854F0"
+					type: "xp"
+					xp: 2500
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "0AD7115D8E875561"
+					item: {
+						count: 1
+						id: "supergear:convergence_chestplate"
+					}
+					type: "item"
+				}
+			]
+			x: -1.25d
+			y: 14.5d
+		}
+		{
+			dependencies: ["69D7951500775DC2"]
+			id: "69B5B5948A1E3ACF"
+			rewards: [
+				{
+					id: "01DC3875A95A019A"
+					type: "xp"
+					xp: 2500
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "5EBB1A16DFBA1886"
+					item: {
+						count: 1
+						id: "supergear:convergence_leggings"
+					}
+					type: "item"
+				}
+			]
+			x: 1.25d
+			y: 14.5d
+		}
+		{
+			dependencies: ["69D7951500775DC2"]
+			id: "1858EB44424519FE"
+			rewards: [
+				{
+					id: "2DDF77C9908AF7CD"
+					type: "xp"
+					xp: 2500
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "0B6D3EEAD705EB70"
+					item: {
+						count: 1
+						id: "supergear:convergence_boots"
+					}
+					type: "item"
+				}
+			]
+			x: 3.75d
+			y: 14.5d
+		}
+		{
+			dependencies: ["156A219BB144C189", "140AE0101FC31580", "69B5B5948A1E3ACF", "1858EB44424519FE"]
+			icon: {
+				id: "supergear:convergence_chestplate"
+			}
+			id: "6CF8F8859EAE97DE"
+			rewards: [
+				{
+					id: "494273306C943289"
+					type: "xp"
+					xp: 10000
+				}
+				{
+					id: "7654E5DA661AE246"
+					item: {
+						count: 1
+						id: "create:creative_blaze_cake"
+					}
+					type: "item"
+				}
+				{
+					id: "66ECD3F4C2217503"
+					item: {
+						count: 8
+						id: "minecraft:enchanted_golden_apple"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.5d
+			tasks: [
+				{
+					id: "0DF4EFD1DE3ED997"
+					item: {
+						count: 1
+						id: "supergear:convergence_helmet"
+					}
+					type: "item"
+				}
+				{
+					id: "4BEE785AA4CE321B"
+					item: {
+						count: 1
+						id: "supergear:convergence_chestplate"
+					}
+					type: "item"
+				}
+				{
+					id: "08084262A018DC6D"
+					item: {
+						count: 1
+						id: "supergear:convergence_leggings"
+					}
+					type: "item"
+				}
+				{
+					id: "1E0FB319F35D63C1"
+					item: {
+						count: 1
+						id: "supergear:convergence_boots"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 17.0d
+		}
 	]
 }

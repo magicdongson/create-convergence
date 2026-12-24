@@ -1,0 +1,69 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:in_wall",
+    "minecraft:cramming",
+    "minecraft:cactus",
+    "minecraft:sweet_berry_bush",
+    "minecraft:stalagmite",
+    "minecraft:fly_into_wall",
+    "minecraft:hot_floor",
+    "minecraft:starve",
+    "minecraft:dry_out",
+    "minecraft:lightning_bolt",
+    "minecraft:wither",
+    "minecraft:dragon_breath",
+    {
+      "id": "#neoforge:is_poison",
+      "required": false
+    },
+    {
+      "id": "#neoforge:is_wither",
+      "required": false
+    },
+    {
+      "id": "legendarysurvivaloverhaul:dehydration",
+      "required": false
+    },
+    {
+      "id": "legendarysurvivaloverhaul:hyperthermia",
+      "required": false
+    },
+    {
+      "id": "legendarysurvivaloverhaul:hypothermia",
+      "required": false
+    },
+    {
+      "id": "cataclysm:abyssal_burn",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:taint",
+      "required": false
+    },
+    {
+      "id": "undead_revamp2:acid",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:poison_cloud",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:fire_field",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:sourceberry_bush",
+      "required": false
+    },
+    {
+      "id": "upfall:veil_gas",
+      "required": false
+    },
+    {
+      "id": "wan_ancient_beasts:quick_sand",
+      "required": false
+    }
+  ]
+}

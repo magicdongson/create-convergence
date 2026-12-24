@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "cataclysm:ghost_sickness",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:summoning_sickness",
+      "required": false
+    },
+    {
+      "id": "legendarysurvivaloverhaul:painkiller_addiction",
+      "required": false
+    }
+  ]
+}

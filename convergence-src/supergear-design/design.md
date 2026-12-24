@@ -1,3 +1,5 @@
+> **Old draft, not used.** The real armor is the mod `convergence-src/supergear`; see "Convergence Armor" in `HANDOFF.md`.
+
 # Convergence super gear: design (PREVIEW, not implemented)
 
 Status: design and art only. Nothing is installed, built or committed. The user has to approve the art first.

@@ -1,0 +1,90 @@
+{
+  "type": "occultism:ritual",
+  "ritual_type": "occultism:craft",
+  "pentacle_id": "occultism:craft_marid",
+  "activation_item": {
+    "item": "create:creative_blaze_cake"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "irons_spellbooks:dragonskin"
+    },
+    {
+      "item": "legendary_monsters:portal_shard"
+    },
+    {
+      "item": "legendary_monsters:corrupted_soul"
+    },
+    {
+      "item": "legendary_monsters:withered_bone"
+    },
+    {
+      "item": "upfall:fold_heart"
+    },
+    {
+      "item": "thaumaturge:primordial_pearl"
+    },
+    {
+      "item": "ars_nouveau:wilden_tribute"
+    },
+    {
+      "item": "cataclysm:sandstorm_in_a_bottle"
+    },
+    {
+      "item": "occultism:marid_essence"
+    },
+    {
+      "item": "supergear:convergent_alloy"
+    }
+  ],
+  "duration": 300,
+  "ritual_dummy": {
+    "count": 1,
+    "id": "supergear:convergence_core"
+  },
+  "result": {
+    "count": 1,
+    "id": "supergear:convergence_core"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "legendary_monsters"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "supergear"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "upfall"
+    }
+  ]
+}

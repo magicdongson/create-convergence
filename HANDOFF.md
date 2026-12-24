@@ -258,23 +258,51 @@ PENDING:
 - Known upstream log noise: 4 `botanypots:farmers_spell/*` parse errors.
 - In-game look not done yet: the map icons, the obelisk with shaders, and the dish tooltips.
 
-## SAVED FOR LAST (do in a new chat, after everything else): final super gear set
-**User direction (2026-12-22), overrides the first-pass design where they differ:**
-- The final armour combines every major mod's final or best armour set.
-- The **foundation is Protection Pixel's best set**. Pick it by stats and recipe cost: the "-AS" sets are the upgraded tier.
-- The worn model must be **dyeable** and a **3D voxel model like Protection Pixel's armour**, not a flat 64x32 armour layer.
-  - Study how Protection Pixel renders its sets (its own model classes plus textures) and build the same kind of model.
-  - Make it dyeable through the vanilla `dyed_color` component, with a tint layer.
-The user wants this done last, in its own chat. The design and preview are in `convergence-src/supergear-design/`:
-- `design.md`: pieces, recipes, stats and the implementation plan (new mod `convergence-src/supergear/` plus `gen/modules/99z_supergear.py`).
-- `preview.png`, `art.py` and `textures/`.
-Open questions for the user:
-1. Approve the art, or change it?
-2. Should the chestplate fly like an elytra?
-3. Should the scepter stay a spell staff, or become a real ranged weapon?
-4. Mixed stations, or everything through the Mechanical Crafter?
-5. After the Creative Blaze Cake capstone, or alongside it?
-6. If Occultism can't take the ritual, may the Codex move to the Ars Apparatus?
+## Convergence Armor, the last armor of the pack (done 2026-12-24, own mod `convergence-src/supergear`)
+Four pieces made of every big mod's best set. Plates, trim and glow have a color each, and the full set is nearly unkillable. There is no sword or staff:
+`supergear-design/` is an old draft that was not used.
+
+**Where things are**
+- Mod: `Powers.java` (flight, night vision, full set), `ConvergenceArmor.java` (attributes per piece), `Net.java` (the color packet), `client/` (model, painting, color screen).
+- Art: `tools/supergear_art.py` writes the shape, all textures, icons and item models. Do not edit those by hand. `python tools/supergear_art.py preview.png` also draws a picture.
+- Recipes: `gen/modules/99z_supergear.py`. Quests: `qc_super.py`, below "Pack complete"; it takes its lists of sets from the recipe module.
+
+**What the parts rely on**
+- Item ids `supergear:convergence_{helmet,chestplate,leggings,boots}`, the same with `_frame`, `convergent_alloy` and `convergence_core`: used by the mod, recipes, quests, art and `registered_items.txt`.
+- Component `supergear:colors` holds `plate`, `trim` and `glow` as RGB numbers. No component means the first colors.
+- `shape/convergence.json` (not `geo/`: GeckoLib loads every file in such folders): cubes with piece, bone, place, size, uv and `layers` (1 solid, 2 glow, 3 both). `ArmorModel` reads it, the art script writes it.
+- The sums in `Paint.ramp` and in the art script must stay the same, or the preview lies.
+- The test calls `Net.color` and `ColorScreen.open` by name.
+
+**Damage, full set only**
+- Stopped altogether: fire, falls, drowning, cold and the damage tag `supergear:set_is_immune_to`. Harmful effects do not stick, except those in the effect tag `set_lets_through` (prices of other items).
+- The rest is cut in `LivingDamageEvent.Pre`, after armor, so damage that ignores armor is covered too. It runs twice: first, so that limb and meter mods see the small number, and last, so that nobody raises it again.
+- A fifth gets through, a tenth for the tag `supergear:magic`. One hit takes at most 4% of full health, all hits of one second at most 8%. 5% heals each second.
+- A deadly hit leaves half the health, 3 seconds without damage and a shockwave, once every 2 minutes. The chestplate shows the wait.
+- **What still kills:** `/kill`, the void from 60 blocks below the world, a player in creative mode, and another player in the full set (then only the armor itself counts, and healing pauses for 5 seconds).
+  Many strong hits without a pause can win while the second life is waiting. A mod that sets health directly, without damage, goes past all of this.
+- A new mod's damage needs no entry to be capped. Add it to a tag only if it should do nothing or count as magic.
+
+**Config:** `supergear-server.toml`, the server's rules: `setEffects`, `flight`, `nightVision`, `hitCap` 0.04, `damageTaken` 0.2, `regeneration` 0.05, `secondLifeCooldown` 120 (seconds, -1 is off).
+
+**Recipe, five steps per piece**
+1. Eight Convergent Alloy: nine endgame metals in a superheated Mechanical Mixer. One batch is exactly one piece.
+2. Convergence Core: Occultism ritual with ten boss trophies, started with a Creative Blaze Cake.
+3. Frame: twelve metal sets in 5x5 Mechanical Crafters.
+4. Infused frame: Thaumaturge infusion with three mage sets. It stays the same item but gets a glint, and step 5 asks for that glint.
+5. The piece: Ars Nouveau Enchanting Apparatus, 10,000 Source. A Protection Pixel -AS part (socks for the boots) takes in the frame, the core, three boss sets and the Ars set. Enchantments and trims are kept.
+
+**Model and colors**
+- The armor layer gets an empty texture; `ArmorModel` draws the cubes itself: solid, glow at full brightness, then a second glow that breathes and that shader packs turn into bloom. Trim patterns do not fit the shape and are not drawn.
+- **No vertex tint:** it can only darken, so dark plates would lose their highlights and white ones turn gray. `Paint` colors the gray textures instead, one small texture per set of colors, and reuses them. Only the flat item icons are tinted.
+- Players color with Alt + C over a piece (the key can be bound). A dye in the crafting grid colors the plates, a water cauldron washes everything off.
+
+**Order when something changes:** art script, `tools/build.sh supergear`, copy the jar to `minecraft/mods` **and** to the folder in `PACK_MODS`, then `gen/run.py`, `gen_quests.py`, `validate.py`, `package.py`.
+Without the jar the generator skips the recipes, and the quest pictures have no items to draw.
+
+**Tests**
+- `run.py super superarmor --only supergear,irons_spellbooks,ars_nouveau,cataclysm,legendary_monsters,legendarysurvivaloverhaul,emi,ftbquests` (`nexustest`, `SuperArmor.java`): numbers, every kind of damage, second life, flight, effects, colors, relog, pictures.
+- Checked on a full-pack server by calling each mod's own recipe classes: every step of every piece fits, enchantments stay, and a frame without the glint is refused. Nobody has built the real machines yet, so look at how the infusion shows in EMI.
 
 ## 2026-12-22 session 3 (Claude): new mods integrated
 - **14 mods added:** Kaleidoscope Cookery, Create Alloyed, Oreganized, Create Weaponry, Cataclysm Weaponery, Advanced Netherite, YDM's Weapon Master, TrimsEffects, MmmMmmMmmMmm, Cosmetic Armor Reworked, Legendary Monsters and Advanced Loot Info (JEI loot tables), plus Blueprint and ACI.
@@ -328,7 +356,7 @@ Open questions for the user:
 - `crossmod-compat`: audit of Create, Ars, Thaumaturge, Iron's and Cataclysm compat. It researches first (`CROSSMOD_AUDIT.md`), then waits for approval before implementing.
 - Rules for all three: one game launch at a time on the shared instance; never merge into main without the owner's say-so.
 
-**Still saved for last:** the final super armour, in its own chat. It combines every major mod's best set on Protection Pixel's best set, with a dyeable 3D voxel model; see "SAVED FOR LAST" above.
+The final super armor that was saved for last is done; see "Convergence Armor" above.
 
 ### Session 4, later
 - **Kaleidoscope is now the only kitchen** (7e647df, `gen/modules/97b_one_kitchen.py`). Still open: whether to remove Create Central Kitchen and the two Farmer's Cutting mods, which now do almost nothing; the user hasn't decided yet.

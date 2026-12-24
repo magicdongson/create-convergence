@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "supergear:item/convergence_leggings_plate",
+    "layer1": "supergear:item/convergence_leggings_trim",
+    "layer2": "supergear:item/convergence_leggings_glow",
+    "layer3": "supergear:item/convergence_leggings_shine"
+  }
+}

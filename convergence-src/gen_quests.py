@@ -14,7 +14,7 @@ group("magic", "Magic & Mysticism")
 group("world", "Survival & Exploration")
 group("tech", "Engineering & Home")
 import json
-import qc_main, qc_magic, qc_world, qc_tech, qc_dims, qc_new, qc_immersive, qc_occult, qc_pixel, qc_guns, qc_guides, qc_everyday, qc_brew, qc_web  # noqa
+import qc_main, qc_magic, qc_world, qc_tech, qc_dims, qc_new, qc_immersive, qc_occult, qc_pixel, qc_guns, qc_guides, qc_everyday, qc_brew, qc_web, qc_super  # noqa
 
 # links to quests in other chapters, worked out from the recipes by tools/quest_flow.py
 _links = json.load(open(os.path.join(E.HERE, "quest_links.json"), encoding="utf-8"))

@@ -1,0 +1,65 @@
+{
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": true,
+  "reagent": {
+    "item": "protection_pixel:socks_boots"
+  },
+  "pedestalItems": [
+    {
+      "type": "neoforge:components",
+      "items": "supergear:convergence_boots_frame",
+      "components": {
+        "minecraft:enchantment_glint_override": true
+      },
+      "strict": false
+    },
+    {
+      "item": "cataclysm:ignitium_boots"
+    },
+    {
+      "item": "cataclysm:cursium_boots"
+    },
+    {
+      "item": "legendary_monsters:annihilator_boots"
+    },
+    {
+      "item": "ars_nouveau:battlemage_boots"
+    },
+    {
+      "item": "supergear:convergence_core"
+    },
+    {
+      "item": "supergear:convergent_alloy"
+    },
+    {
+      "item": "ars_nouveau:source_gem_block"
+    }
+  ],
+  "sourceCost": 10000,
+  "result": {
+    "count": 1,
+    "id": "supergear:convergence_boots"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "legendary_monsters"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "protection_pixel"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "supergear"
+    }
+  ]
+}

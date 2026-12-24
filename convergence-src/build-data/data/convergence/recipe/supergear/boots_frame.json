@@ -1,0 +1,125 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "KAWEK",
+    "TPMPR",
+    "CMHML",
+    "UPMPS",
+    "KBDFK"
+  ],
+  "key": {
+    "A": {
+      "item": "advancednetherite:netherite_diamond_boots"
+    },
+    "W": {
+      "item": "subterrous:wolfram_boots"
+    },
+    "E": {
+      "item": "oreganized:electrum_boots"
+    },
+    "T": {
+      "item": "betterend:aeternium_boots"
+    },
+    "R": {
+      "item": "betternether:flaming_ruby_boots"
+    },
+    "C": {
+      "item": "undead_revamp2:cloggerarmor_boots"
+    },
+    "L": {
+      "item": "ec_ad:lushsaur_boots"
+    },
+    "U": {
+      "item": "upfall:levitite_boots"
+    },
+    "S": {
+      "item": "alloyed:steel_boots"
+    },
+    "B": {
+      "item": "alloygear:brass_boots"
+    },
+    "F": {
+      "item": "immersiveengineering:armor_faraday_boots"
+    },
+    "D": {
+      "item": "create:netherite_diving_boots"
+    },
+    "K": {
+      "item": "supergear:convergent_alloy"
+    },
+    "P": {
+      "item": "protection_pixel:alloyarmorplate"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "H": {
+      "item": "protection_pixel:heatoverlockingmechanism"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "supergear:convergence_boots_frame"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "advancednetherite"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloyed"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloygear"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterend"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betternether"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ec_ad"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "oreganized"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "protection_pixel"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "subterrous"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "supergear"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undead_revamp2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "upfall"
+    }
+  ]
+}

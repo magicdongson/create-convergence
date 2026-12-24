@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "protection_pixel:slingshotas_leggings",
+      "required": false
+    },
+    {
+      "id": "protection_pixel:anchorpointas_leggings",
+      "required": false
+    },
+    {
+      "id": "protection_pixel:buoyancyas_leggings",
+      "required": false
+    }
+  ]
+}

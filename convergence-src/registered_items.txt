@@ -11415,6 +11415,16 @@ subterrous:yellow_marlstone_bricks
 subterrous:yellow_marlstone_slab
 subterrous:yellow_marlstone_stairs
 subterrous:yellow_marlstone_wall
+supergear:convergence_boots
+supergear:convergence_boots_frame
+supergear:convergence_chestplate
+supergear:convergence_chestplate_frame
+supergear:convergence_core
+supergear:convergence_helmet
+supergear:convergence_helmet_frame
+supergear:convergence_leggings
+supergear:convergence_leggings_frame
+supergear:convergent_alloy
 terrain_slabs:basalt_slab
 terrain_slabs:black_terracotta_slab
 terrain_slabs:blue_ice_slab

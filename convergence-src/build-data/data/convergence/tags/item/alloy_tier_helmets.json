@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "protection_pixel:closedas_helmet",
+      "required": false
+    },
+    {
+      "id": "protection_pixel:nightdemonas_helmet",
+      "required": false
+    },
+    {
+      "id": "protection_pixel:plagueas_helmet",
+      "required": false
+    },
+    {
+      "id": "protection_pixel:hunteras_helmet",
+      "required": false
+    },
+    {
+      "id": "protection_pixel:hammeras_helmet",
+      "required": false
+    },
+    {
+      "id": "protection_pixel:lanceras_helmet",
+      "required": false
+    },
+    {
+      "id": "protection_pixel:bloodprisoneras_helmet",
+      "required": false
+    }
+  ]
+}

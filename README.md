@@ -1,6 +1,6 @@
 # Create: Convergence (Minecraft 1.21.1 · NeoForge 21.1.268 · Prism Launcher instance)
 
-Create-centred modpack: cross-mod progression, custom mods (Brass Terminal, Block XP, Flavor Buffs), FTB Quests book,
+Create-centred modpack: cross-mod progression, custom mods (Brass Terminal, Block XP, Flavor Buffs, Convergence Armor), FTB Quests book,
 Ashen-styled resource bundle. Full technical notes: **HANDOFF.md**. Player overview: **CONVERGENCE-README.md**.
 
 **See everything in the pack:** [read it on GitHub](https://github.com/magicdongson/create-convergence/tree/showcase#readme), or

@@ -84,6 +84,7 @@ public final class NexusTest {
                     case "tree" -> Trees.main();
                     case "store" -> Store.main();
                     case "teas" -> Teas.main();
+                    case "superarmor" -> SuperArmor.main();
                     case "mounts" -> Mounts.main();
                     case "storages" -> Storages.storages(false);
                     case "storages2" -> Storages.storages(true);
@@ -237,8 +238,15 @@ public final class NexusTest {
         });
         inWorld("world created");
     }
+    /** Says yes when the game asks whether to open a world with experimental features. */
+    static void yes() {
+        if (mc.player != null || mc.screen == null) return;
+        var buttons = mc.screen.children().stream().filter(b -> b instanceof net.minecraft.client.gui.components.Button).map(b -> (net.minecraft.client.gui.components.Button) b).toList();
+        if (mc.screen instanceof net.minecraft.client.gui.screens.BackupConfirmScreen && buttons.size() > 1) buttons.get(1).onPress(); // the first makes a backup
+        else if (mc.screen instanceof net.minecraft.client.gui.screens.ConfirmScreen && !buttons.isEmpty()) buttons.get(0).onPress();
+    }
     static void inWorld(String what) {
-        boolean ok = until(() -> { if (mc.player == null && mc.screen instanceof net.minecraft.client.gui.screens.ConfirmScreen c) c.children(); return mc.player != null && mc.level != null && mc.screen == null; }, 240000);
+        boolean ok = until(() -> { yes(); return mc.player != null && mc.level != null && mc.screen == null; }, 240000);
         check(what, ok);
         if (!ok) { log("screen: " + mc.screen); throw new IllegalStateException("no world"); }
         sleep(4000);

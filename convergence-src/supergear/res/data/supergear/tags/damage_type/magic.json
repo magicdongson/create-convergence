@@ -1,0 +1,128 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:magic",
+    "minecraft:indirect_magic",
+    "minecraft:sonic_boom",
+    {
+      "id": "#neoforge:is_magic",
+      "required": false
+    },
+    {
+      "id": "#c:is_magic",
+      "required": false
+    },
+    {
+      "id": "#irons_spellbooks:fire_magic",
+      "required": false
+    },
+    {
+      "id": "#irons_spellbooks:ice_magic",
+      "required": false
+    },
+    {
+      "id": "#irons_spellbooks:lightning_magic",
+      "required": false
+    },
+    {
+      "id": "#irons_spellbooks:holy_magic",
+      "required": false
+    },
+    {
+      "id": "#irons_spellbooks:ender_magic",
+      "required": false
+    },
+    {
+      "id": "#irons_spellbooks:blood_magic",
+      "required": false
+    },
+    {
+      "id": "#irons_spellbooks:evocation_magic",
+      "required": false
+    },
+    {
+      "id": "#irons_spellbooks:eldritch_magic",
+      "required": false
+    },
+    {
+      "id": "#irons_spellbooks:nature_magic",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:heartstop",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:dragon_breath_pool",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:spell",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:crush",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:windshear",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:hydro_magic",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:ritual_magic",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:technomancy_magic",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:gluttony_magic",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:eldritch_spell",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:dissolve",
+      "required": false
+    },
+    {
+      "id": "cataclysm:maledictio",
+      "required": false
+    },
+    {
+      "id": "cataclysm:maledictio_anima",
+      "required": false
+    },
+    {
+      "id": "cataclysm:maledictio_magicae",
+      "required": false
+    },
+    {
+      "id": "cataclysm:maledictio_sagitta",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:shadow",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:void",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:ghost",
+      "required": false
+    },
+    {
+      "id": "upfall:entanglement",
+      "required": false
+    }
+  ]
+}
