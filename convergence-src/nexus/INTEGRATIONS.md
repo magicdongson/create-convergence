@@ -25,7 +25,7 @@ works inside the Nexus screen. "Panel" means Nexus shows the mod's own synced da
 | FTB Quests 2101.1.42 | `ClientQuestFile`, `TeamData` | Panel: progress, pinned quests, opens the book | - |
 | Waystones 21.1.48 | `WaystonesAPI.getActivatedWaystones`, `InventoryButtonMessage` | Panel: known waystones, and the return button when the pack enables it | Nexus never teleports by itself, so costs and cooldowns stay with Waystones |
 | Pack View | Panels on the vanilla inventory only | Opens its settings; still draws on the vanilla screen | Does not draw on Nexus, which shows the same data |
-| EMI 1.1.24, JEI 19.76 | Recipe handlers and GUI areas | Recipe transfer into the crafting grid; both stay clear of the screen | - |
+| EMI 1.1.24, JEI 19.76 | Recipe handlers and GUI areas | Recipe transfer into the crafting grid; both stay clear of the screen. Food infusions (`flavorbuffs:infusing`) can be filled too | - |
 
 ## Decisions
 - Nexus opens its own server menu. The vanilla inventory menu and screen are not modified, and a rail button still opens them.
@@ -46,3 +46,14 @@ works inside the Nexus screen. "Panel" means Nexus shows the mod's own synced da
 - The slots and readings are on the Accessories page (`SlotPages.Accessories`) and in the Accessories pane; there is no Tools tab any more.
 - Overlay switches: a small one on each tool slot, "Overlays: on" for all, key F7 (`key.nexus.overlays`). Client config `showOverlays`, `overlaysOff`.
   They hide the minimap or its lines, Immersive Overlays' and Living Wind's boxes and the survival mod's body temperature. F3 is not affected.
+
+## Recipe book and crafting table slot
+- `client/RecipeBook.java` shows the recipes below the crafting grid; `RecipeFill.java` decides on the server what goes where, so the client cannot
+  ask for anything it does not own. The grid is emptied into the inventory first; if that has no room, nothing happens.
+- It takes ingredients from the inventory and the worn backpacks, never from locked slots, and never named, enchanted, damaged or filled items.
+- The slot next to the grid is a Curios slot, `nexus_crafting_table` (tag of the same name), so Nexus itself still stores nothing. A table in it, or
+  in the inventory, opens the 3x3 grid. Without Curios there is no slot and the inventory counts alone.
+
+## Backpack looks
+- "Customize" opens inside Nexus. The choice is sent with Backpacked's own `MessageBackpackCosmetics`, whose handler checks that the look is unlocked.
+- Progress towards locked looks is only known on the server: action `pack_looks`, answer `Net.Looks`.

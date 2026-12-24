@@ -1,7 +1,11 @@
 package dev.convergence.nexus.client.adapter;
 
 import com.mrcrayfish.backpacked.Config;
+import com.mrcrayfish.backpacked.BackpackHelper;
+import com.mrcrayfish.backpacked.client.ClientRegistry;
 import com.mrcrayfish.backpacked.client.augment.AugmentHolder;
+import com.mrcrayfish.backpacked.client.backpack.ClientBackpack;
+import com.mrcrayfish.backpacked.client.gui.screen.CustomiseBackpackScreen;
 import com.mrcrayfish.backpacked.client.augment.AugmentSettingsFactories;
 import com.mrcrayfish.backpacked.client.gui.screen.widget.popup.PopupMenuController;
 import com.mrcrayfish.backpacked.client.gui.screen.widget.popup.PopupMenuHandler;
@@ -10,11 +14,13 @@ import com.mrcrayfish.backpacked.common.augment.Augment;
 import com.mrcrayfish.backpacked.common.augment.AugmentType;
 import com.mrcrayfish.backpacked.common.augment.Augments;
 import com.mrcrayfish.backpacked.common.augment.impl.RecallAugment;
+import com.mrcrayfish.backpacked.common.backpack.BackpackManager;
+import com.mrcrayfish.backpacked.common.backpack.CosmeticProperties;
 import com.mrcrayfish.backpacked.core.ModAugmentTypes;
+import com.mrcrayfish.backpacked.core.ModDataComponents;
 import com.mrcrayfish.backpacked.network.Network;
-import com.mrcrayfish.backpacked.network.message.MessageRequestCustomisation;
+import com.mrcrayfish.backpacked.network.message.MessageBackpackCosmetics;
 import dev.convergence.nexus.NexusMenu;
-import dev.convergence.nexus.client.NexusClient;
 import dev.convergence.nexus.client.Ui;
 import dev.convergence.nexus.client.page.PageBuilder;
 import dev.convergence.nexus.module.BackpackedModule;
@@ -50,6 +56,8 @@ final class PackPane implements PackUi.Pane, PopupMenuHandler {
     private EditBox name;
     private int index = -1, x, y, w, h, picking = -1, scroll;
     private String shown = "";
+    private boolean looks;
+    private List<ClientBackpack> lookList = List.of();
 
     PackPane(NexusMenu menu) { this.menu = menu; }
 
@@ -79,7 +87,7 @@ final class PackPane implements PackUi.Pane, PopupMenuHandler {
     @Override
     public void place(int index, int x, int y, int w, int h) {
         this.x = x; this.y = y; this.w = w; this.h = h;
-        if (index != this.index) { commit(); picking = -1; scroll = 0; name = null; }
+        if (index != this.index) { commit(); picking = -1; looks = false; scroll = 0; name = null; }
         this.index = index;
         String old = name == null ? null : name.getValue();
         boolean focus = name != null && name.isFocused();
@@ -129,6 +137,7 @@ final class PackPane implements PackUi.Pane, PopupMenuHandler {
         name.render(g, mx, my, partial);
         Augments all = Augments.get(s);
         if (picking >= 0) { drawPicker(g, mx, my, all, tip); return; }
+        if (looks) { drawLooks(g, mx, my, partial, s, tip); return; }
         Ui.label(g, t("nexus.pack.augments"), x + 8, y + 27, w - 16, Ui.dim());
         var bays = bays(s);
         int n = BackpackedModule.bayCount(s), rh = rowH(n);
@@ -170,7 +179,7 @@ final class PackPane implements PackUi.Pane, PopupMenuHandler {
                 if (hs) tip.lines = List.of(t("nexus.pack.options"));
             }
         }
-        button(g, mx, my, buttons() + 2, "nexus.pack.customize", tip, null);
+        if (canCustomize()) button(g, mx, my, buttons() + 2, "nexus.pack.customize", tip, null);
         button(g, mx, my, buttons() + 18, "nexus.pack.original", tip, "nexus.pack.original.hint");
     }
 
@@ -183,14 +192,104 @@ final class PackPane implements PackUi.Pane, PopupMenuHandler {
         if (hover && hint != null) tip.lines = List.of(t(hint));
     }
 
-    private void drawPicker(GuiGraphics g, int mx, int my, Augments all, PageBuilder.Tip tip) {
+    private void back(GuiGraphics g, int mx, int my, String key) {
         boolean back = Ui.in(mx, my, x + 6, y + 24, w - 12, 13);
         g.pose().pushPose();
         g.pose().translate(x + 7, y + 25, 0);
         g.pose().scale(0.7f, 0.7f, 1f);
         Ui.icon(g, "back", 0, 0, back ? Ui.accent() : Ui.icon());
         g.pose().popPose();
-        Ui.label(g, t("nexus.pack.choose"), x + 21, y + 27, w - 28, back ? Ui.accent() : Ui.dim());
+        Ui.label(g, t(key), x + 21, y + 27, w - 28, back ? Ui.accent() : Ui.dim());
+    }
+
+    // ---- looks ----
+
+    private static boolean canCustomize() { return !Config.BACKPACK.cosmetics.disableCustomisation.get(); }
+
+    private static CosmeticProperties properties(ItemStack s) {
+        return s.getOrDefault(ModDataComponents.COSMETIC_PROPERTIES.get(), CosmeticProperties.DEFAULT);
+    }
+
+    private void openLooks() {
+        looks = true;
+        scroll = 0;
+        lookList = new ArrayList<>(ClientRegistry.instance().getBackpacks());
+        lookList.removeIf(b -> BackpackHelper.isCosmeticDisabled(b.getId()));
+        lookList.sort(java.util.Comparator.comparing((ClientBackpack b) -> !b.isUnlocked(menu.player)).thenComparing(b -> t(b.getTranslationKey()).getString()));
+        send("pack_looks", new CompoundTag());
+    }
+
+    private int lookRows() { return Math.max(1, (y + h - 34 - top()) / CELL); }
+
+    private void drawLooks(GuiGraphics g, int mx, int my, float partial, ItemStack s, PageBuilder.Tip tip) {
+        back(g, mx, my, "nexus.pack.looks");
+        CosmeticProperties now = properties(s);
+        var chosen = now.cosmetic().orElse(BackpackManager.getDefaultOrFallbackCosmetic());
+        for (int i = scroll * COLS; i < Math.min(lookList.size(), (scroll + lookRows()) * COLS); i++) {
+            int n = i - scroll * COLS, sx = x + 8 + n % COLS * CELL, sy = top() + n / COLS * CELL;
+            ClientBackpack b = lookList.get(i);
+            boolean open = b.isUnlocked(menu.player), on = b.getId().equals(chosen), hover = Ui.in(mx, my, sx, sy, 20, 20);
+            Ui.button(g, sx, sy, 20, 20, on, hover && open);
+            CustomiseBackpackScreen.drawBackpackInGui(mc, g, b, sx + 10, sy + 10, partial, menu.player.tickCount);
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 350);
+            CompoundTag p = menu.looks.getCompound(b.getId().toString());
+            if (!open) {
+                g.fill(sx + 2, sy + 2, sx + 18, sy + 18, 0x70101010);
+                g.pose().pushPose();
+                g.pose().translate(sx + 10, sy + 1, 0);
+                g.pose().scale(0.5f, 0.5f, 1f);
+                Ui.icon(g, "lock", 0, 0, Ui.icon());
+                g.pose().popPose();
+                if (p.getDouble("done") > 0) Ui.bar(g, sx + 2, sy + 15, 16, 3, (float) p.getDouble("done"), 0xFF7FC27A);
+            }
+            g.pose().popPose();
+            if (!hover) continue;
+            List<Component> l = new ArrayList<>();
+            l.add(t(b.getTranslationKey()).copy().withStyle(ChatFormatting.GOLD));
+            if (!open) {
+                l.add(t(b.getTranslationKey() + ".unlock").copy().withStyle(ChatFormatting.GRAY));
+                Component done = p.contains("text") ? Component.Serializer.fromJson(p.getString("text"), menu.player.registryAccess()) : null;
+                if (done != null) l.add(done.copy().withStyle(ChatFormatting.DARK_GRAY));
+            } else if (index > 0) l.add(t("backpacked.gui.cosmetic_warning").copy().withStyle(ChatFormatting.DARK_GRAY));
+            tip.lines = l;
+        }
+        int over = lookOver();
+        if (over > 0) {
+            int hh = lookRows() * CELL, len = Math.max(10, hh * lookRows() / (lookRows() + over));
+            Ui.sprite(g, "thumb", x + w - 9, top() + (hh - len) * scroll / over, 4, len);
+        }
+        lookSwitch(g, mx, my, y + h - 31, "backpacked.button.show_particles", now.showEffects());
+        lookSwitch(g, mx, my, y + h - 19, "backpacked.button.hide_with_elytra", !now.showWithElytra());
+    }
+
+    private int lookOver() { return Math.max(0, (lookList.size() + COLS - 1) / COLS - lookRows()); }
+
+    private void lookSwitch(GuiGraphics g, int mx, int my, int sy, String key, boolean on) {
+        boolean hover = Ui.in(mx, my, x + 7, sy, w - 14, 11);
+        g.fill(x + 8, sy + 1, x + 15, sy + 8, 0xFF08080A);
+        g.fill(x + 9, sy + 2, x + 14, sy + 7, hover ? 0xFFFFFFFF : on ? 0xFF7FC27A : 0xFF8A4A42);
+        Ui.label(g, t(key), x + 19, sy + 1, w - 27, hover ? Ui.accent() : Ui.text());
+    }
+
+    private boolean clickLooks(double mx, double my, ItemStack s) {
+        if (Ui.in(mx, my, x + 6, y + 24, w - 12, 13)) { looks = false; scroll = 0; Ui.click(); return true; }
+        CosmeticProperties now = properties(s), next = now;
+        if (Ui.in(mx, my, x + 7, y + h - 31, w - 14, 11)) next = now.setShowEffects(!now.showEffects());
+        else if (Ui.in(mx, my, x + 7, y + h - 19, w - 14, 11)) next = now.setShowWithElytra(!now.showWithElytra());
+        else for (int i = scroll * COLS; i < Math.min(lookList.size(), (scroll + lookRows()) * COLS); i++) {
+            int n = i - scroll * COLS;
+            if (Ui.in(mx, my, x + 8 + n % COLS * CELL, top() + n / COLS * CELL, 20, 20) && lookList.get(i).isUnlocked(menu.player)) next = now.setCosmetic(lookList.get(i).getId());
+        }
+        if (next.equals(now)) return false;
+        Ui.click();
+        // Backpacked's own message: its handler checks the backpack and that the look is unlocked
+        Network.getPlay().sendToServer(new MessageBackpackCosmetics(index, next));
+        return true;
+    }
+
+    private void drawPicker(GuiGraphics g, int mx, int my, Augments all, PageBuilder.Tip tip) {
+        back(g, mx, my, "nexus.pack.choose");
         List<AugmentType<?>> l = choices();
         for (int i = scroll * COLS; i < Math.min(l.size(), (scroll + gridRows()) * COLS); i++) {
             int n = i - scroll * COLS, sx = x + 10 + n % COLS * CELL, sy = top() + n / COLS * CELL;
@@ -229,6 +328,7 @@ final class PackPane implements PackUi.Pane, PopupMenuHandler {
         if (name.isFocused()) commit();
         if (button != 0) return false;
         if (picking >= 0) return clickPicker(mx, my, Augments.get(s));
+        if (looks) return clickLooks(mx, my, s);
         var bays = bays(s);
         int n = BackpackedModule.bayCount(s), rh = rowH(n);
         for (int i = 0; i < n; i++) {
@@ -258,10 +358,9 @@ final class PackPane implements PackUi.Pane, PopupMenuHandler {
                 return true;
             }
         }
-        if (Ui.in(mx, my, x + 7, buttons() + 2, w - 14, 15)) {
+        if (canCustomize() && Ui.in(mx, my, x + 7, buttons() + 2, w - 14, 15)) {
             Ui.click();
-            NexusClient.startTrip();
-            Network.getPlay().sendToServer(new MessageRequestCustomisation(index));
+            openLooks();
             return true;
         }
         if (Ui.in(mx, my, x + 7, buttons() + 18, w - 14, 15)) { Ui.click(); PackUi.openOriginal(index); return true; }
@@ -306,14 +405,17 @@ final class PackPane implements PackUi.Pane, PopupMenuHandler {
 
     @Override
     public void scroll(double dy) {
-        if (picking >= 0) scroll = Math.clamp(scroll - (long) Math.signum(dy), 0, Math.max(0, (choices().size() + COLS - 1) / COLS - gridRows()));
+        if (looks) scroll = Math.clamp(scroll - (long) Math.signum(dy), 0, lookOver());
+        else if (picking >= 0) scroll = Math.clamp(scroll - (long) Math.signum(dy), 0, Math.max(0, (choices().size() + COLS - 1) / COLS - gridRows()));
     }
 
     @Override
     public boolean key(int key, int scan, int mods) {
         if (name == null || !name.isFocused()) {
-            if (key != 256 || picking < 0) return false;
+            if (key != 256 || picking < 0 && !looks) return false;
             picking = -1;
+            looks = false;
+            scroll = 0;
             return true;
         }
         if (key == 257 || key == 335 || key == 256) commit(); else name.keyPressed(key, scan, mods);

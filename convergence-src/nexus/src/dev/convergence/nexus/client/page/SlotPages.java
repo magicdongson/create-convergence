@@ -19,32 +19,61 @@ public final class SlotPages {
 
     private static Component t(String k, Object... a) { return Component.translatable(k, a); }
 
+    /** The locked slot of a backpack group under the mouse, or null. */
+    private static Slot lockedAt(NexusScreen s, String group, double mx, double my) {
+        for (Slot slot : s.getMenu().slotsOf(group))
+            if (slot.x > -1000 && !slot.isActive() && Ui.in(mx, my, s.getGuiLeft() + slot.x, s.getGuiTop() + slot.y, 16, 16)) return slot;
+        return null;
+    }
+
+    private static void drawLocked(NexusScreen s, GuiGraphics g, String group, int mx, int my, PageBuilder.Tip tip) {
+        Slot slot = lockedAt(s, group, mx, my);
+        if (slot == null) return;
+        int sx = s.getGuiLeft() + slot.x, sy = s.getGuiTop() + slot.y;
+        g.fill(sx, sy, sx + 16, sy + 16, 0x30FFFFFF);
+        tip.lines = PackUi.unlockTip(slot);
+    }
+
+    private static boolean clickLocked(NexusScreen s, String group, double mx, double my, int button) {
+        Slot slot = button == 0 ? lockedAt(s, group, mx, my) : null;
+        if (slot == null) return false;
+        if (PackUi.unlock(slot)) Ui.click();
+        return true;
+    }
+
     /** Armor, cosmetic armor, offhand and worn backpacks. */
     public static final class Equipment extends Page {
         public Equipment() { super("equipment"); }
+
+        /** A small window or a large GUI scale leaves four rows: everything moves up a little. */
+        private boolean tight() { return h < 84; }
+        private int second() { return y + (tight() ? 37 : 41); }
 
         @Override
         public void place(NexusScreen s) {
             s.row(NexusMenu.G_ARMOR, 0, x, y + 10);
             s.row(NexusMenu.G_COSMETIC, 0, x + 5 * 18, y + 10);
-            s.row(NexusMenu.G_OFFHAND, 0, x, y + 41);
+            s.row(NexusMenu.G_OFFHAND, 0, x, second());
             NexusMenu.Group packs = s.getMenu().group(NexusMenu.G_PACK_EQUIP);
-            if (packs != null) for (int i = 0; i < Math.min(6, packs.size()); i++) s.pos(packs.start() + i, x + 54 + i * 18, y + 41);
+            if (packs != null) for (int i = 0; i < Math.min(6, packs.size()); i++) s.pos(packs.start() + i, x + 54 + i * 18, second());
         }
 
         @Override
         public void draw(NexusScreen s, GuiGraphics g, int mx, int my, PageBuilder.Tip tip) {
             Ui.label(g, t("nexus.armor"), x, y, 72, Ui.dim());
             if (s.getMenu().group(NexusMenu.G_COSMETIC) != null) Ui.label(g, t("nexus.cosmetic"), x + 90, y, 72, Ui.dim());
-            Ui.label(g, t("nexus.offhand"), x, y + 31, 52, Ui.dim());
-            if (s.getMenu().group(NexusMenu.G_PACK_EQUIP) != null) Ui.label(g, t("nexus.tab.backpacks"), x + 54, y + 31, 108, Ui.dim());
+            Ui.label(g, t("nexus.offhand"), x, second() - 10, 52, Ui.dim());
+            if (s.getMenu().group(NexusMenu.G_PACK_EQUIP) != null) Ui.label(g, t("nexus.tab.backpacks"), x + 54, second() - 10, 108, Ui.dim());
+            drawLocked(s, g, NexusMenu.G_PACK_EQUIP, mx, my, tip);
             Player p = s.getMenu().player;
-            int ty = y + 64;
+            int ty = second() + (tight() ? 18 : 23), step = tight() ? 9 : 11;
             stat(g, x, ty, "nexus.stat.armor", p.getArmorValue());
             stat(g, x + 84, ty, "nexus.stat.toughness", p.getAttributeValue(Attributes.ARMOR_TOUGHNESS));
-            stat(g, x, ty + 11, "nexus.stat.damage", p.getAttributeValue(Attributes.ATTACK_DAMAGE));
-            stat(g, x + 84, ty + 11, "nexus.stat.speed", p.getAttributeValue(Attributes.ATTACK_SPEED));
+            stat(g, x, ty + step, "nexus.stat.damage", p.getAttributeValue(Attributes.ATTACK_DAMAGE));
+            stat(g, x + 84, ty + step, "nexus.stat.speed", p.getAttributeValue(Attributes.ATTACK_SPEED));
         }
+
+        @Override public boolean click(NexusScreen s, double mx, double my, int button) { return clickLocked(s, NexusMenu.G_PACK_EQUIP, mx, my, button); }
 
         private static void stat(GuiGraphics g, int x, int y, String key, double v) {
             String n = v == Math.rint(v) ? Integer.toString((int) v) : String.format(java.util.Locale.ROOT, "%.1f", v);
@@ -140,29 +169,12 @@ public final class SlotPages {
 
         @Override
         public void draw(NexusScreen s, GuiGraphics g, int mx, int my, PageBuilder.Tip tip) {
-            NexusMenu.Group gr = s.getMenu().group(id);
-            if (gr == null) return;
-            for (int i = gr.start(); i < gr.end(); i++) {
-                Slot slot = s.getMenu().slots.get(i);
-                if (slot.x < -1000 || slot.isActive()) continue;
-                int sx = s.getGuiLeft() + slot.x, sy = s.getGuiTop() + slot.y;
-                if (!Ui.in(mx, my, sx, sy, 16, 16)) continue;
-                g.fill(sx, sy, sx + 16, sy + 16, 0x30FFFFFF);
-                tip.lines = PackUi.unlockTip(slot);
-            }
+            drawLocked(s, g, id, mx, my, tip);
         }
 
         @Override
         public boolean click(NexusScreen s, double mx, double my, int button) {
-            NexusMenu.Group gr = s.getMenu().group(id);
-            if (gr == null || button != 0) return false;
-            for (int i = gr.start(); i < gr.end(); i++) {
-                Slot slot = s.getMenu().slots.get(i);
-                if (slot.x < -1000 || slot.isActive() || !Ui.in(mx, my, s.getGuiLeft() + slot.x, s.getGuiTop() + slot.y, 16, 16)) continue;
-                if (PackUi.unlock(slot)) Ui.click();
-                return true;
-            }
-            return false;
+            return clickLocked(s, id, mx, my, button);
         }
     }
 

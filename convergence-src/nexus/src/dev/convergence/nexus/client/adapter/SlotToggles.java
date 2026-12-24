@@ -34,7 +34,7 @@ public final class SlotToggles {
         NexusMenu.Group g = menu.groupOf(s.index);
         if (g == null) return null;
         return switch (g.id()) {
-            case NexusMenu.G_CURIOS, NexusMenu.G_CURIOS_COSMETIC, NexusMenu.G_TOOLS -> CURIOS ? Curios.name(s) : null;
+            case NexusMenu.G_CURIOS, NexusMenu.G_CURIOS_COSMETIC, NexusMenu.G_TOOLS, NexusMenu.G_TABLE -> CURIOS ? Curios.name(s) : null;
             case NexusMenu.G_ARMOR -> Component.translatable("nexus.armor");
             case NexusMenu.G_COSMETIC -> Component.translatable("nexus.cosmetic");
             case NexusMenu.G_OFFHAND -> Component.translatable("nexus.offhand");
@@ -45,8 +45,8 @@ public final class SlotToggles {
 
     /** What an empty tool slot is good for, or null. */
     public static Component help(NexusMenu menu, Slot s) {
-        NexusMenu.Group g = menu.group(NexusMenu.G_TOOLS);
-        return CURIOS && g != null && g.has(s.index) ? Curios.help(s) : null;
+        NexusMenu.Group g = menu.group(NexusMenu.G_TOOLS), t = menu.group(NexusMenu.G_TABLE);
+        return CURIOS && (g != null && g.has(s.index) || t != null && t.has(s.index)) ? Curios.help(s) : null;
     }
 
     private static final class Curios {

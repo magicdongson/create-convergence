@@ -268,6 +268,7 @@ public final class NexusTest {
             if (curios) reload(curios, packs);
             return;
         }
+        if (part.equals("f")) { Book.main(curios, packs); return; }
         if (part.equals("d")) {
             if (ModList.get().isLoaded("legendarysurvivaloverhaul")) body();
             if (ModList.get().isLoaded("tyzs_skills")) skills();
@@ -352,6 +353,7 @@ public final class NexusTest {
         }
         int r = -1;
         for (int i = 0; i < n; i++) if (!sat(s + i).isEmpty()) r = s + i;
+        if (r < 0) { log("nothing to wear without Ars Nouveau or Iron's Spells"); return; }
         int slot = r;
         double[] q = client(() -> { Slot x = menu().slots.get(slot); return new double[]{nexus().getGuiLeft() + x.x, nexus().getGuiTop() + x.y}; });
         hover(q[0] + 4, q[1] + 8);
@@ -799,11 +801,43 @@ public final class NexusTest {
         check("bad requests change nothing", worn().getHoverName().getString().equals("Ore bag") && augments().firstAugment().type() == last && client(() -> nexus() != null));
         // customization and back
         inPane(50, h - 40 + 9);
-        check("customize opens", until(() -> mc.screen instanceof com.mrcrayfish.backpacked.client.gui.screen.CustomiseBackpackScreen, 4000));
-        shot("74_customize");
-        press(256);
-        check("and returns to Nexus", until(() -> nexus() != null, 4000));
+        check("customize stays in Nexus", client(() -> nexus() != null));
         settle();
+        shot("74_looks");
+        check("the server says how far the locked looks are", client(() -> !menu().looks.isEmpty()));
+        var looksBefore = look();
+        inPane(50, h - 31 + 5);
+        check("particles switch", look().showEffects() != looksBefore.showEffects());
+        inPane(50, h - 19 + 5);
+        check("elytra switch", look().showWithElytra() != looksBefore.showWithElytra());
+        srv(p -> com.mrcrayfish.backpacked.common.backpack.BackpackManager.instance().unlockBackpack(p, ResourceLocation.parse("backpacked:rocket")));
+        settle();
+        inPane(20, 30); // back
+        inPane(50, h - 40 + 9);
+        shot("75_looks_unlocked");
+        for (int k = 0; k < 4; k++) inPane(8 + k * 21 + 10, 38 + 10);
+        check("an unlocked look can be chosen: " + look(), look().cosmetic().isPresent());
+        var chosen = look();
+        inPane(18, 38 + 21 + 10); // unlocked looks come first, and there are four of them
+        check("a locked look cannot be chosen", look().equals(chosen));
+        shot("76_looks_locked");
+        press(256);
+        check("Esc leaves the looks, not Nexus", client(() -> nexus() != null));
+        // more equip slots, if the pack has them locked
+        tab("equipment");
+        int eq = start(NexusMenu.G_PACK_EQUIP), worn = client(() -> menu().group(NexusMenu.G_PACK_EQUIP).size());
+        int locked = client(() -> { for (int k = eq; k < eq + worn; k++) if (!menu().slots.get(k).isActive()) return k; return -1; });
+        log("equip slots " + worn + ", first locked " + locked);
+        if (locked >= 0) {
+            srv(p -> p.giveExperienceLevels(100));
+            settle();
+            double[] q = client(() -> { Slot x = menu().slots.get(locked); return new double[]{nexus().getGuiLeft() + x.x + 8, nexus().getGuiTop() + x.y + 8}; });
+            hover(q[0], q[1]);
+            shot("77_equip_locked");
+            click(q[0], q[1], 0);
+            settle();
+            check("a backpack slot can be unlocked here", client(() -> menu().slots.get(locked).isActive()));
+        }
         // Backpacked's keys
         close();
         for (var k : new net.minecraft.client.KeyMapping[]{com.mrcrayfish.backpacked.client.Keys.KEY_BACKPACK, com.mrcrayfish.backpacked.client.Keys.KEY_MANAGEMENT}) {
@@ -830,6 +864,9 @@ public final class NexusTest {
         after.computeIfPresent("minecraft:oak_wood", (k, n) -> n / 3 * 4); // the crafting augment makes 3 of 4 logs
         check("no item was lost: " + before + " / " + after, before.values().stream().mapToInt(x -> x).sum() == after.values().stream().mapToInt(x -> x).sum());
         check("in sync: " + desync(), desync().isEmpty());
+    }
+    static com.mrcrayfish.backpacked.common.backpack.CosmeticProperties look() {
+        return worn().getOrDefault(com.mrcrayfish.backpacked.core.ModDataComponents.COSMETIC_PROPERTIES.get(), com.mrcrayfish.backpacked.common.backpack.CosmeticProperties.DEFAULT);
     }
     static int rowsOf() { try { var f = NexusScreen.class.getDeclaredField("rows"); f.setAccessible(true); return f.getInt(nexus()); } catch (ReflectiveOperationException e) { throw new RuntimeException(e); } }
     static List<? extends net.minecraft.client.gui.components.events.GuiEventListener> popupChildren() {

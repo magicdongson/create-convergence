@@ -38,6 +38,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     private static final int LEFT_W = 102, MAIN_X = 108, MAIN_W = 176, RAIL_X = 288, RAIL = 22, WIDTH = RAIL_X + RAIL, PAD = 7, BODY = 23, TAB = 20, GAP = 14;
     private static final int HIDDEN = -10000;
+    /** The crafting grid inside the left pane. */
+    static final int GRID_X = 7, GRID_Y = 8;
     private static final Field SLOT_X = field("x"), SLOT_Y = field("y");
 
     private enum Pane { MODEL, SEARCH, CRAFT, ACCESSORIES, BACKPACK }
@@ -53,8 +55,10 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     private boolean swallowRelease;
     private List<ItemStack> found = List.of();
     private final PackUi.Pane packPane;
+    private final RecipeBook book;
+    private EditBox bookSearch;
 
-    public NexusScreen(NexusMenu menu, Inventory inv, Component title) { super(menu, inv, title); packPane = PackUi.pane(menu); }
+    public NexusScreen(NexusMenu menu, Inventory inv, Component title) { super(menu, inv, title); packPane = PackUi.pane(menu); book = new RecipeBook(menu); }
 
     // ---- layout ----
 
@@ -113,6 +117,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         search.setValue(query);
         search.setResponder(q -> { query = q; paneScroll = 0; findItems(); });
         addRenderableWidget(search);
+        bookSearch = addRenderableWidget(book.init(leftPos, topPos + BODY, LEFT_W, paneH()));
         rebuildPages();
         setPane(pane);
     }
@@ -198,8 +203,10 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
             }
             case CRAFT -> {
                 for (int i = 0; i < 9; i++) if (menu.craftCellOpen(i) || menu.slots.get(NexusMenu.CRAFT + i).hasItem())
-                    pos(NexusMenu.CRAFT + i, px + 24 + i % 3 * 18, py + 12 + i / 3 * 18);
-                pos(NexusMenu.RESULT, px + 42, py + 90);
+                    pos(NexusMenu.CRAFT + i, px + GRID_X + i % 3 * 18, py + GRID_Y + i / 3 * 18);
+                pos(NexusMenu.RESULT, px + 76, py + GRID_Y + 6);
+                NexusMenu.Group t = menu.group(NexusMenu.G_TABLE);
+                if (t != null && t.size() > 0) pos(t.start(), px + 76, py + GRID_Y + 36);
             }
             case ACCESSORIES -> {
                 grid(NexusMenu.G_CURIOS, 5, px + 6, py + 8 - paneScroll, py + 8, py + paneH() - 6);
@@ -220,8 +227,11 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         pane = p;
         paneScroll = 0;
         search.visible = p == Pane.SEARCH;
+        bookSearch.visible = p == Pane.CRAFT;
+        if (p != Pane.CRAFT) book.hidden();
         setFocused(null);
         search.setFocused(false);
+        bookSearch.setFocused(false);
         if (p == Pane.SEARCH) {
             if (ClientConfig.get(ClientConfig.SEARCH_FOCUS)) { setFocused(search); search.setFocused(true); }
             findItems();
@@ -236,6 +246,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         if (g == null) return;
         String id = switch (g.id()) {
             case NexusMenu.G_CURIOS, NexusMenu.G_CURIOS_COSMETIC, NexusMenu.G_TOOLS -> "accessories";
+            case NexusMenu.G_TABLE -> { setPane(Pane.CRAFT); yield ""; }
             case NexusMenu.G_ARMOR, NexusMenu.G_OFFHAND, NexusMenu.G_COSMETIC, NexusMenu.G_PACK_EQUIP -> "equipment";
             default -> g.id();
         };
@@ -253,6 +264,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         if (menu.incomplete && age % 10 == 0) menu.retryLayout();
         if (menu.revision != builtRevision) rebuildPages();
         else if (pane == Pane.CRAFT && age % 5 == 0) placeAll(); // the grid grows when a crafting table is picked up
+        if (pane == Pane.CRAFT) book.tick();
         page.tick(this);
         if (age % 10 == 0 && (pane == Pane.SEARCH || !query.isEmpty())) findItems();
     }
@@ -260,7 +272,9 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     // ---- search ----
 
     /** All words must match. @word looks at the mod, #word at the item tags, anything else at the name. */
-    public static boolean matches(ItemStack s) {
+    public static boolean matches(ItemStack s) { return matches(s, query); }
+
+    static boolean matches(ItemStack s, String query) {
         if (query.isBlank()) return true;
         if (s.isEmpty()) return false;
         var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem());
@@ -526,9 +540,15 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         switch (pane) {
             case MODEL -> drawModel(g, x, y, h, mx, my);
             case CRAFT -> {
-                g.drawString(font, "\u2193", x + 49, y + 74, Ui.dim(), Ui.glass());
-                if (!menu.largeGrid() && ServerConfig.crafting() == ServerConfig.CraftingGrid.NEEDS_CRAFTING_TABLE)
-                    g.drawWordWrap(font, Component.translatable("nexus.craft.hint"), x + 8, y + 116, LEFT_W - 16, Ui.dim());
+                g.drawString(font, "\u2192", x + 65, y + GRID_Y + 11, Ui.dim(), Ui.glass());
+                boolean table = ServerConfig.crafting() == ServerConfig.CraftingGrid.NEEDS_CRAFTING_TABLE;
+                for (int i = 0; i < 9 && table; i++) {
+                    if (menu.craftCellOpen(i) || menu.slots.get(NexusMenu.CRAFT + i).hasItem()) continue;
+                    int cx = x + GRID_X + i % 3 * 18, cy = y + GRID_Y + i / 3 * 18;
+                    Ui.sprite(g, "slot_closed", cx, cy, 18, 18);
+                    if (Ui.in(mx, my, cx, cy, 18, 18)) tip.lines = List.of(Component.translatable("nexus.craft.hint"));
+                }
+                book.draw(g, mx, my, tip);
             }
             case BACKPACK -> packPane.draw(g, mx, my, minecraft.getTimer().getGameTimeDeltaPartialTick(false), tip);
             case SEARCH -> drawSearch(g, x, y, h, mx, my);
@@ -557,9 +577,17 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
             return;
         }
         List<MobEffectInstance> fx = ClientConfig.get(ClientConfig.EFFECTS) ? List.copyOf(menu.player.getActiveEffects()) : List.of();
+        // the level sits on its own line, and the model is cut off below it, however tall the hat
+        String level = Integer.toString(menu.player.experienceLevel);
+        int lx = (left + right - font.width(level)) / 2, ly = y + 7;
+        for (int[] o : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) g.drawString(font, level, lx + o[0], ly + o[1], 0xFF000000, false);
+        g.drawString(font, level, lx, ly, 0xFF80FF20, false);
+        if (Ui.in(mx, my, left, ly - 2, right - left, 12)) tip.lines = List.of(Component.translatable("nexus.level", menu.player.experienceLevel),
+                Component.literal(Math.round(menu.player.experienceProgress * menu.player.getXpNeededForNextLevel()) + " / " + menu.player.getXpNeededForNextLevel()).withStyle(ChatFormatting.GRAY));
+        int top = y + 18;
         if (ClientConfig.get(ClientConfig.MODEL)) {
-            int bottom = y + h - (fx.isEmpty() ? 8 : 30), size = Math.min((right - left) * 11 / 10, (bottom - y - 8) * 10 / 22);
-            InventoryScreen.renderEntityInInventoryFollowsMouse(g, left, y + 6, right, bottom, size, 0.0625f, mx, my, menu.player);
+            int bottom = y + h - (fx.isEmpty() ? 8 : 30), size = Math.min((right - left) * 11 / 10, (bottom - top) * 10 / 22);
+            InventoryScreen.renderEntityInInventoryFollowsMouse(g, left, top, right, bottom, size, 0.0625f, mx, my, menu.player);
         }
         int shown = fx.size() > 5 ? 4 : fx.size();
         for (int i = 0; i < shown; i++) {
@@ -654,7 +682,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         if (popup() != null) { popup().mouseClicked(mx, my, button); swallowRelease = popup() == null; return true; }
         if (handleClick(mx, my, button)) { swallowRelease = true; return true; }
         swallowRelease = false;
-        if (search.isFocused() && !search.isMouseOver(mx, my)) { search.setFocused(false); setFocused(null); }
+        for (EditBox b : List.of(search, bookSearch)) if (b.isFocused() && !b.isMouseOver(mx, my)) { b.setFocused(false); setFocused(null); }
         return super.mouseClicked(mx, my, button);
     }
 
@@ -685,6 +713,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
 
     private boolean handleClick(double mx, double my, int button) {
         if (pane == Pane.BACKPACK && packPane.click(mx, my, button)) return true;
+        if (pane == Pane.CRAFT && book.click(mx, my, button)) return true;
         for (SlotToggles.Toggle t : SlotToggles.of(menu))
             if (button == 0 && pressed(mx, my, leftPos + t.slot().x + 11, topPos + t.slot().y - 2, 7, 7)) { t.click().run(); return true; }
         if (button == 0 && down(NexusClient.LOCK) && slotAt(mx, my) instanceof NexusMenu.InventorySlot s && ServerConfig.on(ServerConfig.LOCKING)) {
@@ -737,6 +766,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
                 paneScroll = Math.clamp(paneScroll - (long) Math.signum(dy), 0, Math.max(0, (found.size() + FOUND_COLS - 1) / FOUND_COLS - foundRows()));
                 return true;
             }
+            if (pane == Pane.CRAFT) { book.scroll(dy); return true; }
             if (pane == Pane.ACCESSORIES) {
                 int over = Math.max(0, ((size(NexusMenu.G_CURIOS) + 4) / 5 + (size(NexusMenu.G_TOOLS) + 4) / 5) * 18 + 4 - (paneH() - 14));
                 paneScroll = Math.clamp(paneScroll - (long) Math.signum(dy) * 18, 0, (over + 17) / 18 * 18);
@@ -751,8 +781,9 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     public boolean keyPressed(int key, int scan, int mods) {
         if (popup() != null) { popup().keyPressed(key, scan, mods); return true; }
         if (pane == Pane.BACKPACK && packPane.key(key, scan, mods)) return true;
-        if (search.isFocused() && key != InputConstants.KEY_ESCAPE) {
-            search.keyPressed(key, scan, mods);
+        for (EditBox b : List.of(search, bookSearch)) {
+            if (!b.isFocused() || key == InputConstants.KEY_ESCAPE) continue;
+            b.keyPressed(key, scan, mods);
             return true; // letters must not close the screen or throw items
         }
         if (ClientConfig.get(ClientConfig.BACKPACKED) && PackUi.isOpenKey(key, scan)) {

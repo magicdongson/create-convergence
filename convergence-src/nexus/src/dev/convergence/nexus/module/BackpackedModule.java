@@ -127,6 +127,22 @@ public final class BackpackedModule implements SlotModule {
         ItemStack stack = BackpackHelper.getBackpackStack(p, index);
         BackpackInventory inv = inventory(p, index);
         if (stack.isEmpty() || inv == null) return true;
+        if (kind.equals("pack_looks")) {
+            CompoundTag all = new CompoundTag();
+            com.mrcrayfish.backpacked.data.unlock.UnlockManager.getTracker(p).ifPresent(t -> {
+                for (var look : com.mrcrayfish.backpacked.common.backpack.BackpackManager.instance().getBackpacks()) {
+                    if (t.isUnlocked(look.getId())) continue;
+                    t.getProgressTracker(look.getId()).ifPresent(x -> {
+                        CompoundTag c = new CompoundTag();
+                        c.putString("text", Component.Serializer.toJson(x.getDisplayComponent(), p.registryAccess()));
+                        c.putDouble("done", x.getCompletionProgress());
+                        all.put(look.getId().toString(), c);
+                    });
+                }
+            });
+            dev.convergence.nexus.net.Net.toPlayer(p, new dev.convergence.nexus.net.Net.Looks(menu(p), all));
+            return true;
+        }
         if (kind.equals("pack_name")) {
             String name = StringUtil.filterText(d.getString("name")).trim();
             if (name.length() > 50) return true;
@@ -180,6 +196,8 @@ public final class BackpackedModule implements SlotModule {
         inv.setChanged();
         return true;
     }
+
+    private static int menu(ServerPlayer p) { return p.containerMenu.containerId; }
 
     public static int bayCount(ItemStack stack) {
         int max = BackpackHelper.getUnlockableAugmentBays(stack).getMaxSlots();

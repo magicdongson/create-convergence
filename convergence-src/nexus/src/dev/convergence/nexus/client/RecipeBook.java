@@ -1,0 +1,260 @@
+package dev.convergence.nexus.client;
+
+import dev.convergence.nexus.NexusMenu;
+import dev.convergence.nexus.RecipeFill;
+import dev.convergence.nexus.ServerConfig;
+import dev.convergence.nexus.client.page.PageBuilder;
+import dev.convergence.nexus.net.Net;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.ChatFormatting;
+import net.minecraft.Util;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+/**
+ * Every crafting recipe, below the crafting grid. One cell per result; the ones that can be made now come first, or alone.
+ * A click asks the server to fill the grid. What can be made is worked out in small steps, a few milliseconds each tick.
+ */
+final class RecipeBook {
+    static final int TOP = 68, COLS = 5;
+    private static final long BUDGET = 3_000_000; // nanoseconds per tick
+
+    /** A result and the recipes for it. */
+    private static final class Entry {
+        final ItemStack out;
+        final List<RecipeHolder<CraftingRecipe>> recipes = new ArrayList<>(1);
+        RecipeHolder<CraftingRecipe> ready, next;
+        Entry(ItemStack out) { this.out = out; }
+    }
+
+    private static List<Entry> all = List.of();
+    private static RecipeManager builtFrom;
+    private static int builtCount = -1;
+    private static String query = "";
+    private static boolean onlyReady = true;
+
+    private final NexusMenu menu;
+    private EditBox box;
+    private List<Entry> shown = List.of();
+    private int x, y, h, scroll, at = -1, signature;
+    private boolean large, scanned;
+    private RecipeHolder<CraftingRecipe> ghost;
+
+    RecipeBook(NexusMenu menu) { this.menu = menu; }
+
+    private static Component t(String k, Object... a) { return Component.translatable(k, a); }
+
+    EditBox init(int x, int y, int w, int h) {
+        this.x = x; this.y = y; this.h = h;
+        var font = Minecraft.getInstance().font;
+        box = new EditBox(font, x + 8, y + TOP, w - 16 - 17, 14, t("nexus.book.search"));
+        box.setMaxLength(80);
+        box.setHint(t("nexus.search").copy().withStyle(ChatFormatting.DARK_GRAY));
+        box.setValue(query);
+        box.setResponder(q -> { query = q; scroll = 0; list(); });
+        return box;
+    }
+
+    private int rows() { return Math.max(1, (h - TOP - 18 - 6) / 18); }
+    private int maxScroll() { return Math.max(0, (shown.size() + COLS - 1) / COLS - rows()); }
+    private int toggleX() { return box.getX() + box.getWidth() + 3; }
+
+    // ---- contents ----
+
+    private static void build() {
+        Minecraft mc = Minecraft.getInstance();
+        RecipeManager m = mc.level.getRecipeManager();
+        var recipes = m.getAllRecipesFor(RecipeType.CRAFTING);
+        if (m == builtFrom && recipes.size() == builtCount) return;
+        builtFrom = m;
+        builtCount = recipes.size();
+        Map<ItemStack, Entry> by = new it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenCustomHashMap<>(new it.unimi.dsi.fastutil.Hash.Strategy<>() {
+            @Override public int hashCode(ItemStack s) { return ItemStack.hashItemAndComponents(s); }
+            @Override public boolean equals(ItemStack a, ItemStack b) { return a == b || a != null && b != null && ItemStack.isSameItemSameComponents(a, b); }
+        });
+        for (RecipeHolder<CraftingRecipe> r : recipes) {
+            try {
+                ItemStack out = r.value().getResultItem(mc.level.registryAccess());
+                if (out.isEmpty() || RecipeFill.plan(r.value(), true) == null) continue;
+                by.computeIfAbsent(out, k -> new Entry(out)).recipes.add(r);
+            } catch (RuntimeException e) {
+                dev.convergence.nexus.Nexus.LOG.debug("Nexus: recipe {} cannot be shown", r.id());
+            }
+        }
+        List<Entry> l = new ArrayList<>(by.values());
+        l.sort((a, b) -> ItemOrder.BY_TYPE.compare(a.out, b.out));
+        all = l;
+    }
+
+    /** One step of the search for what can be made. */
+    void tick() {
+        build();
+        RecipeFill.Pool pool = RecipeFill.Pool.of(menu, true);
+        int sig = pool.signature() * 2 + (menu.largeGrid() ? 1 : 0);
+        if (sig != signature || at < 0 && !scanned) { signature = sig; at = 0; }
+        if (at < 0) return;
+        large = menu.largeGrid();
+        long end = Util.getNanos() + BUDGET;
+        while (at < all.size() && Util.getNanos() < end) {
+            Entry e = all.get(at++);
+            e.next = null;
+            for (RecipeHolder<CraftingRecipe> r : e.recipes) if (canMake(r, pool)) { e.next = r; break; }
+        }
+        if (at < all.size()) return;
+        boolean changed = !scanned;
+        for (Entry e : all) { changed |= (e.ready == null) != (e.next == null); e.ready = e.next; }
+        at = -1;
+        scanned = true;
+        if (changed) list();
+    }
+
+    private boolean canMake(RecipeHolder<CraftingRecipe> r, RecipeFill.Pool pool) {
+        RecipeFill.Plan p = RecipeFill.plan(r.value(), large);
+        return p != null && RecipeFill.assign(p, pool, 1) != null;
+    }
+
+    private void list() {
+        List<Entry> l = new ArrayList<>(), rest = new ArrayList<>();
+        for (Entry e : all) {
+            if (e.ready == null && onlyReady || !NexusScreen.matches(e.out, query)) continue;
+            (e.ready != null ? l : rest).add(e);
+        }
+        l.addAll(rest);
+        shown = l;
+        scroll = Math.clamp(scroll, 0, maxScroll());
+    }
+
+    // ---- drawing ----
+
+    void draw(GuiGraphics g, int mx, int my, PageBuilder.Tip tip) {
+        int bx = toggleX(), by = y + TOP - 1;
+        boolean ht = Ui.in(mx, my, bx, by, 16, 16);
+        Ui.button(g, bx, by, 16, 16, onlyReady, ht);
+        g.pose().pushPose();
+        g.pose().translate(bx + 3, by + 3, 0);
+        g.pose().scale(0.625f, 0.625f, 1f);
+        Ui.icon(g, "craft", 0, 0, onlyReady ? Ui.accent() : ht ? Ui.text() : Ui.icon());
+        g.pose().popPose();
+        if (ht) tip.lines = List.of(t(onlyReady ? "nexus.book.ready" : "nexus.book.all"), t("nexus.book.toggle").copy().withStyle(ChatFormatting.GRAY));
+        ghost(g, mx, my, tip);
+        int top = y + TOP + 18;
+        if (shown.isEmpty()) {
+            if (scanned) g.drawWordWrap(Minecraft.getInstance().font, t(query.isBlank() ? "nexus.book.none" : "nexus.search.none"), x + 8, top + 3, 86, Ui.dim());
+            return;
+        }
+        for (int i = scroll * COLS; i < Math.min(shown.size(), (scroll + rows()) * COLS); i++) {
+            int n = i - scroll * COLS, sx = x + 5 + n % COLS * 18, sy = top + n / COLS * 18;
+            Entry e = shown.get(i);
+            Ui.sprite(g, e.ready == null ? "slot_closed" : "slot", sx, sy, 18, 18);
+            g.renderItem(e.out, sx + 1, sy + 1);
+            if (e.ready == null) {
+                g.pose().pushPose();
+                g.pose().translate(0, 0, 200);
+                g.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0x90101010);
+                g.pose().popPose();
+            }
+            if (e.out.getCount() > 1) Ui.corner(g, Integer.toString(e.out.getCount()), sx + 17, sy + 17, 0xFFFFFFFF);
+            if (!Ui.in(mx, my, sx, sy, 18, 18)) continue;
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 200);
+            g.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0x40FFFFFF);
+            g.pose().popPose();
+            tip.item = e.out;
+            List<Component> l = new ArrayList<>();
+            if (e.ready != null) {
+                l.add(t("nexus.book.fill").copy().withStyle(ChatFormatting.GOLD));
+                l.add(t("nexus.book.fill_most").copy().withStyle(ChatFormatting.GOLD));
+            } else {
+                l.add(t(needsTable(e) ? "nexus.craft.hint" : "nexus.book.missing").copy().withStyle(ChatFormatting.RED));
+                l.add(t("nexus.book.preview").copy().withStyle(ChatFormatting.GOLD));
+            }
+            if (ModList.get().isLoaded("emi")) l.add(t(e.recipes.size() > 1 ? "nexus.book.recipes" : "nexus.book.recipe", e.recipes.size()).copy().withStyle(ChatFormatting.GRAY));
+            tip.lines = l;
+        }
+        int max = maxScroll();
+        if (max > 0) {
+            int hh = rows() * 18, len = Math.max(10, hh * rows() / (rows() + max));
+            Ui.sprite(g, "thumb", x + 96, top + (hh - len) * scroll / max, 4, len);
+        }
+    }
+
+    private boolean needsTable(Entry e) {
+        if (menu.largeGrid() || ServerConfig.crafting() != ServerConfig.CraftingGrid.NEEDS_CRAFTING_TABLE) return false;
+        for (var r : e.recipes) if (RecipeFill.plan(r.value(), false) != null) return false;
+        return true;
+    }
+
+    /** The recipe that was clicked without having the items, drawn faintly in the empty grid. */
+    private void ghost(GuiGraphics g, int mx, int my, PageBuilder.Tip tip) {
+        if (ghost == null) return;
+        for (Slot s : menu.slotsOf(NexusMenu.G_CRAFT)) if (s.hasItem()) { ghost = null; return; }
+        RecipeFill.Plan p = RecipeFill.plan(ghost.value(), true);
+        RecipeFill.Pool pool = RecipeFill.Pool.of(menu, false);
+        for (int i = 0; i < p.cell().length; i++) {
+            int gx = x + NexusScreen.GRID_X + p.cell()[i] % 3 * 18 + 1, gy = y + NexusScreen.GRID_Y + p.cell()[i] / 3 * 18 + 1;
+            Ingredient in = p.need().get(i);
+            ItemStack[] any = in.getItems();
+            if (any.length == 0) continue;
+            ItemStack s = any[(int) (Util.getMillis() / 1200 % any.length)];
+            boolean have = pool.kinds.stream().anyMatch(in::test);
+            g.fill(gx, gy, gx + 16, gy + 16, have ? 0x30FFFFFF : 0x50D04030);
+            g.renderFakeItem(s, gx, gy);
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 200);
+            g.fill(gx, gy, gx + 16, gy + 16, 0x70202020);
+            g.pose().popPose();
+            if (Ui.in(mx, my, gx, gy, 16, 16)) { tip.item = s; tip.lines = List.of(); }
+        }
+    }
+
+    // ---- input ----
+
+    boolean click(double mx, double my, int button) {
+        if (button == 0 && Ui.in(mx, my, toggleX(), y + TOP - 1, 16, 16)) {
+            onlyReady = !onlyReady;
+            scroll = 0;
+            list();
+            Ui.click();
+            return true;
+        }
+        int top = y + TOP + 18, col = (int) Math.floor((mx - x - 5) / 18), row = (int) Math.floor((my - top) / 18);
+        if (col < 0 || col >= COLS || row < 0 || row >= rows() || button > 1) return false;
+        int i = (scroll + row) * COLS + col;
+        if (i >= shown.size() || !menu.getCarried().isEmpty()) return false;
+        Entry e = shown.get(i);
+        Ui.click();
+        if (button == 1) {
+            if (ModList.get().isLoaded("emi")) Emi.show(e.out);
+        } else if (e.ready == null) {
+            ghost = e.recipes.get(0);
+        } else {
+            ghost = null;
+            CompoundTag d = new CompoundTag();
+            d.putString("id", e.ready.id().toString());
+            d.putBoolean("most", net.minecraft.client.gui.screens.Screen.hasShiftDown());
+            PacketDistributor.sendToServer(new Net.Data(menu.containerId, "recipe", NexusMenu.G_CRAFT, d));
+        }
+        return true;
+    }
+
+    void scroll(double dy) { scroll = Math.clamp(scroll - (long) Math.signum(dy), 0, maxScroll()); }
+    void hidden() { ghost = null; }
+
+    private static final class Emi {
+        static void show(ItemStack s) { dev.emi.emi.api.EmiApi.displayRecipes(dev.emi.emi.api.stack.EmiStack.of(s)); }
+    }
+}

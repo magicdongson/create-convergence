@@ -9,6 +9,7 @@
     "nexus_calendar",
     "nexus_thermometer",
     "nexus_speedometer",
-    "nexus_wind"
+    "nexus_wind",
+    "nexus_crafting_table"
   ]
 }

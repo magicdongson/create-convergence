@@ -26,6 +26,8 @@ public final class EmiCompat implements EmiPlugin {
             @Override public List<Slot> getCraftingSlots(NexusMenu m) { return m.slotsOf(NexusMenu.G_CRAFT); }
             @Override public Slot getOutputSlot(NexusMenu m) { return m.slots.get(NexusMenu.RESULT); }
             @Override public boolean supportsRecipe(EmiRecipe e) {
+                boolean infusing = e.getCategory().getId().toString().equals("flavorbuffs:infusing"); // food and infusion, made in any grid
+                if (infusing) return true;
                 if (e.getCategory() != VanillaEmiRecipeCategories.CRAFTING || !e.supportsRecipeTree()) return false;
                 var p = net.minecraft.client.Minecraft.getInstance().player;
                 return p != null && p.containerMenu instanceof NexusMenu m && m.largeGrid() || !(e instanceof EmiCraftingRecipe c) || c.canFit(2, 2);

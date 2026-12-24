@@ -511,6 +511,12 @@ release and a readable version on the `showcase` branch. It never commits to `ma
 Stats without a display name (they showed as `attribute.name...` in Nexus) are named in
 `minecraft/resourcepacks/Convergence Fixes/assets/convergence/lang/en_us.json`. Add new ones there.
 
+## 2026-12-23: Nexus recipe book, crafting table slot, backpack looks
+- Crafting tab: recipe book below the grid (search, craftable only, click fills, shift-click fills as much as possible, right-click opens the recipe).
+  A slot next to the grid holds a crafting table, for the 3x3 grid. The player's level is above the model.
+- Backpacks: looks, particles, elytra setting and the locked equip slots are handled inside Nexus; Backpacked's own screens are no longer needed.
+- Design notes: end of `nexus/INTEGRATIONS.md`. Tests: parts a, b, c and f of `nexustest`.
+
 ## 2026-12-23: sleeping bags (Comforts 9.0.5, from Modrinth)
 - A bag is used on the ground at night: it unrolls, you sleep, and in the morning it is packed up again. The bed's spawn point stays. Hammocks do the
   opposite, day to dusk, which nothing else in the pack does early on, so they were kept.

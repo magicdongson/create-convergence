@@ -57,6 +57,14 @@ public final class Net {
         @Override public Type<LockSync> type() { return TYPE; }
     }
 
+    /** How far the player is with the backpack looks that are still locked: id -> {text, done}. */
+    public record Looks(int menuId, CompoundTag progress) implements CustomPacketPayload {
+        public static final Type<Looks> TYPE = new Type<>(Nexus.rl("looks"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Looks> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Looks::menuId, ByteBufCodecs.TRUSTED_COMPOUND_TAG, Looks::progress, Looks::new);
+        @Override public Type<Looks> type() { return TYPE; }
+    }
+
     public static void register(RegisterPayloadHandlersEvent e) {
         PayloadRegistrar r = e.registrar("1").optional();
         r.playToServer(Open.TYPE, Open.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) NexusMenu.open(p); });
@@ -70,6 +78,9 @@ public final class Net {
         });
         r.playToClient(Layout.TYPE, Layout.CODEC, (m, c) -> {
             if (c.player().containerMenu instanceof NexusMenu menu && menu.containerId == m.menuId()) menu.applyLayout(m.layout());
+        });
+        r.playToClient(Looks.TYPE, Looks.CODEC, (m, c) -> {
+            if (c.player().containerMenu instanceof NexusMenu menu && menu.containerId == m.menuId()) menu.looks = m.progress();
         });
         r.playToClient(LockSync.TYPE, LockSync.CODEC, (m, c) -> Locks.clientMask = m.mask());
     }

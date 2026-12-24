@@ -1,0 +1,9 @@
+{
+  "order": 899,
+  "size": 1,
+  "icon": "nexus:slot/tool_crafting_table",
+  "render_toggle": false,
+  "validators": [
+    "curios:tag"
+  ]
+}

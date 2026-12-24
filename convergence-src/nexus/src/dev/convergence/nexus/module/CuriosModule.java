@@ -43,6 +43,7 @@ public final class CuriosModule implements SlotModule {
     public void addSlots(NexusMenu menu, Player p, CompoundTag desc) {
         ICuriosItemHandler inv = CuriosApi.getCuriosInventory(p).orElse(null);
         List<Slot> worn = new ArrayList<>(), cosmetic = new ArrayList<>();
+        List<Slot> table = new ArrayList<>();
         java.util.TreeMap<Integer, Slot> tools = new java.util.TreeMap<>();
         for (Tag t : desc.getList("types", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) t;
@@ -52,9 +53,14 @@ public final class CuriosModule implements SlotModule {
                 for (int i = 0; i < Math.min(c.getInt("n"), 100); i++) tools.put(tool + i, slot(menu, p, h, c.getString("id"), i, false));
                 continue;
             }
+            if (c.getString("id").equals(NexusMenu.TABLES.location().getPath())) {
+                for (int i = 0; i < c.getInt("n"); i++) table.add(slot(menu, p, h, c.getString("id"), i, false));
+                continue;
+            }
             for (int i = 0; i < c.getInt("n"); i++) worn.add(slot(menu, p, h, c.getString("id"), i, false));
             for (int i = 0; i < c.getInt("c"); i++) cosmetic.add(slot(menu, p, h, c.getString("id"), i, true));
         }
+        menu.addGroup(NexusMenu.G_TABLE, table);
         menu.addGroup(NexusMenu.G_TOOLS, List.copyOf(tools.values()));
         menu.addGroup(NexusMenu.G_CURIOS, worn);
         menu.addGroup(NexusMenu.G_CURIOS_COSMETIC, cosmetic);
@@ -66,6 +72,10 @@ public final class CuriosModule implements SlotModule {
             menu.incomplete = true; // Curios has not told this client about the slot yet
             return new NexusMenu.DeadSlot();
         }
-        return new CurioSlot(p, stacks, i, id, 0, 0, h.getRenders(), h.getActiveStates(), h.canToggleRendering(), cosmetic, cosmetic);
+        return new CurioSlot(p, stacks, i, id, 0, 0, h.getRenders(), h.getActiveStates(), h.canToggleRendering(), cosmetic, cosmetic) {
+            private boolean one() { return id.startsWith(dev.convergence.nexus.Tools.SLOT); } // a tool, not a pile of them
+            @Override public int getMaxStackSize() { return one() ? 1 : super.getMaxStackSize(); }
+            @Override public int getMaxStackSize(net.minecraft.world.item.ItemStack s) { return one() ? 1 : super.getMaxStackSize(s); }
+        };
     }
 }

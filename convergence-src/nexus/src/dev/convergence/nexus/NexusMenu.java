@@ -9,13 +9,16 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleContainer;
@@ -29,8 +32,8 @@ import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.ResultSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.TransientCraftingContainer;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -43,7 +46,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 public final class NexusMenu extends AbstractContainerMenu {
     public static final int RESULT = 0, CRAFT = 1, ARMOR = 10, OFFHAND = 14, MAIN = 15, HOTBAR = 42, TRASH = 51, MODULES = 52;
     public static final String G_MAIN = "main", G_HOTBAR = "hotbar", G_CRAFT = "craft", G_ARMOR = "armor", G_OFFHAND = "offhand";
-    public static final String G_CURIOS = "curios", G_TOOLS = "tools", G_CURIOS_COSMETIC = "curios_cosmetic", G_COSMETIC = "cosmetic_armor";
+    public static final String G_CURIOS = "curios", G_TOOLS = "tools", G_TABLE = "crafting_table", G_CURIOS_COSMETIC = "curios_cosmetic", G_COSMETIC = "cosmetic_armor";
     public static final String G_PACK_EQUIP = "backpack_equip", G_PACK = "backpack/";
     public static final EquipmentSlot[] ARMOR_SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
@@ -66,6 +69,8 @@ public final class NexusMenu extends AbstractContainerMenu {
     public int revision;
     /** Client: some described slots had no client data yet and were filled with placeholders. */
     public boolean incomplete;
+    /** Client: progress towards locked backpack looks, once the server has answered. */
+    public CompoundTag looks = new CompoundTag();
 
     /** Server. */
     public NexusMenu(int id, Inventory inv) {
@@ -298,11 +303,32 @@ public final class NexusMenu extends AbstractContainerMenu {
         sp.connection.send(new ClientboundContainerSetSlotPacket(containerId, incrementStateId(), RESULT, out));
     }
 
+    /** Things that open the 3x3 grid, in their own slot or in the inventory. The slot is a Curios slot, so its tag is one of Curios'. */
+    public static final TagKey<Item> TABLES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("curios", "nexus_crafting_table"));
+
+    private boolean hasTable() {
+        for (Slot s : slotsOf(G_TABLE)) if (s.getItem().is(TABLES)) return true;
+        return player.getInventory().contains(s -> s.is(TABLES));
+    }
+
+    /** Puts the grid's items back into the inventory. @return false if something did not fit; it is still in the grid */
+    boolean returnGrid() {
+        boolean all = true;
+        for (int i = CRAFT; i < CRAFT + 9; i++) {
+            Slot s = slots.get(i);
+            if (!s.hasItem()) continue;
+            ItemStack stack = s.getItem();
+            toInventory(stack, false);
+            if (stack.isEmpty()) s.set(ItemStack.EMPTY); else { s.setChanged(); all = false; }
+        }
+        return all;
+    }
+
     public boolean largeGrid() {
         return switch (ServerConfig.crafting()) {
             case GRID_2X2 -> false;
             case GRID_3X3 -> true;
-            case NEEDS_CRAFTING_TABLE -> player.getInventory().contains(s -> s.is(Items.CRAFTING_TABLE));
+            case NEEDS_CRAFTING_TABLE -> hasTable();
         };
     }
 
@@ -325,6 +351,10 @@ public final class NexusMenu extends AbstractContainerMenu {
         ItemStack stack = slot.getItem();
         ItemStack before = stack.copy();
         boolean fromInventory = index >= MAIN && index < HOTBAR + 9;
+        if (fromInventory && !view.startsWith(G_PACK) && stack.is(TABLES) && slotsOf(G_TABLE).stream().noneMatch(Slot::hasItem) && moveTo(stack, G_TABLE)) {
+            if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY, before); else slot.setChanged();
+            return ItemStack.EMPTY; // one is enough: a stack's other tables stay where they are
+        }
         if (index == RESULT) {
             if (!toInventory(stack, true)) return ItemStack.EMPTY;
             slot.onQuickCraft(stack, before);
@@ -381,7 +411,8 @@ public final class NexusMenu extends AbstractContainerMenu {
     public void moduleAction(ServerPlayer p, String kind, String group, CompoundTag data) {
         if (refresh(p) || !groups.containsKey(group)) return;
         flush(p);
-        for (SlotModule m : Modules.active()) if (m.action(p, kind, group, data)) break;
+        if (kind.equals("recipe")) RecipeFill.fill(p, this, ResourceLocation.tryParse(data.getString("id")), data.getBoolean("most"));
+        else for (SlotModule m : Modules.active()) if (m.action(p, kind, group, data)) break;
         broadcastChanges();
     }
 
