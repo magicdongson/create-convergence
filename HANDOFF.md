@@ -517,6 +517,11 @@ Stats without a display name (they showed as `attribute.name...` in Nexus) are n
 - Backpacks: looks, particles, elytra setting and the locked equip slots are handled inside Nexus; Backpacked's own screens are no longer needed.
 - Design notes: end of `nexus/INTEGRATIONS.md`. Tests: parts a, b, c and f of `nexustest`.
 
+## 2026-12-23: Crafting Tree (own mod `convergence-src/craftingtree`, read its `README.md`)
+- `Y` over an item shows how it is made (left) and what it makes (right), for every recipe type EMI knows. Client only.
+- EMI's own recipe tree and the mods found on Modrinth and CurseForge only show "made from"; that is why it is our own.
+- Test: `nexustest` test `tree`, 21 of 21 with a small mod list; not yet with the whole pack. New pages that are no recipes: add their id to `HIDDEN` in `Tree.java`.
+
 ## 2026-12-23: sleeping bags (Comforts 9.0.5, from Modrinth)
 - A bag is used on the ground at night: it unrolls, you sleep, and in the morning it is packed up again. The bed's spawn point stays. Hammocks do the
   opposite, day to dusk, which nothing else in the pack does early on, so they were kept.

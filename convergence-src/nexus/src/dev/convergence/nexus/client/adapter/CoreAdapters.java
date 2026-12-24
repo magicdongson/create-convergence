@@ -90,7 +90,14 @@ public final class CoreAdapters {
 
     private static final class EmiCalls {
         static void all() { dev.emi.emi.api.EmiApi.displayAllRecipes(); }
-        static void tree() { dev.emi.emi.api.EmiApi.viewRecipeTree(); }
+        /** Our own tree if that mod is there, else EMI's. */
+        static void tree() {
+            if (ModList.get().isLoaded("craftingtree")) try {
+                Class.forName("dev.convergence.craftingtree.CraftingTree").getMethod("open", ItemStack.class).invoke(null, ItemStack.EMPTY);
+                return;
+            } catch (ReflectiveOperationException e) { dev.convergence.nexus.Nexus.LOG.warn("Nexus: the crafting tree did not open: {}", e.toString()); }
+            dev.emi.emi.api.EmiApi.viewRecipeTree();
+        }
         static void search(String q) { dev.emi.emi.api.EmiApi.setSearchText(q); }
     }
 
