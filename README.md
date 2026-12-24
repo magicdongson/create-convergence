@@ -1,7 +1,7 @@
 <!-- Made by tools/showcase.py after every push. Do not edit. -->
 # Create: Convergence
 
-Everything runs on gears. **183** mods, **945** quests, **3,062** custom recipes, **12** mods made for this pack.
+Everything runs on gears. **184** mods, **953** quests, **3,076** custom recipes, **13** mods made for this pack.
 
 This is the short version. **[Download the full interactive page](../../releases/download/showcase-page/create-convergence.html)** and open it in a browser. Both are rebuilt after every push.
 
@@ -12,6 +12,7 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-24**
 
+- The Convergence Armor: a nearly unkillable last set, made from every big mod's best armor
 - Website: a third smaller, easier on phones and with the keyboard
 - Animals, chests and other mods' storage open inside Nexus
 - Showcase page: steadier layout, working wish buttons, and ready to be a website
@@ -26,7 +27,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - Add the Crafting Tree: everything an item is made from and used in, on the Y key
 - Nexus: recipe book, a slot for a crafting table, player level, and backpack looks without leaving the inventory
 - Fix pink blocks on the chopping board, the storage link and terminals, the Eldritch Altar's look and washed-out dishes
-- Fruit trees: own leaves for every fruit in Ashen's muted colours, few of them blooming, three sizes
 
 ## What do you want to do?
 
@@ -58,6 +58,7 @@ Easiest first.
 - **Alloy Gear:** Armor and tools for the pack's alloys: bronze (Create: Alloyed), brass (Create) and constantan (Immersive Engineering); alloy set bonuses and tool perks; molten metals and cast heads for Create Weaponry; trim material effects scaled by armour tier.
 - **Block XP:** Configurable experience for breaking any block, vanilla or modded.
 - **Brass Terminal:** A Create-styled storage network: Storage Links connect Item Vaults, chests and barrels to a Storage Terminal or Crafting Terminal with search, sorting and a network-refilling crafting grid.
+- **Convergence Armor:** The last armor of the pack, made of the best set of every big mod. Wear all four pieces and almost nothing can kill you. Each part has colors of its own.
 - **Firebox:** An early burner for Create's Basin: burns coal, needs an Encased Fan blowing into it, and gets hot enough to melt soft metals. Brass, steel and the hotter metals still need a Blaze Burner.
 - **Flavor Buffs:** Foods grant fitting potion effects (fish: water breathing, chili: fire resistance), works on modded foods by keywords and tags.
 - **Nexus Inventory:** One inventory screen for equipment, accessories, backpacks, crafting, magic, skills, survival, quests and travel. Every integration is optional.
@@ -156,9 +157,9 @@ The Gauntlet, The Harbinger: the Eye, Defeat The Harbinger, The Leviathan: the E
 
 <img src="art/bn_convergence.png" width="420" alt="VII · Convergence">
 
-<details><summary>VII · Convergence: 17 quests</summary>
+<details><summary>VII · Convergence: 25 quests</summary>
 
-Ancient Metal Ingot, Ignitium Ingot, Witherite Ingot, Cursium Ingot, Black Steel Ingot, Essence Of The Storm, Abyssal Egg, Gauntlet Of Guard, Monstrous Horn, Void Core, Divine Soulshard, Creative Blaze Cake, Creative Motor, Creative Energy, Creative Fluid Tank, Creative Crate, Convergence
+Ancient Metal Ingot, Ignitium Ingot, Witherite Ingot, Cursium Ingot, Black Steel Ingot, Essence Of The Storm, Abyssal Egg, Gauntlet Of Guard, Monstrous Horn, Void Core, Divine Soulshard, Creative Blaze Cake, Creative Motor, Creative Energy, Creative Fluid Tank, Creative Crate, Convergence, The Last Armor, Convergent Alloy, Convergence Core, Convergence Helmet, Convergence Chestplate, Convergence Leggings, Convergence Boots, Unkillable
 
 </details>
 
