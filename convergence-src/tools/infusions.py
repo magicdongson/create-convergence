@@ -10,7 +10,8 @@ ARS = "bastion bombegrante dawnberry flashpine frostaya lightchee mendosteen sou
 DRINKS = {
     "legendarysurvivaloverhaul": [f + "_juice" for f in "apple beetroot cactus carrot chorus_fruit glistering_melon glow_berries golden_apple golden_carrot melon pumpkin sweet_berries".split()],
     "farmersdelight": ["apple_cider", "hot_cocoa", "melon_juice"],
-    "wildorchard": [f + "_juice" for f in "pear plum orange cherry black_apple gildfruit enchanted_golden_apple root_fruit golden_root_fruit".split()] + ["lemonade", "coconut_water", "coffee", "espresso", "latte", "mocha", "iced_coffee"],
+    "wildorchard": [f + "_juice" for f in "pear plum orange cherry black_apple gildfruit enchanted_golden_apple root_fruit golden_root_fruit".split()] + ["lemonade", "coconut_water", "coffee", "espresso", "latte", "mocha", "iced_coffee",
+                    "sun_fern_tea", "ice_fern_tea", "golden_sun_tea", "golden_ice_tea", "twin_fern_tea", "iraqi_chai"],
     "farmers_spell": ["goodberry_juice", "pumpkin_juice", "butterbeer", "arcane_cocoa"],
     "arsdelight": [f + k for f in ARS for k in ("_tea", "_hornbeer")],
     "ends_delight": ["bubble_tea", "chorus_flower_tea", "chorus_fruit_milk_tea", "chorus_fruit_wine"],
@@ -38,8 +39,18 @@ INFUSIONS = {
     "withered": dict(reagents=["flavorbuffs:reagents/wither_rose"], colour="8a8a9a", gives=["strength:80:1", "resistance:80"], lasts=80, after=["wither:8:1", "weakness:30"]),
     "volatile": dict(reagents=["flavorbuffs:reagents/blaze_powder", "flavorbuffs:reagents/gunpowder"], colour="ff5a14", gives=["strength:60:2", "speed:60:1", "fire_resistance:60"], lasts=60, special="burst"),
 }
+# The strongest ones, for the end of the game: an essence is made of a potion that is already at level II or long. potion: name, its good versions, effect.
+ESSENCES = {
+    "mighty": dict(potion="strength", of=["strong_strength", "long_strength"], gives="strength:240:1", colour="d8483a"),
+    "swift": dict(potion="swiftness", of=["strong_swiftness", "long_swiftness"], gives="speed:240:1", colour="6ac8e8"),
+    "renewing": dict(potion="regeneration", of=["strong_regeneration", "long_regeneration"], gives="regeneration:60:1", colour="e87ab8"),
+    "fireproof": dict(potion="fire_resistance", of=["long_fire_resistance"], gives="fire_resistance:480", colour="f09a3a"),
+    "nocturnal": dict(potion="night_vision", of=["long_night_vision"], gives="night_vision:480", colour="7a7af0"),
+}
+for _n, _e in ESSENCES.items(): INFUSIONS[_n] = dict(reagents=[f"flavorbuffs:reagents/{_e['potion']}_essence"], last=2, level=1, colour=_e["colour"], gives=[_e["gives"]])
 OWN_TAGS = {"coffee": ["?wildorchard:ground_coffee"], "washed_redstone": ["flavorbuffs:washed_redstone"], "blaze_powder": ["minecraft:blaze_powder"], "gunpowder": ["minecraft:gunpowder"], "packed_ice": ["minecraft:packed_ice"],
             "ghast_tear": ["minecraft:ghast_tear"], "echo_shard": ["minecraft:echo_shard"], "wither_rose": ["minecraft:wither_rose"]}
+OWN_TAGS.update({e["potion"] + "_essence": [f"flavorbuffs:{e['potion']}_essence"] for e in ESSENCES.values()})
 PRICE = {"energized": "Energy Crash when it ends", "overcharged": "Strains the heart; a second one can kill. Heavy crash when it ends", "phased": "Throws you somewhere nearby when it ends",
          "hushed": "The dark catches up when it ends", "withered": "Withers you when it ends", "volatile": "Bursts when it ends: keep away from friends"}
 FEEL = {"energized": "Speed, Haste and Quick Hands now, an Energy Crash later. Milk does not help.", "overcharged": "Your heart hurts every ten seconds. Do not take another stimulant now.", "phased": "You will be thrown a few blocks away when this ends.",
@@ -60,6 +71,11 @@ ART = {  # 7x7: 0 outline, 1 dark, 2 colour, 3 light
     "phased": "..000..\n.02220.\n0231320\n0210120\n0221220\n.02220.\n..000..",
     "hushed": "..00...\n.0320..\n032000.\n0320...\n0322000\n.022230\n..0000.",
     "withered": ".00000.\n0333330\n0103010\n0332330\n.03230.\n.03030.\n..0.0..",
+    "mighty": ".....00\n....030\n00.0320\n030320.\n.0220..\n030030.\n00..00.",
+    "swift": "0000...\n033200.\n.003320\n0332210\n.003320\n033200.\n0000...",
+    "renewing": "..000..\n..030..\n0003000\n0333220\n0002000\n..020..\n..000..",
+    "fireproof": "0000000\n0332220\n0320220\n0200120\n0200110\n.02110.\n..000..",
+    "nocturnal": ".......\n..000..\n.03320.\n0301020\n.03220.\n..000..\n.......",
     "volatile": "....0.0\n...030.\n..01000\n.02210.\n0322210\n0222210\n.00000.",
 }
 
@@ -162,6 +178,38 @@ WASHED = """
 """
 
 
+# an essence: a small corked flask, a glowing drop of the potion in dark glass with a band of netherite
+FLASK = """
+................
+......000.......
+.....0ab10......
+......0b0.......
+.....0ggg0......
+......0h0.......
+.....0hgg0......
+....0h455g0.....
+...0h455431g0...
+...0h554332g0...
+...0mnnnnnmm0...
+...0h433221g0...
+....0g3221g0....
+.....0gggg0.....
+......0000......
+................
+"""
+
+
+def flask(colour):
+    c, dark = rgb(colour), (12, 6, 10)
+    p = {"0": (18, 14, 18, 255), "a": rgb("8a6a48"), "b": rgb("6a4a30"), "g": rgb("4a4650"), "h": rgb("8c8894"), "m": rgb("2e2a2e"), "n": rgb("5a5054"),
+         "1": mix(c, dark, .55), "2": mix(c, dark, .35), "3": mix(c, dark, .15), "4": mix(c, (255, 255, 255), .2), "5": mix(c, (255, 255, 255), .55)}
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for y, row in enumerate(FLASK.strip("\n").split("\n")):
+        for x, ch in enumerate(row):
+            if ch != ".": img.putpixel((x, y), p[ch])
+    return img
+
+
 # what a food fills beyond hunger: a gold rim around the hunger icon of the Ashen pack, like the water mod rims its drops
 RIM = """
 .....00..
@@ -212,6 +260,14 @@ def main():
             lang[f"flavorbuffs.infusion.{n}.price"] = PRICE[n]
             lang["effect.flavorbuffs." + n] = name; lang[f"effect.flavorbuffs.{n}.description"] = FEEL[n]
             picture("mob_effect/" + n, icon(n))
+    for e in ESSENCES.values():
+        n = e["potion"] + "_essence"
+        picture("item/" + n, flask(e["colour"]))
+        save(f"assets/flavorbuffs/models/item/{n}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "flavorbuffs:item/" + n}})
+        lang["item.flavorbuffs." + n] = "Essence of " + e["potion"].replace("_", " ").title()
+        potions = [{"type": "neoforge:components", "items": "minecraft:potion", "components": {"minecraft:potion_contents": {"potion": "minecraft:" + v}}} for v in e["of"]]
+        save(f"data/flavorbuffs/recipe/essence/{e['potion']}.json", {"type": "minecraft:crafting_shapeless", "category": "misc", "group": "essence",
+             "ingredients": [potions[0] if len(potions) == 1 else {"type": "neoforge:compound", "children": potions}, {"item": "minecraft:dragon_breath"}, {"item": "minecraft:netherite_scrap"}], "result": {"id": "flavorbuffs:" + n, "count": 2}})
     lang.update({"emi.category.flavorbuffs.infusing": "Food Infusion", "flavorbuffs.reagent": "Craft with any food: %s", "effect.flavorbuffs.quick_hands": "Quick Hands", "effect.flavorbuffs.quick_hands.description": "Attacks and places blocks faster.",
                  "effect.flavorbuffs.energy_crash": "Energy Crash", "effect.flavorbuffs.energy_crash.description": "Slower steps, swings and digging. Milk does not help.", "item.flavorbuffs.washed_redstone": "Washed Redstone",
                  "death.attack.flavorbuffs.overcharge": "%1$s's heart could not keep up", "death.attack.flavorbuffs.overcharge.player": "%1$s's heart could not keep up while fighting %2$s"})

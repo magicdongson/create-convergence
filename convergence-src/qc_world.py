@@ -38,7 +38,11 @@ chapter("lso", "&aLegendary Survival", LSO + "canteen", "world", "Thirst, temper
     Q("l.medkit", "item:" + LSO + "medkit", None, "For when it is really bad. Keep one at home and one in your backpack.", "l.bandage", 0, -5.5, opt=True),
     Q("l.herbs", "item:" + LSO + "healing_herbs", None, "Two flowers and two seeds. Your first medicine, and part of every better one.", "l.aid", -2, -2.5),
     Q("l.heart", "item:" + LSO + "heart_container", None, "Nine Heart Fragments make one. Use it and you have more health for good. Search mineshafts, jungle temples, buried treasure and bastions for the pieces.", "l.medkit", -2, -5.5, size=1.25, sh="hexagon", xp=80),
-    Q("l.sun", "item:" + LSO + "sun_fern_seeds", None, "Break the Sun Ferns you find in hot places. Plant the seeds at home and you always have leaves for warm string.", "l.herbs", -4, -2.5, opt=True),
+    Q("l.sun", "item:" + LSO + "sun_fern_seeds", None, "Break the Sun Ferns you find in hot places. Plant the seeds at home and you always have leaves for warm string and tea.", "l.herbs", -4, -2.5, opt=True),
+    Q("l.tea", "item:wildorchard:sun_fern_tea", None, "Three leaves and sugar in a stockpot of water, then a Glass Bottle for each cup. A heated Create mixer works too. It keeps the heat off for three minutes and quenches some of your thirst.\n"
+      "Ice Ferns, from cold places, make the tea against the cold.", "l.sun", -6, -2.5, opt=True),
+    Q("l.goldtea", "item:wildorchard:twin_fern_tea", None, "About one ripe fern in a hundred turns &6gold&r. One gold leaf and a Honey Bottle make three cups that stop heat or cold completely for four minutes. "
+      "With a gold leaf of each fern the tea stops both, for three minutes.", "l.tea", -8, -2.5, opt=True, size=1.25, sh="hexagon", xp=80),
     Q("l.cal", "item:sereneseasons:calendar", "Season calendar", "Eight sheets of paper around a clock. Look at it before you plant: many crops stop growing in the wrong season.\n"
       "A glass greenhouse with a Greenhouse Radiator keeps them growing all year.", "l.intro", -2, 0, size=1.25, xp=30),
     Q("l.sensor", "item:sereneseasons:season_sensor", None, "Gives a redstone signal that follows the season. Connect it to your heaters and they start by themselves when winter comes.", "l.cal", -4, 0, opt=True),

@@ -861,7 +861,7 @@
 ]
 ],
 "create immersiveengineering": [
-221,
+223,
 [
 "aeronauticswinds:thermometer",
 "cataclysm:mechanical_fusion_anvil",
@@ -893,7 +893,7 @@
 ]
 ],
 "create kaleidoscope_cookery": [
-35,
+36,
 [
 "ends_delight:ender_noodle",
 "farmersdelight:dumplings",
@@ -917,7 +917,7 @@
 ]
 ],
 "create legendarysurvivaloverhaul": [
-13,
+18,
 [
 "legendarysurvivaloverhaul:cold_string",
 "legendarysurvivaloverhaul:warm_string",
@@ -1003,7 +1003,7 @@
 ]
 ],
 "create simulated": [
-37,
+38,
 [
 "create:andesite_alloy",
 "simulated:velocity_sensor",
@@ -1027,7 +1027,7 @@
 ]
 ],
 "create thaumaturge": [
-187,
+188,
 [
 "alloygear:molten_thaumium",
 "alloygear:molten_void_metal",
@@ -1080,7 +1080,7 @@
 ]
 ],
 "create wildorchard": [
-21,
+27,
 [
 "wildorchard:honeyed_apple_slice",
 "wildorchard:coffee_beans",
@@ -1765,6 +1765,14 @@
 "kaleidoscope_nether:braised_lion_head"
 ]
 ],
+"kaleidoscope_cookery legendarysurvivaloverhaul": [
+5,
+[
+"wildorchard:golden_ice_tea",
+"wildorchard:golden_sun_tea",
+"wildorchard:ice_fern_tea"
+]
+],
 "kaleidoscope_cookery lendersdelight": [
 26,
 [
@@ -1835,7 +1843,7 @@
 ]
 ],
 "kaleidoscope_cookery wildorchard": [
-68,
+75,
 [
 "wildorchard:apple_seeds",
 "betternether:black_apple_seed",
@@ -1874,6 +1882,14 @@
 1,
 [
 "legendarysurvivaloverhaul:seasonal_calendar"
+]
+],
+"legendarysurvivaloverhaul wildorchard": [
+10,
+[
+"wildorchard:golden_ice_tea",
+"wildorchard:golden_sun_tea",
+"wildorchard:ice_fern_tea"
 ]
 ],
 "natures_spirit wildorchard": [

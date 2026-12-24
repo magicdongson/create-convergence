@@ -219,5 +219,75 @@
    "flavorbuffs:reagents/gunpowder"
   ],
   "colour": "ff5a14"
+ },
+ "mighty": {
+  "last": 2,
+  "level": 1,
+  "gives": [
+   "strength:240:1"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/strength_essence"
+  ],
+  "colour": "d8483a"
+ },
+ "swift": {
+  "last": 2,
+  "level": 1,
+  "gives": [
+   "speed:240:1"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/swiftness_essence"
+  ],
+  "colour": "6ac8e8"
+ },
+ "renewing": {
+  "last": 2,
+  "level": 1,
+  "gives": [
+   "regeneration:60:1"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/regeneration_essence"
+  ],
+  "colour": "e87ab8"
+ },
+ "fireproof": {
+  "last": 2,
+  "level": 1,
+  "gives": [
+   "fire_resistance:480"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/fire_resistance_essence"
+  ],
+  "colour": "f09a3a"
+ },
+ "nocturnal": {
+  "last": 2,
+  "level": 1,
+  "gives": [
+   "night_vision:480"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/night_vision_essence"
+  ],
+  "colour": "7a7af0"
  }
 }

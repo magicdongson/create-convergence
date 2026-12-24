@@ -1,0 +1,31 @@
+{
+ "type": "kaleidoscope_cookery:stockpot",
+ "soup_base": "minecraft:water",
+ "ingredients": [
+  {
+   "item": "kaleidoscope_cookery:dried_tea_leaves"
+  },
+  {
+   "item": "kaleidoscope_cookery:dried_tea_leaves"
+  },
+  {
+   "item": "kaleidoscope_cookery:dried_tea_leaves"
+  },
+  {
+   "item": "minecraft:sugar"
+  },
+  {
+   "item": "minecraft:sugar"
+  },
+  {
+   "item": "minecraft:sugar"
+  }
+ ],
+ "result": {
+  "id": "wildorchard:iraqi_chai",
+  "count": 3
+ },
+ "carrier": {
+  "item": "minecraft:glass_bottle"
+ }
+}

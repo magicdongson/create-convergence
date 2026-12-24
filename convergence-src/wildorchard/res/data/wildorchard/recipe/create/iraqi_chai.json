@@ -1,0 +1,50 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:mixing",
+ "heat_requirement": "heated",
+ "ingredients": [
+  {
+   "item": "kaleidoscope_cookery:dried_tea_leaves"
+  },
+  {
+   "item": "kaleidoscope_cookery:dried_tea_leaves"
+  },
+  {
+   "item": "kaleidoscope_cookery:dried_tea_leaves"
+  },
+  {
+   "item": "minecraft:sugar"
+  },
+  {
+   "item": "minecraft:sugar"
+  },
+  {
+   "item": "minecraft:sugar"
+  },
+  {
+   "item": "minecraft:glass_bottle"
+  },
+  {
+   "item": "minecraft:glass_bottle"
+  },
+  {
+   "item": "minecraft:glass_bottle"
+  },
+  {
+   "type": "fluid_stack",
+   "amount": 750,
+   "fluid": "minecraft:water"
+  }
+ ],
+ "results": [
+  {
+   "id": "wildorchard:iraqi_chai",
+   "count": 3
+  }
+ ]
+}

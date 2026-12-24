@@ -83,7 +83,8 @@ public final class FlavorBuffs {
     /** Effects that do the same on every level: where a better food would raise the level, these last longer instead. */
     private static final Set<String> FLAT = Set.of("minecraft:fire_resistance", "minecraft:water_breathing", "minecraft:night_vision", "minecraft:invisibility", "minecraft:slow_falling", "minecraft:dolphins_grace",
             "farmersdelight:comfort", "farmersdelight:nourishment", "kaleidoscope_cookery:vigor", "kaleidoscope_cookery:preservation", "kaleidoscope_cookery:sulfur", "kaleidoscope_cookery:mustard",
-            "kaleidoscope_cookery:tundra_strider", "ars_nouveau:magic_find");
+            "kaleidoscope_cookery:tundra_strider", "ars_nouveau:magic_find",
+            "legendarysurvivaloverhaul:heat_immunity", "legendarysurvivaloverhaul:cold_immunity", "legendarysurvivaloverhaul:temperature_immunity");
 
     static boolean flat(Holder<MobEffect> effect) { return FLAT.contains(effect.getRegisteredName()); }
 
@@ -154,15 +155,27 @@ public final class FlavorBuffs {
 
     private record Given(MobEffectInstance effect, double chance) {}
 
-    /** The flavor of a food and what its infusion adds. Where both give the same effect the stronger one counts, then the longer. */
+    /**
+     * The flavor of a food and what its infusion adds. Where both give the same effect the better one counts; if one is stronger and
+     * the other longer both do, the longer first, because the game goes back to it once the stronger one is over.
+     */
     private static java.util.Collection<Given> given(ItemStack stack, FoodProperties food, Infusion by) {
         Map<Holder<MobEffect>, Given> all = new LinkedHashMap<>();
         Tier tier = tierFor(stack);
         Flavor flavor = config.flavorOf(stack);
         for (Eff eff : flavor.effects) all.put(eff.effect, new Given(Infusion.on(eff.on(food, config, tier, flavor.time), by), eff.chance));
-        if (by != null) for (MobEffectInstance i : by.given()) all.merge(i.getEffect(), new Given(i, 1), (a, b) ->
-                a.effect.getAmplifier() > b.effect.getAmplifier() || a.effect.getAmplifier() == b.effect.getAmplifier() && a.effect.getDuration() > b.effect.getDuration() ? a : b);
-        return all.values();
+        List<Given> out = new ArrayList<>();
+        if (by != null) for (MobEffectInstance i : by.given()) {
+            Given own = all.get(i.getEffect()), more = new Given(i, 1);
+            if (own == null) { all.put(i.getEffect(), more); continue; }
+            int stronger = Integer.compare(own.effect.getAmplifier(), i.getAmplifier()), longer = Integer.compare(own.effect.getDuration(), i.getDuration());
+            if (stronger * longer < 0) {
+                out.add(longer > 0 ? own : more);
+                all.put(i.getEffect(), longer > 0 ? more : own);
+            } else if (stronger < 0 || longer < 0) all.put(i.getEffect(), more);
+        }
+        out.addAll(all.values());
+        return out;
     }
 
     private static void onTooltip(ItemTooltipEvent e) {

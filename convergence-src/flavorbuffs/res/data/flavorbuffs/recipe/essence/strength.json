@@ -1,0 +1,40 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "essence",
+ "ingredients": [
+  {
+   "type": "neoforge:compound",
+   "children": [
+    {
+     "type": "neoforge:components",
+     "items": "minecraft:potion",
+     "components": {
+      "minecraft:potion_contents": {
+       "potion": "minecraft:strong_strength"
+      }
+     }
+    },
+    {
+     "type": "neoforge:components",
+     "items": "minecraft:potion",
+     "components": {
+      "minecraft:potion_contents": {
+       "potion": "minecraft:long_strength"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "item": "minecraft:dragon_breath"
+  },
+  {
+   "item": "minecraft:netherite_scrap"
+  }
+ ],
+ "result": {
+  "id": "flavorbuffs:strength_essence",
+  "count": 2
+ }
+}

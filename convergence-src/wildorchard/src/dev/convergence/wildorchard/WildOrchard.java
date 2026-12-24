@@ -112,7 +112,8 @@ public final class WildOrchard {
         guest("subterrous", "root_fruit_stew", p -> new Item(p.stacksTo(16).craftRemainder(Items.BOWL).food(food(9, 0.7F).usingConvertsTo(Items.BOWL).build())));
         item("golden_fruit_salad", p -> new Item(p.stacksTo(16).craftRemainder(Items.BOWL).food(blessed(food(9, 1F).alwaysEdible().usingConvertsTo(Items.BOWL), 2, 0).build())));
         for (String n : List.of("roasted_coffee_beans", "ground_coffee")) item(n, Item::new);
-        for (String n : List.of("coffee", "espresso", "iced_coffee")) item(n, p -> new Drink(p, bottled(1, 0.2F)));
+        for (String n : List.of("coffee", "espresso", "iced_coffee", "iraqi_chai")) item(n, p -> new Drink(p, bottled(1, 0.2F)));
+        for (String n : List.of("sun_fern_tea", "ice_fern_tea", "golden_sun_tea", "golden_ice_tea", "twin_fern_tea")) guest("legendarysurvivaloverhaul", n, p -> new Drink(p, bottled(1, 0.2F)));
         item("latte", p -> new Drink(p, bottled(3, 0.4F)));
         item("mocha", p -> new Drink(p, bottled(4, 0.4F)));
         item("chocolate_coffee_beans", p -> new Item(p.food(food(2, 0.3F).fast().alwaysEdible().build())));

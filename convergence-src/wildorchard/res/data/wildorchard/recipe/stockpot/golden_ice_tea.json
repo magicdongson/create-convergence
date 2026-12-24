@@ -1,0 +1,25 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "legendarysurvivaloverhaul"
+  }
+ ],
+ "type": "kaleidoscope_cookery:stockpot",
+ "soup_base": "minecraft:water",
+ "ingredients": [
+  {
+   "item": "legendarysurvivaloverhaul:ice_fern_gold_leaf"
+  },
+  {
+   "item": "minecraft:honey_bottle"
+  }
+ ],
+ "result": {
+  "id": "wildorchard:golden_ice_tea",
+  "count": 3
+ },
+ "carrier": {
+  "item": "minecraft:glass_bottle"
+ }
+}

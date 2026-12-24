@@ -13,7 +13,7 @@
 			image: "convergence:textures/quests/bn_lso.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: 3.0d
+			x: 1.0d
 			y: -7.952d
 		}
 	]
@@ -520,6 +520,57 @@
 				}
 			]
 			x: -4.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["2DA585786AF5F347"]
+			id: "447B4BE5CEA484A5"
+			optional: true
+			rewards: [
+				{
+					id: "508A20C6F679146C"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "5081CBBDD6B5DCCD"
+					item: {
+						count: 1
+						id: "wildorchard:sun_fern_tea"
+					}
+					type: "item"
+				}
+			]
+			x: -6.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["447B4BE5CEA484A5"]
+			id: "39B69FFFDC1AB956"
+			optional: true
+			rewards: [
+				{
+					id: "485BCEA3343A046B"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4CB75B4D3C8A7981"
+					item: {
+						count: 1
+						id: "wildorchard:twin_fern_tea"
+					}
+					type: "item"
+				}
+			]
+			x: -8.0d
 			y: -2.5d
 		}
 		{

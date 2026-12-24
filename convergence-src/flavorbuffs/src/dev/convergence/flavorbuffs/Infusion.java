@@ -65,7 +65,9 @@ record Infusion(String id, List<TagKey<Item>> reagents, double last, int level, 
         boolean flat = FlavorBuffs.flat(e.getEffect());  // no level to gain: at least it does not get shorter for it
         double last = flat && by.level > 0 ? Math.max(1, by.last) : by.last;
         int ticks = e.isInfiniteDuration() ? e.getDuration() : Math.max(1, (int) (e.getDuration() * last));
-        return new MobEffectInstance(e.getEffect(), ticks, flat ? e.getAmplifier() : e.getAmplifier() + by.level, e.isAmbient(), e.isVisible(), e.showIcon());
+        int level = flat ? e.getAmplifier() : e.getAmplifier() + by.level;
+        if (e.getEffect().is(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE)) level = Math.max(e.getAmplifier(), Math.min(level, 3)); // at V nothing could hurt any more
+        return new MobEffectInstance(e.getEffect(), ticks, level, e.isAmbient(), e.isVisible(), e.showIcon());
     }
 
     /** What comes of a food when this is added to it, or null if that would change nothing. Caffeine and energy add up. */

@@ -46,6 +46,9 @@ final class Infusions {
     static final DeferredHolder<DataComponentType<?>, DataComponentType<Infusion>> INFUSION = COMPONENTS.register("infusion", () ->
             DataComponentType.<Infusion>builder().persistent(Infusion.CODEC).networkSynchronized(Infusion.STREAM).build());
     static final DeferredHolder<Item, Item> WASHED_REDSTONE = ITEMS.register("washed_redstone", () -> new Item(new Item.Properties()));
+    /** Made of upgraded potions; as reagents they give the strongest infusions. Recipes, art and names: tools/infusions.py. */
+    private static final java.util.List<DeferredHolder<Item, Item>> ESSENCES = java.util.stream.Stream.of("strength", "swiftness", "regeneration", "fire_resistance", "night_vision")
+            .<DeferredHolder<Item, Item>>map(n -> ITEMS.register(n + "_essence", () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)))).toList();
     /** Its level also sets how fast blocks are placed, see FlavorBuffsClient. */
     static final DeferredHolder<MobEffect, MobEffect> QUICK_HANDS = EFFECTS.register("quick_hands", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0xE8B070) {}
             .addAttributeModifier(Attributes.ATTACK_SPEED, id("quick_hands"), 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
@@ -72,7 +75,10 @@ final class Infusions {
         InfusingRecipe.register(bus);
         bus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(() -> CauldronInteraction.WATER.map().put(Items.REDSTONE, Infusions::wash)));
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
-            if (e.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("ingredients"))) e.accept(WASHED_REDSTONE.get());
+            if (e.getTabKey().location().equals(ResourceLocation.withDefaultNamespace("ingredients"))) {
+                e.accept(WASHED_REDSTONE.get());
+                ESSENCES.forEach(i -> e.accept(i.get()));
+            }
         });
         NeoForge.EVENT_BUS.addListener(Infusions::ended);
     }

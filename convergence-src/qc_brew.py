@@ -26,6 +26,7 @@ chapter("brew", "&6Coffee & Infusions", W + "coffee", "world", "Wake up, dig fas
     Q("cb.mocha", f"item:{W}mocha", None, "A latte with cocoa. It adds a few extra hearts.", "cb.coffee", 12.5, -1.25),
     Q("cb.iced", f"item:{W}iced_coffee", None, "Coffee, ice and sugar, in the crafting grid. Keeps the heat off you too.", "cb.coffee", 12.5, 0.25),
     Q("cb.sweets", f"item:{W}tiramisu+item:{W}chocolate_coffee_beans", "Dessert Counts", "Coffee you can chew. Both hold caffeine, so be careful with washed redstone.", "cb.coffee", 10, -4, opt=True),
+    Q("cb.chai", f"item:{W}iraqi_chai", None, "Three dried tea leaves and a lot of sugar, in a stockpot of water or a heated Create mixer. Strong, sweet and served in a small glass. Offer one to every guest.", "cb.intro", 0, -2.5, opt=True),
     # infusions without a price --------------------------------------------------------------------------------
     Q("cb.lasting", EAT + "lasting", "Lasting", "Eat a food infused with &credstone&r. Its own effects last almost twice as long.", "cb.intro", -2.5, -1.5, icon="minecraft:redstone"),
     Q("cb.potent", EAT + "potent", "Potent", "Eat a food infused with &eglowstone dust&r. Its own effects are one level stronger, for half the time.", "cb.intro", -2.5, 1.5, icon="minecraft:glowstone_dust"),
@@ -50,4 +51,12 @@ chapter("brew", "&6Coffee & Infusions", W + "coffee", "world", "Wake up, dig fas
     Q("cb.hushed", EAT + "hushed", "Hushed", "An &3Echo Shard&r makes you invisible and lets you see at night. When it ends, darkness closes in.", "cb.price", -1, 5.5, icon="minecraft:echo_shard", xp=50),
     Q("cb.withered", EAT + "withered", "Withered", "A &8Wither Rose&r gives Strength II and Resistance. Then you wither.", "cb.price", 1, 5.5, icon="minecraft:wither_rose", xp=50),
     Q("cb.volatile", EAT + "volatile", "Volatile", "&6Blaze powder and gunpowder&r: Strength III for a minute, then you go off like a small bomb. Blocks are safe. Friends are not.", "cb.price", 3, 5.5, icon="minecraft:gunpowder", xp=60),
+    # essences: the strongest infusions ------------------------------------------------------------------------
+    Q("cb.essence", "check", "Bottled Power", "Potions can do more than be drunk. Craft an &6upgraded potion&r (level II or long) with &dDragon's Breath&r and a &8Netherite Scrap&r, and you get two &dEssences&r.\n---\n"
+      "Each infuses one food. The food's own effects get a level stronger and last twice as long, and the power of the potion comes on top. There is no price to pay later.", "cb.price", 0, 7.5, size=1.25, sh="hexagon", icon=FB + "strength_essence", xp=40),
+    Q("cb.mighty", EAT + "mighty", "Mighty", "&cEssence of Strength&r: Strength II for four minutes.", "cb.essence", -4, 9.5, icon=FB + "strength_essence", xp=100),
+    Q("cb.swift", EAT + "swift", "Swift", "&bEssence of Swiftness&r: Speed II for four minutes.", "cb.essence", -2, 9.5, icon=FB + "swiftness_essence", xp=100),
+    Q("cb.renewing", EAT + "renewing", "Renewing", "&dEssence of Regeneration&r: Regeneration II for a whole minute.", "cb.essence", 0, 9.5, icon=FB + "regeneration_essence", xp=100),
+    Q("cb.fireproof", EAT + "fireproof", "Fireproof", "&6Essence of Fire Resistance&r: eight minutes in which lava is only warm.", "cb.essence", 2, 9.5, icon=FB + "fire_resistance_essence", xp=100),
+    Q("cb.nocturnal", EAT + "nocturnal", "Nocturnal", "&9Essence of Night Vision&r: eight minutes without a torch.", "cb.essence", 4, 9.5, icon=FB + "night_vision_essence", xp=100),
 ], xp=25, accent=(190, 130, 80), icons=[W + "coffee", FB + "washed_redstone"])

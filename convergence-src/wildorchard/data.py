@@ -153,6 +153,22 @@ def coffee(compost):
     return [B["coffee_beans"]], [B[n] for n in ("coffee", "espresso", "latte", "mocha", "iced_coffee", "chocolate_coffee_beans", "tiramisu", "coffee_cherries")]
 
 
+def teas():
+    """Tea of Legendary Survival's ferns, in a stockpot or a heated Create mixer; the gold leaves are rare, so one is enough for three cups."""
+    L, honey = "legendarysurvivaloverhaul:", "minecraft:honey_bottle"
+    names = []
+    for name, parts in (("sun_fern_tea", [L + "sun_fern_leaf"] * 3 + ["minecraft:sugar"]), ("ice_fern_tea", [L + "ice_fern_leaf"] * 3 + ["minecraft:sugar"]),
+                        ("golden_sun_tea", [L + "sun_fern_gold_leaf", honey]), ("golden_ice_tea", [L + "ice_fern_gold_leaf", honey]),
+                        ("twin_fern_tea", [L + "sun_fern_gold_leaf", L + "ice_fern_gold_leaf", honey]),
+                        ("iraqi_chai", ["kaleidoscope_cookery:dried_tea_leaves"] * 3 + ["minecraft:sugar"] * 3)):
+        on = lambda *mods: {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": m} for m in (() if name == "iraqi_chai" else ("legendarysurvivaloverhaul",)) + mods]} if mods or name != "iraqi_chai" else {}
+        recipe("stockpot/" + name, {**on(), "type": "kaleidoscope_cookery:stockpot", "soup_base": "minecraft:water", "ingredients": [item(p) for p in parts], "result": stack(W + name, 3), "carrier": item("minecraft:glass_bottle")})
+        recipe("create/" + name, {**on("create"), "type": "create:mixing", "heat_requirement": "heated", "ingredients": [item(p) for p in parts + ["minecraft:glass_bottle"] * 3] + [{"type": "fluid_stack", "amount": 750, "fluid": "minecraft:water"}], "results": [stack(W + name, 3)]})
+        drink(name, 6, 3)
+        names.append(W + name)
+    return names
+
+
 def main():
     shutil.rmtree(DATA, ignore_errors=True)
     seeds_all, slices, jams, juices, pies, fruits, leaves, saplings, hanging, dried, compost = [], [], [], [], [], [], [], [], [], [], {}
@@ -202,6 +218,7 @@ def main():
     # apple pie, apple cider, apple juice and fruit salad already have a recipe elsewhere in the pack: no second one here
     guests(slices, jams, juices, dried, compost)
     coffee_seeds, coffee_foods = coffee(compost)
+    coffee_foods += teas()
     tag("wildorchard/tags/item/dried_fruit", dried)
     tag("wildorchard/tags/item/slices", slices); tag("wildorchard/tags/item/jams", jams)
     shapeless("jam_toast", ["minecraft:bread", "#wildorchard:jams"], W + "jam_toast", 2)

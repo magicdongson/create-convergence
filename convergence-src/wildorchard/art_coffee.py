@@ -163,6 +163,45 @@ def tiramisu():
     return img
 
 
+SUN = ramp("4a1f0e 7a3a16 a8602a c98a48 e0b57c")
+ICE = ramp("1f3a44 35606c 5a8c96 8ab4ba bcd8da")
+GOLD = ramp("5a3c10 8f6a1e c49a36 e6c868 f6e8a8")
+
+
+def tea(c, leaf=False, other=None):
+    """A jug of fern tea; a gold leaf floats in the strong kinds, and the tea of both ferns is half and half."""
+    img = jug(c)
+    if other:
+        right = jug(other)
+        for x in range(7, 16):
+            for y in range(16): img.putpixel((x, y), right.getpixel((x, y)))
+    if leaf: dots(img, "..43\n.432\n321.\n1...", (5, 8), {str(i): v for i, v in enumerate(GOLD)})
+    return img
+
+
+def istikan():
+    """Iraqi chai: strong and red, in the small waisted glass, on its saucer with a spoon."""
+    img, red = new(), ramp("2e0c08 5c1a0e 8e2e16 b84e22 d88a48")
+    dots(img, """
+...c.......
+....c......
+...c.......
+.edddddc...
+.e44332c...
+.b43321b...
+..b321b....
+..b321b....
+.b43321b...
+.b44321b...
+.b33211b...
+..bcccb....
+affddddeeb.
+.abbbbbbba.""", (2, 1), {**{str(i): v for i, v in enumerate(red)}, "a": JUG[0], "b": JUG[1], "c": JUG[2], "d": JUG[3], "e": JUG[4], "f": GOLD[3]})
+    for x, y in ((10, 12), (11, 11), (12, 10), (13, 9), (13, 8)): img.putpixel((x, y), GOLD[2])
+    img.putpixel((14, 7), GOLD[4])
+    return img
+
+
 def main(lang):
     looks = {}
     for i in range(5):
@@ -173,7 +212,8 @@ def main(lang):
                 save(f"models/{n}.json", {"parent": "minecraft:block/cross", "render_type": "minecraft:cutout", "textures": {"cross": NS + n}})
     save("blockstates/coffee_bush.json", {"variants": looks})  # the game picks one by position, as with Ashen's berry bushes
     things = {"coffee_cherries": cherries(), "coffee_beans": beans(RAW), "roasted_coffee_beans": beans(ROAST), "ground_coffee": heap(ROAST),
-              "coffee": jug(BREW), "espresso": espresso(), "latte": jug(MILKY, FOAM), "mocha": jug(CHOC, FOAM), "iced_coffee": iced(), "chocolate_coffee_beans": coated(), "tiramisu": tiramisu()}
+              "coffee": jug(BREW), "espresso": espresso(), "latte": jug(MILKY, FOAM), "mocha": jug(CHOC, FOAM), "iced_coffee": iced(), "chocolate_coffee_beans": coated(), "tiramisu": tiramisu(),
+              "sun_fern_tea": tea(SUN), "ice_fern_tea": tea(ICE), "golden_sun_tea": tea(SUN, True), "golden_ice_tea": tea(ICE, True), "twin_fern_tea": tea(SUN, True, ICE), "iraqi_chai": istikan()}
     for n, img in things.items():
         store(img, "item/" + n); flat(n); lang["item.wildorchard." + n] = n.replace("_", " ").title()
     lang["item.wildorchard.coffee_beans"] = "Green Coffee Beans"

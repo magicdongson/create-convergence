@@ -1,0 +1,45 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "legendarysurvivaloverhaul"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "create"
+  }
+ ],
+ "type": "create:mixing",
+ "heat_requirement": "heated",
+ "ingredients": [
+  {
+   "item": "legendarysurvivaloverhaul:sun_fern_gold_leaf"
+  },
+  {
+   "item": "legendarysurvivaloverhaul:ice_fern_gold_leaf"
+  },
+  {
+   "item": "minecraft:honey_bottle"
+  },
+  {
+   "item": "minecraft:glass_bottle"
+  },
+  {
+   "item": "minecraft:glass_bottle"
+  },
+  {
+   "item": "minecraft:glass_bottle"
+  },
+  {
+   "type": "fluid_stack",
+   "amount": 750,
+   "fluid": "minecraft:water"
+  }
+ ],
+ "results": [
+  {
+   "id": "wildorchard:twin_fern_tea",
+   "count": 3
+  }
+ ]
+}

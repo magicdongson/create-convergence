@@ -289,6 +289,31 @@
 		}
 		{
 			dependencies: ["1E39C3C3DCADB49D"]
+			id: "7540B9AFB1E25C19"
+			optional: true
+			rewards: [
+				{
+					id: "24CAB5EE5847F9C2"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "166EDE7D6DF6CB74"
+					item: {
+						count: 1
+						id: "wildorchard:iraqi_chai"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["1E39C3C3DCADB49D"]
 			icon: {
 				id: "minecraft:redstone"
 			}
@@ -669,6 +694,150 @@
 			]
 			x: 3.0d
 			y: 5.5d
+		}
+		{
+			dependencies: ["548331F8484E3C82"]
+			icon: {
+				id: "flavorbuffs:strength_essence"
+			}
+			id: "73DF0A05921067EC"
+			rewards: [
+				{
+					id: "1D4935DA3606ED3B"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "5E8DDDFB2DF3D1D0"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["73DF0A05921067EC"]
+			icon: {
+				id: "flavorbuffs:strength_essence"
+			}
+			id: "0721AF2194B1FEAA"
+			rewards: [
+				{
+					id: "39F29D1A1D1E40FB"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/mighty"
+					criterion: ""
+					id: "7622C5563749C83E"
+					type: "advancement"
+				}
+			]
+			x: -4.0d
+			y: 9.5d
+		}
+		{
+			dependencies: ["73DF0A05921067EC"]
+			icon: {
+				id: "flavorbuffs:swiftness_essence"
+			}
+			id: "51E147FB8D702DD3"
+			rewards: [
+				{
+					id: "2A079F27E5F39063"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/swift"
+					criterion: ""
+					id: "767B38D003D24A89"
+					type: "advancement"
+				}
+			]
+			x: -2.0d
+			y: 9.5d
+		}
+		{
+			dependencies: ["73DF0A05921067EC"]
+			icon: {
+				id: "flavorbuffs:regeneration_essence"
+			}
+			id: "14B7181C4023C5E0"
+			rewards: [
+				{
+					id: "2BD3A635658D7D99"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/renewing"
+					criterion: ""
+					id: "2D6B931001ACE34E"
+					type: "advancement"
+				}
+			]
+			x: 0.0d
+			y: 9.5d
+		}
+		{
+			dependencies: ["73DF0A05921067EC"]
+			icon: {
+				id: "flavorbuffs:fire_resistance_essence"
+			}
+			id: "5CC90B58D11DD183"
+			rewards: [
+				{
+					id: "49CB9E120C8F8AEF"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/fireproof"
+					criterion: ""
+					id: "638CF2933ABF829B"
+					type: "advancement"
+				}
+			]
+			x: 2.0d
+			y: 9.5d
+		}
+		{
+			dependencies: ["73DF0A05921067EC"]
+			icon: {
+				id: "flavorbuffs:night_vision_essence"
+			}
+			id: "62C444B9B492FD17"
+			rewards: [
+				{
+					id: "7C369A681753942D"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/nocturnal"
+					criterion: ""
+					id: "350D919D5893E434"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: 9.5d
 		}
 	]
 }
