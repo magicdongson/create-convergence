@@ -4,7 +4,7 @@ Create-centred modpack: cross-mod progression, custom mods (Brass Terminal, Bloc
 Ashen-styled resource bundle. Full technical notes: **HANDOFF.md**. Player overview: **CONVERGENCE-README.md**.
 
 **See everything in the pack:** [read it on GitHub](https://github.com/magicdongson/create-convergence/tree/showcase#readme), or
-[download the interactive page](https://github.com/magicdongson/create-convergence/releases/download/showcase/create-convergence.html) and open it in a browser.
+[download the interactive page](https://github.com/magicdongson/create-convergence/releases/download/showcase-page/create-convergence.html) and open it in a browser.
 Both rebuild themselves after every push to `main`.
 
 ## Set up (friend / new machine)

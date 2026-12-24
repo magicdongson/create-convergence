@@ -2,7 +2,7 @@
   index.html   the full page, pictures included, so the one file can be sent to anyone
   README.md    the short version, for reading on GitHub (with art/)
   mods.json    names, descriptions and icons from Modrinth, reused when Modrinth cannot be reached
-GitHub runs this after every push to main (.github/workflows/showcase.yml): the page goes to the "showcase" release and
+GitHub runs this after every push to main (.github/workflows/showcase.yml): the page goes to the "showcase-page" release and
 the short version to the "showcase" branch. Nothing it makes is committed to main. The look is in showcase.template.html.
 
   python tools/showcase.py [--offline]
@@ -234,7 +234,7 @@ def markdown(d):
     esc = lambda s: s.replace("|", "\\|").replace("<", "&lt;")
     L = ["<!-- Made by tools/showcase.py after every push. Do not edit. -->", "# Create: Convergence", "",
          "Everything runs on gears. " + ", ".join(f"**{a}** {b}" for a, b in d["stats"]) + ".", "",
-         "This is the short version. **[Download the full interactive page](../../releases/download/showcase/create-convergence.html)** and open it in a browser. Both are rebuilt after every push.", "",
+         "This is the short version. **[Download the full interactive page](../../releases/download/showcase-page/create-convergence.html)** and open it in a browser. Both are rebuilt after every push.", "",
          "[What's new](#whats-new) · [What do you want to do?](#what-do-you-want-to-do) · [Made for this pack](#made-for-this-pack) · [Quest book](#quest-book) · [Every mod](#every-mod)", "", "## What's new", ""]
     day = None
     for n in d["news"][:12]:

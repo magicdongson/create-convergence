@@ -488,7 +488,7 @@ Findings and open decisions of the audit: `AUDIT.md`.
 
 ## 2026-12-23: showcase page
 `tools/showcase.py` builds a page of the whole pack from committed files (quest book, mod map, wishes, mods, git log); the look is in
-`tools/showcase.template.html`. `.github/workflows/showcase.yml` runs it after each push to `main` and puts the page in the `showcase`
+`tools/showcase.template.html`. `.github/workflows/showcase.yml` runs it after each push to `main` and puts the page in the `showcase-page`
 release and a readable version on the `showcase` branch. It never commits to `main`. Do not edit that branch by hand.
 - It reads `MODS` in `qc_web.py`, and `WISHES` and `LABEL` in `qc_goals.py`, without running those files: keep them plain data.
 - "What's new" is the commit list, so a clear commit title is also the patch note.
