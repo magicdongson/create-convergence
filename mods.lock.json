@@ -1035,6 +1035,14 @@
   "text": "Vanilla-style atmosphere for Minecraft without shaders: depth haze, sun glare, swaying grass, water ripples, wildlife and weather details."
  },
  {
+  "file": "lootr-neoforge-1.21.1-1.11.38.128.jar",
+  "sha1": "29c6b2b42aa3e6b6fd5df8a9277871185c859fd6",
+  "size": 1177461,
+  "url": "https://cdn.modrinth.com/data/EltpO5cN/versions/ptToQiRD/lootr-neoforge-1.21.1-1.11.38.128.jar",
+  "project": "EltpO5cN",
+  "version": "1.21.1-1.11.38.128"
+ },
+ {
   "file": "luminous-loot-0.1.jar",
   "sha1": "9af261f9e82df7f32d8159879f7bf8745069c326",
   "size": 2669340,

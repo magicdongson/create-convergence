@@ -654,4 +654,5 @@ Test: `run.py NAME script --shaders PACK.zip ...`. After changing the pack: `too
 - `controlling` (search in Key Binds) and its library `searchables` are in `mods.lock.json`. Client only.
 - Test script line `keybinds` opens that screen.
 - **The Ravenous is removed** on request. Our recipes and aspects that name it are conditional on the mod, so they simply switch off; Bio-Scanner uses its own recipe without it.
+- **Lootr** is in `mods.lock.json` (client and server): each player gets their own loot from world chests, and BetterEnd/BetterNether chests convert too.
 - **Glowing mobs were solid colour** with a shader pack (own Iron's Spells summons, spectral arrows): `LateDraws` painted the outline mask on the screen. It now leaves `rendertype_outline` alone.
