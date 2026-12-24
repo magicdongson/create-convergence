@@ -54,6 +54,7 @@ public final class LateDraws {
         boolean flat = FLAT.contains(type);
         ShaderInstance shader = RenderSystem.getShader();
         if (!flat && (shader == null || shader instanceof ExtendedShader || shader instanceof FallbackShader)) return false;
+        if (shader != null && shader == GameRenderer.getRendertypeOutlineShader()) return false; // glowing mobs: a mask for the outline, not a picture
         if (ShadowRenderingState.areShadowsCurrentlyBeingRendered()) { if (flat) mesh.close(); return flat; }
         MeshData copy = copy(mesh, flat ? DefaultVertexFormat.POSITION_TEX_COLOR : shader.getVertexFormat());
         if (copy == null) return false;

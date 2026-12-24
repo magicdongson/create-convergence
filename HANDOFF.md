@@ -654,3 +654,4 @@ Test: `run.py NAME script --shaders PACK.zip ...`. After changing the pack: `too
 - `controlling` (search in Key Binds) and its library `searchables` are in `mods.lock.json`. Client only.
 - Test script line `keybinds` opens that screen.
 - **The Ravenous is removed** on request. Our recipes and aspects that name it are conditional on the mod, so they simply switch off; Bio-Scanner uses its own recipe without it.
+- **Glowing mobs were solid colour** with a shader pack (own Iron's Spells summons, spectral arrows): `LateDraws` painted the outline mask on the screen. It now leaves `rendertype_outline` alone.
