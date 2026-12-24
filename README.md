@@ -12,6 +12,7 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-24**
 
+- Website: a third smaller, easier on phones and with the keyboard
 - Animals, chests and other mods' storage open inside Nexus
 - Showcase page: steadier layout, working wish buttons, and ready to be a website
 - Fern teas instead of fern potions, Iraqi chai, and Essences that add a potion's effect to any food
@@ -26,7 +27,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - Nexus: recipe book, a slot for a crafting table, player level, and backpack looks without leaving the inventory
 - Fix pink blocks on the chopping board, the storage link and terminals, the Eldritch Altar's look and washed-out dishes
 - Fruit trees: own leaves for every fruit in Ashen's muted colours, few of them blooming, three sizes
-- Give every fruit its own effect, stack food buffs up to double, infuse each food, show hunger icons
 
 ## What do you want to do?
 
@@ -493,7 +493,7 @@ Waste Not, Chop Chop, Unravelling, Take It Apart, Out in the Rain, Laundry Day, 
 | [Ancient Remnants: Monoliths](https://modrinth.com/mod/ancient-remnants) | Discover mysterious monoliths and uncover the ancient powers hidden within! |
 | [Archie's Dinosaurs](https://modrinth.com/mod/archies-dinosaurs) | Archie's Dinosaurs is finally here. Tame, ride, and battle ancient predators fused with Minecraft biomes. |
 | [Architectury API](https://modrinth.com/mod/architectury-api) | An intermediary api aimed to ease developing multiplatform mods. |
-| Ars 'n' Spells | Bridges Ars Nouveau and Iron's Spells 'n Spellbooks into one magic system. Five mana-unification modes decide which pool your spells actually draw from, with configurable conversion rates and dual-cost splits. Spell |
+| Ars 'n' Spells | Bridges Ars Nouveau and Iron's Spells 'n Spellbooks into one magic system. Five mana-unification modes decide which pool your spells actually draw from, with configurable conversion rates and dual-cost splits. |
 | [Ars Creo](https://modrinth.com/mod/ars-creo) | An addon for Ars Nouveau and Create |
 | [Ars Nouveau](https://modrinth.com/mod/ars-nouveau) | Craft spells and construct magical automations |
 | [Ars Nouveau's Flavors & Delight](https://modrinth.com/mod/arsdelight) | Adding 49+ food made with Ars Nouveau's ingredients in Farmer's Delight style, and mechanics that interacts with spells and rituals |
@@ -507,9 +507,9 @@ Waste Not, Chop Chop, Unravelling, Take It Apart, Out in the Rain, Laundry Day, 
 | [Balm](https://modrinth.com/mod/balm) | Abstraction Layer for Multi-Loader Mods |
 | [BCLib: New Dawn](https://modrinth.com/mod/bclib-neoforge) | An unofficially maintained continuation of BCLib for Fabric and NeoForge, providing core utilities and shared functionality for BetterX mods |
 | [Better Days](https://modrinth.com/mod/betterdays) | Gives you control over the passage of time by allowing you to customize the length of the day-night cycle and alters the Minecraft sleep mechanic by accelerating the speed of time. |
-| [BetterEnd: New Dawn](https://modrinth.com/mod/betterend-neoforge) | An unofficially maintained continuation of BetterEnd for Fabric and NeoForge, bringing the latest BetterEnd content to every supported Minecraft version alongside bug fixes, compatibility improvements, and expanded End |
-| [BetterNether: New Dawn](https://modrinth.com/mod/betternether-neoforge) | An unofficially maintained continuation of BetterNether for Fabric and NeoForge, bringing the latest BetterNether content to every supported Minecraft version alongside bug fixes, compatibility improvements, and |
-| Bio-Scanner | Uno scanner da campo che legge tutto quello che vive: creature, piante, blocchi organici. Quello che legge e quello che scrive a schermo lo decidono i datapack, quindi ogni mod puo' aggiungerci le sue cose. |
+| [BetterEnd: New Dawn](https://modrinth.com/mod/betterend-neoforge) | An unofficially maintained continuation of BetterEnd for Fabric and NeoForge, bringing the latest BetterEnd content to every supported Minecraft version alongside bug fixes, compatibility improvements, and expanded End world generation |
+| [BetterNether: New Dawn](https://modrinth.com/mod/betternether-neoforge) | An unofficially maintained continuation of BetterNether for Fabric and NeoForge, bringing the latest BetterNether content to every supported Minecraft version alongside bug fixes, compatibility improvements, and expanded Nether world generation |
+| Bio-Scanner | A field scanner that reads everything alive: creatures, plants and organic blocks. |
 | [Blueprint](https://modrinth.com/mod/blueprint) | Library that implements the framework of all Abnormals mods! |
 | [Blur Perfected](https://modrinth.com/mod/blur-perfected) | Adds blur to GUIs, a fork of Blur+ that fixes blur animation calculation bugs and simplifies the logic |
 | [Cataclysm Weaponery](https://modrinth.com/mod/cataclysm-weaponery) | New ignitium weapons for L_Ender's Cataclysm mod |
@@ -569,9 +569,7 @@ Waste Not, Chop Chop, Unravelling, Take It Apart, Out in the Rain, Laundry Day, 
 | [Gabou's Libs](https://modrinth.com/mod/gabous-libs) | A shared library that provides core functionality for my mods |
 | [Geckolib](https://modrinth.com/mod/geckolib) | A 3D animation library for entities, blocks, items, armor, and more! |
 | [GlitchCore](https://modrinth.com/mod/glitchcore) | A library mod aimed at abstracting mod loaders and providing various utilities for our mods. |
-| [GPUBooster](https://modrinth.com/mod/gputape) | Provides DSA & fastest math formulas to game render system for best perfomance!
-
-Compatible with Sodium/Embeddium, Iris and shaders. |
+| [GPUBooster](https://modrinth.com/mod/gputape) | Provides DSA & fastest math formulas to game render system for best perfomance! Compatible with Sodium/Embeddium, Iris and shaders. |
 | [HT's TreeChop](https://modrinth.com/mod/treechop) | Take down trees chop-by-chop instead of block-by-block. |
 | [Icy's Better Horses](https://modrinth.com/mod/icys-better-horses) | Better Horses reworks horses into long-term companions through better traversal, progression, and utility systems. |
 | [Immersive Engineering](https://modrinth.com/mod/immersiveengineering) | Retrofuturism, industry and multiblocks! |
@@ -594,7 +592,7 @@ Compatible with Sodium/Embeddium, Iris and shaders. |
 | [L_Ender 's Cataclysm Delight](https://modrinth.com/mod/l_enders-cataclysm-delight) | Adds 50+ dishes, linking L_Ender's Cataclysm and Farmer's Delight in a Vanilla style. |
 | [L_Ender's Cataclysm](https://modrinth.com/mod/l_enders-cataclysm) | Cataclysm is a mod that adds difficult dungeons, challenging boss-fights and powerful items. |
 | [Legendary Monsters](https://modrinth.com/mod/legendary-monsters) | New early, middle, late game bosses |
-| Legendary Shrines | Adds rare shrines that generate across the overworld. Walk near one and it binds to you, letting you choose it over your bed when you die. Each shrine works for the player it is bound to, and the link breaks if you |
+| Legendary Shrines | Adds rare shrines that generate across the overworld. Walk near one and it binds to you, letting you choose it over your bed when you die. |
 | [Legendary Survival Overhaul](https://modrinth.com/mod/legendary-survival-overhaul) | Temperature, thirst, limbs management, health overhaul for Survival game! |
 | [Lionfish-API](https://modrinth.com/mod/lionfish-api) | Very Light Animation Api |
 | [Lithostitched](https://modrinth.com/mod/lithostitched) | Library mod with new configurability and compatibility enhancements for worldgen |
@@ -616,11 +614,9 @@ Compatible with Sodium/Embeddium, Iris and shaders. |
 | [NexusLib](https://modrinth.com/mod/nexuslib) | A multiloader general-purpose library mod |
 | [[NTGL] NukaTeam's Gun Lib](https://modrinth.com/mod/ntgl) | Allows you to add animated weapons to the game |
 | [Obscure Tooltips](https://modrinth.com/mod/obscure-tooltips) | Stylized tooltips with beautiful effects and smooth animations! |
-| [Occultism](https://modrinth.com/mod/occultism) | A ritual magic system centered around summonable spirits allows you to automate various tasks, store vast amounts of items, let demons mine in void dimensions, create powerful enchanted tools and jewelry, get support |
-| [Ocean's Delight](https://modrinth.com/mod/oceans-delight) | Ocean's Delight is an addon mod for Farmer's Delight based around adding culinary content to the ocean! |
-| [Oreganized](https://modrinth.com/mod/oreganized) | Oreganized is a mod that adds two new metals to minecraft, Lead, Silver, and the alloy Electrum.
-
-All with their unique uses and abilities and not just a new meaningless toolset. |
+| [Occultism](https://modrinth.com/mod/occultism) | A ritual magic system centered around summonable spirits allows you to automate various tasks, store vast amounts of items, let demons mine in void dimensions, create powerful enchanted tools and jewelry, get support from familiars, and much much more. |
+| [Ocean's Delight](https://modrinth.com/mod/oceans-delight) | Ocean's Delight is an addon mod for Farmer's Delight based around adding culinary content to the ocean! |
+| [Oreganized](https://modrinth.com/mod/oreganized) | Oreganized is a mod that adds two new metals to minecraft, Lead, Silver, and the alloy Electrum. All with their unique uses and abilities and not just a new meaningless toolset. |
 | [Packet Fixer](https://modrinth.com/mod/packet-fixer) | A simple mod to fix various problems with packets, nbt and timeouts. |
 | [playerAnimator](https://modrinth.com/mod/playeranimator) | animate the player |
 | Protection Pixel | steampunk armor |
@@ -635,7 +631,7 @@ All with their unique uses and abilities and not just a new meaningless toolset.
 | [SmartBrainLib](https://modrinth.com/mod/smartbrainlib) | A brain library for Minecraft, making the brain system easier to use and manage |
 | [Smarter Farmers (farmers replant)](https://modrinth.com/mod/smarter-farmers-farmers-replant) | Allows villagers to replant the correct seed & allows them to use modded ones |
 | [Sodium](https://modrinth.com/mod/sodium) | A high-performance rendering engine replacement for Minecraft, which greatly improves frame rates and reduces micro-stutter. |
-| [Sorted - Inventory & Chest Sorting, Quick Stack](https://modrinth.com/mod/sorted) | Sort chests and your inventory in one click, Quick Stack everything into the right chests, find any item in your base, and label chests with what is inside. Client-side: works on vanilla servers and Realms, on Fabric |
+| [Sorted - Inventory & Chest Sorting, Quick Stack](https://modrinth.com/mod/sorted) | Sort chests and your inventory in one click, Quick Stack everything into the right chests, find any item in your base, and label chests with what is inside. |
 | [Streams Reflowing](https://modrinth.com/mod/streams-reflowing) | Adds beautiful flowing streams to your world. |
 | [Subterrous](https://modrinth.com/mod/subterrous) | Journey into the depths of the Overworld! |
 | [Subtle Effects](https://modrinth.com/mod/subtle-effects) | Adding many new subtle details through particles and a few sounds |
@@ -643,14 +639,11 @@ All with their unique uses and abilities and not just a new meaningless toolset.
 | Thaumaturge | Become a thaumaturge: fill your journal with the secrets of the aura, bend vis to your will, and discover what the Crimson Cult already knows about the eldritch. |
 | The Ravenous |  |
 | [THE UNDEAD REVAMPED](https://modrinth.com/mod/the-undead-revamped) | This mod add some new types of undeads. |
-| [ToadLib](https://modrinth.com/mod/toadlib) | Library - mod. Needed for my mods.
-Contains a set of utilities, custom config, abstractions and more. |
+| [ToadLib](https://modrinth.com/mod/toadlib) | Library - mod. Needed for my mods. Contains a set of utilities, custom config, abstractions and more. |
 | [Traveler's Titles](https://modrinth.com/mod/travelers-titles) | Epic, RPG-like titles when entering biomes & dimensions! |
 | [TrimsEffects](https://modrinth.com/mod/trimseffects) | The objective of this mod is none other than to expand the world of trims added by Mojang in the latest versions, since now, each of them will be able to grant an effect. |
 | [Tyz's Skills](https://modrinth.com/mod/tyzs-skills) | Level up naturally as you play, earn Skill Points, and shape your playstyle with passive skills and active spells. Built with a sleek custom interface and a deeply customizable system for both players and modpack makers. |
-| [Upfall](https://modrinth.com/mod/upfall) | Upfall adds an endgame sky dimension where gravity
-is upside down in places. Archipelagos drift above a sea of condensed clouds, inverted islands carry forests that hang
-toward the abyss, and waterfalls fall upward into the rock. |
+| [Upfall](https://modrinth.com/mod/upfall) | Upfall adds an endgame sky dimension where gravity is upside down in places. Archipelagos drift above a sea of condensed clouds, inverted islands carry forests that hang toward the abyss, and waterfalls fall upward into the rock. |
 | [voxy](https://modrinth.com/mod/voxy) | A Level of Detail rendering mod |
 | [Voxygen](https://modrinth.com/mod/voxy-worldgen) | A extremely efficent and optimized generator for voxy, with SERVER support! Previously "Voxy WorldGen" |
 | [Wan's Ancient Beasts](https://modrinth.com/mod/wab) | Are you ready to meet all the beasts of Minecraft's ancient past? Like the Sniffer, they are all creatures from prehistory and each one brings with it amazing new features! |
@@ -661,7 +654,7 @@ toward the abyss, and waterfalls fall upward into the rock. |
 | [WorldWeaver: New Dawn](https://modrinth.com/mod/worldweaver-neoforge) | An unofficially maintained continuation of the BetterX Team's utility library for Fabric and NeoForge, designed to streamline common modding tasks, especially those related to world generation |
 | [WunderLib: New Dawn](https://modrinth.com/mod/wunderlib-neoforge) | An unofficially maintained continuation of WunderLib for Fabric and NeoForge, providing automated configuration screens, grid-based UI layouts, simplified networking, and other utilities used by BetterX mods |
 | [YDM's Weapon Master](https://modrinth.com/mod/weaponmaster) | With this Mod your Hotbar items will be visible on your Character, with a unique location for a Shield and Banner. |
-| YDM's Weapon Master | With this Mod your Hotbar items will be visible on your Character, with a unique location for a your Shield, Banner and offhand item. You can turn on or off the visibility for all of them one-by-one. There you can set |
+| YDM's Weapon Master | With this Mod your Hotbar items will be visible on your Character, with a unique location for a your Shield, Banner and offhand item. You can turn on or off the visibility for all of them one-by-one. |
 | [Yet Another Gravestone Mod [YAGM]](https://modrinth.com/mod/yagm) | Seals your items and XP in a gravestone when you die, with biome-themed graves, naturally forming cemeteries, and tameable Ghost companions. |
 | [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/yacl) | A builder-based configuration library for Minecraft! |
 | [YUNG's API](https://modrinth.com/mod/yungs-api) | Library mod for YUNG's mods. |
