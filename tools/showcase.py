@@ -8,7 +8,7 @@ the short version to the "showcase" branch. Nothing it makes is committed to mai
   python tools/showcase.py [--offline]
 Needs only Python 3.11 or newer. Reads: quest files, qc_web.py (mod map), qc_goals.py (wishes), mod_links.json,
 mods.lock.json, the custom mods' neoforge.mods.toml, CONVERGENCE-README.md and the git log."""
-import ast, base64, glob, hashlib, html, itertools, json, os, re, shutil, subprocess, sys, tomllib, urllib.parse, urllib.request, zipfile
+import array, ast, base64, glob, hashlib, html, itertools, json, os, re, shutil, struct, subprocess, sys, tomllib, urllib.parse, urllib.request, zipfile, zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, OUT = os.path.join(ROOT, "convergence-src"), os.path.join(ROOT, "showcase")
@@ -95,6 +95,8 @@ KINDS = [("Create", lambda m: "create" in m["name"].lower() or "create" in m["fi
          ("Creatures and combat", lambda m: {"mobs", "equipment"} & set(m["cats"])), ("World", lambda m: {"worldgen", "adventure"} & set(m["cats"])),
          ("Machines and storage", lambda m: {"technology", "storage", "transportation"} & set(m["cats"])), ("Look and feel", lambda m: {"decoration", "utility"} & set(m["cats"]))]
 
+TEXTS = {"Bio-Scanner": "A field scanner that reads everything alive: creatures, plants and organic blocks."}  # its own text is in Italian
+
 
 def jar_info(path):
     try:
@@ -149,8 +151,10 @@ def mod_list(offline):
         mods.append({"file": "the_ravenous", "name": "The Ravenous", "text": "", "cats": ["mobs"], "icon": "", "url": ""})
     for m in mods:
         m["kind"] = next((k for k, f in KINDS if f(m)), "More")
-        m["text"] = m["text"] if len(m["text"]) < 230 else m["text"][:220].rsplit(" ", 1)[0].rstrip(" ,;:-")
-    for m in mods + own: m["text"] = re.sub(r"[,\s]*(\.{3}|\u2026)", "", m["text"])
+        if len(m["text"]) >= 230:  # whole sentences only: as many as fit, at least one
+            parts = re.split(r"(?<=[.!?])\s+", m["text"])
+            m["text"] = " ".join(p for p, n in zip(parts, itertools.accumulate(len(p) + 1 for p in parts)) if n <= 231) or parts[0]
+    for m in mods + own: m["text"] = re.sub(r"\s+", " ", re.sub(r"[,\s]*(\.{3}|\u2026)", "", TEXTS.get(m["name"], m["text"])))
     return sorted(mods, key=lambda m: re.sub(r"^\[\w+\] ", "", m["name"]).lower()), sorted(own, key=lambda m: m["name"])
 
 
@@ -196,6 +200,44 @@ def notes():
 
 
 # ---------------------------------------------------------------- output
+def small_png(path):
+    """The same picture, pixel for pixel, with a palette: about 40% fewer bytes. Pictures it cannot shrink come back as they are."""
+    raw = open(path, "rb").read()
+    w, h, depth, kind, _, _, lace = struct.unpack(">IIBBBBB", raw[16:29])
+    if (depth, kind, lace) != (8, 6, 0): return raw
+    at, idat = 8, b""
+    while at < len(raw):
+        n, name = struct.unpack(">I4s", raw[at:at + 8])
+        if name == b"IDAT": idat += raw[at + 8:at + 8 + n]
+        at += n + 12
+    data, row, up, px = zlib.decompress(idat), w * 4, bytearray(w * 4 + 4), bytearray()
+    for y in range(h):  # undo PNG's row filters; the 4 empty bytes in front stand for the pixel left of the edge
+        f, cur = data[y * (row + 1)], bytearray(4) + data[y * (row + 1) + 1:(y + 1) * (row + 1)]
+        if f:
+            for i in range(4, row + 4):
+                a, b, c = cur[i - 4], up[i], up[i - 4]
+                if f == 1: p = a
+                elif f == 2: p = b
+                elif f == 3: p = (a + b) // 2
+                else:
+                    q = a + b - c
+                    pa, pb, pc = abs(q - a), abs(q - b), abs(q - c)
+                    p = a if pa <= pb and pa <= pc else b if pb <= pc else c
+                cur[i] = (cur[i] + p) & 255
+        px += cur[4:]
+        up = cur
+    dots = array.array("I", bytes(px))
+    colours = sorted(set(dots), key=lambda c: struct.pack("=I", c)[::-1])  # the see-through ones first, so tRNS stays short
+    if len(colours) > 256: return raw
+    index = {c: i for i, c in enumerate(colours)}
+    flat = bytes(map(index.get, dots))
+    rgba = [struct.pack("=I", c) for c in colours]
+    chunk = lambda name, d: struct.pack(">I", len(d)) + name + d + struct.pack(">I", zlib.crc32(name + d))
+    out = (raw[:8] + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 3, 0, 0, 0)) + chunk(b"PLTE", b"".join(c[:3] for c in rgba)) +
+           chunk(b"tRNS", bytes(c[3] for c in rgba)) + chunk(b"IDAT", zlib.compress(b"".join(b"\0" + flat[y * w:(y + 1) * w] for y in range(h)), 9)) + chunk(b"IEND", b""))
+    return min(raw, out, key=len)
+
+
 def build(argv):
     groups = quest_book()
     titles = {q["id"]: q["t"] for g in groups for c in g["chapters"] for q in c["quests"]}
@@ -221,7 +263,7 @@ def build(argv):
     page = open(os.path.join(ROOT, "tools", "showcase.template.html"), encoding="utf-8").read()
     blob = lambda d: json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     used = sorted(({c["b"] for g in groups for c in g["chapters"]} | {p for g in groups for c in g["chapters"] for q in c["quests"] for p in q["p"]}) - {""})
-    data["img"] = {n: "data:image/png;base64," + base64.b64encode(open(os.path.join(ROOT, ART, n + ".png"), "rb").read()).decode() for n in used}
+    data["img"] = {n: "data:image/png;base64," + base64.b64encode(small_png(os.path.join(ROOT, ART, n + ".png"))).decode() for n in used}
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8", newline="\n").write(page.replace("/*DATA*/null", blob(data)))
     shutil.rmtree(os.path.join(OUT, "art"), ignore_errors=True)
     os.makedirs(os.path.join(OUT, "art"))

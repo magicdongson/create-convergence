@@ -5,6 +5,9 @@
 <title>Create: Convergence</title>
 <meta name="description" content="Showcase of the Create: Convergence Minecraft modpack. An interactive wheel shows how its mods share recipes, with the quest book, custom mods, full mod list and latest changes. Brass and verdigris colours, pixel lettering.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Create: Convergence">
+<meta property="og:description" content="A Minecraft pack where every mod feeds the same machine.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='%23d1902b' stroke-width='4' stroke-dasharray='3 1.71'/%3E%3Ccircle cx='8' cy='8' r='4' fill='none' stroke='%23d1902b' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Jersey+10&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +43,7 @@ nav a:first-child{margin-left:-12px}nav a{flex:none;padding:12px;text-decoration
 .ages{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
 .ages button{width:100%;height:100%;border:0;background:none;color:inherit;padding:0 4px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;position:relative}
 .ages li:not(:last-child) button::after{content:"";position:absolute;top:42px;left:calc(50% + 48px);width:calc(100% - 84px);height:6px;background:repeating-linear-gradient(90deg,var(--brass) 0 8px,#0000 8px 13px)}
-.ages b{font:400 27px/1 "Jersey 10",Figtree,sans-serif}.ages span{font-size:14px;color:#bfe0d7}.ages button:hover b{text-decoration:underline}
+.ages b{font:400 clamp(20px,2.2vw,27px)/1 "Jersey 10",Figtree,sans-serif}.ages span{font-size:14px;color:#bfe0d7}.ages button:hover b{text-decoration:underline}
 .ico{width:88px;height:88px;border-radius:50%;background-repeat:no-repeat;background-size:512px 96px;background-position:-14px -4px;image-rendering:pixelated;flex:none}
 /* wishes */
 .wishband{margin-top:30px}.wishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:6px}
@@ -69,7 +72,7 @@ dialog{border:0;padding:0;width:min(820px,100vw - 24px);max-height:min(88vh,1000
 #new{background:var(--brass);color:var(--onbrass)}#new .lead{color:inherit}.day{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px;padding:18px 0;border-top:2px solid var(--onbrass)}.day h3{font-size:27px}
 .day details,.day p{padding:4px 0}.day summary{cursor:pointer;font-weight:500}.day ul{margin:6px 0 8px;padding-left:20px;font-size:15px}
 #join{background:var(--onbrass);color:#f6e9cf}#join .lead,#join p{color:#d9c39b}pre{overflow-x:auto;background:#0d0803;color:#ffe3a4;padding:14px;border-radius:6px;font:14px/1.5 ui-monospace,Consolas,monospace;margin:10px 0 0}#join h3{margin-top:22px}#join .copy{margin-top:8px;border:0;border-radius:4px;background:var(--brass);color:#1d1204;padding:0 18px;font-weight:700}
-@media(max-width:900px){#top .in{grid-template-columns:minmax(0,1fr)}.ages{grid-template-columns:minmax(0,1fr)}.ages button{flex-direction:row;text-align:start;flex-wrap:wrap}.ages button>div:not(.ico){flex:1}.ages li:not(:last-child) button::after{display:none}.ages .ico{width:64px;height:64px;background-size:372px 70px;background-position:-10px -3px}.wishes,.two{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){#top .in{grid-template-columns:minmax(0,1fr);gap:0}#top .in>div{display:contents}#wheel{order:1;margin-top:26px;max-width:640px;justify-self:center}#info{order:2}.ages b{font-size:27px}.ages{grid-template-columns:minmax(0,1fr)}.ages button{flex-direction:row;text-align:start;flex-wrap:wrap}.ages button>div:not(.ico){flex:1}.ages li:not(:last-child) button::after{display:none}.ages .ico{width:64px;height:64px;background-size:372px 70px;background-position:-10px -3px}.wishes,.two{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){#wheel text{display:none}.steps{grid-auto-flow:row}.steps button{min-height:44px;text-align:start;padding:6px 12px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -80,7 +83,7 @@ dialog{border:0;padding:0;width:min(820px,100vw - 24px);max-height:min(88vh,1000
   <p>A Minecraft pack where every mod feeds the same machine. Magic, monsters, cooking and flight all share recipes, and it all ends in one very expensive cake.</p>
   <div class="stats" id="stats"></div>
   <div id="info" aria-live="polite"><select id="pick" aria-label="Choose a mod"></select><div id="what"></div></div></div>
-  <svg id="wheel" viewBox="0 0 900 900" role="group" aria-label="Wheel of mods. Lines join mods that share recipes."></svg>
+  <svg id="wheel" viewBox="0 0 900 900" role="group" aria-label="Wheel of mods. Lines join mods that share recipes. Arrow keys move around it."></svg>
 </div></header>
 <nav aria-label="Sections"><div><a href="#ages">Seven ages</a><a href="#wish">What to do</a><a href="#own">Made for this pack</a><a href="#book">Quest book</a><a href="#mods">Every mod</a><a href="#how">How it connects</a><a href="#new">What's new</a><a href="#join">Install</a></div></nav>
 <main>
@@ -88,7 +91,7 @@ dialog{border:0;padding:0;width:min(820px,100vw - 24px);max-height:min(88vh,1000
 <section id="wish" class="band"><div class="in"><h2>What do you want to do?</h2><p class="lead">Ways to get there, easiest first. The pink one is the best.</p><div id="wishes"></div></div></section>
 <section id="own" class="band"><div class="in"><h2>Mods you won't find anywhere else</h2><p class="lead">Written for this pack.</p><div class="own" id="ownlist"></div></div></section>
 <section id="book" class="band"><div class="in"><h2>The whole quest book</h2><p class="lead">Open a chapter, or search every quest at once.</p><div class="tools"><input id="qs" type="search" placeholder="Search quests, like airship or coffee" aria-label="Search quests"></div><div id="found"></div><div id="chapters"></div></div></section>
-<section id="mods" class="band"><div class="in"><h2>Every mod in the pack</h2><p class="lead" id="modcount"></p><div class="tools"><input id="ms" type="search" placeholder="Search mods" aria-label="Search mods"></div><div class="chips" id="kinds"></div><div class="mods" id="modlist"></div></div></section>
+<section id="mods" class="band"><div class="in"><h2>Every mod in the pack</h2><p class="lead" id="modcount" role="status"></p><div class="tools"><input id="ms" type="search" placeholder="Search mods" aria-label="Search mods"></div><div class="chips" id="kinds"></div><div class="mods" id="modlist"></div></div></section>
 <section id="how" class="band" style="background:var(--card)"><div class="in"><h2>How it all connects</h2><div class="two" id="notes"></div></div></section>
 <section id="new" class="band"><div class="in"><h2>What's new</h2><p class="lead">Straight from the pack's change history.</p><div id="news" style="margin-top:24px"></div></div></section>
 <section id="join" class="band"><div class="in"><h2>Install it</h2><p class="lead">You need Prism Launcher, Git and Python 3. Run this inside Prism's instances folder, with Prism closed.</p>
@@ -121,7 +124,7 @@ const tot=near.map(l=>l.reduce((s,x)=>s+x[1],0)),top=Math.max(1,...tot),pos=N.ma
 const col=i=>`var(${G[N[i].g%5]})`;
 $('wheel').innerHTML='<circle cx="450" cy="450" r="446" fill="#2a1b08"/><circle cx="450" cy="450" r="446" fill="none" stroke="#8a5f1c" stroke-width="8"/><g id="ln" fill="none"></g>'+N.map((m,i)=>{
   const[x,y,t]=pos[i],r=7+13*Math.sqrt(tot[i]/top),d=t*180/Math.PI,flip=Math.cos(t)<0,q=R+r+9;
-  return `<g class="n" data-i="${i}" tabindex="0" role="button" aria-label="${E(m.n)}"><circle cx="${x}" cy="${y}" r="${r}" fill="${col(i)}"/><circle cx="${x}" cy="${y}" r="24" fill="#0000"/><text transform="translate(${C+q*Math.cos(t)} ${C+q*Math.sin(t)}) rotate(${flip?d+180:d})" dy=".35em" text-anchor="${flip?'end':'start'}">${E(m.n)}</text></g>`}).join('');
+  return `<g class="n" data-i="${i}" tabindex="-1" role="button" aria-label="${E(m.n)}"><circle cx="${x}" cy="${y}" r="${r}" fill="${col(i)}"/><circle cx="${x}" cy="${y}" r="24" fill="#0000"/><text transform="translate(${C+q*Math.cos(t)} ${C+q*Math.sin(t)}) rotate(${flip?d+180:d})" dy=".35em" text-anchor="${flip?'end':'start'}">${E(m.n)}</text></g>`}).join('');
 const line=([a,b,n],on)=>`<path d="M${pos[a][0]} ${pos[a][1]}Q450 450 ${pos[b][0]} ${pos[b][1]}" stroke="${on===undefined?'#c9952f':col(on)}" stroke-width="${Math.min(11,1+Math.sqrt(n)*.6)}" opacity="${on===undefined?.2:.85}"/>`;
 let cur=-1;
 const about=i=>`<h3>${E(N[i].n)}</h3><p>${E(N[i].t)}</p><p>${near[i].length?`Shares recipes with ${near[i].length} others. Most with:`:'Stands on its own.'}</p><div class="mini">${near[i].slice(0,5).map(([j,n])=>`<button data-i="${j}">${E(N[j].n)}, ${n}</button>`).join('')}</div>`;
@@ -129,12 +132,14 @@ const about=i=>`<h3>${E(N[i].n)}</h3><p>${E(N[i].t)}</p><p>${near[i].length?`Sha
 const fit=()=>{const w=$('what');w.style.minHeight='';let h=0;N.forEach((_,i)=>{w.innerHTML=about(i);h=Math.max(h,w.offsetHeight)});w.style.minHeight=h+'px';if(cur>=0)w.innerHTML=about(cur)};
 const show=i=>{cur=i;const mine=D.links.filter(l=>l[0]===i||l[1]===i),keep=new Set([i,...near[i].map(x=>x[0])]);
   $('ln').innerHTML=D.links.filter(l=>!mine.includes(l)).map(l=>line(l).replace('.2"','.06"')).join('')+mine.map(l=>line(l,l[0]===i?l[1]:l[0])).join('');
-  document.querySelectorAll('#wheel .n').forEach((g,j)=>g.classList.toggle('dim',!keep.has(j)));
+  document.querySelectorAll('#wheel .n').forEach((g,j)=>{g.classList.toggle('dim',!keep.has(j));g.setAttribute('tabindex',j===i?0:-1)});
   $('pick').value=i;$('what').innerHTML=about(i)};
 $('pick').innerHTML=N.map((m,i)=>[m.n,i]).sort((a,b)=>a[0].localeCompare(b[0])).map(([n,i])=>`<option value="${i}">${E(n)}</option>`).join('');
 $('pick').onchange=e=>show(+e.target.value);
-$('wheel').onclick=$('what').onclick=e=>{const g=e.target.closest('[data-i]');if(g)show(+g.dataset.i)};
-$('wheel').onkeydown=e=>{const g=e.target.closest('[data-i]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(+g.dataset.i)}};
+$('wheel').onclick=e=>{const g=e.target.closest('[data-i]');if(g)show(+g.dataset.i)};
+$('what').onclick=e=>{const g=e.target.closest('[data-i]');if(g){show(+g.dataset.i);$('pick').focus({preventScroll:true})}}; // the pressed button is gone, so keep the keyboard's place
+$('wheel').onkeydown=e=>{const g=e.target.closest('[data-i]'),d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!g||!d&&e.key!=='Enter'&&e.key!==' ')return;
+  e.preventDefault();const i=(+g.dataset.i+(d||0)+N.length)%N.length;show(i);document.querySelector(`#wheel [data-i="${i}"]`).focus({preventScroll:true})};
 $('wheel').onpointerover=e=>{if(e.pointerType==='mouse'){const g=e.target.closest('[data-i]');if(g&&+g.dataset.i!==cur)show(+g.dataset.i)}};
 if(N.length){show(Math.max(0,N.findIndex(m=>m.k==='create')));fit();document.fonts.ready.then(fit);let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;fit()}})}
 
@@ -159,8 +164,9 @@ $('notes').innerHTML=Object.entries(D.notes).map(([h,l])=>`<div><h3>${E(h)}</h3>
 // mods
 let kind='All';const kinds=['All',...new Set(D.mods.map(m=>m.kind))].sort((a,b)=>a==='All'?-1:b==='All'?1:(a==='More')-(b==='More')||a.localeCompare(b));
 const mods=()=>{const s=$('ms').value.trim().toLowerCase(),l=D.mods.filter(m=>(kind==='All'||m.kind===kind)&&(m.name+' '+m.text).toLowerCase().includes(s));
-  $('kinds').innerHTML=kinds.map(k=>`<button aria-pressed="${k===kind}">${E(k)}</button>`).join('');$('modcount').textContent=l.length===D.mods.length?`${l.length} mods by other authors. Most names link to their pages.`:`${l.length} of ${D.mods.length} mods`;
+  [...$('kinds').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===kind));$('modcount').textContent=l.length===D.mods.length?`${l.length} mods by other authors. Most names link to their pages.`:`${l.length} of ${D.mods.length} mods`;
   $('modlist').innerHTML=l.map(m=>`<div class="mod">${m.icon?`<img loading="lazy" src="${E(m.icon)}" alt="">`:`<i aria-hidden="true">${E(m.name[0])}</i>`}<div><b>${m.url?`<a href="${E(m.url)}" target="_blank" rel="noopener">${E(m.name)}</a>`:E(m.name)}</b><p>${E(m.text)}</p></div></div>`).join('')};
+$('kinds').innerHTML=kinds.map(k=>`<button>${E(k)}</button>`).join('');
 $('kinds').onclick=e=>{if(e.target.matches('button')){kind=e.target.textContent;mods()}};$('ms').oninput=mods;mods();
 
 // news
