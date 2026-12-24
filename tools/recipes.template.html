@@ -151,13 +151,13 @@ const BASE={'minecraft:crafting':0,'thaumaturge:arcane_workbench':2,'create:mech
 // Going over all recipes until nothing gets cheaper also sorts out the circles (ingot, block, ingot).
 const NATURAL=/^(cobblestone|cobbled_deepslate|stone|deepslate|sand|red_sand|gravel|dirt|grass_block|clay_ball|clay|flint|granite|diorite|andesite|tuff|calcite|netherrack|soul_sand|soul_soil|end_stone|basalt|blackstone|snowball|ice|obsidian|wheat|wheat_seeds|carrot|potato|beetroot|sugar_cane|kelp|bamboo|cactus|apple|melon_slice|pumpkin|cocoa_beans|sweet_berries|glow_berries|nether_wart|brown_mushroom|red_mushroom|egg|milk_bucket|water_bucket|lava_bucket|water|lava|milk|honeycomb|honey_bottle|bone|string|gunpowder|feather|leather|rotten_flesh|spider_eye|slime_ball|ink_sac|coal|raw_iron|raw_gold|raw_copper|redstone|lapis_lazuli|diamond|emerald|amethyst_shard|quartz|glowstone_dust|blaze_rod|ender_pearl)$/;
 let cost=[],natural=[];
-const base=r=>Math.min(...r[0].map(k=>BASE[K[k][0]]??10))+1;
+const base=r=>Math.min(...r[0].map(k=>BASE[K[k][0]]??(K[k][0].endsWith('alakarkinos')?900:10)))+1; // that crab digs up something at random
 const sizeOf=(i,n)=>kindOf(i)==='Fluid'?n/250:n;
 // Block to ingot and back is storage, not a way to make something
 const back=new Map(),turns=(a,i)=>{const k=a*1e6+i;if(!back.has(k))back.set(k,(made[a]||[]).some(n=>{const l=list(D.recipes[n][1]);return l.length&&l.every(x=>ids(x[0]).includes(i))}));return back.get(k)};
 const price=(n,i)=>{const r=D.recipes[n],f=K[r[0][0]][3],b=base(r);let s=0,u=0;
   if(!f)for(const x of list(r[1])){let c=1e9,at=0;for(const j of ids(x[0]))if(cost[j]<c){c=cost[j];at=j}s+=c*sizeOf(at,x[1])}
-  const l=list(r[1]);if(!f&&l.length&&l.every(x=>x[0]===l[0][0])&&ids(l[0][0]).some(a=>/block/.test(I[a][2])&&turns(a,i)))u=400;
+  const l=list(r[1]);if(!f&&l.length&&l.every(x=>x[0]===l[0][0])&&ids(l[0][0]).some(a=>/block|nugget|sliver|slab/i.test(I[a][2]+I[a][0])&&(turns(a,i)||/ingot|nugget|gem|dust|raw_/.test(I[i][2])||/^(diamond|emerald|coal|redstone|quartz|lapis_lazuli)$/.test(I[i][2]))))u=400;
   if(!f)for(const x of list(r[3]))s+=Math.min(60,...ids(x[0]).map(j=>cost[j]))*.05;
   if(f)return b;                                                 // drops and loot: how many come at once does not matter
   let o=0;for(const x of list(r[2]))if(ids(x[0]).includes(i))o+=sizeOf(i,x[1])*Math.min(1,x[2]);return b+u+s/Math.max(o,.02)};
@@ -165,7 +165,7 @@ const value=()=>{cost=I.map((it,i)=>{const m=M[it[1]][0],k=kindOf(i);natural[i]=
     return k==='Aspect'?.3:natural[i]?3:(made[i]||[]).length?1e6:m==='minecraft'?40:/spawn_egg/.test(it[2])?300:3000});
   for(let pass=0,ch=1;ch&&pass<30;pass++){ch=0;for(let i=0;i<I.length;i++)if(!natural[i])for(const n of made[i]||[]){const c=price(n,i);if(c<cost[i]-1e-6){cost[i]=c;ch++}}}};
 // In the tree a recipe comes before luck: loot is only the way where nothing else is
-const ways=(i,up)=>(made[i]||[]).map(n=>{let p=price(n,i);if(list(D.recipes[n][1]).some(x=>ids(x[0]).every(j=>j===i||up&&up.has(j))))p+=1e6;const f=K[D.recipes[n][0][0]][3];if(f&&f!=='ore'&&!natural[i])p+=5000;return[p,n]}).sort((a,b)=>a[0]-b[0]);
+const ways=(i,up)=>(made[i]||[]).map(n=>{let p=price(n,i);if(list(D.recipes[n][1]).some(x=>ids(x[0]).every(j=>j===i||up&&up.has(j))))p+=1e6;const f=K[D.recipes[n][0][0]][3];if(f&&f!=='ore')p+=natural[i]?200:5000;return[p,n]}).sort((a,b)=>a[0]-b[0]);
 
 /* ---- item page ---- */
 let cur=-1,tab='made',only=null,page=0;

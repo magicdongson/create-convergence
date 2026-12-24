@@ -653,4 +653,4 @@ Test: `run.py NAME script --shaders PACK.zip ...`. After changing the pack: `too
   so only their depth was left: holes that showed the ground, or black shapes against the sky. It now keeps that layer wherever something was drawn. Test it with the option on; with it off, the bug never shows.
 - `controlling` (search in Key Binds) and its library `searchables` are in `mods.lock.json`. Client only.
 - Test script line `keybinds` opens that screen.
-- **The Ravenous is removed** on request. Our recipes and aspects that name it are conditional on the mod, so they simply switch off; Bio-Scanner uses its own recipe without it. The website's recipes still list it until they are refreshed.
+- **The Ravenous is removed** on request. Our recipes and aspects that name it are conditional on the mod, so they simply switch off; Bio-Scanner uses its own recipe without it.

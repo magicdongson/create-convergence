@@ -31,6 +31,7 @@ nav a:first-child{margin-left:-12px}nav a{flex:none;padding:12px;text-decoration
 #top{background:var(--brass);color:var(--onbrass);padding-block:clamp(24px,3vw,44px)}
 #top .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
 #top p{font-size:18px;margin-top:14px;max-width:46ch}
+#explore{display:inline-flex;align-items:center;justify-self:start;min-height:48px;margin-top:20px;padding:0 24px;border-radius:6px;background:var(--onbrass);color:#ffe3a4;font-size:18px;font-weight:700;text-decoration:none}#explore:hover{text-decoration:underline}
 .stats{display:flex;flex-wrap:wrap;gap:14px 30px;margin:24px 0 0}.stats div{display:grid}
 .stats b{font:400 46px/1 "Jersey 10",Figtree,sans-serif}.stats span{font-size:15px}
 #wheel{width:100%;display:block;touch-action:manipulation}
@@ -84,11 +85,12 @@ dialog{border:0;padding:0;width:min(820px,100vw - 24px);max-height:min(88vh,1000
 <header id="top" class="band"><div class="in">
   <div><h1>Create: Convergence</h1>
   <p>A Minecraft pack where every mod feeds the same machine. Magic, monsters, cooking and flight all share recipes, and it all ends in one very expensive cake.</p>
+  <a id="explore" class="tobook" href="recipes.html">Open the recipe explorer</a>
   <div class="stats" id="stats"></div>
   <div id="info" aria-live="polite"><select id="pick" aria-label="Choose a mod"></select><div id="what"></div></div></div>
   <svg id="wheel" viewBox="0 0 900 900" role="group" aria-label="Wheel of mods. Lines join mods that share recipes. Arrow keys move around it."></svg>
 </div></header>
-<nav aria-label="Sections"><div><a href="#ages">Seven ages</a><a href="#wish">What to do</a><a href="#look">Recipes</a><a href="#own">Made for this pack</a><a href="#book">Quest book</a><a href="#mods">Every mod</a><a href="#how">How it connects</a><a href="#new">What's new</a><a href="#join">Install</a></div></nav>
+<nav aria-label="Sections"><div><a href="#ages">Seven ages</a><a href="#wish">What to do</a><a class="tobook" href="recipes.html">Recipe explorer</a><a href="#own">Made for this pack</a><a href="#book">Quest book</a><a href="#mods">Every mod</a><a href="#how">How it connects</a><a href="#new">What's new</a><a href="#join">Install</a></div></nav>
 <main>
 <section id="ages" class="band"><div class="in"><h2>The main road, start to cake</h2><p class="lead">Each age opens the next. Pick one to read its quests.</p><ol class="ages" id="agelist"></ol></div></section>
 <section id="wish" class="band"><div class="in"><h2>What do you want to do?</h2><p class="lead">Ways to get there, easiest first. The pink one is the best.</p><div id="wishes"></div></div></section>
@@ -159,6 +161,7 @@ $('qs').oninput=e=>{const s=e.target.value.trim().toLowerCase();$('chapters').hi
 
 // recipes: on the website they are next to this page; a downloaded page goes to the website
 const book=(location.protocol==='file:'?D.look.site:'')+'recipes.html';
+document.querySelectorAll('.tobook').forEach(a=>a.href=book);
 $('looktext').textContent=`${D.look.recipes.toLocaleString()} recipes and ${D.look.items.toLocaleString()} items from every mod: how to get each one, what it is used in, and its whole crafting tree with a shopping list.`;
 $('lookform').onsubmit=e=>{e.preventDefault();const s=$('lq').value.trim();location.href=book+(s?'#find/'+encodeURIComponent(s):'')};
 $('lookpics').innerHTML=D.look.start.map(([k,n,p])=>`<a href="${E(book)}#${k}/tree"><i aria-hidden="true" style="background-image:url('${p}')"></i>${E(n)}</a>`).join('');
