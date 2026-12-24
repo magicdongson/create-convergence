@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "minecraft:item/poppy",
-    "particle": "minecraft:item/poppy"
+    "0": "minecraft:block/poppy",
+    "particle": "minecraft:block/poppy"
   },
   "elements": [
     {

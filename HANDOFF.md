@@ -117,6 +117,12 @@ unless it's marked **PENDING**.
 - Leaves: `extend_ashen.py` also gives every leaf block without a bushy model one, in its own colours (silverwood, greatwood, frosty larch, white and yellow azalea).
 - Create Atmospherics tints everything in `#minecraft:leaves` green. `gen/modules/82_leaf_colours.py` lists the leaves that already have their real colour in its `seasonal_excluded` tag; add coloured leaves from new mods there. Excluded leaves also skip its autumn leaf fall.
 
+- Our own mods are drawn in Ashen's colours already: `extend_ashen.py` skips them (`EXCLUDE`) and drops an old copy of the storage link's port (`DROP`). Grading them again is what made the meat dishes grey.
+- Food keeps a minimum of colour: `FOOD_CHROMA` in `extend_ashen.py` for the textures listed in `tools/food_textures.txt`, `CHROMA` in `tools/dish_art.py` for our dishes. `extend_ashen.py --only REGEX` replaces only the added files that match, so a small change does not bring in every new mod.
+- `tools/fix_art.py` no longer empties the `Convergence Fixes` pack: it also holds hand-made files. The Eldritch Altar has its own texture and mesh there (`altar_cap`, `altar_mesh`; its v axis counts from the bottom).
+- A block model with a see-through layer needs `"render_type": "minecraft:cutout"`, or the layer is drawn solid (Storage Link and both terminals).
+- Chopping board recipes need `cut_count + 1` models (0 to cut_count), with textures that exist: flowers, pumpkins and melons only have block textures.
+
 ## Quest and recipe audit
 - `python tools/quest_flow.py` (from convergence-src, a few seconds) follows every recipe and loot table from what the world gives. It reports items nobody can get, quests that come before something they need, and missing links. Run it after `gen/run.py` and before `gen_quests.py`: it writes `quest_links.json` (links to quests in other chapters), `quest_sources.json` ("Where to get it" lines) and `mod_links.json` (recipe counts for the Mod Map). Add `--lost` to list everything recipes need that nothing gives.
 - Things mods hand out in code cannot be seen by the tool; they are listed with their hints in `quest_hints.py`.

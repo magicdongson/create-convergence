@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "minecraft:item/white_tulip",
-    "particle": "minecraft:item/white_tulip"
+    "0": "minecraft:block/white_tulip",
+    "particle": "minecraft:block/white_tulip"
   },
   "elements": [
     {

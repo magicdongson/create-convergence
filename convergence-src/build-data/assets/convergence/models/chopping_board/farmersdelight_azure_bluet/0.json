@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "minecraft:item/azure_bluet",
-    "particle": "minecraft:item/azure_bluet"
+    "0": "minecraft:block/azure_bluet",
+    "particle": "minecraft:block/azure_bluet"
   },
   "elements": [
     {

@@ -1,19 +1,19 @@
 {
   "textures": {
-    "0": "minecraft:block/white_wool",
-    "particle": "minecraft:block/white_wool"
+    "0": "minecraft:item/string",
+    "particle": "minecraft:item/string"
   },
   "elements": [
     {
       "from": [
-        5,
+        4,
         0,
-        5
+        4
       ],
       "to": [
-        11,
+        12,
         0.5,
-        11
+        12
       ],
       "faces": {
         "up": {

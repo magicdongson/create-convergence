@@ -1,19 +1,19 @@
 {
   "textures": {
-    "0": "minecraft:item/leather",
-    "particle": "minecraft:item/leather"
+    "0": "minecraft:item/saddle",
+    "particle": "minecraft:item/saddle"
   },
   "elements": [
     {
       "from": [
-        4,
+        6,
         0,
-        4
+        6
       ],
       "to": [
-        12,
+        10,
         0.5,
-        12
+        10
       ],
       "faces": {
         "up": {

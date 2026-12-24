@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "minecraft:item/torchflower",
-    "particle": "minecraft:item/torchflower"
+    "0": "minecraft:block/torchflower",
+    "particle": "minecraft:block/torchflower"
   },
   "elements": [
     {

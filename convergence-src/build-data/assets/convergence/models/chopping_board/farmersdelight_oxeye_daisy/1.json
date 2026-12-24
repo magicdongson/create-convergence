@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "minecraft:item/oxeye_daisy",
-    "particle": "minecraft:item/oxeye_daisy"
+    "0": "minecraft:block/oxeye_daisy",
+    "particle": "minecraft:block/oxeye_daisy"
   },
   "elements": [
     {

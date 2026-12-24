@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "minecraft:item/cornflower",
-    "particle": "minecraft:item/cornflower"
+    "0": "minecraft:block/cornflower",
+    "particle": "minecraft:block/cornflower"
   },
   "elements": [
     {

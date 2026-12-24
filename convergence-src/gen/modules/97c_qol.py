@@ -37,8 +37,8 @@ def build(g):
     for name, ing, tex, out, n, cuts in BOARD:
         add("chopping_board", name, {"type": KC + "chopping_board", "cut_count": cuts, "ingredient": I(ing),
                                      "model_id": "convergence:qol_" + name, "result": [{"id": MC + out, "count": n}]})
-        for i in range(4):  # the piece spreads out as it is cut, then shows the result
-            t, s = (MC + "item/" + out, 4) if i == 3 else (MC + tex, 3 + i)
+        for i in range(cuts + 1):  # one model per cut: the piece gets smaller, the last one shows the result
+            t, s = (MC + "item/" + out, 4) if i == cuts else (MC + tex, 3 + min(i, 3))
             face, edge = {"uv": [0, 0, 16, 16], "texture": "#0"}, {"uv": [0, 0, 16, 1], "texture": "#0"}
             g.file(f"assets/convergence/models/chopping_board/qol_{name}/{i}.json", {
                 "textures": {"0": t, "particle": t},

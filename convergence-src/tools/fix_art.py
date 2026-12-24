@@ -18,6 +18,8 @@ What it fixes:
   * Thaumaturge Eldritch Obelisk: the sides were a frame around a starfield drawn by the mod's own shader, which shader
     packs break. The sides (obelisk_side.png / _2 for the Outer Lands) are now opaque, 16x48 so a texel is square, with a
     painted starry inlay and faint runes. The shaderfixes mod stops the obelisk from drawing the starfield.
+  * Thaumaturge Eldritch Altar: its cap (entity/obelisk_cap_altar.png and its mesh) was plain purple speckle beside the
+    redrawn obelisk. Now it has the same stone, inlay and trim band, and a plate of its own on top.
   * Archie's Dinosaurs Amber Ore: drawn as red on purple stone, which Ashen turned pink. Now amber (orange to yellow)
     in the stone that wins in game.
 """
@@ -230,6 +232,51 @@ def obelisk_cap(obs, p, orig):
     return img(out)
 
 
+def altar_cap(obs, p):
+    """32x32 texture for the Eldritch Altar, the low obelisk stump: the lower half is used (v counts from the bottom): left the sloped face, right the
+    plate on top. In the jar one 16x16 noise served both; altar_mesh() gives the plate its own pixels."""
+    out = np.zeros((32, 32, 4), np.uint8)
+    out[:, :] = p["o1"]
+    # the face, drawn upright: a rim, plain stone with the obelisk's tall inlay, the cap's trim band at the foot
+    face = stone_field(obs, p, 11)
+    face[0, :] = p["hi"]; face[1, :] = p["o3"]
+    face[2, :] = p["deep"]
+    face[3:10, 6:10] = p["deep"]
+    face[3:10, 5] = p["o0"]; face[3:10, 10] = p["o3"]
+    for y, x, c in ((4, 7, "rune"), (5, 8, "star"), (7, 7, "rune"), (8, 8, "rune"), (6, 6, "rune_dim"), (9, 7, "star")): face[y, x] = p[c]
+    for x in (2, 13):
+        face[4:9, x] = p["rune_dim"]; face[5, x] = p["rune"]
+    face[10, :] = p["deep"]
+    face[11, :] = p["hi"]
+    face[12:15, :] = p["o1"]
+    for x in range(1, 16, 4):
+        face[12:14, x:x + 2] = p["rune"]
+        face[12, x] = p["star"]
+    face[15, :] = p["deep"]
+    out[16:32, 0:16] = face
+    # the plate: a polished slab with a ring of runes around the socket
+    top = np.zeros((16, 16, 4), np.uint8)
+    top[:, :] = p["o2"]
+    top[0, :] = p["hi"]; top[:, 0] = p["o3"]; top[15, :] = p["deep"]; top[:, 15] = p["o0"]
+    top[2:14, 2:14] = p["o0"]; top[3:13, 3:13] = p["o1"]
+    for k in range(5, 11):
+        for y, x in ((4, k), (11, k), (k, 4), (k, 11)): top[y, x] = p["rune"] if k % 2 else p["rune_dim"]
+    top[6:10, 6:10] = p["deep"]; top[7:9, 7:9] = p["rune"]; top[7, 7] = p["star"]
+    out[16:32, 16:32] = top
+    return img(out)
+
+
+def altar_mesh(mesh):
+    """The altar's mesh with its top and underside moved to the right half of the bigger texture."""
+    for part in mesh["parts"]:
+        for quad in part["quads"]:
+            flat = abs(quad[7]) > .99
+            for i in range(3, len(quad), 8):
+                # the flat faces used the first 8 of 16 pixels
+                quad[i], quad[i + 1] = (.5 + quad[i], quad[i + 1]) if flat else (quad[i] / 2, quad[i + 1] / 2)
+    return mesh
+
+
 def obelisk_side(stone, p, seed):
     """16x48 side of the 3-block obelisk (texel square). stone: a 16x16 RGBA tile for the frame.
     Drawn upright; the renderer maps v=0 to the bottom of the column, so the result is flipped."""
@@ -386,6 +433,9 @@ def main():
         made[T + f"block/obsidian_totem_{k}.png"] = totem_face(obs, p, True, False, glyph=k, seed=10 + k)
     made[T + "entity/obelisk_cap.png"] = obelisk_cap(obs, p, original(T + "entity/obelisk_cap.png", THAUM))
     made[T + "entity/obelisk_side.png"] = obelisk_side(obsidian_tile(obs, p).crop((0, 0, 16, 16)), p, 3)
+    made[T + "entity/obelisk_cap_altar.png"] = altar_cap(obs, p)
+    altar_entry = "assets/thaumaturge/models/mesh/obelisk_cap_altar.ttmesh"
+    altar = altar_mesh(json.loads(read(altar_entry, [_mod(THAUM)])))
     # Outer Lands variant: same build in the eldritch stone of obelisk_cap_2 (what the cap there uses)
     cap2 = winning(T + "entity/obelisk_cap_2.png", THAUM)
     stone2 = cap2.crop((0, 16, 16, 32))
@@ -398,15 +448,13 @@ def main():
     made[T + "block/crystal.png"] = sheet
     made["assets/ec_ad/textures/block/amber_ore.png"] = amber_ore()
 
-    if os.path.isdir(OUT):
-        import shutil
-        shutil.rmtree(OUT)
-    os.makedirs(OUT)
+    os.makedirs(OUT, exist_ok=True)  # the pack also holds files made by hand (names of stats, glass panes): never empty it
     write_json("pack.mcmeta", {"pack": {"pack_format": 34, "description":
                                         "Convergence Fixes: pixel-art repairs above the Ashen bundle (tools/fix_art.py)"}})
     for rel, im in made.items():
         write_png(rel, im)
     write_json(mesh_entry, mesh, compact=True)
+    write_json(altar_entry, altar, compact=True)
     print(f"wrote {len(made)} textures + crystal mesh to {OUT}")
 
     if sheet_dir:

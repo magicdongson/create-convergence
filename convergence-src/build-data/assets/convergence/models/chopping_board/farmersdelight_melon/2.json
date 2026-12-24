@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "minecraft:item/melon",
-    "particle": "minecraft:item/melon"
+    "0": "minecraft:block/melon_side",
+    "particle": "minecraft:block/melon_side"
   },
   "elements": [
     {

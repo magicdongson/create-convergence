@@ -7,7 +7,10 @@ Crops and ingredients that both kitchens have are one item, Kaleidoscope's: ever
 that named the other item names Kaleidoscope's, the loser is hidden from EMI, and Farmer's Delight's wild tomatoes,
 rice and cabbages no longer generate (the straw hat finds Kaleidoscope's seeds in grass). Runs after every module that
 writes recipes, before 98_dedupe. Prints what it converted and any dish that lost its last recipe."""
-import io, json, os, re, zipfile
+import io, json, os, re, sys, zipfile
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+import pack_paths  # noqa: E402
 
 REQUIRES = ["kaleidoscope_cookery", "farmersdelight", "create"]
 KC, KN, FD, MND = "kaleidoscope_cookery:", "kaleidoscope_nether:", "farmersdelight:", "mynethersdelight:"
@@ -86,6 +89,10 @@ def scan_jars(mods_dir):
     for f in sorted(os.listdir(mods_dir)):
         if f.endswith(".jar") and not f.startswith("convergence"):
             scan(zipfile.ZipFile(os.path.join(mods_dir, f)))
+    with zipfile.ZipFile(pack_paths.need_vanilla()) as z:  # flowers, pumpkins and so on show a block texture
+        for n in z.namelist():
+            if re.match(r"assets/minecraft/models/(item|block)/.+\.json$", n):
+                found.setdefault(n, z.read(n))
     return found
 
 

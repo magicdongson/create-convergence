@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "minecraft:item/wither_rose",
-    "particle": "minecraft:item/wither_rose"
+    "0": "minecraft:block/wither_rose",
+    "particle": "minecraft:block/wither_rose"
   },
   "elements": [
     {

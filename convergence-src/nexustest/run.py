@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Start a private test game, without Prism and without a window on the desktop.
-usage: run.py <name> <what> [--mods list.txt | --all | --only modid,modid] [--without substring]... [--heap GB] [--user Name] [--sync dir] [--packs] [--script file]
+usage: run.py <name> <what> [--mods list.txt | --all | --only modid,modid] [--without substring]... [--heap GB] [--user Name] [--sync dir] [--packs] [--script file] [--jar file]...
 --only takes the named mods and whatever they require. --packs loads the pack's resource packs. "script" plays the lines of a file, see Script.java.
 The game folder is <instance>/testrun/<name>. Only the game started here is ever stopped.
 Linux needs gamescope. On Windows the game runs on a desktop of its own that is never shown, at idle priority on half of the processors.
 PRISM_DATA is Prism's folder if this is not an instance in it, PACK_MODS the mods folder to use instead of minecraft/mods."""
-import argparse, glob, json, os, shutil, subprocess, sys, zipfile
+import argparse, glob, json, os, shutil, subprocess, sys, zipfile, time
 ap = argparse.ArgumentParser()
 ap.add_argument("name"); ap.add_argument("what"); ap.add_argument("--mods"); ap.add_argument("--all", action="store_true")
 ap.add_argument("--without", action="append", default=[]); ap.add_argument("--heap", default="4"); ap.add_argument("--user", default="NexusTester")
 ap.add_argument("--sync", default=""); ap.add_argument("--timeout", type=int, default=900); ap.add_argument("--part", default="")
-ap.add_argument("--only", default=""); ap.add_argument("--packs", action="store_true"); ap.add_argument("--script", default="")
+ap.add_argument("--only", default=""); ap.add_argument("--jar", action="append", default=[]); ap.add_argument("--packs", action="store_true"); ap.add_argument("--script", default="")
 a = ap.parse_args()
 inst = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 win = os.name == "nt"
@@ -32,9 +32,8 @@ def closure(want):
             if n == "META-INF/neoforge.mods.toml":
                 t = tomllib.loads(z.read(n).decode("utf-8", "replace").replace("\r", ""))
                 for m in t.get("mods", []): have.setdefault(m["modId"], jar)
-                if depth == 0:
-                    for d in (t.get("dependencies") or {}).values():
-                        needs.setdefault(jar, set()).update(x["modId"] for x in d if x.get("type", "required") == "required" and x.get("mandatory", True) and x.get("side", "BOTH") != "SERVER")
+                for d in (t.get("dependencies") or {}).values():
+                    needs.setdefault(jar, set()).update(x["modId"] for x in d if x.get("type", "required") == "required" and x.get("mandatory", True) and x.get("side", "BOTH") != "SERVER")
             elif n.startswith("META-INF/jarjar/") and n.endswith(".jar") and depth < 2:
                 try: scan(zipfile.ZipFile(io.BytesIO(z.read(n))), jar, depth + 1)
                 except zipfile.BadZipFile: pass
@@ -55,6 +54,7 @@ for j in jars: os.link(f"{mods}/{j}", f"{run}/mods/{j}")
 for j in ("nexus.jar", "nexustest.jar", "questitems.jar"):
     if os.path.exists(f"{run}/mods/{j}"): os.unlink(f"{run}/mods/{j}")
     shutil.copy(f"{inst}/convergence-src/{j[:-4]}/{j}", f"{run}/mods/{j}")
+for j in a.jar: shutil.copy(j, run + "/mods/")
 shutil.copytree(src + "/config", run + "/config", ignore=shutil.ignore_patterns("nexus-*"))
 o = dict(l.split(":", 1) for l in open(src + "/options.txt", encoding="utf-8").read().splitlines() if ":" in l)
 o.update(renderDistance=os.environ.get("RD", "2"), simulationDistance="5", pauseOnLostFocus="false", fullscreen="false", soundCategory_master="0.0", maxFps="30", guiScale="2", tutorialStep="none",
@@ -115,7 +115,14 @@ def windows():
     if not k.CreateProcessW(None, line, None, None, True, 0x40 | 0x08000000, None, run, ctypes.byref(si), ctypes.byref(pi)): raise ctypes.WinError(ctypes.get_last_error())
     n = os.cpu_count() or 2; k.SetProcessAffinityMask(w.HANDLE(pi.process), ctypes.c_size_t(((1 << n) - 1) ^ ((1 << n // 2) - 1)))
     open(run + "/pid", "w").write(str(pi.pid)); print("pid", pi.pid, len(jars), "mods", flush=True)
-    if k.WaitForSingleObject(w.HANDLE(pi.process), a.timeout * 1000): k.TerminateProcess(w.HANDLE(pi.process), 1); print("timeout: stopped"); return
+    end = time.time() + a.timeout; checked = 0
+    while k.WaitForSingleObject(w.HANDLE(pi.process), 2000):
+        why = "timeout" if time.time() > end else ""
+        if checked < 60:  # a wrong set of mods ends in an error screen that waits for a click
+            checked += 1
+            try: why = why or next((l.strip() for l in open(run + "/logs/latest.log", errors="replace") if "Error during pre-loading phase" in l or "Failed to load registries due to" in l or "to a broken mod state" in l), "")
+            except OSError: pass
+        if why: k.TerminateProcess(w.HANDLE(pi.process), 1); print("stopped:", why[:400]); return
     code = w.DWORD(); k.GetExitCodeProcess(w.HANDLE(pi.process), ctypes.byref(code)); print("exit", code.value)
 if win: windows()
 else:

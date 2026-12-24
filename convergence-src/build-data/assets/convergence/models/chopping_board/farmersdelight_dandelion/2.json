@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "minecraft:item/dandelion",
-    "particle": "minecraft:item/dandelion"
+    "0": "minecraft:block/dandelion",
+    "particle": "minecraft:block/dandelion"
   },
   "elements": [
     {

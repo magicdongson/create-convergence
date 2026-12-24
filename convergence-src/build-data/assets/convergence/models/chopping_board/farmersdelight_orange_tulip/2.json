@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "minecraft:item/orange_tulip",
-    "particle": "minecraft:item/orange_tulip"
+    "0": "minecraft:block/orange_tulip",
+    "particle": "minecraft:block/orange_tulip"
   },
   "elements": [
     {

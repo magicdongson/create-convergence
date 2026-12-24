@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "minecraft:item/crimson_fungus",
-    "particle": "minecraft:item/crimson_fungus"
+    "0": "minecraft:block/crimson_fungus",
+    "particle": "minecraft:block/crimson_fungus"
   },
   "elements": [
     {

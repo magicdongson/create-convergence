@@ -2,6 +2,7 @@
 """Extend the Ashen bundle to the rest of the pack's mods, without needing the source packs.
 
 usage: python extend_ashen.py            (run with the game closed; safe to re-run after adding mods)
+       python extend_ashen.py --only REGEX   replaces only the added files whose path matches and keeps the others
 
 build_ashen_bundle.py recolours mod *block* textures. This adds, for every installed mod:
   blocks    what the bundle skipped by size or name, most importantly connected-texture sheets, matched to their base
@@ -36,7 +37,12 @@ for _n in ast.parse(open(f"{HERE}/../build_ashen_bundle.py", encoding="utf-8").r
     if _id in _want:
         exec(compile(ast.Module([_n], []), "build_ashen_bundle.py", "exec"), globals())
 
-EXCLUDE = {"minecraft", "convergence", "ftbquests", "delicate_dyes", "moonlight", "iris", "sodium", "ars_n_spells", "comforts"}
+EXCLUDE = {"minecraft", "convergence", "ftbquests", "delicate_dyes", "moonlight", "iris", "sodium", "ars_n_spells", "comforts",
+           "flavorbuffs", "brassterminal", "wildorchard", "nexus", "firebox"}  # drawn in Ashen's colours already: grading them again left them grey
+# build_ashen_bundle.py adds these, but the mod's own version is the finished one
+DROP = {"assets/brassterminal/textures/block/storage_link_port.png"}
+# food keeps at least this much colour (85th percentile of max - min), unless the original has less; one texture per line
+FOOD, FOOD_CHROMA = set(open(f"{HERE}/tools/food_textures.txt").read().split()), .22
 SKIP = re.compile(r"(leaves|leaf|grass|foliage|vine|moss_carpet|tint|glow|emissive|eyes|overlay|mask|lightmap|frame_data|_mcm|atlas|"
                   r"(^|[_/])water(?!_wheel)|water_(still|flow))", re.I)
 W = np.array([.299, .587, .114])
@@ -165,7 +171,7 @@ def weather():
 def main():
     src = zipfile.ZipFile(PACK)
     old = set(src.read(ADDED).decode().split("\n")) if ADDED in src.namelist() else set()
-    names = [n for n in src.namelist() if n not in old and n != ADDED]
+    names = [n for n in src.namelist() if n not in old and n != ADDED and n not in DROP]
     have = set(names)
     jars = list(_jars())
     tint = _tinted_textures(jars)
@@ -195,7 +201,12 @@ def main():
                         q = ashenify_png(raw, None)
                         r = load(q) if q else grade(a, .77, .05, .62)
                 elif kind.startswith("item"):
-                    r = grade(a, .80, .04, .62)
+                    keep = .62
+                    if n in FOOD:
+                        rgb = a[a[..., 3] > 100][:, :3].astype(int)
+                        full = np.percentile(rgb.max(1) - rgb.min(1), 85) / 255 if len(rgb) else 0
+                        keep = float(np.clip(FOOD_CHROMA / max(full * .8, .01), .62, 1))  # .8: the luma step takes some too
+                    r = grade(a, .80, .04, keep)
                 else:
                     r = grade(a, .89, .03, .89)
             except Exception as e:
@@ -212,6 +223,11 @@ def main():
     new.update(b)
     print("bushy leaves:", ", ".join(sorted(n.split("/")[-1][:-10] for n in b if n.endswith("_bushy.png"))))
     new.update(weather())
+    if "--only" in sys.argv:  # what is not named stays exactly as it is in the zip
+        want = re.compile(sys.argv[sys.argv.index("--only") + 1])
+        pick = lambda n: want.search(n[:-7] if n.endswith(".mcmeta") else n)
+        kept = {n: src.read(n) for n in old if n and n in src.namelist() and not pick(n)}
+        new = kept | {n: d for n, d in new.items() if pick(n)}
     names = [n for n in names if n not in new]
     tmp = PACK + ".tmp"
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as o:

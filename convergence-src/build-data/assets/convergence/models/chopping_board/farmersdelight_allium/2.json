@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "minecraft:item/allium",
-    "particle": "minecraft:item/allium"
+    "0": "minecraft:block/allium",
+    "particle": "minecraft:block/allium"
   },
   "elements": [
     {
