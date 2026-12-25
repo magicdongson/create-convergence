@@ -12,6 +12,7 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-25**
 
+- Fix a crash when an Arcane Pipe comes into view
 - Terminals in Nexus, Sorted reaches vaults, what enchantments and effects do
 
 **2026-12-24**
@@ -26,7 +27,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - One setup command: downloads the mods, resource packs and shader from their authors and applies our changes
 - The Convergence Armor: a nearly unkillable last set, made from every big mod's best armor
 - Website: a third smaller, easier on phones and with the keyboard
-- Animals, chests and other mods' storage open inside Nexus
 
 ## What do you want to do?
 
