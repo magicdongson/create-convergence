@@ -22,16 +22,26 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["17BFC59148D34EB5"]
+			dependencies: ["17BFC59148D34EB5", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			icon: {
 				id: "brassterminal:storage_terminal"
 			}
 			id: "2641DBC8E9950A30"
 			rewards: [
 				{
+					count: 2
+					id: "77A5058F11855AB7"
+					item: {
+						count: 1
+						id: "create:sweet_roll"
+					}
+					type: "item"
+				}
+				{
 					id: "1D80E0CBEEC02A3C"
 					type: "xp"
-					xp: 60
+					xp: 30
 				}
 			]
 			shape: "gear"
@@ -46,9 +56,28 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["2641DBC8E9950A30", "76BFF81E1592C807"]
+			dependencies: ["2641DBC8E9950A30", "76BFF81E1592C807", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "5B344697FA1331D1"
 			rewards: [
+				{
+					count: 2
+					id: "19AD50F0EF0CB216"
+					item: {
+						count: 1
+						id: "create:brass_sheet"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "3AEB03D09AF6AF65"
+					item: {
+						count: 1
+						id: "create:sweet_roll"
+					}
+					type: "item"
+				}
 				{
 					id: "2E90B7000E80460B"
 					type: "xp"
@@ -69,9 +98,37 @@
 			y: -1.5d
 		}
 		{
-			dependencies: ["5B344697FA1331D1", "6D2CB4BD44D77D43"]
+			dependencies: ["5B344697FA1331D1", "6D2CB4BD44D77D43", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "5C39981404C8EE52"
 			rewards: [
+				{
+					count: 2
+					id: "2EB4B2E035E661FD"
+					item: {
+						count: 1
+						id: "create:electron_tube"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "7BDEC1A1D2F1D874"
+					item: {
+						count: 1
+						id: "create:brass_casing"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "0EFF6DC12791ECF7"
+					item: {
+						count: 1
+						id: "farmersdelight:pasta_with_meatballs"
+					}
+					type: "item"
+				}
 				{
 					id: "4398F36B5D8DD86C"
 					type: "xp"
@@ -94,9 +151,28 @@
 			y: -1.5d
 		}
 		{
-			dependencies: ["5C39981404C8EE52", "4D2EAC1D6297D46A"]
+			dependencies: ["5C39981404C8EE52", "4D2EAC1D6297D46A", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "5E4B4E7FFF5DE99F"
 			rewards: [
+				{
+					count: 3
+					id: "01BAC9499417CB1A"
+					item: {
+						count: 1
+						id: "create:brass_sheet"
+					}
+					type: "item"
+				}
+				{
+					count: 3
+					id: "729F214000E1F4AD"
+					item: {
+						count: 1
+						id: "farmersdelight:bacon_sandwich"
+					}
+					type: "item"
+				}
 				{
 					id: "641CEB051A5E0FDC"
 					type: "xp"
@@ -118,12 +194,22 @@
 			y: -1.5d
 		}
 		{
-			dependencies: ["5B344697FA1331D1"]
+			dependencies: ["5B344697FA1331D1", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			icon: {
 				id: "minecraft:chest"
 			}
 			id: "16B5BC350E95341D"
 			rewards: [
+				{
+					count: 4
+					id: "0CC4C270191B8943"
+					item: {
+						count: 1
+						id: "wildorchard:orange"
+					}
+					type: "item"
+				}
 				{
 					id: "56877D7F02833D05"
 					type: "xp"
@@ -140,13 +226,23 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["16B5BC350E95341D"]
+			dependencies: ["16B5BC350E95341D", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			icon: {
 				id: "backpacked:backpack"
 			}
 			id: "4D5388C230985209"
 			optional: true
 			rewards: [
+				{
+					count: 6
+					id: "5A95A607C979F4B9"
+					item: {
+						count: 1
+						id: "farmersdelight:honey_cookie"
+					}
+					type: "item"
+				}
 				{
 					id: "34145FA3E08C70A2"
 					type: "xp"
@@ -164,10 +260,20 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["5B344697FA1331D1"]
+			dependencies: ["5B344697FA1331D1", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "79A6F0EAC355828C"
 			optional: true
 			rewards: [
+				{
+					count: 32
+					id: "570703AC6C829F9C"
+					item: {
+						count: 1
+						id: "minecraft:oak_planks"
+					}
+					type: "item"
+				}
 				{
 					id: "3FA15E6E11510B31"
 					type: "xp"
@@ -189,10 +295,20 @@
 			y: -3.2d
 		}
 		{
-			dependencies: ["5B344697FA1331D1"]
+			dependencies: ["5B344697FA1331D1", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "06CDD858194E7B44"
 			optional: true
 			rewards: [
+				{
+					count: 6
+					id: "3CA6CB97AE80BC9E"
+					item: {
+						count: 1
+						id: "minecraft:copper_ingot"
+					}
+					type: "item"
+				}
 				{
 					id: "440E7CBB2B591631"
 					type: "xp"
@@ -214,10 +330,20 @@
 			y: -3.2d
 		}
 		{
-			dependencies: ["5C39981404C8EE52"]
+			dependencies: ["5C39981404C8EE52", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "2FC42EB3CA35D965"
 			optional: true
 			rewards: [
+				{
+					count: 8
+					id: "46A28C2EE9D68535"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+				}
 				{
 					id: "1958B2A38C20C3DE"
 					type: "xp"
@@ -239,10 +365,20 @@
 			y: 0.5d
 		}
 		{
-			dependencies: ["2FC42EB3CA35D965"]
+			dependencies: ["2FC42EB3CA35D965", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "628CE4447ED645C8"
 			optional: true
 			rewards: [
+				{
+					count: 8
+					id: "4D52996F0AC7189B"
+					item: {
+						count: 1
+						id: "create:andesite_alloy"
+					}
+					type: "item"
+				}
 				{
 					id: "55F2A834B8C3660C"
 					type: "xp"
@@ -264,10 +400,20 @@
 			y: 0.5d
 		}
 		{
-			dependencies: ["628CE4447ED645C8"]
+			dependencies: ["628CE4447ED645C8", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "0B06AF67E3C23D55"
 			optional: true
 			rewards: [
+				{
+					count: 2
+					id: "0B1A68F755D750AA"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+				}
 				{
 					id: "490A9241651E363F"
 					type: "xp"

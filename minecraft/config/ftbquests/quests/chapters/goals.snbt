@@ -837,6 +837,17 @@
 			}
 			id: "57A931A9A67A0FBB"
 			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "012229A9942AD1D8"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [
@@ -854,6 +865,17 @@
 			}
 			id: "4498B6DACE078CD0"
 			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "0BF451C19ED40337"
+					item: {
+						count: 1
+						id: "minecraft:cookie"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [
@@ -871,6 +893,17 @@
 			}
 			id: "21F41D69C3F2B537"
 			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "66EA774F46EC6D45"
+					item: {
+						count: 1
+						id: "wildorchard:cherries"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [
@@ -888,6 +921,17 @@
 			}
 			id: "7652BD6BF5BB06C2"
 			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "0C6E2D88084C6733"
+					item: {
+						count: 1
+						id: "minecraft:apple"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [
@@ -905,6 +949,17 @@
 			}
 			id: "3B09179DBE7F9733"
 			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "08C0C544E60F809E"
+					item: {
+						count: 1
+						id: "minecraft:cookie"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [
@@ -922,6 +977,17 @@
 			}
 			id: "57FB0830B6CF73C1"
 			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "0FCCD876B1C3CE1B"
+					item: {
+						count: 1
+						id: "minecraft:baked_potato"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [
@@ -939,6 +1005,17 @@
 			}
 			id: "1E210493B54758EC"
 			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "0294CBEC41202636"
+					item: {
+						count: 1
+						id: "wildorchard:cherries"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [
@@ -956,6 +1033,17 @@
 			}
 			id: "58BA7056456674C9"
 			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "404BFE3242539C41"
+					item: {
+						count: 1
+						id: "minecraft:apple"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [
@@ -973,6 +1061,17 @@
 			}
 			id: "3E66B9B3AE35EA16"
 			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "1B86913F62712719"
+					item: {
+						count: 1
+						id: "minecraft:pumpkin_pie"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [
@@ -990,6 +1089,17 @@
 			}
 			id: "508603F2DD1A3053"
 			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "00190E1DBF3D6015"
+					item: {
+						count: 1
+						id: "wildorchard:cherries"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [
@@ -1007,6 +1117,17 @@
 			}
 			id: "56A64407E0505195"
 			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "4CBF40C380AB554E"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [
@@ -1024,6 +1145,17 @@
 			}
 			id: "04BD9B7AD151FDA4"
 			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "6469FE7EF369378E"
+					item: {
+						count: 1
+						id: "minecraft:baked_potato"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [
@@ -1041,6 +1173,17 @@
 			}
 			id: "1678187E736F75DF"
 			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "766955E23F80E444"
+					item: {
+						count: 1
+						id: "minecraft:apple"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [
@@ -1058,6 +1201,17 @@
 			}
 			id: "49DE04EBD348F441"
 			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "493C3F8DAA912B7E"
+					item: {
+						count: 1
+						id: "minecraft:apple"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [
@@ -1075,6 +1229,17 @@
 			}
 			id: "2706F0C1A1B3512F"
 			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "63BCD149BD263273"
+					item: {
+						count: 1
+						id: "minecraft:pumpkin_pie"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [
@@ -1092,6 +1257,17 @@
 			}
 			id: "17A2BA0782956A60"
 			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "50AB51A6E478738D"
+					item: {
+						count: 1
+						id: "wildorchard:cherries"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [
@@ -1109,6 +1285,17 @@
 			}
 			id: "16BE3F7A5F917305"
 			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "2206C4976D0B3EC1"
+					item: {
+						count: 1
+						id: "wildorchard:cherries"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [
@@ -1126,6 +1313,17 @@
 			}
 			id: "59FA706225BD586E"
 			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "37F0765D7B4DF93B"
+					item: {
+						count: 1
+						id: "minecraft:cookie"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [
@@ -1143,6 +1341,17 @@
 			}
 			id: "6AB7FE4BAC9DA739"
 			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "1882E34D7A22381A"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.5d
 			tasks: [

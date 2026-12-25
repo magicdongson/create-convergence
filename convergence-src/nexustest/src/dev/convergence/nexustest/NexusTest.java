@@ -76,6 +76,7 @@ public final class NexusTest {
                     case "without" -> Lan.without();
                     case "quests" -> Quests.main();
                     case "pages" -> Quests.pages();
+                    case "order" -> Order.main();
                     case "foods" -> Foods.main();
                     case "foods+trades" -> { Trades.main(); Foods.eat(); }
                     case "trades" -> Trades.main();
