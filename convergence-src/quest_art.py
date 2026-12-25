@@ -614,8 +614,8 @@ def _res_id(r):
     return None
 
 
-def card_item(item_id, **kw):
-    """Render a card for the best recipe producing item_id (pack overrides first)."""
+def _best(item_id):
+    """(score, recipe id, recipe) of the best recipe producing item_id (pack overrides first), or None."""
     global _RIDX
     if _RIDX is None:
         _RIDX = {}
@@ -647,7 +647,17 @@ def card_item(item_id, **kw):
             score = (pri, _RANK.index(t))
             if out not in _RIDX or score < _RIDX[out][0]:
                 _RIDX[out] = (score, rid, r)
-    hit = _RIDX.get(item_id)
+    return _RIDX.get(item_id)
+
+
+def best_recipe(item_id):
+    hit = _best(item_id)
+    return hit and hit[2]
+
+
+def card_item(item_id, **kw):
+    """Render a card for the best recipe producing item_id."""
+    hit = _best(item_id)
     if not hit:
         UNRESOLVED["recipe-for:" + item_id] = "no supported recipe"
         return None

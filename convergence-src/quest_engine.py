@@ -6,6 +6,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 import quest_art as art
 import quest_items
+import quest_rewards
 
 refs = {"items": set(), "entities": set()}
 GROUPS, CH = [], []
@@ -206,6 +207,20 @@ def picture(name, left, top, width):
             "width": round(width * 7 / 6, 3), "x": round(left + width / 2, 3), "y": round(top + height / 2, 3)}
 
 
+def open_book(OUT):
+    """A hidden chapter with one quest and no tasks. The game completes it by itself when a player joins, and every quest that has
+    dependencies needs only one of them, with this chapter among them. FTB Quests' "flexible" mode is not enough: it counts
+    progress early, but completes a quest (and lets you claim it) only once its dependencies are met. This way every quest
+    is open from the start while the lines, the "Next" links and the dependency lists stay. The dependency is the chapter
+    and not its quest, because the book lists and draws only quests."""
+    cid = hid("c/open")
+    ch = {"always_invisible": True, "default_hide_dependency_lines": False, "default_quest_shape": "", "disable_toast": True,
+          "filename": "open", "group": "", "icon": {"id": "minecraft:spyglass"}, "id": cid, "order_index": 0, "quest_links": [],
+          "quests": [{"disable_toast": True, "id": hid("q/open"), "x": 0.0, "y": 0.0}]}
+    open(f"{OUT}/chapters/open.snbt", "w", encoding="utf-8", newline="\n").write(snbt(ch) + "\n")
+    return cid
+
+
 def write_all(OUT, REFS):
     os.makedirs(f"{OUT}/chapters", exist_ok=True)
     os.makedirs(f"{OUT}/lang", exist_ok=True)
@@ -236,6 +251,12 @@ def write_all(OUT, REFS):
     nq = nimg = 0
     stats = []
     follow = next_lines()
+    always = open_book(OUT)
+    bad = quest_rewards.problems(CH)
+    if bad:
+        raise SystemExit("rewards:\n  " + "\n  ".join(bad))
+    LANG[f"chapter.{always}.title"] = "Open"
+    LANG[f"quest.{hid('q/open')}.title"] = "Open"
     for order, c in enumerate(CH):
         cid = hid("c/" + c["key"])
         LANG[f"chapter.{cid}.title"] = c["title"]
@@ -276,7 +297,8 @@ def write_all(OUT, REFS):
                     raise SystemExit(f"{q['key']}: unknown dependency {d}")
                 deps.append(alias[d])
             if deps:
-                e["dependencies"] = deps
+                e["dependencies"] = deps + [always]
+                e["dependency_requirement"] = "one_completed"
             if q["hide"]:
                 e["hide_dependency_lines"] = True
             if q["hvis"]:
@@ -290,15 +312,14 @@ def write_all(OUT, REFS):
             e["id"] = qid
             if q["opt"]:
                 e["optional"] = True
-            xp = q["xp"] if q["xp"] is not None else c["xp"] * (3 if q["size"] >= 1.5 else 1)
             rewards = []
+            for j, (rid, cnt) in enumerate(quest_rewards.rewards(c, q)):
+                rewards.append({"count": cnt, "id": hid(f"r/{q['key']}/{j}"), "item": {"count": 1, "id": rid}, "type": "item"})
+                refs["items"].add(rid)
+            xp = quest_rewards.xp(c, q)
             if xp:
                 rewards.append({"id": hid("r/" + q["key"]), "type": "xp", "xp": int(xp)})
-            for j, (rid, cnt) in enumerate(q["rw"] or []):
-                rewards.append({"id": hid(f"r/{q['key']}/{j}"), "item": {"count": cnt, "id": rid}, "type": "item"})
-                refs["items"].add(rid)
-            if rewards:
-                e["rewards"] = rewards
+            e["rewards"] = rewards
             shape = q["sh"]
             if not shape:
                 if kind == "kill":
@@ -378,6 +399,14 @@ def check(OUT):
     for f, d in deps:
         if d not in ids:
             errs.append(f"{f}: dependency {d} does not exist")
+    always = hid("c/open")
+    for f in sorted(os.listdir(f"{OUT}/chapters")):  # nothing may wait for another quest, and everything gives something
+        s = open(f"{OUT}/chapters/{f}", encoding="utf-8").read()
+        waits = s.count("dependencies: [")
+        if not waits == s.count(f'"{always}"]') == s.count('dependency_requirement: "one_completed"'):
+            errs.append(f"{f}: a quest can only be done after another one")
+        if f != "open.snbt" and s.count("rewards: [") != s.count("tasks: ["):
+            errs.append(f"{f}: a quest without a reward")
     lang = open(f"{OUT}/lang/en_us.snbt", encoding="utf-8").read()
     if strip_strings(lang).count("{") != strip_strings(lang).count("}"):
         errs.append("lang unbalanced")

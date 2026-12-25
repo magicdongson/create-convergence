@@ -18,8 +18,8 @@ chapter("welcome", "&6Welcome to Convergence", "create:creative_blaze_cake", "gu
       x=0, y=0, size=2.0, sh="gear", xp=10, sub="Welcome, engineer", nxt="fs.wood w.book w.jei"),
     Q("w.book", "check", "Using this Book", "&6Shapes&r tell you what a quest is:\n&7Gear&r: a milestone of a tier. &7Hexagon&r: raw materials and checkmarks. &7Octagon&r: a boss kill. "
       "&7Pentagon&r: a mob kill. &7Diamond&r: &boptional&r side quest. &7Rounded square&r: a normal craft.\n"
-      "Greyed lines show what unlocks what. Some late quests stay hidden until their prerequisites are visible.\n"
-      "Rewards are &aexperience&r (scaled by tier) and occasionally starter gear. Claim them with the chest icon.", sub="Reading the map", deps="w.start", x=-2.5, y=-2, icon="minecraft:writable_book", xp=10),
+      "The lines are advice: they show what usually comes first. &6Nothing is locked.&r Do any quest whenever you can, in any order, and claim it at once.\n"
+      "Every quest gives &aexperience&r and something useful: a meal, or part of the materials you used. Click the rewards in a finished quest to claim them.", sub="Reading the map", deps="w.start", x=-2.5, y=-2, icon="minecraft:writable_book", xp=10),
     Q("w.jei", "check", "EMI: Your Recipe Book", "Press &aR&r over an item for how it is made, &aU&r for what it makes. Every recipe this pack changed is shown there, "
       "including mixing, crushing, sequenced assembly and mechanical-crafter grids. It works on this page too. Try it on a Precision Mechanism, then close EMI and you are back here.", sub=None, deps="w.start", x=-2.5, y=2, icon="minecraft:book", xp=10),
     Q("w.gates", "check", "The Gates", "@img:st_gates\n&6Precision Mechanisms&r need &bWolfram Nuggets&r (Subterrous).\n&6Electric Motors and Alternators&r use &bWolfram Rods&r; the "
@@ -367,7 +367,7 @@ qs += [
     Q("c.energy", "item:createaddition:creative_energy", None, "Endless power for everything electric. Put it next to a connector and forget about fuel.", "c.cake", 3.5, 1.5, size=1.25, xp=600),
     Q("c.tank", "item:create:creative_fluid_tank", None, "Click it with a full bucket. It gives that fluid forever.", "c.cake", -3.5, 2.5, size=1.25, xp=600),
     Q("c.crate", "item:create:creative_crate", None, "Put an item in its slot and it never runs out. Set it beside a Schematicannon and print your biggest plans.", "c.cake", -3.5, 4.5, size=1.25, xp=600),
-    Q("c.done", "check", "Convergence", "You did it. Machine, magic and monster now work as one, and nothing in this world can stop you.\n"
+    Q("c.done", "item:create:creative_motor+item:createaddition:creative_energy+item:create:creative_fluid_tank+item:create:creative_crate", "Convergence", "You did it. Machine, magic and monster now work as one, and nothing in this world can stop you.\n"
       "Build something big. The guides still have plenty of pages you skipped.",
       ["c.motor", "c.energy", "c.tank", "c.crate"], 3.5, 3.5, size=1.5, sh="gear", icon="create:creative_blaze_cake", xp=1000, sub="Pack complete"),
 ]

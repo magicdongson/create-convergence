@@ -59,9 +59,9 @@ chapter("immersive", "&7Immersive Engineering", I + "hammer", "tech", "Heavy ind
       ["ie.wires", "e.electrumwire"], 4, -6, opt=True, xp=80),
     Q("ie.mold", f"item:{I}mold_plate", "Metal Press Molds", "Draw the mold blueprint, then cut molds from steel plates at the workbench. The Wire Cutters wear down a little each time.\n" + card("blueprint_molds", "Molds Blueprint"),
       ["ie.bench", "ie.steel"], 9, 4, xp=60),
-    Q("ie.press", "check", "Metal Press", "A &6Piston&r over two conveyors, on steel scaffolding, with a heavy and a redstone engineering block. Hit the piston with the hammer, then click the machine with a mold.\n"
+    Q("ie.press", "adv:immersiveengineering:multiblocks/mb_metalpress", "Metal Press", "A &6Piston&r over two conveyors, on steel scaffolding, with a heavy and a redstone engineering block. Hit the piston with the hammer, then click the machine with a mold.\n"
       "It presses plates, rods and wires with no shafts at all.\n" + card("conveyor_basic", "Conveyor Belt"), ["ie.mold", "ie.heavy"], 13, 2, size=1.25, icon=I + "conveyor_basic", xp=120),
-    Q("ie.crusher", "check", "Crusher", "Built from light engineering blocks, steel scaffolding, steel fences and nine &6Hoppers&r. Hit the middle fence on the long side that has the redstone block.\n@img:fl_ie_crusher\n---\n"
+    Q("ie.crusher", "adv:immersiveengineering:multiblocks/mb_crusher", "Crusher", "Built from light engineering blocks, steel scaffolding, steel fences and nine &6Hoppers&r. Hit the middle fence on the long side that has the redstone block.\n@img:fl_ie_crusher\n---\n"
       "It gives &a3 crushed ore&r per ore, against 1.75 from Crushing Wheels. It is Create's own crushed ore, so a fan can still wash it. &cDo not fall in.",
       ["ie.light", "ie.steel", "ie.wires"], 7, -4.5, size=1.5, sh="gear", icon=I + "steel_fence", xp=150),
     Q("ie.saw", f"item:{I}sawblade", "Sawmill", "Cuts a log into &a6 planks&r and some sawdust. Build it from heavy and light blocks, conveyors, scaffolding and iron sheetmetal, then hit the middle sheetmetal block. Click the slot on the back with a sawblade.\n"
@@ -77,11 +77,11 @@ chapter("immersive", "&7Immersive Engineering", I + "hammer", "tech", "Heavy ind
       ["ie.refinery", "e.alt"], 14, -5.5, size=1.5, sh="gear", xp=250),
     Q("ie.graphite", f"item:{I}graphite_electrode", None, "Squeeze &6Coke Dust&r into graphite dust, eight for one. Then a &6Bottling Machine&r soaks it in creosote and bakes it in a rod mold. You get the mold back.\n@img:fl_ie_electrode\n"
       "To form the Bottling Machine, hit its middle conveyor.", ["ie.squeezer", "ie.mold"], 18, 2.5, xp=100),
-    Q("ie.arc", "check", "Arc Furnace", "Smelts many crushed ores at once and makes steel from iron and coke dust. The blast bricks need a steel plate each. Hit the &6Cauldron&r to form it, then put in three electrodes. They wear out.\n@img:fl_ie_arc",
+    Q("ie.arc", "adv:immersiveengineering:multiblocks/mb_arcfurnace", "Arc Furnace", "Smelts many crushed ores at once and makes steel from iron and coke dust. The blast bricks need a steel plate each. Hit the &6Cauldron&r to form it, then put in three electrodes. They wear out.\n@img:fl_ie_arc",
       ["ie.graphite", "ie.heavy"], 15, 1.5, size=1.75, sh="gear", icon=I + "graphite_electrode", xp=300),
     Q("ie.sample", f"item:{I}sample_drill", None, "Shows what lies deep under your feet. Give it power, click it, wait, and take out the &6Core Sample&r. Click a placed sample with a map to mark the vein.",
       "ie.crusher", 9, -2.5, xp=80),
-    Q("ie.excavator", "check", "Excavator", "A giant bucket wheel that digs ore from a mineral vein below it. Form the wheel from steel blocks and scaffolding, then hit the heavy engineering block at the middle of the back. A vein does run out.\n---\n"
+    Q("ie.excavator", "adv:immersiveengineering:multiblocks/mb_excavator", "Excavator", "A giant bucket wheel that digs ore from a mineral vein below it. Form the wheel from steel blocks and scaffolding, then hit the heavy engineering block at the middle of the back. A vein does run out.\n---\n"
       "Two veins exist only in this pack: &6Fossil Amber&r, with amber and coal, and &dDeep Mithril&r, with mithril, gold and iron.", ["ie.sample", "ie.heavy"], 12, -2, size=1.75, sh="gear",
       icon=I + "storage_steel", xp=350),
     Q("ie.drill", f"item:{I}drill+item:{I}drillhead_iron", "Mining Drill", "A hand drill that grew out of Create's &6Mechanical Drill&r. Add a drill head at the Engineer's Workbench and fill it with biodiesel at the Refinery. Sneak to dig one block at a time.",
