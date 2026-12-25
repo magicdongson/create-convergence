@@ -93,6 +93,7 @@ public final class NexusTest {
                     case "heat" -> Heat.main();
                     case "tips" -> Tips.main();
                     case "heals" -> HealSpells.main();
+                    case "modular" -> ModularTools.main();
                     case "wild" -> Heat.wild();
                     case "superarmor" -> SuperArmor.main();
                     case "mounts" -> Mounts.main();

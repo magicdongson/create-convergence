@@ -30,6 +30,7 @@ final class AlloyClient {
             }, type.get());
         }));
         NeoForge.EVENT_BUS.addListener(AlloyClient::tooltip);
+        ModularClient.init(modBus);
     }
 
     private static void tooltip(ItemTooltipEvent e) {

@@ -93,6 +93,7 @@ final class AlloyBonuses {
         synchronized (FAMILY_OF) {
             return FAMILY_OF.computeIfAbsent(item, i -> {
                 String id = BuiltInRegistries.ITEM.getKey(i).toString();
+                if (Modular.isHandle(new ItemStack(i))) return ""; // a brass handle is no brass tool
                 for (var e : FAMILIES.entrySet()) if (e.getValue().matcher(id).find()) return e.getKey();
                 return "";
             });

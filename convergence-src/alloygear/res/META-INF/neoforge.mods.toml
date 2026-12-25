@@ -22,3 +22,10 @@ type="required"
 versionRange="[1.21.1,1.21.2)"
 ordering="NONE"
 side="BOTH"
+
+[[mixins]]
+config="alloygear.mixins.json"
+
+[[mixins]]
+config="alloygear.create.mixins.json"
+requiredMods=["create"]
