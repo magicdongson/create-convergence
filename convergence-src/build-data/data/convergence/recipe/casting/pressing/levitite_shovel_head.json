@@ -1,0 +1,35 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "alloygear:nimbusite_shovel_head"
+    },
+    {
+      "item": "upfall:levitite_upgrade_smithing_template"
+    },
+    {
+      "type": "fluid_stack",
+      "amount": 100,
+      "fluid": "alloygear:molten_levitite"
+    }
+  ],
+  "results": [
+    {
+      "id": "alloygear:levitite_shovel_head"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloygear"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "upfall"
+    }
+  ]
+}

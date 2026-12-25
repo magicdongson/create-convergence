@@ -1,0 +1,22 @@
+{
+  "type": "alloygear:tool_assembly",
+  "head": {
+    "item": "alloygear:void_metal_hoe_head"
+  },
+  "handle": {
+    "tag": "alloygear:handles"
+  },
+  "result": {
+    "id": "thaumaturge:void_hoe"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloygear"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ]
+}

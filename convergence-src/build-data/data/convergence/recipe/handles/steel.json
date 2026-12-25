@@ -1,0 +1,30 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "create_wt:handle"
+    },
+    {
+      "tag": "c:plates/steel"
+    }
+  ],
+  "results": [
+    {
+      "id": "alloygear:steel_handle"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloygear"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_wt"
+    }
+  ]
+}

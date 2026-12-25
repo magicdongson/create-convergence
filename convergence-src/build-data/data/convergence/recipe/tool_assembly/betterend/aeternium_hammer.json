@@ -1,0 +1,22 @@
+{
+  "type": "alloygear:tool_assembly",
+  "head": {
+    "item": "betterend:aeternium_hammer_head"
+  },
+  "handle": {
+    "tag": "alloygear:handles"
+  },
+  "result": {
+    "id": "betterend:aeternium_hammer"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloygear"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterend"
+    }
+  ]
+}

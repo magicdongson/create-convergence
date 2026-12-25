@@ -172,12 +172,12 @@ chapter("brass", "&6II · Brass Age", "create:precision_mechanism", "main", "Hea
       "@recipe:create:spout", "b.pump", -8, 3.5),
     Q("b.drain", "item:create:item_drain", None, "Empties fluid out of items into a pipe or tank.", "b.spout", -6, 4, opt=True),
     Q("b.tool", "item:minecraft:iron_sword", "Cast an Iron Sword", "Now make a weapon worth carrying. Press clay into Blank Patterns and cut one into a &6Sword Head Pattern&r at a Stonecutter.\n"
-      "Melt iron over the Firebox, pump it into a Spout and fill the pattern below it. Head plus Handle makes the sword. Axes and the rest work the same way, and copper, gold, silver and bronze do too.\n"
+      "Melt iron over the Firebox, pump it into a Spout and fill the pattern below it. Join head and Handle in an &6Anvil&r. Axes and the rest work the same way, and copper, gold, silver and bronze do too.\n"
       "@img:st_cast\n"
       "---\n"
       "&6Cast and Forge&r shows every pattern.",
       ["b.firebox", "b.mixer", "b.spout"], -7.5, 0, size=1.25, sh="hexagon", xp=100),
-    Q("b.diamond", "item:minecraft:diamond_pickaxe", "Set in Diamond", "Diamond does not melt. Throw an &6Iron Pickaxe Head&r and three diamonds into a Basin and let the &6Mechanical Press&r set them. Add a Handle, and you can mine obsidian.\n"
+    Q("b.diamond", "item:minecraft:diamond_pickaxe", "Set in Diamond", "Diamond does not melt. Throw an &6Iron Pickaxe Head&r and three diamonds into a Basin and let the &6Mechanical Press&r set them. Add a Handle in an &6Anvil&r, and you can mine obsidian.\n"
       "@card:convergence:compacting/diamond_pickaxe_head", "b.tool", -5.5, 2, sh="hexagon", sub="For the obsidian", xp=60),
     Q("b.portal", "dim:minecraft:the_nether", "Into the Nether", "Ten obsidian and a &6Flint and Steel&r make a portal. No diamonds yet? Pour water over lava in the shape of the frame.\n"
       "---\nTake the sword you just cast and a shield. Find a &cfortress&r: that is where the blazes are.", "b.tool", -5, 0,

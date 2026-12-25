@@ -1,0 +1,22 @@
+{
+  "type": "alloygear:tool_assembly",
+  "head": {
+    "item": "create_wt:diamond_glaive_head"
+  },
+  "handle": {
+    "tag": "alloygear:handles"
+  },
+  "result": {
+    "id": "create_wt:diamond_glaive"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloygear"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_wt"
+    }
+  ]
+}

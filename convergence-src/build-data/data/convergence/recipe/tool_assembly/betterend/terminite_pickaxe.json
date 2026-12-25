@@ -1,0 +1,22 @@
+{
+  "type": "alloygear:tool_assembly",
+  "head": {
+    "item": "betterend:terminite_pickaxe_head"
+  },
+  "handle": {
+    "tag": "alloygear:handles"
+  },
+  "result": {
+    "id": "betterend:terminite_pickaxe"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloygear"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterend"
+    }
+  ]
+}

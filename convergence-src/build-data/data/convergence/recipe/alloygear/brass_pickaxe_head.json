@@ -1,0 +1,32 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "equipment",
+  "pattern": [
+    "PPP",
+    " X "
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/brass"
+    },
+    "X": {
+      "item": "create_wt:pickaxe_head_pattern"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "create_wt:brass_pickaxe_head"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_wt"
+    }
+  ]
+}

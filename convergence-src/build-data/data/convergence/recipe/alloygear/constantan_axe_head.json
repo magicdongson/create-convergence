@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PP",
+    "PX"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/constantan"
+    },
+    "X": {
+      "item": "create_wt:axe_head_pattern"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "alloygear:constantan_axe_head"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloygear"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_wt"
+    }
+  ]
+}

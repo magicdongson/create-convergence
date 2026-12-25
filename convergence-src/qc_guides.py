@@ -19,7 +19,7 @@ chapter("castforge", "&6Cast and Forge", W + "iron_pickaxe_head", "tech", "Creat
       "is a &6Handle&r plus a &6Head&r, and metal heads are cast from molten metal by a Create &6Spout&r. Wooden and stone tools are crafted as usual.\n@img:st_cast\n"
       "---\nThe mod is Tinkers' Construct done with Create machines. A &6Firebox&r melts the soft metals before you ever see the Nether.",
       (), 0, 0, size=1.5, sh="gear", icon=W + "iron_pickaxe_head", xp=30),
-    Q("cw.handle", f"item:{W}handle", None, "A stick bound with string, leather or wool. Every cast tool and weapon takes one.", "cw.intro", 2, -2),
+    Q("cw.handle", f"item:{W}handle", None, "A stick bound with string, leather or wool. Every cast tool and weapon takes one. Bamboo, treated wood, copper, brass, steel and arcane handles each add a small bonus.", "cw.intro", 2, -2),
     Q("cw.pattern", f"item:{W}blank_pattern", None, "Press clay (or polished diorite) with a &6Mechanical Press&r. One clay gives three Blank Patterns.",
       ["cw.intro", "a.press"], 2, 2),
     Q("cw.shape", f"item:{W}pickaxe_head_pattern", "Head Patterns", "Cut a Blank Pattern in a &6Stonecutter&r: sword, pickaxe, axe, shovel, hoe, katana, glaive, mace, hammer or ingot. "
@@ -30,8 +30,11 @@ chapter("castforge", "&6Cast and Forge", W + "iron_pickaxe_head", "tech", "Creat
     Q("cw.ingot", f"item:{W}ingot_pattern", "Ingot Casts", "Fill an Ingot pattern to turn spare molten metal back into ingots.", ["cw.molten", "cw.shape"], 2, 6, opt=True, hide=True),
     Q("cw.head", f"item:{W}iron_pickaxe_head", "Casting a Head", "Put a pattern under a &6Spout&r on a Depot or belt and pipe in molten metal. Pickaxe, axe, katana, glaive, mace and hammer heads take 300 mB, "
       "sword and hoe heads 200 mB, a shovel head 100 mB.", ["cw.shape", "cw.molten", "b.spout"], 6, 3, size=1.25, xp=80),
-    Q("cw.tool", "item:minecraft:iron_pickaxe", "Handle plus Head", "Put a head and a Handle anywhere in the crafting grid. Every metal works the same way, "
-      "and a diamond tool (diamonds pressed into an iron head) still becomes netherite at a Smithing Table.\n@card:create_wt:dependencies/minecraft/iron_pickaxe", ["cw.head", "cw.handle"], 8, 3, size=1.5, sh="gear", xp=100),
+    Q("cw.tool", "item:minecraft:iron_pickaxe", "Handle plus Head", "Put the head and a Handle in an &6Anvil&r. Only the first iron pickaxe also works in the crafting grid. "
+      "Change the handle there whenever you like: the head keeps its enchantments. A diamond tool still becomes netherite at a Smithing Table.\n@card:create_wt:dependencies/minecraft/iron_pickaxe", ["cw.head", "cw.handle"], 8, 3, size=1.5, sh="gear", xp=100),
+    Q("cw.repair", "item:create:depot", "Press It Back Into Shape", "Lay the tool on a &6Depot&r, right-click it with ingots of its metal, and let a &6Mechanical Press&r work them in. "
+      "Anvils, grindstones and Mending no longer repair cast tools. Mending makes each ingot go further.", "cw.tool", 8, 5),
+    Q("cw.broken", "check", "A Broken Head", "A tool that wears out loses its handle, not its head. Repair the head on a Depot and give it a new handle. All enchantments are still on it.", "cw.repair", 8, 7),
     Q("cw.weapons", f"item:{W}iron_katana", "Four New Weapons", "The &6Katana&r, &6Glaive&r, &6Mace&r and &6Hammer&r. Wooden and stone ones are crafted the old way; "
       "metal ones are cast like tools, in every metal from copper to netherite.", "cw.tool", 10, 3, xp=60),
     Q("cw.mace", f"item:{W}diamond_mace", None, "Diamond does not melt. Press three diamonds into the iron head in a Basin.\n@card:convergence:compacting/diamond_mace_head", "cw.weapons", 12, 3, opt=True),

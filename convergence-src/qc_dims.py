@@ -51,7 +51,7 @@ chapter("theend", "&5The Far End", X + "aeternium_ingot", "world", "BetterEnd: n
     Q("be.aet", f"item:{X}aeternium_ingot", None, "Mix a terminite and a netherite ingot over a &6superheated&r burner. You need four for the &6Creative Crate&r.\n"
       "@card:convergence:mixing/aeternium", "be.term", 8, 0, size=1.5, sh="gear", xp=200),
     Q("be.anvil", f"item:{X}aeternium_anvil", None, "Upgrade a terminite anvil at a Smithing Table. Aeternium is too hard for any other anvil.", "be.aet", 10, 0, xp=100),
-    Q("be.sword", f"item:{X}aeternium_sword", None, "Forge the blade on your new anvil, then join it to its handle at a Smithing Table.", "be.anvil", 12, 0, xp=150),
+    Q("be.sword", f"item:{X}aeternium_sword", None, "Forge the blade on your new anvil, then join it to a handle at a Smithing Table or an Anvil.", "be.anvil", 12, 0, xp=150),
     Q("be.aarmor", f"item:{X}aeternium_chestplate", "Aeternium Armor", "Hammer aeternium into a plate and add it to a terminite chestplate at a Smithing Table. Nothing in the End protects you better.", ["be.tarmor", "be.anvil"], 10, -2, size=1.25, sh="gear", xp=250),
     Q("be.amber", f"item:{X}amber_gem", None, "Four raw amber make a gem. It works wherever &6amber&r is asked for, so it also makes Levitite and the Desert Eye.", "be.intro", 0, -2),
     Q("be.crystal", f"item:{X}crystal_shards", None, "Break the aurora crystals in the caves. Take a stack: the next steps all want them.", "be.amber", 0, -4),

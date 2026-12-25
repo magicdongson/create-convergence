@@ -215,6 +215,51 @@
 		}
 		{
 			dependencies: ["23AA39CB698BD692"]
+			id: "66447F440F3907B2"
+			rewards: [
+				{
+					id: "20BF94C922C41354"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "7D6E8C829693C329"
+					item: {
+						count: 1
+						id: "create:depot"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["66447F440F3907B2"]
+			icon: {
+				id: "create_wt:iron_pickaxe_head"
+			}
+			id: "558BB32E43F9F261"
+			rewards: [
+				{
+					id: "0C84416B575F9F8B"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "4E7BCF32AA9BFBF6"
+					type: "checkmark"
+				}
+			]
+			x: 8.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["23AA39CB698BD692"]
 			id: "6D2DF494FEA245F6"
 			rewards: [
 				{

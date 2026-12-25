@@ -675,6 +675,13 @@ Test: `run.py NAME script --shaders PACK.zip ...`. After changing the pack: `too
 - **Lettuce grows wild:** Farmer's Delight's wild cabbages are back (beaches, plus our own `wild_cabbages_inland` in mild biomes, about 1 patch in 65 chunks) and drop lettuce seeds. New chunks only. Test: `nexustest/run.py NAME wild`.
 - Rebuilding the pack jar on this PC re-renders the quest pictures differently; keep the published ones.
 
+## 2026-12-25: modular Alloy Gear
+Metal tools are a head on a changeable handle, joined in an anvil, repaired by a Mechanical Press, and leave a broken head when they wear out. Everything about it, for players and for developers, is in
+`ALLOY_GEAR_HANDOFF.md`. The quest texts proposed there are in (`qc_guides.py` cw.*, `qc_main.py`, `qc_dims.py`), with two new quests: "Press It Back Into Shape" and "A Broken Head".
+`alloygear.jar` and `convergence-1.0.0.jar` belong together: update both on every client and on the server.
+Tests: `run.py NAME modular ...`; `run.py NAME together --all --without voxy --without hdr_mod --heap 6` runs modular tools, storage icons, all tooltips and every quest page in one launch.
+The Arcane Pipe crash fix was checked in the whole pack: all pipes, pump and siphon draw, no crash.
+
 ## 2026-12-25: limb healing, descriptions everywhere, Mana Siphon
 - **Healing spells treat injured limbs** (`nexus`: `MagicHeal`, `module/Limbs`, mixins `HealSpellMixin`, `AreaHealMixin`, `GreaterHealMixin`). Half of what a spell really heals
   (after other mods changed the amount, `LivingHealEvent` at LOWEST) also goes to the limbs, at no extra food: Ars Heal, Iron's Heal and Blessing of Life to the most injured one,

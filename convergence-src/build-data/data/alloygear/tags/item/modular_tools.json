@@ -1,0 +1,641 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "advancednetherite:netherite_diamond_axe",
+      "required": false
+    },
+    {
+      "id": "advancednetherite:netherite_diamond_hoe",
+      "required": false
+    },
+    {
+      "id": "advancednetherite:netherite_diamond_pickaxe",
+      "required": false
+    },
+    {
+      "id": "advancednetherite:netherite_diamond_shovel",
+      "required": false
+    },
+    {
+      "id": "advancednetherite:netherite_diamond_sword",
+      "required": false
+    },
+    {
+      "id": "advancednetherite:netherite_emerald_axe",
+      "required": false
+    },
+    {
+      "id": "advancednetherite:netherite_emerald_hoe",
+      "required": false
+    },
+    {
+      "id": "advancednetherite:netherite_emerald_pickaxe",
+      "required": false
+    },
+    {
+      "id": "advancednetherite:netherite_emerald_shovel",
+      "required": false
+    },
+    {
+      "id": "advancednetherite:netherite_emerald_sword",
+      "required": false
+    },
+    {
+      "id": "advancednetherite:netherite_gold_axe",
+      "required": false
+    },
+    {
+      "id": "advancednetherite:netherite_gold_hoe",
+      "required": false
+    },
+    {
+      "id": "advancednetherite:netherite_gold_pickaxe",
+      "required": false
+    },
+    {
+      "id": "advancednetherite:netherite_gold_shovel",
+      "required": false
+    },
+    {
+      "id": "advancednetherite:netherite_gold_sword",
+      "required": false
+    },
+    {
+      "id": "advancednetherite:netherite_iron_axe",
+      "required": false
+    },
+    {
+      "id": "advancednetherite:netherite_iron_hoe",
+      "required": false
+    },
+    {
+      "id": "advancednetherite:netherite_iron_pickaxe",
+      "required": false
+    },
+    {
+      "id": "advancednetherite:netherite_iron_shovel",
+      "required": false
+    },
+    {
+      "id": "advancednetherite:netherite_iron_sword",
+      "required": false
+    },
+    {
+      "id": "alloyed:steel_axe",
+      "required": false
+    },
+    {
+      "id": "alloyed:steel_hoe",
+      "required": false
+    },
+    {
+      "id": "alloyed:steel_pickaxe",
+      "required": false
+    },
+    {
+      "id": "alloyed:steel_shovel",
+      "required": false
+    },
+    {
+      "id": "alloyed:steel_sword",
+      "required": false
+    },
+    {
+      "id": "alloygear:brass_axe",
+      "required": false
+    },
+    {
+      "id": "alloygear:brass_hoe",
+      "required": false
+    },
+    {
+      "id": "alloygear:brass_pickaxe",
+      "required": false
+    },
+    {
+      "id": "alloygear:brass_shovel",
+      "required": false
+    },
+    {
+      "id": "alloygear:brass_sword",
+      "required": false
+    },
+    {
+      "id": "alloygear:bronze_axe",
+      "required": false
+    },
+    {
+      "id": "alloygear:bronze_hoe",
+      "required": false
+    },
+    {
+      "id": "alloygear:bronze_pickaxe",
+      "required": false
+    },
+    {
+      "id": "alloygear:bronze_shovel",
+      "required": false
+    },
+    {
+      "id": "alloygear:bronze_sword",
+      "required": false
+    },
+    {
+      "id": "alloygear:constantan_axe",
+      "required": false
+    },
+    {
+      "id": "alloygear:constantan_hoe",
+      "required": false
+    },
+    {
+      "id": "alloygear:constantan_pickaxe",
+      "required": false
+    },
+    {
+      "id": "alloygear:constantan_shovel",
+      "required": false
+    },
+    {
+      "id": "alloygear:constantan_sword",
+      "required": false
+    },
+    {
+      "id": "betterend:aeternium_axe",
+      "required": false
+    },
+    {
+      "id": "betterend:aeternium_hammer",
+      "required": false
+    },
+    {
+      "id": "betterend:aeternium_hoe",
+      "required": false
+    },
+    {
+      "id": "betterend:aeternium_pickaxe",
+      "required": false
+    },
+    {
+      "id": "betterend:aeternium_shovel",
+      "required": false
+    },
+    {
+      "id": "betterend:aeternium_sword",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_axe",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_hoe",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_pickaxe",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_shovel",
+      "required": false
+    },
+    {
+      "id": "betterend:terminite_sword",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_axe",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_hoe",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_pickaxe",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_shovel",
+      "required": false
+    },
+    {
+      "id": "betterend:thallasium_sword",
+      "required": false
+    },
+    {
+      "id": "betternether:cincinnasite_axe",
+      "required": false
+    },
+    {
+      "id": "betternether:cincinnasite_hoe",
+      "required": false
+    },
+    {
+      "id": "betternether:cincinnasite_pickaxe",
+      "required": false
+    },
+    {
+      "id": "betternether:cincinnasite_shovel",
+      "required": false
+    },
+    {
+      "id": "betternether:cincinnasite_sword",
+      "required": false
+    },
+    {
+      "id": "cataclysm:black_steel_axe",
+      "required": false
+    },
+    {
+      "id": "cataclysm:black_steel_hoe",
+      "required": false
+    },
+    {
+      "id": "cataclysm:black_steel_pickaxe",
+      "required": false
+    },
+    {
+      "id": "cataclysm:black_steel_shovel",
+      "required": false
+    },
+    {
+      "id": "cataclysm:black_steel_sword",
+      "required": false
+    },
+    {
+      "id": "create_wt:brass_glaive",
+      "required": false
+    },
+    {
+      "id": "create_wt:brass_hammer",
+      "required": false
+    },
+    {
+      "id": "create_wt:brass_katana",
+      "required": false
+    },
+    {
+      "id": "create_wt:brass_mace",
+      "required": false
+    },
+    {
+      "id": "create_wt:copper_glaive",
+      "required": false
+    },
+    {
+      "id": "create_wt:copper_hammer",
+      "required": false
+    },
+    {
+      "id": "create_wt:copper_katana",
+      "required": false
+    },
+    {
+      "id": "create_wt:copper_mace",
+      "required": false
+    },
+    {
+      "id": "create_wt:diamond_glaive",
+      "required": false
+    },
+    {
+      "id": "create_wt:diamond_hammer",
+      "required": false
+    },
+    {
+      "id": "create_wt:diamond_katana",
+      "required": false
+    },
+    {
+      "id": "create_wt:diamond_mace",
+      "required": false
+    },
+    {
+      "id": "create_wt:golden_glaive",
+      "required": false
+    },
+    {
+      "id": "create_wt:golden_hammer",
+      "required": false
+    },
+    {
+      "id": "create_wt:golden_katana",
+      "required": false
+    },
+    {
+      "id": "create_wt:golden_mace",
+      "required": false
+    },
+    {
+      "id": "create_wt:iron_glaive",
+      "required": false
+    },
+    {
+      "id": "create_wt:iron_hammer",
+      "required": false
+    },
+    {
+      "id": "create_wt:iron_katana",
+      "required": false
+    },
+    {
+      "id": "create_wt:iron_mace",
+      "required": false
+    },
+    {
+      "id": "create_wt:netherite_glaive",
+      "required": false
+    },
+    {
+      "id": "create_wt:netherite_hammer",
+      "required": false
+    },
+    {
+      "id": "create_wt:netherite_katana",
+      "required": false
+    },
+    {
+      "id": "create_wt:netherite_mace",
+      "required": false
+    },
+    {
+      "id": "create_wt:steel_glaive",
+      "required": false
+    },
+    {
+      "id": "create_wt:steel_hammer",
+      "required": false
+    },
+    {
+      "id": "create_wt:steel_katana",
+      "required": false
+    },
+    {
+      "id": "create_wt:steel_mace",
+      "required": false
+    },
+    {
+      "id": "create_wt:zinc_glaive",
+      "required": false
+    },
+    {
+      "id": "create_wt:zinc_hammer",
+      "required": false
+    },
+    {
+      "id": "create_wt:zinc_katana",
+      "required": false
+    },
+    {
+      "id": "create_wt:zinc_mace",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:axe_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:hoe_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:pickaxe_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shovel_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:sword_steel",
+      "required": false
+    },
+    {
+      "id": "minecraft:diamond_axe",
+      "required": false
+    },
+    {
+      "id": "minecraft:diamond_hoe",
+      "required": false
+    },
+    {
+      "id": "minecraft:diamond_pickaxe",
+      "required": false
+    },
+    {
+      "id": "minecraft:diamond_shovel",
+      "required": false
+    },
+    {
+      "id": "minecraft:diamond_sword",
+      "required": false
+    },
+    {
+      "id": "minecraft:golden_axe",
+      "required": false
+    },
+    {
+      "id": "minecraft:golden_hoe",
+      "required": false
+    },
+    {
+      "id": "minecraft:golden_pickaxe",
+      "required": false
+    },
+    {
+      "id": "minecraft:golden_shovel",
+      "required": false
+    },
+    {
+      "id": "minecraft:golden_sword",
+      "required": false
+    },
+    {
+      "id": "minecraft:iron_axe",
+      "required": false
+    },
+    {
+      "id": "minecraft:iron_hoe",
+      "required": false
+    },
+    {
+      "id": "minecraft:iron_pickaxe",
+      "required": false
+    },
+    {
+      "id": "minecraft:iron_shovel",
+      "required": false
+    },
+    {
+      "id": "minecraft:iron_sword",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_axe",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_hoe",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_pickaxe",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_shovel",
+      "required": false
+    },
+    {
+      "id": "minecraft:netherite_sword",
+      "required": false
+    },
+    {
+      "id": "oreganized:electrum_axe",
+      "required": false
+    },
+    {
+      "id": "oreganized:electrum_hoe",
+      "required": false
+    },
+    {
+      "id": "oreganized:electrum_pickaxe",
+      "required": false
+    },
+    {
+      "id": "oreganized:electrum_shovel",
+      "required": false
+    },
+    {
+      "id": "oreganized:electrum_sword",
+      "required": false
+    },
+    {
+      "id": "oreganized:silver_axe",
+      "required": false
+    },
+    {
+      "id": "oreganized:silver_hoe",
+      "required": false
+    },
+    {
+      "id": "oreganized:silver_pickaxe",
+      "required": false
+    },
+    {
+      "id": "oreganized:silver_shovel",
+      "required": false
+    },
+    {
+      "id": "oreganized:silver_sword",
+      "required": false
+    },
+    {
+      "id": "subterrous:wolfram_axe",
+      "required": false
+    },
+    {
+      "id": "subterrous:wolfram_hoe",
+      "required": false
+    },
+    {
+      "id": "subterrous:wolfram_pickaxe",
+      "required": false
+    },
+    {
+      "id": "subterrous:wolfram_shovel",
+      "required": false
+    },
+    {
+      "id": "subterrous:wolfram_sword",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:thaumium_axe",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:thaumium_hoe",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:thaumium_pickaxe",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:thaumium_shovel",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:thaumium_sword",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:void_axe",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:void_hoe",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:void_pickaxe",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:void_shovel",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:void_sword",
+      "required": false
+    },
+    {
+      "id": "undead_revamp2:bostroxsword",
+      "required": false
+    },
+    {
+      "id": "upfall:levitite_axe",
+      "required": false
+    },
+    {
+      "id": "upfall:levitite_hoe",
+      "required": false
+    },
+    {
+      "id": "upfall:levitite_pickaxe",
+      "required": false
+    },
+    {
+      "id": "upfall:levitite_shovel",
+      "required": false
+    },
+    {
+      "id": "upfall:levitite_sword",
+      "required": false
+    },
+    {
+      "id": "upfall:nimbusite_axe",
+      "required": false
+    },
+    {
+      "id": "upfall:nimbusite_hoe",
+      "required": false
+    },
+    {
+      "id": "upfall:nimbusite_pickaxe",
+      "required": false
+    },
+    {
+      "id": "upfall:nimbusite_shovel",
+      "required": false
+    },
+    {
+      "id": "upfall:nimbusite_sword",
+      "required": false
+    }
+  ]
+}

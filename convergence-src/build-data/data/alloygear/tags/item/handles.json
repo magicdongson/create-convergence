@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "create_wt:handle",
+      "required": false
+    },
+    {
+      "id": "alloygear:bamboo_handle",
+      "required": false
+    },
+    {
+      "id": "alloygear:treated_handle",
+      "required": false
+    },
+    {
+      "id": "alloygear:copper_handle",
+      "required": false
+    },
+    {
+      "id": "alloygear:brass_handle",
+      "required": false
+    },
+    {
+      "id": "alloygear:steel_handle",
+      "required": false
+    },
+    {
+      "id": "alloygear:arcane_handle",
+      "required": false
+    }
+  ]
+}
