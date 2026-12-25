@@ -24,7 +24,16 @@ The request: "rework all quest rewards - let them be completed out of order as w
 - In a running game with 8 mods (`nexustest/run.py order order --mods <list>`, 17 checks): no quest is locked, a quest finishes and pays out before its predecessor, a second claim gives nothing, and an old locked world catches up at login.
 - **Not checked:** the full pack in game. With 8 mods, 559 of 1852 item rewards belong to mods that were not loaded; their ids were only checked against the mod jars. Run `nexustest/run.py order order --all --heap 8` when no other game is open. Nobody has played through the balance either.
 
+## Next steps
+1. In a worktree, set `PACK_MODS` and `PRISM_DATA`, then run `tools/build.sh nexus questitems nexustest` (the test jars are not in git).
+2. With no other game open, run `python3 nexustest/run.py order order --all --heap 8` from `convergence-src`. It must end with `failed=0`, including "item rewards all exist". Look at `testrun/order/screenshots`.
+3. Merge into `main` when the user says so. If quests changed on either side, regenerate, run `validate.py` and `tools/quest_flow.py`, and restore the redrawn pictures.
+4. Give the merged `minecraft/config/ftbquests` to the server while it is stopped. No mod jar changed. Players get the catch-up at their next login.
+5. Ask the user how the rewards feel after some play, and adjust `HAND` or `THEME`.
+
+Nothing in the code is half done.
+
 ## Traps
-- Set `PACK_MODS` to a folder with the live mods and this branch's `minecraft/mods` jars together. With older jars `validate.py` and `quest_flow.py` report errors that are not real.
+- Set `PACK_MODS` to the mods folder of the instance that is played (`Create Convergence/minecraft/mods`, read only). With older jars `validate.py` and `quest_flow.py` report errors that are not real.
 - `gen_quests.py`, and even `quest_flow.py`, redraw the quest pictures and `mod_links.json`. They came out different here, and this branch does not need them, so they were restored with `git checkout -- convergence-src/build-data convergence-src/mod_links.json`.
 - When merging with a branch that also changes quests, take either side of the generated `minecraft/config/ftbquests` files and regenerate.
