@@ -60,7 +60,8 @@ CRUSH = {
     "dinosaur_bone": [("minecraft:bone_meal", 9, None), ("minecraft:quartz", 1, 0.25)],
     "ancient_spike": [("minecraft:bone_meal", 4, None), ("minecraft:pointed_dripstone", 1, 0.5)],
     "ancient_sandstone_shard": [("minecraft:sand", 1, None), ("minecraft:gold_nugget", 3, 0.5)],
-    "enderitium_ore": [("legendary_monsters:enderitium_gem", 2, None), ("legendary_monsters:enderitium_gem", 1, 0.25), ("create:experience_nugget", 1, 0.75)],
+    "chiseled_ancient_dripstone_shard": [("minecraft:pointed_dripstone", 2, None), ("minecraft:amethyst_shard", 1, 0.5)],
+    "enderitium_ore": [("legendary_monsters:enderitium_gem", 3, None), ("legendary_monsters:enderitium_gem", 1, 0.75), ("create:experience_nugget", 1, 0.75)],
 }
 
 

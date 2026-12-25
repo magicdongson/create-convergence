@@ -16,6 +16,10 @@
     {
       "id": "wan_ancient_beasts:glider_feather",
       "required": false
+    },
+    {
+      "id": "legendary_monsters:dinosaur_bone",
+      "required": false
     }
   ]
 }

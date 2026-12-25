@@ -12,6 +12,10 @@
     {
       "id": "ars_nouveau:water_essence",
       "required": false
+    },
+    {
+      "id": "legendary_monsters:primal_ice_shard",
+      "required": false
     }
   ]
 }

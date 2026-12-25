@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    " ##",
+    "GB ",
+    " B "
+  ],
+  "key": {
+    "#": {
+      "item": "legendary_monsters:withered_horn"
+    },
+    "G": {
+      "item": "minecraft:gold_block"
+    },
+    "B": {
+      "item": "legendary_monsters:withered_bone"
+    }
+  },
+  "result": {
+    "id": "legendary_monsters:withered_scythe",
+    "count": 1
+  },
+  "show_notification": false
+}

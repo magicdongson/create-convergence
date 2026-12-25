@@ -1514,6 +1514,30 @@
       "required": false
     },
     {
+      "id": "legendary_monsters:guide_book",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:sharp_battle_axe",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:indestructible_block",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:swinging_axe",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:somber_trapdoor",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:teleport_machine",
+      "required": false
+    },
+    {
       "id": "legendary_monsters:falling_cloud_projectile",
       "required": false
     },

@@ -50,7 +50,7 @@
 ]
 ],
 "aeronautics create": [
-30,
+32,
 [
 "aeronautics:levitite_blend",
 "cataclysm:void_eye",
@@ -76,8 +76,9 @@
 ]
 ],
 "aeronautics legendary_monsters": [
-1,
+2,
 [
+"aeronautics:end_stone_powder",
 "legendary_monsters:atmospheric_boots"
 ]
 ],
@@ -277,8 +278,9 @@
 ]
 ],
 "ars_nouveau cataclysm": [
-2,
+3,
 [
+"legendary_monsters:void_gem",
 "ars_nouveau:void_prism",
 "ars_nouveau:enchanters_shield"
 ]
@@ -337,9 +339,11 @@
 ]
 ],
 "ars_nouveau legendary_monsters": [
-1,
+4,
 [
-"legendary_monsters:totem_of_moss"
+"ars_nouveau:jump_ring",
+"ars_nouveau:void_jar",
+"legendary_monsters:void_gem"
 ]
 ],
 "ars_nouveau occultism": [
@@ -430,7 +434,7 @@
 ]
 ],
 "betterend create": [
-67,
+68,
 [
 "cataclysm:void_eye",
 "betterend:aeternium_axe_head",
@@ -687,6 +691,12 @@
 "kaleidoscope_nether:magma_sweet_and_sour_pork"
 ]
 ],
+"cataclysm legendary_monsters": [
+1,
+[
+"legendary_monsters:void_gem"
+]
+],
 "cataclysm lendersdelight": [
 31,
 [
@@ -771,9 +781,9 @@
 "create create_thaumaturgy": [
 69,
 [
+"create_thaumaturgy:mirror_gate",
 "create_thaumaturgy:arcane_assembler",
-"create_thaumaturgy:arcane_projector",
-"create_thaumaturgy:aura_barometer"
+"create_thaumaturgy:arcane_projector"
 ]
 ],
 "create create_wizardry": [
@@ -793,7 +803,7 @@
 ]
 ],
 "create createaddition": [
-74,
+75,
 [
 "cataclysm:laser_gatling",
 "cataclysm:mech_eye",
@@ -861,7 +871,7 @@
 ]
 ],
 "create immersiveengineering": [
-221,
+224,
 [
 "aeronauticswinds:thermometer",
 "cataclysm:mechanical_fusion_anvil",
@@ -869,7 +879,7 @@
 ]
 ],
 "create irons_artifice": [
-30,
+31,
 [
 "cgs:flintlock",
 "cgs:frag_grenade",
@@ -909,11 +919,11 @@
 ]
 ],
 "create legendary_monsters": [
-19,
+35,
 [
 "minecraft:gold_nugget",
 "minecraft:bone_meal",
-"minecraft:bone_meal"
+"minecraft:amethyst_shard"
 ]
 ],
 "create legendarysurvivaloverhaul": [
@@ -1128,12 +1138,18 @@
 "create_integrated_farming:roost"
 ]
 ],
+"create_thaumaturgy legendary_monsters": [
+1,
+[
+"create_thaumaturgy:mirror_gate"
+]
+],
 "create_thaumaturgy thaumaturge": [
 134,
 [
 "create_thaumaturgy:void_door",
-"create_thaumaturgy:arcane_assembler",
-"create_thaumaturgy:arcane_formula"
+"create_thaumaturgy:mirror_gate",
+"create_thaumaturgy:arcane_assembler"
 ]
 ],
 "create_thaumaturgy trading_floor": [
@@ -1679,8 +1695,9 @@
 ]
 ],
 "irons_artifice legendary_monsters": [
-1,
+2,
 [
+"irons_artifice:singularity_charge_modifier",
 "legendary_monsters:sand_cannon"
 ]
 ],
@@ -1849,7 +1866,7 @@
 ]
 ],
 "legendary_monsters occultism": [
-5,
+6,
 [
 "legendary_monsters:guard_summoner",
 "legendary_monsters:knight_summoner",
@@ -1857,8 +1874,9 @@
 ]
 ],
 "legendary_monsters thaumaturge": [
-1,
+2,
 [
+"create_thaumaturgy:mirror_gate",
 "thaumaturge:hand_mirror"
 ]
 ],

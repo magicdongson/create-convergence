@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#convergence:legends/bomber",
+  "spawners": {
+    "type": "legendary_monsters:bomber",
+    "weight": 75,
+    "minCount": 1,
+    "maxCount": 4
+  }
+}

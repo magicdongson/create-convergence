@@ -16,6 +16,14 @@
     {
       "id": "ars_nouveau:manipulation_essence",
       "required": false
+    },
+    {
+      "id": "legendary_monsters:enderitium_gem",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:infected_chorus_fruit",
+      "required": false
     }
   ]
 }

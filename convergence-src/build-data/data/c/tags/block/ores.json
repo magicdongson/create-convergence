@@ -4,6 +4,10 @@
     {
       "id": "undead_revamp2:bostroxore",
       "required": false
+    },
+    {
+      "id": "legendary_monsters:enderitium_ore",
+      "required": false
     }
   ]
 }

@@ -1,5 +1,7 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
   "pattern": [
     "P#P",
     "#G#",
@@ -19,5 +21,6 @@
   "result": {
     "id": "legendary_monsters:sand_cannon",
     "count": 1
-  }
+  },
+  "show_notification": false
 }
