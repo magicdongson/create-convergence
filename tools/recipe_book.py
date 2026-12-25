@@ -16,6 +16,7 @@ EVERY = {
     "framedblocks:framing_saw": "Framing Saw: turns any framed block into any other framed block of the same worth.",
     "flavorbuffs:infusing": "Food infusions: any food can be infused at a crafting table, for a longer, stronger or different effect.",
     "emi:anvil_repairing": "Anvil: repairs tools with their material and puts enchanted books on them.",
+    "alloygear:press_repair": "Tool Repair: lay a metal tool or a broken head on a Depot, right-click it with ingots of its metal, and a Mechanical Press works them in.",
     "emi:grinding": "Grindstone: joins two worn tools and takes enchantments off.",
     "irons_spellbooks:arcane_anvil": "Arcane Anvil: raises scrolls, puts spells and upgrade orbs on gear.",
     "irons_spellbooks:scroll_forge": "Scroll Forge: ink, paper and a focus of the school make a scroll of any spell of that school.",
