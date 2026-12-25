@@ -13,14 +13,14 @@ public final class ClientConfig {
             "survival", "storage", "quests", "travel", "reference");
 
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue REPLACE, BACKPACKED, OTHERS, MOUNTS, STORAGE, RETURN, MODEL, EFFECTS, ACCESSORIES_PANE, PACK_TABS, SEARCH_DIM, SEARCH_TOOLTIPS,
+    public static final ModConfigSpec.BooleanValue REPLACE, BACKPACKED, OTHERS, MOUNTS, STORAGE, TERMINALS, PANE_ADDS, DESCRIPTIONS, RETURN, MODEL, EFFECTS, ACCESSORIES_PANE, PACK_TABS, SEARCH_DIM, SEARCH_TOOLTIPS,
             SEARCH_FOCUS, PROTECT_LOCKED, TOOL_LINES, TOOL_OVERLAYS, OVERLAYS;
     public static final ModConfigSpec.EnumValue<Theme> THEME;
     public static final ModConfigSpec.EnumValue<Preview> PREVIEW;
-    public static final ModConfigSpec.IntValue SCALE, ROWS, OFFSET_X, OFFSET_Y;
+    public static final ModConfigSpec.IntValue PANES, SCALE, ROWS, OFFSET_X, OFFSET_Y;
     /** Page Nexus opens on: a tab id, or "last". */
     public static final ModConfigSpec.ConfigValue<String> START;
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> ORDER, HIDDEN, OFF, OVERLAYS_OFF;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> ORDER, HIDDEN, OFF, OVERLAYS_OFF, LANDING;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -31,6 +31,7 @@ public final class ClientConfig {
         OTHERS = b.comment("Open the skill tree and the body screen as Nexus pages, also with those mods' own keys.").define("openSkillsAndBodyHere", true);
         MOUNTS = b.comment("Open the inventories of horses, llamas, elephants and other animals as a Nexus page.").define("openMountsHere", true);
         STORAGE = b.comment("Open chests, barrels, shulker boxes, hoppers and other plain storage as a Nexus page.").define("openStorageHere", true);
+        TERMINALS = b.comment("Open Storage Terminals and Crafting Terminals as a Nexus page.").define("openTerminalsHere", true);
         PROTECT_LOCKED = b.comment("Also protect locked slots outside Nexus: shift-clicks in chests and the drop key.").define("protectLockedEverywhere", true);
         b.pop().push("interface");
         THEME = b.comment("Look of the screen.").defineEnum("theme", Theme.DARK);
@@ -42,7 +43,12 @@ public final class ClientConfig {
         EFFECTS = b.comment("Show active effects under the character.").define("effects", true);
         ACCESSORIES_PANE = b.comment("Offer the accessory slots in the left pane too.").define("accessoriesPane", true);
         PACK_TABS = b.comment("One tab per equipped backpack. Off: a single tab for the first one.").define("tabPerBackpack", true);
+        DESCRIPTIONS = b.comment("Explain enchantments and effects in tooltips while Shift is held.").define("describeOnShift", true);
         PREVIEW = b.comment("Large preview of the item under the mouse, in the left pane.").defineEnum("itemPreview", Preview.SHIFT);
+        LANDING = b.comment("Panels on the left when the inventory opens, one to three of: model, search, craft, accessories. Or last for those that were open before.")
+                .defineListAllowEmpty("landingPanels", List.of("model"), () -> "", o -> o instanceof String);
+        PANES = b.comment("How many of those panels can be open side by side, as far as the window has room.").defineInRange("panelsAtOnce", 3, 1, 3);
+        PANE_ADDS = b.comment("A click on a panel's button opens or closes it beside the others. Off: the click switches to that panel, and Shift or the right mouse button adds it.").define("clickAddsPanel", false);
         b.pop().push("tools");
         TOOL_LINES = b.comment("Show season, temperature, wind and speed under Diorama's minimap while those tools are equipped or carried.").define("linesUnderMinimap", true);
         TOOL_OVERLAYS = b.comment("Let Immersive Overlays see equipped tools, and hide its boxes for what the minimap already shows.").define("feedImmersiveOverlays", true);

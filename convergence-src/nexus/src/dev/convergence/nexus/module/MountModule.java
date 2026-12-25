@@ -67,9 +67,9 @@ public final class MountModule implements SlotModule {
     }
 
     /** Server: the client asks to see the animal inventory it was just sent as a Nexus page. */
-    public static boolean adopt(ServerPlayer p) {
+    @Override public boolean adopt(ServerPlayer p) {
         AbstractContainerMenu m = p.containerMenu;
-        if (!takes(m) || !Modules.active("mounts")) return false;
+        if (!takes(m)) return false;
         Entity e = entityOf(m, p);
         if (e == null || !m.stillValid(p) || !m.getCarried().isEmpty()) return false;
         HELD.put(p.getUUID(), new Held(m, e));

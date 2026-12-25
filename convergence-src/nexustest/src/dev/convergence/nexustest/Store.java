@@ -85,5 +85,5 @@ final class Store {
         disconnect();
         say("left");
     }
-    static int packButton() { try { var f = dev.convergence.nexus.client.NexusScreen.class.getDeclaredField("MAIN_X"); f.setAccessible(true); return f.getInt(null) + 80; } catch (ReflectiveOperationException e) { throw new RuntimeException(e); } }
+    static int packButton() { return 108 + 80; }
 }

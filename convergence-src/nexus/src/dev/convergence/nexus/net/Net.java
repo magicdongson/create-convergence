@@ -90,7 +90,8 @@ public final class Net {
         PayloadRegistrar r = e.registrar("1").optional();
         r.playToServer(Open.TYPE, Open.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) NexusMenu.open(p); });
         r.playToServer(Mount.TYPE, Mount.CODEC, (m, c) -> { 
-            if (!(c.player() instanceof ServerPlayer p) || dev.convergence.nexus.module.MountModule.adopt(p) || dev.convergence.nexus.module.StorageModule.adopt(p)) return;
+            if (!(c.player() instanceof ServerPlayer p)) return;
+            for (var s : dev.convergence.nexus.module.Modules.active()) if (s.adopt(p)) return;
             if (!(p.containerMenu instanceof NexusMenu) && p.containerMenu != p.inventoryMenu) toPlayer(p, new Refused(p.containerMenu.containerId));
         });
         r.playToClient(Refused.TYPE, Refused.CODEC, (m, c) -> dev.convergence.nexus.client.NexusClient.showHeld(m.menuId()));

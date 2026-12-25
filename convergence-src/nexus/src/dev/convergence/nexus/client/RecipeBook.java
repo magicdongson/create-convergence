@@ -4,6 +4,7 @@ import dev.convergence.nexus.NexusMenu;
 import dev.convergence.nexus.RecipeFill;
 import dev.convergence.nexus.ServerConfig;
 import dev.convergence.nexus.client.page.PageBuilder;
+import dev.convergence.nexus.compat.TerminalCompat;
 import dev.convergence.nexus.net.Net;
 import java.util.ArrayList;
 import java.util.List;
@@ -69,6 +70,30 @@ final class RecipeBook {
         return box;
     }
 
+    /** The panes were moved. */
+    void move(int x) { box.setX(box.getX() + x - this.x); this.x = x; }
+
+    /** A Crafting Terminal is open: its grid is shown, and recipes use everything it stores. */
+    private boolean terminal() { return menu.group(NexusMenu.G_TERMINAL_CRAFT) != null; }
+    private boolean large() { return terminal() || menu.largeGrid(); }
+    private List<Slot> grid() {
+        if (!terminal()) return menu.slotsOf(NexusMenu.G_CRAFT);
+        List<Slot> l = menu.slotsOf(NexusMenu.G_TERMINAL_CRAFT);
+        return l.subList(1, l.size());
+    }
+
+    private RecipeFill.Pool stored, bare;
+    private int storedAt = -1;
+    /** With a terminal it can hold thousands of kinds, so it is put together only when something moved. */
+    private RecipeFill.Pool pool(boolean grid) {
+        if (!terminal()) return RecipeFill.Pool.of(menu, grid);
+        int h = TerminalCompat.revision(menu);
+        for (List<Slot> l : List.of(menu.slotsOf(NexusMenu.G_MAIN), menu.slotsOf(NexusMenu.G_HOTBAR), grid()))
+            for (Slot s : l) h = 31 * (31 * h + ItemStack.hashItemAndComponents(s.getItem())) + s.getItem().getCount();
+        if (h != storedAt || stored == null) { stored = TerminalCompat.pool(menu, true); bare = TerminalCompat.pool(menu, false); storedAt = h; }
+        return grid ? stored : bare;
+    }
+
     private int rows() { return Math.max(1, (h - TOP - 18 - 6) / 18); }
     private int maxScroll() { return Math.max(0, (shown.size() + COLS - 1) / COLS - rows()); }
     private int toggleX() { return box.getX() + box.getWidth() + 3; }
@@ -103,11 +128,11 @@ final class RecipeBook {
     /** One step of the search for what can be made. */
     void tick() {
         build();
-        RecipeFill.Pool pool = RecipeFill.Pool.of(menu, true);
-        int sig = pool.signature() * 2 + (menu.largeGrid() ? 1 : 0);
+        RecipeFill.Pool pool = pool(true);
+        int sig = pool.signature() * 2 + (large() ? 1 : 0);
         if (sig != signature || at < 0 && !scanned) { signature = sig; at = 0; }
         if (at < 0) return;
-        large = menu.largeGrid();
+        large = large();
         long end = Util.getNanos() + BUDGET;
         while (at < all.size() && Util.getNanos() < end) {
             Entry e = all.get(at++);
@@ -193,7 +218,7 @@ final class RecipeBook {
     }
 
     private boolean needsTable(Entry e) {
-        if (menu.largeGrid() || ServerConfig.crafting() != ServerConfig.CraftingGrid.NEEDS_CRAFTING_TABLE) return false;
+        if (large() || ServerConfig.crafting() != ServerConfig.CraftingGrid.NEEDS_CRAFTING_TABLE) return false;
         for (var r : e.recipes) if (RecipeFill.plan(r.value(), false) != null) return false;
         return true;
     }
@@ -201,16 +226,16 @@ final class RecipeBook {
     /** The recipe that was clicked without having the items, drawn faintly in the empty grid. */
     private void ghost(GuiGraphics g, int mx, int my, PageBuilder.Tip tip) {
         if (ghost == null) return;
-        for (Slot s : menu.slotsOf(NexusMenu.G_CRAFT)) if (s.hasItem()) { ghost = null; return; }
+        for (Slot s : grid()) if (s.hasItem()) { ghost = null; return; }
         RecipeFill.Plan p = RecipeFill.plan(ghost.value(), true);
-        RecipeFill.Pool pool = RecipeFill.Pool.of(menu, false);
+        RecipeFill.Pool pool = pool(false);
         for (int i = 0; i < p.cell().length; i++) {
             int gx = x + NexusScreen.GRID_X + p.cell()[i] % 3 * 18 + 1, gy = y + NexusScreen.GRID_Y + p.cell()[i] / 3 * 18 + 1;
             Ingredient in = p.need().get(i);
             ItemStack[] any = in.getItems();
             if (any.length == 0) continue;
             ItemStack s = any[(int) (Util.getMillis() / 1200 % any.length)];
-            boolean have = pool.kinds.stream().anyMatch(in::test);
+            boolean have = pool.fitting(in).length > 0;
             g.fill(gx, gy, gx + 16, gy + 16, have ? 0x30FFFFFF : 0x50D04030);
             g.renderFakeItem(s, gx, gy);
             g.pose().pushPose();
@@ -243,9 +268,11 @@ final class RecipeBook {
             ghost = e.recipes.get(0);
         } else {
             ghost = null;
+            boolean most = net.minecraft.client.gui.screens.Screen.hasShiftDown();
+            if (terminal()) { TerminalCompat.fill(e.ready.id(), most); return true; }
             CompoundTag d = new CompoundTag();
             d.putString("id", e.ready.id().toString());
-            d.putBoolean("most", net.minecraft.client.gui.screens.Screen.hasShiftDown());
+            d.putBoolean("most", most);
             PacketDistributor.sendToServer(new Net.Data(menu.containerId, "recipe", NexusMenu.G_CRAFT, d));
         }
         return true;

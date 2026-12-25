@@ -5,14 +5,15 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import java.util.ArrayList;
 import java.util.List;
 
-final class Payloads {
-    static final int TAKE = 0, HALF = 1, SHIFT = 2, DEPOSIT_ALL = 3, CLEAR_GRID = 4, TAKE_ONE = 5;
+public final class Payloads {
+    public static final int TAKE = 0, HALF = 1, SHIFT = 2, DEPOSIT_ALL = 3, CLEAR_GRID = 4, TAKE_ONE = 5;
 
     /** Server → client: the full contents of the network. */
     record Sync(int containerId, List<StorageNetwork.Entry> entries) implements CustomPacketPayload {
@@ -53,16 +54,84 @@ final class Payloads {
         }
     }
 
+    /** What Bulk can do. */
+    public static final int STORE_MATCHING = 0, STORE_ALL = 1, RESTOCK = 2, TIDY = 3;
+
+    /** Client → server: move many items. A container id of -1 means the vaults around the player. {@code slots}: bit n allows inventory slot n to be stored. */
+    public record Bulk(int containerId, int kind, long slots) implements CustomPacketPayload {
+        public static final Type<Bulk> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(BrassTerminal.MODID, "bulk"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Bulk> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Bulk::containerId, ByteBufCodecs.VAR_INT, Bulk::kind, ByteBufCodecs.VAR_LONG, Bulk::slots, Bulk::new);
+        @Override public Type<Bulk> type() { return TYPE; }
+    }
+
+    /** Client → server: lay a recipe out in the crafting grid, from the network and the inventory. */
+    public record Fill(int containerId, ResourceLocation recipe, boolean most) implements CustomPacketPayload {
+        public static final Type<Fill> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(BrassTerminal.MODID, "fill"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Fill> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Fill::containerId, ResourceLocation.STREAM_CODEC, Fill::recipe, ByteBufCodecs.BOOL, Fill::most, Fill::new);
+        @Override public Type<Fill> type() { return TYPE; }
+    }
+
+    public record Box(net.minecraft.core.BlockPos pos, List<StorageNetwork.Entry> items) {}
+
+    /** Server → client: which storage holds what, so an item search can point at it. */
+    public record Contents(List<Box> boxes) implements CustomPacketPayload {
+        public static final Type<Contents> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(BrassTerminal.MODID, "contents"));
+        static final StreamCodec<RegistryFriendlyByteBuf, StorageNetwork.Entry> ENTRY = StreamCodec.composite(ItemStack.STREAM_CODEC, StorageNetwork.Entry::stack, ByteBufCodecs.VAR_LONG, StorageNetwork.Entry::count, StorageNetwork.Entry::new);
+        static final StreamCodec<RegistryFriendlyByteBuf, Contents> CODEC = StreamCodec.composite(
+                StreamCodec.composite(net.minecraft.core.BlockPos.STREAM_CODEC, Box::pos, ENTRY.apply(ByteBufCodecs.list()), Box::items, Box::new).apply(ByteBufCodecs.list()), Contents::boxes, Contents::new);
+        @Override public Type<Contents> type() { return TYPE; }
+    }
+
+    /** Client: told what the storages hold. Set by whoever wants to know. */
+    public static java.util.function.Consumer<Contents> contents = c -> {};
+
+    static void handleContents(Contents p, IPayloadContext ctx) { ctx.enqueueWork(() -> contents.accept(p)); }
+
+    static void sendContents(ServerPlayer p, StorageNetwork n) {
+        if (n != null && !n.handlers.isEmpty() && p.connection != null && p.connection.hasChannel(Contents.TYPE)) net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new Contents(n.boxes()));
+    }
+
+    /** The terminal this player has open, also while another mod shows it on a page of its own. */
+    private static TerminalMenu open(IPayloadContext ctx, int id) {
+        if (!(ctx.player() instanceof ServerPlayer p) || p.isSpectator()) return null;
+        TerminalMenu m = p.containerMenu instanceof TerminalMenu t ? t : TerminalMenu.host.shown(p);
+        return m != null && m.containerId == id && m.stillValid(p) ? m : null;
+    }
+
+    static void handleBulk(Bulk p, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            TerminalMenu m = open(ctx, p.containerId);
+            if (m != null) { m.bulk(p.kind, p.slots); return; }
+            if (p.containerId != -1 || !(ctx.player() instanceof ServerPlayer sp) || sp.isSpectator()) return;
+            StorageNetwork n = StorageNetwork.nearby(sp);
+            if (n.handlers.isEmpty()) return;
+            int moved = p.kind == RESTOCK ? n.restock(sp.getInventory()) : p.kind == TIDY ? 0 : n.store(sp.getInventory(), p.slots, p.kind == STORE_ALL);
+            if (moved > 0) {
+                sp.displayClientMessage(net.minecraft.network.chat.Component.translatable(p.kind == RESTOCK ? "brassterminal.nearby.taken" : "brassterminal.nearby.stored", moved), true);
+                sp.containerMenu.broadcastChanges();
+            }
+            sendContents(sp, n);
+        });
+    }
+
+    static void handleFill(Fill p, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            TerminalMenu m = open(ctx, p.containerId);
+            if (m != null) m.fill(p.recipe, p.most);
+        });
+    }
+
     static void handleSync(Sync p, IPayloadContext ctx) {
         ctx.enqueueWork(() -> {
-            if (ctx.player().containerMenu instanceof TerminalMenu m && m.containerId == p.containerId) m.clientEntries(p.entries);
+            TerminalMenu m = ctx.player().containerMenu instanceof TerminalMenu t ? t : TerminalMenu.shownHere;
+            if (m != null && m.containerId == p.containerId) m.clientEntries(p.entries);
         });
     }
 
     static void handleClick(Click p, IPayloadContext ctx) {
         ctx.enqueueWork(() -> {
-            if (ctx.player().containerMenu instanceof TerminalMenu m && m.containerId == p.containerId
-                    && !ctx.player().isSpectator() && m.stillValid(ctx.player())) m.handleClick(p.proto, p.action);
+            TerminalMenu m = open(ctx, p.containerId);
+            if (m != null) m.handleClick(p.proto, p.action);
         });
     }
 }

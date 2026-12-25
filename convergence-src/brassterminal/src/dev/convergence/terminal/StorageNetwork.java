@@ -11,6 +11,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 import java.util.ArrayDeque;
@@ -39,6 +42,10 @@ public final class StorageNetwork {
     }
 
     final List<IItemHandler> handlers = new ArrayList<>();
+    /** Where each handler stands; for a vault of many blocks its main one. */
+    final List<BlockPos> places = new ArrayList<>();
+    /** Whether it is only storage. A linked machine must never have its items put in order. */
+    private final List<Boolean> plain = new ArrayList<>();
     private final List<BlockEntity> owners = new ArrayList<>();
 
     /** True once any of the storages was broken, moved or assembled. */
@@ -71,10 +78,34 @@ public final class StorageNetwork {
                 IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, n, st, be, d.getOpposite());
                 if (h == null || h.getSlots() == 0) continue;
                 if (!storages.add(storageKey(n, st, be))) continue;
-                net.handlers.add(h);
-                if (be != null) net.owners.add(be);
+                net.add(h, be instanceof IMultiBlockEntityContainer mb && mb.getController() != null ? mb.getController() : n, be);
                 if (net.handlers.size() >= max) return net;
             }
+        }
+        return net;
+    }
+
+    private void add(IItemHandler h, BlockPos pos, BlockEntity be) {
+        handlers.add(h);
+        places.add(pos.immutable());
+        plain.add(h instanceof IItemHandlerModifiable && be != null && (be.getBlockState().is(BrassTerminal.NEARBY)
+                || be instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity c && c.getContainerSize() >= 27));
+        if (be != null) owners.add(be);
+    }
+
+    /** Storage around a player that has no screen of its own, such as Create's Item Vaults. */
+    static StorageNetwork nearby(ServerPlayer p) {
+        StorageNetwork net = new StorageNetwork();
+        ServerLevel level = p.serverLevel();
+        Set<Object> seen = new HashSet<>();
+        int r = (int) Math.ceil(p.blockInteractionRange()) + 1;
+        for (BlockPos pos : BlockPos.withinManhattan(BlockPos.containing(p.getEyePosition()), r, r, r)) {
+            BlockState st = level.getBlockState(pos);
+            if (!st.is(BrassTerminal.NEARBY) || !p.canInteractWithBlock(pos, 0)) continue;
+            BlockEntity be = level.getBlockEntity(pos);
+            IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, st, be, null);
+            if (h == null || h.getSlots() == 0 || !seen.add(storageKey(pos, st, be))) continue;
+            net.add(h, be instanceof IMultiBlockEntityContainer mb && mb.getController() != null ? mb.getController() : pos, be);
         }
         return net;
     }
@@ -92,7 +123,16 @@ public final class StorageNetwork {
         return pos.asLong();
     }
 
-    List<Entry> aggregate() {
+    List<Entry> aggregate() { return aggregate(handlers); }
+
+    /** What each storage holds, for Sorted's item search. */
+    List<Payloads.Box> boxes() {
+        List<Payloads.Box> l = new ArrayList<>();
+        for (int i = 0; i < handlers.size(); i++) l.add(new Payloads.Box(places.get(i), aggregate(List.of(handlers.get(i)))));
+        return l;
+    }
+
+    private static List<Entry> aggregate(List<IItemHandler> handlers) {
         Map<Key, long[]> m = new LinkedHashMap<>();
         for (IItemHandler h : handlers) {
             for (int i = 0; i < h.getSlots(); i++) {
@@ -146,6 +186,77 @@ public final class StorageNetwork {
             if (rest.isEmpty()) return rest;
         }
         return rest;
+    }
+
+    // ---- whole inventories at once ----
+
+    /** Stores these inventory slots. {@code all}: also items that are not in any storage here yet. @return how many items moved */
+    int store(Inventory inv, long slots, boolean all) {
+        int moved = 0;
+        for (int i = 0; i < Inventory.INVENTORY_SIZE; i++) {
+            ItemStack s = inv.getItem(i);
+            if ((slots >> i & 1) == 0 || s.isEmpty() || TerminalMenu.host.locked(inv.player, i) || !all && handlers.stream().noneMatch(h -> contains(h, s))) continue;
+            ItemStack rest = insert(s);
+            moved += s.getCount() - rest.getCount();
+            inv.setItem(i, rest);
+        }
+        return moved;
+    }
+
+    /** Fills up the stacks the player already carries. */
+    int restock(Inventory inv) {
+        int moved = 0;
+        for (int i = 0; i < Inventory.INVENTORY_SIZE; i++) {
+            ItemStack s = inv.getItem(i);
+            if (s.isEmpty() || s.getCount() >= s.getMaxStackSize()) continue;
+            ItemStack got = extract(s, s.getMaxStackSize() - s.getCount());
+            if (got.isEmpty()) continue;
+            moved += got.getCount();
+            s.grow(got.getCount());
+            inv.setChanged();
+        }
+        return moved;
+    }
+
+    /** Joins split stacks and puts every storage in order: by mod and item. @return how many storages changed */
+    int tidy() {
+        int n = 0;
+        for (int i = 0; i < handlers.size(); i++) if (plain.get(i) && tidy((IItemHandlerModifiable) handlers.get(i))) n++;
+        return n;
+    }
+
+    /** All or nothing: one place that would not take what is planned for it, and the storage stays as it is. */
+    private static boolean tidy(IItemHandlerModifiable h) {
+        int slots = h.getSlots();
+        Map<Key, long[]> m = new LinkedHashMap<>();
+        List<ItemStack> now = new ArrayList<>();
+        for (int i = 0; i < slots; i++) {
+            ItemStack s = h.getStackInSlot(i).copy();
+            now.add(s);
+            if (s.isEmpty()) continue;
+            if (s.getCount() > s.getMaxStackSize()) return false; // drawers and the like keep their own order
+            m.computeIfAbsent(new Key(s.copyWithCount(1)), k -> new long[1])[0] += s.getCount();
+        }
+        List<Map.Entry<Key, long[]>> order = new ArrayList<>(m.entrySet());
+        order.sort(java.util.Comparator.<Map.Entry<Key, long[]>, String>comparing(e -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(e.getKey().stack.getItem()).toString())
+                .thenComparing(e -> e.getKey().stack.getHoverName().getString()).thenComparing(e -> -e.getValue()[0]));
+        List<ItemStack> plan = new ArrayList<>();
+        for (var e : order) {
+            ItemStack one = e.getKey().stack;
+            for (long left = e.getValue()[0]; left > 0; left -= one.getMaxStackSize()) plan.add(one.copyWithCount((int) Math.min(left, one.getMaxStackSize())));
+        }
+        if (plan.size() > slots) return false;
+        while (plan.size() < slots) plan.add(ItemStack.EMPTY);
+        boolean same = true;
+        for (int i = 0; i < slots; i++) {
+            ItemStack s = plan.get(i);
+            if (ItemStack.matches(s, now.get(i))) continue;
+            same = false;
+            if (!s.isEmpty() && (!h.isItemValid(i, s) || h.getSlotLimit(i) < s.getCount())) return false;
+        }
+        if (same) return false;
+        for (int i = 0; i < slots; i++) if (!ItemStack.matches(plan.get(i), now.get(i))) h.setStackInSlot(i, plan.get(i));
+        return true;
     }
 
     private static boolean contains(IItemHandler h, ItemStack s) {

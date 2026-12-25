@@ -15,6 +15,7 @@ public final class Modules {
             {"body_healing", "legendarysurvivaloverhaul", "dev.convergence.nexus.module.SurvivalModule"},
             {"mounts", "minecraft", "dev.convergence.nexus.module.MountModule"},
             {"storage", "minecraft", "dev.convergence.nexus.module.StorageModule"},
+            {"terminal", "brassterminal", "dev.convergence.nexus.module.TerminalModule"},
     };
     private static List<SlotModule> all, ever = List.of();
 

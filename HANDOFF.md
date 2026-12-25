@@ -593,7 +593,7 @@ Stats without a display name (they showed as `attribute.name...` in Nexus) are n
 
 ## 2026-12-24: animal inventories in Nexus, Walker fix
 - Horses, llamas, elephants, dinosaurs and others open as the first tab of Nexus: model, health, speed, jump, gear, bags. Also with the inventory key while riding.
-  List, reasons and what was left out: end of `nexus/INTEGRATIONS.md`. Test: `run.py mounts mounts`.
+  List, reasons and what was left out: end of `nexus/INTEGRATIONS.md`. Test: `run.py mounts mounts --only emi,ftbquests,curios,sorted,naturalist,ec_ad,wan_ancient_beasts,cataclysm,worldrules,icys_better_horses` (without `worldrules` the Walker crashes).
 - **Wan's Ancient Beasts bug:** a Walker with a chest threw the player out of the world when opened: 49 places in its menu, room for 21. `worldrules`
   `WalkerChestMixin` gives it the room. Remove it when the mod fixes this.
 - `nexustest` no longer takes the mouse or counts as the active window, so tests can run while someone uses the computer.
@@ -634,12 +634,23 @@ Eclipse's `TAA_UPSCALING` leaves the depth small in a corner of the screen, so l
 Create: Atmospherics' solar eclipse is drawn by the pack itself: `lib/convergence_eclipse.glsl` in Eclipse Convergence, fed by the uniform `convergenceEclipse` from `PackEclipse`. To see one: `/atmospherics event start solar_eclipse`, darkest about halfway (2 minutes); `/tick rate 200` hurries it.
 Test: `run.py NAME script --shaders PACK.zip ...`. After changing the pack: `tools/make_pack_patch.py "Eclipse Convergence"`.
 
+## 2026-12-25: terminals in Nexus, Sorted for vaults, descriptions, panes
+- **Never copy a build over a jar in a `PACK_MODS` folder made of hard links:** it writes through into the real instance, even while the game runs. Copy to a new name and `mv` it over.
+- Details are in `convergence-src/nexus/INTEGRATIONS.md`. `brassterminal.jar` and `nexus.jar` changed on both sides: server and every player update together.
+- Storage and Crafting Terminal open as a Nexus page; only the Crafting Terminal crafts. Their own screens are reworked too and can be opened from the side button.
+- Terminal search is EMI's and can be tied to EMI's search box.
+- Sorted's "store nearby" and "take from nearby" reach Item Vaults and Item Silos.
+- Hold Shift over an item: what each enchantment and effect does.
+- Mana Siphon: 1 mB of liquid mana for 1 mana of a player instead of 5 (`playerManaPerMb` in `create_wizardry-common.toml`). The speed (1 mB each time it draws, up to 10 a second) is unchanged.
+- Nexus opens with the character instead of the crafting grid. Up to three panes side by side (right-click or Shift-click a pane button); settings choose which ones it starts with.
+
 ## 2026-12-24: guide book slots, lying down, start page, offhand (Nexus)
 - `Books.java` is the one list of guide books. Each has its own Curios slot (`nexus_book_*`); `tools/nexus_books.py` writes the slot files from that list. A book whose mod is missing has no slot.
   Left out by hand: nothing. Iron's Spells' book needs Patchouli, which is not in the pack; Upfall's Sky Almanac has a slot, but opens only with GuideME; Legendary Monsters' book opens nothing by itself.
 - Nexus opens on the equipment page. The setting is "Opens on" under Tabs (`ClientConfig.START`).
 - `Prone.java`: the button beside the inventory or Shift+Z. The memory is the forced pose itself. Do not keep players in a set: client and server player are equal in single player.
 - Shift-click never fills the offhand, in Nexus or in the inventories of Minecraft, Curios and Cosmetic Armor (`OffhandMixin`). F or a click into the slot still does.
+- Shift-click never fills the crafting grid either. Mouse Tweaks' wheel (`MouseTweaksMixin`, client only) moves only between inventory, hotbar and the open storage: it used to pick the offhand, the grid or the trash slot. Test: `run.py NAME scroll --only mousetweaks,backpacked,curios,emi,ftbquests`.
 - Test on a server: `nexustest/server.py` with a **new world each time** (the player keeps worn things) and `--only ...,tyzs_skills`. Alone: `run.py NAME guides`; the test `recipes` sweeps every item of the whole pack over the offhand.
 - "Iraqi Chai" is called Arabic Chai now. The item id stays `wildorchard:iraqi_chai`, or players would lose theirs.
 

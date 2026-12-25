@@ -85,9 +85,9 @@ public final class StorageModule implements SlotModule {
     public static boolean takes(AbstractContainerMenu m) { return m != null && MENUS.contains(m.getClass().getName()); }
 
     /** Server: the client asks to see the storage it was just sent as a Nexus page. */
-    public static boolean adopt(ServerPlayer p) {
+    @Override public boolean adopt(ServerPlayer p) {
         AbstractContainerMenu m = p.containerMenu;
-        if (!takes(m) || !Modules.active("storage")) return false;
+        if (!takes(m)) return false;
         Held h = new Held(p, m);
         if (h.slots.isEmpty() || p.isSpectator() || !m.stillValid(p) || !m.getCarried().isEmpty()) return false;
         m.suppressRemoteUpdates(); // the client looks at the page now
@@ -99,13 +99,13 @@ public final class StorageModule implements SlotModule {
     }
 
     /** Server, every tick and after every click: satchels write what they hold into their item here. */
-    public static void changed(ServerPlayer p) {
+    @Override public void changed(ServerPlayer p) {
         Held h = HELD.get(p.getUUID());
         if (h != null) h.menu.broadcastChanges();
     }
 
     /** Server: false once the storage is gone or too far away; the page then closes as the storage's own screen would. */
-    public static boolean stillValid(ServerPlayer p) {
+    @Override public boolean stillValid(ServerPlayer p) {
         Held h = HELD.get(p.getUUID());
         return h == null || h.menu.stillValid(p);
     }

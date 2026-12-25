@@ -3,5 +3,6 @@
   "package": "dev.convergence.nexus.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["OpenersCounterMixin", "OffhandMixin"],
+  "client": ["MouseTweaksMixin", "SortedMixin"],
   "injectors": {"defaultRequire": 1}
 }

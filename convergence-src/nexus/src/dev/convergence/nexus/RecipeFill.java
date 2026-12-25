@@ -5,10 +5,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
@@ -41,6 +43,33 @@ public final class RecipeFill {
             Pool q = new Pool();
             for (int i : order) { q.kinds.add(p.kinds.get(i)); q.counts.add(p.counts.get(i)); }
             return q;
+        }
+
+        /** Kinds that are known to differ from each other, such as the contents of a storage network. */
+        public static Pool of(List<ItemStack> kinds, List<Integer> counts) {
+            Pool p = new Pool();
+            for (int i = 0; i < kinds.size(); i++) if (usable(kinds.get(i))) { p.kinds.add(kinds.get(i)); p.counts.add(counts.get(i)); }
+            return p;
+        }
+
+        private Map<Item, int[]> byItem;
+
+        /** The kinds this ingredient takes, in the pool's order. Large pools are looked up by item instead of being tried one by one. */
+        public int[] fitting(Ingredient g) {
+            ItemStack[] any = g.getItems();
+            if (any.length == 0 || kinds.size() < 64) return java.util.stream.IntStream.range(0, kinds.size()).filter(k -> g.test(kinds.get(k))).toArray();
+            if (byItem == null) {
+                Map<Item, int[]> m = new java.util.IdentityHashMap<>();
+                for (int i = 0; i < kinds.size(); i++) {
+                    int n = i;
+                    m.merge(kinds.get(i).getItem(), new int[]{i}, (a, b) -> { int[] c = Arrays.copyOf(a, a.length + 1); c[a.length] = n; return c; });
+                }
+                byItem = m;
+            }
+            var items = new java.util.HashSet<Item>();
+            var out = java.util.stream.IntStream.builder();
+            for (ItemStack s : any) if (items.add(s.getItem()) && byItem.get(s.getItem()) instanceof int[] l) for (int k : l) if (g.test(kinds.get(k))) out.add(k);
+            return out.build().sorted().toArray();
         }
 
         private void add(ItemStack s) {
@@ -95,19 +124,24 @@ public final class RecipeFill {
         int[] got = new int[n], left = new int[kinds];
         Arrays.fill(got, -1);
         for (int k = 0; k < kinds; k++) left[k] = pool.kinds.get(k).getMaxStackSize() < times ? 0 : pool.counts.get(k) / times;
-        for (int i = 0; i < n; i++) if (!place(plan, pool, i, got, left, new boolean[kinds])) return null;
+        int[][] fit = new int[n][];
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < i && fit[i] == null; j++) if (plan.need.get(j) == plan.need.get(i)) fit[i] = fit[j];
+            if (fit[i] == null) fit[i] = pool.fitting(plan.need.get(i));
+            if (fit[i].length == 0) return null;
+        }
+        for (int i = 0; i < n; i++) if (!place(fit, i, got, left, new boolean[kinds])) return null;
         return got;
     }
 
     /** Matching with exchanges: an earlier cell gives up its item if it can use another one. */
-    private static boolean place(Plan plan, Pool pool, int i, int[] got, int[] left, boolean[] seen) {
-        Ingredient g = plan.need.get(i);
-        for (int k = 0; k < seen.length; k++) {
-            if (seen[k] || !g.test(pool.kinds.get(k))) continue;
+    private static boolean place(int[][] fit, int i, int[] got, int[] left, boolean[] seen) {
+        for (int k : fit[i]) {
+            if (seen[k]) continue;
             seen[k] = true;
             if (left[k] > 0) { left[k]--; got[i] = k; return true; }
             for (int j = 0; j < got.length; j++)
-                if (got[j] == k && place(plan, pool, j, got, left, seen)) { got[i] = k; return true; }
+                if (got[j] == k && place(fit, j, got, left, seen)) { got[i] = k; return true; }
         }
         return false;
     }

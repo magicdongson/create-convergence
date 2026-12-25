@@ -25,7 +25,7 @@
 	#Player mana spent per 1 mB the Mana Siphon stores (only applies to players).
 	# Default: 5
 	# Range: 1 ~ 1000
-	playerManaPerMb = 5
+	playerManaPerMb = 1
 	#Whether mobs drop their key item (e.g. tarnished crown, spell book, permafrost shard)
 	#when the Mana Siphon fully drains and reverts them.
 	manaSiphonDropKeyItems = true

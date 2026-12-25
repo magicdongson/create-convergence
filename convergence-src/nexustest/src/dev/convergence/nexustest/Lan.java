@@ -110,9 +110,34 @@ final class Lan {
         sleep(2500);
     }
 
+    /** A Crafting Terminal and a vault, with a server that is another program. */
+    static void terminal() {
+        console("gamemode survival Guest", "tp Guest 0.5 -60 0.5 0 20", "fill -4 -60 -4 4 -57 4 air", "setblock 0 -60 2 brassterminal:crafting_terminal", "setblock 1 -60 2 create:item_vault", "setblock -1 -60 2 minecraft:chest",
+                "item replace block -1 -60 2 container.0 with minecraft:oak_planks 40", "item replace entity Guest inventory.0 with minecraft:cobblestone 20");
+        sleep(1500);
+        run(() -> mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(new net.minecraft.world.phys.Vec3(0.5, -59.5, 2), net.minecraft.core.Direction.NORTH, new net.minecraft.core.BlockPos(0, -60, 2), false)));
+        check("the terminal opens on a server", until(() -> nexus() != null && nexus().currentPage().id.equals(NexusMenu.G_TERMINAL), 5000));
+        if (nexus() == null) return;
+        sleep(1200);
+        quick(NexusMenu.MAIN); sleep(500);
+        check("shift-click stores on a server", !has("container.*", "minecraft:cobblestone"));
+        run(() -> dev.convergence.terminal.TerminalMenu.shownHere.sendFill(net.minecraft.resources.ResourceLocation.parse("minecraft:crafting_table"), false)); sleep(900);
+        int g = start(NexusMenu.G_TERMINAL_CRAFT);
+        check("a recipe is laid out on a server", client(() -> menu().slots.get(g).getItem().is(Items.CRAFTING_TABLE)));
+        quick(g); sleep(1200);
+        check("crafting on a server", has("container.*", "minecraft:crafting_table"));
+        shot("92_dedicated_terminal");
+        close();
+        console("clear Guest", "item replace block 1 -60 2 container.0 with minecraft:cobblestone 5", "setblock 0 -60 2 air");
+        run(() -> { if (mc.screen != null) mc.screen.onClose(); });
+        console("clear Guest", "kill @e[type=item]");
+    }
+
     static void dedicated() {
         hear("hosting");
         connect("joined the dedicated server");
+        console("clear Guest");
+        if (net.neoforged.fml.ModList.get().isLoaded("brassterminal")) terminal();
         console("clear Guest", "give Guest minecraft:diamond_helmet", "give Guest minecraft:cobblestone 64", "give Guest backpacked:backpack", "give Guest ars_nouveau:ring_of_lesser_discount",
                 "give Guest legendarysurvivaloverhaul:healing_herbs 3", "xp add Guest 40 levels");
         check("Nexus opens", open());

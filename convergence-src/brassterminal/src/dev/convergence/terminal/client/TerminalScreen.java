@@ -1,5 +1,6 @@
 package dev.convergence.terminal.client;
 
+import dev.convergence.terminal.Payloads;
 import dev.convergence.terminal.TerminalMenu;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
@@ -9,37 +10,22 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Locale;
 
 /** Brass-themed storage grid with search, sorting and scrolling, drawn from textures/gui/terminal.png. */
 public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
     private static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath("brassterminal", "textures/gui/terminal.png");
-    private static final int TEXT = 0xFFE6D2A0, LABEL = 0xFF2A1C0C, MUTED = 0xFF5A4326;
-    private static final String[] SORT_NAME = {"Amount", "Name", "Mod"};
-
-    // Remembered for the session (static survives closing and reopening the screen).
-    private static int sortMode;
-    private static boolean sortReverse;
-    private static String savedSearch = "";
+    private static final int TEXT = 0xFFE6D2A0, LABEL = 0xFF2A1C0C;
 
     private EditBox search;
-    private IconButton sortBtn;
-    private int scrollRow, seenRevision = -1;
+    private IconButton sortBtn, linkBtn;
+    private int scrollRow;
     private boolean dragging;
-    private String lastQuery = "";
-    private final List<TerminalMenuEntry> view = new ArrayList<>();
-
-    private record TerminalMenuEntry(ItemStack stack, long count) {}
+    private final TerminalView view;
 
     /** 12x12 sprite button with an 8x8 icon from the atlas; accepts left and right clicks. */
     private static final class IconButton extends AbstractWidget {
@@ -81,6 +67,7 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
 
     public TerminalScreen(TerminalMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
+        view = new TerminalView(menu);
         imageWidth = 194;
         imageHeight = menu.height;
         inventoryLabelY = menu.invLabelY;
@@ -90,85 +77,65 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
     @Override
     protected void init() {
         super.init();
-        search = new EditBox(font, leftPos + 84, topPos + 6, 86, 10, Component.literal("Search"));
+        search = new EditBox(font, leftPos + 9, topPos + 21, 110, 10, Component.translatable("brassterminal.search"));
         search.setBordered(false);
         search.setTextColor(TEXT);
-        search.setMaxLength(64);
-        search.setHint(Component.literal("Search…  (@mod)").withStyle(ChatFormatting.DARK_GRAY));
-        search.setValue(savedSearch);
-        search.setResponder(v -> savedSearch = v);
+        search.setMaxLength(256);
+        search.setHint(Component.translatable("brassterminal.search.hint").withStyle(ChatFormatting.DARK_GRAY));
+        search.setValue(TerminalView.query());
+        search.setResponder(TerminalView::query);
         addRenderableWidget(search);
 
-        sortBtn = new IconButton(leftPos + 176, topPos + 4, 0, b -> {
-            if (b == 1) sortReverse = !sortReverse;
-            else sortMode = (sortMode + 1) % 3;
-            updateSortButton();
-            rebuild();
-        });
-        sortBtn.pip = () -> ((sortMode == 0) == sortReverse) ? 0 : 1;
-        addRenderableWidget(sortBtn);
-        updateSortButton();
+        int right = leftPos + imageWidth - 18;
+        sortBtn = addRenderableWidget(new IconButton(right, topPos + 4, 0, b -> { view.nextSort(b == 1); names(); clampScroll(); }));
+        sortBtn.pip = () -> TerminalView.sortDown() ? 1 : 0;
+        if (TerminalView.canLink()) linkBtn = addRenderableWidget(new IconButton(right - 14, topPos + 4, 104, b -> { TerminalView.toggleLink(); search.setValue(TerminalView.query()); names(); }));
+        names();
 
-        IconButton store = new IconButton(leftPos + 158, topPos + menu.invLabelY - 2, 24, b -> menu.sendClick(ItemStack.EMPTY, 3));
-        store.setTooltip(Tooltip.create(Component.literal("Store inventory\nMoves everything except your hotbar into the network.")));
-        addRenderableWidget(store);
-        if (menu.crafting) {
-            IconButton clear = new IconButton(leftPos + 12, topPos + menu.craftY, 32, b -> menu.sendClick(ItemStack.EMPTY, 4));
-            clear.setTooltip(Tooltip.create(Component.literal("Clear grid\nReturns the crafting grid to storage.")));
-            addRenderableWidget(clear);
-        }
+        int y = topPos + menu.invLabelY - 3;
+        button(right - 42, y, 120, "store_all", b -> view.bulk(Payloads.STORE_ALL));
+        button(right - 28, y, 88, "store_matching", b -> view.bulk(Payloads.STORE_MATCHING));
+        button(right - 14, y, 96, "restock", b -> view.bulk(Payloads.RESTOCK));
+        button(right, y, 80, "tidy", b -> view.bulk(Payloads.TIDY));
+        if (menu.crafting) button(leftPos + 12, topPos + menu.craftY, 32, "clear", b -> menu.sendClick(ItemStack.EMPTY, Payloads.CLEAR_GRID)).active = true;
     }
 
-    private void updateSortButton() {
-        sortBtn.iconU = sortMode * 8;
-        String order = switch (sortMode) {
-            case 0 -> sortReverse ? "lowest first" : "highest first";
-            default -> sortReverse ? "Z to A" : "A to Z";
-        };
-        sortBtn.setTooltip(Tooltip.create(Component.literal("Sort: " + SORT_NAME[sortMode] + " (" + order + ")\n"
-                + "Left-click: Amount / Name / Mod\nRight-click: reverse order")));
+    private IconButton button(int x, int y, int icon, String key, java.util.function.IntConsumer action) {
+        IconButton b = addRenderableWidget(new IconButton(x, y, icon, action));
+        b.setTooltip(tip(Component.translatable("brassterminal." + key), "brassterminal." + key + ".hint"));
+        b.active = TerminalMenu.serverIsNew();
+        return b;
     }
 
-    // ------------------------------------------------------------------ data
-    private void rebuild() {
-        view.clear();
-        String q = search == null ? "" : search.getValue().trim().toLowerCase(Locale.ROOT);
-        boolean byMod = q.startsWith("@");
-        String needle = byMod ? q.substring(1) : q;
-        for (var e : menu.entries) {
-            if (!needle.isEmpty()) {
-                String hay = byMod ? BuiltInRegistries.ITEM.getKey(e.stack().getItem()).getNamespace()
-                        : e.stack().getHoverName().getString().toLowerCase(Locale.ROOT);
-                if (!hay.contains(needle)) continue;
-            }
-            view.add(new TerminalMenuEntry(e.stack(), e.count()));
-        }
-        Comparator<TerminalMenuEntry> name = Comparator.comparing(e -> e.stack().getHoverName().getString());
-        view.sort(switch (sortMode) {
-            case 1 -> name;
-            case 2 -> Comparator.<TerminalMenuEntry, String>comparing(e -> BuiltInRegistries.ITEM.getKey(e.stack().getItem()).toString());
-            default -> Comparator.<TerminalMenuEntry>comparingLong(e -> -e.count()).thenComparing(name);
-        });
-        if (sortReverse) java.util.Collections.reverse(view);
-        scrollRow = Math.min(scrollRow, maxScroll());
+    private static Tooltip tip(Component name, String hint) {
+        return Tooltip.create(name.copy().append("\n").append(Component.translatable(hint).withStyle(ChatFormatting.GRAY)));
     }
 
-    private int totalRows() {
-        return (view.size() + TerminalMenu.COLS - 1) / TerminalMenu.COLS;
+    private void names() {
+        sortBtn.iconU = TerminalView.sortMode() * 8;
+        sortBtn.setTooltip(tip(TerminalView.sortName(), "brassterminal.sort.hint"));
+        if (linkBtn == null) return;
+        linkBtn.iconU = TerminalView.linked() ? 104 : 112;
+        linkBtn.setTooltip(tip(Component.translatable(TerminalView.linked() ? "brassterminal.link.on" : "brassterminal.link.off"), "brassterminal.link.hint"));
     }
 
     private int maxScroll() {
-        return Math.max(0, totalRows() - menu.rows);
+        return Math.max(0, (view.list().size() + TerminalMenu.COLS - 1) / TerminalMenu.COLS - menu.rows);
+    }
+    private void clampScroll() { scrollRow = Math.clamp(scrollRow, 0, maxScroll()); }
+
+    /** The stored item under the mouse. */
+    ItemStack stackAt(double mx, double my) {
+        int i = cellAt(mx, my);
+        i = i < 0 ? -1 : scrollRow * TerminalMenu.COLS + i;
+        return i >= 0 && i < view.list().size() ? view.list().get(i).stack() : ItemStack.EMPTY;
     }
 
     @Override
     protected void containerTick() {
         super.containerTick();
-        if (menu.revision != seenRevision || !search.getValue().equals(lastQuery)) {
-            seenRevision = menu.revision;
-            lastQuery = search.getValue();
-            rebuild();
-        }
+        if (view.tick()) clampScroll();
+        if (!search.getValue().equals(TerminalView.query())) search.setValue(TerminalView.query()); // typed in EMI's own box
     }
 
     // ------------------------------------------------------------------ drawing
@@ -198,8 +165,8 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
     protected void renderBg(GuiGraphics g, float partial, int mx, int my) {
         int x = leftPos, y = topPos;
         nine(g, x, y, imageWidth, imageHeight, 0, 0, 16, 16, 5);
-        nine(g, x + 4, y + 18, imageWidth - 8, menu.rows * 18 + 4, 16, 0, 16, 16, 2);       // storage well
-        nine(g, x + 80, y + 4, 92, 13, 0, 16, 16, 16, 2);                                    // search inset
+        nine(g, x + 4, y + TerminalMenu.GRID_Y - 3, imageWidth - 8, menu.rows * 18 + 4, 16, 0, 16, 16, 2); // storage well
+        nine(g, x + 4, y + 18, imageWidth - 8, 13, 0, 16, 16, 16, 2);                                    // search inset
         for (int r = 0; r < menu.rows; r++)
             for (int c = 0; c < TerminalMenu.COLS; c++) slot(g, x + TerminalMenu.GRID_X + c * 18, y + TerminalMenu.GRID_Y + r * 18);
         // scrollbar
@@ -224,23 +191,21 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
     protected void renderLabels(GuiGraphics g, int mx, int my) {
         g.drawString(font, title, titleLabelX, titleLabelY, LABEL, false);
         g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, LABEL, false);
-        // item / type readout, right-aligned before the store button
-        long total = 0;
-        for (var e : view) total += e.count();
-        String info = String.format("%,d items · %,d types", total, view.size());
-        if (font.width(info) * 0.75f > 92) info = shortCount(total) + " items · " + view.size() + " types";
+        // how much is shown, at the right end of the search row
+        String info = Component.translatable("brassterminal.info", TerminalView.shortCount(view.total()), String.format("%,d", view.list().size())).getString();
         float w = font.width(info) * 0.75f;
+        search.setWidth((int) (imageWidth - 22 - w));
         g.pose().pushPose();
-        g.pose().translate(154 - w, inventoryLabelY + 1, 0);
+        g.pose().translate(imageWidth - 9 - w, 22, 0);
         g.pose().scale(0.75f, 0.75f, 1);
-        g.drawString(font, info, 0, 0, MUTED, false);
+        g.drawString(font, info, 0, 0, 0xFF8F7A5A, false);
         g.pose().popPose();
-        if (view.isEmpty() && menu.revision > 0) {
+        if (view.list().isEmpty() && view.loaded()) {
             int cx = TerminalMenu.GRID_X + TerminalMenu.COLS * 9, cy = TerminalMenu.GRID_Y + menu.rows * 9 - 8;
-            boolean none = menu.entries.isEmpty();
-            String msg = none ? "No storage connected" : "No matching items";
+            boolean none = view.noStorage();
+            Component msg = Component.translatable(none ? "brassterminal.none" : "brassterminal.nothing");
             g.drawString(font, msg, cx - font.width(msg) / 2, cy, 0xFF8F7A5A, false);
-            String sub = none ? "Link inventories with Storage Links" : "Try a different search";
+            Component sub = Component.translatable(none ? "brassterminal.none.hint" : "brassterminal.nothing.hint");
             g.drawString(font, sub, cx - font.width(sub) / 2, cy + 11, 0xFF5E4E38, false);
         }
     }
@@ -252,12 +217,12 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
         int start = scrollRow * TerminalMenu.COLS;
         for (int i = 0; i < menu.rows * TerminalMenu.COLS; i++) {
             int idx = start + i;
-            if (idx >= view.size()) break;
-            var e = view.get(idx);
+            if (idx >= view.list().size()) break;
+            var e = view.list().get(idx);
             int ix = leftPos + TerminalMenu.GRID_X + (i % TerminalMenu.COLS) * 18;
             int iy = topPos + TerminalMenu.GRID_Y + (i / TerminalMenu.COLS) * 18;
             g.renderItem(e.stack(), ix, iy);
-            String c = shortCount(e.count());
+            String c = TerminalView.shortCount(e.count());
             g.pose().pushPose();
             g.pose().translate(0, 0, 200);
             g.pose().scale(0.5f, 0.5f, 1);
@@ -270,21 +235,10 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
                 g.pose().popPose();
             }
         }
-        if (hovered >= 0 && start + hovered < view.size() && menu.getCarried().isEmpty()) {
-            var e = view.get(start + hovered);
-            List<Component> tip = new ArrayList<>(Screen.getTooltipFromItem(minecraft, e.stack()));
-            tip.add(1, Component.literal(String.format("Stored: %,d", e.count())).withStyle(ChatFormatting.GOLD));
-            g.renderComponentTooltip(font, tip, mx, my);
+        if (hovered >= 0 && start + hovered < view.list().size() && menu.getCarried().isEmpty()) {
+            var e = view.list().get(start + hovered);
+            g.renderTooltip(font, TerminalView.tooltip(e), e.stack().getTooltipImage(), e.stack(), mx, my);
         } else renderTooltip(g, mx, my);
-    }
-
-    static String shortCount(long n) {
-        if (n < 1000) return Long.toString(n);
-        if (n < 10_000) return String.format("%.1fk", n / 1000.0);
-        if (n < 1_000_000) return (n / 1000) + "k";
-        if (n < 10_000_000) return String.format("%.1fM", n / 1_000_000.0);
-        if (n < 1_000_000_000) return (n / 1_000_000) + "M";
-        return (n / 1_000_000_000) + "B";
     }
 
     // ------------------------------------------------------------------ input
@@ -297,16 +251,10 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
-        int cell = cellAt(mx, my);
-        if (cell >= 0) {
-            int idx = scrollRow * TerminalMenu.COLS + cell;
-            ItemStack proto = idx < view.size() ? view.get(idx).stack() : ItemStack.EMPTY;
-            boolean carrying = !menu.getCarried().isEmpty();
-            int action;
-            if (carrying) action = button == 1 ? 5 : 0;              // insert one / insert all
-            else if (hasShiftDown()) action = 2;                      // straight to inventory
-            else action = button == 1 ? 1 : button == 2 ? 5 : 0;      // half / one / stack
-            if (carrying || !proto.isEmpty()) menu.sendClick(proto, action);
+        if (cellAt(mx, my) >= 0) {
+            search.setFocused(false);
+            setFocused(null);
+            view.click(stackAt(mx, my), button, hasShiftDown());
             return true;
         }
         int sx = leftPos + 174, sy = topPos + TerminalMenu.GRID_Y - 1;

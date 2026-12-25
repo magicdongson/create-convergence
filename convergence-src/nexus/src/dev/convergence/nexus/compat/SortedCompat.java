@@ -35,7 +35,80 @@ public final class SortedCompat {
             return p != null && Locks.locked(p, slot) ? SortedProtection.LOCKED : null;
         });
         SortedStorage.register("nexus:nexus", i -> menu() instanceof NexusMenu m && m.inOpenPack(i) && m.slots.get(i).isActive());
+        if (TerminalCompat.ON) Terminals.register();
+        var c = com.sorted.config.ConfigManager.get();
+        c.storageBlockList = with(c.storageBlockList, STORAGE);
+        c.storageMenus = with(c.storageMenus, MENUS);
         if (ModList.get().isLoaded("backpacked")) SortedStorage.register("backpacked:backpack", Packs::storage);
+    }
+
+    /** Inventory slots that Sorted would store: never the hotbar, nor anything that is locked, kept or on its lists. */
+    public static long storable() {
+        var p = Minecraft.getInstance().player;
+        long m = 0;
+        for (int i = 9; p != null && i < 36; i++) {
+            var s = p.getInventory().getItem(i);
+            if (!s.isEmpty() && !com.sorted.sort.InventorySorter.isTransferProtected(s, i)) m |= 1L << i;
+        }
+        return m;
+    }
+
+    /** Storage that Sorted would only know after somebody opened one of each kind. Not Lootr's chests: they are not for keeping things. */
+    private static final String[] STORAGE = {"betterend:*_cabinet", "betternether:*_cabinet", "betternether:chest_of_drawers", "mynethersdelight:*_cabinet", "arsdelight:*_cabinet", "farmers_spell:*_cabinet",
+        "farmersdelight:*basket", "immersiveengineering:crate", "immersiveengineering:reinforced_crate", "ars_nouveau:repository", "kaleidoscope_chinesefood:*freezer"};
+
+    /** The same for storage that has a kind of screen of its own. */
+    private static final String[] MENUS = {"immersiveengineering:woodencrate", "kaleidoscope_chinesefood:freezer_menu"};
+
+    private static List<String> with(List<String> have, String[] more) {
+        List<String> l = new java.util.ArrayList<>(have == null ? List.of() : have);
+        for (String m : more) if (!l.contains(m)) l.add(m);
+        return l;
+    }
+
+    private static int vaults = -1, wait;
+
+    /** Vaults come after the chests that Sorted opens by itself, so the two never move the same stack. */
+    public static void vaultsNext(int kind) { vaults = TerminalCompat.ON ? kind : -1; wait = 2; }
+
+    public static void tick() {
+        if (vaults < 0 || wait-- > 0 || SortedClient.isNearbyTransferRunning()) return;
+        TerminalCompat.vaults(vaults, storable());
+        vaults = -1;
+    }
+
+    private static final class Terminals {
+        static void register() {
+            dev.convergence.terminal.client.TerminalView.storable = SortedCompat::storable;
+            dev.convergence.terminal.Payloads.contents = c -> {
+                var mc = Minecraft.getInstance();
+                var cache = ContainerCacheManager.getActive();
+                if (mc.level == null || cache == null) return;
+                String dim = CacheWorlds.key(mc.level);
+                for (var box : c.boxes()) {
+                    var id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(mc.level.getBlockState(box.pos()).getBlock());
+                    if (id.getNamespace().equals("minecraft")) continue; // Sorted opens and reads those itself
+                    List<com.sorted.cache.ItemEntry> l = new java.util.ArrayList<>();
+                    for (var e : box.items()) add(e.stack().copyWithCount((int) Math.min(e.count(), Integer.MAX_VALUE)), l);
+                    cache.recordContainer(new ContainerSnapshot(dim, box.pos(), com.sorted.cache.ContainerType.MODDED, System.currentTimeMillis(), l));
+                }
+            };
+        }
+
+        private static java.lang.reflect.Method add;
+
+        /** Written the way Sorted writes it, so what is inside a stored shulker box is found too. */
+        private static void add(net.minecraft.world.item.ItemStack s, List<com.sorted.cache.ItemEntry> to) {
+            try {
+                if (add == null) {
+                    add = SortedClient.class.getDeclaredMethod("addContainerStack", net.minecraft.world.item.ItemStack.class, List.class);
+                    add.setAccessible(true);
+                }
+                add.invoke(null, s, to);
+            } catch (ReflectiveOperationException | RuntimeException e) {
+                to.add(new com.sorted.cache.ItemEntry(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).toString(), s.getCount(), s.getHoverName().getString()));
+            }
+        }
     }
 
     private static AbstractContainerMenu menu() {

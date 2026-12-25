@@ -27,7 +27,7 @@ public final class JeiCompat implements IModPlugin {
             @Override public Class<? extends NexusMenu> getContainerClass() { return NexusMenu.class; }
             @Override public Optional<MenuType<NexusMenu>> getMenuType() { return Optional.of(Nexus.MENU.get()); }
             @Override public RecipeType<RecipeHolder<CraftingRecipe>> getRecipeType() { return RecipeTypes.CRAFTING; }
-            @Override public boolean canHandle(NexusMenu m, RecipeHolder<CraftingRecipe> h) { return m.largeGrid() || h.value().canCraftInDimensions(2, 2); }
+            @Override public boolean canHandle(NexusMenu m, RecipeHolder<CraftingRecipe> h) { return m.terminal < 0 && (m.largeGrid() || h.value().canCraftInDimensions(2, 2)); }
             @Override public List<Slot> getRecipeSlots(NexusMenu m, RecipeHolder<CraftingRecipe> h) { return m.slotsOf(NexusMenu.G_CRAFT); }
             @Override public List<Slot> getInventorySlots(NexusMenu m, RecipeHolder<CraftingRecipe> h) { return RecipeSources.of(m); }
         });

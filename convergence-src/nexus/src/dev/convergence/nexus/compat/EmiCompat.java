@@ -18,7 +18,20 @@ public final class EmiCompat implements EmiPlugin {
     @Override
     public void register(EmiRegistry r) {
         r.addRecipeHandler(Nexus.MENU.get(), new StandardRecipeHandler<NexusMenu>() {
+            private boolean terminal(NexusMenu m) { return TerminalCompat.ON && m.group(NexusMenu.G_TERMINAL_CRAFT) != null; }
+            @Override public dev.emi.emi.api.recipe.EmiPlayerInventory getInventory(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<NexusMenu> s) {
+                return terminal(s.getMenu()) ? Terminal.inventory(s.getMenu()) : StandardRecipeHandler.super.getInventory(s);
+            }
+            @Override public boolean canCraft(EmiRecipe e, dev.emi.emi.api.recipe.handler.EmiCraftContext<NexusMenu> c) {
+                return terminal(c.getScreenHandler()) ? c.getInventory().canCraft(e) : StandardRecipeHandler.super.canCraft(e, c);
+            }
+            @Override public boolean craft(EmiRecipe e, dev.emi.emi.api.recipe.handler.EmiCraftContext<NexusMenu> c) {
+                if (!terminal(c.getScreenHandler())) return StandardRecipeHandler.super.craft(e, c);
+                net.minecraft.client.Minecraft.getInstance().setScreen(c.getScreen());
+                return Terminal.fill(e, c.getAmount());
+            }
             @Override public List<Slot> getInputSources(NexusMenu m) {
+                if (terminal(m)) return m.slotsOf(NexusMenu.G_MAIN);
                 List<Slot> l = RecipeSources.of(m);
                 l.addAll(m.slotsOf(NexusMenu.G_CRAFT));
                 return l;
@@ -26,6 +39,11 @@ public final class EmiCompat implements EmiPlugin {
             @Override public List<Slot> getCraftingSlots(NexusMenu m) { return m.slotsOf(NexusMenu.G_CRAFT); }
             @Override public Slot getOutputSlot(NexusMenu m) { return m.slots.get(NexusMenu.RESULT); }
             @Override public boolean supportsRecipe(EmiRecipe e) {
+                var player = net.minecraft.client.Minecraft.getInstance().player;
+                if (player != null && player.containerMenu instanceof NexusMenu n && n.terminal >= 0) {
+                    if (terminal(n)) return Terminal.supports(e);
+                    if (n.viewing(NexusMenu.G_TERMINAL)) return false; // a Storage Terminal does not craft
+                }
                 boolean infusing = e.getCategory().getId().toString().equals("flavorbuffs:infusing"); // food and infusion, made in any grid
                 if (infusing) return true;
                 if (e.getCategory() != VanillaEmiRecipeCategories.CRAFTING || !e.supportsRecipeTree()) return false;
@@ -33,5 +51,21 @@ public final class EmiCompat implements EmiPlugin {
                 return p != null && p.containerMenu instanceof NexusMenu m && m.largeGrid() || !(e instanceof EmiCraftingRecipe c) || c.canFit(2, 2);
             }
         });
+        // an item that is drawn but lies in no slot: stored in a terminal, found by the search, made by a recipe
+        r.addStackProvider(dev.convergence.nexus.client.NexusScreen.class, (s, x, y) -> new dev.emi.emi.api.stack.EmiStackInteraction(dev.emi.emi.api.stack.EmiStack.of(s.itemUnderMouse()), null, false));
+    }
+
+    private static final class Terminal {
+        static dev.emi.emi.api.recipe.EmiPlayerInventory inventory(NexusMenu m) {
+            var t = TerminalCompat.Impl.of(m);
+            List<dev.emi.emi.api.stack.EmiStack> l = new java.util.ArrayList<>();
+            if (t != null) for (var e : t.entries) l.add(dev.emi.emi.api.stack.EmiStack.of(e.stack(), e.count()));
+            for (String g : List.of(NexusMenu.G_MAIN, NexusMenu.G_HOTBAR)) for (Slot s : m.slotsOf(g)) if (s.hasItem()) l.add(dev.emi.emi.api.stack.EmiStack.of(s.getItem()));
+            List<Slot> grid = m.slotsOf(NexusMenu.G_TERMINAL_CRAFT);
+            for (Slot s : grid.subList(1, grid.size())) if (s.hasItem()) l.add(dev.emi.emi.api.stack.EmiStack.of(s.getItem()));
+            return new dev.emi.emi.api.recipe.EmiPlayerInventory(l);
+        }
+        static boolean supports(EmiRecipe e) { var t = dev.convergence.terminal.TerminalMenu.shownHere; return t != null && dev.convergence.terminal.client.TerminalEmi.supports(t, e); }
+        static boolean fill(EmiRecipe e, int amount) { return dev.convergence.terminal.client.TerminalEmi.fill(dev.convergence.terminal.TerminalMenu.shownHere, e, amount); }
     }
 }

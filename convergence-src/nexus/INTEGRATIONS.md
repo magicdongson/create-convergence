@@ -86,3 +86,29 @@ works inside the Nexus screen. "Panel" means Nexus shows the mod's own synced da
   Never leave Sorted's open position set while Nexus is open: it would store `nexus:nexus` as the menu of that block in its config.
 - If the server refuses (module off, something on the cursor) it answers `Net.Refused` and the client shows the screen it had held back.
 - Client setting `openStorageHere`, server module `storage`. Test: `run.py storages storages`.
+
+## Storage and Crafting Terminals
+- `module/TerminalModule.java`, `compat/TerminalCompat.java`, `client/page/TerminalPage.java`. The terminal's own menu stays open behind Nexus on the server, like a
+  chest's, and still does all the work; Nexus sends its clicks to it (`TerminalMenu.outer` hands it the item on the cursor).
+- **A Storage Terminal must never offer crafting here.** Its page has no crafting pane, no recipe book and no filling from EMI or JEI, so upgrading stays worth it.
+  The Crafting Terminal's own 3x3 grid shows in the crafting pane, with the recipe book reading storage and inventory together.
+- `brassterminal/client/TerminalView.java` is the list, search and clicks of both the page and the terminal's own screen. Change it there, not in one of them.
+- Search is EMI's: `@mod`, `#tag`, `$tooltip`, `-not`, `a | b`, `/regex/`. The link button ties it to EMI's search box, both ways.
+- Client setting `openTerminalsHere`, server module `terminal`. Nexus builds against `brassterminal.jar`: rebuild and copy that one first.
+- Test: `run.py NAME terminals --only emi,ftbquests,brassterminal,create,sorted,curios,backpacked,mousetweaks` (`--part panes|terminal|vault|text`; `modded` with `--all`).
+
+## Sorted and storage without a screen
+- Sorted moves items through screens, and Item Vaults and Item Silos have none. `SortedMixin` notices "store nearby" and "take from nearby"; once Sorted is done,
+  `SortedCompat.tick` asks the server to do the same with blocks in the tag `brassterminal:nearby_storage` (`StorageNetwork.nearby`).
+- The server gets a mask of the slots Sorted would move, so its locked, kept and listed items stay where they are.
+- What a terminal shows is written into Sorted's item search.
+- `SortedCompat.STORAGE` and `MENUS` name storage of other mods that Sorted would only learn after one was opened (cabinets, baskets, crates, repositories, freezers).
+  Framed Blocks' chests do not work with it, even when listed; the reason is not known. Lootr's chests are left out on purpose.
+
+## Panes
+- `NexusScreen.open` holds the open panes, `land()` the ones to start with (`landingPanels`, default the character), `columns()` how many fit (`panelsAtOnce`).
+- The page starts at `mainX` and the buttons at `railX`; both move with the number of panes, so never use fixed numbers for them.
+
+## What enchantments and effects do
+- `client/Descriptions.java` adds the text below the line while Shift is held. Mods that bring their own (`.desc` or `.description`) are used as they are; the rest is in
+  Nexus's language file. After adding mods, `run.py NAME terminals --part modded --all` lists what is still missing. Write `%%` for a percent sign there.

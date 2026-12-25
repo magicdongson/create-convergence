@@ -71,6 +71,7 @@ public final class NexusClient {
             }
         }));
         NeoForge.EVENT_BUS.register(NexusClient.class);
+        NeoForge.EVENT_BUS.register(Descriptions.class);
         dev.convergence.nexus.client.tools.ToolHud.init();
     }
 
@@ -123,11 +124,14 @@ public final class NexusClient {
     public static void openStorageScreen(int menuId) {
         Minecraft mc = Minecraft.getInstance();
         if (held == null || mc.player == null) return;
-        PacketDistributor.sendToServer(new Net.Data(menuId, "store_original", dev.convergence.nexus.NexusMenu.G_STORE, new net.minecraft.nbt.CompoundTag()));
+        boolean terminal = dev.convergence.nexus.compat.TerminalCompat.takes(held.getMenu());
+        PacketDistributor.sendToServer(new Net.Data(menuId, terminal ? "terminal_original" : "store_original",
+                terminal ? dev.convergence.nexus.NexusMenu.G_TERMINAL : dev.convergence.nexus.NexusMenu.G_STORE, new net.minecraft.nbt.CompoundTag()));
         mc.player.containerMenu = held.getMenu();
         showHeld(held.getMenu().containerId);
     }
 
+    private static final boolean SORTED = ModList.get().isLoaded("sorted");
     private static int recorded;
 
     /** Sorted's item search learns from the chest's own menu what is in it, so that menu gets what is shown here. */
@@ -183,12 +187,15 @@ public final class NexusClient {
             return;
         }
         boolean storage = e.getNewScreen() instanceof AbstractContainerScreen<?> c && !wantHeld && dev.convergence.nexus.module.StorageModule.takes(c.getMenu());
-        if (e.getNewScreen() instanceof AbstractContainerScreen<?> s && (storage || !wantHeld && dev.convergence.nexus.module.MountModule.takes(s.getMenu()))) {
-            if (!storage && wantMount > 0) { wantMount = 0; return; }
+        boolean terminal = e.getNewScreen() instanceof AbstractContainerScreen<?> t && !wantHeld && dev.convergence.nexus.compat.TerminalCompat.takes(t.getMenu());
+        if (e.getNewScreen() instanceof AbstractContainerScreen<?> s && (storage || terminal || !wantHeld && dev.convergence.nexus.module.MountModule.takes(s.getMenu()))) {
+            if (!storage && !terminal && wantMount > 0) { wantMount = 0; return; }
             var con = mc.getConnection();
             if (mc.player == null || mc.player.isSpectator() || s.getMenu() != mc.player.containerMenu || con == null || !con.hasChannel(Net.Mount.TYPE)
-                    || !dev.convergence.nexus.ServerConfig.moduleOn(storage ? "storage" : "mounts") || !ClientConfig.get(storage ? ClientConfig.STORAGE : ClientConfig.MOUNTS)) return;
+                    || !dev.convergence.nexus.ServerConfig.moduleOn(terminal ? "terminal" : storage ? "storage" : "mounts")
+                    || !ClientConfig.get(terminal ? ClientConfig.TERMINALS : storage ? ClientConfig.STORAGE : ClientConfig.MOUNTS)) return;
             held = s;
+            dev.convergence.nexus.compat.TerminalCompat.hold(s.getMenu());
             mc.options.keyUse.setDown(false); // opening a screen does the same; else a held button opens it again and again
             e.setCanceled(true);
             PacketDistributor.sendToServer(new Net.Mount());
@@ -214,6 +221,7 @@ public final class NexusClient {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) { trip = Trip.NONE; return; }
         if (wantMount > 0) wantMount--;
+        if (SORTED) dev.convergence.nexus.compat.SortedCompat.tick();
         while (OPEN.consumeClick()) if (mc.screen == null) open(null);
         while (OVERLAYS.consumeClick()) {
             dev.convergence.nexus.client.tools.ToolHud.toggleAll();
@@ -231,6 +239,7 @@ public final class NexusClient {
                 trip = Trip.NONE;
             } else if (s == null && mc.getOverlay() == null) {
                 trip = Trip.NONE;
+                NexusScreen.keepPanes = true;
                 open(NexusScreen.lastPage); // back to where the player came from, not to the start page
             }
         }
@@ -267,5 +276,6 @@ public final class NexusClient {
         Locks.clientMask = 0;
         trip = Trip.NONE;
         held = null;
+        dev.convergence.nexus.compat.TerminalCompat.hold(null);
     }
 }

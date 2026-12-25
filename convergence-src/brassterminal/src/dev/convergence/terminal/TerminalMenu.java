@@ -27,7 +27,7 @@ import java.util.Optional;
 
 public class TerminalMenu extends AbstractContainerMenu {
     // Layout shared with the screen.
-    public static final int GRID_X = 8, GRID_Y = 20, COLS = 9;
+    public static final int GRID_X = 8, GRID_Y = 34, COLS = 9;
     public final boolean crafting;
     public final int rows, craftY, invLabelY, invY, height;
 
@@ -49,6 +49,36 @@ public class TerminalMenu extends AbstractContainerMenu {
     public List<StorageNetwork.Entry> entries = new ArrayList<>();
     public int revision;
 
+    /** Another mod that shows terminals inside a menu of its own, and keeps inventory slots locked. */
+    public interface Host {
+        /** Server: the terminal menu that lives on behind the player's open menu, or null. */
+        default TerminalMenu shown(ServerPlayer p) { return null; }
+        default boolean locked(Player p, int inventorySlot) { return false; }
+    }
+    public static Host host = new Host() {};
+    /** Client: the terminal that is shown inside another screen, or null. It still gets the network's contents. */
+    public static TerminalMenu shownHere;
+    /** The menu the player really has open while this one lives on behind it. The item on the cursor is there. */
+    public AbstractContainerMenu outer;
+
+    @Override public ItemStack getCarried() { return outer == null ? super.getCarried() : outer.getCarried(); }
+    @Override public void setCarried(ItemStack s) { if (outer == null) super.setCarried(s); else outer.setCarried(s); }
+
+    /** Never moves into or out of a slot the player locked. */
+    private final class InvSlot extends Slot {
+        InvSlot(Inventory inv, int i, int x, int y) { super(inv, i, x, y); }
+        @Override public boolean mayPlace(ItemStack s) { return !host.locked(player, getContainerSlot()); }
+        @Override public boolean mayPickup(Player p) { return !host.locked(player, getContainerSlot()); }
+    }
+
+    /** Client: rows that fit into the window, with room for a search bar and buttons above and below. The server does not care. */
+    private static final class Window {
+        static int rows(int most, int around) {
+            int h = net.minecraft.client.Minecraft.getInstance().getWindow().getGuiScaledHeight();
+            return Math.clamp((h - 52 - around) / 18, 3, most);
+        }
+    }
+
     static TerminalMenu fromNetwork(int id, Inventory inv, RegistryFriendlyByteBuf buf) {
         BlockPos pos = buf.readBlockPos();
         return new TerminalMenu(id, inv, pos, inv.player.level().getBlockEntity(pos) instanceof TerminalBlockEntity t ? t : null, true);
@@ -66,7 +96,7 @@ public class TerminalMenu extends AbstractContainerMenu {
         this.pos = pos;
         this.be = client ? null : be;
         this.crafting = be != null && be.crafting();
-        this.rows = crafting ? 4 : 6;
+        this.rows = client ? Window.rows(9, GRID_Y + (crafting ? 58 : 0) + 4 + 10 + 58 + 24) : 6;
         int gridBottom = GRID_Y + rows * 18;
         this.craftY = gridBottom + 4;
         this.invLabelY = crafting ? craftY + 58 : gridBottom + 4;
@@ -86,8 +116,8 @@ public class TerminalMenu extends AbstractContainerMenu {
         invStart = slots.size();
         for (int r = 0; r < 3; r++)
             for (int c = 0; c < 9; c++)
-                addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, invY + r * 18));
-        for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 8 + c * 18, invY + 58));
+                addSlot(new InvSlot(inv, c + r * 9 + 9, 8 + c * 18, invY + r * 18));
+        for (int c = 0; c < 9; c++) addSlot(new InvSlot(inv, c, 8 + c * 18, invY + 58));
         if (crafting && !client) updateResult();
     }
 
@@ -118,8 +148,95 @@ public class TerminalMenu extends AbstractContainerMenu {
                 lastHash = hash;
                 PacketDistributor.sendToPlayer(sp, new Payloads.Sync(containerId, list));
             }
+            if (!told) { told = true; Payloads.sendContents(sp, net()); }
             forceSync = false;
         }
+    }
+    private boolean told;
+
+    /** Shows the new state at once, in whichever menu the player looks at. */
+    private void moved() {
+        forceSync = true;
+        broadcastChanges();
+        if (outer != null) outer.broadcastChanges();
+    }
+
+    /** Server: a stack that was shift-clicked in the menu around this one. @return what did not fit */
+    public ItemStack put(ItemStack stack) {
+        StorageNetwork n = net();
+        forceSync = true;
+        return n == null ? stack : n.insert(stack);
+    }
+
+    void bulk(int kind, long slots) {
+        StorageNetwork n = net();
+        if (n == null) return;
+        Inventory inv = player.getInventory();
+        switch (kind) {
+            case Payloads.STORE_MATCHING -> n.store(inv, slots, false);
+            case Payloads.STORE_ALL -> n.store(inv, slots, true);
+            case Payloads.RESTOCK -> n.restock(inv);
+            case Payloads.TIDY -> {
+                int c = n.tidy();
+                player.displayClientMessage(net.minecraft.network.chat.Component.translatable(c == 0 ? "brassterminal.tidy.none" : "brassterminal.tidy.done", c), true);
+            }
+            default -> {}
+        }
+        moved();
+    }
+
+    // ---- recipes ----
+
+    /** Server: lays a recipe out in the grid. Again on the same recipe adds one more of each; {@code most}: as many as there are. */
+    void fill(net.minecraft.resources.ResourceLocation id, boolean most) {
+        StorageNetwork n = net();
+        if (!crafting || n == null || !(level instanceof ServerLevel sl)) return;
+        if (!(sl.getServer().getRecipeManager().byKey(id).map(RecipeHolder::value).orElse(null) instanceof CraftingRecipe r)) return;
+        RecipeLayout plan = RecipeLayout.of(r);
+        if (plan == null) return;
+        int times = 1;
+        if (r.matches(craftSlots.asCraftInput(), sl)) {
+            times = 64;
+            for (int i = 0; i < 9; i++) if (!craftSlots.getItem(i).isEmpty()) times = Math.min(times, craftSlots.getItem(i).getCount());
+            times++;
+        }
+        List<StorageNetwork.Entry> have = pool(plan, n, true);
+        if (most) for (times = 64; times > 1 && plan.assign(have, times) == null; ) times--;
+        if (plan.assign(have, times) == null) return;
+        if (!emptyGrid(n)) { moved(); return; }
+        have = pool(plan, n, false);
+        ItemStack[] kind = plan.assign(have, times);
+        if (kind != null) for (int i = 0; i < kind.length; i++) {
+            ItemStack got = n.extract(kind[i], times);
+            for (int s = 0; s < Inventory.INVENTORY_SIZE && got.getCount() < times; s++) {
+                ItemStack in = player.getInventory().getItem(s);
+                if (host.locked(player, s) || !ItemStack.isSameItemSameComponents(in, kind[i])) continue;
+                ItemStack part = player.getInventory().removeItem(s, times - got.getCount());
+                if (got.isEmpty()) got = part; else got.grow(part.getCount());
+            }
+            craftSlots.setItem(plan.cell()[i], got);
+        }
+        moved();
+    }
+
+    /** Everything the grid can be filled from: network first, then the inventory. */
+    private List<StorageNetwork.Entry> pool(RecipeLayout plan, StorageNetwork n, boolean grid) {
+        List<ItemStack> own = new ArrayList<>();
+        for (int s = 0; s < Inventory.INVENTORY_SIZE; s++) if (!host.locked(player, s)) own.add(player.getInventory().getItem(s));
+        if (grid) for (int i = 0; i < 9; i++) own.add(craftSlots.getItem(i));
+        return plan.pool(n.aggregate(), own);
+    }
+
+    /** @return false if something had no room anywhere; it then stays in the grid */
+    private boolean emptyGrid(StorageNetwork n) {
+        boolean all = true;
+        for (int i = 0; i < 9; i++) {
+            ItemStack rest = n.insert(craftSlots.getItem(i));
+            if (!rest.isEmpty()) moveItemStackTo(rest, invStart, invStart + 36, false);
+            craftSlots.setItem(i, rest);
+            all &= rest.isEmpty();
+        }
+        return all;
     }
 
     void handleClick(ItemStack proto, int action) {
@@ -152,7 +269,7 @@ public class TerminalMenu extends AbstractContainerMenu {
             }
             case Payloads.DEPOSIT_ALL -> {
                 Inventory inv = player.getInventory();
-                for (int i = 9; i < 36; i++) inv.setItem(i, n.insert(inv.getItem(i)));
+                for (int i = 9; i < 36; i++) if (!host.locked(player, i)) inv.setItem(i, n.insert(inv.getItem(i)));
             }
             case Payloads.CLEAR_GRID -> {
                 if (!crafting) break;
@@ -164,8 +281,7 @@ public class TerminalMenu extends AbstractContainerMenu {
             }
             default -> {}
         }
-        forceSync = true;
-        broadcastChanges();
+        moved();
     }
 
     /** The grid belongs to the block, so another player can change it while this menu is open. */
@@ -236,7 +352,7 @@ public class TerminalMenu extends AbstractContainerMenu {
     @Override
     public ItemStack quickMoveStack(Player p, int index) {
         Slot slot = slots.get(index);
-        if (!slot.hasItem()) return ItemStack.EMPTY;
+        if (!slot.hasItem() || !slot.mayPickup(p)) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem();
         ItemStack copy = stack.copy();
         if (crafting && index == 0) {
@@ -269,6 +385,7 @@ public class TerminalMenu extends AbstractContainerMenu {
     public void removed(Player p) {
         super.removed(p);
         if (be != null) be.setChanged();
+        if (p instanceof ServerPlayer sp && be != null) Payloads.sendContents(sp, net());
     }
 
     // ------------------------------------------------------------------ client
@@ -279,5 +396,20 @@ public class TerminalMenu extends AbstractContainerMenu {
 
     public void sendClick(ItemStack proto, int action) {
         PacketDistributor.sendToServer(new Payloads.Click(containerId, proto, action));
+    }
+
+    public Player player() { return player; }
+    /** What lies in the crafting grid. */
+    public List<ItemStack> gridItems() { return crafting ? craftSlots.getItems() : List.of(); }
+    /** Slots before the player's own: the result and the grid. */
+    public int gridEnd() { return invStart; }
+
+    public void sendBulk(int kind, long slots) { if (serverIsNew()) PacketDistributor.sendToServer(new Payloads.Bulk(containerId, kind, slots)); }
+    public void sendFill(net.minecraft.resources.ResourceLocation recipe, boolean most) { if (serverIsNew()) PacketDistributor.sendToServer(new Payloads.Fill(containerId, recipe, most)); }
+
+    /** Client: the server's copy of this mod knows the newer requests. */
+    public static boolean serverIsNew() {
+        var con = net.minecraft.client.Minecraft.getInstance().getConnection();
+        return con != null && con.hasChannel(Payloads.Bulk.TYPE);
     }
 }

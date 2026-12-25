@@ -33,10 +33,10 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * The Nexus screen: tabs along the top, the chosen page above the inventory, and a pane on the left that shows the
- * character, the search, the crafting grid or the accessories. It decides where every slot of the menu is drawn.
+ * character, the search, the crafting grid or the accessories. Up to three panes stand side by side. It decides where every slot of the menu is drawn.
  */
 public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
-    private static final int LEFT_W = 102, MAIN_X = 108, MAIN_W = 176, RAIL_X = 288, RAIL = 22, WIDTH = RAIL_X + RAIL, PAD = 7, BODY = 23, TAB = 20, GAP = 14;
+    private static final int LEFT_W = 102, PANE_W = LEFT_W + 6, MAIN_W = 176, RAIL = 22, PAD = 7, BODY = 23, TAB = 20, GAP = 14;
     private static final int HIDDEN = -10000;
     /** The crafting grid inside the left pane. */
     static final int GRID_X = 7, GRID_Y = 8;
@@ -47,20 +47,41 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     static String lastPage = "equipment";
     /** Page the next opening was asked for, or null for the start page of the settings. */
     static String ask;
-    private static Pane pane = Pane.MODEL;
+    /** The panes as they were left, for "last" and for coming back from another screen. */
+    private static List<Pane> lastPanes = List.of(Pane.MODEL);
+    /** Set when the next opening is a return from another screen: it goes on with the same panes. */
+    static boolean keepPanes;
     private static String query = "";
 
     private final List<Page> pages = new ArrayList<>();
     private Page page;
     private EditBox search;
-    private int rows, head, pageH, invY, hotY, tabScroll, paneScroll, builtRevision = -1, age;
+    private int rows, head, pageH, invY, hotY, tabScroll, searchScroll, wornScroll, builtRevision = -1, age;
+    /** The panes the player opened, and those of them that are shown now: some need a certain page, or more room. */
+    private final List<Pane> open = new ArrayList<>();
+    private List<Pane> shown = List.of(Pane.MODEL);
+    /** Where the page and the buttons right of it start, and how wide it all is. */
+    private int mainX = PANE_W, railX = PANE_W + MAIN_W + 4, wide = railX + RAIL;
     private boolean swallowRelease;
     private List<ItemStack> found = List.of();
     private final PackUi.Pane packPane;
     private final RecipeBook book;
-    private EditBox bookSearch;
+    private EditBox bookSearch, terminalSearch;
 
-    public NexusScreen(NexusMenu menu, Inventory inv, Component title) { super(menu, inv, title); packPane = PackUi.pane(menu); book = new RecipeBook(menu); }
+    public NexusScreen(NexusMenu menu, Inventory inv, Component title) { super(menu, inv, title); packPane = PackUi.pane(menu); book = new RecipeBook(menu); land(); }
+
+    /** The panes to open with. */
+    private void land() {
+        List<? extends String> want = ClientConfig.get(ClientConfig.LANDING);
+        if (keepPanes || want.contains("last")) open.addAll(lastPanes);
+        else for (String w : want) for (Pane p : Pane.values()) if (p != Pane.BACKPACK && iconOf(p).equals(w) && !open.contains(p)) open.add(p);
+        keepPanes = false;
+        if (open.isEmpty()) open.add(Pane.MODEL);
+        if (menu.group(NexusMenu.G_TERMINAL_CRAFT) != null && !open.contains(Pane.CRAFT)) { // its grid is what it was opened for
+            if (open.size() < 2) open.clear();
+            open.add(0, Pane.CRAFT);
+        }
+    }
 
     // ---- layout ----
 
@@ -109,25 +130,64 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
             head = SlotPages.Store.HEAD;
             rows = Math.max(rows, Math.min(6, SlotPages.Store.rows(menu)));
         }
+        if (menu.group(NexusMenu.G_TERMINAL) != null) { // as many rows as the window has room for
+            head = dev.convergence.nexus.client.page.TerminalPage.HEAD;
+            rows = Math.max(rows, 8);
+        }
         while (rows > 3 && height(rows) + head > height - 2) rows--;
         pageH = rows * 18 + head + 2 * PAD;
         invY = BODY + pageH + GAP;
         hotY = invY + 54 + 2 * PAD + 2;
-        imageWidth = WIDTH;
         imageHeight = hotY + 18 + 2 * PAD;
         super.init();
-        leftPos = Math.clamp((width - WIDTH) / 2 + ClientConfig.get(ClientConfig.OFFSET_X), 0, Math.max(0, width - WIDTH));
         topPos = Math.clamp((height - imageHeight) / 2 + ClientConfig.get(ClientConfig.OFFSET_Y), 0, Math.max(0, height - imageHeight));
         search = new EditBox(font, leftPos + 8, topPos + BODY + 8, LEFT_W - 16, 14, Component.translatable("nexus.search"));
         search.setMaxLength(80);
         search.setHint(Component.translatable("nexus.search").withStyle(ChatFormatting.DARK_GRAY));
         search.setValue(query);
-        search.setResponder(q -> { query = q; paneScroll = 0; findItems(); });
+        search.setResponder(q -> { query = q; searchScroll = 0; findItems(); });
         addRenderableWidget(search);
         bookSearch = addRenderableWidget(book.init(leftPos, topPos + BODY, LEFT_W, paneH()));
+        terminalSearch = null;
+        if (menu.group(NexusMenu.G_TERMINAL) != null) {
+            terminalSearch = new EditBox(font, 0, 0, 100, 16, Component.translatable("nexus.search"));
+            terminalSearch.setMaxLength(256);
+            terminalSearch.setHint(Component.translatable("nexus.search").withStyle(ChatFormatting.DARK_GRAY));
+            terminalSearch.setValue(dev.convergence.nexus.client.page.TerminalPage.query());
+            terminalSearch.setResponder(dev.convergence.nexus.client.page.TerminalPage::query);
+            addRenderableWidget(terminalSearch);
+        }
+        columns();
         rebuildPages();
-        setPane(pane);
+        if (shown.contains(Pane.SEARCH)) findItems();
     }
+
+    private List<EditBox> boxes() { return terminalSearch == null ? List.of(search, bookSearch) : List.of(search, bookSearch, terminalSearch); }
+
+    /** Works out which panes are shown and where everything starts. The window stays centered, so a pane more or less moves all of it. */
+    private void columns() {
+        List<Pane> can = panes(), l = new ArrayList<>();
+        int fit = Math.clamp((width - MAIN_W - 4 - RAIL) / PANE_W, 1, ClientConfig.get(ClientConfig.PANES));
+        for (Pane p : open) if (can.contains(p) && l.size() < fit) l.add(p);
+        if (l.isEmpty()) l.add(Pane.MODEL);
+        if (shown.contains(Pane.BACKPACK) && !l.contains(Pane.BACKPACK) && packPane != null) packPane.commit();
+        shown = l;
+        if (menu.group(NexusMenu.G_TERMINAL_CRAFT) == null) lastPanes = List.copyOf(l);
+        mainX = l.size() * PANE_W;
+        railX = mainX + MAIN_W + 4;
+        wide = imageWidth = railX + RAIL;
+        leftPos = Math.clamp((width - wide) / 2 + ClientConfig.get(ClientConfig.OFFSET_X), 0, Math.max(0, width - wide));
+        search.setX(paneX(Pane.SEARCH) + 8);
+        search.visible = l.contains(Pane.SEARCH);
+        book.move(paneX(Pane.CRAFT));
+        bookSearch.visible = l.contains(Pane.CRAFT);
+        if (!bookSearch.visible) book.hidden();
+        for (EditBox b : boxes()) if (!b.visible && b.isFocused()) { b.setFocused(false); setFocused(null); }
+    }
+
+    private boolean shows(Pane p) { return shown.contains(p); }
+    /** Left edge of a pane on the screen. */
+    private int paneX(Pane p) { return leftPos + Math.max(0, shown.indexOf(p)) * PANE_W; }
 
     private static int height(int rows) { return BODY + rows * 18 + 2 * PAD + GAP + 54 + 2 * PAD + 2 + 18 + 2 * PAD; }
 
@@ -173,7 +233,8 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         if (pages.isEmpty()) pages.add(new SlotPages.Equipment());
         SlotPages.Mount mount = menu.group(NexusMenu.G_MOUNT) == null ? null : new SlotPages.Mount(menu);
         SlotPages.Store store = menu.group(NexusMenu.G_STORE) == null ? null : new SlotPages.Store(menu);
-        Page opened = store != null ? store : mount;
+        Page terminal = menu.group(NexusMenu.G_TERMINAL) == null || !dev.convergence.nexus.compat.TerminalCompat.ON ? null : new dev.convergence.nexus.client.page.TerminalPage();
+        Page opened = terminal != null ? terminal : store != null ? store : mount;
         if (opened != null) pages.add(0, opened);
         boolean first = builtRevision < 0;
         if (first) {
@@ -190,7 +251,11 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     }
 
     /** The page of an animal or a storage that was opened in the world. */
-    private static boolean ofOpened(Page p) { return p instanceof SlotPages.Mount || p instanceof SlotPages.Store; }
+    private static boolean ofOpened(Page p) { return p instanceof SlotPages.Mount || p instanceof SlotPages.Store || terminal(p) != null; }
+    /** The page as a terminal's, or null. The class is not touched without the terminal mod. */
+    private static dev.convergence.nexus.client.page.TerminalPage terminal(Page p) {
+        return dev.convergence.nexus.compat.TerminalCompat.ON && p instanceof dev.convergence.nexus.client.page.TerminalPage t ? t : null;
+    }
 
     /** Sorted's buttons work on these pages as on a chest. */
     private static boolean holds(Page p) { return p instanceof SlotPages.Pack || p instanceof SlotPages.Store; }
@@ -200,28 +265,34 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     private void select(Page p) {
         page = p;
         if (!ofOpened(p)) lastPage = p.id; // next time the inventory opens where it was
-        if (pane == Pane.BACKPACK && !(p instanceof SlotPages.Pack)) { packPane.commit(); pane = Pane.MODEL; }
-        page.bounds(leftPos + MAIN_X + PAD, topPos + BODY + PAD, 162, pageH - 2 * PAD);
+        columns();
+        page.bounds(leftPos + mainX + PAD, topPos + BODY + PAD, 162, pageH - 2 * PAD);
         int i = pages.indexOf(p), fit = tabsThatFit();
         tabScroll = Math.clamp(tabScroll, Math.max(0, i - fit + 1), Math.max(0, Math.min(i, pages.size() - fit)));
+        if (terminalSearch != null) {
+            var t = terminal(p);
+            terminalSearch.visible = t != null;
+            if (t == null) terminalSearch.setFocused(false);
+            else { terminalSearch.setPosition(t.left(), t.top()); terminalSearch.setWidth(t.searchWidth()); }
+        }
         sendView();
         placeAll();
     }
 
     private void sendView() {
-        String v = page.view().isEmpty() && pane == Pane.CRAFT ? NexusMenu.G_CRAFT : page.view();
+        String v = page.view();
         menu.setView(v);
         act("view", v, 0);
     }
 
     private void placeAll() {
         for (int i = 0; i < menu.slots.size(); i++) pos(i, HIDDEN, HIDDEN);
-        int x = leftPos + MAIN_X + PAD;
+        int x = leftPos + mainX + PAD;
         for (int i = 0; i < 27; i++) pos(NexusMenu.MAIN + i, x + i % 9 * 18, topPos + invY + PAD + i / 9 * 18);
         for (int i = 0; i < 9; i++) pos(NexusMenu.HOTBAR + i, x + i * 18, topPos + hotY + PAD);
-        if (ServerConfig.on(ServerConfig.TRASH)) pos(NexusMenu.TRASH, leftPos + RAIL_X + 2, topPos + hotY + PAD);
-        int px = leftPos, py = topPos + BODY;
-        switch (pane) {
+        if (ServerConfig.on(ServerConfig.TRASH)) pos(NexusMenu.TRASH, leftPos + railX + 2, topPos + hotY + PAD);
+        int py = topPos + BODY;
+        for (Pane pane : shown) { int px = paneX(pane); switch (pane) {
             case MODEL -> {
                 for (int i = 0; i < 4; i++) pos(NexusMenu.ARMOR + i, px + 6, py + 8 + i * 18);
                 pos(NexusMenu.OFFHAND, px + 6, py + 8 + 4 * 18 + 4);
@@ -229,6 +300,12 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
                 if (c != null) for (int i = 0; i < c.size(); i++) pos(c.start() + i, px + LEFT_W - 24, py + 8 + i * 18);
             }
             case CRAFT -> {
+                NexusMenu.Group c = menu.group(NexusMenu.G_TERMINAL_CRAFT);
+                if (c != null) {
+                    for (int i = 0; i < 9; i++) pos(c.start() + 1 + i, px + GRID_X + i % 3 * 18, py + GRID_Y + i / 3 * 18);
+                    pos(c.start(), px + 76, py + GRID_Y + 6);
+                    break;
+                }
                 for (int i = 0; i < 9; i++) if (menu.craftCellOpen(i) || menu.slots.get(NexusMenu.CRAFT + i).hasItem())
                     pos(NexusMenu.CRAFT + i, px + GRID_X + i % 3 * 18, py + GRID_Y + i / 3 * 18);
                 pos(NexusMenu.RESULT, px + 76, py + GRID_Y + 6);
@@ -236,36 +313,40 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
                 if (t != null && t.size() > 0) pos(t.start(), px + 76, py + GRID_Y + 36);
             }
             case ACCESSORIES -> {
-                grid(NexusMenu.G_CURIOS, 5, px + 6, py + 8 - paneScroll, py + 8, py + paneH() - 6);
-                grid(NexusMenu.G_TOOLS, 5, px + 6, py + 12 - paneScroll + (size(NexusMenu.G_CURIOS) + 4) / 5 * 18, py + 8, py + paneH() - 6);
+                grid(NexusMenu.G_CURIOS, 5, px + 6, py + 8 - wornScroll, py + 8, py + paneH() - 6);
+                grid(NexusMenu.G_TOOLS, 5, px + 6, py + 12 - wornScroll + (size(NexusMenu.G_CURIOS) + 4) / 5 * 18, py + 8, py + paneH() - 6);
             }
             case BACKPACK -> { if (page instanceof SlotPages.Pack p) packPane.place(p.index, px, py, LEFT_W, paneH()); }
             case SEARCH -> {}
-        }
+        } }
         page.place(this); // last: a page that shows the same slots wins
     }
 
     private int paneH() { return invY + 54 + 2 * PAD - BODY; }
 
-    private void setPane(Pane p) {
-        if (p == Pane.ACCESSORIES && (size(NexusMenu.G_CURIOS) + size(NexusMenu.G_TOOLS) == 0 || !ClientConfig.get(ClientConfig.ACCESSORIES_PANE))) p = Pane.MODEL;
-        if (p == Pane.BACKPACK && (packPane == null || !(page instanceof SlotPages.Pack))) p = Pane.MODEL;
-        if (pane == Pane.BACKPACK && p != pane && packPane != null) packPane.commit();
-        pane = p;
-        paneScroll = 0;
-        search.visible = p == Pane.SEARCH;
-        bookSearch.visible = p == Pane.CRAFT;
-        if (p != Pane.CRAFT) book.hidden();
+    /** A pane's button. {@code beside}: opens or closes it next to the others instead of switching to it. */
+    private void press(Pane p, boolean beside) {
+        boolean was = shows(p);
+        if (!beside) { open.clear(); open.add(p); }
+        else if (was) { if (shown.size() < 2) return; open.remove(p); }
+        else {
+            open.remove(p);
+            open.retainAll(shown);
+            int fit = Math.clamp((width - MAIN_W - 4 - RAIL) / PANE_W, 1, ClientConfig.get(ClientConfig.PANES));
+            while (open.size() >= fit) open.remove(open.size() - 1);
+            open.add(p);
+        }
+        for (EditBox b : boxes()) b.setFocused(false);
         setFocused(null);
-        search.setFocused(false);
-        bookSearch.setFocused(false);
-        if (p == Pane.SEARCH) {
+        relayout();
+        if (p == Pane.SEARCH && shows(p) && !was) {
             if (ClientConfig.get(ClientConfig.SEARCH_FOCUS)) { setFocused(search); search.setFocused(true); }
             findItems();
         }
-        sendView();
-        placeAll();
     }
+
+    /** After the panes or the page changed: everything goes to its new place. */
+    private void relayout() { select(page); }
 
     /** Opens the page that shows this slot. */
     private void reveal(int slot) {
@@ -274,7 +355,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         String id = switch (g.id()) {
             case NexusMenu.G_CURIOS, NexusMenu.G_CURIOS_COSMETIC, NexusMenu.G_TOOLS -> "accessories";
             case NexusMenu.G_BOOKS -> "books";
-            case NexusMenu.G_TABLE -> { setPane(Pane.CRAFT); yield ""; }
+            case NexusMenu.G_TABLE -> { if (!shows(Pane.CRAFT)) press(Pane.CRAFT, false); yield ""; }
             case NexusMenu.G_ARMOR, NexusMenu.G_OFFHAND, NexusMenu.G_COSMETIC, NexusMenu.G_PACK_EQUIP -> "equipment";
             default -> g.id();
         };
@@ -291,11 +372,13 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         age++;
         if (menu.incomplete && age % 10 == 0) menu.retryLayout();
         if (menu.revision != builtRevision) rebuildPages();
-        else if (pane == Pane.CRAFT && age % 5 == 0) placeAll(); // the grid grows when a crafting table is picked up
-        if (pane == Pane.CRAFT) book.tick();
+        else if (shows(Pane.CRAFT) && age % 5 == 0) placeAll(); // the grid grows when a crafting table is picked up
+        if (shows(Pane.CRAFT)) book.tick();
+        if (terminalSearch != null && !terminalSearch.getValue().equals(dev.convergence.nexus.client.page.TerminalPage.query())) // typed in EMI's own box
+            terminalSearch.setValue(dev.convergence.nexus.client.page.TerminalPage.query());
         page.tick(this);
         if (age % 10 == 0) NexusClient.record(menu);
-        if (age % 10 == 0 && (pane == Pane.SEARCH || !query.isEmpty())) findItems();
+        if (age % 10 == 0 && (shows(Pane.SEARCH) || !query.isEmpty())) findItems();
     }
 
     // ---- search ----
@@ -326,7 +409,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         return true;
     }
 
-    private static boolean carried(NexusMenu.Group g) { return !g.id().equals(NexusMenu.G_CRAFT) && !g.id().equals(NexusMenu.G_MOUNT) && !g.id().equals(NexusMenu.G_STORE); }
+    private static boolean carried(NexusMenu.Group g) { return !g.id().equals(NexusMenu.G_CRAFT) && !g.id().equals(NexusMenu.G_MOUNT) && !g.id().equals(NexusMenu.G_STORE) && !g.id().equals(NexusMenu.G_TERMINAL_CRAFT); }
 
     /** Everything the player carries, equal items added together. */
     public List<ItemStack> allItems(boolean onlyMatches) {
@@ -376,7 +459,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
 
     private void drawGuests(GuiGraphics g, int mx, int my, float partial) {
         if (guests.isEmpty()) return;
-        dev.convergence.nexus.compat.SortedCompat.arrange(guests, holds(page), leftPos + MAIN_X, topPos + BODY + pageH - 1);
+        dev.convergence.nexus.compat.SortedCompat.arrange(guests, holds(page), leftPos + mainX, topPos + BODY + pageH - 1);
         for (var w : guests) {
             if (!w.visible) continue;
             // its own drawing also updates hover and tooltip, so it runs, but far outside the window
@@ -449,13 +532,13 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     protected void renderBg(GuiGraphics g, float partial, int mx, int my) {
         tip = new PageBuilder.Tip();
         drawTabs(g, mx, my);
-        int x = leftPos + MAIN_X;
+        int x = leftPos + mainX;
         Ui.sprite(g, "panel", x, topPos + BODY, MAIN_W, pageH);
         Ui.sprite(g, "panel", x, topPos + invY, MAIN_W, 54 + 2 * PAD);
         Ui.sprite(g, "panel", x, topPos + hotY, MAIN_W, 18 + 2 * PAD);
         drawMiddle(g, mx, my);
         drawRail(g, mx, my);
-        drawPane(g, mx, my);
+        for (Pane p : shown) drawPane(p, g, mx, my);
         for (Slot s : menu.slots) {
             if (s.x < -1000) continue;
             boolean closed = !s.isActive() || s.index >= NexusMenu.CRAFT && s.index < NexusMenu.ARMOR && !menu.craftCellOpen(s.index - NexusMenu.CRAFT);
@@ -467,7 +550,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
 
     @Override protected void renderLabels(GuiGraphics g, int mx, int my) {}
 
-    private int tabsThatFit() { return (WIDTH - RAIL - 4) / TAB; }
+    private int tabsThatFit() { return (wide - RAIL - 4) / TAB; }
 
     private void drawTabs(GuiGraphics g, int mx, int my) {
         int fit = tabsThatFit();
@@ -483,7 +566,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         }
         if (tabScroll > 0) g.drawString(font, "<", leftPos - 7, topPos + 6, Ui.dim(), Ui.glass());
         if (tabScroll + fit < pages.size()) g.drawString(font, ">", leftPos + fit * TAB + 1, topPos + 6, Ui.dim(), Ui.glass());
-        iconButton(g, "settings", leftPos + RAIL_X, topPos - 1, false, mx, my, "nexus.settings");
+        iconButton(g, "settings", leftPos + railX, topPos - 1, false, mx, my, "nexus.settings");
     }
 
     private void iconButton(GuiGraphics g, String icon, int x, int y, boolean on, int mx, int my, String... keys) {
@@ -503,20 +586,25 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         List<Small> l = new ArrayList<>();
         // with a backpack open Sorted's own button fills the backpack, so the chests around get a button too
         if (holds(page) && !guests.isEmpty())
-            l.add(new Small("storage", leftPos + MAIN_X + 80, "nexus.store.nearby", Component.translatable("nexus.store.nearby.hint"), () -> dev.convergence.nexus.compat.SortedCompat.nearby(this, false, hasControlDown() ? 2 : hasShiftDown() ? 1 : 0)));
+            l.add(new Small("storage", leftPos + mainX + 80, "nexus.store.nearby", Component.translatable("nexus.store.nearby.hint"), () -> dev.convergence.nexus.compat.SortedCompat.nearby(this, false, hasControlDown() ? 2 : hasShiftDown() ? 1 : 0)));
         if (page instanceof SlotPages.Pack p)
-            l.add(new Small("settings", leftPos + MAIN_X + (guests.isEmpty() ? 71 : 62), "nexus.pack.open", Component.translatable("nexus.pack.open.hint"), () -> setPane(pane == Pane.BACKPACK ? Pane.MODEL : Pane.BACKPACK)));
+            l.add(new Small("settings", leftPos + mainX + (guests.isEmpty() ? 71 : 62), "nexus.pack.open", Component.translatable("nexus.pack.open.hint"), () -> press(shows(Pane.BACKPACK) && shown.size() == 1 ? Pane.MODEL : Pane.BACKPACK, shows(Pane.BACKPACK) && shown.size() > 1)));
+        var t = terminal(page);
+        if (t != null) for (int i = 0; i < dev.convergence.nexus.client.page.TerminalPage.BULK.size(); i++) {
+            String b = dev.convergence.nexus.client.page.TerminalPage.BULK.get(i);
+            l.add(new Small(dev.convergence.nexus.client.page.TerminalPage.bulkIcon(b), leftPos + mainX + 6 + i * 18, "brassterminal." + b, Component.translatable("brassterminal." + b + ".hint"), () -> t.bulk(b)));
+        }
         if (page instanceof SlotPages.Mount m && dev.convergence.nexus.compat.HorseCompat.cart(m.animal()))
-            l.add(new Small("storage", leftPos + MAIN_X + (guests.isEmpty() ? 154 : 80), "nexus.mount.cart", Component.translatable("nexus.mount.cart.hint"), () -> dev.convergence.nexus.compat.HorseCompat.openCart(m.animal())));
+            l.add(new Small("storage", leftPos + mainX + (guests.isEmpty() ? 154 : 80), "nexus.mount.cart", Component.translatable("nexus.mount.cart.hint"), () -> dev.convergence.nexus.compat.HorseCompat.openCart(m.animal())));
         return l;
     }
 
     private void drawMiddle(GuiGraphics g, int mx, int my) {
         int y = topPos + BODY + pageH - 1;
         boolean pack = holds(page);
-        if (guests.isEmpty() || !pack) {
+        if (terminal(page) == null && (guests.isEmpty() || !pack)) {
             // the ornament moves aside for Sorted's buttons
-            int w = guests.isEmpty() ? 121 : 88, dx = leftPos + MAIN_X + (guests.isEmpty() ? (MAIN_W - w) / 2 : 6);
+            int w = guests.isEmpty() ? 121 : 88, dx = leftPos + mainX + (guests.isEmpty() ? (MAIN_W - w) / 2 : 6);
             g.enableScissor(dx, y, dx + w, y + 16);
             g.blitSprite(Nexus.rl(Ui.theme().name().toLowerCase(java.util.Locale.ROOT) + "/divider"), dx + (w - 121) / 2, y + 3, 121, 9);
             g.disableScissor();
@@ -534,7 +622,9 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     }
 
     private List<Pane> panes() {
-        List<Pane> l = new ArrayList<>(List.of(Pane.MODEL, Pane.SEARCH, Pane.CRAFT));
+        List<Pane> l = new ArrayList<>(List.of(Pane.MODEL, Pane.SEARCH));
+        // a Storage Terminal does not craft: that is what the Crafting Terminal is for
+        if (terminal(page) == null || menu.group(NexusMenu.G_TERMINAL_CRAFT) != null) l.add(Pane.CRAFT);
         if (size(NexusMenu.G_CURIOS) + size(NexusMenu.G_TOOLS) > 0 && ClientConfig.get(ClientConfig.ACCESSORIES_PANE)) l.add(Pane.ACCESSORIES);
         if (packPane != null && page instanceof SlotPages.Pack) l.add(Pane.BACKPACK);
         return l;
@@ -543,9 +633,10 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     private static String iconOf(Pane p) { return p.name().toLowerCase(java.util.Locale.ROOT); }
 
     private void drawRail(GuiGraphics g, int mx, int my) {
-        int x = leftPos + RAIL_X, y = topPos + BODY;
+        int x = leftPos + railX, y = topPos + BODY;
         for (Pane p : panes()) {
-            iconButton(g, iconOf(p), x, y, p == pane, mx, my, "nexus.pane." + iconOf(p));
+            if (ClientConfig.get(ClientConfig.PANES) < 2) iconButton(g, iconOf(p), x, y, shows(p), mx, my, "nexus.pane." + iconOf(p));
+            else iconButton(g, iconOf(p), x, y, shows(p), mx, my, "nexus.pane." + iconOf(p), ClientConfig.get(ClientConfig.PANE_ADDS) ? "nexus.pane.toggle" : "nexus.pane.beside");
             y += RAIL + 2;
         }
         if (proneFits()) iconButton(g, "prone", x, proneY(), dev.convergence.nexus.Prone.is(menu.player), mx, my, "nexus.prone", "nexus.prone.hint");
@@ -573,14 +664,16 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         if (s.index == NexusMenu.TRASH && trashIcon) Ui.icon(g, "trash", s.x, s.y, Ui.dim());
     }
 
-    private void drawPane(GuiGraphics g, int mx, int my) {
-        int x = leftPos, y = topPos + BODY, h = paneH();
+    private void drawPane(Pane pane, GuiGraphics g, int mx, int my) {
+        int x = paneX(pane), y = topPos + BODY, h = paneH();
         Ui.sprite(g, "pane", x, y, LEFT_W, h);
         switch (pane) {
             case MODEL -> drawModel(g, x, y, h, mx, my);
             case CRAFT -> {
                 g.drawString(font, "\u2192", x + 65, y + GRID_Y + 11, Ui.dim(), Ui.glass());
-                boolean table = ServerConfig.crafting() == ServerConfig.CraftingGrid.NEEDS_CRAFTING_TABLE;
+                NexusMenu.Group terminal = menu.group(NexusMenu.G_TERMINAL_CRAFT);
+                if (terminal != null) iconSmall(g, "deposit", clearX(), clearY(), mx, my, "brassterminal.clear");
+                boolean table = terminal == null && ServerConfig.crafting() == ServerConfig.CraftingGrid.NEEDS_CRAFTING_TABLE;
                 for (int i = 0; i < 9 && table; i++) {
                     if (menu.craftCellOpen(i) || menu.slots.get(NexusMenu.CRAFT + i).hasItem()) continue;
                     int cx = x + GRID_X + i % 3 * 18, cy = y + GRID_Y + i / 3 * 18;
@@ -595,6 +688,20 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
                 if (page instanceof SlotPages.Accessories) g.drawWordWrap(font, Component.translatable("nexus.pane.shown_right"), x + 8, y + 10, LEFT_W - 16, Ui.dim());
             }
         }
+    }
+
+    private int clearX() { return paneX(Pane.CRAFT) + 77; }
+    private int clearY() { return topPos + BODY + GRID_Y + 37; }
+
+    private void iconSmall(GuiGraphics g, String icon, int x, int y, int mx, int my, String key) {
+        boolean hover = Ui.in(mx, my, x, y, 16, 16);
+        Ui.button(g, x, y, 16, 16, false, hover);
+        g.pose().pushPose();
+        g.pose().translate(x + 3, y + 3, 0);
+        g.pose().scale(0.625f, 0.625f, 1f);
+        Ui.icon(g, icon, 0, 0, hover ? Ui.accent() : Ui.icon());
+        g.pose().popPose();
+        if (hover) tip.lines = List.of(Component.translatable(key), Component.translatable(key + ".hint").withStyle(ChatFormatting.GRAY));
     }
 
     private boolean previewing() {
@@ -634,8 +741,8 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
             MobEffectInstance e = fx.get(i);
             g.blit(ex, ey, 0, 18, 18, minecraft.getMobEffectTextures().get(e.getEffect()));
             if (e.getAmplifier() > 0) Ui.corner(g, Integer.toString(e.getAmplifier() + 1), ex + 18, ey + 18, 0xFFFFFFFF);
-            if (Ui.in(mx, my, ex, ey, 18, 18)) tip.lines = List.of(effectName(e),
-                    MobEffectUtil.formatDuration(e, 1f, minecraft.level.tickRateManager().tickrate()).copy().withStyle(ChatFormatting.GRAY));
+            if (Ui.in(mx, my, ex, ey, 18, 18)) tip.lines = Descriptions.with(List.of(effectName(e),
+                    MobEffectUtil.formatDuration(e, 1f, minecraft.level.tickRateManager().tickrate()).copy().withStyle(ChatFormatting.GRAY)));
         }
         if (shown < fx.size()) g.drawString(font, "+" + (fx.size() - shown), x + 6 + shown * 18 + 2, y + h - 20, Ui.dim(), Ui.glass());
     }
@@ -655,8 +762,8 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
             g.drawWordWrap(font, Component.translatable(query.isBlank() ? "nexus.search.help" : "nexus.search.none"), x + 8, y + 30, LEFT_W - 16, Ui.dim());
             return;
         }
-        for (int i = paneScroll * FOUND_COLS; i < Math.min(found.size(), (paneScroll + foundRows()) * FOUND_COLS); i++) {
-            int n = i - paneScroll * FOUND_COLS, sx = x + 10 + n % FOUND_COLS * 21, sy = y + 28 + n / FOUND_COLS * 20;
+        for (int i = searchScroll * FOUND_COLS; i < Math.min(found.size(), (searchScroll + foundRows()) * FOUND_COLS); i++) {
+            int n = i - searchScroll * FOUND_COLS, sx = x + 10 + n % FOUND_COLS * 21, sy = y + 28 + n / FOUND_COLS * 20;
             ItemStack s = found.get(i);
             Ui.slot(g, sx, sy);
             g.renderItem(s, sx + 1, sy + 1);
@@ -721,7 +828,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         if (popup() != null) { popup().mouseClicked(mx, my, button); swallowRelease = popup() == null; return true; }
         if (handleClick(mx, my, button)) { swallowRelease = true; return true; }
         swallowRelease = false;
-        for (EditBox b : List.of(search, bookSearch)) if (b.isFocused() && !b.isMouseOver(mx, my)) { b.setFocused(false); setFocused(null); }
+        for (EditBox b : boxes()) if (b.isFocused() && !b.isMouseOver(mx, my)) { b.setFocused(false); setFocused(null); }
         return super.mouseClicked(mx, my, button);
     }
 
@@ -741,7 +848,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     @Override
     public boolean charTyped(char c, int mods) {
         if (popup() != null) { popup().charTyped(c, mods); return true; }
-        return pane == Pane.BACKPACK && packPane.type(c, mods) || super.charTyped(c, mods);
+        return shows(Pane.BACKPACK) && packPane.type(c, mods) || super.charTyped(c, mods);
     }
 
     private boolean pressed(double mx, double my, int x, int y, int w, int h) {
@@ -751,8 +858,20 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     }
 
     private boolean handleClick(double mx, double my, int button) {
-        if (pane == Pane.BACKPACK && packPane.click(mx, my, button)) return true;
-        if (pane == Pane.CRAFT && book.click(mx, my, button)) return true;
+        if (shows(Pane.BACKPACK) && packPane.click(mx, my, button)) return true;
+        if (shows(Pane.CRAFT) && book.click(mx, my, button)) return true;
+        if (shows(Pane.CRAFT) && menu.group(NexusMenu.G_TERMINAL_CRAFT) != null && button == 0 && pressed(mx, my, clearX(), clearY(), 16, 16)) {
+            dev.convergence.nexus.compat.TerminalCompat.clearGrid(menu);
+            return true;
+        }
+        if (button <= 1) {
+            int y = topPos + BODY;
+            for (Pane p : panes()) {
+                if (pressed(mx, my, leftPos + railX, y, RAIL, RAIL)) { press(p, button == 1 || hasShiftDown() || ClientConfig.get(ClientConfig.PANE_ADDS)); return true; }
+                y += RAIL + 2;
+            }
+        }
+        if (button == 1 && terminalSearch != null && terminalSearch.isMouseOver(mx, my)) { terminalSearch.setValue(""); return true; }
         for (SlotToggles.Toggle t : SlotToggles.of(menu))
             if (button == 0 && pressed(mx, my, leftPos + t.slot().x + 11, topPos + t.slot().y - 2, 7, 7)) { t.click().run(); return true; }
         if (button == 0 && down(NexusClient.LOCK) && slotAt(mx, my) instanceof NexusMenu.InventorySlot s && ServerConfig.on(ServerConfig.LOCKING)) {
@@ -763,23 +882,18 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         if (button == 0) {
             for (int i = tabScroll; i < Math.min(pages.size(), tabScroll + tabsThatFit()); i++)
                 if (pressed(mx, my, leftPos + (i - tabScroll) * TAB, topPos, TAB, TAB)) { select(pages.get(i)); return true; }
-            if (pressed(mx, my, leftPos + RAIL_X, topPos - 1, RAIL, RAIL)) { NexusClient.launch(() -> minecraft.setScreen(new SettingsScreen(null))); return true; }
-            int y = topPos + BODY;
-            for (Pane p : panes()) {
-                if (pressed(mx, my, leftPos + RAIL_X, y, RAIL, RAIL)) { setPane(p); return true; }
-                y += RAIL + 2;
-            }
-            if (proneFits() && pressed(mx, my, leftPos + RAIL_X, proneY(), RAIL, RAIL)) { NexusClient.toggleProne(); return true; }
-            if (pressed(mx, my, leftPos + RAIL_X, topPos + invY + 54 + 2 * PAD - RAIL, RAIL, RAIL)) {
-                if (page instanceof SlotPages.Store) NexusClient.openStorageScreen(menu.containerId);
+            if (pressed(mx, my, leftPos + railX, topPos - 1, RAIL, RAIL)) { NexusClient.launch(() -> minecraft.setScreen(new SettingsScreen(null))); return true; }
+            if (proneFits() && pressed(mx, my, leftPos + railX, proneY(), RAIL, RAIL)) { NexusClient.toggleProne(); return true; }
+            if (pressed(mx, my, leftPos + railX, topPos + invY + 54 + 2 * PAD - RAIL, RAIL, RAIL)) {
+                if (page instanceof SlotPages.Store || terminal(page) != null) NexusClient.openStorageScreen(menu.containerId);
                 else if (page instanceof SlotPages.Mount) NexusClient.openMountScreen(menu.containerId);
                 else NexusClient.openVanilla();
                 return true;
             }
-            if (pane == Pane.SEARCH) {
-                for (int i = paneScroll * FOUND_COLS; i < Math.min(found.size(), (paneScroll + foundRows()) * FOUND_COLS); i++) {
-                    int n = i - paneScroll * FOUND_COLS;
-                    if (pressed(mx, my, leftPos + 10 + n % FOUND_COLS * 21, topPos + BODY + 28 + n / FOUND_COLS * 20, 18, 18)) { revealItem(found.get(i)); return true; }
+            if (shows(Pane.SEARCH)) {
+                for (int i = searchScroll * FOUND_COLS; i < Math.min(found.size(), (searchScroll + foundRows()) * FOUND_COLS); i++) {
+                    int n = i - searchScroll * FOUND_COLS;
+                    if (pressed(mx, my, paneX(Pane.SEARCH) + 10 + n % FOUND_COLS * 21, topPos + BODY + 28 + n / FOUND_COLS * 20, 18, 18)) { revealItem(found.get(i)); return true; }
                 }
             }
         }
@@ -799,22 +913,22 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     @Override
     public boolean mouseScrolled(double mx, double my, double dx, double dy) {
         if (popup() != null) { popup().mouseScrolled(mx, my, dx, dy); return true; }
-        if (pane == Pane.BACKPACK && Ui.in(mx, my, leftPos, topPos + BODY, LEFT_W, paneH())) { packPane.scroll(dy); return true; }
-        if (Ui.in(mx, my, leftPos, topPos, WIDTH - RAIL, TAB)) {
+        if (shows(Pane.BACKPACK) && Ui.in(mx, my, paneX(Pane.BACKPACK), topPos + BODY, LEFT_W, paneH())) { packPane.scroll(dy); return true; }
+        if (Ui.in(mx, my, leftPos, topPos, wide - RAIL, TAB)) {
             int i = Math.clamp(pages.indexOf(page) - (long) Math.signum(dy), 0, pages.size() - 1);
             if (pages.get(i) != page) { select(pages.get(i)); Ui.click(); }
             return true;
         }
-        if (Ui.in(mx, my, leftPos + MAIN_X, topPos + BODY, MAIN_W, pageH) && page.scroll(this, dy)) { placeAll(); return true; }
-        if (Ui.in(mx, my, leftPos, topPos + BODY, LEFT_W, paneH())) {
+        if (Ui.in(mx, my, leftPos + mainX, topPos + BODY, MAIN_W, pageH) && page.scroll(this, dy)) { placeAll(); return true; }
+        for (Pane pane : shown) if (Ui.in(mx, my, paneX(pane), topPos + BODY, LEFT_W, paneH())) {
             if (pane == Pane.SEARCH) {
-                paneScroll = Math.clamp(paneScroll - (long) Math.signum(dy), 0, Math.max(0, (found.size() + FOUND_COLS - 1) / FOUND_COLS - foundRows()));
+                searchScroll = Math.clamp(searchScroll - (long) Math.signum(dy), 0, Math.max(0, (found.size() + FOUND_COLS - 1) / FOUND_COLS - foundRows()));
                 return true;
             }
             if (pane == Pane.CRAFT) { book.scroll(dy); return true; }
             if (pane == Pane.ACCESSORIES) {
                 int over = Math.max(0, ((size(NexusMenu.G_CURIOS) + 4) / 5 + (size(NexusMenu.G_TOOLS) + 4) / 5) * 18 + 4 - (paneH() - 14));
-                paneScroll = Math.clamp(paneScroll - (long) Math.signum(dy) * 18, 0, (over + 17) / 18 * 18);
+                wornScroll = Math.clamp(wornScroll - (long) Math.signum(dy) * 18, 0, (over + 17) / 18 * 18);
                 placeAll();
                 return true;
             }
@@ -825,8 +939,8 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
         if (popup() != null) { popup().keyPressed(key, scan, mods); return true; }
-        if (pane == Pane.BACKPACK && packPane.key(key, scan, mods)) return true;
-        for (EditBox b : List.of(search, bookSearch)) {
+        if (shows(Pane.BACKPACK) && packPane.key(key, scan, mods)) return true;
+        for (EditBox b : boxes()) {
             if (!b.isFocused() || key == InputConstants.KEY_ESCAPE) continue;
             b.keyPressed(key, scan, mods);
             return true; // letters must not close the screen or throw items
@@ -837,6 +951,9 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         }
         return super.keyPressed(key, scan, mods);
     }
+
+    /** The item under the mouse that lies in no slot, as it was drawn last. */
+    public ItemStack itemUnderMouse() { return tip.item; }
 
     /** Used by the settings and by test tools. */
     public Page currentPage() { return page; }

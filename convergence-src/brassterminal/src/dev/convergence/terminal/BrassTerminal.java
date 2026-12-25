@@ -60,6 +60,9 @@ public final class BrassTerminal {
     /** Blocks the terminal never reads or fills (machines, belts...). */
     public static final TagKey<Block> EXCLUDED = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(MODID, "excluded"));
 
+    /** Storage without a screen of its own, which Sorted's nearby buttons and keys reach through this mod. */
+    public static final TagKey<Block> NEARBY = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(MODID, "nearby_storage"));
+
     public BrassTerminal(IEventBus modBus, ModContainer container) {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
@@ -76,6 +79,10 @@ public final class BrassTerminal {
         PayloadRegistrar r = e.registrar("1");
         r.playToClient(Payloads.Sync.TYPE, Payloads.Sync.CODEC, Payloads::handleSync);
         r.playToServer(Payloads.Click.TYPE, Payloads.Click.CODEC, Payloads::handleClick);
+        PayloadRegistrar o = e.registrar("2").optional(); // a client or server with an older build of this mod can still connect
+        o.playToServer(Payloads.Bulk.TYPE, Payloads.Bulk.CODEC, Payloads::handleBulk);
+        o.playToServer(Payloads.Fill.TYPE, Payloads.Fill.CODEC, Payloads::handleFill);
+        o.playToClient(Payloads.Contents.TYPE, Payloads.Contents.CODEC, Payloads::handleContents);
     }
 
     private static void tabs(BuildCreativeModeTabContentsEvent e) {

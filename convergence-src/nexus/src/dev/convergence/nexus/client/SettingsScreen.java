@@ -54,6 +54,25 @@ public final class SettingsScreen extends Screen {
                 d -> ClientConfig.set(v, Math.clamp(ClientConfig.get(v) + (long) d * step * (hasShiftDown() ? 5 : 1), min, max)), t(key + ".tip"), null));
     }
 
+    private static final List<String> PANELS = List.of("model", "search", "craft", "accessories");
+
+    /** One of the panels that are open when the inventory opens. The first one can also be "last"; the others can be empty. */
+    private void landing(List<Line> l, int n) {
+        List<String> now = new ArrayList<>(ClientConfig.get(ClientConfig.LANDING));
+        if (n > 0 && (now.isEmpty() || now.get(0).equals("last") || now.size() < n)) return;
+        List<String> all = new ArrayList<>(PANELS);
+        all.removeAll(now.subList(0, Math.min(n, now.size())));
+        all.add(n == 0 ? "last" : "none");
+        String is = n < now.size() ? now.get(n) : n == 0 ? "model" : "none";
+        l.add(new Line(t("landing." + n), () -> is.equals("last") ? t("start.last") : is.equals("none") ? t("landing.none") : Component.translatable("nexus.pane." + is), d -> {
+            String to = all.get(Math.floorMod(all.indexOf(is) + d, all.size()));
+            now.remove(to); // the same panel cannot be open twice
+            while (now.size() > n) now.remove(now.size() - 1);
+            if (!to.equals("none")) now.add(to);
+            ClientConfig.set(ClientConfig.LANDING, List.copyOf(now));
+        }, t("landing.tip"), null));
+    }
+
     private void build() {
         List<Line> l = new ArrayList<>();
         switch (PARTS[part]) {
@@ -62,12 +81,16 @@ public final class SettingsScreen extends Screen {
                 bool(l, "model", ClientConfig.MODEL);
                 bool(l, "effects", ClientConfig.EFFECTS);
                 choice(l, "preview", ClientConfig.PREVIEW);
+                bool(l, "descriptions", ClientConfig.DESCRIPTIONS);
             }
             case "layout" -> {
                 number(l, "scale", ClientConfig.SCALE, 0, 8, 1, true);
                 number(l, "rows", ClientConfig.ROWS, 4, 9, 1, false);
                 number(l, "offset_x", ClientConfig.OFFSET_X, -400, 400, 4, false);
                 number(l, "offset_y", ClientConfig.OFFSET_Y, -200, 200, 4, false);
+                for (int i = 0; i < 3; i++) landing(l, i);
+                number(l, "panes", ClientConfig.PANES, 1, 3, 1, false);
+                bool(l, "pane_adds", ClientConfig.PANE_ADDS);
                 bool(l, "accessories_pane", ClientConfig.ACCESSORIES_PANE);
                 bool(l, "pack_tabs", ClientConfig.PACK_TABS);
             }
@@ -98,6 +121,7 @@ public final class SettingsScreen extends Screen {
                 if (mods.isLoaded("tyzs_skills") || mods.isLoaded("legendarysurvivaloverhaul")) bool(l, "others_here", ClientConfig.OTHERS);
                 bool(l, "mounts_here", ClientConfig.MOUNTS);
                 bool(l, "storage_here", ClientConfig.STORAGE);
+                if (mods.isLoaded("brassterminal")) bool(l, "terminals_here", ClientConfig.TERMINALS);
                 bool(l, "return", ClientConfig.RETURN);
                 bool(l, "protect", ClientConfig.PROTECT_LOCKED);
                 if (mods.isLoaded("diorama")) bool(l, "tool_lines", ClientConfig.TOOL_LINES);
