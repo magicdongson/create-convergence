@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.convergence.alloygear.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["MechanicalPressMixin"],
+  "injectors": {"defaultRequire": 1}
+}

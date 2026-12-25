@@ -55,7 +55,7 @@ another's niche.
 ## 3. Create: Weaponry casting for every metal tool
 
 Create Weaponry melts ingots in a heated Basin (100 mB per ingot), spouts the fluid into a head pattern (sword 200 mB,
-pickaxe 300, axe 300, shovel 100, hoe 200: the same ingots as crafting) and crafts head + handle into the tool. The pack
+pickaxe 300, axe 300, shovel 100, hoe 200: the same ingots as crafting); an anvil joins head and handle (section 7). The pack
 turns its `enableVanillaRecipeOverwrite` on, so iron/gold/diamond/netherite tools are already cast. This adds the rest.
 
 - **New molten metals** (fluids in this mod, tinted from one greyscale texture): bronze, constantan, silver, electrum,
@@ -66,13 +66,13 @@ turns its `enableVanillaRecipeOverwrite` on, so iron/gold/diamond/netherite tool
   bostrox; **superheated** for wolfram (tungsten's melting point), void metal, black steel, nimbusite, levitite, terminite,
   aeternium and the Advanced Netherite alloys.
 - **Heads:** new head items (`alloygear:<metal>_<tool>_head`) for metals without any; BetterEnd's own head items are
-  cast directly (BetterEnd then assembles them as usual); Create Weaponry's brass and steel heads now also make the
-  Alloy Gear brass tools and the IE steel tools (IE: plus a treated stick, so it does not clash with Alloyed's).
+  cast directly (its Smithing Table recipes still work too); Create Weaponry's brass and steel heads now also make the
+  Alloy Gear brass tools and the IE steel tools (IE: with a treated wood handle, so it does not clash with Alloyed's).
 - **Upgrade gear is upgrade-cast:** electrum (an Oreganized diamond upgrade) spouts 100 mB molten electrum onto a diamond
   head; the Advanced Netherite alloys and nimbusite spout 100 mB onto a netherite head, levitite onto a nimbusite head.
-  Their assembly also takes the smithing template the smithing route needs. So casting never skips a tier or a cost.
-- **Gates kept:** tools whose recipe needs a Precision Mechanism (wolfram, bostrox, black steel, per `80_machine_routing`)
-  need it in the assembly too; thaumium and void tools are assembled in the Arcane Workbench with the same vis.
+  These heads are pressed in a Basin together with the smithing template the smithing route needs. So casting never skips a
+  tier or a cost.
+- **Gates kept:** wolfram heads take a Precision Mechanism in the Basin.
 - **Not cast (special methods):** Cataclysm Weaponery ignitium and Legendary Monsters enderitium tools (boss drops),
   the Occultism iesnium/infused pickaxes (rituals), BetterNether ruby tools (gems), Thaumaturge elemental tools (an
   infusion upgrade). Create Weaponry's glaive/hammer/katana/mace stay with its own metals (no new weapon items).
@@ -165,3 +165,11 @@ strength(material) = Σ over worn pieces trimmed with it of `slot weight × tier
 - Advanced Netherite, Oreganized electrum/silver, Thaumaturge void keep their own perks; no duplicate effect is added.
 - Casting adds one route per tool and costs the same ingots as crafting, plus machines; upgrade gear still needs the
   lower head.
+
+## 7. Heads and handles
+
+A tool is its head: wear, enchantments and all other data belong to it, and the handle is one id next to them. The press
+is the only repair, and a worn-out tool leaves a broken head that costs metal before it works again. So a good head is
+worth its enchantments, metal stays in demand, and nothing is repaired for free. Handles give one small bonus each, none
+better than the others. Data in `res/alloygear_modular.json`, server rules in `config/alloygear-server.toml`; the whole
+system is described in `ALLOY_GEAR_HANDOFF.md`.

@@ -27,7 +27,10 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.common.SimpleTier;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -45,7 +48,7 @@ import java.util.function.Supplier;
 
 /**
  * Armor and tools for the pack's alloys (bronze, brass, constantan), read from alloygear_materials.json; alloy set
- * bonuses and tool perks (alloygear_bonuses.json); molten metals and cast heads for Create Weaponry
+ * bonuses and tool perks (alloygear_bonuses.json); tools made of a head and a handle (alloygear_modular.json); molten metals and cast heads for Create Weaponry
  * (alloygear_casting.json); trim material effects scaled by armour tier (alloygear_trims.json). See DESIGN.md.
  */
 @Mod(AlloyGear.MODID)
@@ -72,10 +75,11 @@ public final class AlloyGear {
         }
     }
 
-    public AlloyGear(IEventBus modBus) {
+    public AlloyGear(IEventBus modBus, ModContainer container) {
         JsonObject root = json("alloygear_materials.json");
         for (JsonElement el : root.getAsJsonArray("materials")) material(el.getAsJsonObject());
         Casting.register(modBus, json("alloygear_casting.json"), json("alloygear_fluid_colours.json"));
+        Modular.register(modBus, json("alloygear_modular.json"));
         TrimData.load(json("alloygear_trims.json"));
         AlloyBonuses.load(json("alloygear_bonuses.json"));
         ARMOR.register(modBus);
@@ -87,6 +91,9 @@ public final class AlloyGear {
         }));
         TrimEffects.register();
         AlloyBonuses.register();
+        ModularEvents.register();
+        if (ModList.get().isLoaded("create")) DepotRepair.register();
+        container.registerConfig(ModConfig.Type.SERVER, ModularConfig.SPEC);
         if (FMLEnvironment.dist == Dist.CLIENT) AlloyClient.init(modBus);
         modBus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             String tab = e.getTabKey().location().toString();
@@ -97,6 +104,7 @@ public final class AlloyGear {
                 TOOLS.stream().filter(h -> !h.getId().getPath().endsWith("_sword")).forEach(h -> e.accept(h.get()));
             } else if (tab.equals("minecraft:ingredients")) {
                 Casting.HEADS.forEach(h -> e.accept(h.get()));
+                Modular.HANDLE_ITEMS.forEach(h -> e.accept(h.get()));
             }
         });
     }
