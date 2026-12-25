@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "table": "convergence:chests/legendary_lair",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "legendary_monsters:chests/ancient_stronghold_loot_table"
+    }
+  ]
+}

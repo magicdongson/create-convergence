@@ -20,6 +20,10 @@
     {
       "id": "occultism:afrit_essence",
       "required": false
+    },
+    {
+      "id": "legendary_monsters:lava_eaters_skin",
+      "required": false
     }
   ]
 }

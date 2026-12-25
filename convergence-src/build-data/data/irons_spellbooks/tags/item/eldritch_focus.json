@@ -16,6 +16,10 @@
     {
       "id": "undead_revamp2:huntereye",
       "required": false
+    },
+    {
+      "id": "legendary_monsters:eye_crystal",
+      "required": false
     }
   ]
 }

@@ -1,6 +1,11 @@
 {
   "replace": false,
-  "values": [],
+  "values": [
+    {
+      "id": "legendary_monsters:enderitium_block",
+      "required": false
+    }
+  ],
   "remove": [
     {
       "id": "oreganized:silver_block",

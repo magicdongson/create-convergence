@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "#E#",
+    "EGE",
+    "#E#"
+  ],
+  "key": {
+    "#": {
+      "item": "legendary_monsters:enderitium_ingot"
+    },
+    "E": {
+      "item": "minecraft:end_stone"
+    },
+    "G": {
+      "item": "legendary_monsters:bottle_of_annihilation"
+    }
+  },
+  "result": {
+    "id": "legendary_monsters:annihilator_upgrade_smithing_template",
+    "count": 1
+  },
+  "show_notification": false
+}

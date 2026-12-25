@@ -126,10 +126,15 @@
   "b.crafter"
  ],
  "lm.anchor": [
-  "ie.steel"
+  "ie.steel",
+  "b.crafter"
  ],
  "lm.cannon": [
-  "ia.powder"
+  "ia.powder",
+  "b.crafter"
+ ],
+ "lm.scythe": [
+  "b.crafter"
  ],
  "m.anvil": [
   "b.crafter"

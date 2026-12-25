@@ -1,0 +1,40 @@
+{
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "sourceCost": 2000,
+  "reagent": {
+    "item": "legendary_monsters:enderitium_gem"
+  },
+  "result": {
+    "count": 1,
+    "id": "legendary_monsters:void_gem"
+  },
+  "pedestalItems": [
+    {
+      "item": "cataclysm:void_jaw"
+    },
+    {
+      "item": "cataclysm:void_jaw"
+    },
+    {
+      "item": "ars_nouveau:manipulation_essence"
+    },
+    {
+      "item": "legendary_monsters:infected_chorus_fruit"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "legendary_monsters"
+    }
+  ]
+}
