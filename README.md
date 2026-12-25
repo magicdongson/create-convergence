@@ -12,6 +12,7 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-25**
 
+- Website: the recipes of the modular tools
 - Modular Alloy Gear in the pack: recipes, quests and a test of everything together
 - Tools are a head on a handle: changeable handles, repair in a Mechanical Press, broken heads instead of lost tools
 - Descriptions for every effect, enchantment and infusion, checked against the code; a faster Mana Siphon
@@ -26,7 +27,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - Add Lootr: every player gets their own loot from world chests
 - Fix glowing mobs drawn as a solid colour with a shader pack
 - Website: link the recipe explorer from the main page, refresh its recipes
-- Fix see-through particles, add keybind search, remove The Ravenous
 
 ## What do you want to do?
 
