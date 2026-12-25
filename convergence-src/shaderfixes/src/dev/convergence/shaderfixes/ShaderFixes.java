@@ -1,14 +1,30 @@
 package dev.convergence.shaderfixes;
 
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(value = "shaderfixes", dist = Dist.CLIENT)
 public final class ShaderFixes {
-    public ShaderFixes() {
+    public ShaderFixes(IEventBus bus) {
+        if (ModList.get().isLoaded("create_wizardry")) bus.addListener(EventPriority.HIGHEST, ShaderFixes::wizardryModels);
         NeoForge.EVENT_BUS.addListener(LateSunBeams::onStage);
         if (ModList.get().isLoaded("iris")) NeoForge.EVENT_BUS.addListener(LateDraws::onStage);
+    }
+
+    /** Create: Wizardry names its models in client setup, which runs beside model loading. When loading is first, they stay
+     *  empty and the game crashes on the first Arcane Pipe in view. Named here, before Flywheel (normal priority) lists them. */
+    private static void wizardryModels(ModelEvent.RegisterAdditional event) {
+        for (String name : new String[] {"client.CWPartialModels", "client.pipe.ArcanePartialModels"}) {
+            try {
+                Class.forName("net.ttzplayz.create_wizardry." + name);
+            } catch (ClassNotFoundException | LinkageError e) {
+                System.err.println("[shaderfixes] Create: Wizardry's models could not be loaded early: " + e);
+            }
+        }
     }
 }
