@@ -123,15 +123,17 @@ chapter("legends", "&cLegendary Monsters", LM + "eye_of_moss", "world", "Bosses 
     Q("lm.totem", f"item:{LM}totem_of_moss", None, "Right-click to summon a Mossy Golem that fights beside you and makes young crops grow faster. It can be called again if it dies. "
       "It takes an Earth Essence from Ars Nouveau. The Nature Crystal also makes the Mossy Hammer and the Mossy Chestplate.", "lm.moss", 6, -4, opt=True),
     Q("lm.cloud", f"kill:{LM}cloud_golem", "Cumulonimbus", "The Cloud Golem of the mountain temples. It drops explosive clouds on you; in its second phase it fights with both arms and calls lightning. "
-      "Drops the &fAir Rune&r, also used for the Expulsion Ring. Hovering Hurricanes drop the &fCloud Rod&r.", "lm.eyes", 8, -2, size=1.25, hide=True),
-    Q("lm.boots", f"item:{LM}atmospheric_boots", None, "Air Rune, Cloud Rod and &blevitite&r. The rune also makes the Wand of Clouds and the Axe of Lightning.\n@card:legendary_monsters:atmospheric_boots",
+      "Drops the &fAir Rune&r, also used for the Expulsion Ring, and two or more &fCloud Rods&r. Hovering Hurricanes drop rods too.", "lm.eyes", 8, -2, size=1.25, hide=True),
+    Q("lm.boots", f"item:{LM}atmospheric_boots", None, "Air Rune, Cloud Rod and &blevitite&r in Mechanical Crafters. The golem carries a finished pair now and then. The rune also makes the Wand of Clouds and the Axe of Lightning.\n@card:legendary_monsters:atmospheric_boots",
       "lm.cloud", 8, -4, opt=True),
     Q("lm.guardian", f"kill:{LM}ancient_guardian", "Ancient Guardian", "A one-armed monster in the Ancient Stronghold, found in dark forests and taiga. Its blows slow you, and it hurts you back when you hit it. "
       "Drops the &7Anchor Handle&r. Ambushers and Spiky Worms lurk there too.", "lm.eyes", 10, -2, size=1.25, hide=True),
     Q("lm.anchor", f"item:{LM}monstrous_anchor", None, "Built on the Anchor Handle. The rest is &7steel&r. Smelting a handle gives a Molten Metal Ingot instead: Immersive Engineering puts one in the mace head of its Skyhook.", "lm.guardian", 10, -4, opt=True),
     # Overworld, below
     Q("lm.paladin", f"kill:{LM}posessed_paladin", "Possessed Paladin", "A giant living armor in the Collapsed Kingdom, in plains and forests. It stuns and breaks armor; in its golden second phase it makes you bleed. "
-      "Drops a &dCorrupted Soul&r and its Soul Great Sword; Occultism binds such a soul into its tier 3 Storage Stabilizer. Haunted Knights and Haunted Guards guard the crypts.", "lm.eyes", 4, 2, size=1.25),
+      "Drops a &dCorrupted Soul&r and its Soul Great Sword; Occultism binds such a soul into its tier 3 Storage Stabilizer. Haunted Knights and Haunted Guards guard the crypts.", "lm.key", 4, 2, size=1.25),
+    Q("lm.key", f"item:{LM}somber_key", None, "The Paladin sleeps behind a &8Somber Trapdoor&r in the Collapsed Kingdom. The &eBeheaded Knight&r drops the key's blade and the &eResurrected Knight&r its ring; both walk the rooms around the door. "
+      "Put the parts together and right-click the middle of the door.", "lm.eyes", 2, 2, xp=60),
     Q("lm.knight", f"item:{LM}knight_summoner", "Knights and Guards", "A Haunted Knight drops half a sword blade (Knight's Sword); a Haunted Guard drops half a long stick (Golden Halberd). "
       "Either one with a Corrupted Soul and a Spirit Attuned Gem makes a summoner. Tame the summoned Knight or Guard with iron ingots; right-click to make it stay or follow. "
       "Shift-right-click with a gem or ingot to recolour its armor.", "lm.paladin", 4, 4, xp=80),
@@ -157,12 +159,15 @@ chapter("legends", "&cLegendary Monsters", LM + "eye_of_moss", "world", "Bosses 
     Q("lm.blade", f"item:{LM}chorus_blade", None, "Chorus Crystal and infected fruit. They also make the Chorus Mask, and with a Sand Cannon and Precision Mechanisms the Chorus Cannon. The &dTeleportation Amulet&r needs a crystal too.", "lm.chorusent", 2, 14, opt=True),
     Q("lm.mimic", f"kill:{LM}shulker_mimic", "Shulker Mimic", "A huge shulker in the Shulker Tower. It levitates you, and below half health it adds Gravity Pull. Drops a Large Shulker Shell: "
       "the Shulker Helmet or Shulker Shield, or four Shulker Shells under a Mechanical Saw.", "lm.end", 4, 12, size=1.25, hide=True),
+    Q("lm.crystal", f"item:{LM}eye_crystal", None, "The &5Annihilation Pursuer&r of the Space Station drops it. Put it into the &dTeleport Machine&r there to call the station's master. "
+      "A spare one makes Occultism's Staff of True Sight.", "lm.end", 6, 12, xp=80, hide=True),
     Q("lm.obliterator", f"kill:{LM}the_obliterator", "The Obliterator", "Master of the Space Station. Drops the &dPortal Shard&r, also a trophy for the &5Ender orb&r. Flameborn warriors, Flame Drifters and Annihilation Pursuers there drop Enderitium Gems.",
-      "lm.end", 6, 12, size=1.5, sh="octagon", xp=300, hide=True),
-    Q("lm.enderitium", f"item:{LM}enderitium_ingot", None, "Made from Enderitium Gems. Crushing the ore gives two gems or more. It upgrades diamond tools at a Smithing Table with an Enderitium template, "
-      "and with a Bottle of Annihilation goes into the Atom Splitter, the Tesseract and the Ender Anchor.", "lm.obliterator", 8, 12, xp=100),
+      "lm.crystal", 8, 12, size=1.5, sh="octagon", xp=300, hide=True),
+    Q("lm.enderitium", f"item:{LM}enderitium_ingot", None, "Made from Enderitium Gems. Crushing the ore gives three gems or more, and a Fortune pickaxe helps as well. It upgrades diamond tools at a Smithing Table with an Enderitium template, "
+      "and with a Bottle of Annihilation goes into the Atom Splitter, the Tesseract and the Ender Anchor. A Mirror Gate and a beacon take the ingot too.", "lm.obliterator", 10, 12, xp=100),
     Q("lm.annihilator", f"item:{LM}annihilator_chestplate", "Annihilator Armor", "Netherite armor, a Portal Shard and the Annihilator template at a Smithing Table.\n@card:legendary_monsters:annihilator_chestplate",
-      "lm.obliterator", 6, 14, size=1.25, sh="gear", xp=200),
+      "lm.obliterator", 8, 14, size=1.25, sh="gear", xp=200),
+    Q("lm.voidsword", f"item:{LM}void_sword", None, "Two &5Void Gems&r and a Withered Bone. Ars Nouveau's Enchanting Apparatus makes a gem from an Enderitium Gem, two Void Jaws from Endermaptera, Manipulation Essence and Infected Chorus Fruit.", "lm.enderitium", 10, 14, opt=True),
 ], xp=60, accent=(200, 90, 90), icons=[LM + "eye_of_moss", LM + "shulker_helmet"])
 
 # ================================================================== KALEIDOSCOPE COOKERY
