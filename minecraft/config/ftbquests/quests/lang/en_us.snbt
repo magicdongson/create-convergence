@@ -696,7 +696,7 @@
 	quest.0BED38728BBCF85F.title: "Arcane Pump"
 	quest.0BED38728BBCF85F.quest_desc: ["Put it between two pipes and turn it. The arrow shows where the mana goes.", "", "[\"\",{\"text\":\"Next: \",\"color\":\"gold\"},{\"text\":\"Mana Siphon\",\"color\":\"#9FD8E8\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"3A4DFBE0CEB7D002\"}}]"]
 	quest.3A4DFBE0CEB7D002.title: "Mana Siphon"
-	quest.3A4DFBE0CEB7D002.quest_desc: ["Stand close and it draws mana out of you and into a tank. It pulls from spellcasting mobs too. Mana Crystals grow on it, and they give cheap arcane essence."]
+	quest.3A4DFBE0CEB7D002.quest_desc: ["Stand right next to it and it draws mana out of you and into a tank, from everyone there at once. A wrench widens its reach to 3 blocks, and faster rotation draws faster, up to 160 RPM. If you run dry, it leaves you alone for 15 seconds. It pulls from spellcasting mobs too. Mana Crystals grow on it, and they give cheap arcane essence."]
 	quest.5FEE97A5E55C3D57.title: "Bucket of Mana"
 	quest.5FEE97A5E55C3D57.quest_desc: ["Take it from your siphon's tank. Mana makes runes, staffs and arcane ingots under a Spout.", "", "[\"\",{\"text\":\"Next: \",\"color\":\"gold\"},{\"text\":\"Caster's Scone\",\"color\":\"#9FD8E8\",\"underlined\":true,\"clickEvent\":{\"action\":\"change_page\",\"value\":\"0E70F7A70118F549\"}}]"]
 	quest.57F92CC5E1EDF296.title: "Crushed Raw Mithril"

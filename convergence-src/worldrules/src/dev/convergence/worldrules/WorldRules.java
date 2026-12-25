@@ -45,7 +45,8 @@ public final class WorldRules {
     private static final TagKey<Block> WAYSTONES = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("waystones", "waystones"));
     public static final TagKey<Item> STEEL = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "ingots/steel"));
 
-    public WorldRules(IEventBus modBus) {
+    public WorldRules(IEventBus modBus, net.neoforged.fml.ModContainer container) {
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, Siphon.SPEC);
         NeoForge.EVENT_BUS.register(this);
         modBus.addListener(WorldRules::packs);
     }

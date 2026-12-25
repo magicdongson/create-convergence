@@ -675,6 +675,17 @@ Test: `run.py NAME script --shaders PACK.zip ...`. After changing the pack: `too
 - **Lettuce grows wild:** Farmer's Delight's wild cabbages are back (beaches, plus our own `wild_cabbages_inland` in mild biomes, about 1 patch in 65 chunks) and drop lettuce seeds. New chunks only. Test: `nexustest/run.py NAME wild`.
 - Rebuilding the pack jar on this PC re-renders the quest pictures differently; keep the published ones.
 
+## 2026-12-25: limb healing, descriptions everywhere, Mana Siphon
+- **Healing spells treat injured limbs** (`nexus`: `MagicHeal`, `module/Limbs`, mixins `HealSpellMixin`, `AreaHealMixin`, `GreaterHealMixin`). Half of what a spell really heals
+  (after other mods changed the amount, `LivingHealEvent` at LOWEST) also goes to the limbs, at no extra food: Ars Heal, Iron's Heal and Blessing of Life to the most injured one,
+  Healing Circle and Cloud of Regeneration spread over all injured ones. Greater Heal heals everything, limbs first, so the freed hearts are filled too.
+  Setting: `magicLimbHealingShare` in `nexus-server.toml` (0 = off). Potions, food, bandages and natural healing are unchanged. Test: `run.py NAME heals`.
+- **Descriptions** (`nexus` `Descriptions`): Flavor Buffs writes its lines at LOWEST, after Nexus had looked, so foods had none. Nexus now registers its listener at load complete and is the last one.
+  Texts are read raw, because a single % in a mod's own text shows as "Format error". `nexus.describe.<key>` in Nexus's language file beats a text by another mod: use it to correct one.
+  Infusion reagents are explained as well (`tools/infusions.py` writes the text). Test: `run.py NAME tips --all ...` reads the tooltip of every item (26000) and writes `effects.tsv` and `tips.tsv`.
+- **Mana Siphon** (`worldrules` `Siphon`, `ManaSiphonMixin`): takes 5 mana from every player in range each time it draws and stores 4 mB for each. It draws 2 times a second at 32 RPM and 10 times at 160.
+  Settings in `worldrules-common.toml`. It always drained everyone in range, but the range is 1 block (3 after a wrench click), and whoever hits 0 mana is left alone for 15 s. Test: `run.py NAME siphon`.
+
 ## 2026-12-25: Immersive Engineering's look and role, quiet log, app icon
 - **Look:** `tools/ie_style.py` maps Immersive Engineering's steel, wood, copper and brass to Create's shades. `extend_ashen.py` uses it for the bundle (`--only '^assets/immersiveengineering/'`), and `python tools/ie_style.py` writes eight blocks of our own into `Convergence Fixes`.
   After a change: rebuild the bundle, put the originals into `tools/packs/cache`, run `python tools/make_pack_patch.py "Ashen Bundle"` with `PACK_MODS` and `PRISM_DATA` set (75 s).

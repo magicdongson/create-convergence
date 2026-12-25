@@ -234,6 +234,28 @@ def saturation():
         picture("gui/" + name, img)
 
 
+def about(n, i, how):
+    """All of an infusion in one text, for the tooltip of its reagent."""
+    names = {"flavorbuffs:quick_hands": "Quick Hands", "legendarysurvivaloverhaul:cold_resistance": "Cold Resistance", "legendarysurvivaloverhaul:heat_resistance": "Heat Resistance", "ars_nouveau:mana_regen": "Mana Regeneration",
+             "flavorbuffs:energy_crash": "Energy Crash"}
+    def effect(e):
+        *key, last = e.split(":")
+        level = 0
+        if len(key) > 1 and key[-1].isdigit(): level, last = int(last), key.pop()
+        key = ":".join(key)
+        return names.get(key, key.replace("_", " ").title()) + " " * (level > 0) + ["", "II", "III"][level], int(last)
+    def group(l):
+        by = {}
+        for e in l: name, t = effect(e); by.setdefault(t, []).append(name)
+        return ", ".join(" and ".join(v) + (f" for {t // 60}:{t % 60:02d}") for t, v in by.items())
+    text = []
+    if how: text.append("The food's own effects " + ", ".join(how).replace("lasts", "last").replace("one level", "and are one level") + ".")
+    if i.get("gives"): text.append("Gives " + group(i["gives"]) + ".")
+    if i.get("after"): text.append("Then " + group(i["after"]) + ".")
+    special = {"heart": "Hurts you every 10 seconds.", "teleport": "Then throws you a few blocks away.", "burst": "You burst when it ends."}.get(i.get("special"))
+    if special: text.append(special)
+    return " ".join(text)
+
 def main():
     for d in ("recipe", "advancement", "tags", "damage_type"): shutil.rmtree(os.path.join(RES, "data", "flavorbuffs", d), ignore_errors=True)
     shutil.rmtree(os.path.join(RES, "assets", "flavorbuffs", "textures", "gui"), ignore_errors=True)
@@ -256,6 +278,7 @@ def main():
         if i.get("last", 1) != 1: how.append("lasts %s as long" % ("half" if i["last"] == .5 else f"{i['last']:g}x"))
         if i.get("level"): how.append("one level stronger")
         lang[f"flavorbuffs.infusion.{n}.how"] = ("Own effects: " + ", ".join(how)) if how else ""
+        lang[f"flavorbuffs.infusion.{n}.desc"] = about(n, i, how)
         if n in PRICE:
             lang[f"flavorbuffs.infusion.{n}.price"] = PRICE[n]
             lang["effect.flavorbuffs." + n] = name; lang[f"effect.flavorbuffs.{n}.description"] = FEEL[n]

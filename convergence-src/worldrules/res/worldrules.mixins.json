@@ -2,6 +2,6 @@
   "required": true,
   "package": "dev.convergence.worldrules.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["AlloyedArmorRepairMixin", "AlloyedRepairMixin", "FernBrewingMixin", "WalkerChestMixin", "PackRepositoryMixin"],
+  "mixins": ["AlloyedArmorRepairMixin", "AlloyedRepairMixin", "FernBrewingMixin", "WalkerChestMixin", "PackRepositoryMixin", "ManaSiphonMixin"],
   "injectors": {"defaultRequire": 1}
 }

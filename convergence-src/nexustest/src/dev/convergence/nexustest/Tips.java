@@ -30,16 +30,17 @@ final class Tips {
                 names.put(I18n.get(k), k);
                 var mods = new ArrayList<String>();
                 e.createModifiers(0, (a, m) -> mods.add(a.getRegisteredName() + " " + m.operation().getSerializedName() + " " + m.amount()));
-                effects.add(String.join("\t", "effect", BuiltInRegistries.MOB_EFFECT.getKey(e).toString(), k, I18n.get(k), e.getCategory().name(), e.getClass().getName(), mods.toString(), d == null ? "MISSING" : d, d == null ? "" : I18n.get(d)));
+                effects.add(String.join("\t", "effect", BuiltInRegistries.MOB_EFFECT.getKey(e).toString(), k, I18n.get(k), e.getCategory().name(), e.getClass().getName(), mods.toString(), d == null ? "MISSING" : d, d == null ? "" : Descriptions.text(d).replace("\n", " ")));
             }
             var r = mc.level.registryAccess().registryOrThrow(Registries.ENCHANTMENT);
             for (var h : r) {
                 String k = h.description().getContents() instanceof TranslatableContents t ? t.getKey() : h.description().getString(), d = Descriptions.of(k);
                 names.put(h.description().getString(), k);
-                effects.add(String.join("\t", "enchantment", r.getKey(h).toString(), k, h.description().getString(), "max " + h.getMaxLevel(), "", h.effects().keySet().toString(), d == null ? "MISSING" : d, d == null ? "" : I18n.get(d)));
+                effects.add(String.join("\t", "enchantment", r.getKey(h).toString(), k, h.description().getString(), "max " + h.getMaxLevel(), "", h.effects().keySet().toString(), d == null ? "MISSING" : d, d == null ? "" : Descriptions.text(d).replace("\n", " ")));
             }
         });
         Files.write(Path.of("effects.tsv"), effects);
+        check("none is cut off or broken", effects.stream().noneMatch(x -> x.contains("Format error") || x.contains("...") || x.contains("%%")));
         check("all " + effects.size() + " effects and enchantments have a description", effects.stream().noneMatch(x -> x.contains("MISSING") || x.endsWith("\t")));
 
         List<ItemStack> all = new ArrayList<>();
@@ -67,8 +68,9 @@ final class Tips {
                     if (hint) n[1]++;
                     boolean any = false;
                     for (int i = 1; i < tip.size(); i++) {
-                        String text = tip.get(i).getString().strip(), d = Descriptions.find(tip.get(i));
-                        if (d != null) { any = true; n[2]++; }
+                        String text = tip.get(i).getString().strip();
+                        boolean d = !Descriptions.find(tip.get(i)).isEmpty();
+                        if (d) { any = true; n[2]++; }
                         else if (named.matcher(text).find() && seen.add(text)) { n[3]++; lines.add(id + "\t" + text); }
                     }
                     if (any != hint) bad.put(id, tip.stream().map(Component::getString).toList().toString());
@@ -78,7 +80,7 @@ final class Tips {
         Files.write(Path.of("tips.tsv"), lines);
         log("tooltips " + n[0] + ", with the Shift line " + n[1] + ", explained lines " + n[2] + ", lines that only mention a name " + n[3] + ", tooltips that fail " + broken.size() + " " + broken.entrySet().stream().limit(5).toList());
         check("every tooltip with a named effect offers its description; not: " + bad.entrySet().stream().limit(6).toList() + " " + bad.size(), bad.isEmpty() && n[1] > 0);
-        for (String id : List.of("wildorchard:lemon_slice", "ars_nouveau:bombegranate_pod")) {
+        for (String id : List.of("wildorchard:lemon_slice", "ars_nouveau:bombegranate_pod", "flavorbuffs:washed_redstone", "minecraft:blaze_powder", "betterend:crystalite_helmet")) {
             var it = BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(id));
             if (it == net.minecraft.world.item.Items.AIR) { log("no " + id); continue; }
             var plain = client(() -> Screen.getTooltipFromItem(mc, new ItemStack(it)));
