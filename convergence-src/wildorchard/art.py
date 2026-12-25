@@ -624,8 +624,9 @@ ghh12221122hg..
     return img
 
 
-def item_toast():
-    img = new()
+def item_toast(name):
+    """Toast with one kind of jam: the spread has the colours that the jam has in its jar."""
+    img, jam = new(), FILL[name]
     c = ramp("6d4420 a8733a d19c58 e8bf7e f7dba6")
     dots(img, """
 ...0000..000...
@@ -639,7 +640,7 @@ def item_toast():
 ..03jjjjkjm20..
 ..03kjjjjmm20..
 ..03jjjmmmm20..
-..0322222222 0..""".replace(" ", ""), (0, 1), {"0": c[0], "2": c[2], "3": c[3], "4": c[4], "j": rgb("b32638"), "k": rgb("dc5358"), "l": rgb("f7a8a0"), "m": rgb("7d1526")})
+..0322222222 0..""".replace(" ", ""), (0, 1), {"0": c[0], "2": c[2], "3": c[3], "4": c[4], "j": jam[2], "k": jam[3], "l": jam[4], "m": jam[1]})
     for x in range(2, 13):
         if img.getpixel((x, 12))[3]: img.putpixel((x, 13), c[0])
     return img
@@ -651,7 +652,7 @@ def flat(name): save(f"models/item/{name}.json", {"parent": "minecraft:item/gene
 
 
 def main():
-    lang = {"itemGroup.wildorchard": "Wild Orchard", "item.wildorchard.jam_toast": "Jam Toast"}
+    lang = {"itemGroup.wildorchard": "Wild Orchard"}
     for name, f in FRUIT.items():
         Name, item = name.capitalize(), f["item"]
         store(skin(name, f["skin"]), "block/" + name)
@@ -689,12 +690,15 @@ def main():
             save(f"blockstates/{name}_pie.json", {"variants": v})
         for n, img in things.items(): store(img, "item/" + n); flat(n)
     store(pie_crust(), "block/pie_crust")
-    store(item_toast(), "item/jam_toast"); flat("jam_toast")
     import art_foliage, art_guests, art_variants, art_coffee
     art_foliage.main(lang)
     art_guests.main(lang)
     art_variants.main(lang)
     art_coffee.main(lang)
+    # last, because the guests bring their own colours: one toast for every jam there is
+    for jam in [k for k in lang if k.endswith("_jam")]:
+        toast = jam.split(".")[-1] + "_toast"
+        store(item_toast(toast[:-len("_jam_toast")]), "item/" + toast); flat(toast); lang[jam + "_toast"] = lang[jam] + " Toast"
     save("lang/en_us.json", dict(sorted(lang.items())))
 
 

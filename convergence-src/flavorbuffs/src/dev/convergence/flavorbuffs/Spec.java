@@ -36,9 +36,11 @@ final class Spec {
                     // these keep the effects of the apple itself
                     "wildorchard:golden_apple_slice",
                     "wildorchard:golden_apple_jam",
+                    "wildorchard:golden_apple_jam_toast",
                     "wildorchard:dried_golden_apple",
                     "wildorchard:enchanted_golden_apple_slice",
                     "wildorchard:enchanted_golden_apple_jam",
+                    "wildorchard:enchanted_golden_apple_jam_toast",
                     "wildorchard:enchanted_golden_apple_juice",
                     "wildorchard:dried_enchanted_golden_apple",
                     "wildorchard:golden_fruit_salad",

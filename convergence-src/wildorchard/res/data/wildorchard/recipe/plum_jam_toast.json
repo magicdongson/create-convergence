@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:bread"
+  },
+  {
+   "item": "wildorchard:plum_jam"
+  }
+ ],
+ "result": {
+  "id": "wildorchard:plum_jam_toast",
+  "count": 2
+ }
+}

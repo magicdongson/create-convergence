@@ -1,0 +1,13 @@
+wait 3000
+/flavorbuffs list
+/give @s wildorchard:jam_toast 3
+wait 1000
+/data get entity @s Inventory
+tips fruit wildorchard:pear_jam_toast wildorchard:cherry_jam_toast wildorchard:lemon_jam_toast
+tips special wildorchard:orange_jam_toast wildorchard:golden_apple_jam_toast wildorchard:enchanted_golden_apple_jam_toast
+recipes wildorchard:pear_jam_toast
+shot pear_recipe
+close
+uses wildorchard:plum_jam
+shot plum_uses
+close

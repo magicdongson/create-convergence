@@ -1,0 +1,22 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "upfall"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:bread"
+  },
+  {
+   "item": "wildorchard:gildfruit_jam"
+  }
+ ],
+ "result": {
+  "id": "wildorchard:gildfruit_jam_toast",
+  "count": 2
+ }
+}

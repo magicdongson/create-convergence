@@ -78,6 +78,8 @@ def guests(slices, jams, juices, dried, compost):
     def cook(mod, name, station, parts, out, n=1, carrier=None):
         when(mod, f"{station}/{name}", {"type": "kaleidoscope_cookery:" + station, "ingredients": [item(p) for p in parts], "result": stack(out, n), **({"carrier": item(carrier)} if carrier else {})})
 
+    def toast(mod, name): when(mod, name + "_jam_toast", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [item("minecraft:bread"), item(f"{W}{name}_jam")], "result": stack(f"{W}{name}_jam_toast", 2)})
+
     olive, coconut, glass = W + "pitted_olives", W + "coconut_slice", "minecraft:glass_bottle"
     NS = "natures_spirit"
     cut(NS, NS + ":olives", "olive", stack(olive, 2), stack(W + "olive_pit"))
@@ -94,6 +96,7 @@ def guests(slices, jams, juices, dried, compost):
         cook(mod, name + "_jam", "stockpot", [s] * 4 + ["minecraft:sugar"] * 2, f"{W}{name}_jam", 1, glass)
         cook(mod, name + "_juice", "stockpot", [s] * 4 + ["minecraft:sugar"], f"{W}{name}_juice", 1, glass)
         slices.append(s); jams.append(f"{W}{name}_jam"); juices.append(f"{W}{name}_juice"); compost[s] = .3; drink(name + "_slice", 1, .25); drink(name + "_juice", 6, 3)
+        toast(mod, name)
         dry(s, "dried_" + name, mod); dried.append(W + "dried_" + name)
     # variants of a fruit keep what is special about it. Juice of carrots and golden apples exists in Legendary Survival Overhaul.
     for mod, fruit, juice in (("minecraft", "minecraft:golden_apple", False), ("minecraft", "minecraft:enchanted_golden_apple", True), ("minecraft", "minecraft:carrot", False), ("minecraft", "minecraft:golden_carrot", False),
@@ -105,9 +108,10 @@ def guests(slices, jams, juices, dried, compost):
         if juice:
             cook(mod, name + "_juice", "stockpot", [s] * 4 + ["minecraft:sugar"], f"{W}{name}_juice", 1, glass)
             juices.append(f"{W}{name}_juice"); drink(name + "_juice", 10 if "golden" in name else 6, 12 if "golden" in name else 3)
+        toast(mod, name)
         dry(s, "dried_" + name, mod); dried.append(W + "dried_" + name)
         slices.append(s); compost[s] = .3; drink(name + "_slice", 1, .25)
-        if name != "enchanted_golden_apple": jams.append(f"{W}{name}_jam")  # too precious to end up on toast by accident
+        jams.append(f"{W}{name}_jam")
     cook("minecraft", "honey_glazed_carrots", "pot", [W + "carrot_slice"] * 4 + ["minecraft:honey_bottle"], W + "honey_glazed_carrots", 1, "minecraft:bowl")
     cook("betternether", "black_apple_crumble", "pot", [W + "black_apple_slice"] * 3 + ["minecraft:wheat"] * 2 + ["minecraft:sugar"], W + "black_apple_crumble", 1, "minecraft:bowl")
     cook("subterrous", "root_fruit_stew", "stockpot", [W + "root_fruit_slice"] * 3 + [W + "carrot_slice"] * 2 + ["#c:crops/onion"], W + "root_fruit_stew", 1, "minecraft:bowl")
@@ -186,6 +190,7 @@ def main():
         jam = W + name + "_jam"
         jams.append(jam)
         pot(name + "_jam", [s] * 4 + ["minecraft:sugar"] * 2, jam)
+        shapeless(name + "_jam_toast", ["minecraft:bread", jam], jam + "_toast", 2)
         drink(cut, 1, .25)
         dry(s, "dried_" + fid); dried.append(W + "dried_" + fid)
         if name != "apple":
@@ -221,12 +226,13 @@ def main():
     coffee_foods += teas()
     tag("wildorchard/tags/item/dried_fruit", dried)
     tag("wildorchard/tags/item/slices", slices); tag("wildorchard/tags/item/jams", jams)
-    shapeless("jam_toast", ["minecraft:bread", "#wildorchard:jams"], W + "jam_toast", 2)
+    toasts = [j + "_toast" for j in jams]
+    tag("wildorchard/tags/item/jam_toasts", toasts)
     compost.update({d: .3 for d in dried})
     save("neoforge/data_maps/item/compostables.json", {"values": {k: {"chance": v} for k, v in compost.items()}})
 
     for t, v in {"c/tags/item/foods/fruit": fruits, "c/tags/item/foods/pie": [p + "_slice" for p in pies], "c/tags/item/foods/edible_when_placed": pies, "c/tags/item/drinks/juice": juices, "c/tags/item/seeds": seeds_all + [W + "olive_pit", W + "gildfruit_seeds"] + coffee_seeds,
-                 "c/tags/item/foods": coffee_foods + slices + jams + juices + dried + [p + "_slice" for p in pies] + [W + n for n in ("enchanted_golden_apple_jam", "honey_glazed_carrots", "black_apple_crumble", "root_fruit_stew", "golden_fruit_salad", "jam_toast", "pitted_olives", "marinated_olives", "olive_focaccia", "olive_salad", "coconut_water", "coconut_macaroon")], "minecraft/tags/item/leaves": leaves,
+                 "c/tags/item/foods": coffee_foods + slices + jams + toasts + juices + dried + [p + "_slice" for p in pies] + [W + n for n in ("honey_glazed_carrots", "black_apple_crumble", "root_fruit_stew", "golden_fruit_salad", "pitted_olives", "marinated_olives", "olive_focaccia", "olive_salad", "coconut_water", "coconut_macaroon")], "minecraft/tags/item/leaves": leaves,
                  "minecraft/tags/block/leaves": leaves, "minecraft/tags/block/saplings": saplings, "minecraft/tags/block/mineable/hoe": leaves, "minecraft/tags/block/sword_efficient": hanging + saplings}.items(): tag(t, v)
 
     # wild fruit: in one of six chunks, after all plants and trees; it only looks for leaves and never touches the ground

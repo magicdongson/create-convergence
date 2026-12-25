@@ -6,11 +6,11 @@
    "item": "minecraft:bread"
   },
   {
-   "tag": "wildorchard:jams"
+   "item": "wildorchard:cherry_jam"
   }
  ],
  "result": {
-  "id": "wildorchard:jam_toast",
+  "id": "wildorchard:cherry_jam_toast",
   "count": 2
  }
 }

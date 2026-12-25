@@ -28,7 +28,7 @@
 
 [rules]
 	#Foods that never get flavor effects.
-	exclude = ["minecraft:pufferfish", "minecraft:rotten_flesh", "minecraft:spider_eye", "minecraft:poisonous_potato", "minecraft:golden_apple", "minecraft:enchanted_golden_apple", "wildorchard:golden_apple_slice", "wildorchard:golden_apple_jam", "wildorchard:dried_golden_apple", "wildorchard:enchanted_golden_apple_slice", "wildorchard:enchanted_golden_apple_jam", "wildorchard:enchanted_golden_apple_juice", "wildorchard:dried_enchanted_golden_apple", "wildorchard:golden_fruit_salad", "minecraft:suspicious_stew", "minecraft:ominous_bottle"]
+	exclude = ["minecraft:pufferfish", "minecraft:rotten_flesh", "minecraft:spider_eye", "minecraft:poisonous_potato", "minecraft:golden_apple", "minecraft:enchanted_golden_apple", "wildorchard:golden_apple_slice", "wildorchard:golden_apple_jam", "wildorchard:golden_apple_jam_toast", "wildorchard:dried_golden_apple", "wildorchard:enchanted_golden_apple_slice", "wildorchard:enchanted_golden_apple_jam", "wildorchard:enchanted_golden_apple_jam_toast", "wildorchard:enchanted_golden_apple_juice", "wildorchard:dried_enchanted_golden_apple", "wildorchard:golden_fruit_salad", "minecraft:suspicious_stew", "minecraft:ominous_bottle"]
 	#Foods whose id contains one of these words are skipped.
 	excludeKeywords = ["rotten", "poisonous", "spoiled", "rotting", "moldy", "toxic", "dog"]
 	#One rule per line: 'Name | keywords=a,b | tags=c:foods/x | require=a,b | items=mod:id | effects=effect:seconds[:amplifier[:chance]]'.

@@ -118,7 +118,10 @@ public final class WildOrchard {
         item("mocha", p -> new Drink(p, bottled(4, 0.4F)));
         item("chocolate_coffee_beans", p -> new Item(p.food(food(2, 0.3F).fast().alwaysEdible().build())));
         item("tiramisu", p -> new Item(p.food(food(8, 0.6F).build())));
-        item("jam_toast", p -> new Item(p.food(food(7, 0.6F).build())));
+        for (Fruit f : Fruit.values()) item(f.id + "_jam_toast", p -> new Item(p.food(food(7, 0.6F).build())));
+        guest("betternether", "black_apple_jam_toast", p -> new Item(p.food(food(7, 0.6F).build())));
+        guest("upfall", "gildfruit_jam_toast", p -> new Item(p.food(food(8, 0.7F).build())));
+        ITEMS.addAlias(id("jam_toast"), id("cherry_jam_toast"));  // before every jam had its own toast, all of it was red
         TABS.register("main", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.wildorchard")).icon(() -> new ItemStack(Fruit.PEAR.item()))
             .displayItems((params, out) -> SHOWN.forEach(i -> out.accept(i.get()))).build());
     }
@@ -153,7 +156,7 @@ public final class WildOrchard {
         return food;
     }
 
-    /** Slice, jam, dried slice and perhaps juice of a special kind of fruit; golden and enchanted are the blessing of one slice. */
+    /** Slice, jam, jam toast, dried slice and perhaps juice of a special kind of fruit; golden and enchanted are the blessing of one slice. */
     private static void variant(String mod, String name, int nutrition, float saturation, int golden, int enchanted, boolean juice) {
         boolean special = golden + enchanted > 0;
         UnaryOperator<Item.Properties> look = p -> enchanted > 0 ? p.rarity(Rarity.EPIC).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true) : golden > 0 ? p.rarity(Rarity.RARE) : p;
@@ -161,6 +164,8 @@ public final class WildOrchard {
         guest(mod, name + "_slice", p -> new Item(look.apply(p).food(blessed(any.apply(food(nutrition, saturation).fast()), golden, enchanted).build())));
         guest(mod, name + "_jam", p -> new Item(look.apply(p).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)
             .food(blessed(any.apply(food(nutrition + 3, saturation).usingConvertsTo(Items.GLASS_BOTTLE)), golden * 4, enchanted * 4).build())));
+        // one jar covers two toasts, so each holds half of its blessing
+        guest(mod, name + "_jam_toast", p -> new Item(look.apply(p).food(blessed(any.apply(food(nutrition + 6, Math.max(0.6F, saturation))), golden * 2, enchanted * 2).build())));
         if (juice) guest(mod, name + "_juice", p -> new Drink(look.apply(p), blessed(bottled(nutrition + 1, saturation), golden * 4, enchanted * 4)));
         guest(mod, "dried_" + name, p -> new Item(look.apply(p).food(blessed(any.apply(food(nutrition + 1, saturation + 0.4F).fast()), golden, enchanted).build())));
     }
