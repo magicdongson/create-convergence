@@ -10,6 +10,10 @@ This is the short version. **[Download the full interactive page](../../releases
 ## What's new
 
 
+**2026-12-25**
+
+- Terminals in Nexus, Sorted reaches vaults, what enchantments and effects do
+
 **2026-12-24**
 
 - Fix white sheets and hairlines in the sky with a shader pack
@@ -23,7 +27,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - The Convergence Armor: a nearly unkillable last set, made from every big mod's best armor
 - Website: a third smaller, easier on phones and with the keyboard
 - Animals, chests and other mods' storage open inside Nexus
-- Showcase page: steadier layout, working wish buttons, and ready to be a website
 
 ## What do you want to do?
 
