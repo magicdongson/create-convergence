@@ -10,6 +10,7 @@ public final class ServerConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.EnumValue<CraftingGrid> CRAFTING;
     public static final ModConfigSpec.BooleanValue TRASH, ROTATE, LOCKING, TOOLS_F3, TOOLS_MINIMAP;
+    public static final ModConfigSpec.DoubleValue LIMB_SHARE;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> DISABLED_MODULES;
 
     static {
@@ -24,6 +25,10 @@ public final class ServerConfig {
                 .define("debugScreenNeedsTools", true);
         TOOLS_MINIMAP = b.comment("Diorama's minimap needs a map, and its lines need their tools (compass, clock). Creative and spectator mode are exempt.")
                 .define("minimapNeedsTools", true);
+        LIMB_SHARE = b.comment("Healing spells also treat injured body parts (Legendary Survival Overhaul): this share of the healing, at no extra food.",
+                        "Heals and Blessing of Life treat the most injured part, Healing Circle and Cloud of Regeneration spread it over all injured parts.",
+                        "Greater Heal always treats everything completely. 0 turns all of it off.")
+                .defineInRange("magicLimbHealingShare", 0.5, 0, 1);
         DISABLED_MODULES = b.comment("Integrations to turn off for everyone: curios, cosmetic_armor, backpacked, body_healing, mounts, storage, terminal.")
                 .defineListAllowEmpty("disabledSlotIntegrations", List.of(), () -> "", o -> o instanceof String);
         SPEC = b.build();
@@ -32,6 +37,7 @@ public final class ServerConfig {
     private ServerConfig() {}
 
     public static boolean on(ModConfigSpec.BooleanValue v) { return SPEC.isLoaded() ? v.get() : v.getDefault(); }
+    public static double limbShare() { return SPEC.isLoaded() ? LIMB_SHARE.get() : LIMB_SHARE.getDefault(); }
     public static CraftingGrid crafting() { return SPEC.isLoaded() ? CRAFTING.get() : CRAFTING.getDefault(); }
     public static boolean moduleOn(String id) { return !SPEC.isLoaded() || !DISABLED_MODULES.get().contains(id); }
 }

@@ -8,7 +8,7 @@ art.strip("st_ammo", "One ammo line", [("irons_artifice:bullet", "Create"), (I +
 # buckets, belts and pumps whose models only the game can draw: use their flat textures in the pictures
 art.ALIAS_TEX.update({f"{I}{f}_bucket": f"{I}item/fluid_containers_bucket_{f}" for f in ("creosote", "plantoil", "ethanol", "biodiesel")})
 art.DEFAULT_TAGS.setdefault("c:bricks", "minecraft:brick")
-art.ALIAS_TEX.update({I + "conveyor_basic": I + "block/conveyor/conveyor", I + "fluid_pump": I + "block/metal_device/fluid_pump_side_none"})
+art.ALIAS_TEX.update({I + "workbench": I + "block/wooden_device/craftingtable", I + "conveyor_basic": I + "block/conveyor/conveyor", I + "fluid_pump": I + "block/metal_device/fluid_pump_side_none"})
 
 
 def card(rid, title, shaped=False):
@@ -28,6 +28,22 @@ art.flow("fl_ie_arc", "Crushed ore to ingot", "Arc Furnace", [(C + "crushed_raw_
 art.flow("fl_ie_electrode", "Graphite Electrode", "Bottling Machine", [(I + "mold_rod", 1), (I + "dust_hop_graphite", 4), (I + "creosote_bucket", 1)], I + "fluid_pump", "Fill",
          [(I + "graphite_electrode", 1), (I + "mold_rod", 1)])
 
+
+
+def ours(rid, title):
+    """The same for our own bulk recipes (gen/modules/87b_heavy_industry.py)."""
+    art.card_recipe(f"convergence:{rid}", "ie_" + rid.replace("/", "_"), title)
+    return "@img:ie_" + rid.replace("/", "_")
+
+
+art.flow("fl_ie_andesite", "Andesite Alloy", "Alloy Kiln", [("minecraft:andesite", 8), ("minecraft:iron_ingot", 1)], I + "alloybrick", "Smelt", [(C + "andesite_alloy", 10)])
+art.flow("fl_ie_precision", "Precision Mechanism", "Create Parts Blueprint", [(C + "golden_sheet", 1), (I + "component_steel", 1), (C + "cogwheel", 3), (C + "large_cogwheel", 2), ("subterrous:wolfram_nugget", 3)],
+         I + "workbench", "Assemble", [(C + "precision_mechanism", 1)])
+art.flow("fl_ie_links", "Storage Links", "Create Parts Blueprint", [(C + "brass_sheet", 4), (C + "andesite_casing", 1), (I + "circuit_board", 1)], I + "workbench", "Assemble", [("brassterminal:storage_link", 8)])
+art.strip("st_ie_plastic", "From alcohol to plastic", [(I + "ethanol_bucket", "Ethanol"), (I + "plate_silver", "Silver catalyst"), (I + "creosote_bucket", "Creosote"), (I + "mold_plate", "Plate mold"),
+          (I + "plate_duroplast", "Duroplast")], (150, 90, 60))
+art.strip("st_ie_veins", "Veins of other worlds", [("betternether:cincinnasite_ore", "Nether"), ("betternether:nether_ruby_ore", "Nether, rare"), ("betterend:thallasium_ore", "End"), ("betterend:ender_ore", "End")], STEEL, arrows=False)
+
 chapter("immersive", "&7Immersive Engineering", I + "hammer", "tech", "Heavy industry, built on Create", [
     Q("ie.intro", f"item:{I}manual", None, "Create moves your goods and makes your power. Immersive Engineering does the heavy work: steel, big ore machines and high voltage. Each needs the other.\n@img:st_immersive\n"
       "The manual is a book and a lever. It shows how to build every big machine, block by block.", "a.press", -1, -2, size=1.5, sh="gear", xp=40),
@@ -37,6 +53,10 @@ chapter("immersive", "&7Immersive Engineering", I + "hammer", "tech", "Heavy ind
       + card("cokebrick", "Coke Brick"), "ie.hammer", 3, 0, sub="Coke Oven", xp=60),
     Q("ie.treated", f"item:{I}treated_wood_horizontal*8", "Treated Wood", "Eight planks around a bucket of creosote. A Create &6Spout&r does it too, one plank at a time.",
       "ie.coke", 4, 3),
+    Q("ie.kiln", f"item:{I}alloybrick*8", "Alloy Kiln", "Eight &6Kiln Bricks&r in a 2x2x2 cube, then hit one with the hammer. It melts two things into one with nothing but coal.\n"
+      "It makes brass and electrum without a Blaze Burner, and more &6Andesite Alloy&r than a mixer does.\n@img:fl_ie_andesite\n" + card("alloybrick", "Kiln Brick"), "ie.hammer", 1, 3, xp=60),
+    Q("ie.hemp", f"item:{I}hemp_fabric*4", "Hemp Fabric", "Hemp seeds hide in tall grass. The stalks give fibre, and nine fibres make fabric. It is good for sails, balloons and belts.\n"
+      + ours("industry/envelope", "Hot Air Envelopes"), "ie.intro", -3, -2.5, opt=True),
     Q("ie.blast", f"item:{I}blastbrick*27", "Blast Furnace", "27 &6Blast Bricks&r in a 3x3x3 cube. Hit the middle of one side with the hammer. The bricks need brick, nether brick and magma blocks.\n"
       + card("blastbrick", "Blast Brick"), "ie.coke", 5, 0, xp=60),
     Q("ie.steel", f"item:{I}ingot_steel", None, "Iron and coal coke in the Blast Furnace. Charcoal burns too, but you need four times as much. Take out the &6slag&r or the furnace stops.\n@img:fl_ie_steel\n---\n"
@@ -46,6 +66,11 @@ chapter("immersive", "&7Immersive Engineering", I + "hammer", "tech", "Heavy ind
       "Silver and gold make electrum in a heated mixer. Gold and &dCrushed Mithril&r still work too.\n@card:createaddition:mixing/electrum", "ie.intro", -1, -4, sh="hexagon", xp=60),
     Q("ie.bench", f"item:{I}workbench", None, "Put an &6Engineer's Blueprint&r in the left slot and the parts in the middle. It makes molds, parts and bullets. You also change your drill and guns here.\n---\n"
       "The first blueprint to draw is for components. It saves half the plates.\n" + card("blueprint_components", "Components Blueprint"), "ie.treated", 6, 4, xp=60),
+    Q("ie.create", "check", "Create Parts Blueprint", "Your workbench can make Create's parts too, with no belts, no Deployers and no failed tries. Put this in an &6Automated Workbench&r and it works alone.\n"
+      "It knows electron tubes, precision mechanisms, factory gauges and storage links.\n@img:fl_ie_precision\n" + ours("blueprint_create_parts", "Create Parts Blueprint"),
+      ["ie.bench", "ie.steel", "b.brass"], 8, 6, size=1.5, sh="gear", icon=I + "blueprint", xp=120),
+    Q("ie.bulk", f"item:{C}track*12", "Tracks by the Dozen", "Steel rods on treated wood make twelve tracks at a time. Steel also makes three &6Item Vaults&r from one barrel.\n"
+      + ours("industry/track", "Train Tracks") + "\n" + ours("industry/item_vault", "Item Vaults"), ["ie.treated", "ie.steel"], 4, 6, opt=True, xp=80),
     Q("ie.parts", f"item:{I}component_iron", None, "Iron sheets around a Create &6Cogwheel&r.\n" + card("component_iron", "Iron Component"), ["ie.intro", "a.cog", "a.sheet"], 2, -2),
     Q("ie.light", f"item:{I}light_engineering+item:{I}rs_engineering", "Engineering Blocks", "Machine frames. The light block starts from an &6Andesite Casing&r, the redstone block from a Create &6Electron Tube&r. Both need iron sheetmetal.\n"
       + card("light_engineering", "Light Engineering") + "\n" + card("rs_engineering", "Redstone Engineering", True), ["ie.parts", "a.casing"], 5, -2.5, xp=60),
@@ -75,6 +100,12 @@ chapter("immersive", "&7Immersive Engineering", I + "hammer", "tech", "Heavy ind
     Q("ie.diesel", f"item:{I}generator*4", "Diesel Generator", "Burns biodiesel for a great deal of high voltage power. Four &6Generator Blocks&r sit at one end, each made from an &6Alternator&r. Hit the middle one.\n"
       + card("generator", "Generator Block") + "\n---\nThe nine radiators need &6Constantan&r plates. Mix copper and nickel in a basin.\n@card:createaddition:compat/immersiveengineering/constantan",
       ["ie.refinery", "e.alt"], 14, -5.5, size=1.5, sh="gear", xp=250),
+    Q("ie.hot", f"item:{I}high_power_biodiesel_bucket", None, "Biodiesel with a little liquid &6Strength Potion&r, mixed in the Refinery. The generator runs longer on it.\n---\n"
+      "Feed it to a &6Blaze Burner&r through a straw and the flame turns blue. That is &6Superheated&r without a single Blaze Cake.", ["ie.refinery", "b.burner"], 17, -10, opt=True, xp=120),
+    Q("ie.plastic", f"item:{I}plate_duroplast*2", "Duroplast", "Plastic, made from what you ferment. The Refinery turns ethanol into acetaldehyde over a &6Silver Plate&r, then mixes that with creosote into resin. The Bottling Machine casts it in a plate mold.\n@img:st_ie_plastic\n---\n"
+      "One plate and two hemp fabric make six &6Mechanical Belts&r.\n" + ours("industry/belt_connector", "Mechanical Belts"), ["ie.refinery", "ie.mold"], 18, -5.5, size=1.25, sh="hexagon", xp=150),
+    Q("ie.board", f"item:{I}circuit_board", "Circuit Boards", "Duroplast and a copper sheet, made at the workbench. Boards carry your logic circuits, and one board makes eight &6Storage Links&r for your terminal.\n@img:fl_ie_links",
+      ["ie.plastic", "ie.create", "t.link"], 20.5, -5.5, xp=120),
     Q("ie.graphite", f"item:{I}graphite_electrode", None, "Squeeze &6Coke Dust&r into graphite dust, eight for one. Then a &6Bottling Machine&r soaks it in creosote and bakes it in a rod mold. You get the mold back.\n@img:fl_ie_electrode\n"
       "To form the Bottling Machine, hit its middle conveyor.", ["ie.squeezer", "ie.mold"], 18, 2.5, xp=100),
     Q("ie.arc", "check", "Arc Furnace", "Smelts many crushed ores at once and makes steel from iron and coke dust. The blast bricks need a steel plate each. Hit the &6Cauldron&r to form it, then put in three electrodes. They wear out.\n@img:fl_ie_arc",
@@ -84,6 +115,8 @@ chapter("immersive", "&7Immersive Engineering", I + "hammer", "tech", "Heavy ind
     Q("ie.excavator", "check", "Excavator", "A giant bucket wheel that digs ore from a mineral vein below it. Form the wheel from steel blocks and scaffolding, then hit the heavy engineering block at the middle of the back. A vein does run out.\n---\n"
       "Two veins exist only in this pack: &6Fossil Amber&r, with amber and coal, and &dDeep Mithril&r, with mithril, gold and iron.", ["ie.sample", "ie.heavy"], 12, -2, size=1.75, sh="gear",
       icon=I + "storage_steel", xp=350),
+    Q("ie.veins", "check", "Mines of Other Worlds", "An Excavator works in the Nether and the End as well. The Nether has &6Cincinnasite&r, with redstone, lapis and ruby. The End has &6Thallasium&r, with ender ore and amber.\n@img:st_ie_veins\n"
+      "At home, look for a &dCrystal Seam&r with Thaumaturge's quartz and cinnabar, or a &7Wolfram Lode&r.", "ie.excavator", 10.5, -6.5, opt=True, icon=I + "coresample", xp=200),
     Q("ie.drill", f"item:{I}drill+item:{I}drillhead_iron", "Mining Drill", "A hand drill that grew out of Create's &6Mechanical Drill&r. Add a drill head at the Engineer's Workbench and fill it with biodiesel at the Refinery. Sneak to dig one block at a time.",
       ["ie.refinery", "a.drill"], 16, -3.5, size=1.25, xp=150),
     Q("ie.revolver", f"item:{I}revolver", None, "Sneak and use it to load. Draw the bullet blueprint to load your own cartridges at the workbench. &cIt is loud, and mobs will hear it.",

@@ -48,7 +48,7 @@ ALL = [
     ("icys-better-horses:horse_stabilizer_gear", MC + "copper_ingot", "#c:plates/copper"),
     ("icys-better-horses:horse_stabilizer_gear", MC + "leather", "naturalist:hide"),
     ("icys-better-horses:horse_hooves_gear", MC + "copper_ingot", "#c:plates/iron"),
-    ("bioscanner:scanner", MC + "redstone", "create:electron_tube"),
+    ("bioscanner:scanner_senza_ravenous", MC + "redstone", "create:electron_tube"),
     ("the_ravenous:anti_ravenous_recipe", MC + "iron_ingot", "#c:plates/iron"),
 ]
 RINGS = {"frostward": LM + "primal_ice_shard", "expulsion": LM + "air_rune", "fireward": LM + "lava_eaters_skin", "poisonward": LM + "nature_crystal"}

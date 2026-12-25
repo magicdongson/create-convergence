@@ -131,6 +131,13 @@ public final class TerminalPage extends Page {
         return true;
     }
 
+    /** An item was dragged from a slot and let go here. @return whether this is the list */
+    public boolean dropped(double mx, double my) {
+        if (cell(mx, my) < 0) return false;
+        view.click(ItemStack.EMPTY, 0, false); // names no item, so nothing can come out
+        return true;
+    }
+
     /** What the buttons below the page do; the names are those of the terminal's own screen. */
     public static final List<String> BULK = List.of("store_all", "store_matching", "restock", "tidy");
     public static String bulkIcon(String name) {

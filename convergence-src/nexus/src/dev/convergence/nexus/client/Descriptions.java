@@ -28,7 +28,7 @@ public final class Descriptions {
     }
 
     /** The enchantment or effect a line is about: its own text, or something put into it, such as in "Speed II (3:00)". */
-    private static String find(Component c) {
+    public static String find(Component c) {
         if (c.getContents() instanceof TranslatableContents t) {
             String d = of(t.getKey());
             if (d != null) return d;
@@ -60,10 +60,10 @@ public final class Descriptions {
 
     private static boolean off() { return !Minecraft.getInstance().isSameThread() || !ClientConfig.get(ClientConfig.DESCRIPTIONS); } // recipe viewers read tooltips on threads of their own, to search them
 
-    @SubscribeEvent(priority = EventPriority.LOW)
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void item(ItemTooltipEvent e) { if (!off()) explain(e.getToolTip(), 1); }
 
-    @SubscribeEvent(priority = EventPriority.LOW)
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void effect(GatherEffectScreenTooltipsEvent e) { if (!off()) explain(e.getTooltip(), 0); }
 
     /** For an effect that is drawn by Nexus itself. */

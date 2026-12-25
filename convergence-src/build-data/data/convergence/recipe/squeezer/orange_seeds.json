@@ -1,0 +1,21 @@
+{
+  "type": "immersiveengineering:squeezer",
+  "energy": 6400,
+  "input": {
+    "item": "wildorchard:orange_seeds"
+  },
+  "fluid": {
+    "amount": 40,
+    "id": "immersiveengineering:plantoil"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "wildorchard"
+    }
+  ]
+}

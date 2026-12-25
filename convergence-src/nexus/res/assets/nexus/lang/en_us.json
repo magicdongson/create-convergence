@@ -331,6 +331,7 @@
   "nexus.cfg.tool_overlays.tip": "Equipped tools count for its boxes. Boxes that repeat the minimap are hidden",
   "nexus.configuration.debugScreenNeedsTools": "F3 needs tools",
   "nexus.configuration.minimapNeedsTools": "Minimap needs tools",
+  "nexus.configuration.magicLimbHealingShare": "Limb healing from spells",
   "nexus.tool.weather": "Weather",
   "nexus.tool.weather.clear": "Clear",
   "nexus.tool.weather.rain": "Rain",

@@ -56,8 +56,9 @@ with zipfile.ZipFile(TMP, "w", zipfile.ZIP_DEFLATED) as z:
             p = os.path.join(BUILD, rel)
             if os.path.exists(p):
                 z.write(p, "packs/zz_top/" + rel); top += 1
-    if top:
-        z.writestr("packs/zz_top/pack.mcmeta", json.dumps({"pack": {"pack_format": 48, "description": "Create: Convergence overrides"}}))
+    # this pack is on top of all others, so its filter hides files of any mod (gen/modules/00c_quiet_log.py)
+    block = json.load(open(os.path.join(BUILD, "pack_filter.json"), encoding="utf-8"))
+    z.writestr("packs/zz_top/pack.mcmeta", json.dumps({"pack": {"pack_format": 48, "description": "Create: Convergence overrides"}, "filter": {"block": block}}))
 os.replace(TMP, OUT)
 print(f"{top} files repeated above Kaleidoscope Compat")
 print(f"packaged {n} files -> {OUT}")

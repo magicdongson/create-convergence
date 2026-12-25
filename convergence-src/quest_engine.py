@@ -4,6 +4,7 @@ import glob, hashlib, io, json, os, re, sys, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
+from pack_paths import MODS
 import quest_art as art
 import quest_items
 
@@ -108,9 +109,11 @@ def _real_names():
                     _names.update(json.loads(z.read(n).decode("utf-8-sig", "replace"), strict=False))
                 except ValueError:
                     pass
-    for f in sorted(glob.glob(os.path.join(HERE, "..", "minecraft", "mods", "*.jar"))):
+    for f in sorted(glob.glob(os.path.join(glob.escape(MODS), "*.jar"))):
         if not os.path.basename(f).startswith("convergence"):
             scan(zipfile.ZipFile(f))
+    if "item.thaumaturge.goggles_revealing" not in _names:
+        sys.exit(f"The other mods' names are missing from {MODS}: set PACK_MODS to a folder with all mods, or quests get names made from ids.")
     for f in glob.glob(os.path.join(HERE, "build-data", "assets", "*", "lang", "en_us.json")):
         _names.update(json.load(open(f, encoding="utf-8")))
 

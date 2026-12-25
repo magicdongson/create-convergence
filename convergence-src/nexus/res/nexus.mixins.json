@@ -2,7 +2,7 @@
   "required": true,
   "package": "dev.convergence.nexus.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["OpenersCounterMixin", "OffhandMixin"],
-  "client": ["MouseTweaksMixin", "SortedMixin"],
+  "mixins": ["OpenersCounterMixin", "OffhandMixin", "HealSpellMixin", "AreaHealMixin", "GreaterHealMixin"],
+  "client": ["MouseTweaksMixin", "SortedMixin", "SortedGlanceMixin"],
   "injectors": {"defaultRequire": 1}
 }

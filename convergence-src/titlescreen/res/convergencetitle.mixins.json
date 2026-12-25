@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "dev.convergence.title.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["PanoramaMixin", "LogoMixin", "SplashMixin"],
+  "client": ["PanoramaMixin", "LogoMixin", "SplashMixin", "IconMixin"],
   "injectors": {"defaultRequire": 1}
 }

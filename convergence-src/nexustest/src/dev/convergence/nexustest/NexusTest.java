@@ -88,8 +88,11 @@ public final class NexusTest {
                     case "scroll" -> Scroll.main();
                     case "terminals" -> Terminals.main();
                     case "store" -> Store.main();
+                    case "glance" -> Glance.main();
                     case "teas" -> Teas.main();
                     case "heat" -> Heat.main();
+                    case "tips" -> Tips.main();
+                    case "heals" -> HealSpells.main();
                     case "wild" -> Heat.wild();
                     case "superarmor" -> SuperArmor.main();
                     case "mounts" -> Mounts.main();

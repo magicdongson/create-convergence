@@ -2,8 +2,11 @@
   "type": "minecraft:crafting_shaped",
   "conditions": [
     {
-      "type": "neoforge:mod_loaded",
-      "modid": "the_ravenous"
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "the_ravenous"
+      }
     }
   ],
   "pattern": [
@@ -19,7 +22,7 @@
       "item": "create:electron_tube"
     },
     "O": {
-      "item": "the_ravenous:screecher_echolocation_organ"
+      "item": "minecraft:echo_shard"
     },
     "D": {
       "item": "minecraft:diamond"

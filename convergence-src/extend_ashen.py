@@ -23,6 +23,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from json import dumps, loads
 from pack_paths import INST, MODS, need_vanilla
+sys.path.insert(1, os.path.join(HERE, "tools"))
+import ie_style
 
 PACK = f"{INST}/minecraft/resourcepacks/Ashen Bundle (dino magic).zip"
 ADDED = "convergence_added.txt"
@@ -180,10 +182,19 @@ def main():
         zn = set(z.namelist())
         for n in sorted(zn):
             m = re.match(r"assets/([^/]+)/textures/(blocks?|items?|entity|models/armor|gui)/(.+)\.png$", n)
-            if not m or n in have or n in new or m[1] in EXCLUDE:
+            industry = bool(m) and m[1] == "immersiveengineering" and not ie_style.KEEP.search(f"{m[2]}/{m[3]}") and not re.search(r"_[ens]$", m[3])
+            if not m or (n in have and not industry) or n in new or m[1] in EXCLUDE:
                 continue
             ns, kind, rel = m.groups()
             tail = re.search(r"_[ens]$", rel)
+            if industry and f"{ns}:{kind}/{rel}" not in tint:   # Create's materials instead of a plain grading
+                r = ie_style.restyle(load(z.read(n)), f"{kind}/{rel}")
+                if r is not None:
+                    new[n] = png(r)
+                    if n + ".mcmeta" in zn:
+                        new[n + ".mcmeta"] = z.read(n + ".mcmeta")
+                    stat[kind, "in Create's materials"] += 1
+                    continue
             if kind != "gui" and (SKIP.search(rel) or f"{ns}:{kind}/{rel}" in tint or (tail and n[:-6] + ".png" in zn)):
                 stat[kind, "left alone"] += 1
                 continue

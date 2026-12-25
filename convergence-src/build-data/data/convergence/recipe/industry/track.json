@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRR",
+    "WWW"
+  ],
+  "key": {
+    "R": {
+      "tag": "c:rods/steel"
+    },
+    "W": {
+      "item": "immersiveengineering:slab_treated_wood_horizontal"
+    }
+  },
+  "result": {
+    "count": 12,
+    "id": "create:track"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "type": "immersiveengineering:mineral_mix",
+  "biome_predicates": [
+    [
+      "minecraft:is_end"
+    ]
+  ],
+  "fail_chance": 0.15,
+  "weight": 20,
+  "sample_background": "minecraft:end_stone",
+  "ores": [
+    {
+      "chance": 0.6,
+      "output": {
+        "id": "betterend:thallasium_ore"
+      }
+    },
+    {
+      "chance": 0.25,
+      "output": {
+        "id": "betterend:ender_ore"
+      }
+    },
+    {
+      "chance": 0.15,
+      "output": {
+        "id": "betterend:amber_ore"
+      }
+    }
+  ],
+  "spoils": [
+    {
+      "chance": 1.0,
+      "output": {
+        "id": "minecraft:end_stone"
+      }
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterend"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

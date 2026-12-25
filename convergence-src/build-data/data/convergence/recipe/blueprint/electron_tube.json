@@ -1,0 +1,32 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "create_parts",
+  "inputs": [
+    {
+      "item": "create:polished_rose_quartz"
+    },
+    {
+      "tag": "c:plates/iron"
+    },
+    {
+      "basePredicate": {
+        "tag": "c:wires/copper"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "create:electron_tube"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

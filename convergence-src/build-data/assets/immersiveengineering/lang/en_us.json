@@ -9,5 +9,10 @@
   "block.immersiveengineering.turntable": "Engineer's Turntable",
   "block.immersiveengineering.lightning_rod": "Engineer's Lightning Rod",
   "block.immersiveengineering.silo": "Engineer's Item Silo",
-  "block.immersiveengineering.tank": "Engineer's Fluid Tank"
+  "block.immersiveengineering.tank": "Engineer's Fluid Tank",
+  "desc.immersiveengineering.info.blueprint.create_parts": "Create Parts",
+  "desc.immersiveengineering.info.mineral.crystal_seam": "Crystal Seam",
+  "desc.immersiveengineering.info.mineral.wolfram_lode": "Wolfram Lode",
+  "desc.immersiveengineering.info.mineral.cincinnasite": "Cincinnasite",
+  "desc.immersiveengineering.info.mineral.thallasium": "Thallasium"
 }

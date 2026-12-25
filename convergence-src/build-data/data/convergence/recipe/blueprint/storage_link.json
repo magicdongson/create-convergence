@@ -1,0 +1,36 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "create_parts",
+  "inputs": [
+    {
+      "basePredicate": {
+        "tag": "c:plates/brass"
+      },
+      "count": 4
+    },
+    {
+      "item": "create:andesite_casing"
+    },
+    {
+      "item": "immersiveengineering:circuit_board"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "brassterminal:storage_link"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brassterminal"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

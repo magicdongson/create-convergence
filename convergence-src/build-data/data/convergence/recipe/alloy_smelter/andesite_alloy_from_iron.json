@@ -1,0 +1,26 @@
+{
+  "type": "immersiveengineering:alloy",
+  "input0": {
+    "basePredicate": {
+      "item": "minecraft:andesite"
+    },
+    "count": 8
+  },
+  "input1": {
+    "tag": "c:ingots/iron"
+  },
+  "result": {
+    "count": 10,
+    "id": "create:andesite_alloy"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

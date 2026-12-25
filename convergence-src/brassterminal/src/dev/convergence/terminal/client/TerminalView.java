@@ -135,8 +135,9 @@ public final class TerminalView {
 
     /** Tells the server what a click on an item of the list means. */
     public void click(ItemStack proto, int button, boolean shift) {
-        boolean carrying = !menu.getCarried().isEmpty();
-        if (!carrying && proto.isEmpty()) return;
+        // the item on the cursor belongs to the menu that is really open, which may be Nexus around this one
+        boolean carrying = !menu.player().containerMenu.getCarried().isEmpty();
+        if (!carrying && proto.isEmpty()) shift = false; // still sent: the server may already know of an item that was just taken
         menu.sendClick(proto, carrying ? button == 1 ? 5 : 0 : shift ? 2 : button == 1 ? 1 : button == 2 ? 5 : 0);
     }
 

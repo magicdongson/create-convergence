@@ -829,14 +829,26 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         if (handleClick(mx, my, button)) { swallowRelease = true; return true; }
         swallowRelease = false;
         for (EditBox b : boxes()) if (b.isFocused() && !b.isMouseOver(mx, my)) { b.setFocused(false); setFocused(null); }
+        fromSlot = button == 0 && menu.getCarried().isEmpty() && hoveredSlot != null && hoveredSlot.hasItem() && !hasShiftDown();
         return super.mouseClicked(mx, my, button);
     }
+
+    /** The left button went down on an item in a slot: letting go over a terminal's list stores it. */
+    private boolean fromSlot;
 
     @Override
     public boolean mouseReleased(double mx, double my, int button) {
         if (popup() != null) { popup().mouseReleased(mx, my, button); return true; }
         if (swallowRelease) { swallowRelease = false; return true; }
+        if (button == 0) {
+            if (fromSlot && dev.convergence.nexus.compat.TerminalCompat.ON) dropOnTerminal(mx, my);
+            fromSlot = false;
+        }
         return super.mouseReleased(mx, my, button);
+    }
+
+    private void dropOnTerminal(double mx, double my) {
+        if (currentPage() instanceof dev.convergence.nexus.client.page.TerminalPage t) t.dropped(mx, my);
     }
 
     @Override

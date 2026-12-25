@@ -1,14 +1,44 @@
 {
+"advancednetherite alloyed": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
 "advancednetherite alloygear": [
-24,
+28,
 [
 "advancednetherite:netherite_diamond_axe",
 "advancednetherite:netherite_diamond_hoe",
 "advancednetherite:netherite_diamond_pickaxe"
 ]
 ],
+"advancednetherite betterend": [
+5,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergent_alloy"
+]
+],
+"advancednetherite betternether": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"advancednetherite cataclysm": [
+1,
+[
+"supergear:convergent_alloy"
+]
+],
 "advancednetherite create": [
-8,
+13,
 [
 "alloygear:molten_netherite_diamond",
 "alloygear:molten_netherite_emerald",
@@ -23,12 +53,92 @@
 "advancednetherite:netherite_diamond_pickaxe"
 ]
 ],
-"advancednetherite immersiveengineering": [
+"advancednetherite ec_ad": [
 4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"advancednetherite immersiveengineering": [
+8,
 [
 "advancednetherite:netherite_diamond_ingot",
 "advancednetherite:netherite_emerald_ingot",
 "advancednetherite:netherite_gold_ingot"
+]
+],
+"advancednetherite irons_spellbooks": [
+1,
+[
+"supergear:convergent_alloy"
+]
+],
+"advancednetherite occultism": [
+1,
+[
+"supergear:convergent_alloy"
+]
+],
+"advancednetherite oreganized": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"advancednetherite protection_pixel": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"advancednetherite simulated": [
+1,
+[
+"supergear:convergence_leggings_frame"
+]
+],
+"advancednetherite subterrous": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"advancednetherite supergear": [
+5,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergent_alloy"
+]
+],
+"advancednetherite thaumaturge": [
+1,
+[
+"supergear:convergent_alloy"
+]
+],
+"advancednetherite undead_revamp2": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"advancednetherite upfall": [
+5,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergent_alloy"
 ]
 ],
 "aeronautics ars_nouveau": [
@@ -67,6 +177,12 @@
 1,
 [
 "cataclysm:void_eye"
+]
+],
+"aeronautics immersiveengineering": [
+1,
+[
+"aeronautics:white_envelope"
 ]
 ],
 "aeronautics irons_artifice": [
@@ -110,19 +226,35 @@
 ]
 ],
 "alloyed alloygear": [
-11,
+15,
 [
 "alloygear:bronze_axe",
 "alloygear:bronze_boots",
 "alloygear:bronze_chestplate"
 ]
 ],
+"alloyed betterend": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"alloyed betternether": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
 "alloyed create": [
-22,
+26,
 [
 "alloygear:molten_bronze",
 "alloygear:molten_bronze",
-"alloyed:bronze_ingot"
+"supergear:convergence_boots_frame"
 ]
 ],
 "alloyed create_wt": [
@@ -133,16 +265,78 @@
 "alloyed:steel_pickaxe"
 ]
 ],
+"alloyed ec_ad": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
 "alloyed immersiveengineering": [
-31,
+35,
 [
 "immersiveengineering:ingot_steel",
 "immersiveengineering:ingot_steel",
-"alloyed:steel_bars"
+"supergear:convergence_boots_frame"
+]
+],
+"alloyed oreganized": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"alloyed protection_pixel": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"alloyed simulated": [
+1,
+[
+"supergear:convergence_leggings_frame"
+]
+],
+"alloyed subterrous": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"alloyed supergear": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"alloyed undead_revamp2": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"alloyed upfall": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
 ]
 ],
 "alloygear betterend": [
-3,
+7,
 [
 "alloygear:molten_aeternium",
 "alloygear:molten_terminite",
@@ -150,7 +344,7 @@
 ]
 ],
 "alloygear betternether": [
-6,
+10,
 [
 "betternether:cincinnasite_axe",
 "betternether:cincinnasite_hoe",
@@ -166,7 +360,7 @@
 ]
 ],
 "alloygear create": [
-111,
+115,
 [
 "alloygear:brass_axe",
 "alloygear:brass_boots",
@@ -187,8 +381,16 @@
 "alloygear:molten_electrum"
 ]
 ],
+"alloygear ec_ad": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
 "alloygear immersiveengineering": [
-12,
+16,
 [
 "alloygear:constantan_axe",
 "alloygear:constantan_boots",
@@ -196,19 +398,41 @@
 ]
 ],
 "alloygear oreganized": [
-10,
+14,
 [
 "oreganized:electrum_axe",
 "oreganized:electrum_hoe",
 "oreganized:electrum_pickaxe"
 ]
 ],
+"alloygear protection_pixel": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"alloygear simulated": [
+1,
+[
+"supergear:convergence_leggings_frame"
+]
+],
 "alloygear subterrous": [
-6,
+10,
 [
 "subterrous:wolfram_axe",
 "subterrous:wolfram_hoe",
 "subterrous:wolfram_pickaxe"
+]
+],
+"alloygear supergear": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
 ]
 ],
 "alloygear thaumaturge": [
@@ -220,14 +444,15 @@
 ]
 ],
 "alloygear undead_revamp2": [
-2,
+6,
 [
 "undead_revamp2:bostroxsword",
-"alloygear:molten_bostrox"
+"alloygear:molten_bostrox",
+"supergear:convergence_boots_frame"
 ]
 ],
 "alloygear upfall": [
-12,
+16,
 [
 "upfall:levitite_axe",
 "upfall:levitite_hoe",
@@ -277,14 +502,15 @@
 ]
 ],
 "ars_nouveau cataclysm": [
-2,
+7,
 [
-"ars_nouveau:void_prism",
-"ars_nouveau:enchanters_shield"
+"supergear:convergence_boots",
+"supergear:convergence_chestplate",
+"supergear:convergence_helmet"
 ]
 ],
 "ars_nouveau create": [
-45,
+46,
 [
 "ars_nouveau:arcane_core",
 "ars_nouveau:enchanting_apparatus",
@@ -321,7 +547,7 @@
 ]
 ],
 "ars_nouveau irons_spellbooks": [
-17,
+18,
 [
 "ars_nouveau:amulet_of_mana_regen",
 "irons_spellbooks:arcane_essence",
@@ -337,21 +563,39 @@
 ]
 ],
 "ars_nouveau legendary_monsters": [
-1,
+6,
 [
-"legendary_monsters:totem_of_moss"
+"supergear:convergence_boots",
+"supergear:convergence_chestplate",
+"supergear:convergence_helmet"
 ]
 ],
 "ars_nouveau occultism": [
-3,
+4,
 [
 "occultism:spirit_attuned_gem",
-"occultism:storage_stabilizer_tier2",
-"occultism:storage_stabilizer_tier2_dark"
+"supergear:convergence_core",
+"occultism:storage_stabilizer_tier2"
+]
+],
+"ars_nouveau protection_pixel": [
+4,
+[
+"supergear:convergence_boots",
+"supergear:convergence_chestplate",
+"supergear:convergence_helmet"
+]
+],
+"ars_nouveau supergear": [
+5,
+[
+"supergear:convergence_boots",
+"supergear:convergence_chestplate",
+"supergear:convergence_helmet"
 ]
 ],
 "ars_nouveau thaumaturge": [
-17,
+18,
 [
 "ars_nouveau:air_essence",
 "ars_nouveau:earth_essence",
@@ -359,9 +603,10 @@
 ]
 ],
 "ars_nouveau upfall": [
-1,
+2,
 [
-"ars_nouveau:source_gem"
+"ars_nouveau:source_gem",
+"supergear:convergence_core"
 ]
 ],
 "ars_nouveau waystones": [
@@ -423,14 +668,23 @@
 "betterend:aeternium_hammer_head"
 ]
 ],
-"betterend cataclysm": [
-1,
+"betterend betternether": [
+4,
 [
-"cataclysm:void_eye"
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"betterend cataclysm": [
+2,
+[
+"cataclysm:void_eye",
+"supergear:convergent_alloy"
 ]
 ],
 "betterend create": [
-67,
+72,
 [
 "cataclysm:void_eye",
 "betterend:aeternium_axe_head",
@@ -446,11 +700,11 @@
 ]
 ],
 "betterend ec_ad": [
-3,
+7,
 [
 "cataclysm:void_eye",
-"ec_ad:chorus_scythe",
-"betterend:amber_gem"
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame"
 ]
 ],
 "betterend farmersdelight": [
@@ -462,11 +716,17 @@
 ]
 ],
 "betterend immersiveengineering": [
-77,
+83,
 [
 "betterend:raw_amber",
 "betterend:ender_shard",
 "betterend:thallasium_raw"
+]
+],
+"betterend irons_spellbooks": [
+1,
+[
+"supergear:convergent_alloy"
 ]
 ],
 "betterend legendary_monsters": [
@@ -476,23 +736,72 @@
 ]
 ],
 "betterend occultism": [
-3,
+4,
 [
+"supergear:convergent_alloy",
 "betterend:ender_dust",
-"betterend:amber_gem",
-"minecraft:ender_pearl"
-]
-],
-"betterend thaumaturge": [
-1,
-[
 "betterend:amber_gem"
 ]
 ],
-"betterend upfall": [
+"betterend oreganized": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"betterend protection_pixel": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"betterend simulated": [
 1,
 [
-"upfall:halo_frame"
+"supergear:convergence_leggings_frame"
+]
+],
+"betterend subterrous": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"betterend supergear": [
+5,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergent_alloy"
+]
+],
+"betterend thaumaturge": [
+2,
+[
+"supergear:convergent_alloy",
+"betterend:amber_gem"
+]
+],
+"betterend undead_revamp2": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"betterend upfall": [
+6,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergent_alloy"
 ]
 ],
 "betternether cataclysm": [
@@ -503,7 +812,7 @@
 ]
 ],
 "betternether create": [
-39,
+43,
 [
 "cataclysm:flame_eye",
 "alloygear:molten_cincinnasite",
@@ -519,9 +828,11 @@
 ]
 ],
 "betternether ec_ad": [
-1,
+5,
 [
-"cataclysm:flame_eye"
+"cataclysm:flame_eye",
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame"
 ]
 ],
 "betternether farmersdelight": [
@@ -533,7 +844,7 @@
 ]
 ],
 "betternether immersiveengineering": [
-69,
+73,
 [
 "betternether:cincinnasite",
 "betternether:nether_ruby",
@@ -568,6 +879,60 @@
 "betternether:nether_ruby"
 ]
 ],
+"betternether oreganized": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"betternether protection_pixel": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"betternether simulated": [
+1,
+[
+"supergear:convergence_leggings_frame"
+]
+],
+"betternether subterrous": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"betternether supergear": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"betternether undead_revamp2": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"betternether upfall": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
 "betternether wildorchard": [
 2,
 [
@@ -581,18 +946,18 @@
 "bioscanner:scanner"
 ]
 ],
-"bioscanner the_ravenous": [
-1,
-[
-"bioscanner:scanner"
-]
-],
 "brassterminal create": [
-3,
+4,
 [
 "brassterminal:crafting_terminal",
 "brassterminal:storage_link",
-"brassterminal:storage_terminal"
+"brassterminal:storage_link"
+]
+],
+"brassterminal immersiveengineering": [
+1,
+[
+"brassterminal:storage_link"
 ]
 ],
 "brassterminal occultism": [
@@ -611,7 +976,7 @@
 ]
 ],
 "cataclysm create": [
-48,
+50,
 [
 "cataclysm:abyss_eye",
 "cataclysm:ancient_spear",
@@ -665,7 +1030,7 @@
 ]
 ],
 "cataclysm irons_spellbooks": [
-17,
+19,
 [
 "cataclysm:cursed_eye",
 "cataclysm:flame_eye",
@@ -687,6 +1052,14 @@
 "kaleidoscope_nether:magma_sweet_and_sour_pork"
 ]
 ],
+"cataclysm legendary_monsters": [
+5,
+[
+"supergear:convergence_boots",
+"supergear:convergence_chestplate",
+"supergear:convergence_helmet"
+]
+],
 "cataclysm lendersdelight": [
 31,
 [
@@ -695,16 +1068,48 @@
 "lendersdelight:glazed_remnant_skull"
 ]
 ],
+"cataclysm occultism": [
+2,
+[
+"supergear:convergence_core",
+"supergear:convergent_alloy"
+]
+],
+"cataclysm protection_pixel": [
+4,
+[
+"supergear:convergence_boots",
+"supergear:convergence_chestplate",
+"supergear:convergence_helmet"
+]
+],
 "cataclysm subterrous": [
 1,
 [
 "cataclysm:mech_eye"
 ]
 ],
-"cataclysm thaumaturge": [
-1,
+"cataclysm supergear": [
+6,
 [
-"ars_nouveau:enchanters_shield"
+"supergear:convergence_boots",
+"supergear:convergence_chestplate",
+"supergear:convergence_helmet"
+]
+],
+"cataclysm thaumaturge": [
+3,
+[
+"ars_nouveau:enchanters_shield",
+"supergear:convergence_core",
+"supergear:convergent_alloy"
+]
+],
+"cataclysm upfall": [
+2,
+[
+"supergear:convergence_core",
+"supergear:convergent_alloy"
 ]
 ],
 "cgs create": [
@@ -793,15 +1198,15 @@
 ]
 ],
 "create createaddition": [
-74,
+75,
 [
 "cataclysm:laser_gatling",
 "cataclysm:mech_eye",
-"alloygear:molten_electrum"
+"create:electron_tube"
 ]
 ],
 "create ec_ad": [
-31,
+35,
 [
 "cataclysm:abyss_eye",
 "cataclysm:cursed_eye",
@@ -861,7 +1266,7 @@
 ]
 ],
 "create immersiveengineering": [
-223,
+238,
 [
 "aeronauticswinds:thermometer",
 "cataclysm:mechanical_fusion_anvil",
@@ -877,7 +1282,7 @@
 ]
 ],
 "create irons_spellbooks": [
-268,
+270,
 [
 "cataclysm:cursed_eye",
 "cataclysm:flame_eye",
@@ -909,7 +1314,7 @@
 ]
 ],
 "create legendary_monsters": [
-19,
+20,
 [
 "minecraft:gold_nugget",
 "minecraft:bone_meal",
@@ -965,7 +1370,7 @@
 ]
 ],
 "create occultism": [
-24,
+26,
 [
 "create:experience_nugget",
 "occultism:iesnium_dust",
@@ -987,27 +1392,27 @@
 ]
 ],
 "create oreganized": [
-51,
+55,
 [
-"oreganized:chiseled_silver",
-"oreganized:cut_silver",
-"oreganized:cut_silver_slab"
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
 ]
 ],
 "create protection_pixel": [
-73,
+77,
 [
 "protection_pixel:flarerod",
-"protection_pixel:alloyarmorplate",
-"protection_pixel:bloodprisoner_helmet"
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame"
 ]
 ],
 "create simulated": [
-38,
+39,
 [
+"supergear:convergence_leggings_frame",
 "create:andesite_alloy",
-"simulated:velocity_sensor",
-"aeronautics:gyroscopic_propeller_bearing"
+"simulated:velocity_sensor"
 ]
 ],
 "create sliceanddice": [
@@ -1019,26 +1424,27 @@
 ]
 ],
 "create subterrous": [
-55,
+60,
 [
 "cataclysm:mech_eye",
-"subterrous:wolfram_axe",
-"subterrous:wolfram_hoe"
+"create:precision_mechanism",
+"subterrous:wolfram_axe"
+]
+],
+"create supergear": [
+6,
+[
+"supergear:convergence_core",
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame"
 ]
 ],
 "create thaumaturge": [
-188,
+190,
 [
 "alloygear:molten_thaumium",
 "alloygear:molten_void_metal",
 "create:brass_ingot"
-]
-],
-"create the_ravenous": [
-2,
-[
-"bioscanner:scanner",
-"the_ravenous:anti_ravenous"
 ]
 ],
 "create trading_floor": [
@@ -1048,7 +1454,7 @@
 ]
 ],
 "create undead_revamp2": [
-15,
+19,
 [
 "alloygear:molten_bostrox",
 "minecraft:bone",
@@ -1056,7 +1462,7 @@
 ]
 ],
 "create upfall": [
-21,
+27,
 [
 "alloygear:molten_levitite",
 "alloygear:molten_nimbusite",
@@ -1149,17 +1555,18 @@
 ]
 ],
 "create_wizardry immersiveengineering": [
-1,
+2,
 [
+"create_wizardry:arcane_sheet",
 "irons_spellbooks:silver_ring"
 ]
 ],
 "create_wizardry irons_spellbooks": [
-34,
+35,
 [
+"create_wizardry:arcane_sheet",
 "irons_spellbooks:expulsion_ring",
-"irons_spellbooks:fireward_ring",
-"irons_spellbooks:frostward_ring"
+"irons_spellbooks:fireward_ring"
 ]
 ],
 "create_wizardry legendary_monsters": [
@@ -1217,11 +1624,11 @@
 ]
 ],
 "createaddition immersiveengineering": [
-50,
+51,
 [
+"create:electron_tube",
 "createaddition:modular_accumulator",
-"immersiveengineering:component_electronic",
-"immersiveengineering:electron_tube"
+"immersiveengineering:component_electronic"
 ]
 ],
 "createaddition irons_artifice": [
@@ -1300,9 +1707,11 @@
 ]
 ],
 "ec_ad immersiveengineering": [
-1,
+5,
 [
-"ec_ad:amber"
+"ec_ad:amber",
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame"
 ]
 ],
 "ec_ad irons_spellbooks": [
@@ -1319,18 +1728,64 @@
 "betterend:amber_gem"
 ]
 ],
-"ec_ad subterrous": [
-24,
+"ec_ad oreganized": [
+4,
 [
-"ec_ad:chorusoatl_boots",
-"ec_ad:chorusoatl_chestplate",
-"ec_ad:chorusoatl_helmet"
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"ec_ad protection_pixel": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"ec_ad simulated": [
+1,
+[
+"supergear:convergence_leggings_frame"
+]
+],
+"ec_ad subterrous": [
+28,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"ec_ad supergear": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
 ]
 ],
 "ec_ad thaumaturge": [
 1,
 [
 "betterend:amber_gem"
+]
+],
+"ec_ad undead_revamp2": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"ec_ad upfall": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
 ]
 ],
 "ends_delight farmersdelight": [
@@ -1564,15 +2019,15 @@
 ]
 ],
 "immersiveengineering irons_spellbooks": [
-3,
+4,
 [
+"create_wizardry:arcane_sheet",
 "immersiveengineering:railgun",
-"occultism:soul_gem",
-"irons_spellbooks:silver_ring"
+"occultism:soul_gem"
 ]
 ],
 "immersiveengineering kaleidoscope_cookery": [
-4,
+8,
 [
 "farmersdelight:straw",
 "kaleidoscope_cookery:lettuce_seed",
@@ -1618,7 +2073,7 @@
 ]
 ],
 "immersiveengineering oreganized": [
-61,
+65,
 [
 "immersiveengineering:nugget_netherite",
 "oreganized:silver_axe",
@@ -1626,23 +2081,37 @@
 ]
 ],
 "immersiveengineering protection_pixel": [
-17,
+21,
 [
-"protection_pixel:alloyarmorplate",
-"protection_pixel:bloodprisoner_helmet",
-"protection_pixel:steelcorecannonshell"
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"immersiveengineering simulated": [
+1,
+[
+"supergear:convergence_leggings_frame"
 ]
 ],
 "immersiveengineering subterrous": [
-21,
+26,
 [
+"create:precision_mechanism",
 "minecraft:cobbled_deepslate",
-"subterrous:wolfram_nugget",
-"minecraft:cobblestone"
+"subterrous:wolfram_nugget"
+]
+],
+"immersiveengineering supergear": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
 ]
 ],
 "immersiveengineering thaumaturge": [
-24,
+26,
 [
 "minecraft:cobbled_deepslate",
 "minecraft:cobbled_deepslate",
@@ -1650,15 +2119,15 @@
 ]
 ],
 "immersiveengineering undead_revamp2": [
-6,
+10,
 [
 "undead_revamp2:bostroxingot",
-"immersiveengineering:bullet_homing",
-"protection_pixel:bloodprisoner_helmet"
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame"
 ]
 ],
 "immersiveengineering upfall": [
-25,
+29,
 [
 "upfall:cobbled_duskslate",
 "upfall:cobbled_rustslate",
@@ -1670,6 +2139,10 @@
 [
 "protection_pixel:hammer_helmet"
 ]
+],
+"immersiveengineering wildorchard": [
+12,
+[]
 ],
 "irons_artifice irons_spellbooks": [
 2,
@@ -1713,18 +2186,19 @@
 ]
 ],
 "irons_spellbooks legendary_monsters": [
-9,
+10,
 [
+"supergear:convergence_core",
 "irons_spellbooks:expulsion_ring",
-"irons_spellbooks:fireward_ring",
-"irons_spellbooks:frostward_ring"
+"irons_spellbooks:fireward_ring"
 ]
 ],
 "irons_spellbooks occultism": [
-2,
+8,
 [
-"irons_spellbooks:greater_conjurers_talisman",
-"occultism:soul_gem"
+"supergear:convergence_core",
+"supergear:convergent_alloy",
+"irons_spellbooks:greater_conjurers_talisman"
 ]
 ],
 "irons_spellbooks simulated": [
@@ -1733,12 +2207,26 @@
 "create:andesite_alloy"
 ]
 ],
+"irons_spellbooks supergear": [
+6,
+[
+"supergear:convergence_core",
+"supergear:convergent_alloy"
+]
+],
 "irons_spellbooks thaumaturge": [
-13,
+19,
 [
 "irons_spellbooks:arcane_essence",
 "irons_spellbooks:arcane_essence",
 "irons_spellbooks:magic_cloth"
+]
+],
+"irons_spellbooks upfall": [
+2,
+[
+"supergear:convergence_core",
+"supergear:convergent_alloy"
 ]
 ],
 "irons_spellbooks waystones": [
@@ -1857,17 +2345,40 @@
 ]
 ],
 "legendary_monsters occultism": [
+6,
+[
+"supergear:convergence_core",
+"legendary_monsters:guard_summoner",
+"legendary_monsters:knight_summoner"
+]
+],
+"legendary_monsters protection_pixel": [
+4,
+[
+"supergear:convergence_boots",
+"supergear:convergence_chestplate",
+"supergear:convergence_helmet"
+]
+],
+"legendary_monsters supergear": [
 5,
 [
-"legendary_monsters:guard_summoner",
-"legendary_monsters:knight_summoner",
-"occultism:dimensional_battlefield"
+"supergear:convergence_boots",
+"supergear:convergence_chestplate",
+"supergear:convergence_helmet"
 ]
 ],
 "legendary_monsters thaumaturge": [
+2,
+[
+"supergear:convergence_core",
+"thaumaturge:hand_mirror"
+]
+],
+"legendary_monsters upfall": [
 1,
 [
-"thaumaturge:hand_mirror"
+"supergear:convergence_core"
 ]
 ],
 "legendarysurvivaloverhaul naturalist": [
@@ -1900,11 +2411,26 @@
 "wildorchard:coconut_water"
 ]
 ],
+"occultism supergear": [
+6,
+[
+"supergear:convergence_core",
+"supergear:convergent_alloy"
+]
+],
 "occultism thaumaturge": [
+8,
+[
+"supergear:convergence_core",
+"supergear:convergent_alloy",
+"occultism:familiar_ring"
+]
+],
+"occultism upfall": [
 2,
 [
-"occultism:familiar_ring",
-"betterend:amber_gem"
+"supergear:convergence_core",
+"supergear:convergent_alloy"
 ]
 ],
 "offroad simulated": [
@@ -1913,12 +2439,88 @@
 "offroad:wheel_mount"
 ]
 ],
-"protection_pixel undead_revamp2": [
+"oreganized protection_pixel": [
 4,
 [
-"protection_pixel:bloodprisoner_helmet",
-"protection_pixel:hunter_helmet",
-"protection_pixel:nightdemon_helmet"
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"oreganized simulated": [
+1,
+[
+"supergear:convergence_leggings_frame"
+]
+],
+"oreganized subterrous": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"oreganized supergear": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"oreganized undead_revamp2": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"oreganized upfall": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"protection_pixel simulated": [
+1,
+[
+"supergear:convergence_leggings_frame"
+]
+],
+"protection_pixel subterrous": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"protection_pixel supergear": [
+8,
+[
+"supergear:convergence_boots",
+"supergear:convergence_chestplate",
+"supergear:convergence_helmet"
+]
+],
+"protection_pixel undead_revamp2": [
+8,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"protection_pixel upfall": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
 ]
 ],
 "protection_pixel wan_ancient_beasts": [
@@ -1926,6 +2528,54 @@
 [
 "protection_pixel:hammer_helmet",
 "protection_pixel:maneuveringwing"
+]
+],
+"simulated subterrous": [
+1,
+[
+"supergear:convergence_leggings_frame"
+]
+],
+"simulated supergear": [
+1,
+[
+"supergear:convergence_leggings_frame"
+]
+],
+"simulated undead_revamp2": [
+1,
+[
+"supergear:convergence_leggings_frame"
+]
+],
+"simulated upfall": [
+1,
+[
+"supergear:convergence_leggings_frame"
+]
+],
+"subterrous supergear": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"subterrous undead_revamp2": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"subterrous upfall": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
 ]
 ],
 "subterrous wildorchard": [
@@ -1936,10 +2586,40 @@
 "wildorchard:golden_root_fruit_slice"
 ]
 ],
+"supergear thaumaturge": [
+6,
+[
+"supergear:convergence_core",
+"supergear:convergent_alloy"
+]
+],
+"supergear undead_revamp2": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
+]
+],
+"supergear upfall": [
+6,
+[
+"supergear:convergence_core",
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame"
+]
+],
 "thaumaturge trading_floor": [
 1,
 [
 "create_thaumaturgy:pech_trading_depot"
+]
+],
+"thaumaturge upfall": [
+2,
+[
+"supergear:convergence_core",
+"supergear:convergent_alloy"
 ]
 ],
 "thaumaturge waystones": [
@@ -1948,6 +2628,14 @@
 "waystones:blackstone_waystone",
 "waystones:deepslate_waystone",
 "waystones:end_stone_waystone"
+]
+],
+"undead_revamp2 upfall": [
+4,
+[
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
 ]
 ],
 "upfall wildorchard": [

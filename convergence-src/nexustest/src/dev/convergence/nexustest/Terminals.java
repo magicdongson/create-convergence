@@ -80,6 +80,28 @@ final class Terminals {
         if (button >= 0) { click(p[0], p[1], button); sleep(700); }
         return true;
     }
+    /** The middle of this item's cell in the terminal's list, or of the last cell on the page, which is empty. */
+    static double[] place(String item) {
+        return client(() -> {
+            try {
+                var page = nexus().currentPage();
+                var v = page.getClass().getDeclaredField("view"); v.setAccessible(true);
+                var list = ((TerminalView) v.get(page)).list();
+                int i = 26;
+                if (item != null) for (int k = 0; k < list.size(); k++) if (BuiltInRegistries.ITEM.getKey(list.get(k).stack().getItem()).getPath().equals(item)) i = k;
+                return new double[]{(int) page.getClass().getMethod("left").invoke(page) + i % 9 * 18 + 9, (int) page.getClass().getMethod("top").invoke(page) + 19 + i / 9 * 18 + 9};
+            } catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+        });
+    }
+    static void drag(double[] a, double[] b) {
+        hover(a[0], a[1]);
+        sleep(300);
+        run(() -> mc.screen.mouseClicked(a[0], a[1], 0));
+        hover(b[0], b[1]);
+        sleep(150);
+        run(() -> { mc.screen.mouseDragged(b[0], b[1], 0, b[0] - a[0], b[1] - a[1]); mc.screen.mouseReleased(b[0], b[1], 0); });
+        sleep(800);
+    }
     static List<String> listed() {
         return client(() -> { try {
             var page = nexus().currentPage();
@@ -193,7 +215,25 @@ final class Terminals {
         check("the client sees it", at(c).is(Items.CRAFTING_TABLE) && at(c + 1).is(Items.OAK_PLANKS));
         clickSlot(c, 0); sleep(500);
         check("crafting takes from storage again", has(Items.CRAFTING_TABLE) == 1 && stored("oak_planks") == 96 && sat(c).is(Items.CRAFTING_TABLE));
+        double[] free = place(null);
+        click(free[0], free[1], 0); sleep(700);
+        check("the crafted item goes from the cursor into an empty cell", stored("crafting_table") == 1 && has(Items.CRAFTING_TABLE) == 0 && client(() -> menu().getCarried().isEmpty()));
+        clickSlot(c, 0); sleep(500);
+        click(free[0], free[1], 1); sleep(700);
+        check("the right button does too", stored("crafting_table") == 2 && has(Items.CRAFTING_TABLE) == 0);
+        double[] res = client(() -> new double[]{nexus().getGuiLeft() + menu().slots.get(c).x + 8, nexus().getGuiTop() + menu().slots.get(c).y + 8});
+        drag(res, free);
+        check("dragged from the result and let go: " + stored("crafting_table"), stored("crafting_table") == 3 && has(Items.CRAFTING_TABLE) == 0);
+        clickSlot(c, 0); sleep(500);
         clickSlot(NexusMenu.MAIN, 0); settle();
+        check("it can still be kept", sat(NexusMenu.MAIN).is(Items.CRAFTING_TABLE));
+        clickSlot(NexusMenu.MAIN + 5, 0); drag(client(() -> new double[]{nexus().getGuiLeft() + menu().slots.get(NexusMenu.MAIN).x + 8, nexus().getGuiTop() + menu().slots.get(NexusMenu.MAIN).y + 8}), place("dirt"));
+        check("dragged from the inventory onto another item: nothing comes out", stored("crafting_table") == 4 && has(Items.CRAFTING_TABLE) == 0 && has(Items.DIRT) == 0);
+        srv(p -> { var v = p.level().getCapability(Capabilities.ItemHandler.BLOCK, vault, null); var k = p.level().getCapability(Capabilities.ItemHandler.BLOCK, chest, null);
+            for (var h : List.of(v, k)) for (int i = 0; i < h.getSlots(); i++) if (h.getStackInSlot(i).is(Items.CRAFTING_TABLE)) h.extractItem(i, 64, false);
+            p.level().getCapability(Capabilities.ItemHandler.BLOCK, vault, null).insertItem(1, new ItemStack(Items.OAK_PLANKS, 12), false); });
+        sleep(1500);
+        log("planks before the chests " + stored("oak_planks") + " " + listed());
         run(() -> TerminalMenu.shownHere.sendFill(ResourceLocation.parse("minecraft:chest"), true)); sleep(900);
         check("as many as possible: " + sat(c + 1) + " left " + stored("oak_planks"), sat(c).is(Items.CHEST) && sat(c + 1).getCount() == 12 && stored("oak_planks") == 4);
         quick(c + 1);

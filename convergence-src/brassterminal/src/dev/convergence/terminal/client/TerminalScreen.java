@@ -267,8 +267,12 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
             search.setValue("");
             return true;
         }
+        fromSlot = button == 0 && menu.getCarried().isEmpty() && hoveredSlot != null && hoveredSlot.hasItem() && !hasShiftDown();
         return super.mouseClicked(mx, my, button);
     }
+
+    /** The left button went down on an item in a slot: letting go over the list stores it. */
+    private boolean fromSlot;
 
     @Override
     public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
@@ -282,6 +286,8 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
     @Override
     public boolean mouseReleased(double mx, double my, int button) {
         dragging = false;
+        if (fromSlot && button == 0 && cellAt(mx, my) >= 0) view.click(ItemStack.EMPTY, 0, false);
+        if (button == 0) fromSlot = false;
         return super.mouseReleased(mx, my, button);
     }
 

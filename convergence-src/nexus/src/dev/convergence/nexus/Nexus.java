@@ -42,6 +42,7 @@ public final class Nexus {
         container.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);
         NeoForge.EVENT_BUS.register(Locks.class);
         NeoForge.EVENT_BUS.register(Prone.class);
+        NeoForge.EVENT_BUS.register(MagicHeal.class);
         if (net.neoforged.fml.ModList.get().isLoaded("curios")) Books.register();
     }
 

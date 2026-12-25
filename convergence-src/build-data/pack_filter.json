@@ -1,0 +1,530 @@
+[
+  {
+    "namespace": "^bakeries$",
+    "path": "^recipe/blender/cocoa_dough\\.json$"
+  },
+  {
+    "namespace": "^bakeries$",
+    "path": "^recipe/blender/salted_dough\\.json$"
+  },
+  {
+    "namespace": "^bakeries$",
+    "path": "^recipe/blender/sweet_dough\\.json$"
+  },
+  {
+    "namespace": "^bakeries$",
+    "path": "^recipe/compat/create/cocoa_dough\\.json$"
+  },
+  {
+    "namespace": "^bakeries$",
+    "path": "^recipe/compat/create/salted_dough\\.json$"
+  },
+  {
+    "namespace": "^bakeries$",
+    "path": "^recipe/compat/create/sweet_dough\\.json$"
+  },
+  {
+    "namespace": "^bakeries$",
+    "path": "^recipe/compat/rice_bread_dough\\.json$"
+  },
+  {
+    "namespace": "^bakeries$",
+    "path": "^recipe/flour_bag\\.json$"
+  },
+  {
+    "namespace": "^bakeries$",
+    "path": "^recipe/flour_sieve/flour\\.json$"
+  },
+  {
+    "namespace": "^bakeries$",
+    "path": "^recipe/integration/create/milling/flour\\.json$"
+  },
+  {
+    "namespace": "^bakeries$",
+    "path": "^recipe/integration/create/mixing/butter_flour_sand\\.json$"
+  },
+  {
+    "namespace": "^bakeries$",
+    "path": "^recipe/integration/create/mixing/salted_dough\\.json$"
+  },
+  {
+    "namespace": "^bakeries$",
+    "path": "^recipe/integration/create/mixing/sweet_dough\\.json$"
+  },
+  {
+    "namespace": "^bioscanner$",
+    "path": "^recipe/scanner\\.json$"
+  },
+  {
+    "namespace": "^botanypots$",
+    "path": "^recipe/farmers_spell/crop/amethyst_beetroot_seeds\\.json$"
+  },
+  {
+    "namespace": "^botanypots$",
+    "path": "^recipe/farmers_spell/soil/amethyst_block\\.json$"
+  },
+  {
+    "namespace": "^botanypots$",
+    "path": "^recipe/farmers_spell/soil/budding_amethyst\\.json$"
+  },
+  {
+    "namespace": "^botanypots$",
+    "path": "^recipe/farmers_spell/soil/calcite\\.json$"
+  },
+  {
+    "namespace": "^carryon$",
+    "path": "^tags/block/block_blacklist\\.json$"
+  },
+  {
+    "namespace": "^carryon$",
+    "path": "^tags/entity_types/entity_blacklist\\.json$"
+  },
+  {
+    "namespace": "^cataclysm$",
+    "path": "^recipe/pot/giant_beast_croissant\\.json$"
+  },
+  {
+    "namespace": "^cataclysm$",
+    "path": "^recipe/pot/magma_sweet_and_sour_pork\\.json$"
+  },
+  {
+    "namespace": "^corn_delight$",
+    "path": "^recipe/pot/add/popcorn\\.json$"
+  },
+  {
+    "namespace": "^corn_delight$",
+    "path": "^recipe/pot/add/tortilla\\.json$"
+  },
+  {
+    "namespace": "^corn_delight$",
+    "path": "^recipe/pot/modify/caramel_popcorn\\.json$"
+  },
+  {
+    "namespace": "^corn_delight$",
+    "path": "^recipe/pot/modify/classic_corn_dog\\.json$"
+  },
+  {
+    "namespace": "^corn_delight$",
+    "path": "^recipe/pot/modify/corn_dog\\.json$"
+  },
+  {
+    "namespace": "^corn_delight$",
+    "path": "^recipe/pot/modify/cornbread_stuffing\\.json$"
+  },
+  {
+    "namespace": "^corn_delight$",
+    "path": "^recipe/pot/modify/nachos_block\\.json$"
+  },
+  {
+    "namespace": "^corn_delight$",
+    "path": "^recipe/stockpot/modify/corn_soup\\.json$"
+  },
+  {
+    "namespace": "^corn_delight$",
+    "path": "^recipe/stockpot/modify/creamed_corn\\.json$"
+  },
+  {
+    "namespace": "^corn_delight$",
+    "path": "^recipe/stockpot/modify/creamy_corn_drink\\.json$"
+  },
+  {
+    "namespace": "^create_connected$",
+    "path": "^loot_table/blocks/dye_depot_amber_fan_dyeing_catalyst\\.json$"
+  },
+  {
+    "namespace": "^create_connected$",
+    "path": "^loot_table/blocks/dye_depot_aqua_fan_dyeing_catalyst\\.json$"
+  },
+  {
+    "namespace": "^create_connected$",
+    "path": "^loot_table/blocks/dye_depot_beige_fan_dyeing_catalyst\\.json$"
+  },
+  {
+    "namespace": "^create_connected$",
+    "path": "^loot_table/blocks/dye_depot_coral_fan_dyeing_catalyst\\.json$"
+  },
+  {
+    "namespace": "^create_connected$",
+    "path": "^loot_table/blocks/dye_depot_forest_fan_dyeing_catalyst\\.json$"
+  },
+  {
+    "namespace": "^create_connected$",
+    "path": "^loot_table/blocks/dye_depot_ginger_fan_dyeing_catalyst\\.json$"
+  },
+  {
+    "namespace": "^create_connected$",
+    "path": "^loot_table/blocks/dye_depot_indigo_fan_dyeing_catalyst\\.json$"
+  },
+  {
+    "namespace": "^create_connected$",
+    "path": "^loot_table/blocks/dye_depot_maroon_fan_dyeing_catalyst\\.json$"
+  },
+  {
+    "namespace": "^create_connected$",
+    "path": "^loot_table/blocks/dye_depot_mint_fan_dyeing_catalyst\\.json$"
+  },
+  {
+    "namespace": "^create_connected$",
+    "path": "^loot_table/blocks/dye_depot_navy_fan_dyeing_catalyst\\.json$"
+  },
+  {
+    "namespace": "^create_connected$",
+    "path": "^loot_table/blocks/dye_depot_olive_fan_dyeing_catalyst\\.json$"
+  },
+  {
+    "namespace": "^create_connected$",
+    "path": "^loot_table/blocks/dye_depot_rose_fan_dyeing_catalyst\\.json$"
+  },
+  {
+    "namespace": "^create_connected$",
+    "path": "^loot_table/blocks/dye_depot_slate_fan_dyeing_catalyst\\.json$"
+  },
+  {
+    "namespace": "^create_connected$",
+    "path": "^loot_table/blocks/dye_depot_tan_fan_dyeing_catalyst\\.json$"
+  },
+  {
+    "namespace": "^create_connected$",
+    "path": "^loot_table/blocks/dye_depot_teal_fan_dyeing_catalyst\\.json$"
+  },
+  {
+    "namespace": "^create_connected$",
+    "path": "^loot_table/blocks/dye_depot_verdant_fan_dyeing_catalyst\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^loot_table/blocks/wild_lettuce\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/crafting_bowl/dough\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/drying/add/wild_beetroots\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/drying/add/wild_cabbages\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/drying/add/wild_carrots\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/drying/add/wild_onions\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/drying/add/wild_potatoes\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/drying/add/wild_rice\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/drying/add/wild_tomatoes\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/drying/bone_meal_from_wild_beetroots\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/drying/bone_meal_from_wild_carrots\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/drying/bone_meal_from_wild_onions\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/drying/bone_meal_from_wild_potatoes\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/drying/bone_meal_from_wild_tomatoes\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/flour_bag\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/flour_from_bag\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/lettuce\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/lettuce_bag\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/mincer/add/cabbage_seeds\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/mincer/add/lettuce_seeds\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/mincer/add/tomato_seed\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/mincer/add/tomato_seeds\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/mincer/bacon\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/mincer/chicken_parts\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/mincer/flour\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/mincer/lettuce_seeds\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/mincer/raw_pasta\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/mincer/tomato_seeds\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/onion_bag\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/onion_from_bag\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/pot_cooking/chicken_teriyaki\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/roaster/bacon_with_eggs\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/roaster/bolognese\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/roaster/chicken_wrapped_in_bacon\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/seeds_lettuce\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/seeds_tomato\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/stove/chicken_alfredo\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/stove/chicken_with_vegetables\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/stove/roasted_chicken\\.json$"
+  },
+  {
+    "namespace": "^farm_and_charm$",
+    "path": "^recipe/tomato_bag\\.json$"
+  },
+  {
+    "namespace": "^farmersdelight$",
+    "path": "^recipe/pot/add/cooked_mutton_chops\\.json$"
+  },
+  {
+    "namespace": "^kaleidoscope_chinesefood$",
+    "path": "^loot_table/blocks/doll_0\\.json$"
+  },
+  {
+    "namespace": "^kaleidoscope_chinesefood$",
+    "path": "^loot_table/blocks/doll_1\\.json$"
+  },
+  {
+    "namespace": "^kaleidoscope_chinesefood$",
+    "path": "^loot_table/blocks/doll_2\\.json$"
+  },
+  {
+    "namespace": "^kaleidoscope_chinesefood$",
+    "path": "^loot_table/blocks/doll_3\\.json$"
+  },
+  {
+    "namespace": "^kaleidoscope_chinesefood$",
+    "path": "^loot_table/blocks/doll_4\\.json$"
+  },
+  {
+    "namespace": "^kaleidoscope_chinesefood$",
+    "path": "^loot_table/blocks/doll_5\\.json$"
+  },
+  {
+    "namespace": "^kaleidoscope_chinesefood$",
+    "path": "^recipe/freezer/refrigerating/kaleidoscope_world_liquor_compat/cool_tea\\.json$"
+  },
+  {
+    "namespace": "^kaleidoscope_cookery$",
+    "path": "^tags/block/sickle_breakable_no_drops\\.json$"
+  },
+  {
+    "namespace": "^kaleidoscope_cookery$",
+    "path": "^tags/block/sickle_breakable_with_drops\\.json$"
+  },
+  {
+    "namespace": "^kaleidoscope_nether$",
+    "path": "^loot_table/blocks/doll_0\\.json$"
+  },
+  {
+    "namespace": "^kaleidoscope_nether$",
+    "path": "^loot_table/blocks/doll_1\\.json$"
+  },
+  {
+    "namespace": "^kaleidoscope_nether$",
+    "path": "^loot_table/blocks/doll_2\\.json$"
+  },
+  {
+    "namespace": "^kaleidoscope_nether$",
+    "path": "^loot_table/blocks/doll_3\\.json$"
+  },
+  {
+    "namespace": "^kaleidoscope_nether$",
+    "path": "^loot_table/blocks/doll_4\\.json$"
+  },
+  {
+    "namespace": "^kaleidoscope_nether$",
+    "path": "^loot_table/blocks/doll_5\\.json$"
+  },
+  {
+    "namespace": "^kaleidoscope_nether$",
+    "path": "^loot_table/blocks/doll_6\\.json$"
+  },
+  {
+    "namespace": "^kaleidoscope_nether$",
+    "path": "^loot_table/blocks/doll_7\\.json$"
+  },
+  {
+    "namespace": "^kaleidoscope_nether$",
+    "path": "^loot_table/blocks/doll_8\\.json$"
+  },
+  {
+    "namespace": "^kaleidoscope_nether$",
+    "path": "^recipe/pressing_tub/warped_bucket\\.json$"
+  },
+  {
+    "namespace": "^minersdelight$",
+    "path": "^data_maps/item/cup_variant\\.json$"
+  },
+  {
+    "namespace": "^pineapple_delight$",
+    "path": "^recipe/chopping_board/add/cheese_slice\\.json$"
+  },
+  {
+    "namespace": "^pineapple_delight$",
+    "path": "^recipe/chopping_board/add/pineapple_cake_slice\\.json$"
+  },
+  {
+    "namespace": "^pineapple_delight$",
+    "path": "^recipe/pot/modify/pineapple_fried_rice\\.json$"
+  },
+  {
+    "namespace": "^pineapple_delight$",
+    "path": "^recipe/stockpot/modify/pineapple_ice_cream\\.json$"
+  },
+  {
+    "namespace": "^pineapple_delight$",
+    "path": "^recipe/stockpot/modify/pineapple_milk_shake\\.json$"
+  },
+  {
+    "namespace": "^spectrum$",
+    "path": "^recipe/citrine_powder_from_citrine_block\\.json$"
+  },
+  {
+    "namespace": "^spectrum$",
+    "path": "^recipe/moonstone_powder_from_moonstone_block\\.json$"
+  },
+  {
+    "namespace": "^spectrum$",
+    "path": "^recipe/onyx_powder_from_onyx_block\\.json$"
+  },
+  {
+    "namespace": "^spectrum$",
+    "path": "^recipe/topaz_powder_from_topaz_block\\.json$"
+  },
+  {
+    "namespace": "^trailandtales_delight$",
+    "path": "^recipe/chopping_board/add/cheese_slice\\.json$"
+  },
+  {
+    "namespace": "^trailandtales_delight$",
+    "path": "^recipe/chopping_board/add/cherry_cake_slice\\.json$"
+  },
+  {
+    "namespace": "^trailandtales_delight$",
+    "path": "^recipe/chopping_board/add/cherry_cheese_pie_slice\\.json$"
+  },
+  {
+    "namespace": "^trailandtales_delight$",
+    "path": "^recipe/chopping_board/add/cherry_petal_from_leaves\\.json$"
+  },
+  {
+    "namespace": "^trailandtales_delight$",
+    "path": "^recipe/chopping_board/add/cherry_petal_from_petals\\.json$"
+  },
+  {
+    "namespace": "^trailandtales_delight$",
+    "path": "^recipe/steamer/add/cooked_pitcher_taro\\.json$"
+  },
+  {
+    "namespace": "^trailandtales_delight$",
+    "path": "^recipe/stockpot/modify/ancient_coffee\\.json$"
+  },
+  {
+    "namespace": "^trailandtales_delight$",
+    "path": "^recipe/stockpot/modify/cherry_petal_tea\\.json$"
+  },
+  {
+    "namespace": "^trailandtales_delight$",
+    "path": "^recipe/stockpot/modify/pitcher_plant_tea\\.json$"
+  },
+  {
+    "namespace": "^trailandtales_delight$",
+    "path": "^recipe/stockpot/modify/torchflower_tea\\.json$"
+  },
+  {
+    "namespace": "^youkaisfeasts$",
+    "path": "^recipe/steamer_lid_from_planks_stonecutting\\.json$"
+  },
+  {
+    "namespace": "^youkaisfeasts$",
+    "path": "^recipe/steamer_pot\\.json$"
+  },
+  {
+    "namespace": "^youkaisfeasts$",
+    "path": "^recipe/steamer_rack_from_bamboo_block_stonecutting\\.json$"
+  },
+  {
+    "namespace": "^youkaisfeasts$",
+    "path": "^tags/item/wine\\.json$"
+  }
+]

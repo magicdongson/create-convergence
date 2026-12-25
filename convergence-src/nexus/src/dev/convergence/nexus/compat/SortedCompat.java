@@ -66,6 +66,10 @@ public final class SortedCompat {
         return l;
     }
 
+    private static final java.util.Set<String> VAULTS = java.util.Set.of("create:item_vault", "create_connected:item_silo", "immersiveengineering:silo");
+
+    public static boolean isVault(net.minecraft.world.level.block.Block b) { return VAULTS.contains(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b).toString()); }
+
     private static int vaults = -1, wait;
 
     /** Vaults come after the chests that Sorted opens by itself, so the two never move the same stack. */

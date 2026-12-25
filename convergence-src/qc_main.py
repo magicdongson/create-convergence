@@ -187,7 +187,7 @@ chapter("brass", "&6II · Brass Age", "create:precision_mechanism", "main", "Hea
       "b.portal", -2.5, 0),
     Q("b.burner", "item:create:blaze_burner", None, "Put the caught Blaze under your Basin and feed it coal or wood with right-click. It is hotter than a Firebox and needs no fan. Recipes marked &6Heated&r work now: brass, steel and many more.",
       ["a.wolfram", "b.empty"], 0, 0, size=1.25, xp=60),
-    Q("b.cake", "item:create:blaze_cake", None, "Feed the burner one of these and its flame turns blue. That is what &6Superheated&r recipes ask for.", "b.burner", 0, 2, opt=True),
+    Q("b.cake", "item:create:blaze_cake", None, "Feed the burner one of these and its flame turns blue. That is what &6Superheated&r recipes ask for. High-Cetane Biodiesel through a straw does the same.", "b.burner", 0, 2, opt=True),
     Q("b.brass", "item:create:brass_ingot", None, "One copper and one zinc in a Basin, with a mixer above and a burning Blaze below. You get two ingots. Make a lot: the rest of this tier asks for little else.\n"
       "@img:st_brass", "b.burner", 4, -1.5, size=1.25, xp=60),
     Q("b.sheet", "item:create:brass_sheet", None, "Press a brass ingot, just like iron.", "b.brass", 4, -3.5),
@@ -197,7 +197,7 @@ chapter("brass", "&6II · Brass Age", "create:precision_mechanism", "main", "Hea
     Q("b.precision", "item:create:precision_mechanism", None, "Start with a gold sheet on a belt or Depot. Deployers add a cogwheel, then a large cogwheel, then a &bwolfram nugget&r. Repeat that five times.\n"
       "@card:create:sequenced_assembly/precision_mechanism\n"
       "---\n"
-      "It does not always work out, but a failed one gives back useful parts.\n"
+      "It does not always work out, but a failed one gives back useful parts. With steel, the &6Engineer's Workbench&r makes them one by one and never fails.\n"
       "This one part opens the way to robot arms, Iron's &dArcane Anvil&r, Ars Nouveau's Enchanting Apparatus and most boss eyes.", ["b.deployer", "b.casing"], 7.5, 0, size=1.75, sh="gear", sub="Now with tungsten", xp=200),
     Q("b.crafter", "item:create:mechanical_crafter", None, "Place several side by side, one for each square of the recipe. Use the wrench to point their arrows at each other until they all lead to one corner. Put the ingredients in and give them rotation.\n"
       "They craft shapes up to 9x9: Crushing Wheels first, and one day the &6Creative Blaze Cake&r.\n"
@@ -210,7 +210,7 @@ chapter("brass", "&6II · Brass Age", "create:precision_mechanism", "main", "Hea
       "They hurt. Do not stand between them.", ["b.crafter", "a.mill"], 9, -5.5, size=1.25, xp=60),
     Q("b.arm", "item:create:mechanical_arm", None, "Hold the arm and right-click the blocks it should take from, then the ones it should give to. Then place it. One arm can serve a whole room of machines.\n"
       "@recipe:create:mechanical_arm", "b.precision", 10, 1.5, xp=100),
-    Q("b.vault", "item:create:item_vault", None, "A chest for factories. Place them in a row or a square and they join into one. The Brass Terminal can read them all.\n"
+    Q("b.vault", "item:create:item_vault", None, "A chest for factories. Place them in a row or a square and they join into one. The Brass Terminal can read them all. Steel plates make three at once.\n"
       "@recipe:create:item_vault", "b.casing", 8, -3.5),
     Q("b.funnel", "item:create:brass_funnel", None, "Stick it on a chest or a machine to push items in or pull them out. Right-click it with an item to let only that one through.", "b.casing", 8, -1.5, opt=True),
     Q("b.sturdy", "item:create:sturdy_sheet", None, "Powdered obsidian, a spoonful of lava and two hits of the press. Trains run on it.\n"

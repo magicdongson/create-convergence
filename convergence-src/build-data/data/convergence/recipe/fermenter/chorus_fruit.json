@@ -1,0 +1,17 @@
+{
+  "type": "immersiveengineering:fermenter",
+  "energy": 6400,
+  "input": {
+    "item": "minecraft:chorus_fruit"
+  },
+  "fluid": {
+    "amount": 100,
+    "id": "immersiveengineering:ethanol"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

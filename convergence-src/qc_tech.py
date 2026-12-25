@@ -41,7 +41,7 @@ chapter("extras", "&3Create Extras", "create_connected:brass_gearbox", "tech", "
     Q("v.hose", "item:create:hose_pulley", None, "Lower its hose into a big lake or a sea of lava. If the pool is large enough, it never runs dry.", "v.pulley", 8, 0, opt=True),
     Q("v.glue", "item:create:super_glue", None, "Click two corners of a box. All the blocks in it now stick together and move as one.", "v.intro", 2, 2),
     Q("v.schem", "item:create:schematicannon", None, "Load a schematic, put chests with blocks beside it and add gunpowder. It shoots your building into place, block by block.", "v.glue", 4, 2, size=1.25, xp=80),
-    Q("v.track", "item:create:track", None, "Lay two pieces and let the game draw the curve between them. Then add a station, build a train and give it a schedule.", "b.sturdy", 4, -3.5, hvis=True),
+    Q("v.track", "item:create:track", None, "Lay two pieces and let the game draw the curve between them. Then add a station, build a train and give it a schedule. For a long line, make them from &7steel&r and treated wood, twelve at a time.", "b.sturdy", 4, -3.5, hvis=True),
     Q("v.steam", "item:create:steam_engine", None, "Put it on a tank with water, and heat the tank from below. More tanks and more fire give more power. The engine itself needs &7steel&r.", ["v.intro", "ie.steel"], 0, -2),
     Q("v.display", "item:create:display_link", None, "Click a machine or a chest with it, then place it behind a sign or a board. The board now shows what is going on there.", "v.intro", 0, 2, opt=True),
     Q("v.link", "item:create:redstone_link", None, "Two of these with the same pair of items talk to each other through walls. No more redstone dust across the floor.", "v.intro", -2, 0),

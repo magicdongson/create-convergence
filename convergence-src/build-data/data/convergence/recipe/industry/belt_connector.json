@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FPF"
+  ],
+  "key": {
+    "F": {
+      "item": "immersiveengineering:hemp_fabric"
+    },
+    "P": {
+      "tag": "c:plates/plastic"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "create:belt_connector"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

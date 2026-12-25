@@ -91,6 +91,7 @@ final class Quests {
     /** Opens every quest once and compares its panel with the window. A panel taller than the window has to scroll. */
     static void pages() {
         create();
+        srv(p -> p.setInvulnerable(true)); // the full pack's winter kills
         run(ClientQuestFile::openGui);
         sleep(1500);
         record Page(Quest q, int over) {}
@@ -149,6 +150,7 @@ final class Quests {
 
     static void main() {
         create();
+        srv(p -> p.setInvulnerable(true)); // the full pack's winter kills
         check("the quest book opens", client(() -> ClientQuestFile.openGui() != null));
         sleep(1500);
         Quest q = show("Unravelling");
@@ -190,7 +192,9 @@ final class Quests {
                 double fx = x, fy = y;
                 if (!client(() -> { book().updateGui((int) fx, (int) fy, 0F); return w.isMouseOver(); })) continue;
                 click(x, y, 0);
-                if (emi()) { key(GLFW.GLFW_KEY_ESCAPE); sleep(400); break; }
+                until(() -> book() == null || book().getViewedQuest() != wood, 400); // the recipe screen may take a moment in the full pack
+                if (client(() -> book() == null)) until(Quests::emi, 3000);
+                if (emi()) { key(GLFW.GLFW_KEY_ESCAPE); until(() -> book() != null, 4000); sleep(400); break; }
                 went = client(() -> book() != null && book().getViewedQuest() == quest("Table Manners"));
             }
             if (went) break;
