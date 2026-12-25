@@ -29,5 +29,6 @@ Run from `convergence-src`. In a git worktree set `PRISM_DATA` (Prism's data fol
 - That clone also has old uncommitted work, plus a first try at this change in `convergence-src/wildorchard` that this branch replaces.
 
 ## Parallel work, each on its own branch with its own handoff
-- `legendary-monsters`: full integration of Legendary Monsters (`HANDOFF-legendary-monsters.md`).
-- `quest-rewards`: new quest rewards and quests in any order (`HANDOFF-quest-rewards.md`).
+- `wip-legendary-monsters`: full integration of Legendary Monsters, unfinished snapshot (`HANDOFF-legendary-monsters.md`).
+- `wip-quest-rewards`: new quest rewards and quests in any order, unfinished snapshot (`HANDOFF-quest-rewards.md`).
+- If `legendary-monsters` or `quest-rewards` exist without `wip-`, they are newer.
