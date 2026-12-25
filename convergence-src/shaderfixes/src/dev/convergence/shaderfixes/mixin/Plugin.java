@@ -16,7 +16,7 @@ public final class Plugin implements IMixinConfigPlugin {
         if (mixin.endsWith("BclibAutoFixMixin")) return LoadingModList.get().getModFileById("bclib") != null;
         if (mixin.endsWith("ExmiUpgradeOrbMixin")) return LoadingModList.get().getModFileById("extra_mod_integrations_irons_spellbooks") != null;
         boolean iris = LoadingModList.get().getModFileById("iris") != null;
-        if (!iris && (mixin.endsWith("LateDrawsMixin") || mixin.endsWith("IrisEclipseUniformMixin") || mixin.endsWith("AtmosphericsEclipseMixin") || mixin.endsWith("AtmosphericsPackTypeMixin") || mixin.endsWith("AtmosphericsRealShadersMixin"))) return false;
+        if (!iris && (mixin.endsWith("LateDrawsMixin") || mixin.endsWith("IrisEclipseUniformMixin") || mixin.endsWith("AtmosphericsEclipseMixin") || mixin.endsWith("AtmosphericsPackTypeMixin") || mixin.endsWith("AtmosphericsMistMixin") || mixin.endsWith("AtmosphericsRealShadersMixin"))) return false;
         if (mixin.contains(".Atmospherics") || mixin.contains(".IrisEclipse")) return LoadingModList.get().getModFileById("aeronauticswinds") != null;
         return true;
     }

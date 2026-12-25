@@ -627,6 +627,10 @@ Stats without a display name (they showed as `attribute.name...` in Nexus) are n
 
 ## Effects a shader pack cannot show (`convergence-src/shaderfixes`)
 Iris hides everything drawn with a shader a mod brings itself (`allowUnknownShaders=false`), without a message. `LateDraws` catches those draws in `RenderType.draw` and draws them after the pack's picture, behind whatever is in front; `latest.log` names each one once ("The shader pack cannot show ..."). It covers draws through a `RenderType` only, not a mod's own vertex buffers, and late effects do not go behind the pack's clouds.
+
+Create: Atmospherics fakes half see-through with rows of stripes in `veil_coverage.png` when a pack is on. Drawn late, these were hairlines in the sky and white banded sheets. `LateDraws.striped` turns the row back into transparency, never thicker than the vertex colour. Do not draw late effects with `position_tex_color`: it drops everything fainter than 0.1 and gives soft glows a hard edge.
+
+Eclipse's `TAA_UPSCALING` leaves the depth small in a corner of the screen, so late effects were hidden by a shrunken landscape. `LateDepth` enlarges it once a frame. `Mist` replaces the Sea of Clouds with a few smooth layers.
 Create: Atmospherics' solar eclipse is drawn by the pack itself: `lib/convergence_eclipse.glsl` in Eclipse Convergence, fed by the uniform `convergenceEclipse` from `PackEclipse`. To see one: `/atmospherics event start solar_eclipse`, darkest about halfway (2 minutes); `/tick rate 200` hurries it.
 Test: `run.py NAME script --shaders PACK.zip ...`. After changing the pack: `tools/make_pack_patch.py "Eclipse Convergence"`.
 

@@ -41,6 +41,7 @@ public final class LateSunBeams {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL || held == null) return;
         Consumer<VertexConsumer> beams = held;
         held = null;
+        LateDepth.ready();
         BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
         drawing = true;
         try {
