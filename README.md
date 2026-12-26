@@ -1,7 +1,7 @@
 <!-- Made by tools/showcase.py after every push. Do not edit. -->
 # Create: Convergence
 
-Everything runs on gears. **188** mods, **1006** quests, **3,336** custom recipes, **16** mods made for this pack.
+Everything runs on gears. **188** mods, **1006** quests, **3,375** custom recipes, **16** mods made for this pack.
 
 This is the short version. **[Download the full interactive page](../../releases/download/showcase-page/create-convergence.html)** and open it in a browser. Both are rebuilt after every push.
 
@@ -9,6 +9,10 @@ This is the short version. **[Download the full interactive page](../../releases
 
 ## What's new
 
+
+**2026-12-26**
+
+- Iron's own recipes back next to the pack's: 39 items can be made either way
 
 **2026-12-25**
 
@@ -23,7 +27,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - Stockpots, jams and juices make three portions
 - Rain that falls in one place gets players there wet and cools them
 - Add quests for the Somber Key, the Eye Crystal and the Void Sword
-- Connect Legendary Monsters to the rest of the pack
 
 ## What do you want to do?
 
