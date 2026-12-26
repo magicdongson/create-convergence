@@ -120,7 +120,8 @@ The user's goal: no spell is completely locked behind a random mob encounter.
 - [ ] Look at every chapter's layout, most of all Coffee & Infusions (38 new quests) and Legends.
 
 ### Rain
-- [ ] Rain that falls in one place wets and cools a player standing in it, and nobody beside it.
+- [x] Rain that falls in one place wets and cools a player standing in it, and nobody beside it.
+  - **Seen 2026-12-25:** full server, natural weather, two players 12 blocks apart for 20 seconds: the one in the shower got wet (0 to 200) and was heading for 21 degrees in a place of 26; the other stayed dry at 25. When the shower moved on, the first one dried.
 
 ### Together
 - [ ] A dedicated server with this branch's jars and configs starts, and a client joins and plays.
