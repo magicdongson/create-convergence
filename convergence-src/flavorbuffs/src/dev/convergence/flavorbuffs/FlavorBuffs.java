@@ -167,7 +167,7 @@ public final class FlavorBuffs {
         // the food's own effects are there already, with their infusion; time adds up in Stacking
         for (Given g : given(stack, food, by)) if (g.chance >= 1 || player.getRandom().nextDouble() < g.chance) {
             MobEffect m = g.effect.getEffect().value();
-            if (m.isInstantenous()) m.applyInstantenousEffect(player, player, player, g.effect.getAmplifier(), 1);  // like a potion, once
+            if (m.isInstantenous()) m.applyInstantenousEffect(null, null, player, g.effect.getAmplifier(), 1);  // like a potion, once; from nobody, or a server without PvP stops the damage
             else player.addEffect(new MobEffectInstance(g.effect));
         }
         if (by != null) Infusions.eaten(player, by);

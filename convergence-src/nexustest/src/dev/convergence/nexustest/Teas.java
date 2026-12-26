@@ -35,6 +35,11 @@ final class Teas {
         });
     }
 
+    /** Tenths of damage ever taken, golden hearts included. */
+    private static int hurt() {
+        return server(p -> p.getStats().getValue(net.minecraft.stats.Stats.CUSTOM.get(net.minecraft.stats.Stats.DAMAGE_TAKEN)) + p.getStats().getValue(net.minecraft.stats.Stats.CUSTOM.get(net.minecraft.stats.Stats.DAMAGE_ABSORBED)));
+    }
+
     /** Every Essence: all its recipes, and what bread infused with it gives. Reads the recipes and infusions of the mod itself. */
     private static void essences() {
         var all = server(p -> p.level().getRecipeManager().getRecipes().stream().filter(r -> r.id().toString().startsWith("flavorbuffs:essence/")).toList());
@@ -56,10 +61,12 @@ final class Teas {
                 check(id + " from " + base.getHoverName().getString() + " x" + out.getCount(), out.is(made.getItem()) && out.getCount() == 6);
             }
             var food = craft(new ItemStack(Items.BREAD), made.copyWithCount(1));
-            srv(p -> p.setHealth(id.contains("healing") ? 2 : p.getMaxHealth()));
+            srv(p -> { p.invulnerableTime = 0; p.setHealth(id.contains("healing") ? 2 : p.getMaxHealth()); });
             float before = server(p -> p.getHealth());
+            int hurtBefore = hurt();
             var got = eat(food);
             float after = server(p -> p.getHealth());
+            int hurt = hurt() - hurtBefore;  // golden hearts from the bread take some of it
             boolean ok = true;
             for (String g : gives.getOrDefault(id, List.of("none"))) {
                 String[] w = g.split(":");
@@ -67,10 +74,10 @@ final class Teas {
                 String effect = named ? w[0] + ":" + w[1] : "minecraft:" + w[0], rest = String.join(":", java.util.Arrays.copyOfRange(w, named ? 2 : 1, w.length));
                 var type = BuiltInRegistries.MOB_EFFECT.get(ResourceLocation.parse(effect));
                 if (type == null) ok = false;
-                else if (type.isInstantenous()) ok &= id.contains("healing") ? after - before >= 16 : id.contains("harming") ? before - after > 6 && after > 0 : got.stream().noneMatch(x -> x.startsWith(effect));
+                else if (type.isInstantenous()) ok &= id.contains("healing") ? after - before >= 16 : id.contains("harming") ? hurt >= 100 && after > 0 : got.stream().noneMatch(x -> x.startsWith(effect));
                 else ok &= got.contains(effect + ":" + rest + (rest.contains(":") ? "" : ":0"));
             }
-            check(food.getHoverName().getString() + " gives " + got + (before == after ? "" : " health " + before + " to " + after), ok);
+            check(food.getHoverName().getString() + " gives " + got + (before == after ? "" : " health " + before + " to " + after) + (hurt > 0 ? " hurt " + hurt / 10.0 : ""), ok);
         }
     }
 
@@ -108,7 +115,7 @@ final class Teas {
         });
         check("a food with speed of its own keeps the essence's too: " + both, both.contains("hidden_effect") && both.contains("9600"));
         check("a plain potion makes no essence", craft(potion("minecraft:strength"), new ItemStack(Items.DRAGON_BREATH), new ItemStack(Items.NETHERITE_SCRAP)).isEmpty());
-        check("a plain long potion of another kind makes no essence", craft(potion("minecraft:long_slowness"), new ItemStack(Items.DRAGON_BREATH), new ItemStack(Items.NETHERITE_SCRAP)).isEmpty());
+        check("a plain potion of a leveled kind makes no essence", craft(potion("minecraft:slowness"), new ItemStack(Items.DRAGON_BREATH), new ItemStack(Items.NETHERITE_SCRAP)).isEmpty());
         try {
             Script.tips("tips teas wildorchard:sun_fern_tea wildorchard:ice_fern_tea wildorchard:golden_sun_tea wildorchard:golden_ice_tea wildorchard:twin_fern_tea wildorchard:iraqi_chai".split(" "));
             Script.tips("tips essences flavorbuffs:strength_essence flavorbuffs:swiftness_essence flavorbuffs:regeneration_essence flavorbuffs:fire_resistance_essence flavorbuffs:night_vision_essence minecraft:bread[flavorbuffs:infusion=\"mighty\"] minecraft:bread[flavorbuffs:infusion=\"nocturnal\"]".split(" "));

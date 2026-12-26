@@ -7,11 +7,11 @@ Everything from this round in one branch, on top of `origin/main` 8ce20ef. **Con
 |---|---|---|
 | One toast per jam | done, checked in game | `HANDOFF-jam-toast.md` |
 | Stockpots, jams and juices make three | done; recipes load in game, cooking a pot not tried | below |
-| Legendary Monsters | done; static checks only, never started on this base | `HANDOFF-legendary-monsters.md` |
+| Legendary Monsters | done; loads in game with the full pack, its content not played | `HANDOFF-legendary-monsters.md` |
 | Quest rewards, any order | done; checked in game with 8 mods | `HANDOFF-quest-rewards.md` |
-| Essences: stronger, six per craft, one per potion effect (43) | done; see "Test" | below |
+| Essences: stronger, six per craft, one per potion effect (43) | done, checked in game (128 of 128) | below |
 
-The combined tree was regenerated and passes `validate.py`, `gen_quests.py` and `tools/quest_flow.py` (same three `MISSING LINK` lines as `main`). **The combination itself has not been started in game.**
+The combined tree was regenerated and passes `validate.py`, `gen_quests.py` and `tools/quest_flow.py` (same three `MISSING LINK` lines as `main`). The whole merged pack starts, makes a world and passes `teas` (2026-12-25). The `order` quest test and Legendary Monsters' own content were not run on it.
 
 ## Three portions
 - `gen/modules/99b_three_portions.py` raises 105 stockpot recipes and 11 hand-made juices; the mixer juices are in `72_lso.py`, Wild Orchard's in `wildorchard/data.py`.
@@ -30,7 +30,7 @@ The combined tree was regenerated and passes `validate.py`, `gen_quests.py` and 
 - Quest rewards gave the old `jam_toast`; they now give apple, plum, pear, cherry, orange and lemon ones.
 
 ## Before merging into `main`
-1. Start the full pack in a new world: `run.py NAME script --script nexustest/jam_toast.txt --all --without voxy --without hdr_mod` with the jars of this branch through `--jar`, and the `order` test of the quest branch.
+1. Run the `order` test of the quest branch on the full pack, with this branch's jars through `--without NAME.jar --jar PATH` (write `.jar`: `--without nexus` also drops nexuslib).
 2. Go through "Not tested" in `HANDOFF-legendary-monsters.md`.
 3. Update the changed jars (`convergence-1.0.0.jar`, `wildorchard.jar`, `flavorbuffs.jar`), `minecraft/config/flavorbuffs-common.toml` and `minecraft/config/ftbquests` on the server and all clients together, with the server stopped.
 
