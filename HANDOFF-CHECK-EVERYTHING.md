@@ -1,4 +1,4 @@
-# Handoff: check everything before this goes into `main`
+# Handoff: three open tasks, then check everything before this goes into `main`
 
 Branch `convergence-next`, 2026-12-25. **Do not merge it into `main` until every box below is checked and the user says so.**
 Do not trust the notes of earlier sessions: check each point again, in the game where it says so, and write what you saw next to the box.
@@ -19,6 +19,34 @@ Left out on purpose: `showcase` (the website, its own history), `wip-legendary-m
 2. `validate.py` needs this branch's jars: make a folder of links to the played mods with `minecraft/mods/*.jar` of this branch on top, and use that as `PACK_MODS`.
 3. Test games: `run.py NAME TEST --all --without voxy --without hdr_mod`, and for each own jar `--without NAME.jar --jar PATH`. Write `.jar`: `--without nexus` also drops nexuslib and the game stops. `nexus` and `questitems` are replaced by the runner.
 4. Batch tests into few launches. Stop only games you started.
+
+## Still to build: three requests from the user (2026-12-25), none started
+Do these on this branch, then go through the checks. The leads come from reading the code; nothing was reproduced in game.
+
+### 1. Cooling and warming coats: three per craft instead of one
+- [ ] `legendarysurvivaloverhaul:cooling_coat_1..3` and `heating_coat_1..3` ("Warming Coat" in game) give **3**.
+- Levels 1 and 2 use the mod's own recipes, so they need an override. Level 3 is already overridden in `build-data/data/legendarysurvivaloverhaul/recipe/`; no module names it, so a general rule writes it (it is listed in `build-data/routing_report.json`). Set the count in a module that runs after that one, on top of its recipe, like `99b_three_portions.py` does.
+- Level 2 takes three of level 1, and level 3 three of level 2, so one craft then feeds the next.
+- The user named cooling and warming only. Thermal coats (one of each) stay at one unless they say otherwise.
+- [ ] Quest texts (`l.sew`, `l.coat` in `qc_world.py`) and the recipe viewer agree with it.
+
+### 2. Bug: mana from armor stays after the armor is taken off. Audit how all armor buffs apply
+- [ ] Reproduce it first: note max mana, put on one piece, take it off, compare. `/attribute @s irons_spellbooks:max_mana get` and the same for `ars_nouveau:ars_nouveau.perk.max_mana` show whether a modifier stays or only the shown pool is wrong. Also look at **current** mana above the new maximum.
+- Suspects, not confirmed:
+  - Ars 'n Spells joins the two mana pools (`minecraft/config/ars_n_spells-server.toml`: `iss_primary`, `respect_armor_bonuses = true`) and copies armor bonuses from one pool to the other. Try it with that option off.
+  - `alloygear` `AlloyBonuses.tick`: set bonuses by hand, every 10 ticks. Thaumium gives 50 max mana for two pieces, and mana regeneration and spell power for four. `set` removes the modifier at 0; check that it does for every attribute, and that it is not saved with the player.
+  - `supergear` `ConvergenceArmor`: +200 max mana for Iron's and +200 for Ars, as attributes of the item; the set bonus in `Powers.java`.
+  - Armor trims (`alloygear_trims.json`, `TrimData`), enchantments, Ars perks and threads, Curios.
+- [ ] Then audit every armor and set bonus in the pack, not only mana: health, speed, spell power, flight, night vision, resistances. Each must come once, and go when the piece is taken off, breaks, is swapped by hotkey or armor stand, or on death, respawn, logout and changing dimension.
+- [ ] Players who already carry a stuck bonus get rid of it.
+- [ ] Write it as a test in `nexustest`: for each armor item put it on, take it off, and compare all attributes with before. `SuperArmor.java` is a start.
+
+### 3. Every armor has built-in temperature attributes
+- [ ] List every armor piece in the pack from the running game (not from file names) with its heat, cold and thermal resistance, and find the ones with nothing.
+- Values are data files of Legendary Survival, `data/<mod>/legendarysurvivaloverhaul/temperature/items/<item>.json`: `heat_resistance`, `cold_resistance`, `thermal_resistance`, `temperature`. `gen/modules/78_climate.py` (`ARMOR`, `PIECES`) and `92c_legendary_gaps.py` (`ARMOR`) write them for some sets. Constantan's set bonus and the Convergence Armor give thermal resistance in code.
+- [ ] Give the missing ones values that fit the material and stage: fur and leather against cold, light and desert armor against heat, fire and nether armor against heat, end-game armor both. Keep the scale of `78_climate.py`, and leave room for coats so they stay worth making.
+- [ ] The values show in the tooltip, count in game, and go away with the armor (point 2). Coats add to them and do not replace them.
+- [ ] Make `pack_audit.py` or a module stop on an armor without values, so a new mod cannot bring one in unnoticed.
 
 ## Checks
 ### Build

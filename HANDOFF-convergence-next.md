@@ -1,6 +1,6 @@
 # Handoff: branch `convergence-next` (2026-12-25)
 
-Everything from this round in one branch, on top of `origin/main` 8ce20ef. **Continue here.** Not merged into `main`. Check everything first: `HANDOFF-CHECK-EVERYTHING.md`.
+Everything from this round in one branch, on top of `origin/main` 8ce20ef. **Continue here.** Not merged into `main`. Open tasks and the full checklist: `HANDOFF-CHECK-EVERYTHING.md`.
 
 ## What is in it
 | Work | State | Details |
