@@ -7,6 +7,8 @@
 - mods/flavorbuffs.jar: foods give effects that fit what they are. Edit config/flavorbuffs.json, then run /flavorbuffs reload. The effects show in food tooltips.
 - mods/wildorchard.jar: trees rarely carry fruit. Chop it on the chopping board for slices and a seed, and grow that fruit's own tree. Slices make jams, juices, pies and dried fruit. A picked wild fruit may grow back after some days. Olives are pitted; coconuts, carrots, black apples, gildfruit, root fruit and golden, enchanted and honeyed apples are sliced and keep what is special about them. Edit config/wildorchard-common.toml.
 - mods/supergear.jar: Convergence Armor, the last armor. Alt + C over a piece in the inventory opens its colors: plates, trim and glow. A dye in the crafting grid colors the plates, a water cauldron washes it. Edit supergear-server.toml.
+- mods/tetheredcam.jar: freecam. F6 flies the camera up to 32 blocks away while your body stays put. The mouse wheel changes the speed. Settings: Mods > Freecam > Config.
+- Death markers on the map stand on your gravestone, not where you died.
 - Coffee: coffee bushes grow wild in jungles and savannas (new areas; traders also sell beans). Roast, grind and brew it for Speed, Haste and Quick Hands.
 - Infusions: put any food or drink in the crafting grid with a reagent: redstone, glowstone, coffee, washed redstone, gold, blaze powder, packed ice, ghast tear, source gem, ender pearl, echo shard, wither rose, or blaze powder with gunpowder. Strong ones cost you something when they end. Coffee and washed redstone together are dangerous. See the quest chapter "Coffee & Infusions".
 - mods/create_wizardry, ftb-quests/library/teams (copied from ATM10).

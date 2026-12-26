@@ -1,0 +1,17 @@
+{
+  "key.tetheredcam.toggle": "Freecam",
+  "tetheredcam.on": "Freecam on. Scroll to change speed",
+  "tetheredcam.off": "Freecam off",
+  "tetheredcam.speed": "Freecam speed: %s blocks per second",
+  "tetheredcam.configuration.title": "Freecam",
+  "tetheredcam.configuration.section.tetheredcam.client.toml": "Freecam",
+  "tetheredcam.configuration.section.tetheredcam.client.toml.title": "Freecam",
+  "tetheredcam.configuration.maxDistance": "Longest distance",
+  "tetheredcam.configuration.maxDistance.tooltip": "How many blocks the camera may be from your body. Never more than 32.",
+  "tetheredcam.configuration.speed": "Starting speed",
+  "tetheredcam.configuration.speed.tooltip": "Blocks per second. The mouse wheel changes it while you fly.",
+  "tetheredcam.configuration.throughBlocks": "Fly through blocks",
+  "tetheredcam.configuration.throughBlocks.tooltip": "Off: walls stop the camera.",
+  "tetheredcam.configuration.exitOnDamage": "Stop when hurt",
+  "tetheredcam.configuration.exitOnDamage.tooltip": "Return to your body as soon as you take damage."
+}

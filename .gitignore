@@ -47,6 +47,7 @@ minecraft/config/ars_nouveau/search_index/
 minecraft/options.txt.player
 !minecraft/mods/packview.jar
 !minecraft/mods/worldrules.jar
+!minecraft/mods/tetheredcam.jar
 !minecraft/mods/firebox.jar
 !minecraft/mods/wildorchard.jar
 !minecraft/mods/nexus.jar

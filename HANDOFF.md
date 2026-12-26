@@ -433,13 +433,13 @@ Curios, Backpacked storage with augments and options, crafting, Sorted's sorting
 - Obscure Tooltips 4.2.5 crashes when the first tooltip of a session is made for an empty item. Nexus avoids that call; other mods may not.
 
 ### Server zip (Crafty 4)
-- Contents: the NeoForge 21.1.268 server install, `config` without client files, and every mod except the client-only ones: IrisExtension, blurperfected, dioramaframed, dynamicsurroundings, emi_enchanting, emiffect, entity_model_features, entity_texture_features, immersiveoverlays, iris, livinghorizons, packview, questitems, remi, shaderfixes, sodium, sorted, thinoutline, voxy (not Voxy World Gen), weatherglass, Toadlib. Not in the repo; make a new one after every pack update.
+- Contents: the NeoForge 21.1.268 server install, `config` without client files, and every mod except the client-only ones: IrisExtension, blurperfected, dioramaframed, dynamicsurroundings, emi_enchanting, emiffect, entity_model_features, entity_texture_features, immersiveoverlays, iris, livinghorizons, packview, questitems, remi, shaderfixes, sodium, sorted, tetheredcam, thinoutline, voxy (not Voxy World Gen), weatherglass, Toadlib. Not in the repo; make a new one after every pack update.
 - Crafty always runs `java -jar <file> nogui` on an imported zip, so a small `server.jar` in the zip starts NeoForge with its argument files.
 - Linux hosts need `-Djava.awt.headless=true`: Create Aeronautics loads Java's desktop code and crashes the server without display libraries. The starter sets it.
 
 ### Testing without opening the game
 A dedicated NeoForge server loads the pack with no window (about 100 s): install it from Prism's own `neoforge-21.1.268-installer.jar --installServer`, link in `minecraft/mods`, copy `minecraft/config`, bind it to 127.0.0.1.
-- Leave out: IrisExtension, blurperfected, dioramaframed, dynamicsurroundings, emi_enchanting, emiffect, entity_model_features, entity_texture_features, immersiveoverlays, iris, livinghorizons, packview, questitems, remi, shaderfixes, sodium, sorted, thinoutline, voxy (not voxyworldgen), weatherglass, Toadlib.
+- Leave out: IrisExtension, blurperfected, dioramaframed, dynamicsurroundings, emi_enchanting, emiffect, entity_model_features, entity_texture_features, immersiveoverlays, iris, livinghorizons, packview, questitems, remi, shaderfixes, sodium, sorted, tetheredcam, thinoutline, voxy (not voxyworldgen), weatherglass, Toadlib.
 - On Windows, if it dies with "Unable to establish loopback connection", add `-Djdk.net.unixdomain.tmpdir=C:/nonexistent` to the Java arguments.
 - Normal: 66 `Parsing error loading recipe` lines, all for mods that aren't installed.
 - It can't check menus, textures, shaders, sounds or keys.
@@ -714,3 +714,11 @@ The Arcane Pipe crash fix was checked in the whole pack: all pipes, pump and sip
 - Quest pictures: render once with the old and once with the new bundle, and commit only those that differ between the two.
 - **Terminal page in Nexus:** the item on the cursor belongs to the menu that is really open, not to the terminal's menu behind it. The list asked the wrong one, so a click on an empty cell did nothing. Now a held item goes in anywhere, and one dragged from a slot is stored when the button is let go. Test: `run.py NAME terminals --only nexus,brassterminal,create,sorted,emi,ftbquests --part terminal` (45 checks).
 - **Quest names:** `quest_engine.py` read the mods' names only from this checkout's own mods folder. In a worktree that holds just our jars, so titles were made from ids ("Thehunter", "Ingot Steel"), and that was pushed. It now uses `PACK_MODS` and stops if the names are missing. `run.py NAME pages --all ...` opens every quest and checks a few names.
+
+## 2026-12-25: freecam, death markers on the gravestone
+- **Freecam** (`tetheredcam`, own mod, client only): F6 flies the camera away from the body, never more than 32 blocks from eyes or feet (`TetheredCam.LIMIT`; the setting can only make it shorter). The wheel changes the speed, sprint is faster.
+  The camera entity stays the player and only the camera's place and direction change (`CameraMixin`), so the HUD, effects and other mods go on as usual. Movement keys are hidden from everybody else through `KeyMapping.isDown`, so a train or airship is not steered either.
+  It ends on damage, death, teleport and change of dimension. Settings: Mods > Freecam. It flies through blocks unless `throughBlocks` is off, so on a server where that counts as cheating, turn it off.
+- **Death markers** (`worldrules`: `Graves`, `GraveWaypoints`, `GraveDeathMixin`, `GravePlacedMixin`): YAGM's stone flies 3 to 6 blocks and then falls, Diorama marked the place of death. The server now tells the owner where the stone stands (or where its contents dropped) and the client moves the marker.
+  Marker and stone are matched by the time of death. Also works for stones on airships and for players who left before the stone landed (until the server restarts). **Server and clients need the new `worldrules.jar`.** Old markers do not move.
+- Test: `run.py NAME freecam --only nexus,tetheredcam,worldrules,yagm,diorama,sable,sodium,create,ftbquests,emi` (`--part flight` or `graves` for one half; `--part server` with `nexustest/server.py`).

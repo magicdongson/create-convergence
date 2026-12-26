@@ -94,6 +94,7 @@ public final class NexusTest {
                     case "heat" -> Heat.main();
                     case "tips" -> Tips.main();
                     case "siphon" -> Siphon.main();
+                    case "freecam" -> Flight.main();
                     case "heals" -> HealSpells.main();
                     case "modular" -> ModularTools.main(); case "together" -> { ModularTools.main(); Glance.main(); Tips.main(); Quests.pages(); }
                     case "wild" -> Heat.wild();

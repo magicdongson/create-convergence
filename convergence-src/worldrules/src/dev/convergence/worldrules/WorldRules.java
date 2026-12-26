@@ -50,6 +50,7 @@ public final class WorldRules {
         NeoForge.EVENT_BUS.register(this);
         NeoForge.EVENT_BUS.addListener(Coats::tooltip);
         modBus.addListener(WorldRules::packs);
+        Graves.register(modBus);
     }
 
     public static final String TOP_PACK = "mod/worldrules_convergence_top";

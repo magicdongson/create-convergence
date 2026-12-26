@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="tetheredcam"
+version="1.0.0"
+displayName="Freecam"
+authors="Generated for this instance"
+description='''Press F6 to fly the camera away from your body, up to 32 blocks. Your body stays where it is. Settings: Mods > Freecam > Config.'''
+
+[[dependencies.tetheredcam]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.tetheredcam]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="CLIENT"
+
+[[mixins]]
+config="tetheredcam.mixins.json"
