@@ -171,14 +171,14 @@ qs = [
       "s.book", 0, 2, opt=True),
     Q("s.netherite", "item:irons_spellbooks:netherite_mage_chestplate", None, "Let a Deployer put netherite on your wizard robe, or use a Smithing Table. It protects like netherite and still helps your spells.", "s.pyro", -2, 2, opt=True),
     Q("s.rapier", "item:irons_spellbooks:amethyst_rapier", None, "A light blade that hits fast. Chain and amethyst go onto weapon parts on an assembly line.", "s.pyro", -2, 3.5, opt=True),
-    Q("s.orbs", "check", "School orbs", "Every school has an &dUpgrade Orb&r that makes its spells stronger. You need an Upgrade Orb, runes of that school and one trophy from a boss or beast.\n"
-      "By hand it takes seven runes. &6A Mechanical Mixer needs only four&r, so use the mixer.\n"
+    Q("s.orbs", "check", "School orbs", "Every school has an &dUpgrade Orb&r that makes its spells stronger. There are two ways: an Upgrade Orb with &eeight runes&r of that school, or fewer runes and one trophy from a boss or beast.\n"
+      "With a trophy it takes seven runes by hand. &6A Mechanical Mixer needs only four&r.\n"
       "@img:st_orbs\n"
-      "@recipe:irons_spellbooks:fire_upgrade_orb", ["m.orb", "g.intro"], 6, 0, size=1.5, sh="hexagon", icon="irons_spellbooks:upgrade_orb", xp=100),
+      "@card:irons_spellbooks:fire_upgrade_orb\n---\nWithout a trophy:\n@card:convergence:irons_original/fire_upgrade_orb", ["m.orb", "g.intro"], 6, 0, size=1.5, sh="hexagon", icon="irons_spellbooks:upgrade_orb", xp=100),
 ]
 for i, (sch, trophy, nm) in enumerate(SCH):
-    qs.append(Q(f"s.orb.{sch}", f"item:irons_spellbooks:{sch}_upgrade_orb", f"{nm} orb".replace("&", "&"), f"Craft or mix an Upgrade Orb with {sch.title()} Runes and &6{trophy.split(':')[1].replace('_', ' ')}&r{', or a &6' + ALT[sch] + '&r from Legendary Monsters' if sch in ALT else ''}. By hand it takes seven runes, in a mixer four. Put the orb on your armor or book at the Arcane Anvil.\n"
-                + (f"@recipe:irons_spellbooks:{sch}_upgrade_orb" if i < 3 else ""), "s.orbs", 8.5 + (i % 5) * 1.8, -2 + (i // 5) * 2.6, xp=120))
+    qs.append(Q(f"s.orb.{sch}", f"item:irons_spellbooks:{sch}_upgrade_orb", f"{nm} orb".replace("&", "&"), f"Craft or mix an Upgrade Orb with {sch.title()} Runes and &6{trophy.split(':')[1].replace('_', ' ')}&r{', or a &6' + ALT[sch] + '&r from Legendary Monsters' if sch in ALT else ''}. By hand it takes seven runes, in a mixer four. Without the trophy, ring the orb with eight runes. Put the orb on your armor or book at the Arcane Anvil.\n"
+                + (f"@card:irons_spellbooks:{sch}_upgrade_orb" if i < 3 else ""), "s.orbs", 8.5 + (i % 5) * 1.8, -2 + (i // 5) * 2.6, xp=120))
 qs += [
     Q("s.catacombs", "kill:irons_spellbooks:catacombs_zombie", None, "They come in groups in the Catacombs. Fight in the doorway and keep something with fire ready.", "s.orb.blood", 14, -4.2, opt=True),
     Q("s.apoth", "kill:irons_spellbooks:apothecarist", None, "It throws potions at you. Get close quickly, and take the brews and ink it leaves behind.", "s.ink", 6, -3.8, opt=True),

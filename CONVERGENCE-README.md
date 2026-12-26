@@ -17,12 +17,12 @@
 - Precision Mechanism needs a wolfram nugget.
 - C&A motors and alternators need wolfram rods. The Tesla Coil needs an Energized Core.
 - Electrum = 2 gold + crushed mithril, mixed with heat.
-- Arcane Anvil, Scroll Forge and Alchemist Cauldron need Create parts.
+- Iron's Spells: every crafting recipe the pack changed also works the original way. Arcane Anvil, Scroll Forge, Alchemist Cauldron, rings, staffs and orbs can be made with Create or with Iron's own recipe.
 - Gyroscopic Mechanism needs arcane essence. Levitite needs amber.
 - Fossil armor is crafted from wolfram armor. Wolfram and Bostrox gear need Precision Mechanisms.
 - Clogger armor upgrades netherite armor; flaming ruby gear takes a netherite ingot.
 - The 8 Cataclysm eyes are made in a Mechanical Crafter. The quest book orders the bosses from easiest to hardest: Harbinger, Leviathan, Ignis and Maledictus, Scylla, Ender Guardian, Ancient Remnant, Netherite Monstrosity.
-- Each school orb needs a boss or beast trophy.
+- A school orb takes eight runes. With a boss or beast trophy it takes seven by hand, or four in a mixer.
 - Creative Blaze Cake (5x5 mechanical craft) leads to the creative motor, energy, tank and crate.
 - Convergence Armor needs the best armor set of every big mod, plus a Creative Blaze Cake and boss trophies for each piece.
 

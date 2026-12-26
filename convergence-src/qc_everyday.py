@@ -102,7 +102,7 @@ chapter("collect", "&eThe Collection", "minecraft:bookshelf", "guide", "For thos
     Q("co.fly", items("upfall:dusk_glider", "wan_ancient_beasts:hang_glider", S + "elytra", "betterend:elytra_armored", "betterend:elytra_crystalite", CA + "ignitium_elytra_chestplate"),
       "Frequent Flyer", "From a few feathers to burning wings. Six ways not to hit the ground.", "co.start", 3, 2, size=1.25, sh="hexagon", sub="Six pairs of wings", xp=500),
     Q("co.orbs", items(*(I + s + "_upgrade_orb" for s in "fire ice lightning holy ender blood evocation nature mana cooldown protection".split())),
-      "Orbital", "One orb for each school of Iron's Spells, and three for the mage behind them. Many of them ask for a trophy from a boss or beast.", "co.start", -3, 2, size=1.5, sh="gear", sub="Eleven upgrade orbs", xp=800),
+      "Orbital", "One orb for each school of Iron's Spells, and three for the mage behind them. A trophy from a boss or beast saves you runes.", "co.start", -3, 2, size=1.5, sh="gear", sub="Eleven upgrade orbs", xp=800),
     Q("co.eyes", items(*(CA + e + "_eye" for e in "desert flame mech void monstrous abyss storm cursed".split())),
       "All Eyes on You", "Each eye points the way to a boss of Cataclysm. Eight eyes, eight very bad days.", "co.orbs", -5.5, 2, size=1.5, sh="gear", sub="Eight eyes", xp=800),
     Q("co.worlds", "dim:minecraft:the_nether+dim:minecraft:the_end+dim:upfall:the_upfall", "Stamps in the Passport", "Set foot in the Nether, the End and The Upfall.", "co.start", 0, 3, size=1.5, sh="gear", icon="minecraft:filled_map",
