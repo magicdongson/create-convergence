@@ -10,7 +10,7 @@ Do not trust the notes of earlier sessions: check each point again, in the game 
 | `legendary-monsters` | Legendary Monsters in recipes, progression and quests | `HANDOFF-legendary-monsters.md` |
 | `quest-rewards` | new rewards for all quests, any order | `HANDOFF-quest-rewards.md` |
 | `convergence-next` itself | 43 Essences, six per craft | `HANDOFF-convergence-next.md` |
-| `main` up to f660472 | local rain wets and cools players | commit text |
+| `main` up to 01efb193 | local rain wets and cools players, thermometer in terminals, temperature on modded armor | commit text |
 
 Left out on purpose: `showcase` (the website, its own history), `wip-legendary-monsters` and `wip-quest-rewards` (old snapshots; the finished branches replace them).
 
