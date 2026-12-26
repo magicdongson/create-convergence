@@ -1,4 +1,4 @@
-# Handoff: three open tasks, then check everything before this goes into `main`
+# Handoff: four open tasks, then check everything before this goes into `main`
 
 Branch `convergence-next`, 2026-12-25. **Do not merge it into `main` until every box below is checked and the user says so.**
 Do not trust the notes of earlier sessions: check each point again, in the game where it says so, and write what you saw next to the box.
@@ -20,7 +20,7 @@ Left out on purpose: `showcase` (the website, its own history), `wip-legendary-m
 3. Test games: `run.py NAME TEST --all --without voxy --without hdr_mod`, and for each own jar `--without NAME.jar --jar PATH`. Write `.jar`: `--without nexus` also drops nexuslib and the game stops. `nexus` and `questitems` are replaced by the runner.
 4. Batch tests into few launches. Stop only games you started.
 
-## Still to build: three requests from the user (2026-12-25), none started
+## Still to build: four requests from the user (2026-12-25), none started
 Do these on this branch, then go through the checks. The leads come from reading the code; nothing was reproduced in game.
 
 ### 1. Cooling and warming coats: three per craft instead of one
@@ -47,6 +47,19 @@ Do these on this branch, then go through the checks. The leads come from reading
 - [ ] Give the missing ones values that fit the material and stage: fur and leather against cold, light and desert armor against heat, fire and nether armor against heat, end-game armor both. Keep the scale of `78_climate.py`, and leave room for coats so they stay worth making.
 - [ ] The values show in the tooltip, count in game, and go away with the armor (point 2). Coats add to them and do not replace them.
 - [ ] Make `pack_audit.py` or a module stop on an armor without values, so a new mod cannot bring one in unnoticed.
+
+### 4. Iron's Spells: more than one way to every spell
+The user's goal: no spell is completely locked behind a random mob encounter.
+- [ ] Start with a table from the running game: every spell of every school (Iron's Spells and its addons: Cataclysm Spellbooks, Farmer's Spell and others), its rarity, whether the Scroll Forge can make it, and every other source: chests, mob and boss drops, traders, quests, recipes. Mark each spell whose only source is a random drop or meeting a certain mob. **Check the focus and ink too**: a spell that can be forged is still locked if its focus comes from one mob only.
+- [ ] Every marked spell gets at least one way the player can plan and work towards, and better two of different kinds. Ideas, not decided:
+  - more focus items per school that are crafted, grown or mined. `FOCUS` in `gen/modules/30_irons.py` already adds some; blood has only mob drops there, so look at it first
+  - a recipe for the scroll itself in the pack's own machines and magic (Ars imbuement or apparatus, Occultism ritual, Thaumaturge, Create)
+  - a scroll as a quest reward, a trader or an exchange of scrolls for one of choice
+  - loot in structures that can be searched for, besides the mob
+- Boss and Eldritch spells may stay late and dear, and the boss drop should stay the quicker or better way. They must not depend on luck alone: a boss that can be summoned or tracked down counts as a plan, a rare spawn does not.
+- [ ] Nothing gets cheaper than its stage: compare with the spell's rarity and level, and run `tools/pack_audit.py loops` and `tools/dupe_check.py`. Mind the recycling of scrolls (`scrollRecycleChance = 0.5`) and merging (`scrollMerging`) in `irons_spellbooks-server.toml`.
+- [ ] The recipe viewer shows each new way, and the magic quests (`qc_magic.py`) tell the player about them.
+- [ ] A check stops when a spell has no planned source, so a new addon cannot bring in a locked one.
 
 ## Checks
 ### Build
