@@ -137,11 +137,20 @@ final class Flight {
     static BlockPos stone(BlockPos around) {
         return server(p -> {
             for (BlockPos b : BlockPos.betweenClosed(around.offset(-40, -40, -40), around.offset(40, 40, 40)))
-                if (p.level().isInWorldBounds(b) && p.level().hasChunkAt(b) && p.level().getBlockEntity(b) instanceof GraveStoneBlockEntity && !seen.contains(b)) return b.immutable();
+                if (p.level().isInWorldBounds(b) && p.level().getBlockEntity(b) instanceof GraveStoneBlockEntity && !seen.contains(b)) return b.immutable();
             return null;
         });
     }
     static List<Waypoint> deaths() { return client(() -> List.copyOf(WaypointStore.get().all().stream().filter(w -> w.kind == Waypoint.Kind.DEATH && !w.deleted).toList())); }
+
+    static String falling() {
+        return server(p -> {
+            var b = new StringBuilder();
+            for (var e : p.serverLevel().getAllEntities()) if (e instanceof it.hurts.sskirillss.yagm.entity.FallingGraveEntity)
+                b.append(e.position()).append(" ticks ").append(e.tickCount).append(" motion ").append(e.getDeltaMovement()).append(" ticking ").append(p.serverLevel().isPositionEntityTicking(e.blockPosition())).append("; ");
+            return b + "server tick " + p.server.getTickCount() + ", player " + p.position() + " alive " + p.isAlive();
+        });
+    }
 
     static void die(String what) {
         srv(p -> { p.setInvulnerable(false); p.getInventory().add(new ItemStack(Items.DIAMOND, 3)); });
@@ -149,9 +158,9 @@ final class Flight {
         srv(p -> p.hurt(p.damageSources().genericKill(), Float.MAX_VALUE));
         check(what + ": dead", until(() -> !mc.player.isAlive(), 5000));
         BlockPos[] g = {null};
-        for (int i = 0; i < 60 && g[0] == null; i++) { sleep(250); g[0] = stone(at); }
+        for (int i = 0; i < 60 && g[0] == null; i++) { sleep(250); g[0] = stone(at); if (g[0] == null && i % 8 == 7) log("  falling: " + falling()); }
         check(what + ": a gravestone stands at " + g[0] + ", died at " + at, g[0] != null);
-        if (g[0] == null) return;
+        if (g[0] == null) { run(() -> mc.player.respawn()); until(() -> mc.player.isAlive() && mc.screen == null, 10000); return; }
         seen.add(g[0]);
         sleep(600);
         var d = deaths();
@@ -173,6 +182,7 @@ final class Flight {
         die("without the flight");
         config("setFallingGraveEnabled", falling);
         if (net.neoforged.fml.ModList.get().isLoaded("sable")) ship();
+        lost();
         BlockPos g = seen.stream().findFirst().orElse(null);
         if (g != null) { cmd("tp @s " + (g.getX() + 6) + " " + g.getY() + " " + g.getZ() + " 90 5"); sleep(1500); shot("07_marker_and_stone"); }
     }
@@ -200,6 +210,7 @@ final class Flight {
         BlockPos w = d == null ? null : new BlockPos(d.x, d.y, d.z);
         boolean stands = server(p -> p.level().getBlockEntity(w == null ? at : w) instanceof GraveStoneBlockEntity);
         check("on a ship: died at " + at + ", the marker is at " + w, w != null && !w.equals(at) && w.closerThan(at, 24));
+        if (w != null) seen.add(w);
         log("the stone is " + (stands ? "in the world, not on the ship" : "on the ship"));
         run(() -> mc.player.respawn());
         until(() -> mc.player.isAlive() && mc.screen == null, 10000);
@@ -207,6 +218,52 @@ final class Flight {
         if (w != null) run(() -> { Vec3 v = Vec3.atCenterOf(w).subtract(mc.player.getEyePosition()); mc.player.setYRot((float) Math.toDegrees(Math.atan2(-v.x, v.z))); mc.player.setXRot(20); });
         sleep(1500);
         shot("09_ship_stone");
+    }
+
+    static void type(String command) { run(() -> mc.player.connection.sendCommand(command)); sleep(700); }
+    /** The newest chat lines, the last one first. */
+    @SuppressWarnings("unchecked")
+    static List<String> chat(int n) {
+        return client(() -> {
+            try {
+                var f = net.minecraft.client.gui.components.ChatComponent.class.getDeclaredField("allMessages"); f.setAccessible(true);
+                return ((List<net.minecraft.client.GuiMessage>) f.get(mc.gui.getChat())).stream().limit(n).map(m -> m.content().getString()).toList();
+            } catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+        });
+    }
+
+    /** /graves: every gravestone not emptied yet, on the map again although Diorama forgets all but three. */
+    static void lost() {
+        cmd("execute in minecraft:the_nether run forceload add 0 0 12 12");
+        sleep(3000);
+        cmd("execute in minecraft:the_nether run fill -8 98 -8 20 98 20 netherrack");
+        cmd("execute in minecraft:the_nether run fill -8 99 -8 20 106 20 air");
+        cmd("execute in minecraft:the_nether run tp @s 6 99 6");
+        sleep(4000);
+        die("in the Nether");
+        run(() -> { for (var w : List.copyOf(WaypointStore.get().all())) if (w.kind == Waypoint.Kind.DEATH) WaypointStore.get().remove(w); });
+
+        int all = seen.size();
+        type("graves");
+        var c = chat(all + 1);
+        c.forEach(l -> log("  " + l));
+        check("/graves counts all " + all, c.get(all).startsWith(all + " lost graves"));
+        check("the Nether's is the last", c.get(0).contains("in the Nether"));
+        check("no stone on a ship is given its storage place", c.stream().noneMatch(l -> l.matches("-?\\d{6,}.*")));
+        shot("10_list");
+        type("graves map");
+        check("it says so: " + chat(1), chat(1).get(0).contains("Marked"));
+        check("all are marked: " + deaths().size(), deaths().size() == all && deaths().stream().map(w -> new BlockPos(w.x, w.y, w.z)).toList().containsAll(seen));
+        type("graves map");
+        check("marking twice adds nothing", deaths().size() == all);
+        BlockPos g = seen.stream().filter(b -> server(p -> p.serverLevel().getBlockEntity(b) instanceof GraveStoneBlockEntity)).findFirst().orElseThrow();
+        cmd("tp @s " + (g.getX() + 1.5) + " " + g.getY() + " " + (g.getZ() + 0.5));
+        sleep(1500);
+        run(() -> mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(g), net.minecraft.core.Direction.EAST, g, false)));
+        sleep(800);
+        type("graves");
+        check("an emptied grave is off the list: " + chat(all).get(all - 1), chat(all).get(all - 1).startsWith((all - 1) + " lost graves"));
+        seen.remove(g);
     }
 
     /** On a dedicated server: once while watching, and once where the player leaves before the stone has landed. */
@@ -224,6 +281,8 @@ final class Flight {
         sleep(20000);
         Lan.connect("joined again");
         onStone("after leaving", 4000);
+        type("graves map");
+        check("/graves works for a player without rights: " + chat(1), chat(1).get(0).contains("Marked") && deaths().size() == 2);
         Lan.say("left");
     }
     static void onStone(String what, int ms) {

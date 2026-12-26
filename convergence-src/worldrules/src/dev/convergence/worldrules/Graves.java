@@ -8,6 +8,7 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -38,6 +39,18 @@ public final class Graves {
         @Override public Type<Landed> type() { return TYPE; }
     }
 
+    /** A grave to mark on the map, and the marker's name. */
+    public record Spot(String dimension, BlockPos pos, String name) {
+        static final StreamCodec<RegistryFriendlyByteBuf, Spot> CODEC = StreamCodec.composite(
+                ByteBufCodecs.STRING_UTF8, Spot::dimension, BlockPos.STREAM_CODEC, Spot::pos, ByteBufCodecs.STRING_UTF8, Spot::name, Spot::new);
+    }
+    /** The answer to /graves map. */
+    public record Show(List<Spot> spots) implements CustomPacketPayload {
+        public static final Type<Show> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("worldrules", "show_graves"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Show> CODEC = Spot.CODEC.<List<Spot>>apply(ByteBufCodecs.list()).map(Show::new, Show::spots);
+        @Override public Type<Show> type() { return TYPE; }
+    }
+
     private record Waiting(String dimension, BlockPos pos, long died) {
         void send(ServerPlayer p) { if (p.connection.hasChannel(Landed.TYPE)) PacketDistributor.sendToPlayer(p, new Landed(dimension, pos, Math.max(0, System.currentTimeMillis() - died))); }
     }
@@ -46,9 +59,12 @@ public final class Graves {
     private static final Map<UUID, List<Waiting>> WAITING = new HashMap<>();
 
     static void register(IEventBus modBus) {
-        modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").optional().playToClient(Landed.TYPE, Landed.CODEC, (m, c) -> {
-            if (ModList.get().isLoaded("diorama")) GraveWaypoints.landed(m);
-        }));
+        boolean map = ModList.get().isLoaded("diorama");
+        modBus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").optional()
+                .playToClient(Landed.TYPE, Landed.CODEC, (m, c) -> { if (map) GraveWaypoints.landed(m); })
+                .playToClient(Show.TYPE, Show.CODEC, (m, c) -> c.player().displayClientMessage(Component.literal(
+                        !map ? "The map mod Diorama is missing." : GraveWaypoints.show(m.spots()) ? "Marked on your map." : "The map is not ready yet."), false)));
+        if (ModList.get().isLoaded("yagm")) NeoForge.EVENT_BUS.addListener(LostGraves::register);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> {
             var list = WAITING.remove(e.getEntity().getUUID());
             if (list != null && e.getEntity() instanceof ServerPlayer p) list.forEach(w -> w.send(p));
@@ -69,7 +85,9 @@ public final class Graves {
         CompoundTag t = grave.getCompound(TAG);
         grave.remove(TAG);
         UUID owner = t.getUUID("player");
-        var w = new Waiting(level.dimension().location().toString(), inWorld(level, pos), t.getLong("time"));
+        BlockPos seen = inWorld(level, pos);
+        if (!seen.equals(pos)) LostGraves.remember(level, grave, seen);
+        var w = new Waiting(level.dimension().location().toString(), seen, t.getLong("time"));
         ServerPlayer p = level.getServer().getPlayerList().getPlayer(owner);
         if (p != null) w.send(p); else WAITING.computeIfAbsent(owner, k -> new ArrayList<>()).add(w);
     }
@@ -85,6 +103,17 @@ public final class Graves {
             org.slf4j.LoggerFactory.getLogger("worldrules").warn("Sable has changed: no world position for a gravestone on a ship", e);
             return pos;
         }
+    }
+
+    static final String SEEN = "worldrules_seen";
+    /** Sable keeps ships beyond this, far outside what players reach. */
+    private static final int SHIPYARD = 10_000_000;
+
+    /** Where a player finds this gravestone. On a ship that is not loaded: where it was when the stone landed, or null if nobody noted it. */
+    static BlockPos whereSeen(ServerLevel level, BlockPos pos, CompoundTag record) {
+        BlockPos w = inWorld(level, pos);
+        if (!w.equals(pos) || Math.abs(pos.getX()) < SHIPYARD && Math.abs(pos.getZ()) < SHIPYARD) return w;
+        return record.contains(SEEN) ? BlockPos.of(record.getLong(SEEN)) : null;
     }
 
     private Graves() {}

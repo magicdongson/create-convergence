@@ -32,6 +32,27 @@ final class GraveWaypoints {
         moves.add(new Move(m.dimension(), m.pos(), now - m.age(), now + PATIENCE));
     }
 
+    /** Marks graves the way Diorama marks deaths: a beam, and gone when the player gets there. addAll does not drop all but three, as add does. */
+    static boolean show(List<Graves.Spot> spots) {
+        WaypointStore store = WaypointStore.get();
+        if (store == null) return false;
+        List<Waypoint> fresh = new ArrayList<>();
+        for (Graves.Spot s : spots) {
+            Waypoint w = store.all().stream().filter(x -> x.kind == Waypoint.Kind.DEATH && !x.deleted && x.dimension.equals(s.dimension())
+                    && x.x == s.pos().getX() && x.y == s.pos().getY() && x.z == s.pos().getZ()).findFirst().orElse(null);
+            if (w == null) {
+                w = new Waypoint(s.name(), s.pos().getX(), s.pos().getY(), s.pos().getZ(), s.dimension(), 0xFF606464);
+                w.kind = Waypoint.Kind.DEATH;
+                moved.add(w.id);
+                fresh.add(w);
+            }
+            w.setShownOn(true, true, true);
+        }
+        store.addAll(fresh);
+        store.changed();
+        return true;
+    }
+
     private static boolean move(Move m) {
         WaypointStore store = WaypointStore.get();
         if (store == null) return false;
