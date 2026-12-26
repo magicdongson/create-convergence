@@ -11,7 +11,7 @@
       "tag": "c:foods/raw_pork"
     },
     {
-      "tag": "c:drinks/milk"
+      "item": "farmersdelight:milk_bottle"
     }
   ],
   "result": {

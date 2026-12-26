@@ -11,7 +11,7 @@
       "tag": "c:foods/bread"
     },
     {
-      "tag": "c:drinks/milk"
+      "item": "farmersdelight:milk_bottle"
     }
   ],
   "result": {

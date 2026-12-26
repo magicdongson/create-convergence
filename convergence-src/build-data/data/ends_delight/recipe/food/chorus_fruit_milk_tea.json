@@ -2,7 +2,7 @@
   "type": "kaleidoscope_cookery:stockpot",
   "ingredients": [
     {
-      "tag": "c:drinks/milk"
+      "item": "farmersdelight:milk_bottle"
     },
     {
       "type": "neoforge:compound",

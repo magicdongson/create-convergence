@@ -22,9 +22,6 @@
       "item": "minecraft:magma_cream"
     },
     {
-      "item": "minecraft:lava_bucket"
-    },
-    {
       "item": "minecraft:magma_cream"
     }
   ],
@@ -34,5 +31,6 @@
   },
   "carrier": {
     "item": "minecraft:bucket"
-  }
+  },
+  "soup_base": "minecraft:lava"
 }

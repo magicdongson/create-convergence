@@ -11,7 +11,7 @@
       "item": "minecraft:crimson_fungus"
     },
     {
-      "tag": "c:drinks/milk"
+      "item": "farmersdelight:milk_bottle"
     },
     {
       "tag": "c:foods/pasta"
