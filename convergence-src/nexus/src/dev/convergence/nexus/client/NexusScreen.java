@@ -1,6 +1,7 @@
 package dev.convergence.nexus.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import dev.convergence.nexus.compat.SupergearCompat;
 import dev.convergence.nexus.Locks;
 import dev.convergence.nexus.Nexus;
 import dev.convergence.nexus.NexusMenu;
@@ -56,13 +57,17 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     private final List<Page> pages = new ArrayList<>();
     private Page page;
     private EditBox search;
-    private int rows, head, pageH, invY, hotY, tabScroll, searchScroll, wornScroll, builtRevision = -1, age;
+    private int rows, head, pageH, invY, hotY, tabScroll, searchScroll, wornScroll, buffScroll, builtRevision = -1, age;
     /** The panes the player opened, and those of them that are shown now: some need a certain page, or more room. */
     private final List<Pane> open = new ArrayList<>();
     private List<Pane> shown = List.of(Pane.MODEL);
     /** Where the page and the buttons right of it start, and how wide it all is. */
     private int mainX = PANE_W, railX = PANE_W + MAIN_W + 4, wide = railX + RAIL;
     private boolean swallowRelease;
+    /** The effects in the Convergence Armor's one big effect are listed in place of the character. */
+    private boolean buffsOpen;
+    /** Where the big effect was drawn, to click it. Null while it is not on screen. */
+    private int[] buffsAt;
     private List<ItemStack> found = List.of();
     private final PackUi.Pane packPane;
     private final RecipeBook book;
@@ -722,7 +727,11 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
             g.drawWordWrap(font, s.getHoverName(), x + 8, y + 104, LEFT_W - 14, Ui.text());
             return;
         }
-        List<MobEffectInstance> fx = ClientConfig.get(ClientConfig.EFFECTS) ? List.copyOf(menu.player.getActiveEffects()) : List.of();
+        MobEffectInstance big = SupergearCompat.big(menu.player);
+        buffsAt = null;
+        if (big == null) buffsOpen = false;
+        if (buffsOpen) { drawBuffs(g, big, x, y, mx, my); return; }
+        List<MobEffectInstance> fx = ClientConfig.get(ClientConfig.EFFECTS) ? SupergearCompat.shown(menu.player) : List.of();
         // the level sits on its own line, and the model is cut off below it, however tall the hat
         String level = Integer.toString(menu.player.experienceLevel);
         int lx = (left + right - font.width(level)) / 2, ly = y + 7;
@@ -741,10 +750,65 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
             MobEffectInstance e = fx.get(i);
             g.blit(ex, ey, 0, 18, 18, minecraft.getMobEffectTextures().get(e.getEffect()));
             if (e.getAmplifier() > 0) Ui.corner(g, Integer.toString(e.getAmplifier() + 1), ex + 18, ey + 18, 0xFFFFFFFF);
-            if (Ui.in(mx, my, ex, ey, 18, 18)) tip.lines = Descriptions.with(List.of(effectName(e),
+            if (e == big) {
+                buffsAt = new int[]{ex, ey, 18, 18};
+                if (Ui.in(mx, my, ex, ey, 18, 18)) tip.lines = Descriptions.with(List.of(effectName(e), buffCount(SupergearCompat.buffs()).copy().withStyle(ChatFormatting.GRAY),
+                        Component.translatable("nexus.buffs.open").withStyle(ChatFormatting.GOLD)));
+            } else if (Ui.in(mx, my, ex, ey, 18, 18)) tip.lines = Descriptions.with(List.of(effectName(e),
                     MobEffectUtil.formatDuration(e, 1f, minecraft.level.tickRateManager().tickrate()).copy().withStyle(ChatFormatting.GRAY)));
         }
         if (shown < fx.size()) g.drawString(font, "+" + (fx.size() - shown), x + 6 + shown * 18 + 2, y + h - 20, Ui.dim(), Ui.glass());
+    }
+
+    private static final int BUFF_COLS = 5;
+
+    private int buffRows() { return (paneH() - 36) / 18; }
+
+    private static Component buffCount(List<SupergearCompat.Buff> buffs) { return Component.translatable("nexus.buffs.count", buffs.stream().filter(SupergearCompat.Buff::on).count(), buffs.size()); }
+
+    private void drawBuffs(GuiGraphics g, MobEffectInstance big, int x, int y, int mx, int my) {
+        List<SupergearCompat.Buff> buffs = SupergearCompat.buffs();
+        buffsAt = new int[]{x + 4, y + 4, LEFT_W - 8, 22};
+        boolean over = Ui.in(mx, my, x + 4, y + 4, LEFT_W - 8, 22);
+        g.blit(x + 6, y + 6, 0, 18, 18, minecraft.getMobEffectTextures().get(big.getEffect()));
+        Ui.label(g, effectName(big), x + 28, y + 6, LEFT_W - 34, over ? Ui.accent() : Ui.text());
+        Ui.label(g, buffCount(buffs), x + 28, y + 16, LEFT_W - 34, Ui.dim());
+        if (over) tip.lines = Descriptions.with(List.of(effectName(big), Component.translatable("nexus.buffs.close").withStyle(ChatFormatting.GOLD)));
+        int rows = (buffs.size() + BUFF_COLS - 1) / BUFF_COLS, fit = buffRows();
+        buffScroll = Math.clamp(buffScroll, 0, Math.max(0, rows - fit));
+        for (int i = buffScroll * BUFF_COLS; i < Math.min(buffs.size(), (buffScroll + fit) * BUFF_COLS); i++) {
+            int[] at = buffAt(i);
+            SupergearCompat.Buff b = buffs.get(i);
+            if (!b.on()) g.setColor(0.35f, 0.35f, 0.35f, 0.6f);
+            com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+            g.blit(at[0], at[1], 0, 18, 18, minecraft.getMobEffectTextures().get(b.effect()));
+            g.setColor(1, 1, 1, 1);
+            if (b.on() && b.amplifier() > 0) Ui.corner(g, Integer.toString(b.amplifier() + 1), at[0] + 18, at[1] + 18, 0xFFFFFFFF);
+            if (!Ui.in(mx, my, at[0], at[1], 18, 18)) continue;
+            g.fill(at[0], at[1], at[0] + 18, at[1] + 18, 0x40FFFFFF);
+            tip.lines = Descriptions.with(List.of(effectName(b.shown()), Component.translatable(b.on() ? "nexus.buffs.on" : "nexus.buffs.off").withStyle(b.on() ? ChatFormatting.GREEN : ChatFormatting.RED)));
+        }
+        if (rows > fit) {
+            int track = fit * 18, bar = Math.max(8, track * fit / rows);
+            g.fill(x + LEFT_W - 5, y + 30, x + LEFT_W - 3, y + 30 + track, 0x40000000);
+            int at = y + 30 + (track - bar) * buffScroll / (rows - fit);
+            g.fill(x + LEFT_W - 5, at, x + LEFT_W - 3, at + bar, Ui.accent());
+        }
+    }
+
+    /** Where an effect of the list is drawn. */
+    private int[] buffAt(int i) {
+        int n = i - buffScroll * BUFF_COLS;
+        return new int[]{paneX(Pane.MODEL) + 5 + n % BUFF_COLS * 18, topPos + BODY + 30 + n / BUFF_COLS * 18};
+    }
+
+    private boolean clickBuff(double mx, double my) {
+        List<SupergearCompat.Buff> buffs = SupergearCompat.buffs();
+        for (int i = buffScroll * BUFF_COLS; i < Math.min(buffs.size(), (buffScroll + buffRows()) * BUFF_COLS); i++) {
+            int[] at = buffAt(i);
+            if (pressed(mx, my, at[0], at[1], 18, 18)) { SupergearCompat.toggle(buffs.get(i)); return true; }
+        }
+        return false;
     }
 
     public static Component effectName(MobEffectInstance e) {
@@ -891,6 +955,12 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
             Ui.click();
             return true;
         }
+        if (button == 0 && shows(Pane.MODEL) && buffsAt != null && pressed(mx, my, buffsAt[0], buffsAt[1], buffsAt[2], buffsAt[3])) {
+            buffsOpen = !buffsOpen;
+            buffScroll = 0;
+            return true;
+        }
+        if (button == 0 && shows(Pane.MODEL) && buffsOpen && clickBuff(mx, my)) return true;
         if (button == 0) {
             for (int i = tabScroll; i < Math.min(pages.size(), tabScroll + tabsThatFit()); i++)
                 if (pressed(mx, my, leftPos + (i - tabScroll) * TAB, topPos, TAB, TAB)) { select(pages.get(i)); return true; }
@@ -937,6 +1007,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
                 searchScroll = Math.clamp(searchScroll - (long) Math.signum(dy), 0, Math.max(0, (found.size() + FOUND_COLS - 1) / FOUND_COLS - foundRows()));
                 return true;
             }
+            if (pane == Pane.MODEL && buffsOpen) { buffScroll -= (int) Math.signum(dy); return true; } // kept in range when it is drawn
             if (pane == Pane.CRAFT) { book.scroll(dy); return true; }
             if (pane == Pane.ACCESSORIES) {
                 int over = Math.max(0, ((size(NexusMenu.G_CURIOS) + 4) / 5 + (size(NexusMenu.G_TOOLS) + 4) / 5) * 18 + 4 - (paneH() - 14));

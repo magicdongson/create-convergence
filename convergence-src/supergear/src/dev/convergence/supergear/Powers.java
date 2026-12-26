@@ -46,12 +46,14 @@ import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 /** What the armor does beyond its attributes: flight, night vision and breathing from single pieces, and the full set. */
 final class Powers {
@@ -66,14 +68,17 @@ final class Powers {
     /** What the armor remembers about its wearer. The cooldown, the health and whether they were flying are saved with the player. */
     static final class State {
         static final Codec<State> CODEC = RecordCodecBuilder.create(i -> i.group(Codec.LONG.fieldOf("ready").forGetter(s -> s.ready),
-                Codec.FLOAT.fieldOf("health").forGetter(s -> s.health), Codec.BOOL.optionalFieldOf("flying", false).forGetter(s -> s.flying)).apply(i, State::new));
-        /** Game times: when the second life is ready, until when nothing hurts, when healing goes on, when the current second of damage began. */
+                Codec.FLOAT.fieldOf("health").forGetter(s -> s.health), Codec.BOOL.optionalFieldOf("flying", false).forGetter(s -> s.flying),
+                Codec.STRING.listOf().optionalFieldOf("switched", List.of()).forGetter(s -> List.copyOf(s.switched))).apply(i, State::new));
+        /** Game times: when the second life is ready, until when nothing hurts, when healing and the good effects go on, when the current second of damage began. */
         long ready, safe, heal, second;
         float taken, health, restore;
         boolean worn, flying;
+        /** Good effects that are not as the config has them at first. */
+        Set<String> switched = Set.of();
 
         State() {}
-        State(long ready, float health, boolean flying) { this.ready = ready; this.health = health; this.flying = flying; }
+        State(long ready, float health, boolean flying, List<String> switched) { this.ready = ready; this.health = health; this.flying = flying; this.switched = Set.copyOf(switched); }
     }
 
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, SuperGear.ID);
@@ -108,6 +113,7 @@ final class Powers {
         bus.addListener(Powers::login);
         bus.addListener(Powers::respawn);
         bus.addListener(Powers::breathe);
+        bus.addListener(EventPriority.HIGHEST, Powers::disarm);
         bus.addListener(EventPriority.LOWEST, Powers::invulnerable);
         // first, so that mods which wound limbs or fill meters by damage see the small number; last, so that nobody raises it again
         bus.addListener(EventPriority.HIGHEST, Powers::reduce);
@@ -131,6 +137,7 @@ final class Powers {
     private static void login(PlayerEvent.PlayerLoggedInEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         State st = p.getExistingDataOrNull(STATE);
+        PacketDistributor.sendToPlayer(p, new Net.Switched(st == null ? List.of() : List.copyOf(st.switched)));
         if (st == null) return;
         // the game cuts health down to 10 hearts before the armor counts again
         st.restore = st.health;
@@ -163,6 +170,7 @@ final class Powers {
         State st = p.getExistingDataOrNull(STATE);
         boolean any = ConvergenceArmor.count(p) > 0;
         if (any || st != null && st.worn) update(p, st == null ? p.getData(STATE) : st);
+        else if (st != null && p.tickCount % 20 == 0) Buffs.stop(p);
     }
 
     private static void update(ServerPlayer p, State st) {
@@ -171,7 +179,8 @@ final class Powers {
         long now = p.level().getGameTime();
         flight.set(p, ConvergenceArmor.worn(p, Type.CHESTPLATE) && Config.get(Config.FLIGHT));
         for (Bonus b : SET) b.set(p, full);
-        nightVision(p, alive && ConvergenceArmor.worn(p, Type.HELMET) && Config.get(Config.NIGHT_VISION));
+        Buffs.update(p, full && alive && now >= st.heal && Config.get(Config.BUFFS), st.switched);
+        nightVision(p, alive && ConvergenceArmor.worn(p, Type.HELMET) && Config.get(Config.NIGHT_VISION) && !(p.hasEffect(Buffs.ALL) && st.switched.contains("minecraft:night_vision")));
         st.worn = ConvergenceArmor.count(p) > 0;
         st.flying = p.getAbilities().flying && ConvergenceArmor.worn(p, Type.CHESTPLATE);
         if (st.restore > 0 && p.tickCount > 1) {
@@ -187,6 +196,16 @@ final class Powers {
             }
         }
         if (st.restore == 0) st.health = st.worn && alive ? p.getHealth() : 0;
+    }
+
+    /** A player switched one of the good effects. */
+    static void toggle(ServerPlayer p, String id) {
+        State st = p.getData(STATE);
+        if (Buffs.known(id)) {
+            st.switched = Buffs.flipped(st.switched, id);
+            Buffs.switched(p, id, st.switched);
+        }
+        PacketDistributor.sendToPlayer(p, new Net.Switched(List.copyOf(st.switched)));
     }
 
     /** The game has no attribute for night vision, so this is a short effect without particles or icon that is renewed. A potion of the player's own stays. */
@@ -215,6 +234,13 @@ final class Powers {
     }
 
     // ------------------------------------------------------------------ damage
+    /** Some good effects stop every kind of damage, even /kill. They go for 5 seconds when a hit has to work, and between two full sets, where only the armor itself counts. */
+    private static void disarm(EntityInvulnerabilityCheckEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !full(p) || !absolute(p, e.getSource()) && !rival(p, e.getSource())) return;
+        p.getData(STATE).heal = p.level().getGameTime() + 100;
+        Buffs.stop(p);
+    }
+
     private static void invulnerable(EntityInvulnerabilityCheckEvent e) {
         DamageSource s = e.getSource();
         if (e.isInvulnerable() || !full(e.getEntity()) || absolute(e.getEntity(), s)) return;
@@ -307,6 +333,7 @@ final class Powers {
             if (Config.get(Config.SECOND_LIFE) >= 0) lines.add(line("second_life", c, Config.get(Config.SECOND_LIFE)));
             lines.add(line("immune", c));
             lines.add(line("effects", c));
+            if (Config.get(Config.BUFFS)) lines.add(line("buffs", c));
         }
         e.getToolTip().addAll(Math.min(1, e.getToolTip().size()), lines);
     }

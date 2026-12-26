@@ -40,6 +40,7 @@ final class Tips {
             }
         });
         Files.write(Path.of("effects.tsv"), effects);
+        if ("effects".equals(System.getProperty("nexustest.part"))) return; // just the list
         check("none is cut off or broken", effects.stream().noneMatch(x -> x.contains("Format error") || x.contains("...") || x.contains("%%")));
         check("all " + effects.size() + " effects and enchantments have a description", effects.stream().noneMatch(x -> x.contains("MISSING") || x.endsWith("\t")));
 

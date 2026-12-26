@@ -309,6 +309,7 @@ def write(mat, gray):
     for n, art in PARTS.items():
         save(f"textures/item/{n}.png", part_icon(art))
         with open(os.path.join(ROOT, f"models/item/{n}.json"), "w", newline="\n") as f: json.dump({"parent": "minecraft:item/generated", "textures": {"layer0": f"supergear:item/{n}"}}, f, indent=2); f.write("\n")
+    effect = Image.new("RGBA", (18, 18)); effect.paste(part_icon(PARTS["convergence_core"]), (1, 1)); save("textures/mob_effect/convergence.png", effect)
     for n, art in ICONS.items():
         save(f"textures/item/convergence_{n}_frame.png", frame_icon(art))
         with open(os.path.join(ROOT, f"models/item/convergence_{n}_frame.json"), "w", newline="\n") as f: json.dump({"parent": "minecraft:item/generated", "textures": {"layer0": f"supergear:item/convergence_{n}_frame"}}, f, indent=2); f.write("\n")

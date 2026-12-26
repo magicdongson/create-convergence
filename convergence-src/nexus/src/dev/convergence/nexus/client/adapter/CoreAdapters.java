@@ -36,7 +36,7 @@ public final class CoreAdapters {
                     Kit.t("saturation", num(p.getFoodData().getSaturationLevel())));
             b.bar(Kit.t("level", p.experienceLevel), Kit.n(Math.round(p.experienceProgress * p.getXpNeededForNextLevel()) + " / " + p.getXpNeededForNextLevel()),
                     p.experienceProgress, 0xFF6FA83C);
-            var active = p.getActiveEffects();
+            var active = dev.convergence.nexus.compat.SupergearCompat.shown(p);
             if (!active.isEmpty()) {
                 b.header(ItemStack.EMPTY, Kit.t("effects"));
                 for (var e : active) b.pair(NexusScreen.effectName(e), net.minecraft.world.effect.MobEffectUtil.formatDuration(e, 1f, p.level().tickRateManager().tickrate()));

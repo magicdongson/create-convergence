@@ -95,6 +95,7 @@ java = prism + "/java/java-runtime-delta/bin/java" + (".exe" if win else "")
 cmd = [java, f"-Xmx{a.heap}g", "-Xms1g", "-XX:+UseSerialGC" if float(a.heap) < 3 else "-XX:+UseG1GC", "-XX:+IgnoreUnrecognizedVMOptions", "-XX:-UseBASE64Intrinsics", f"-Dnexustest={a.what}", f"-Dnexustest.sync={a.sync}", f"-Dnexustest.part={a.part}", *(["-Dnexustest.script=" + os.path.abspath(a.script)] if a.script else []), *(["-Djdk.net.unixdomain.tmpdir=C:/nonexistent"] if win else []), *map(s, ver["arguments"]["jvm"]),
        "-cp", os.pathsep.join(cp), ver["mainClass"], "--username", a.user, "--version", "1.21.1", "--gameDir", run, "--assetsDir", prism + "/assets", "--assetIndex", "17",
        "--uuid", "0" * 31 + str(len(a.user) % 10), "--accessToken", "0", "--userType", "legacy", "--versionType", "test", "--width", "1280", "--height", "720", *(["--resourcePackDir", src + "/resourcepacks"] if a.packs else []), *ver["arguments"]["game"]]
+BROKEN = ("Error during pre-loading phase", "Failed to load registries due to", "to a broken mod state")
 def windows():
     """subprocess cannot name a desktop, so this calls CreateProcess itself."""
     import ctypes, msvcrt
@@ -123,7 +124,7 @@ def windows():
         why = "timeout" if time.time() > end else ""
         if checked < 60:  # a wrong set of mods ends in an error screen that waits for a click
             checked += 1
-            try: why = why or next((l.strip() for l in open(run + "/logs/latest.log", errors="replace") if "Error during pre-loading phase" in l or "Failed to load registries due to" in l or "to a broken mod state" in l), "")
+            try: why = why or next((l.strip() for l in open(run + "/logs/latest.log", errors="replace") if any(x in l for x in BROKEN)), "")
             except OSError: pass
         if why: k.TerminateProcess(w.HANDLE(pi.process), 1); print("stopped:", why[:400]); return
     code = w.DWORD(); k.GetExitCodeProcess(w.HANDLE(pi.process), ctypes.byref(code)); print("exit", code.value)
@@ -133,9 +134,14 @@ else:
     out = open(run + "/out.txt", "w")
     p = subprocess.Popen(full, cwd=run, stdout=out, stderr=subprocess.STDOUT, start_new_session=True)
     open(run + "/pid", "w").write(str(p.pid)); print("pid", p.pid, len(jars), "mods", flush=True)
-    try: print("exit", p.wait(a.timeout))
-    except subprocess.TimeoutExpired:
-        os.killpg(p.pid, 15); print("timeout: stopped")
+    end = time.time() + a.timeout; why = ""
+    while p.poll() is None and not why:
+        time.sleep(2)
+        why = "timeout" if time.time() > end else ""
+        try: why = why or next((l.strip() for l in open(run + "/logs/latest.log", errors="replace") if any(x in l for x in BROKEN)), "")  # the error screen waits for a click
+        except OSError: pass
+    if why: os.killpg(p.pid, 15); p.wait(); print("stopped:", why[:400])
+    else: print("exit", p.returncode)
 seen = set()
 for l in open(run + "/out.txt", errors="replace"):
     i = l.find("NXT ")

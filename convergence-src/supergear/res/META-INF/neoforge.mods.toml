@@ -9,6 +9,9 @@ displayName="Convergence Armor"
 authors="Convergence"
 description='''The last armor of the pack, made of the best set of every big mod. Wear all four pieces and almost nothing can kill you. Each part has colors of its own.'''
 
+[[mixins]]
+config="supergear.mixins.json"
+
 [[dependencies.supergear]]
 modId="neoforge"
 type="required"

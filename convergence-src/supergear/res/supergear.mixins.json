@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.convergence.supergear.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["EffectListMixin"],
+  "injectors": {"defaultRequire": 0}
+}

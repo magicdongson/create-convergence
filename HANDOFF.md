@@ -290,7 +290,17 @@ Four pieces made of every big mod's best set. Plates, trim and glow have a color
   Many strong hits without a pause can win while the second life is waiting. A mod that sets health directly, without damage, goes past all of this.
 - A new mod's damage needs no entry to be capped. Add it to a tag only if it should do nothing or count as magic.
 
-**Config:** `supergear-server.toml`, the server's rules: `setEffects`, `flight`, `nightVision`, `hitCap` 0.04, `damageTaken` 0.2, `regeneration` 0.05, `secondLifeCooldown` 120 (seconds, -1 is off).
+**Convergence, the one big effect (2026-12-26, `Buffs.java`)**
+- The full set gives every beneficial effect of every mod, read from the registry, so new mods join by themselves. They are real effects (mods ask for their own with `hasEffect`): endless, without icon and particles.
+  Only `supergear:convergence` is shown. `Buffs.part` knows the others by exactly that mix of flags. Lost ones, such as used up Absorption, come back within 5 seconds; instant ones are given again every 5 seconds.
+- **Nexus:** a click on the big effect lists all of them in place of the character, a click on one switches it. `SupergearCompat` is the only link. The game's own effect list and EMI's are folded by `EffectListMixin`.
+- **Switches** are saved with the player (`State.switched`) as differences from `buffsOffAtFirst`: effects that would get in the way all the time (no attacking, slow falling, teleports, lightning on animals, charcoal instead of logs, invisibility).
+  `buffsNever` are those that do nothing for the wearer. Everything is level II (`buffLevel`), but Speed, Jump Boost and Step Height stay at I.
+- **It makes the wearer invulnerable:** "Unbreakable" of Legendary Monsters stops all damage, even `/kill`. `Powers.disarm` therefore takes the effects away for 5 seconds when a hit has to work (`/kill`, the void, creative players)
+  and when two full sets fight each other. The numbers above count when that effect is off.
+- Tests: `superarmor --part buffs`, `buffsgone`, `buffsrelog`; the plain `superarmor` runs with the effects off. `tips --part effects` writes only `effects.tsv`, the list of all effects.
+
+**Config:** `supergear-server.toml`, the server's rules: `buffs`, `buffLevel`, `buffsOffAtFirst`, `buffsNever`, `setEffects`, `flight`, `nightVision`, `hitCap` 0.04, `damageTaken` 0.2, `regeneration` 0.05, `secondLifeCooldown` 120 (seconds, -1 is off).
 
 **Recipe, five steps per piece**
 1. Eight Convergent Alloy: nine endgame metals in a superheated Mechanical Mixer. One batch is exactly one piece.

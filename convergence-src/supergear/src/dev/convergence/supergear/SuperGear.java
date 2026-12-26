@@ -71,6 +71,7 @@ public final class SuperGear {
         RECIPES.register(bus);
         TABS.register(bus);
         Powers.register(bus);
+        Buffs.register(bus);
         bus.addListener(Net::register);
         bus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(SuperGear::washing));
     }

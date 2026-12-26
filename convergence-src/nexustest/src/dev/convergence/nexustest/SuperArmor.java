@@ -26,7 +26,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameRules;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
-/** The Convergence armor: numbers, every kind of damage, the second life, flight, effects and colors. Supergear is reached by ids and reflection. */
+/** The Convergence armor: numbers, every kind of damage, the second life, flight, effects and colors. The colors and the config are reached by ids and reflection. */
 final class SuperArmor {
     static final EquipmentSlot[] SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
     static final String[] PIECES = {"helmet", "chestplate", "leggings", "boots"};
@@ -65,6 +65,8 @@ final class SuperArmor {
     static void main() throws Exception {
         create();
         close();
+        String part = System.getProperty("nexustest.part", "");
+        buffs(false); // the checks below measure the armor itself
         srv(p -> {
             var s = p.server;
             s.setDifficulty(Difficulty.NORMAL, true); // peaceful heals and stops attacks by itself
@@ -75,6 +77,10 @@ final class SuperArmor {
         sleep(1000);
         double bareHealth = attr(Attributes.MAX_HEALTH), bareSpeed = attr(Attributes.MOVEMENT_SPEED), bareStep = attr(Attributes.STEP_HEIGHT), bareJump = attr(Attributes.JUMP_STRENGTH);
         check("no flight without the armor", !server(p -> p.mayFly()));
+
+        if (part.equals("buffs")) { allBuffs(); return; }
+        if (part.equals("buffsrelog")) { buffsRelog(); return; }
+        if (part.equals("buffsgone")) { buffsGone(bareHealth, bareStep, bareJump); return; }
 
         // ---- numbers and attributes
         wear(15);
@@ -264,6 +270,190 @@ final class SuperArmor {
         check("flight after a relog", server(p -> p.mayFly()) && client(() -> mc.player.mayFly()));
         check("still in the air after a relog: " + high + " " + server(p -> p.getY()), server(p -> p.getAbilities().flying && Math.abs(p.getY() - high) < 1) && client(() -> mc.player.getAbilities().flying));
         Script.tips("tips super_tips supergear:convergence_helmet supergear:convergence_chestplate supergear:convergence_leggings supergear:convergence_boots supergear:convergent_alloy supergear:convergence_core".split(" "));
+    }
+
+    @SuppressWarnings("unchecked")
+    static <T> net.neoforged.neoforge.common.ModConfigSpec.ConfigValue<T> config(String name) {
+        try {
+            var f = Class.forName("dev.convergence.supergear.Config").getDeclaredField(name);
+            f.setAccessible(true);
+            return (net.neoforged.neoforge.common.ModConfigSpec.ConfigValue<T>) f.get(null);
+        } catch (ReflectiveOperationException x) { throw new RuntimeException(x); }
+    }
+    /** As a click in the list does it. */
+    static void flip(String id) { run(() -> dev.convergence.supergear.Buffs.toggle(BuiltInRegistries.MOB_EFFECT.getHolder(ResourceLocation.parse(id)).orElseThrow())); settle(); }
+    static void buffs(boolean on) { srv(p -> { var c = SuperArmor.<Boolean>config("BUFFS"); c.set(on); c.save(); }); }
+
+    static final String BIG = "supergear:convergence";
+    static boolean part(MobEffectInstance e) { return e.isInfiniteDuration() && e.isAmbient() && !e.isVisible() && !e.showIcon(); }
+    static java.util.TreeSet<String> parts(net.minecraft.world.entity.player.Player p) {
+        var l = new java.util.TreeSet<String>();
+        for (var e : p.getActiveEffects()) if (part(e)) l.add(e.getEffect().getRegisteredName());
+        return l;
+    }
+    static String shownEffects() { return client(() -> dev.convergence.nexus.compat.SupergearCompat.shown(mc.player).stream().map(e -> e.getEffect().getRegisteredName()).toList().toString()); }
+
+    /** The full set's one big effect: what is in it, that nothing of it stays behind, and how it is shown. */
+    static void allBuffs() throws Exception {
+        buffs(true);
+        wear(15);
+        List<String> leftOut = server(p -> { var l = new java.util.ArrayList<String>(SuperArmor.<List<? extends String>>config("OFF_AT_FIRST").get()); l.addAll(SuperArmor.<List<? extends String>>config("NEVER").get()); return l; });
+        var want = new java.util.TreeSet<String>();
+        BuiltInRegistries.MOB_EFFECT.holders().filter(h -> h.value().getCategory() == net.minecraft.world.effect.MobEffectCategory.BENEFICIAL && !h.value().isInstantenous()
+                && !leftOut.contains(h.getRegisteredName()) && !h.getRegisteredName().equals(BIG)).forEach(h -> want.add(h.getRegisteredName()));
+        want.remove("minecraft:night_vision"); // comes from the helmet
+        sleep(1500);
+        var have = server(SuperArmor::parts);
+        var missing = new java.util.TreeSet<>(want); missing.removeAll(have);
+        var extra = new java.util.TreeSet<>(have); extra.removeAll(want);
+        log("parts " + have.size() + ": " + have);
+        check(have.size() + " of " + want.size() + " good effects, missing " + missing + ", too many " + extra, extra.isEmpty() && missing.isEmpty());
+        check("the strongest are in it", have.containsAll(List.of("minecraft:strength", "minecraft:regeneration", "minecraft:resistance")));
+        for (String id : leftOut) if (!BuiltInRegistries.MOB_EFFECT.containsKey(ResourceLocation.parse(id))) log("left out, but not in the game: " + id);
+        check("one effect is shown: " + shownEffects(), shownEffects().equals("[" + BIG + "]"));
+        log("speed " + attr(Attributes.MOVEMENT_SPEED) + ", step " + attr(Attributes.STEP_HEIGHT) + ", jump " + attr(Attributes.JUMP_STRENGTH) + ", health " + attr(Attributes.MAX_HEALTH)
+                + ", damage " + attr(Attributes.ATTACK_DAMAGE) + ", attack speed " + attr(Attributes.ATTACK_SPEED) + ", gravity " + attr(Attributes.GRAVITY) + ", scale " + attr(Attributes.SCALE));
+        check("gravity and size stay normal", Math.abs(attr(Attributes.GRAVITY) - 0.08) < 1e-6 && attr(Attributes.SCALE) == 1);
+        log("a hit of 1000 takes " + hit("minecraft:generic", 1000));
+        float dealt = server(p -> {
+            var z = EntityType.IRON_GOLEM.create(p.level());
+            z.moveTo(p.getX() + 1, p.getY(), p.getZ());
+            p.level().addFreshEntity(z);
+            float before = z.getHealth();
+            p.attack(z);
+            float d = before - z.getHealth();
+            z.discard();
+            return d;
+        });
+        check("a bare hand deals " + dealt, dealt > 1);
+        srv(p -> { p.getFoodData().setFoodLevel(5); });
+        sleep(6000);
+        check("hunger fills up", server(p -> p.getFoodData().getFoodLevel()) >= 7);
+
+        // ---- how it looks
+        shot("buffs_hud");
+        open();
+        settle();
+        shot("buffs_closed");
+        double[] at = client(() -> { try { var f = dev.convergence.nexus.client.NexusScreen.class.getDeclaredField("buffsAt"); f.setAccessible(true); int[] b = (int[]) f.get(nexus()); return b == null ? null : new double[]{b[0] + 9, b[1] + 9}; } catch (ReflectiveOperationException x) { throw new RuntimeException(x); } });
+        check("the big effect can be clicked", at != null);
+        if (at != null) {
+            hover(at[0], at[1]);
+            settle();
+            shot("buffs_tip");
+            click(at[0], at[1], 0);
+            settle();
+            double[] o = client(() -> new double[]{nexus().getGuiLeft(), nexus().getGuiTop() + 23});
+            hover(o[0] + 14, o[1] + 40);
+            settle();
+            shot("buffs_open");
+            // ---- the switches: Absorption is first, and goes and comes with a click
+            check("Absorption is on", server(p -> parts(p).contains("minecraft:absorption")));
+            click(o[0] + 14, o[1] + 40, 0);
+            settle();
+            check("a click switches it off", server(p -> !p.hasEffect(MobEffects.ABSORPTION)) && client(() -> !mc.player.hasEffect(MobEffects.ABSORPTION)));
+            sleep(5500);
+            check("and it stays off", server(p -> !p.hasEffect(MobEffects.ABSORPTION)));
+            shot("buffs_one_off");
+            click(o[0] + 14, o[1] + 40, 0);
+            settle();
+            check("another click brings it back", server(p -> parts(p).contains("minecraft:absorption")));
+            flip("minecraft:night_vision");
+            check("night vision goes too", server(p -> !p.hasEffect(MobEffects.NIGHT_VISION)));
+            flip("minecraft:night_vision");
+            check("and comes back", server(p -> p.hasEffect(MobEffects.NIGHT_VISION)));
+            flip("minecraft:slow_falling");
+            check("one that starts off can be switched on", server(p -> parts(p).contains("minecraft:slow_falling")));
+            flip("minecraft:slow_falling");
+            flip("minecraft:poison");
+            check("a harmful one cannot", server(p -> !p.hasEffect(MobEffects.POISON)));
+            run(() -> { for (int i = 0; i < 40; i++) mc.screen.mouseScrolled(o[0] + 14, o[1] + 40, 0, -1); });
+            settle();
+            shot("buffs_end");
+            click(o[0] + 14, o[1] + 14, 0);
+            settle();
+            shot("buffs_closed_again");
+        }
+        close();
+        srv(p -> p.setGameMode(net.minecraft.world.level.GameType.CREATIVE));
+        sleep(500);
+        run(() -> mc.setScreen(new net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen(mc.player, mc.player.connection.enabledFeatures(), false)));
+        settle();
+        shot("buffs_creative");
+        run(() -> mc.setScreen(null));
+        srv(p -> p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL));
+        run(() -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+        sleep(800);
+        shot("buffs_front");
+        run(() -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
+        sleep(500);
+        shot("buffs_back");
+        run(() -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+
+    }
+
+    /** It comes back when it is taken, goes with the armor, and gives way to a death that has to work. */
+    static void buffsGone(double bareHealth, double bareStep, double bareJump) throws Exception {
+        buffs(true);
+        wear(15);
+        int all = server(p -> parts(p).size());
+        srv(p -> p.removeAllEffects());
+        sleep(500);
+        check("milk does not take it for long: " + server(p -> parts(p).size()), server(p -> parts(p).size()) >= all - 1 && all > 90);
+        wear(7);
+        check("three pieces give nothing: " + effects(), server(p -> parts(p).isEmpty()) && !effects().contains(BIG));
+        wear(15);
+        srv(p -> p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 4)));
+        wear(0);
+        sleep(5000);
+        check("nothing comes out from under a stronger potion: " + effects(), effects().equals("[]"));
+        check("no attributes left", attr(Attributes.MAX_HEALTH) == bareHealth && server(p -> p.getAttribute(Attributes.MOVEMENT_SPEED).getModifiers().isEmpty()) && attr(Attributes.STEP_HEIGHT) == bareStep && attr(Attributes.JUMP_STRENGTH) == bareJump);
+        check("no flight and no extra hearts left", !server(p -> p.mayFly()) && server(p -> p.getAbsorptionAmount()) == 0 && server(p -> p.getHealth() <= p.getMaxHealth()));
+
+        // ---- death that has to work
+        for (String how : List.of("kill", "void", "creative")) {
+            wear(15);
+            forget();
+            sleep(3000);
+            srv(p -> {
+                switch (how) {
+                    case "kill" -> p.server.getCommands().performPrefixedCommand(p.server.createCommandSourceStack(), "kill " + p.getScoreboardName());
+                    case "void" -> p.teleportTo(p.getX(), p.level().getMinBuildHeight() - 5000, p.getZ());
+                    default -> {
+                        var other = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(p.serverLevel());
+                        other.getAbilities().instabuild = true;
+                        p.hurt(p.damageSources().playerAttack(other), 1e9F);
+                    }
+                }
+            });
+            sleep(100);
+            boolean died = until(() -> server(p -> p.isDeadOrDying()), 15000);
+            check(how + " still works with every effect", died);
+            if (died) respawn();
+            else srv(p -> { var to = p.serverLevel().getSharedSpawnPos(); p.teleportTo(to.getX(), to.getY(), to.getZ()); });
+        }
+
+    }
+
+    /** Without BCLib in the list of mods: opening a world a second time stops in its world check here. */
+    static void buffsRelog() throws Exception {
+        buffs(true);
+        wear(15);
+        sleep(1500);
+        flip("minecraft:strength");
+        int before = server(p -> parts(p).size());
+        float health = server(p -> { p.setHealth(p.getMaxHealth()); return p.getMaxHealth(); });
+        Lan.disconnect();
+        settle();
+        run(() -> mc.createWorldOpenFlows().openWorld(WORLD, () -> {}));
+        inWorld("the world opens again");
+        sleep(1500);
+        int after = server(p -> parts(p).size());
+        check("the same after a relog: " + before + " " + after + ", health " + health + " " + server(p -> p.getHealth()), Math.abs(after - before) <= 1 && server(p -> p.getHealth()) == health);
+        check("what was switched off stays off", server(p -> !p.hasEffect(MobEffects.DAMAGE_BOOST)) && client(() -> dev.convergence.supergear.Buffs.here().stream().anyMatch(b -> b.effect().is(MobEffects.DAMAGE_BOOST) && !b.on())));
+        wear(0);
+        sleep(1500);
+        check("and gone when it is taken off: " + effects(), server(p -> parts(p).isEmpty()) && !effects().contains(BIG));
     }
 
     /** Presses the color key, bound to J, over the first slot that holds a piece. Says which screen is open afterwards. */
