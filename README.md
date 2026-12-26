@@ -1,7 +1,7 @@
 <!-- Made by tools/showcase.py after every push. Do not edit. -->
 # Create: Convergence
 
-Everything runs on gears. **187** mods, **963** quests, **3,252** custom recipes, **15** mods made for this pack.
+Everything runs on gears. **187** mods, **1006** quests, **3,336** custom recipes, **15** mods made for this pack.
 
 This is the short version. **[Download the full interactive page](../../releases/download/showcase-page/create-convergence.html)** and open it in a browser. Both are rebuilt after every push.
 
@@ -12,21 +12,18 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-25**
 
+- Twelve pot dishes can be cooked again, handoff brought up to date
+- Coats sew four times, a planned way to every spell, temperature on every armor
 - Terminals hand out the thermometer: its reading on the screen no longer hides it from the storage
 - Give the armor that Legendary Survival missed its heat and cold resistance
+- Essences: instant effects come from nobody, checked in the full pack
+- An Essence for every potion effect, stronger and six per craft
+- Stockpots, jams and juices make three portions
 - Rain that falls in one place gets players there wet and cools them
-- Website: the recipes of the modular tools
-- Modular Alloy Gear in the pack: recipes, quests and a test of everything together
-- Tools are a head on a handle: changeable handles, repair in a Mechanical Press, broken heads instead of lost tools
-- Descriptions for every effect, enchantment and infusion, checked against the code; a faster Mana Siphon
-- Immersive Engineering's look and role, a quiet log, an app icon, limb healing, terminal and quest name fixes
-- Fix a crash when an Arcane Pipe comes into view
-- Terminals in Nexus, Sorted reaches vaults, what enchantments and effects do
-
-**2026-12-24**
-
-- Fix white sheets and hairlines in the sky with a shader pack
-- Fern teas and cooling food really work against heat and cold, lettuce grows wild
+- Add quests for the Somber Key, the Eye Crystal and the Void Sword
+- Connect Legendary Monsters to the rest of the pack
+- Quest book: Mod Map texts from the mods that are played
+- Quest rewards: next steps in the handoff
 
 ## What do you want to do?
 
@@ -185,9 +182,9 @@ Thaumonomicon, Scribing Tools, Goggles of Revealing, Thaumometer, Cinnabar and A
 
 <img src="art/bn_spells.png" width="420" alt="Spellcraft: Iron&#x27;s Spells">
 
-<details><summary>Spellcraft: Iron&#x27;s Spells: 27 quests</summary>
+<details><summary>Spellcraft: Iron&#x27;s Spells: 29 quests</summary>
 
-Spell book tiers, Scroll, Rare Ink, Arcane Ingot, Mana ring, Ring of Recovery, Graybeard Staff, Ice Staff, The Blood Staff, Oakskin Elixir, Pyromancer set, Netherite Battlemage Robes, Amethyst Rapier, School orbs, Fire orb, Ice orb, Lightning orb, Holy orb, Ender orb, Blood orb, Evocation orb, Nature orb, Cooldown orb, Protection orb, Catacombs Zombie, Apothecarist, Pyromancer
+Spell book tiers, Scroll, Rare Ink, A focus for every school, Spells the forge can't write, Arcane Ingot, Mana ring, Ring of Recovery, Graybeard Staff, Ice Staff, The Blood Staff, Oakskin Elixir, Pyromancer set, Netherite Battlemage Robes, Amethyst Rapier, School orbs, Fire orb, Ice orb, Lightning orb, Holy orb, Ender orb, Blood orb, Evocation orb, Nature orb, Cooldown orb, Protection orb, Catacombs Zombie, Apothecarist, Pyromancer
 
 </details>
 
@@ -331,9 +328,9 @@ Two New Metals, Lead Dust, Lead Bolt, Shrapnel Bomb, Molten Lead, Thermometer, C
 
 <img src="art/bn_legends.png" width="420" alt="Legendary Monsters">
 
-<details><summary>Legendary Monsters: 28 quests</summary>
+<details><summary>Legendary Monsters: 31 quests</summary>
 
-New Challenging Mobs, The Eyes, Frostbitten Golem, The Great Frost, Overgrown Colossus, Totem Of Moss, Cumulonimbus, Atmospheric Boots, Ancient Guardian, Monstrous Anchor, Possessed Paladin, Knights and Guards, Dune Sentinel, Sand Cannon, Nether Lairs, Skeletosaurus, Skeloraptor, Warped Fungussus, Lava Eater, Withered Abomination, Withered Scythe, End Lairs, Chorusent, Chorus Blade, Shulker Mimic, The Obliterator, Enderitium Ingot, Annihilator Armor
+New Challenging Mobs, The Eyes, Frostbitten Golem, The Great Frost, Overgrown Colossus, Totem Of Moss, Cumulonimbus, Atmospheric Boots, Ancient Guardian, Monstrous Anchor, Possessed Paladin, Somber Key, Knights and Guards, Dune Sentinel, Sand Cannon, Nether Lairs, Skeletosaurus, Skeloraptor, Warped Fungussus, Lava Eater, Withered Abomination, Withered Scythe, End Lairs, Chorusent, Chorus Blade, Shulker Mimic, Eye Crystal, The Obliterator, Enderitium Ingot, Annihilator Armor, Void Sword
 
 </details>
 
@@ -347,9 +344,9 @@ Cooking by Hand, Stove, Iron Kitchen Knife, Chopping Board, Oil, The Wok, Kitche
 
 <img src="art/bn_brew.png" width="420" alt="Coffee &amp; Infusions">
 
-<details><summary>Coffee &amp; Infusions: 34 quests</summary>
+<details><summary>Coffee &amp; Infusions: 72 quests</summary>
 
-Spike Your Lunch, Red Cherries, Your Own Plantation, Roasted Coffee Beans, Ground Coffee, First Cup, Espresso, Latte, Mocha, Iced Coffee, Dessert Counts, Arabic Chai, Lasting, Potent, Gilded, Frosted, Fiery, Vital, Arcane, Caffeinated, Clean Redstone, Energized, Overcharged, Everything Has a Price, Phased, Hushed, Withered, Volatile, Bottled Power, Mighty, Swift, Renewing, Fireproof, Nocturnal
+Spike Your Lunch, Red Cherries, Your Own Plantation, Roasted Coffee Beans, Ground Coffee, First Cup, Espresso, Latte, Mocha, Iced Coffee, Dessert Counts, Arabic Chai, Lasting, Potent, Gilded, Frosted, Fiery, Vital, Arcane, Caffeinated, Clean Redstone, Energized, Overcharged, Everything Has a Price, Phased, Hushed, Withered, Volatile, Bottled Power, Mighty, Mending, Shelled, Renewing, Recovering, Lucky, Swift, Leaping, Dashing, Feathered, Drowned, Quenched, Fireproof, Heatproof, Shaded, Sunned, Frostproof, Tempered, Nocturnal, Unseen, Veiled, Sighted, Scented, Cleansing, Flowing, Spellbound, Shielded, Brimming, Sluggish, Feeble, Venomous, Harmful, Accursed, Parched, Chilled, Gusty, Webbed, Slimy, Infested, Blasted, Dazed, Drowsy, Sticky
 
 </details>
 
