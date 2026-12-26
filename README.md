@@ -12,6 +12,7 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-26**
 
+- Convergence Armor: every good effect of every mod in one, each with a switch
 - Iron's own recipes back next to the pack's: 39 items can be made either way
 
 **2026-12-25**
@@ -26,7 +27,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - An Essence for every potion effect, stronger and six per craft
 - Stockpots, jams and juices make three portions
 - Rain that falls in one place gets players there wet and cools them
-- Add quests for the Somber Key, the Eye Crystal and the Void Sword
 
 ## What do you want to do?
 
