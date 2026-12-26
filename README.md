@@ -12,6 +12,7 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-25**
 
+- Add /graves: find gravestones you have not emptied yet
 - Add a freecam with a 32 block reach, move death markers to the gravestone
 - Twelve pot dishes can be cooked again, handoff brought up to date
 - Coats sew four times, a planned way to every spell, temperature on every armor
@@ -23,7 +24,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - Rain that falls in one place gets players there wet and cools them
 - Add quests for the Somber Key, the Eye Crystal and the Void Sword
 - Connect Legendary Monsters to the rest of the pack
-- Quest book: Mod Map texts from the mods that are played
 
 ## What do you want to do?
 
