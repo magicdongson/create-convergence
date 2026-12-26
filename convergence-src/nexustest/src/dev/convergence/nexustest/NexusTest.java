@@ -101,6 +101,7 @@ public final class NexusTest {
                     case "superarmor" -> SuperArmor.main();
                     case "armor" -> Wear.main();
                     case "spells" -> Wear.spells();
+                    case "irons" -> IronsRecipes.main();
                     case "mounts" -> Mounts.main();
                     case "storages" -> Storages.storages(false);
                     case "storages2" -> Storages.storages(true);

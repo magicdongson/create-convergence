@@ -735,3 +735,12 @@ The Arcane Pipe crash fix was checked in the whole pack: all pipes, pump and sip
   It reads YAGM's own records (`GraveRecords`), so graves from before this update are found too. Markers are Diorama death markers: they go away when you get there, and the next death may push the oldest out; run `/graves map` again.
   A stone on a ship that is not loaded shows where it was when it landed; for older ones, the place of death ("near").
 - Test: `run.py NAME freecam --only nexus,tetheredcam,worldrules,yagm,diorama,sable,sodium,create,ftbquests,emi` (`--part flight` or `graves` for one half; `--part server` with `nexustest/server.py`).
+
+## 2026-12-26: Iron's own recipes next to the pack's
+- The user wants both ways open. `gen/modules/99x_irons_originals.py` brings back each crafting recipe of Iron's Spells that another module rewrites, as `convergence:irons_original/<name>` (39: stations, orbs, rings, amulets, talismans, staffs, weapons, books). A new override of an Iron's recipe gets its original back by itself.
+- **So these are no longer gates:** Create parts for the Scroll Forge, Arcane Anvil and Alchemist Cauldron, and the boss trophy for school orbs. A trophy now saves runes: eight without, seven with one, four with one in a mixer.
+- Still off on purpose: mithril ingot to scrap, duplicate filling and emptying, and the book stack Deployer recipe (`98_dedupe.py`, `86_polish.py`). Create: Wizardry's own cheaper assembly lines did not come back either; they are not Iron's.
+- Scrolls have no recipe files: the Scroll Forge writes them as in the original mod, and the three it refuses keep their Enchanting Apparatus recipes.
+- In quest texts use `@card:<recipe id>` where an item has two ways; `@recipe:<item>` picks one by itself.
+- Test: `run.py NAME irons --all --without voxy --without hdr_mod --heap 7` (90 s; 80 of 80 passed). A short `--only` list cannot make a world, because the pack's worldgen names mobs of other mods.
+- The website's recipe explorer does not have these recipes yet (see "recipe explorer on the website").

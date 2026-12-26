@@ -136,14 +136,8 @@
  "lm.scythe": [
   "b.crafter"
  ],
- "m.anvil": [
-  "b.crafter"
- ],
  "m.armor": [
   "th.cloth"
- ],
- "m.cauldron": [
-  "b.crafter"
  ],
  "n.cart": [
   "ie.treated"
@@ -188,21 +182,6 @@
  ],
  "pp.tosaki": [
   "b.crafter"
- ],
- "s.orb.blood": [
-  "c.trophy.cursium_ingot"
- ],
- "s.orb.evocation": [
-  "c.trophy.witherite_ingot"
- ],
- "s.orb.fire": [
-  "c.trophy.ignitium_ingot"
- ],
- "s.orb.lightning": [
-  "c.trophy.essence_of_the_storm"
- ],
- "s.orb.protection": [
-  "c.trophy.ancient_metal_ingot"
  ],
  "s.pyro": [
   "m.armor"
@@ -249,7 +228,8 @@
   "a.crush"
  ],
  "wz.siphon": [
-  "b.drain"
+  "b.drain",
+  "b.crafter"
  ],
  "x.annihilator": [
   "c.trophy.black_steel_ingot",

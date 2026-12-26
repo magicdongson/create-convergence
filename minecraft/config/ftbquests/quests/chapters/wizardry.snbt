@@ -131,7 +131,7 @@
 			y: -1.0d
 		}
 		{
-			dependencies: ["0BED38728BBCF85F", "12BC2BB9912EB58F", "666658195A838DF2", "130446D8A60FC0D2"]
+			dependencies: ["0BED38728BBCF85F", "12BC2BB9912EB58F", "666658195A838DF2", "4D2EAC1D6297D46A", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "3A4DFBE0CEB7D002"
 			rewards: [

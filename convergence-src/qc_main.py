@@ -24,9 +24,9 @@ chapter("welcome", "&6Welcome to Convergence", "create:creative_blaze_cake", "gu
       "including mixing, crushing, sequenced assembly and mechanical-crafter grids. It works on this page too. Try it on a Precision Mechanism, then close EMI and you are back here.", sub=None, deps="w.start", x=-2.5, y=2, icon="minecraft:book", xp=10),
     Q("w.gates", "check", "The Gates", "@img:st_gates\n&6Precision Mechanisms&r need &bWolfram Nuggets&r (Subterrous).\n&6Electric Motors and Alternators&r use &bWolfram Rods&r; the "
       "&6Tesla Coil&r needs an Iron's &dEnergized Core&r.\n&6Electrum&r is gold plus silver, or gold plus &dCrushed Mithril&r.\n"
-      "---\n&dArcane Anvil, Scroll Forge, Alchemist Cauldron&r need Create parts. Ars Nouveau's Enchanting Apparatus needs a Precision Mechanism; "
+      "---\n&dArcane Anvil, Scroll Forge, Alchemist Cauldron&r and most of Iron's gear can be made with Create parts or with Iron's own recipes. Ars Nouveau's Enchanting Apparatus needs a Precision Mechanism; "
       "its Imbuement Chamber and Arcane Core need brass.\n&6Gyroscopic Mechanisms&r need &dArcane Essence&r; &6Levitite&r needs &eamber&r.\n"
-      "&eFossil armor&r upgrades wolfram armor. All &cCataclysm eyes&r are mechanical-crafted. &dSchool orbs&r each need a boss or beast trophy.", sub="What changed, at a glance", deps="w.start", x=2.5, y=-2, size=1.25, icon="create:precision_mechanism", xp=15),
+      "&eFossil armor&r upgrades wolfram armor. All &cCataclysm eyes&r are mechanical-crafted. &dSchool orbs&r take eight runes, or fewer and a boss or beast trophy.", sub="What changed, at a glance", deps="w.start", x=2.5, y=-2, size=1.25, icon="create:precision_mechanism", xp=15),
     Q("w.blockxp", "check", "Block XP", "Breaking blocks gives &aexperience&r: ores most, stone least.\n"
       "&7/blockxp check&r shows the value of the block you are looking at. &7/blockxp reload&r re-reads the config.\n"
       "Edit values in game: &eMods > Block XP > Config&r, or &7config/blockxp-common.toml&r. XP feeds your level, the Tyz's Skills tree and enchanting.", sub="Mining pays", deps="w.start", x=2.5, y=2, icon="minecraft:experience_bottle", xp=10),
@@ -254,20 +254,20 @@ chapter("arcane", "&dIV · Arcane Engineering", "irons_spellbooks:arcane_anvil",
       "So do not read your first scrolls. Save them for this.", "m.essence", 2, -2),
     Q("m.book", "item:irons_spellbooks:iron_spell_book", "First Spell Book", "Wear it in the spell book slot: press &eG&r to open your Curios. Hold &e`&r (the key above Tab) to choose a spell and press &eV&r to cast it.", "m.table", 4, -2),
     Q("m.forge", "item:irons_spellbooks:scroll_forge", None, "Makes new scrolls from ink, paper and a focus. The ink sets how strong the spell is. The focus sets its school: a blaze rod for fire, for example.\n"
-      "@recipe:irons_spellbooks:scroll_forge",
+      "@card:irons_spellbooks:scroll_forge\n---\nIron's own recipe works as well:\n@card:convergence:irons_original/scroll_forge",
       ["m.essence", "b.casing"], 2, 0, sub="Brass-framed", xp=60),
     Q("m.cauldron", "item:irons_spellbooks:alchemist_cauldron", None, "Set it over a campfire and pour water in. Boil a scroll and you may get its ink back. Four of one ink make one of the next. &6Create: Wizardry&r pipes can fill and drain it.\n"
-      "@recipe:irons_spellbooks:alchemist_cauldron", ["m.essence", "b.tank"], 2, 2, sub="Tank-built", xp=60),
+      "@card:irons_spellbooks:alchemist_cauldron\n---\nIron's own recipe works as well:\n@card:convergence:irons_original/alchemist_cauldron", ["m.essence", "b.tank"], 2, 2, sub="Tank-built", xp=60),
     Q("m.mithril", "item:irons_spellbooks:mithril_ingot", None, "Dig below &eY -38&r with a &6netherite pickaxe&r. The ore hides inside solid rock, so caves will not show it. Crush it with Create for &aCrushed Mithril&r: you get more metal, and it can replace silver in electrum.",
       "m.essence", 4, 0, size=1.25, sh="hexagon", sub="Deep ore", xp=90),
     Q("m.anvil", "item:irons_spellbooks:arcane_anvil", None, "Your strongest workbench. Put two equal scrolls in to raise the spell by a level, a scroll and a sword to put the spell in the sword, or armor and an orb to upgrade it.\n"
-      "@recipe:irons_spellbooks:arcane_anvil", ["m.mithril", "b.precision"], 6, 0, size=1.25, sub="Precision-forged", xp=100),
+      "@card:irons_spellbooks:arcane_anvil\n---\nIron's own recipe works as well:\n@card:convergence:irons_original/arcane_anvil", ["m.mithril", "b.precision"], 6, 0, size=1.25, sub="Precision-forged", xp=100),
     Q("m.rune", "item:irons_spellbooks:blank_rune", None, "Pour mana over tuff on an assembly line to get a blank rune. Then ring it with eight focus items of one school. Many drops in this pack count:\n"
       "&cFire&r: Dying Ember, Burning Ashes. &bIce&r: Pointed Icicle. &eLightning&r: Sparkgel.\n"
       "&aNature&r: Lush Core, Mossy Claw. &5Ender&r: Chorus Fossil, Void Shard. &4Blood&r: Raptor Talon.\n"
       "&6Evocation&r: Koboleton Bone. &3Eldritch&r: Sculk Toxin. &fHoly&r: Blessed Crab Meat.",
       "m.anvil", 8, -1.5, xp=70),
-    Q("m.orb", "item:irons_spellbooks:upgrade_orb", None, "Break the piles of armor in the Nether to wake an Ancient Knight: it drops &6Cinder Essence&r. Four of those, four arcane ingots and some mithril go into the Mechanical Crafter.\n"
+    Q("m.orb", "item:irons_spellbooks:upgrade_orb", None, "Break the piles of armor in the Nether to wake an Ancient Knight: it drops &6Cinder Essence&r. Four of those, four arcane ingots and some mithril go into a crafting table or the Mechanical Crafter.\n"
       "The &dSpellcraft&r guide turns this orb into one for your school.", "m.anvil", 8, 1.5, size=1.25, sub="The base of spell power", xp=120),
     Q("m.core", "item:irons_spellbooks:energized_core", None, "Ring a copper block with eight lightning focus items. Sparkgel counts, so kill Sparkslimes in deep caves. The &6Tesla Coil&r and the &cStorm Eye&r both need this core.", "m.essence", 0, -3, xp=60, sub="Eight sparks"),
     Q("m.arcaneingot", "item:irons_spellbooks:arcane_ingot", None, "Ring an ingot base with eight arcane essence. Keep a stack: armor, orbs and spell books all ask for it.", "m.anvil", 10, 0),

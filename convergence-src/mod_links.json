@@ -501,7 +501,7 @@
 ]
 ],
 "ars_nouveau cataclysm": [
-8,
+9,
 [
 "supergear:convergence_boots",
 "supergear:convergence_chestplate",
@@ -529,12 +529,18 @@
 "alloygear:arcane_handle"
 ]
 ],
+"ars_nouveau farmers_spell": [
+1,
+[
+"farmers_spell:goodberry"
+]
+],
 "ars_nouveau farmersdelight": [
-5,
+6,
 [
 "arsdelight:frostaya_mutton",
-"arsdelight:bastion_pie",
-"arsdelight:bombegrante_pie"
+"arsdelight:source_berry_cupcake",
+"arsdelight:bastion_pie"
 ]
 ],
 "ars_nouveau immersiveengineering": [
@@ -552,11 +558,11 @@
 ]
 ],
 "ars_nouveau irons_spellbooks": [
-18,
+21,
 [
 "ars_nouveau:amulet_of_mana_regen",
-"irons_spellbooks:arcane_essence",
-"ars_nouveau:source_gem"
+"irons_spellbooks:fang_swirl",
+"farmers_spell:goodberry"
 ]
 ],
 "ars_nouveau kaleidoscope_cookery": [
@@ -631,11 +637,11 @@
 ]
 ],
 "arsdelight farmersdelight": [
-6,
+7,
 [
 "arsdelight:frostaya_mutton",
-"arsdelight:wilden_stew",
-"arsdelight:bastion_pie"
+"arsdelight:source_berry_cupcake",
+"arsdelight:wilden_stew"
 ]
 ],
 "arsdelight kaleidoscope_cookery": [
@@ -1019,7 +1025,7 @@
 ]
 ],
 "cataclysm irons_spellbooks": [
-19,
+20,
 [
 "cataclysm:cursed_eye",
 "cataclysm:flame_eye",
@@ -1211,11 +1217,11 @@
 ]
 ],
 "create farmers_spell": [
-17,
+18,
 [
 "farmers_spell:amethyst_beetroot_seeds",
 "farmers_spell:amethyst_sugar",
-"farmers_spell:amethyst_tequila"
+"farmers_spell:foodgeist_seasoning"
 ]
 ],
 "create farmersdelight": [
@@ -1271,7 +1277,7 @@
 ]
 ],
 "create irons_spellbooks": [
-270,
+271,
 [
 "cataclysm:cursed_eye",
 "cataclysm:flame_eye",
@@ -1762,11 +1768,11 @@
 ]
 ],
 "ends_delight farmersdelight": [
-6,
+8,
 [
-"ends_delight:ender_bamboo_rice",
-"ends_delight:steamed_dragon_egg_block",
-"ends_delight:stir_fried_shulker_meat"
+"ends_delight:bubble_tea",
+"ends_delight:chorus_fruit_milk_tea",
+"ends_delight:ender_bamboo_rice"
 ]
 ],
 "ends_delight kaleidoscope_cookery": [
@@ -1786,11 +1792,11 @@
 ]
 ],
 "farmers_spell irons_spellbooks": [
-46,
+48,
 [
-"farmers_spell:alchemist_pot",
-"farmers_spell:hogskin_slice",
-"irons_spellbooks:mithril_scrap"
+"farmers_spell:goodberry",
+"farmers_spell:foodgeist_seasoning",
+"farmers_spell:alchemist_pot"
 ]
 ],
 "farmers_spell kaleidoscope_cookery": [
@@ -1826,11 +1832,11 @@
 ]
 ],
 "farmersdelight kaleidoscope_cookery": [
-78,
+84,
 [
 "arsdelight:frostaya_mutton",
-"arsdelight:wilden_stew",
-"flavorbuffs:clam_chowder"
+"arsdelight:source_berry_cupcake",
+"arsdelight:wilden_stew"
 ]
 ],
 "farmersdelight kaleidoscope_nether": [
@@ -1854,11 +1860,11 @@
 ]
 ],
 "farmersdelight mynethersdelight": [
-8,
+11,
 [
 "farmersdelight:straw",
-"mynethersdelight:egg_soup",
-"mynethersdelight:giant_takoyaki"
+"mynethersdelight:crimson_stroganoff",
+"mynethersdelight:egg_soup"
 ]
 ],
 "farmersdelight naturalist": [
@@ -1946,12 +1952,26 @@
 "flavorbuffs:dino_roast"
 ]
 ],
+"flavorbuffs legendarysurvivaloverhaul": [
+1,
+[
+"flavorbuffs:hydration_essence"
+]
+],
 "flavorbuffs naturalist": [
 9,
 [
 "flavorbuffs:clam_chowder",
 "flavorbuffs:hunters_stew",
 "flavorbuffs:mammoth_pot_roast"
+]
+],
+"flavorbuffs undead_revamp2": [
+3,
+[
+"flavorbuffs:minos_essence",
+"flavorbuffs:sleepwalking_essence",
+"flavorbuffs:stinky_honey_essence"
 ]
 ],
 "flavorbuffs upfall": [
@@ -1967,6 +1987,14 @@
 "flavorbuffs:dino_roast",
 "flavorbuffs:primal_stew",
 "flavorbuffs:primal_skewer"
+]
+],
+"flavorbuffs wildorchard": [
+6,
+[
+"flavorbuffs:cold_immunity_essence",
+"flavorbuffs:cold_resistance_essence",
+"flavorbuffs:heat_immunity_essence"
 ]
 ],
 "icys-better-horses immersiveengineering": [
@@ -2189,11 +2217,11 @@
 ]
 ],
 "irons_spellbooks thaumaturge": [
-19,
+20,
 [
 "irons_spellbooks:arcane_essence",
 "irons_spellbooks:arcane_essence",
-"irons_spellbooks:magic_cloth"
+"irons_spellbooks:ancient_knowledge_fragment"
 ]
 ],
 "irons_spellbooks upfall": [
@@ -2216,7 +2244,7 @@
 [
 "kaleidoscope_chinesefood:yellow_croaker_tofu_soup",
 "kaleidoscope_chinesefood:yellow_croaker_tofu_soup",
-"kaleidoscope_chinesefood:yellow_croaker_tofu_soup"
+"kaleidoscope_chinesefood:century_egg_congee"
 ]
 ],
 "kaleidoscope_cookery kaleidoscope_nether": [
