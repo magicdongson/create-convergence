@@ -18,7 +18,8 @@
     }
   ],
   "result": {
-    "id": "ends_delight:dragon_breath_and_chorus_soup"
+    "id": "ends_delight:dragon_breath_and_chorus_soup",
+    "count": 3
   },
   "carrier": {
     "item": "minecraft:bowl"

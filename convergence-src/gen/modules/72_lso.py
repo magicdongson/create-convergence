@@ -50,5 +50,5 @@ def build(g):
                              "minecraft:melon_slice": "melon_juice", "minecraft:sweet_berries": "sweet_berries_juice",
                              "minecraft:glow_berries": "glow_berries_juice", "minecraft:pumpkin": "pumpkin_juice"}.items():
             g.write(f"convergence:mixing/{juice}", {"type": "create:mixing",
-                "ingredients": [g.I(fruit), g.I(fruit), g.I("legendarysurvivaloverhaul:purified_water_bottle")],
-                "results": [g.res("farmersdelight:melon_juice" if juice == "melon_juice" and g.has("farmersdelight") else f"legendarysurvivaloverhaul:{juice}")]})
+                "ingredients": [g.I(fruit)] * 3 + [g.I("legendarysurvivaloverhaul:purified_water_bottle")] * 3,
+                "results": [g.res("farmersdelight:melon_juice" if juice == "melon_juice" and g.has("farmersdelight") else f"legendarysurvivaloverhaul:{juice}", 3)]})

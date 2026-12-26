@@ -1,0 +1,25 @@
+{
+  "type": "kaleidoscope_cookery:stockpot",
+  "ingredients": [
+    {
+      "tag": "c:crops/lettuce"
+    },
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "tag": "c:eggs"
+    },
+    {
+      "item": "kaleidoscope_cookery:raw_meatball"
+    },
+    {
+      "tag": "c:foods/raw_beef"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "kaleidoscope_chinesefood:maocai"
+  },
+  "soup_base": "minecraft:lava"
+}

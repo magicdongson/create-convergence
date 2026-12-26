@@ -15,7 +15,8 @@
     }
   ],
   "result": {
-    "id": "ends_delight:enderman_gristle_stew"
+    "id": "ends_delight:enderman_gristle_stew",
+    "count": 3
   },
   "carrier": {
     "item": "minecraft:bowl"

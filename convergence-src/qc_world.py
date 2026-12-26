@@ -22,7 +22,7 @@ chapter("lso", "&aLegendary Survival", LSO + "canteen", "world", "Thirst, temper
       "@card:convergence:mixing/purified_water_bottle\n"
       "@img:st_water",
       ["l.purifier", "b.basin"], 6, -3.5, size=1.25, sh="hexagon", xp=40),
-    Q("l.juice", "item:" + LSO + "apple_juice", None, "Mix two apples with a bottle of clean water. Carrots, beetroot, melon, berries and pumpkin work too. Juice fills more of your thirst bar than water does.", "l.purified", 8, -3.5, opt=True),
+    Q("l.juice", "item:" + LSO + "apple_juice", None, "Mix three apples with three bottles of clean water for three juices. Carrots, beetroot, melon, berries and pumpkin work too. Juice fills more of your thirst bar than water does.", "l.purified", 8, -3.5, opt=True),
     Q("l.thermo", "item:" + LSO + "thermometer", None, "Right-click to read the air around you. Wear it to see your own body heat as well.\n"
       "Machines count: engines, blaze burners, stoves and nitor warm the air, soul braziers cool it.", "l.intro", 2, 0),
     Q("l.snow", "item:" + LSO + "snow_chestplate", "Snow gear", "Going somewhere cold? Sew this from fur and hide first. Wear all four pieces, or stay near a fire.", "l.thermo", 4, 0),

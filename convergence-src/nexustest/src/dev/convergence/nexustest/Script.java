@@ -17,6 +17,7 @@ import net.minecraft.world.item.TooltipFlag;
  *  key name       presses a key mapping   scale n            gui scale
  *  text words     types into the screen   look yaw pitch
  *  infuse recipe  EMI's fill button for this recipe, with a crafting table open
+ *  potions       writes potions.tsv: every potion with its effects
  *  recipes item   uses item   category id   EMI's pages, items may have [components] */
 final class Script {
     static void main() throws Exception {
@@ -32,11 +33,31 @@ final class Script {
         }
     }
 
+    /** Every potion with its effects, for tools/infusions.py: potions.tsv in the game folder. */
+    private static void potions() {
+        srv(p -> {
+            var brewing = p.server.potionBrewing();
+            List<String> out = new java.util.ArrayList<>(List.of("potion\tbrewable\teffects id:ticks:level\tcategory\tinstant\tcolour\tname"));
+            var effects = net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT;
+            net.minecraft.core.registries.BuiltInRegistries.POTION.holders().forEach(h -> {
+                var l = h.value().getEffects();
+                if (l.isEmpty()) return;
+                var first = l.get(0).getEffect().value();
+                out.add(String.join("\t", h.key().location().toString(), "" + brewing.isBrewablePotion(h),
+                        l.stream().map(e -> effects.getKey(e.getEffect().value()) + ":" + e.getDuration() + ":" + e.getAmplifier()).collect(java.util.stream.Collectors.joining(",")),
+                        first.getCategory().name(), "" + first.isInstantenous(), String.format("%06x", first.getColor() & 0xFFFFFF), first.getDisplayName().getString()));
+            });
+            try { Files.write(Path.of("potions.tsv"), out); } catch (java.io.IOException x) { check("potions: " + x, false); }
+            log("potions: " + (out.size() - 1));
+        });
+    }
+
     static void line(String l) {
         if (l.startsWith("/")) { srv(p -> p.server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4), l.substring(1))); sleep(150); return; }
         String[] w = l.split("\\s+");
         switch (w[0]) {
             case "wait" -> sleep(Long.parseLong(w[1]));
+            case "potions" -> potions();
             case "shot" -> shot(w[1]);
             case "open" -> open();
             case "close" -> close();

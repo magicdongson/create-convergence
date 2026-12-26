@@ -8,12 +8,22 @@
       "item": "minecraft:melon_slice"
     },
     {
+      "item": "minecraft:melon_slice"
+    },
+    {
+      "item": "legendarysurvivaloverhaul:purified_water_bottle"
+    },
+    {
+      "item": "legendarysurvivaloverhaul:purified_water_bottle"
+    },
+    {
       "item": "legendarysurvivaloverhaul:purified_water_bottle"
     }
   ],
   "results": [
     {
-      "id": "farmersdelight:melon_juice"
+      "id": "farmersdelight:melon_juice",
+      "count": 3
     }
   ],
   "neoforge:conditions": [

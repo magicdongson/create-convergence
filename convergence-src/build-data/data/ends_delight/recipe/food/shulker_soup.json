@@ -12,7 +12,8 @@
     }
   ],
   "result": {
-    "id": "ends_delight:shulker_soup"
+    "id": "ends_delight:shulker_soup",
+    "count": 3
   },
   "carrier": {
     "item": "minecraft:bowl"

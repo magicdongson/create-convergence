@@ -12,7 +12,8 @@
     }
   ],
   "result": {
-    "id": "ends_delight:ender_congee"
+    "id": "ends_delight:ender_congee",
+    "count": 3
   },
   "carrier": {
     "item": "minecraft:bowl"

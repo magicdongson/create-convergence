@@ -1,0 +1,24 @@
+{
+  "type": "kaleidoscope_cookery:stockpot",
+  "ingredients": [
+    {
+      "tag": "c:crops/rice"
+    },
+    {
+      "tag": "c:crops/rice"
+    },
+    {
+      "tag": "c:crops/rice"
+    },
+    {
+      "tag": "c:crops/pumpkin"
+    },
+    {
+      "tag": "c:crops/pumpkin"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "kaleidoscope_chinesefood:pumpkin_porridge"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "type": "kaleidoscope_cookery:stockpot",
+  "ingredients": [
+    [
+      {
+        "tag": "c:foods/raw_pork"
+      },
+      {
+        "tag": "c:foods/raw_beef"
+      }
+    ],
+    [
+      {
+        "tag": "c:foods/raw_pork"
+      },
+      {
+        "tag": "c:foods/raw_beef"
+      }
+    ],
+    [
+      {
+        "tag": "c:foods/raw_pork"
+      },
+      {
+        "tag": "c:foods/raw_beef"
+      }
+    ],
+    {
+      "tag": "c:crops/lettuce"
+    },
+    {
+      "tag": "c:crops/lettuce"
+    }
+  ],
+  "result": {
+    "count": 3,
+    "id": "kaleidoscope_chinesefood:sichuan_boiled_pork_slices"
+  },
+  "soup_base": "minecraft:lava"
+}

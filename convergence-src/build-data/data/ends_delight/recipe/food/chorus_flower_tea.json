@@ -9,7 +9,8 @@
     }
   ],
   "result": {
-    "id": "ends_delight:chorus_flower_tea"
+    "id": "ends_delight:chorus_flower_tea",
+    "count": 3
   },
   "carrier": {
     "item": "minecraft:glass_bottle"

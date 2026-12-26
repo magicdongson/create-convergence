@@ -8,12 +8,22 @@
       "item": "minecraft:carrot"
     },
     {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "legendarysurvivaloverhaul:purified_water_bottle"
+    },
+    {
+      "item": "legendarysurvivaloverhaul:purified_water_bottle"
+    },
+    {
       "item": "legendarysurvivaloverhaul:purified_water_bottle"
     }
   ],
   "results": [
     {
-      "id": "legendarysurvivaloverhaul:carrot_juice"
+      "id": "legendarysurvivaloverhaul:carrot_juice",
+      "count": 3
     }
   ],
   "neoforge:conditions": [

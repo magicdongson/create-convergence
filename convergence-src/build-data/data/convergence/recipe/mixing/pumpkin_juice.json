@@ -8,12 +8,22 @@
       "item": "minecraft:pumpkin"
     },
     {
+      "item": "minecraft:pumpkin"
+    },
+    {
+      "item": "legendarysurvivaloverhaul:purified_water_bottle"
+    },
+    {
+      "item": "legendarysurvivaloverhaul:purified_water_bottle"
+    },
+    {
       "item": "legendarysurvivaloverhaul:purified_water_bottle"
     }
   ],
   "results": [
     {
-      "id": "legendarysurvivaloverhaul:pumpkin_juice"
+      "id": "legendarysurvivaloverhaul:pumpkin_juice",
+      "count": 3
     }
   ],
   "neoforge:conditions": [

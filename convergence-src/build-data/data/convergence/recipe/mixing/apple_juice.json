@@ -8,12 +8,22 @@
       "item": "minecraft:apple"
     },
     {
+      "item": "minecraft:apple"
+    },
+    {
+      "item": "legendarysurvivaloverhaul:purified_water_bottle"
+    },
+    {
+      "item": "legendarysurvivaloverhaul:purified_water_bottle"
+    },
+    {
       "item": "legendarysurvivaloverhaul:purified_water_bottle"
     }
   ],
   "results": [
     {
-      "id": "legendarysurvivaloverhaul:apple_juice"
+      "id": "legendarysurvivaloverhaul:apple_juice",
+      "count": 3
     }
   ],
   "neoforge:conditions": [

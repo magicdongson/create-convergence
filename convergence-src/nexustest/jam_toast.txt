@@ -1,4 +1,5 @@
 wait 3000
+potions
 /flavorbuffs list
 /give @s wildorchard:jam_toast 3
 wait 1000
@@ -6,8 +7,14 @@ wait 1000
 tips fruit wildorchard:pear_jam_toast wildorchard:cherry_jam_toast wildorchard:lemon_jam_toast
 tips special wildorchard:orange_jam_toast wildorchard:golden_apple_jam_toast wildorchard:enchanted_golden_apple_jam_toast
 recipes wildorchard:pear_jam_toast
-shot pear_recipe
+shot pear_toast
 close
-uses wildorchard:plum_jam
-shot plum_uses
+recipes wildorchard:pear_jam
+shot pear_jam
+close
+recipes legendarysurvivaloverhaul:apple_juice
+shot apple_juice
+close
+recipes kaleidoscope_cookery:borscht
+shot borscht
 close

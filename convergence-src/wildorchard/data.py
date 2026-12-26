@@ -48,7 +48,7 @@ def tag(path, values):
 def item(i): return {"tag": i[1:]} if i[0] == "#" else {"item": i}
 def stack(i, n=1): return {"id": i, "count": n}
 def shapeless(name, parts, out, n=1): recipe(name, {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [item(p) for p in parts], "result": stack(out, n)})
-def pot(name, parts, out): recipe("stockpot/" + name, {"type": "kaleidoscope_cookery:stockpot", "ingredients": [item(p) for p in parts], "result": stack(out), "carrier": item("minecraft:glass_bottle")})
+def pot(name, parts, out): recipe("stockpot/" + name, {"type": "kaleidoscope_cookery:stockpot", "ingredients": [item(p) for p in parts], "result": stack(out, 3), "carrier": item("minecraft:glass_bottle")})
 def drops(name, *pools): save(f"wildorchard/loot_table/blocks/{name}.json", {"type": "minecraft:block", "pools": list(pools)})
 def pool(entry, *conditions): return {"rolls": 1, "entries": [entry], "conditions": list(conditions)}
 def drink(name, water, rest): save(f"wildorchard/legendarysurvivaloverhaul/thirst/consumables/{name}.json", [{"effects": [], "hydration": water, "properties": {}, "saturation": rest}])
@@ -83,7 +83,7 @@ def guests(slices, jams, juices, dried, compost):
     olive, coconut, glass = W + "pitted_olives", W + "coconut_slice", "minecraft:glass_bottle"
     NS = "natures_spirit"
     cut(NS, NS + ":olives", "olive", stack(olive, 2), stack(W + "olive_pit"))
-    cook(NS, "marinated_olives", "stockpot", [olive] * 4 + ["kaleidoscope_cookery:oil", "#c:crops/onion"], W + "marinated_olives", 1, glass)
+    cook(NS, "marinated_olives", "stockpot", [olive] * 4 + ["kaleidoscope_cookery:oil", "#c:crops/onion"], W + "marinated_olives", 3, glass)
     cook(NS, "olive_focaccia", "pot", ["#c:foods/dough"] * 2 + [olive] * 3 + ["#c:crops/tomato"], W + "olive_focaccia", 2)
     when(NS, "olive_salad", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [item(i) for i in (olive, olive, "#c:crops/tomato", "#c:crops/cabbage", "#c:crops/onion", "minecraft:bowl")], "result": stack(W + "olive_salad")})
     # a coconut plants itself, so the board gives its two shells
@@ -93,8 +93,8 @@ def guests(slices, jams, juices, dried, compost):
     for mod, fruit, name, seed in (("betternether", "betternether:black_apple", "black_apple", "betternether:black_apple_seed"), ("upfall", "upfall:gildfruit", "gildfruit", W + "gildfruit_seeds")):
         s = f"{W}{name}_slice"
         cut(mod, fruit, name, stack(s, 4), stack(seed))
-        cook(mod, name + "_jam", "stockpot", [s] * 4 + ["minecraft:sugar"] * 2, f"{W}{name}_jam", 1, glass)
-        cook(mod, name + "_juice", "stockpot", [s] * 4 + ["minecraft:sugar"], f"{W}{name}_juice", 1, glass)
+        cook(mod, name + "_jam", "stockpot", [s] * 4 + ["minecraft:sugar"] * 2, f"{W}{name}_jam", 3, glass)
+        cook(mod, name + "_juice", "stockpot", [s] * 4 + ["minecraft:sugar"], f"{W}{name}_juice", 3, glass)
         slices.append(s); jams.append(f"{W}{name}_jam"); juices.append(f"{W}{name}_juice"); compost[s] = .3; drink(name + "_slice", 1, .25); drink(name + "_juice", 6, 3)
         toast(mod, name)
         dry(s, "dried_" + name, mod); dried.append(W + "dried_" + name)
@@ -103,10 +103,11 @@ def guests(slices, jams, juices, dried, compost):
                               ("create", "create:honeyed_apple", False), ("subterrous", "subterrous:root_fruit", True), ("subterrous", "subterrous:golden_root_fruit", True)):
         name = fruit.split(":")[1]
         s = f"{W}{name}_slice"
+        jars = 1 if name in ("golden_apple", "enchanted_golden_apple") else 3  # four slices hold the blessing of one apple, so one jar
         cut(mod, fruit, name, stack(s, 4))
-        cook(mod, name + "_jam", "stockpot", [s] * 4 + ["minecraft:sugar"] * 2, f"{W}{name}_jam", 1, glass)
+        cook(mod, name + "_jam", "stockpot", [s] * 4 + ["minecraft:sugar"] * 2, f"{W}{name}_jam", jars, glass)
         if juice:
-            cook(mod, name + "_juice", "stockpot", [s] * 4 + ["minecraft:sugar"], f"{W}{name}_juice", 1, glass)
+            cook(mod, name + "_juice", "stockpot", [s] * 4 + ["minecraft:sugar"], f"{W}{name}_juice", jars, glass)
             juices.append(f"{W}{name}_juice"); drink(name + "_juice", 10 if "golden" in name else 6, 12 if "golden" in name else 3)
         toast(mod, name)
         dry(s, "dried_" + name, mod); dried.append(W + "dried_" + name)
@@ -114,7 +115,7 @@ def guests(slices, jams, juices, dried, compost):
         jams.append(f"{W}{name}_jam")
     cook("minecraft", "honey_glazed_carrots", "pot", [W + "carrot_slice"] * 4 + ["minecraft:honey_bottle"], W + "honey_glazed_carrots", 1, "minecraft:bowl")
     cook("betternether", "black_apple_crumble", "pot", [W + "black_apple_slice"] * 3 + ["minecraft:wheat"] * 2 + ["minecraft:sugar"], W + "black_apple_crumble", 1, "minecraft:bowl")
-    cook("subterrous", "root_fruit_stew", "stockpot", [W + "root_fruit_slice"] * 3 + [W + "carrot_slice"] * 2 + ["#c:crops/onion"], W + "root_fruit_stew", 1, "minecraft:bowl")
+    cook("subterrous", "root_fruit_stew", "stockpot", [W + "root_fruit_slice"] * 3 + [W + "carrot_slice"] * 2 + ["#c:crops/onion"], W + "root_fruit_stew", 3, "minecraft:bowl")
     shapeless("golden_fruit_salad", [W + "golden_apple_slice"] * 2 + [W + "golden_carrot_slice"] * 2 + [W + "apple_slice", W + "pear_slice", "minecraft:bowl"], W + "golden_fruit_salad")
     dry(coconut, "dried_coconut", NS); dried.append(W + "dried_coconut")
     slices.append(coconut)
