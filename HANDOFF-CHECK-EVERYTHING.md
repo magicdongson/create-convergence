@@ -93,20 +93,23 @@ The user's goal: no spell is completely locked behind a random mob encounter.
 - [x] Hand-made and mixer juices: three bottles in, three out. Golden apple ones still give one.
   - **Seen 2026-12-25:** three out everywhere, golden apple one.
 - [ ] Recipe viewer and quest texts show the same amounts.
+  - **Seen 2026-12-25:** the quest texts agree with the recipes. **Open:** a look at the viewer.
 
 ### Essences
 - [ ] Test word `teas` (128 checks). Then play: tooltips, badges, all pictures.
 - [ ] Balance: level III for eight minutes, six per scrap, food effects two levels up. Try it with the best foods and against bosses.
 - [x] Every harmful one in survival: Harming, Blasting, Freezing, Mysterious Poison. None may kill a healthy player without a chance to react.
-  - **Seen 2026-12-25:** eaten from full health: Poison down to half a heart, Harming nothing (golden hearts take it), Blasting to 14, Freezing to 14. Mysterious Poison kills after 36 seconds if nothing is done; milk or healing is time enough, but the user should know.
+  - **Seen 2026-12-25:** eaten from full health: Poison down to half a heart, Harming 12 of 20 health on a cookie, nothing on bread (its golden hearts take it), Blasting to 14, Freezing to 14. Mysterious Poison kills after 36 seconds if nothing is done; milk or healing is time enough, but the user should know.
 - [x] Each base can be had in survival, above all Somnolence Extract, Bee Secreted Fluid, Arapholia and Mana Potion IV.
   - **Seen 2026-12-25:** 32 potion essences can be brewed from water; the other 11 bases are cooked, crafted or dropped (Somnolence Extract: The Skeeper and The Somnolence; Bee Secreted Fluid: The Swarmer; Arapholia: also a plant).
-- [ ] Damage works on a server with PvP off.
-  - **Seen 2026-12-25:** Blasting, Freezing and both poisons hurt with PvP off. Harming was eaten with bread, whose golden hearts took all of it, so its damage was not seen.
+- [x] Damage works on a server with PvP off.
+  - **Seen 2026-12-25:** with PvP off a Harmful Cookie takes 12 health; Blasting, Freezing and both poisons hurt too.
 
 ### Legendary Monsters
 - [ ] Everything under "Not tested" in its handoff. Its structures need a **new world**.
+  - **Seen 2026-12-25:** in the world generation of the full server all 13 lairs find places. Of the places a set tries, these work: strongholds 75 of 2134, cloudy temples 161 of 2370, collapsed kingdoms 465 of 2394, frostbitten temples 78 of 2262, mossy temples 47 of 2266, ruined pyramids 74 of 2338 (nearest one 8400 blocks from the middle), lava eaters 1853 of 6241, skeletosaurus nests 466 of 6241, soul fortresses 1222 of 6241, fungussus nests 438 of 6241, End lairs about four in ten. **Open:** everything that has to be looked at or played.
 - [ ] Bosses can be found, fought and give their loot; recipes and quests use it; nothing skips a stage of the pack.
+  - **Seen 2026-12-25:** all 29 of its mobs give their drops (40 kills each, from the loot tables). **Open:** the fights.
 
 ### Quests
 - [ ] Test word `order` on the full pack (it passed with 8 mods only).
@@ -121,6 +124,7 @@ The user's goal: no spell is completely locked behind a random mob encounter.
 
 ### Together
 - [ ] A dedicated server with this branch's jars and configs starts, and a client joins and plays.
+  - **Seen 2026-12-25:** the server starts, with no recipe, loot or tag error. **Open:** a client joining.
 - [ ] An existing world opens without missing items.
 
 ## Release, only after all that and the user's yes

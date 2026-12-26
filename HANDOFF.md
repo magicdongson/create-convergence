@@ -162,6 +162,13 @@ unless it's marked **PENDING**.
 - Run `gen_quests.py` with the game CLOSED: the game writes its own copy of the quest files when it exits, which undoes a book generated while it was open.
 - The Mod Map is confirmed in game. Not yet seen in game: the new drops.
 
+## Checks that stop the generator, and coats
+- `99w_spell_ways.py` + `registered_spells.txt`: every Iron's spell needs a planned way to get it. After adding a spell mod, refresh the list with the `nexustest` word `spells`.
+- `99y_armor_climate_check.py`: every armor piece needs a temperature value (`78_climate.py`), or a line in its `FREE` list.
+- `99d_pot_milk.py`: Kaleidoscope's stockpot and wok refuse buckets, bowls and bottles as ingredients. Use the milk bottle, or lava, milk or water as `soup_base`.
+- A coat can be sewn on four times: `worldrules`, `Coats.java` (`USES`) and `SewingTableMixin.java`. The recipes give three (`99c_three_coats.py`).
+- `nexustest` words `armor` (nothing stays after taking armor off) and `spells`.
+
 ## Rain and weather
 - Create Atmospherics replaces vanilla weather with its own regions. With `rainOnlyBeneathClouds = true` (common config), `/weather rain` shows nothing; use `/atmospherics weather rain 600 world`, and `/atmospherics weather reset world` to hand it back. Setting it to false gives plain vanilla rain instead, without the regional storms.
 - Ashen's rain texture had about a quarter of vanilla's opacity and its snow a quarter of the flakes. `extend_ashen.py` now writes both with vanilla's density in Ashen's colours. Rain confirmed in game.
