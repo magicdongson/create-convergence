@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B",
+    "B"
+  ],
+  "key": {
+    "B": {
+      "item": "legendary_monsters:ancient_dripstone_bricks"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "legendary_monsters:ancient_dripstone_brick_pillar"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "legendary_monsters"
+    }
+  ]
+}

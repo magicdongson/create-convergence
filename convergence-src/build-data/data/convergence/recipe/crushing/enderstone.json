@@ -1,0 +1,32 @@
+{
+  "type": "create:crushing",
+  "processing_time": 250,
+  "ingredients": [
+    {
+      "item": "legendary_monsters:enderstone"
+    }
+  ],
+  "results": [
+    {
+      "id": "legendary_monsters:cobbled_enderstone",
+      "chance": 0.5
+    },
+    {
+      "id": "aeronautics:end_stone_powder"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "aeronautics"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "legendary_monsters"
+    }
+  ]
+}

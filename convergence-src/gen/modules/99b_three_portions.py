@@ -10,6 +10,7 @@ KEEP = {  # still one portion
     "ends_delight:food/dragon_meat_stew_block": "a whole feast already",
     "mynethersdelight:cooking/hotcream": "a bucket of cream from a bucket of lava",
     "kaleidoscope_nether:stockpot/star_stew": "one star dust",
+    "kaleidoscope_nether:stockpot/corn_carrot_pork_rib_soup": "needs corn, which this pack does not have",
     "lendersdelight:maledictus_heart_stew": "one boss heart", "lendersdelight:red_coral_stew": "boss drop",
     "lendersdelight:void_custard": "boss drop",
 }

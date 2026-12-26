@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "*": {
+      "item": "legendary_monsters:bottle_of_annihilation"
+    },
+    "B": {
+      "item": "irons_artifice:blackpowder"
+    }
+  },
+  "pattern": [
+    " #B",
+    "#*#",
+    "B# "
+  ],
+  "result": {
+    "count": 1,
+    "id": "irons_artifice:singularity_charge_modifier"
+  }
+}

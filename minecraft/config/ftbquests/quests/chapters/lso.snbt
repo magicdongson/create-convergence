@@ -225,11 +225,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 4
+					count: 8
 					id: "4695F1189AA91B6B"
 					item: {
 						count: 1
-						id: "minecraft:apple"
+						id: "minecraft:sugar"
 					}
 					type: "item"
 				}

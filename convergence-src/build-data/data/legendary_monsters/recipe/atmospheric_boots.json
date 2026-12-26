@@ -1,5 +1,7 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
   "pattern": [
     "#D#",
     "i i"
@@ -18,5 +20,6 @@
   "result": {
     "id": "legendary_monsters:atmospheric_boots",
     "count": 1
-  }
+  },
+  "show_notification": false
 }

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_table",
+  "table": "convergence:chests/legendary_station",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "legendary_monsters:chests/space_station_loot_table_luxury"
+    }
+  ]
+}

@@ -16,6 +16,10 @@
     {
       "id": "occultism:cruelty_essence",
       "required": false
+    },
+    {
+      "id": "legendary_monsters:withered_bone",
+      "required": false
     }
   ]
 }

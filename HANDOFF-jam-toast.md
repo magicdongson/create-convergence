@@ -10,17 +10,12 @@ The user's request: "jam toasts should respect the type of jam used".
 - Old `jam_toast` items turn into cherry jam toast through a registry alias.
 - `wildorchard.jar` and `flavorbuffs.jar` in `minecraft/mods` are built from this branch.
 
-## Not tested
-Both mods compile. A test game was stopped while it was still loading, so nothing has been seen in game.
+## Tested in game (2026-12-25, full pack, private test game)
+Every toast has the effect of its fruit plus the one for bread, the golden ones keep half of the apple's blessing, an old `jam_toast` arrives as cherry jam toast, and no recipe failed to load.
 
 ## Next steps
-Run from `convergence-src`. In a git worktree set `PRISM_DATA` (Prism's data folder) and `PACK_MODS` (a folder with all the pack's mods).
-1. `tools/build.sh wildorchard flavorbuffs nexus nexustest questitems`
-2. Start the private test game (own folder, does not touch a running game):
-   `python3 nexustest/run.py toast script --script nexustest/jam_toast.txt --only wildorchard,flavorbuffs,nexus,emi,ftbquests,create,farmersdelight,kaleidoscope_cookery,legendarysurvivaloverhaul,ars_nouveau,betternether,upfall,subterrous,natures_spirit --without wildorchard --without flavorbuffs --jar "$PWD/wildorchard/wildorchard.jar" --jar "$PWD/flavorbuffs/flavorbuffs.jar" --heap 5`
-3. In `testrun/toast`, check: `flavorbuffs_foods.tsv` gives every toast the effect of its fruit; the screenshots show the right recipes and tooltips; the given old `jam_toast` arrives as cherry jam toast; the log has no errors about `wildorchard`.
-4. Refresh `tools/recipes/recipes.json` (see "recipe_book.py" in `HANDOFF.md`): the website still lists the single Jam Toast.
-5. Merge into `main` once it passes. Update both jars and the config on the server and on every client together.
+1. Refresh `tools/recipes/recipes.json` (see "recipe_book.py" in `HANDOFF.md`): the website still lists the single Jam Toast.
+2. Merge into `main`. Update both jars and the config on the server and on every client together.
 
 ## Traps
 - `art.py` draws some block textures slightly differently on this Linux machine. Only the toast files were committed; restore the other textures after running it.

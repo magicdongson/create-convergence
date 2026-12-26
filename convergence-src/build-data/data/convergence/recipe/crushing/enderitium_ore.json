@@ -9,11 +9,11 @@
   "results": [
     {
       "id": "legendary_monsters:enderitium_gem",
-      "count": 2
+      "count": 3
     },
     {
       "id": "legendary_monsters:enderitium_gem",
-      "chance": 0.25
+      "chance": 0.75
     },
     {
       "id": "create:experience_nugget",

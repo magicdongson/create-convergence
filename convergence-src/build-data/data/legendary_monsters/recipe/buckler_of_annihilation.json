@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "EEE",
+    "NCN",
+    "EEE"
+  ],
+  "key": {
+    "E": {
+      "item": "legendary_monsters:enderitium_gem"
+    },
+    "C": {
+      "item": "legendary_monsters:eye_crystal"
+    },
+    "N": {
+      "item": "minecraft:end_stone"
+    }
+  },
+  "result": {
+    "id": "legendary_monsters:buckler_of_annihilation",
+    "count": 1
+  },
+  "show_notification": false
+}

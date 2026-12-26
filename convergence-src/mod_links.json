@@ -10,9 +10,9 @@
 "advancednetherite alloygear": [
 28,
 [
-"advancednetherite:netherite_diamond_axe",
-"advancednetherite:netherite_diamond_hoe",
-"advancednetherite:netherite_diamond_pickaxe"
+"alloygear:molten_netherite_diamond",
+"alloygear:molten_netherite_emerald",
+"alloygear:molten_netherite_gold"
 ]
 ],
 "advancednetherite betterend": [
@@ -43,14 +43,6 @@
 "alloygear:molten_netherite_diamond",
 "alloygear:molten_netherite_emerald",
 "alloygear:molten_netherite_gold"
-]
-],
-"advancednetherite create_wt": [
-20,
-[
-"advancednetherite:netherite_diamond_axe",
-"advancednetherite:netherite_diamond_hoe",
-"advancednetherite:netherite_diamond_pickaxe"
 ]
 ],
 "advancednetherite ec_ad": [
@@ -160,7 +152,7 @@
 ]
 ],
 "aeronautics create": [
-30,
+32,
 [
 "aeronautics:levitite_blend",
 "cataclysm:void_eye",
@@ -192,8 +184,9 @@
 ]
 ],
 "aeronautics legendary_monsters": [
-1,
+2,
 [
+"aeronautics:end_stone_powder",
 "legendary_monsters:atmospheric_boots"
 ]
 ],
@@ -226,9 +219,9 @@
 ]
 ],
 "alloyed alloygear": [
-15,
+20,
 [
-"alloygear:bronze_axe",
+"alloygear:bronze_axe_head",
 "alloygear:bronze_boots",
 "alloygear:bronze_chestplate"
 ]
@@ -258,11 +251,11 @@
 ]
 ],
 "alloyed create_wt": [
-5,
+10,
 [
-"alloyed:steel_axe",
-"alloyed:steel_hoe",
-"alloyed:steel_pickaxe"
+"alloygear:bronze_axe_head",
+"alloygear:bronze_hoe_head",
+"alloygear:bronze_pickaxe_head"
 ]
 ],
 "alloyed ec_ad": [
@@ -335,8 +328,14 @@
 "supergear:convergence_helmet_frame"
 ]
 ],
+"alloygear ars_nouveau": [
+1,
+[
+"alloygear:arcane_handle"
+]
+],
 "alloygear betterend": [
-7,
+23,
 [
 "alloygear:molten_aeternium",
 "alloygear:molten_terminite",
@@ -346,33 +345,33 @@
 "alloygear betternether": [
 10,
 [
-"betternether:cincinnasite_axe",
-"betternether:cincinnasite_hoe",
-"betternether:cincinnasite_pickaxe"
+"alloygear:molten_cincinnasite",
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame"
 ]
 ],
 "alloygear cataclysm": [
 6,
 [
+"alloygear:molten_black_steel",
 "cataclysm:black_steel_axe",
-"cataclysm:black_steel_hoe",
-"cataclysm:black_steel_pickaxe"
+"cataclysm:black_steel_hoe"
 ]
 ],
 "alloygear create": [
-115,
+108,
 [
-"alloygear:brass_axe",
 "alloygear:brass_boots",
-"alloygear:brass_chestplate"
+"alloygear:brass_chestplate",
+"alloygear:brass_helmet"
 ]
 ],
 "alloygear create_wt": [
-152,
+157,
 [
-"advancednetherite:netherite_diamond_axe",
-"advancednetherite:netherite_diamond_hoe",
-"advancednetherite:netherite_diamond_pickaxe"
+"alloygear:bronze_axe_head",
+"alloygear:bronze_hoe_head",
+"alloygear:bronze_pickaxe_head"
 ]
 ],
 "alloygear createaddition": [
@@ -390,19 +389,19 @@
 ]
 ],
 "alloygear immersiveengineering": [
-16,
+28,
 [
-"alloygear:constantan_axe",
+"alloygear:constantan_axe_head",
 "alloygear:constantan_boots",
 "alloygear:constantan_chestplate"
 ]
 ],
 "alloygear oreganized": [
-14,
+19,
 [
-"oreganized:electrum_axe",
-"oreganized:electrum_hoe",
-"oreganized:electrum_pickaxe"
+"alloygear:electrum_axe_head",
+"alloygear:electrum_hoe_head",
+"alloygear:electrum_pickaxe_head"
 ]
 ],
 "alloygear protection_pixel": [
@@ -422,9 +421,9 @@
 "alloygear subterrous": [
 10,
 [
-"subterrous:wolfram_axe",
-"subterrous:wolfram_hoe",
-"subterrous:wolfram_pickaxe"
+"alloygear:molten_wolfram",
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame"
 ]
 ],
 "alloygear supergear": [
@@ -438,25 +437,25 @@
 "alloygear thaumaturge": [
 12,
 [
-"thaumaturge:thaumium_axe",
-"thaumaturge:thaumium_hoe",
-"thaumaturge:thaumium_pickaxe"
+"alloygear:molten_thaumium",
+"alloygear:molten_void_metal",
+"thaumaturge:thaumium_axe"
 ]
 ],
 "alloygear undead_revamp2": [
 6,
 [
-"undead_revamp2:bostroxsword",
 "alloygear:molten_bostrox",
-"supergear:convergence_boots_frame"
+"supergear:convergence_boots_frame",
+"supergear:convergence_chestplate_frame"
 ]
 ],
 "alloygear upfall": [
-16,
+26,
 [
-"upfall:levitite_axe",
-"upfall:levitite_hoe",
-"upfall:levitite_pickaxe"
+"alloygear:molten_levitite",
+"alloygear:molten_nimbusite",
+"alloygear:levitite_axe_head"
 ]
 ],
 "ars_creo ars_nouveau": [
@@ -502,7 +501,7 @@
 ]
 ],
 "ars_nouveau cataclysm": [
-7,
+8,
 [
 "supergear:convergence_boots",
 "supergear:convergence_chestplate",
@@ -522,6 +521,12 @@
 [
 "create_enchantment_industry:experience",
 "create_enchantment_industry:experience"
+]
+],
+"ars_nouveau create_wt": [
+1,
+[
+"alloygear:arcane_handle"
 ]
 ],
 "ars_nouveau farmersdelight": [
@@ -563,11 +568,11 @@
 ]
 ],
 "ars_nouveau legendary_monsters": [
-6,
+9,
 [
-"supergear:convergence_boots",
-"supergear:convergence_chestplate",
-"supergear:convergence_helmet"
+"ars_nouveau:jump_ring",
+"ars_nouveau:void_jar",
+"supergear:convergence_boots"
 ]
 ],
 "ars_nouveau occultism": [
@@ -684,7 +689,7 @@
 ]
 ],
 "betterend create": [
-72,
+73,
 [
 "cataclysm:void_eye",
 "betterend:aeternium_axe_head",
@@ -817,14 +822,6 @@
 "cataclysm:flame_eye",
 "alloygear:molten_cincinnasite",
 "betternether:cincinnasite"
-]
-],
-"betternether create_wt": [
-5,
-[
-"betternether:cincinnasite_axe",
-"betternether:cincinnasite_hoe",
-"betternether:cincinnasite_pickaxe"
 ]
 ],
 "betternether ec_ad": [
@@ -990,14 +987,6 @@
 "cataclysm:pointed_icicle"
 ]
 ],
-"cataclysm create_wt": [
-5,
-[
-"cataclysm:black_steel_axe",
-"cataclysm:black_steel_hoe",
-"cataclysm:black_steel_pickaxe"
-]
-],
 "cataclysm createaddition": [
 2,
 [
@@ -1053,7 +1042,7 @@
 ]
 ],
 "cataclysm legendary_monsters": [
-5,
+6,
 [
 "supergear:convergence_boots",
 "supergear:convergence_chestplate",
@@ -1176,9 +1165,9 @@
 "create create_thaumaturgy": [
 69,
 [
+"create_thaumaturgy:mirror_gate",
 "create_thaumaturgy:arcane_assembler",
-"create_thaumaturgy:arcane_projector",
-"create_thaumaturgy:aura_barometer"
+"create_thaumaturgy:arcane_projector"
 ]
 ],
 "create create_wizardry": [
@@ -1190,15 +1179,15 @@
 ]
 ],
 "create create_wt": [
-184,
+187,
 [
-"subterrous:wolfram_axe",
-"subterrous:wolfram_hoe",
-"subterrous:wolfram_pickaxe"
+"create_wt:brass_axe_head",
+"create_wt:brass_hoe_head",
+"create_wt:brass_pickaxe_head"
 ]
 ],
 "create createaddition": [
-75,
+76,
 [
 "cataclysm:laser_gatling",
 "cataclysm:mech_eye",
@@ -1266,7 +1255,7 @@
 ]
 ],
 "create immersiveengineering": [
-238,
+240,
 [
 "aeronauticswinds:thermometer",
 "cataclysm:mechanical_fusion_anvil",
@@ -1274,7 +1263,7 @@
 ]
 ],
 "create irons_artifice": [
-30,
+31,
 [
 "cgs:flintlock",
 "cgs:frag_grenade",
@@ -1314,11 +1303,11 @@
 ]
 ],
 "create legendary_monsters": [
-20,
+36,
 [
 "minecraft:gold_nugget",
 "minecraft:bone_meal",
-"minecraft:bone_meal"
+"minecraft:amethyst_shard"
 ]
 ],
 "create legendarysurvivaloverhaul": [
@@ -1392,11 +1381,11 @@
 ]
 ],
 "create oreganized": [
-55,
+60,
 [
-"supergear:convergence_boots_frame",
-"supergear:convergence_chestplate_frame",
-"supergear:convergence_helmet_frame"
+"alloygear:electrum_axe_head",
+"alloygear:electrum_hoe_head",
+"alloygear:electrum_pickaxe_head"
 ]
 ],
 "create protection_pixel": [
@@ -1408,7 +1397,7 @@
 ]
 ],
 "create simulated": [
-39,
+38,
 [
 "supergear:convergence_leggings_frame",
 "create:andesite_alloy",
@@ -1424,11 +1413,11 @@
 ]
 ],
 "create subterrous": [
-60,
+55,
 [
 "cataclysm:mech_eye",
 "create:precision_mechanism",
-"subterrous:wolfram_axe"
+"alloygear:molten_wolfram"
 ]
 ],
 "create supergear": [
@@ -1440,7 +1429,7 @@
 ]
 ],
 "create thaumaturge": [
-190,
+189,
 [
 "alloygear:molten_thaumium",
 "alloygear:molten_void_metal",
@@ -1462,11 +1451,11 @@
 ]
 ],
 "create upfall": [
-27,
+37,
 [
 "alloygear:molten_levitite",
 "alloygear:molten_nimbusite",
-"create:experience_nugget"
+"alloygear:levitite_axe_head"
 ]
 ],
 "create wan_ancient_beasts": [
@@ -1534,12 +1523,18 @@
 "create_integrated_farming:roost"
 ]
 ],
+"create_thaumaturgy legendary_monsters": [
+1,
+[
+"create_thaumaturgy:mirror_gate"
+]
+],
 "create_thaumaturgy thaumaturge": [
 134,
 [
 "create_thaumaturgy:void_door",
-"create_thaumaturgy:arcane_assembler",
-"create_thaumaturgy:arcane_formula"
+"create_thaumaturgy:mirror_gate",
+"create_thaumaturgy:arcane_assembler"
 ]
 ],
 "create_thaumaturgy trading_floor": [
@@ -1578,49 +1573,27 @@
 ]
 ],
 "create_wt immersiveengineering": [
-7,
+18,
 [
-"immersiveengineering:axe_steel",
-"immersiveengineering:hoe_steel",
-"immersiveengineering:pickaxe_steel"
+"alloygear:constantan_axe_head",
+"alloygear:constantan_hoe_head",
+"alloygear:constantan_pickaxe_head"
 ]
 ],
 "create_wt oreganized": [
-10,
-[
-"oreganized:electrum_axe",
-"oreganized:electrum_hoe",
-"oreganized:electrum_pickaxe"
-]
-],
-"create_wt subterrous": [
 5,
 [
-"subterrous:wolfram_axe",
-"subterrous:wolfram_hoe",
-"subterrous:wolfram_pickaxe"
-]
-],
-"create_wt thaumaturge": [
-10,
-[
-"thaumaturge:thaumium_axe",
-"thaumaturge:thaumium_hoe",
-"thaumaturge:thaumium_pickaxe"
-]
-],
-"create_wt undead_revamp2": [
-1,
-[
-"undead_revamp2:bostroxsword"
+"alloygear:electrum_axe_head",
+"alloygear:electrum_hoe_head",
+"alloygear:electrum_pickaxe_head"
 ]
 ],
 "create_wt upfall": [
-10,
+5,
 [
-"upfall:levitite_axe",
-"upfall:levitite_hoe",
-"upfall:levitite_pickaxe"
+"alloygear:nimbusite_axe_head",
+"alloygear:nimbusite_hoe_head",
+"alloygear:nimbusite_pickaxe_head"
 ]
 ],
 "createaddition immersiveengineering": [
@@ -2073,11 +2046,11 @@
 ]
 ],
 "immersiveengineering oreganized": [
-65,
+60,
 [
 "immersiveengineering:nugget_netherite",
-"oreganized:silver_axe",
-"oreganized:silver_boots"
+"oreganized:silver_boots",
+"oreganized:silver_chestplate"
 ]
 ],
 "immersiveengineering protection_pixel": [
@@ -2152,8 +2125,9 @@
 ]
 ],
 "irons_artifice legendary_monsters": [
-1,
+2,
 [
+"irons_artifice:singularity_charge_modifier",
 "legendary_monsters:sand_cannon"
 ]
 ],
@@ -2345,7 +2319,7 @@
 ]
 ],
 "legendary_monsters occultism": [
-6,
+7,
 [
 "supergear:convergence_core",
 "legendary_monsters:guard_summoner",
@@ -2369,9 +2343,10 @@
 ]
 ],
 "legendary_monsters thaumaturge": [
-2,
+3,
 [
 "supergear:convergence_core",
+"create_thaumaturgy:mirror_gate",
 "thaumaturge:hand_mirror"
 ]
 ],

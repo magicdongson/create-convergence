@@ -462,7 +462,7 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["3440481E036FAC87", "36799B89BF897968", "130446D8A60FC0D2"]
+			dependencies: ["3440481E036FAC87", "36799B89BF897968", "4D2EAC1D6297D46A", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "1674EE2AFA6AC10F"
 			optional: true
@@ -506,7 +506,7 @@
 			y: -4.0d
 		}
 		{
-			dependencies: ["23866190FAA54A6F", "130446D8A60FC0D2"]
+			dependencies: ["4DA647553174D537", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "57FB569AB41F5194"
 			rewards: [
@@ -554,6 +554,39 @@
 				}
 			]
 			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["23866190FAA54A6F", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "4DA647553174D537"
+			rewards: [
+				{
+					count: 4
+					id: "5CF938C2C950F594"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "7E9A5EDB2009D079"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "45689CAC836CAEB0"
+					item: {
+						count: 1
+						id: "legendary_monsters:somber_key"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
 			y: 2.0d
 		}
 		{
@@ -651,7 +684,7 @@
 			y: 2.0d
 		}
 		{
-			dependencies: ["26509D9A80EE6F35", "6EF5DBED7B850783", "130446D8A60FC0D2"]
+			dependencies: ["26509D9A80EE6F35", "6EF5DBED7B850783", "4D2EAC1D6297D46A", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "08860DE99ACC2E1E"
 			optional: true
@@ -1013,7 +1046,7 @@
 			y: 7.0d
 		}
 		{
-			dependencies: ["24F64588B713CDCE", "130446D8A60FC0D2"]
+			dependencies: ["24F64588B713CDCE", "4D2EAC1D6297D46A", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "2693B5EE73C2B18F"
 			optional: true
@@ -1249,6 +1282,49 @@
 			dependencies: ["6CED174F319285AC", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			hide_dependency_lines: true
+			id: "57BAAAC5EB3BEA18"
+			rewards: [
+				{
+					count: 4
+					id: "00977F84D83B4054"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "0B9DCB9E69C7E519"
+					item: {
+						count: 1
+						id: "farmersdelight:mutton_wrap"
+					}
+					type: "item"
+				}
+				{
+					id: "652AE9D4D8A6209B"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "1ED8BE07564464A4"
+					item: {
+						count: 1
+						id: "legendary_monsters:eye_crystal"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 12.0d
+		}
+		{
+			dependencies: ["57BAAAC5EB3BEA18", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			hide_dependency_lines: true
 			id: "234C964128AB7FC3"
 			rewards: [
 				{
@@ -1303,7 +1379,7 @@
 					value: 1L
 				}
 			]
-			x: 6.0d
+			x: 8.0d
 			y: 12.0d
 		}
 		{
@@ -1345,7 +1421,7 @@
 					type: "item"
 				}
 			]
-			x: 8.0d
+			x: 10.0d
 			y: 12.0d
 		}
 		{
@@ -1398,7 +1474,42 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 8.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["1CEDAA7F72B3AD15", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "158514714158D014"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "4E53FE1DF3ED14A6"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:bandage"
+					}
+					type: "item"
+				}
+				{
+					id: "71E6CBA664F90EE9"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "6B7C46D9EFC4D7F1"
+					item: {
+						count: 1
+						id: "legendary_monsters:void_sword"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
 			y: 14.0d
 		}
 	]

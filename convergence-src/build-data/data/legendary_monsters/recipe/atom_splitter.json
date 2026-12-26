@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    " GG",
+    "#ii",
+    " E "
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:end_rod"
+    },
+    "G": {
+      "item": "legendary_monsters:bottle_of_annihilation"
+    },
+    "i": {
+      "item": "legendary_monsters:portal_shard"
+    },
+    "E": {
+      "item": "legendary_monsters:enderitium_ingot"
+    }
+  },
+  "result": {
+    "id": "legendary_monsters:atom_splitter",
+    "count": 1
+  },
+  "show_notification": false
+}

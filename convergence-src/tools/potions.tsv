@@ -1,0 +1,93 @@
+potion	brewable	effects id:ticks:level	category	instant	colour	name
+minecraft:night_vision	true	minecraft:night_vision:3600:0	BENEFICIAL	false	c2ff66	Night Vision
+minecraft:long_night_vision	true	minecraft:night_vision:9600:0	BENEFICIAL	false	c2ff66	Night Vision
+minecraft:invisibility	true	minecraft:invisibility:3600:0	BENEFICIAL	false	f6f6f6	Invisibility
+minecraft:long_invisibility	true	minecraft:invisibility:9600:0	BENEFICIAL	false	f6f6f6	Invisibility
+minecraft:leaping	true	minecraft:jump_boost:3600:0	BENEFICIAL	false	fdff84	Jump Boost
+minecraft:long_leaping	true	minecraft:jump_boost:9600:0	BENEFICIAL	false	fdff84	Jump Boost
+minecraft:strong_leaping	true	minecraft:jump_boost:1800:1	BENEFICIAL	false	fdff84	Jump Boost
+minecraft:fire_resistance	true	minecraft:fire_resistance:3600:0	BENEFICIAL	false	ff9900	Fire Resistance
+minecraft:long_fire_resistance	true	minecraft:fire_resistance:9600:0	BENEFICIAL	false	ff9900	Fire Resistance
+minecraft:swiftness	true	minecraft:speed:3600:0	BENEFICIAL	false	33ebff	Speed
+minecraft:long_swiftness	true	minecraft:speed:9600:0	BENEFICIAL	false	33ebff	Speed
+minecraft:strong_swiftness	true	minecraft:speed:1800:1	BENEFICIAL	false	33ebff	Speed
+minecraft:slowness	true	minecraft:slowness:1800:0	HARMFUL	false	8bafe0	Slowness
+minecraft:long_slowness	true	minecraft:slowness:4800:0	HARMFUL	false	8bafe0	Slowness
+minecraft:strong_slowness	true	minecraft:slowness:400:3	HARMFUL	false	8bafe0	Slowness
+minecraft:turtle_master	true	minecraft:slowness:400:3,minecraft:resistance:400:2	HARMFUL	false	8bafe0	Slowness
+minecraft:long_turtle_master	true	minecraft:slowness:800:3,minecraft:resistance:800:2	HARMFUL	false	8bafe0	Slowness
+minecraft:strong_turtle_master	true	minecraft:slowness:400:5,minecraft:resistance:400:3	HARMFUL	false	8bafe0	Slowness
+minecraft:water_breathing	true	minecraft:water_breathing:3600:0	BENEFICIAL	false	98dac0	Water Breathing
+minecraft:long_water_breathing	true	minecraft:water_breathing:9600:0	BENEFICIAL	false	98dac0	Water Breathing
+minecraft:healing	true	minecraft:instant_health:1:0	BENEFICIAL	true	f82423	Instant Health
+minecraft:strong_healing	true	minecraft:instant_health:1:1	BENEFICIAL	true	f82423	Instant Health
+minecraft:harming	true	minecraft:instant_damage:1:0	HARMFUL	true	a9656a	Instant Damage
+minecraft:strong_harming	true	minecraft:instant_damage:1:1	HARMFUL	true	a9656a	Instant Damage
+minecraft:poison	true	minecraft:poison:900:0	HARMFUL	false	87a363	Poison
+minecraft:long_poison	true	minecraft:poison:1800:0	HARMFUL	false	87a363	Poison
+minecraft:strong_poison	true	minecraft:poison:432:1	HARMFUL	false	87a363	Poison
+minecraft:regeneration	true	minecraft:regeneration:900:0	BENEFICIAL	false	cd5cab	Regeneration
+minecraft:long_regeneration	true	minecraft:regeneration:1800:0	BENEFICIAL	false	cd5cab	Regeneration
+minecraft:strong_regeneration	true	minecraft:regeneration:450:1	BENEFICIAL	false	cd5cab	Regeneration
+minecraft:strength	true	minecraft:strength:3600:0	BENEFICIAL	false	ffc700	Strength
+minecraft:long_strength	true	minecraft:strength:9600:0	BENEFICIAL	false	ffc700	Strength
+minecraft:strong_strength	true	minecraft:strength:1800:1	BENEFICIAL	false	ffc700	Strength
+minecraft:weakness	true	minecraft:weakness:1800:0	HARMFUL	false	484d48	Weakness
+minecraft:long_weakness	true	minecraft:weakness:4800:0	HARMFUL	false	484d48	Weakness
+minecraft:luck	false	minecraft:luck:6000:0	BENEFICIAL	false	59c106	Luck
+minecraft:slow_falling	true	minecraft:slow_falling:1800:0	BENEFICIAL	false	f3cfb9	Slow Falling
+minecraft:long_slow_falling	true	minecraft:slow_falling:4800:0	BENEFICIAL	false	f3cfb9	Slow Falling
+minecraft:wind_charged	true	minecraft:wind_charged:3600:0	HARMFUL	false	bdc9ff	Wind Charged
+minecraft:weaving	true	minecraft:weaving:3600:0	HARMFUL	false	78695a	Weaving
+minecraft:oozing	true	minecraft:oozing:3600:0	HARMFUL	false	99ffa3	Oozing
+minecraft:infested	true	minecraft:infested:3600:0	HARMFUL	false	8c9b8c	Infested
+undead_revamp2:scentofminos	false	undead_revamp2:moonflowersscent:3500:0	NEUTRAL	false	131313	Scent of Minos
+undead_revamp2:scentofqueenbee	false	undead_revamp2:honeysplat:3500:0	NEUTRAL	false	b55e08	Stinky Honey
+undead_revamp2:drowsiness	false	undead_revamp2:sleepwalking:800:0	HARMFUL	false	000000	Sleep Walking
+occultism:third_eye_potion	true	occultism:third_eye:1200:1	BENEFICIAL	false	ffff00	Third Eye
+occultism:long_third_eye_potion	true	occultism:third_eye:6000:1	BENEFICIAL	false	ffff00	Third Eye
+betterend:end_veil	true	betterend:end_veil:3600:0	BENEFICIAL	false	0d554a	End Veil
+betterend:long_end_veil	true	betterend:end_veil:9600:0	BENEFICIAL	false	0d554a	End Veil
+naturalist:forest_dasher	true	minecraft:speed:400:1,minecraft:weakness:400:0	BENEFICIAL	false	33ebff	Speed
+naturalist:long_forest_dasher	true	minecraft:speed:800:1,minecraft:weakness:800:0	BENEFICIAL	false	33ebff	Speed
+naturalist:strong_forest_dasher	true	minecraft:speed:400:2,minecraft:weakness:400:1	BENEFICIAL	false	33ebff	Speed
+naturalist:antivenom	true	naturalist:antivenom:1:0	BENEFICIAL	true	6fd6b2	Antivenom
+legendarysurvivaloverhaul:heat_resistance	false	legendarysurvivaloverhaul:heat_resistance:1800:1	BENEFICIAL	false	fa8e37	Heat Resistance
+legendarysurvivaloverhaul:heat_resistance_long	false	legendarysurvivaloverhaul:heat_resistance:2400:1	BENEFICIAL	false	fa8e37	Heat Resistance
+legendarysurvivaloverhaul:cold_resistance	false	legendarysurvivaloverhaul:cold_resistance:1800:1	BENEFICIAL	false	62aaff	Cold Resistance
+legendarysurvivaloverhaul:cold_resistance_long	false	legendarysurvivaloverhaul:cold_resistance:2400:1	BENEFICIAL	false	62aaff	Cold Resistance
+legendarysurvivaloverhaul:cold_immunity	false	legendarysurvivaloverhaul:cold_immunity:1800:0	BENEFICIAL	false	11ccee	Cold Immunity
+legendarysurvivaloverhaul:cold_immunity_long	false	legendarysurvivaloverhaul:cold_immunity:2400:0	BENEFICIAL	false	11ccee	Cold Immunity
+legendarysurvivaloverhaul:heat_immunity	false	legendarysurvivaloverhaul:heat_immunity:1800:0	BENEFICIAL	false	ff0c0c	Heat Immunity
+legendarysurvivaloverhaul:heat_immunity_long	false	legendarysurvivaloverhaul:heat_immunity:2400:0	BENEFICIAL	false	ff0c0c	Heat Immunity
+legendarysurvivaloverhaul:temperature_immunity	false	legendarysurvivaloverhaul:temperature_immunity:1800:0	BENEFICIAL	false	7e3eca	Temperature Immunity
+legendarysurvivaloverhaul:temperature_immunity_long	false	legendarysurvivaloverhaul:temperature_immunity:2400:0	BENEFICIAL	false	7e3eca	Temperature Immunity
+legendarysurvivaloverhaul:thirst	false	legendarysurvivaloverhaul:thirst:3600:0	HARMFUL	false	a5de6e	Thirst
+legendarysurvivaloverhaul:thirst_long	false	legendarysurvivaloverhaul:thirst:9600:0	HARMFUL	false	a5de6e	Thirst
+legendarysurvivaloverhaul:hydration_fill	false	legendarysurvivaloverhaul:hydration_fill:3600:0	BENEFICIAL	false	91f2ff	Hydration Fill
+legendarysurvivaloverhaul:hydration_fill_long	false	legendarysurvivaloverhaul:hydration_fill:9600:0	BENEFICIAL	false	91f2ff	Hydration Fill
+ars_nouveau:mana_regen_potion	true	ars_nouveau:mana_regen:3600:0	BENEFICIAL	false	7b4dff	Mana Regeneration
+ars_nouveau:mana_regen_potion_long	true	ars_nouveau:mana_regen:9600:0	BENEFICIAL	false	7b4dff	Mana Regeneration
+ars_nouveau:mana_regen_potion_strong	true	ars_nouveau:mana_regen:3600:1	BENEFICIAL	false	7b4dff	Mana Regeneration
+ars_nouveau:spell_damage_potion	true	ars_nouveau:spell_damage:3600:0	BENEFICIAL	false	1ec8c8	Spell Damage
+ars_nouveau:spell_damage_potion_long	true	ars_nouveau:spell_damage:9600:0	BENEFICIAL	false	1ec8c8	Spell Damage
+ars_nouveau:spell_damage_potion_strong	true	ars_nouveau:spell_damage:3600:1	BENEFICIAL	false	1ec8c8	Spell Damage
+ars_nouveau:recovery_potion	true	ars_nouveau:recovery:3600:0	BENEFICIAL	false	00c828	Recovery
+ars_nouveau:recovery_potion_long	true	ars_nouveau:recovery:9600:0	BENEFICIAL	false	00c828	Recovery
+ars_nouveau:recovery_potion_strong	true	ars_nouveau:recovery:3600:1	BENEFICIAL	false	00c828	Recovery
+ars_nouveau:blasting_potion	true	ars_nouveau:blasting:200:0	HARMFUL	false	fa0000	Blasting
+ars_nouveau:blasting_potion_long	true	ars_nouveau:blasting:400:0	HARMFUL	false	fa0000	Blasting
+ars_nouveau:blasting_potion_strong	true	ars_nouveau:blasting:140:1	HARMFUL	false	fa0000	Blasting
+ars_nouveau:freezing_potion	true	ars_nouveau:freezing:1800:0	HARMFUL	false	0000fa	Freezing
+ars_nouveau:freezing_potion_long	true	ars_nouveau:freezing:3600:0	HARMFUL	false	0000fa	Freezing
+ars_nouveau:freezing_potion_strong	true	ars_nouveau:freezing:1800:1	HARMFUL	false	0000fa	Freezing
+ars_nouveau:shielding_potion	true	ars_nouveau:shielding:3600:0	BENEFICIAL	false	960096	Shielding
+ars_nouveau:shielding_potion_long	true	ars_nouveau:shielding:9600:0	BENEFICIAL	false	960096	Shielding
+ars_nouveau:shielding_potion_strong	true	ars_nouveau:shielding:3600:1	BENEFICIAL	false	960096	Shielding
+kaleidoscope_nether:mysterious_poison	true	kaleidoscope_nether:mysterious_poison:1500:0	HARMFUL	false	8a2be2	Mysterious Poison
+irons_spellbooks:instant_mana_one	true	irons_spellbooks:instant_mana:0:0	BENEFICIAL	true	00b7ec	Instant Mana
+irons_spellbooks:instant_mana_two	true	irons_spellbooks:instant_mana:0:1	BENEFICIAL	true	00b7ec	Instant Mana
+irons_spellbooks:instant_mana_three	true	irons_spellbooks:instant_mana:0:2	BENEFICIAL	true	00b7ec	Instant Mana
+irons_spellbooks:instant_mana_four	true	irons_spellbooks:instant_mana:0:3	BENEFICIAL	true	00b7ec	Instant Mana
+oreganized:stunning	true	oreganized:stunning:1800:0	HARMFUL	false	6e66a4	Brain Damage
+oreganized:long_stunning	true	oreganized:stunning:3600:0	HARMFUL	false	6e66a4	Brain Damage

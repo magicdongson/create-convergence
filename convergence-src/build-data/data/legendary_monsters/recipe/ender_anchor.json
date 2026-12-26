@@ -1,5 +1,7 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
   "pattern": [
     "#E#",
     "iOi",
@@ -22,5 +24,6 @@
   "result": {
     "id": "legendary_monsters:ender_anchor",
     "count": 1
-  }
+  },
+  "show_notification": false
 }
