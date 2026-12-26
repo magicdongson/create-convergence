@@ -22,12 +22,22 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["70F388AC2C89E12B"]
+			dependencies: ["70F388AC2C89E12B", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			icon: {
 				id: "minecraft:experience_bottle"
 			}
 			id: "7A1292E2A80E3E10"
 			rewards: [
+				{
+					count: 4
+					id: "5B7758165A00502C"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+				}
 				{
 					id: "069E3AD50DE4E0E9"
 					type: "xp"
@@ -46,12 +56,22 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["7A1292E2A80E3E10"]
+			dependencies: ["7A1292E2A80E3E10", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			icon: {
 				id: "minecraft:book"
 			}
 			id: "255C9FD566271275"
 			rewards: [
+				{
+					count: 2
+					id: "773F602366C69673"
+					item: {
+						count: 1
+						id: "minecraft:pumpkin_pie"
+					}
+					type: "item"
+				}
 				{
 					id: "1B0A2F16C7D93704"
 					type: "xp"
@@ -68,13 +88,23 @@
 			y: -1.5d
 		}
 		{
-			dependencies: ["255C9FD566271275"]
+			dependencies: ["255C9FD566271275", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			icon: {
 				id: "minecraft:paper"
 			}
 			id: "786AB1BB1DCAAF3B"
 			optional: true
 			rewards: [
+				{
+					count: 8
+					id: "1DC4485A98117B13"
+					item: {
+						count: 1
+						id: "minecraft:cookie"
+					}
+					type: "item"
+				}
 				{
 					id: "16BBA602C8E1FBE5"
 					type: "xp"
@@ -92,12 +122,22 @@
 			y: -3.2d
 		}
 		{
-			dependencies: ["7A1292E2A80E3E10"]
+			dependencies: ["7A1292E2A80E3E10", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			icon: {
 				id: "minecraft:diamond"
 			}
 			id: "75EB8C232F684F13"
 			rewards: [
+				{
+					count: 8
+					id: "23D435C5A97ACC26"
+					item: {
+						count: 1
+						id: "wildorchard:cherries"
+					}
+					type: "item"
+				}
 				{
 					id: "04D212F4652D2EC0"
 					type: "xp"
@@ -114,13 +154,23 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["7A1292E2A80E3E10"]
+			dependencies: ["7A1292E2A80E3E10", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			icon: {
 				id: "minecraft:leather_boots"
 			}
 			id: "1357DEF76A6CF2A4"
 			optional: true
 			rewards: [
+				{
+					count: 8
+					id: "2C69236751353A19"
+					item: {
+						count: 1
+						id: "minecraft:cookie"
+					}
+					type: "item"
+				}
 				{
 					id: "18CF66CD85156530"
 					type: "xp"
@@ -138,13 +188,23 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["7A1292E2A80E3E10"]
+			dependencies: ["7A1292E2A80E3E10", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			icon: {
 				id: "minecraft:furnace"
 			}
 			id: "482403E297686312"
 			optional: true
 			rewards: [
+				{
+					count: 4
+					id: "6D9778299DAFB07D"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+				}
 				{
 					id: "37B1174AAA6D8533"
 					type: "xp"

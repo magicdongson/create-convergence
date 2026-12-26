@@ -22,9 +22,28 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["297DB299F9D89536", "09D6189A49791EE2", "7B90B2FBE6D4B56A"]
+			dependencies: ["297DB299F9D89536", "09D6189A49791EE2", "7B90B2FBE6D4B56A", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "0044B8AD65BAA68C"
 			rewards: [
+				{
+					count: 4
+					id: "68650BD59285B657"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_shard"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "1D25397808713FB3"
+					item: {
+						count: 1
+						id: "farmers_spell:butter_potato"
+					}
+					type: "item"
+				}
 				{
 					id: "0BBA681FA252BC11"
 					type: "xp"
@@ -46,9 +65,19 @@
 			y: 1.0d
 		}
 		{
-			dependencies: ["0044B8AD65BAA68C"]
+			dependencies: ["0044B8AD65BAA68C", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "6CB2431ECF68A4EE"
 			rewards: [
+				{
+					count: 12
+					id: "54657330256A1338"
+					item: {
+						count: 1
+						id: "minecraft:gold_nugget"
+					}
+					type: "item"
+				}
 				{
 					id: "0EB2AAA79747AC0A"
 					type: "xp"
@@ -69,9 +98,19 @@
 			y: -1.0d
 		}
 		{
-			dependencies: ["6CB2431ECF68A4EE"]
+			dependencies: ["6CB2431ECF68A4EE", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "0BED38728BBCF85F"
 			rewards: [
+				{
+					count: 2
+					id: "574DC98AD4A22A9D"
+					item: {
+						count: 1
+						id: "minecraft:book"
+					}
+					type: "item"
+				}
 				{
 					id: "7EF93D34D619B6F0"
 					type: "xp"
@@ -92,9 +131,19 @@
 			y: -1.0d
 		}
 		{
-			dependencies: ["0BED38728BBCF85F", "12BC2BB9912EB58F", "666658195A838DF2"]
+			dependencies: ["0BED38728BBCF85F", "12BC2BB9912EB58F", "666658195A838DF2", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "3A4DFBE0CEB7D002"
 			rewards: [
+				{
+					count: 2
+					id: "427D72F55F9DAC8C"
+					item: {
+						count: 1
+						id: "minecraft:book"
+					}
+					type: "item"
+				}
 				{
 					id: "2C4F657ABA109935"
 					type: "xp"
@@ -115,10 +164,20 @@
 			y: 0.5d
 		}
 		{
-			dependencies: ["6CB2431ECF68A4EE"]
+			dependencies: ["6CB2431ECF68A4EE", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "5FEE97A5E55C3D57"
 			optional: true
 			rewards: [
+				{
+					count: 4
+					id: "546C8892F8E723AE"
+					item: {
+						count: 1
+						id: "create:fluid_pipe"
+					}
+					type: "item"
+				}
 				{
 					id: "3B272C10C0B5C5C0"
 					type: "xp"
@@ -140,9 +199,19 @@
 			y: -2.5d
 		}
 		{
-			dependencies: ["0044B8AD65BAA68C", "724CA22E0FCD7929"]
+			dependencies: ["0044B8AD65BAA68C", "724CA22E0FCD7929", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "57F92CC5E1EDF296"
 			rewards: [
+				{
+					count: 1
+					id: "5F1AC92D51E45F80"
+					item: {
+						count: 1
+						id: "irons_spellbooks:mithril_scrap"
+					}
+					type: "item"
+				}
 				{
 					id: "1A0552B231170296"
 					type: "xp"
@@ -164,10 +233,20 @@
 			y: 2.0d
 		}
 		{
-			dependencies: ["57F92CC5E1EDF296"]
+			dependencies: ["57F92CC5E1EDF296", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "537405799D3D169A"
 			optional: true
 			rewards: [
+				{
+					count: 18
+					id: "0B0844E93302FF33"
+					item: {
+						count: 1
+						id: "minecraft:gold_nugget"
+					}
+					type: "item"
+				}
 				{
 					id: "61B2EA978CDFC36A"
 					type: "xp"
@@ -189,9 +268,28 @@
 			y: 0.5d
 		}
 		{
-			dependencies: ["57F92CC5E1EDF296"]
+			dependencies: ["57F92CC5E1EDF296", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "12BC2BB9912EB58F"
 			rewards: [
+				{
+					count: 12
+					id: "62B35AA3A99E8CD9"
+					item: {
+						count: 1
+						id: "minecraft:gold_nugget"
+					}
+					type: "item"
+				}
+				{
+					count: 6
+					id: "3445315EF2D29A30"
+					item: {
+						count: 1
+						id: "farmers_spell:goodberry"
+					}
+					type: "item"
+				}
 				{
 					id: "336AFA3C78062F7F"
 					type: "xp"
@@ -212,9 +310,28 @@
 			y: 2.0d
 		}
 		{
-			dependencies: ["12BC2BB9912EB58F"]
+			dependencies: ["12BC2BB9912EB58F", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "4C4DA255B43CA750"
 			rewards: [
+				{
+					count: 8
+					id: "4E99FA35273F5D62"
+					item: {
+						count: 1
+						id: "minecraft:paper"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "5037ADADBC3E1C35"
+					item: {
+						count: 1
+						id: "farmers_spell:pumpkin_juice"
+					}
+					type: "item"
+				}
 				{
 					id: "36F3C1E6C35F09EC"
 					type: "xp"
@@ -236,9 +353,19 @@
 			y: 4.0d
 		}
 		{
-			dependencies: ["12BC2BB9912EB58F", "2DA03CC23B2D2120"]
+			dependencies: ["12BC2BB9912EB58F", "2DA03CC23B2D2120", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "4341C0151607CB12"
 			rewards: [
+				{
+					count: 4
+					id: "5B7600D92002F671"
+					item: {
+						count: 1
+						id: "create:copper_sheet"
+					}
+					type: "item"
+				}
 				{
 					id: "6BCA80B3C121EEC3"
 					type: "xp"
@@ -259,10 +386,29 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["5FEE97A5E55C3D57"]
+			dependencies: ["5FEE97A5E55C3D57", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "0E70F7A70118F549"
 			optional: true
 			rewards: [
+				{
+					count: 8
+					id: "104645197C72E9B5"
+					item: {
+						count: 1
+						id: "minecraft:sugar"
+					}
+					type: "item"
+				}
+				{
+					count: 12
+					id: "2EB3DA0572B9BFC8"
+					item: {
+						count: 1
+						id: "minecraft:wheat"
+					}
+					type: "item"
+				}
 				{
 					id: "2E4616054E579ACE"
 					type: "xp"
@@ -284,10 +430,29 @@
 			y: -1.5d
 		}
 		{
-			dependencies: ["0044B8AD65BAA68C"]
+			dependencies: ["0044B8AD65BAA68C", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "2FF24D651370F91C"
 			optional: true
 			rewards: [
+				{
+					count: 6
+					id: "724E4BA870B4E7BA"
+					item: {
+						count: 1
+						id: "minecraft:glass_bottle"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "4F6B5060EEDD53CA"
+					item: {
+						count: 1
+						id: "farmers_spell:butter_potato"
+					}
+					type: "item"
+				}
 				{
 					id: "5D8261FDBABA2CCA"
 					type: "xp"

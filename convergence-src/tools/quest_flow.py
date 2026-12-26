@@ -209,6 +209,18 @@ lost = collections.Counter(next(iter(a)) for r in recs.values() for a in ins(r) 
 if "--lost" in sys.argv: print("needed by recipes, given by nothing:", sorted(lost.items()))
 for i, k in item.items():
     if i not in have and i in by: print("  CANNOT REACH:", k, i, "for want of", sorted({sorted(a)[0] for r in by[i] for a in r if not a & have and i not in a})[:4])
+# Rewards have to be things a player could also get without the quest. SERVED: cut or ladled from a placed dish, or grown wild, which happens in code.
+SERVED = {"minecraft:sugar_cane", "betternether:agave_leaf", "ends_delight:dragon_meat_stew", "farmersdelight:honey_glazed_ham", "farmersdelight:roast_chicken", "farmersdelight:shepherds_pie",
+          "farmersdelight:stuffed_pumpkin", *(f"wildorchard:{f}_pie_slice" for f in ("cherry", "orange", "pear", "plum"))}
+given = collections.defaultdict(list)
+with contextlib.redirect_stdout(io.StringIO()):
+    import qc_brew, quest_rewards  # noqa
+for c in E.CH:
+    for q in c["quests"]:
+        for i, n in quest_rewards.rewards(c, q): given[i].append(q["key"])
+for i, ks in sorted(given.items()):
+    if i not in have | SERVED: print("  REWARD NOBODY CAN GET:", i, "from", *ks[:4])
+print(f"{len(given)} different rewards")
 for r in sorted(ours):
     for a in ins(recs[r]):
         if not a & have: print("  DEAD END:", r, "needs", sorted(a)[:4])

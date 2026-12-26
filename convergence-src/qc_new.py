@@ -17,7 +17,7 @@ chapter("upfall", "&bThe Upfall", U + "skyward_key", "world", "Where the sky fal
     Q("uf.berry", f"item:{U}cloudberry", None, "Pick them from the bushes on the islands. They work in any recipe that takes berries.", "uf.enter", 4, 2),
     Q("uf.tart", f"item:{U}cloudberry_tart", None, "Three cloudberries, sugar, an egg and wheat.", "uf.berry", 4, 4, opt=True),
     Q("uf.graze", f"item:{U}cooked_skygrazer_meat", None, "Hunt a Skygrazer and cook the meat. Any recipe that takes beef takes this too.", "uf.berry", 2, 4, opt=True),
-    Q("uf.hamlet", "check", "Cloud Hamlets", "Look for lights above the cloud sea. The Loftkin live there and like to trade. They may have the Nimbusite template you need.", "uf.enter", 2, 2, icon=U + "cloud_lantern", xp=60),
+    Q("uf.hamlet", "adv:upfall:upfall/cloud_hamlet", "Cloud Hamlets", "Look for lights above the cloud sea. The Loftkin live there and like to trade. They may have the Nimbusite template you need.", "uf.enter", 2, 2, icon=U + "cloud_lantern", xp=60),
     Q("uf.nimb", f"item:{U}nimbusite_ingot", None, "Mine it with a &6netherite pickaxe&r. Crush the ore for more.\n"
       "@card:convergence:crushing/upfall_nimbusite_ore", "uf.enter", 6.5, 0, size=1.25, sh="hexagon", xp=150),
     Q("uf.ntemp", f"item:{U}nimbusite_upgrade_smithing_template", None, "Search Drifting Ruins and Pearl Aeries, or buy it from a Loftkin. Copy it with seven diamonds and a Pearlstone.", "uf.hamlet", 0, 3, xp=100),

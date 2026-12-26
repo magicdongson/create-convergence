@@ -27,7 +27,7 @@ chapter("occult", "&5Occultism", O + "dictionary_of_spirits", "magic", "Chalk ci
       "Most circles also want candles. Normal ones work. Large ones need &eTallow&r: kill cows, pigs or sheep with a &6Butcher Knife&r.\n@recipe:occultism:golden_sacrificial_bowl", "oc.fire", 6, 2),
     Q("oc.foliot", f"item:{O}book_of_binding_bound_foliot", "Bind a Foliot", "Throw a feather, a black dye and a book into Spiritfire. Craft the results with blue dye, then craft that book with your Dictionary to write a name in it. The Dictionary is not used up.\n"
       "@card:occultism:crafting/book_of_binding_foliot", "oc.fire", 6, 0, sub="The weakest spirits"),
-    Q("oc.crusher", "check", "Your First Spirit", "Draw &5Aviar's Circle&r with white chalk and four candles. Put an ingot each of iron, gold, copper and &7silver&r in the bowls, then use the bound book on the golden bowl.\n"
+    Q("oc.crusher", "adv:occultism:occultism/summon_foliot_crusher", "Your First Spirit", "Draw &5Aviar's Circle&r with white chalk and four candles. Put an ingot each of iron, gold, copper and &7silver&r in the bowls, then use the bound book on the golden bowl.\n"
       "@img:st_ritual\nA &bFoliot Crusher&r appears. Drop ore beside it and it doubles. Raw metal does not gain, so bring ore blocks. The Djinni, Afrit and Marid crushers give more.",
       ["oc.chalk", "oc.bowl", "oc.foliot", "ie.ores"], 10, 0, size=1.5, sh="gear", icon="immersiveengineering:dust_iron", sub="The first ritual", xp=100),
     Q("oc.lumber", f"item:{O}book_of_calling_foliot_lumberjack", "Foliot Lumberjack", "Cuts the trees in its area, replants them and fills a chest. The ritual takes an axe, three kinds of sapling and a &5Stable Otherworld Sapling&r, which another Foliot trades for the natural kind.\n"

@@ -1882,6 +1882,17 @@
 			}
 			id: "4B7D184FD3EE6EA3"
 			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "7C13264793BED8EA"
+					item: {
+						count: 1
+						id: "create:sweet_roll"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -1899,6 +1910,17 @@
 			}
 			id: "7F30D47B98C38CAD"
 			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "724E80F1A07411A6"
+					item: {
+						count: 1
+						id: "farmersdelight:egg_sandwich"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -1916,6 +1938,17 @@
 			}
 			id: "5E75F180508E108C"
 			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "34F9ACBB981CC59A"
+					item: {
+						count: 1
+						id: "create:builders_tea"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -1933,6 +1966,17 @@
 			}
 			id: "0E6957CC54E206BE"
 			optional: true
+			rewards: [
+				{
+					count: 3
+					id: "36B3B9359B3B6D57"
+					item: {
+						count: 1
+						id: "create:chocolate_glazed_berries"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -1950,6 +1994,17 @@
 			}
 			id: "06E115DA31E02CFA"
 			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "7C907D58197F64E5"
+					item: {
+						count: 1
+						id: "minecraft:cooked_beef"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -1967,6 +2022,17 @@
 			}
 			id: "3A0251142792961A"
 			optional: true
+			rewards: [
+				{
+					count: 1
+					id: "1CF6FD28421BE052"
+					item: {
+						count: 1
+						id: "wildorchard:pear_juice"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -1984,6 +2050,17 @@
 			}
 			id: "6D87FCCA0D8A0F7A"
 			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "5CD04F8DF566885F"
+					item: {
+						count: 1
+						id: "wildorchard:dried_coconut"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2001,6 +2078,17 @@
 			}
 			id: "20FE7E2D2D66656E"
 			optional: true
+			rewards: [
+				{
+					count: 1
+					id: "6EA5CEFEDDC3F028"
+					item: {
+						count: 1
+						id: "wildorchard:coconut_water"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2018,6 +2106,17 @@
 			}
 			id: "045C6EA9D24F04B0"
 			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "65A04A1925F106DD"
+					item: {
+						count: 1
+						id: "wildorchard:orange"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2035,6 +2134,17 @@
 			}
 			id: "31D51332BFFCE07C"
 			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "02C750C5EADBB4B6"
+					item: {
+						count: 1
+						id: "wildorchard:chocolate_coffee_beans"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2052,6 +2162,17 @@
 			}
 			id: "7A7DA53260DD3D86"
 			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "1EFFFA91255DEAC5"
+					item: {
+						count: 1
+						id: "wildorchard:jam_toast"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2069,6 +2190,17 @@
 			}
 			id: "5242B0525EC2D026"
 			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "1302F9D98BD65B31"
+					item: {
+						count: 1
+						id: "farmers_spell:goodberry"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2086,6 +2218,17 @@
 			}
 			id: "46533E83214C9AF6"
 			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "2C4435A228F0D2B6"
+					item: {
+						count: 1
+						id: "farmers_spell:thunder_cotton_candy"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2103,6 +2246,17 @@
 			}
 			id: "6EE0436CE3D04AF7"
 			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "3634A25C07C0A4F8"
+					item: {
+						count: 1
+						id: "minecraft:cooked_beef"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2120,6 +2274,17 @@
 			}
 			id: "411C7419741DB683"
 			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "67954782230759FD"
+					item: {
+						count: 1
+						id: "arsdelight:source_berry_cupcake"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2137,6 +2302,17 @@
 			}
 			id: "55775D4A3122D8A4"
 			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "7A2760E81ADFD919"
+					item: {
+						count: 1
+						id: "arsdelight:source_berry_cookie"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2154,6 +2330,17 @@
 			}
 			id: "263BD099DD0FB10A"
 			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "5BD2E6BD7D1709CC"
+					item: {
+						count: 1
+						id: "farmers_spell:goodberry_muffin"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2171,6 +2358,17 @@
 			}
 			id: "30A4BD1663C12079"
 			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "3F03FC91E9F14A7B"
+					item: {
+						count: 1
+						id: "farmersdelight:sweet_berry_cookie"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2188,6 +2386,17 @@
 			}
 			id: "1E1DC5EC59E96B96"
 			optional: true
+			rewards: [
+				{
+					count: 1
+					id: "138BD26CFFC9D8FF"
+					item: {
+						count: 1
+						id: "wildorchard:cherry_jam"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2205,6 +2414,17 @@
 			}
 			id: "60EF444852B529AC"
 			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "15F86747825741F9"
+					item: {
+						count: 1
+						id: "minecraft:pumpkin_pie"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2222,6 +2442,17 @@
 			}
 			id: "43DAE4DA9A2062AD"
 			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "05C3590B8FD3B89B"
+					item: {
+						count: 1
+						id: "farmersdelight:bacon_sandwich"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2239,6 +2470,17 @@
 			}
 			id: "7CE2817FBB3B25D8"
 			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "1555A9E067DF15D5"
+					item: {
+						count: 1
+						id: "wildorchard:dried_apple"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2256,6 +2498,17 @@
 			}
 			id: "5FA23A8CA47A7665"
 			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "74C738BABACD11D0"
+					item: {
+						count: 1
+						id: "farmersdelight:bacon_sandwich"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2273,6 +2526,17 @@
 			}
 			id: "4691EE37590E775D"
 			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "68258671AE7A7EA4"
+					item: {
+						count: 1
+						id: "kaleidoscope_nether:crimson_fruit"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2290,6 +2554,17 @@
 			}
 			id: "0D3F34BB95F78017"
 			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "197EA6CAB0FCACEB"
+					item: {
+						count: 1
+						id: "ends_delight:chorus_cookie"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2307,6 +2582,17 @@
 			}
 			id: "01BCF1B2CBA8857A"
 			optional: true
+			rewards: [
+				{
+					count: 3
+					id: "080D3C76FB4A8BFD"
+					item: {
+						count: 1
+						id: "upfall:cooked_skygrazer_meat"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2324,6 +2610,17 @@
 			}
 			id: "70FC4C881D622288"
 			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "65B791545504175C"
+					item: {
+						count: 1
+						id: "wildorchard:dried_apple"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2341,6 +2638,17 @@
 			}
 			id: "7BF462DA3CD6D140"
 			optional: true
+			rewards: [
+				{
+					count: 1
+					id: "5272A3110EB3DEEB"
+					item: {
+						count: 1
+						id: "wildorchard:pear_juice"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2358,6 +2666,17 @@
 			}
 			id: "285606D3832E0377"
 			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "79A0529DFD9C57B4"
+					item: {
+						count: 1
+						id: "wildorchard:dried_pear"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2375,6 +2694,17 @@
 			}
 			id: "372B78901294B8D5"
 			optional: true
+			rewards: [
+				{
+					count: 1
+					id: "44D1D9FC4CDE164E"
+					item: {
+						count: 1
+						id: "farmersdelight:kelp_roll"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2392,6 +2722,17 @@
 			}
 			id: "70572507C75A4A32"
 			optional: true
+			rewards: [
+				{
+					count: 3
+					id: "6DDA4B4F42973B22"
+					item: {
+						count: 1
+						id: "naturalist:cooked_venison"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2409,6 +2750,17 @@
 			}
 			id: "4D7A94EA94BA6828"
 			optional: true
+			rewards: [
+				{
+					count: 1
+					id: "461C520CA5393A2C"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:apple_juice"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2426,6 +2778,17 @@
 			}
 			id: "3C57D3FE36A4479B"
 			optional: true
+			rewards: [
+				{
+					count: 3
+					id: "5AFB2697D44A6820"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:mantou"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2443,6 +2806,17 @@
 			}
 			id: "5A39BEF50B1FB451"
 			optional: true
+			rewards: [
+				{
+					count: 1
+					id: "49C4629160E57987"
+					item: {
+						count: 1
+						id: "wildorchard:lemonade"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2460,6 +2834,17 @@
 			}
 			id: "15CDB6217EBEB623"
 			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "23EA0CF6B6C4ABC8"
+					item: {
+						count: 1
+						id: "farmersdelight:bacon_sandwich"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2477,6 +2862,17 @@
 			}
 			id: "5980A7377DB6E6EB"
 			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "587F1BAEA56C4B4E"
+					item: {
+						count: 1
+						id: "farmersdelight:chicken_sandwich"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2494,6 +2890,17 @@
 			}
 			id: "6640BEB307986325"
 			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "1863930CE4B0C7C9"
+					item: {
+						count: 1
+						id: "minecraft:cooked_beef"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2511,6 +2918,17 @@
 			}
 			id: "1654585ED73A844C"
 			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "0354143A34672A74"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:samsa"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2528,6 +2946,17 @@
 			}
 			id: "7457F98909E5A3E4"
 			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "64C1D09929B38707"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:baozi"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2545,6 +2974,17 @@
 			}
 			id: "0874C8872CF38315"
 			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "6CCF3B8169E8B228"
+					item: {
+						count: 1
+						id: "wildorchard:jam_toast"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [
@@ -2562,6 +3002,17 @@
 			}
 			id: "3E45C424305374CF"
 			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "6D9AAD49591C52C3"
+					item: {
+						count: 1
+						id: "wildorchard:jam_toast"
+					}
+					type: "item"
+				}
+			]
 			shape: "gear"
 			size: 1.25d
 			tasks: [

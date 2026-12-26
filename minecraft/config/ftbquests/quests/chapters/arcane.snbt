@@ -22,9 +22,28 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["6D577AB12CA5F25B"]
+			dependencies: ["6D577AB12CA5F25B", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "297DB299F9D89536"
 			rewards: [
+				{
+					count: 3
+					id: "4F7AE2CCECF880D2"
+					item: {
+						count: 1
+						id: "irons_spellbooks:arcane_essence"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "62969BC0A7949121"
+					item: {
+						count: 1
+						id: "farmers_spell:goodberry_muffin"
+					}
+					type: "item"
+				}
 				{
 					id: "3B5B50CC702FEF7E"
 					type: "xp"
@@ -46,9 +65,28 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["297DB299F9D89536"]
+			dependencies: ["297DB299F9D89536", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "60AA154D81B6B011"
 			rewards: [
+				{
+					count: 2
+					id: "34D05AAECD5E278B"
+					item: {
+						count: 1
+						id: "irons_spellbooks:common_ink"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "78D744AB5B75AC2E"
+					item: {
+						count: 1
+						id: "minecraft:paper"
+					}
+					type: "item"
+				}
 				{
 					id: "227DBC70F3129D08"
 					type: "xp"
@@ -69,9 +107,28 @@
 			y: -2.5d
 		}
 		{
-			dependencies: ["60AA154D81B6B011"]
+			dependencies: ["60AA154D81B6B011", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "6D5C5742C4D89DE7"
 			rewards: [
+				{
+					count: 3
+					id: "7BB2075094E18FA3"
+					item: {
+						count: 1
+						id: "irons_spellbooks:arcane_essence"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "135FB9609FFEEA0B"
+					item: {
+						count: 1
+						id: "minecraft:leather"
+					}
+					type: "item"
+				}
 				{
 					id: "124FF6525057992A"
 					type: "xp"
@@ -92,9 +149,28 @@
 			y: -3.0d
 		}
 		{
-			dependencies: ["297DB299F9D89536", "09D6189A49791EE2"]
+			dependencies: ["297DB299F9D89536", "09D6189A49791EE2", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "4BF1CC473843AAB1"
 			rewards: [
+				{
+					count: 12
+					id: "3F59115ADD43B3E2"
+					item: {
+						count: 1
+						id: "minecraft:paper"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "4C635B597FA00DE2"
+					item: {
+						count: 1
+						id: "irons_spellbooks:common_ink"
+					}
+					type: "item"
+				}
 				{
 					id: "25F2C0B6085D1471"
 					type: "xp"
@@ -115,9 +191,28 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["297DB299F9D89536", "2116086C4DF4D52D", "4D2EAC1D6297D46A"]
+			dependencies: ["297DB299F9D89536", "2116086C4DF4D52D", "4D2EAC1D6297D46A", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "5CBFD5B6D4020BB5"
 			rewards: [
+				{
+					count: 8
+					id: "44E0323BF6FE54C5"
+					item: {
+						count: 1
+						id: "minecraft:glass_bottle"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "1497E16BCD895F8F"
+					item: {
+						count: 1
+						id: "minecraft:nether_wart"
+					}
+					type: "item"
+				}
 				{
 					id: "723823CBA19D677B"
 					type: "xp"
@@ -138,9 +233,28 @@
 			y: 2.0d
 		}
 		{
-			dependencies: ["297DB299F9D89536"]
+			dependencies: ["297DB299F9D89536", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "16CFB14C03316BB0"
 			rewards: [
+				{
+					count: 1
+					id: "7F82E129820FD18B"
+					item: {
+						count: 1
+						id: "irons_spellbooks:mithril_scrap"
+					}
+					type: "item"
+				}
+				{
+					count: 3
+					id: "0ECC60D27A3F57A7"
+					item: {
+						count: 1
+						id: "farmers_spell:butter_potato"
+					}
+					type: "item"
+				}
 				{
 					id: "5A321FF448865780"
 					type: "xp"
@@ -163,9 +277,28 @@
 			y: -0.5d
 		}
 		{
-			dependencies: ["16CFB14C03316BB0", "6D2CB4BD44D77D43", "4D2EAC1D6297D46A"]
+			dependencies: ["16CFB14C03316BB0", "6D2CB4BD44D77D43", "4D2EAC1D6297D46A", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "6561233A630DDBD8"
 			rewards: [
+				{
+					count: 4
+					id: "078FC41068427161"
+					item: {
+						count: 1
+						id: "irons_spellbooks:arcane_essence"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "7C028F7FA78E9853"
+					item: {
+						count: 1
+						id: "farmers_spell:salmon_burger"
+					}
+					type: "item"
+				}
 				{
 					id: "350A89500EBCB9E3"
 					type: "xp"
@@ -187,9 +320,19 @@
 			y: -0.5d
 		}
 		{
-			dependencies: ["6561233A630DDBD8"]
+			dependencies: ["6561233A630DDBD8", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "0FAFCB258157885B"
 			rewards: [
+				{
+					count: 4
+					id: "769CC72E43CF7A72"
+					item: {
+						count: 1
+						id: "irons_spellbooks:arcane_essence"
+					}
+					type: "item"
+				}
 				{
 					id: "4D0525624FBE7287"
 					type: "xp"
@@ -210,9 +353,37 @@
 			y: -1.5d
 		}
 		{
-			dependencies: ["6561233A630DDBD8"]
+			dependencies: ["6561233A630DDBD8", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "077905B592676E7F"
 			rewards: [
+				{
+					count: 6
+					id: "1923AFA1C3704D74"
+					item: {
+						count: 1
+						id: "irons_spellbooks:arcane_essence"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "6C46818C89F3EE5B"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "302A36E4A08F791C"
+					item: {
+						count: 1
+						id: "farmers_spell:wine_beef_stew"
+					}
+					type: "item"
+				}
 				{
 					id: "0450827574E12271"
 					type: "xp"
@@ -234,9 +405,28 @@
 			y: 2.0d
 		}
 		{
-			dependencies: ["297DB299F9D89536"]
+			dependencies: ["297DB299F9D89536", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "2DA03CC23B2D2120"
 			rewards: [
+				{
+					count: 8
+					id: "263EE940A072C47D"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_shard"
+					}
+					type: "item"
+				}
+				{
+					count: 12
+					id: "385B4CDFAFF20C9A"
+					item: {
+						count: 1
+						id: "minecraft:lapis_lazuli"
+					}
+					type: "item"
+				}
 				{
 					id: "53B6FCEABA86E957"
 					type: "xp"
@@ -257,9 +447,28 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["6561233A630DDBD8"]
+			dependencies: ["6561233A630DDBD8", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "7B90B2FBE6D4B56A"
 			rewards: [
+				{
+					count: 2
+					id: "4F00114D242A4908"
+					item: {
+						count: 1
+						id: "irons_spellbooks:arcane_essence"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "7EED78F0CFB5E766"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+				}
 				{
 					id: "4AEAE4A50E1A49A9"
 					type: "xp"
@@ -280,10 +489,29 @@
 			y: -3.0d
 		}
 		{
-			dependencies: ["6D5C5742C4D89DE7", "4A39C5BE0C81F758"]
+			dependencies: ["6D5C5742C4D89DE7", "4A39C5BE0C81F758", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "32987B3BBCD8EEC3"
 			optional: true
 			rewards: [
+				{
+					count: 4
+					id: "628361CCA1A9ACEC"
+					item: {
+						count: 1
+						id: "minecraft:leather"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "20A34FF8AAC8447D"
+					item: {
+						count: 1
+						id: "irons_spellbooks:common_ink"
+					}
+					type: "item"
+				}
 				{
 					id: "596C7B46EECBEF98"
 					type: "xp"
@@ -305,10 +533,29 @@
 			y: -3.5d
 		}
 		{
-			dependencies: ["32987B3BBCD8EEC3", "7B90B2FBE6D4B56A"]
+			dependencies: ["32987B3BBCD8EEC3", "7B90B2FBE6D4B56A", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "0709EC0744B6ACAF"
 			optional: true
 			rewards: [
+				{
+					count: 1
+					id: "504DDBAC7C6C0A99"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+				}
+				{
+					count: 6
+					id: "1722122CA407C66D"
+					item: {
+						count: 1
+						id: "farmers_spell:goodberry"
+					}
+					type: "item"
+				}
 				{
 					id: "1FD07D19381F2BAB"
 					type: "xp"
@@ -330,10 +577,20 @@
 			y: -4.5d
 		}
 		{
-			dependencies: ["0FAFCB258157885B"]
+			dependencies: ["0FAFCB258157885B", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "60736C4F101F3D95"
 			optional: true
 			rewards: [
+				{
+					count: 2
+					id: "351332F51340C17C"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+				}
 				{
 					id: "7906F263E17DDF22"
 					type: "xp"

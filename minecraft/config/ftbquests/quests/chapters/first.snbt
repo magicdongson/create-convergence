@@ -28,6 +28,15 @@
 			id: "17BF007DB7CF17B3"
 			rewards: [
 				{
+					count: 4
+					id: "79A7897E9F3C7C4E"
+					item: {
+						count: 1
+						id: "minecraft:apple"
+					}
+					type: "item"
+				}
+				{
 					id: "60065FA940DFCF6A"
 					type: "xp"
 					xp: 10
@@ -49,9 +58,19 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["17BF007DB7CF17B3"]
+			dependencies: ["17BF007DB7CF17B3", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "506BDA200233DBDF"
 			rewards: [
+				{
+					count: 16
+					id: "1E12595CAFD71C62"
+					item: {
+						count: 1
+						id: "minecraft:oak_planks"
+					}
+					type: "item"
+				}
 				{
 					id: "5195F08BC7A5B800"
 					type: "xp"
@@ -72,9 +91,19 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["506BDA200233DBDF"]
+			dependencies: ["506BDA200233DBDF", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "3491998DA516E4AA"
 			rewards: [
+				{
+					count: 16
+					id: "38EE301EB06FF29C"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+				}
 				{
 					id: "6C30443A5C512C74"
 					type: "xp"
@@ -95,9 +124,28 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["3491998DA516E4AA"]
+			dependencies: ["3491998DA516E4AA", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "4DFBC29D3C53951F"
 			rewards: [
+				{
+					count: 4
+					id: "26E67B5C4927967B"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "00D3A054F39B532E"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
 				{
 					id: "57E2C8B384AA914E"
 					type: "xp"
@@ -119,9 +167,19 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["4DFBC29D3C53951F"]
+			dependencies: ["4DFBC29D3C53951F", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "06F535415ABB6051"
 			rewards: [
+				{
+					count: 4
+					id: "54A7189F53C6D1DA"
+					item: {
+						count: 1
+						id: "minecraft:leather"
+					}
+					type: "item"
+				}
 				{
 					id: "3D5EFAB4B976243C"
 					type: "xp"
@@ -142,9 +200,19 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["4DFBC29D3C53951F"]
+			dependencies: ["4DFBC29D3C53951F", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "341217BE515D4098"
 			rewards: [
+				{
+					count: 8
+					id: "2726C110BDF02B7E"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+				}
 				{
 					id: "4EBD94C9FD115E9E"
 					type: "xp"
@@ -165,9 +233,28 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["341217BE515D4098"]
+			dependencies: ["341217BE515D4098", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "6B132320F21F972F"
 			rewards: [
+				{
+					count: 16
+					id: "509B7FE3AB5251D2"
+					item: {
+						count: 1
+						id: "minecraft:stick"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "7261627823AEE06F"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+				}
 				{
 					id: "070336BC7CAA341E"
 					type: "xp"
@@ -188,9 +275,28 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["6B132320F21F972F"]
+			dependencies: ["6B132320F21F972F", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "37E92E98B4AA5B29"
 			rewards: [
+				{
+					count: 4
+					id: "7E3C474E043B94E8"
+					item: {
+						count: 1
+						id: "minecraft:cooked_mutton"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "20A5111CB27729DC"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+				}
 				{
 					id: "29042DE3D2ED3491"
 					type: "xp"
@@ -211,9 +317,28 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["341217BE515D4098"]
+			dependencies: ["341217BE515D4098", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "5E3A004D0BD984FF"
 			rewards: [
+				{
+					count: 3
+					id: "019702A2CE5450B8"
+					item: {
+						count: 1
+						id: "minecraft:glass_bottle"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "79FA4B5CA42E2F05"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:apple_juice"
+					}
+					type: "item"
+				}
 				{
 					id: "77A60783011BB457"
 					type: "xp"
@@ -234,12 +359,31 @@
 			y: 2.0d
 		}
 		{
-			dependencies: ["506BDA200233DBDF"]
+			dependencies: ["506BDA200233DBDF", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			icon: {
 				id: "minecraft:red_bed"
 			}
 			id: "30A44D102D41633D"
 			rewards: [
+				{
+					count: 8
+					id: "42A170C5672A5345"
+					item: {
+						count: 1
+						id: "minecraft:cookie"
+					}
+					type: "item"
+				}
+				{
+					count: 3
+					id: "786513FBFADCBAB2"
+					item: {
+						count: 1
+						id: "minecraft:white_wool"
+					}
+					type: "item"
+				}
 				{
 					id: "5B02A319F7B9C017"
 					type: "xp"
@@ -258,13 +402,32 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["30A44D102D41633D"]
+			dependencies: ["30A44D102D41633D", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			icon: {
 				id: "comforts:sleeping_bag_red"
 			}
 			id: "161FED2DC9441E63"
 			optional: true
 			rewards: [
+				{
+					count: 6
+					id: "48670C66CD4EA3A7"
+					item: {
+						count: 1
+						id: "wildorchard:dried_pear"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "047CAE4F0BC6AC48"
+					item: {
+						count: 1
+						id: "minecraft:string"
+					}
+					type: "item"
+				}
 				{
 					id: "7A62B90609986FCC"
 					type: "xp"
@@ -284,9 +447,28 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["341217BE515D4098"]
+			dependencies: ["341217BE515D4098", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "3E22A438717FD663"
 			rewards: [
+				{
+					count: 3
+					id: "5CE74900288622E8"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "1387C61AFFCF7F3E"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+				}
 				{
 					id: "168C82622B956C32"
 					type: "xp"
@@ -309,9 +491,19 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["3E22A438717FD663"]
+			dependencies: ["3E22A438717FD663", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "1D5F42067393BEBB"
 			rewards: [
+				{
+					count: 16
+					id: "033F05824C493AAE"
+					item: {
+						count: 1
+						id: "minecraft:arrow"
+					}
+					type: "item"
+				}
 				{
 					id: "171C604CBFB8BC96"
 					type: "xp"
@@ -332,9 +524,28 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["3E22A438717FD663", "5E3A004D0BD984FF"]
+			dependencies: ["3E22A438717FD663", "5E3A004D0BD984FF", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "119F382799E4BB4A"
 			rewards: [
+				{
+					count: 3
+					id: "4E884C9D0F401FD6"
+					item: {
+						count: 1
+						id: "minecraft:leather"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "213A026561C90772"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:carrot_juice"
+					}
+					type: "item"
+				}
 				{
 					id: "0A1C9951B1D0733F"
 					type: "xp"
@@ -355,9 +566,28 @@
 			y: 2.0d
 		}
 		{
-			dependencies: ["3E22A438717FD663"]
+			dependencies: ["3E22A438717FD663", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "51DE0186380C2ACD"
 			rewards: [
+				{
+					count: 18
+					id: "246C6716DBC62200"
+					item: {
+						count: 1
+						id: "minecraft:iron_nugget"
+					}
+					type: "item"
+				}
+				{
+					count: 16
+					id: "14B83D4512426C20"
+					item: {
+						count: 1
+						id: "minecraft:andesite"
+					}
+					type: "item"
+				}
 				{
 					id: "2C1B58C41FC29C1B"
 					type: "xp"
@@ -379,12 +609,22 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["30A44D102D41633D"]
+			dependencies: ["30A44D102D41633D", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			icon: {
 				id: "yagm:grave_tier_2"
 			}
 			id: "5EF0730321166AF7"
 			rewards: [
+				{
+					count: 4
+					id: "20C69F94B79CE825"
+					item: {
+						count: 1
+						id: "minecraft:baked_potato"
+					}
+					type: "item"
+				}
 				{
 					id: "39EA7ADF74C321B6"
 					type: "xp"
@@ -401,12 +641,31 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["51DE0186380C2ACD"]
+			dependencies: ["51DE0186380C2ACD", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			icon: {
 				id: "minecraft:filled_map"
 			}
 			id: "0FFF65CEDA514B93"
 			rewards: [
+				{
+					count: 2
+					id: "7FF350F9BAD5C6D2"
+					item: {
+						count: 1
+						id: "farmersdelight:beef_stew"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "0456E49B591C43E2"
+					item: {
+						count: 1
+						id: "wildorchard:jam_toast"
+					}
+					type: "item"
+				}
 				{
 					id: "68A736F3803EA32E"
 					type: "xp"

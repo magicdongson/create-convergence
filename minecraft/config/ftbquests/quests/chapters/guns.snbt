@@ -22,16 +22,26 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["0EC648EDBB98054E"]
+			dependencies: ["0EC648EDBB98054E", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			icon: {
 				id: "cgs:revolver"
 			}
 			id: "0E591C87CAE296E4"
 			rewards: [
 				{
+					count: 2
+					id: "58C1CAE1E440D8E3"
+					item: {
+						count: 1
+						id: "minecraft:cooked_beef"
+					}
+					type: "item"
+				}
+				{
 					id: "686474E8ED296687"
 					type: "xp"
-					xp: 40
+					xp: 30
 				}
 			]
 			shape: "gear"
@@ -46,9 +56,28 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["0E591C87CAE296E4"]
+			dependencies: ["0E591C87CAE296E4", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "68D1EC7F91AC7F13"
 			rewards: [
+				{
+					count: 4
+					id: "094013104CAE4CAC"
+					item: {
+						count: 1
+						id: "create:iron_sheet"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "58DE62EC0F7DDA3B"
+					item: {
+						count: 1
+						id: "wildorchard:dried_cherries"
+					}
+					type: "item"
+				}
 				{
 					id: "35E84E56F3AA1216"
 					type: "xp"
@@ -69,9 +98,19 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["68D1EC7F91AC7F13", "6EF5DBED7B850783"]
+			dependencies: ["68D1EC7F91AC7F13", "6EF5DBED7B850783", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "7BD038291EFE0275"
 			rewards: [
+				{
+					count: 6
+					id: "5DEA620A817C609C"
+					item: {
+						count: 1
+						id: "irons_artifice:blackpowder"
+					}
+					type: "item"
+				}
 				{
 					id: "6E9C852F0B7F3100"
 					type: "xp"
@@ -92,10 +131,20 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["68D1EC7F91AC7F13"]
+			dependencies: ["68D1EC7F91AC7F13", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "1FDFED75EC082959"
 			optional: true
 			rewards: [
+				{
+					count: 4
+					id: "531454D9510A9B64"
+					item: {
+						count: 1
+						id: "create:iron_sheet"
+					}
+					type: "item"
+				}
 				{
 					id: "34B3C607D63B82EA"
 					type: "xp"
@@ -117,9 +166,19 @@
 			y: -3.5d
 		}
 		{
-			dependencies: ["0E591C87CAE296E4", "36799B89BF897968"]
+			dependencies: ["0E591C87CAE296E4", "36799B89BF897968", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "2789542CB6BE16E2"
 			rewards: [
+				{
+					count: 2
+					id: "7DF2554C5A2E17AF"
+					item: {
+						count: 1
+						id: "immersiveengineering:plate_steel"
+					}
+					type: "item"
+				}
 				{
 					id: "1CBA9523E09D1174"
 					type: "xp"
@@ -140,9 +199,19 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["2789542CB6BE16E2", "6EF5DBED7B850783", "6B09046C00819CF9"]
+			dependencies: ["2789542CB6BE16E2", "6EF5DBED7B850783", "6B09046C00819CF9", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "37113B032874875A"
 			rewards: [
+				{
+					count: 6
+					id: "68D44AD3865192E0"
+					item: {
+						count: 1
+						id: "irons_artifice:blackpowder"
+					}
+					type: "item"
+				}
 				{
 					id: "10B14BE6C14F9FED"
 					type: "xp"
@@ -163,9 +232,28 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["37113B032874875A", "705C8B720F4ED926"]
+			dependencies: ["37113B032874875A", "705C8B720F4ED926", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "04D25559C0A9935D"
 			rewards: [
+				{
+					count: 6
+					id: "0609462E517CD947"
+					item: {
+						count: 1
+						id: "minecraft:gunpowder"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "32CBE190C5A1B5C3"
+					item: {
+						count: 1
+						id: "wildorchard:dried_cherries"
+					}
+					type: "item"
+				}
 				{
 					id: "3A74EBD3D69DCA77"
 					type: "xp"
@@ -188,10 +276,29 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["04D25559C0A9935D"]
+			dependencies: ["04D25559C0A9935D", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "6C1A17B75214666B"
 			optional: true
 			rewards: [
+				{
+					count: 8
+					id: "3D6EEA42F2EE8760"
+					item: {
+						count: 1
+						id: "minecraft:gunpowder"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "75ADD0505846831F"
+					item: {
+						count: 1
+						id: "minecraft:copper_ingot"
+					}
+					type: "item"
+				}
 				{
 					id: "0FBDAEFE203BDB9A"
 					type: "xp"
@@ -213,9 +320,37 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["04D25559C0A9935D", "662A51D1CD8A3D6A", "4D2EAC1D6297D46A"]
+			dependencies: ["04D25559C0A9935D", "662A51D1CD8A3D6A", "4D2EAC1D6297D46A", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "50108F0402EE6243"
 			rewards: [
+				{
+					count: 2
+					id: "44388F88CD307CE9"
+					item: {
+						count: 1
+						id: "immersiveengineering:plate_steel"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "44115F23198361E7"
+					item: {
+						count: 1
+						id: "create:brass_sheet"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "6E733F62CEA609F5"
+					item: {
+						count: 1
+						id: "farmersdelight:bacon_sandwich"
+					}
+					type: "item"
+				}
 				{
 					id: "793DBBF9A14E822A"
 					type: "xp"
@@ -237,10 +372,29 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["50108F0402EE6243", "6D2CB4BD44D77D43"]
+			dependencies: ["50108F0402EE6243", "6D2CB4BD44D77D43", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "05777CFD411E812E"
 			optional: true
 			rewards: [
+				{
+					count: 2
+					id: "4DE154B26C211A28"
+					item: {
+						count: 1
+						id: "create:brass_sheet"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "7D7B1963C41DA216"
+					item: {
+						count: 1
+						id: "minecraft:cooked_beef"
+					}
+					type: "item"
+				}
 				{
 					id: "729A7B10DCD38DD7"
 					type: "xp"
@@ -262,9 +416,28 @@
 			y: -1.7d
 		}
 		{
-			dependencies: ["50108F0402EE6243"]
+			dependencies: ["50108F0402EE6243", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "66B24C784EE342B2"
 			rewards: [
+				{
+					count: 2
+					id: "6B87E48F63AAD906"
+					item: {
+						count: 1
+						id: "immersiveengineering:plate_steel"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "76481E35AC7A7393"
+					item: {
+						count: 1
+						id: "farmersdelight:mutton_wrap"
+					}
+					type: "item"
+				}
 				{
 					id: "31B5693ED95C00A8"
 					type: "xp"
@@ -285,9 +458,37 @@
 			y: 1.5d
 		}
 		{
-			dependencies: ["0E591C87CAE296E4", "0601BEBB00C06D29", "6D2CB4BD44D77D43", "122E59F159E47E74"]
+			dependencies: ["0E591C87CAE296E4", "0601BEBB00C06D29", "6D2CB4BD44D77D43", "122E59F159E47E74", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "0A7B61D30D02FEA7"
 			rewards: [
+				{
+					count: 1
+					id: "0632AAF37808D1FE"
+					item: {
+						count: 1
+						id: "immersiveengineering:component_iron"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "19250AA2DA3DE573"
+					item: {
+						count: 1
+						id: "create:brass_sheet"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "72B9DA0BD1004D65"
+					item: {
+						count: 1
+						id: "farmersdelight:bacon_sandwich"
+					}
+					type: "item"
+				}
 				{
 					id: "766B18C6ED3CD8B1"
 					type: "xp"
@@ -317,10 +518,20 @@
 			y: 2.0d
 		}
 		{
-			dependencies: ["0A7B61D30D02FEA7", "63913A9D0E460C9C"]
+			dependencies: ["0A7B61D30D02FEA7", "63913A9D0E460C9C", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "6F5431E16A5AA94E"
 			optional: true
 			rewards: [
+				{
+					count: 4
+					id: "2BE5CD2DF10B9B68"
+					item: {
+						count: 1
+						id: "create:fluid_pipe"
+					}
+					type: "item"
+				}
 				{
 					id: "369734CEDFEB5663"
 					type: "xp"
@@ -342,9 +553,37 @@
 			y: 3.2d
 		}
 		{
-			dependencies: ["0A7B61D30D02FEA7", "74063FBB39FA5E5D"]
+			dependencies: ["0A7B61D30D02FEA7", "74063FBB39FA5E5D", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "03488AA7BE159D56"
 			rewards: [
+				{
+					count: 6
+					id: "44D6A58DFE83871C"
+					item: {
+						count: 1
+						id: "create:copper_sheet"
+					}
+					type: "item"
+				}
+				{
+					count: 16
+					id: "28A11BBDFD221EEC"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "5FEC1ABE40A82D57"
+					item: {
+						count: 1
+						id: "farmersdelight:mutton_wrap"
+					}
+					type: "item"
+				}
 				{
 					id: "01E39083FC56E288"
 					type: "xp"
@@ -365,9 +604,37 @@
 			y: 2.2d
 		}
 		{
-			dependencies: ["50108F0402EE6243", "0601BEBB00C06D29", "6D2CB4BD44D77D43"]
+			dependencies: ["50108F0402EE6243", "0601BEBB00C06D29", "6D2CB4BD44D77D43", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "20439C3A2E025D8A"
 			rewards: [
+				{
+					count: 1
+					id: "0392F53DC43D2068"
+					item: {
+						count: 1
+						id: "immersiveengineering:component_steel"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "6D06721A475648F9"
+					item: {
+						count: 1
+						id: "immersiveengineering:plate_steel"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "75AC928B83803D37"
+					item: {
+						count: 1
+						id: "farmersdelight:steak_and_potatoes"
+					}
+					type: "item"
+				}
 				{
 					id: "204CBF1268377851"
 					type: "xp"
@@ -390,10 +657,20 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["20439C3A2E025D8A"]
+			dependencies: ["20439C3A2E025D8A", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "4AE11184902D0C36"
 			optional: true
 			rewards: [
+				{
+					count: 2
+					id: "0DBCD9A5F53FD869"
+					item: {
+						count: 1
+						id: "create:brass_sheet"
+					}
+					type: "item"
+				}
 				{
 					id: "3F2083AFBF344844"
 					type: "xp"
@@ -415,9 +692,19 @@
 			y: 1.0d
 		}
 		{
-			dependencies: ["0E591C87CAE296E4", "6D577AB12CA5F25B", "4D2EAC1D6297D46A", "122E59F159E47E74", "0E44BF6F41527332"]
+			dependencies: ["0E591C87CAE296E4", "6D577AB12CA5F25B", "4D2EAC1D6297D46A", "122E59F159E47E74", "0E44BF6F41527332", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "6C64A7D596139E69"
 			rewards: [
+				{
+					count: 8
+					id: "12F0402621782DFF"
+					item: {
+						count: 1
+						id: "create:andesite_alloy"
+					}
+					type: "item"
+				}
 				{
 					id: "668EF242966DC91C"
 					type: "xp"
@@ -438,9 +725,37 @@
 			y: 2.0d
 		}
 		{
-			dependencies: ["0E591C87CAE296E4", "5EDAD2A8EEECFE35", "4D2EAC1D6297D46A"]
+			dependencies: ["0E591C87CAE296E4", "5EDAD2A8EEECFE35", "4D2EAC1D6297D46A", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "2E7E5B3FA07BD635"
 			rewards: [
+				{
+					count: 1
+					id: "60D6EFDA23DFD5D2"
+					item: {
+						count: 1
+						id: "irons_spellbooks:cinder_essence"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "1851A2B85738DADE"
+					item: {
+						count: 1
+						id: "create:brass_sheet"
+					}
+					type: "item"
+				}
+				{
+					count: 3
+					id: "25A58C2EAED69226"
+					item: {
+						count: 1
+						id: "minecraft:golden_carrot"
+					}
+					type: "item"
+				}
 				{
 					id: "2B950421AA3DFE1A"
 					type: "xp"
@@ -462,10 +777,20 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["0E591C87CAE296E4", "371E26C977A1DAA8"]
+			dependencies: ["0E591C87CAE296E4", "371E26C977A1DAA8", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "1FE56D85048F23C9"
 			optional: true
 			rewards: [
+				{
+					count: 12
+					id: "172CFD87C46026CB"
+					item: {
+						count: 1
+						id: "minecraft:gunpowder"
+					}
+					type: "item"
+				}
 				{
 					id: "0687FA4D0FC44D93"
 					type: "xp"
@@ -495,10 +820,29 @@
 			y: 2.0d
 		}
 		{
-			dependencies: ["0E591C87CAE296E4", "6EF5DBED7B850783", "76BFF81E1592C807"]
+			dependencies: ["0E591C87CAE296E4", "6EF5DBED7B850783", "76BFF81E1592C807", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "233E812F2A9E6420"
 			optional: true
 			rewards: [
+				{
+					count: 6
+					id: "55A742F7558FFB4F"
+					item: {
+						count: 1
+						id: "irons_artifice:blackpowder"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "3072198CB6BC74B0"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:carrot_juice"
+					}
+					type: "item"
+				}
 				{
 					id: "231E9A86437DA3F2"
 					type: "xp"
@@ -520,9 +864,19 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["20439C3A2E025D8A", "6B09046C00819CF9"]
+			dependencies: ["20439C3A2E025D8A", "6B09046C00819CF9", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "4204CDC65A27D82B"
 			rewards: [
+				{
+					count: 2
+					id: "2708EFA5EB9FFB13"
+					item: {
+						count: 1
+						id: "immersiveengineering:plate_steel"
+					}
+					type: "item"
+				}
 				{
 					id: "67AFD5B3F44A2A83"
 					type: "xp"
@@ -543,9 +897,37 @@
 			y: -1.0d
 		}
 		{
-			dependencies: ["4204CDC65A27D82B"]
+			dependencies: ["4204CDC65A27D82B", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "5E02FA9879E00504"
 			rewards: [
+				{
+					count: 1
+					id: "6E1BD1E0AC02B5C0"
+					item: {
+						count: 1
+						id: "immersiveengineering:component_steel"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "5869261FEEBCA234"
+					item: {
+						count: 1
+						id: "create:brass_sheet"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "260E1BD157185337"
+					item: {
+						count: 1
+						id: "farmersdelight:bone_broth"
+					}
+					type: "item"
+				}
 				{
 					id: "72F188AB7E5371A3"
 					type: "xp"
