@@ -79,7 +79,7 @@ def alts(x):
 
 
 OUT = ("result", "results", "output", "outputs")
-SKIP = {"type", "requirement", "required_school", "category", "group", "neoforge:conditions", "show_notification", "pattern", "conditions", "experience",
+SKIP = {"secondaryOutputs", "strippingSecondaries", "type", "requirement", "required_school", "category", "group", "neoforge:conditions", "show_notification", "pattern", "conditions", "experience",
         "processing_time", "heat_requirement", "transitional_item", "pentacle_id", "ritual_type", "ritual_dummy", "entity_to_sacrifice", "entity_to_summon", "secondaries", "stripped", "mold", "fluid", "slag", "allowedTools", "anvilLevel",
         "model_id", "cooking_texture", "finished_texture", *OUT}
 

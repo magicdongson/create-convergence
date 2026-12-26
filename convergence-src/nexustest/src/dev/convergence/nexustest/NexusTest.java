@@ -98,6 +98,8 @@ public final class NexusTest {
                     case "modular" -> ModularTools.main(); case "together" -> { ModularTools.main(); Glance.main(); Tips.main(); Quests.pages(); }
                     case "wild" -> Heat.wild();
                     case "superarmor" -> SuperArmor.main();
+                    case "armor" -> Wear.main();
+                    case "spells" -> Wear.spells();
                     case "mounts" -> Mounts.main();
                     case "storages" -> Storages.storages(false);
                     case "storages2" -> Storages.storages(true);

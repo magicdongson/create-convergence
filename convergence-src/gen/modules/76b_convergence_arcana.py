@@ -16,6 +16,8 @@ TEXT = {
         "Enchanted fabric already holds vis. Infusing it with arcane essence makes the magic cloth that other mages wear, for half the essence."]),
     "shield": ("Shield of the Ancients", [
         "The metal that the desert guardians wear remembers how to protect. Infused into a shield with source, it makes an Enchanter's Shield without any gold."]),
+    "knowledge": ("Forbidden Pages", [
+        "The oldest libraries hold torn pages that teach Eldritch spells. A book left between tainted and entropic crystals starts to write such pages by itself.<BR>Eight of them and an echo shard make a manuscript, and each manuscript teaches one spell."]),
 }
 
 
@@ -30,15 +32,18 @@ def build(g):
     for e, a in ELEMENTS.items():
         crucible(f"{e}_essence", f"ars_nouveau:{e}_essence", **{a: 20, "praecantatio": 5})
 
-    def infusion(name, entry, catalyst, parts, out, instability, **aspects):
+    def infusion(name, entry, catalyst, parts, out, instability, count=1, **aspects):
         g.need(catalyst, out, *parts)
         g.write(f"convergence:infusion/{name}", {"type": "thaumaturge:infusion", "aspects": [{"amount": n, "aspect": f"thaumaturge:{a}"} for a, n in aspects.items()],
             "catalyst": g.I(catalyst), "components": [g.I(p) for p in parts], "instability": instability,
-            "research": {"entry": f"convergence:{entry}"}, "result": {"count": 1, "id": out}})
+            "research": {"entry": f"convergence:{entry}"}, "result": {"count": count, "id": out}})
 
     infusion("magic_cloth", "cloth", "thaumaturge:fabric", ["irons_spellbooks:arcane_essence"] * 4, "irons_spellbooks:magic_cloth", 1, praecantatio=15, fabrico=10)
     infusion("enchanters_shield", "shield", "minecraft:shield", ["cataclysm:ancient_metal_ingot", "ars_nouveau:source_gem_block"] * 2,
              "ars_nouveau:enchanters_shield", 3, praemunio=40, praecantatio=20)
+
+    infusion("ancient_knowledge_fragment", "knowledge", "minecraft:book", ["thaumaturge:crystal_vitium", "irons_spellbooks:arcane_essence", "thaumaturge:crystal_perditio", "irons_spellbooks:arcane_essence"],
+             "irons_spellbooks:ancient_knowledge_fragment", 5, count=2, cognitio=40, alienis=20, praecantatio=20)
 
     # ---- research
     base = "data/convergence/thaumaturge/"
@@ -79,4 +84,5 @@ def build(g):
     entry("essences", ["convergence:arcana"], -2, 1, "ars_nouveau:fire_essence", [{"required_knowledge": know("thaumaturge:alchemy")}, {"recipes": ess}], notes=dict(praecantatio=2, ignis=2))
     entry("cloth", ["convergence:arcana", "~thaumaturge:infusion"], 2, 1, "irons_spellbooks:magic_cloth", [{"recipes": ["convergence:infusion/magic_cloth"]}])
     entry("shield", ["convergence:cloth"], 2, 3, "ars_nouveau:enchanters_shield", [{"recipes": ["convergence:infusion/enchanters_shield"]}], notes=dict(praemunio=3, metallum=2))
+    entry("knowledge", ["convergence:cloth"], 4, 1, "irons_spellbooks:ancient_knowledge_fragment", [{"recipes": ["convergence:infusion/ancient_knowledge_fragment"]}], notes=dict(cognitio=3, alienis=2))
     g.lang("convergence", lang)

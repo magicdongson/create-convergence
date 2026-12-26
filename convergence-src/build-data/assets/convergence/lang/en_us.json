@@ -12,6 +12,8 @@
   "research.convergence.cloth.stage_0": "Enchanted fabric already holds vis. Infusing it with arcane essence makes the magic cloth that other mages wear, for half the essence.",
   "research.convergence.shield.title": "Shield of the Ancients",
   "research.convergence.shield.stage_0": "The metal that the desert guardians wear remembers how to protect. Infused into a shield with source, it makes an Enchanter's Shield without any gold.",
+  "research.convergence.knowledge.title": "Forbidden Pages",
+  "research.convergence.knowledge.stage_0": "The oldest libraries hold torn pages that teach Eldritch spells. A book left between tainted and entropic crystals starts to write such pages by itself.<BR>Eight of them and an echo shard make a manuscript, and each manuscript teaches one spell.",
   "ritual.convergence.convergence_core.conditions": "Not all requirements for this ritual are met.",
   "ritual.convergence.convergence_core.started": "Starting the ritual: Convergence Core.",
   "ritual.convergence.convergence_core.finished": "Ritual completed successfully: Convergence Core.",

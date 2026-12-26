@@ -15,6 +15,8 @@ class Gen:
         self.mods_dir, self.out = mods_dir, out
         self.written, self.orig_index, self.loaded = {}, {}, set()
         self.items, self.aspects = set(), set()  # ids with an item model; Thaumaturge aspect ids
+        self.insulated, self.armor_tags = set(), {}  # items with temperature values of their own mod; what armor tags list
+        self.focus, self.spells = {}, set()  # items per spell focus tag; spells that have a name
         self._scan()
 
     # ------------------------------------------------------------ discovery
@@ -45,6 +47,19 @@ class Gen:
                         self.items.add(f"{a.group(1)}:{a.group(2)}")
                     elif t:
                         self.aspects.add(f"{t.group(1)}:{t.group(2)}")
+                    w = re.match(r"data/([^/]+)/legendarysurvivaloverhaul/temperature/items/(.+)\.json$", n)
+                    v = re.match(r"data/(?:minecraft|c)/tags/item/((?:head|chest|leg|foot)_armor|armors(?:/.+)?|trimmable_armor)\.json$", n)
+                    f = re.match(r"data/[^/]+/tags/item/([a-z_]+_focus)\.json$", n)
+                    s = re.match(r"assets/([^/]+)/lang/en_us\.json$", n)
+                    if f:
+                        self.focus.setdefault(f.group(1), set()).update(x["id"] if isinstance(x, dict) else x for x in json.loads(z.read(n).decode("utf-8-sig")).get("values", []))
+                    if s:
+                        self.spells |= {f"{s.group(1)}:{x}" for x in re.findall(r'"spell\.' + s.group(1) + r'\.([a-z0-9_]+)\.guide"', z.read(n).decode("utf-8", "replace"))}
+                    if w:
+                        self.insulated.add(f"{w.group(1)}:{w.group(2)}")
+                    if v:
+                        for x in json.loads(z.read(n).decode("utf-8-sig")).get("values", []):
+                            self.armor_tags.setdefault(x["id"] if isinstance(x, dict) else x, n)
                     if m:
                         self.orig_index.setdefault(f"{m.group(1)}:{m.group(2)}", z.read(n))
 

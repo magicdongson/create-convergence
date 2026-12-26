@@ -1,0 +1,31 @@
+{
+  "category": "convergence:convergence_arcana",
+  "name": "research.convergence.knowledge.title",
+  "parents": [
+    "convergence:cloth"
+  ],
+  "column": 4,
+  "row": 1,
+  "icons": [
+    "irons_spellbooks:ancient_knowledge_fragment"
+  ],
+  "stages": [
+    {
+      "text": "research.convergence.knowledge.stage_0",
+      "recipes": [
+        "convergence:infusion/ancient_knowledge_fragment"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

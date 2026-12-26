@@ -40,7 +40,10 @@ ARMOR |= {  # light robes keep the sun off, heavy ones and metal for deep cold k
          "cataclysm:cursium": (3.0, 0.0),
          "thaumaturge:thaumium": (1.0, 0.0), "thaumaturge:void": (1.0, 1.0), "thaumaturge:crimson_captain": (0.0, 1.0),
          "thaumaturge:crimson_ranger": (0.0, 1.0), "thaumaturge:crimson_praetor": (0.0, 1.5), "thaumaturge:crimson": (0.0, 1.0),
-         "undead_revamp2:bostroxset": (0.5, 1.5), "upfall:levitite": (1.0, 1.0), "upfall:nimbusite": (1.5, 0.5)}
+         "undead_revamp2:bostroxset": (0.5, 1.5),
+         "alloygear:bronze": (0.5, 0.5), "alloygear:brass": (1.0, 0.0), "alloygear:constantan": (0.5, 0.5),  # constantan's set adds thermal resistance
+         "supergear:convergence": (3.0, 3.0),  # single pieces; the whole set takes any temperature
+         "upfall:levitite": (1.0, 1.0), "upfall:nimbusite": (1.5, 0.5)}
 PIECES = {"helmet": .5, "helm": .5, "hood": .5, "hat": .5, "chestplate": 1, "chest": 1, "chest_plate": 1, "robes": 1, "apron": 1,
           "leggings": .8, "legs": .8, "boots": .35}
 SINGLE = {  # piece: (heat resistance, cold resistance)
@@ -51,6 +54,13 @@ SINGLE = {  # piece: (heat resistance, cold resistance)
           "irons_artifice:cowboy_hat": (0.5, 0.0), "irons_artifice:tricorne": (0.0, 0.5), "irons_spellbooks:speed_boots": (0.0, 0.5),
           "minecraft:turtle_helmet": (0.5, 0.0), "thaumaturge:traveller_boots": (0.0, 0.5), "protection_pixel:socks_boots": (0.0, 0.5),
           "upfall:veil_mask": (0.25, 0.25),
+          "aeronautics:aviators_goggles": (0.0, 0.5), "aeronauticswinds:captains_hat": (0.5, 0.0), "aeronauticswinds:wind_rider": (0.0, 1.0),
+          "create:goggles": (0.25, 0.0), "thaumaturge:goggles_revealing": (0.25, 0.0), "occultism:otherworld_goggles": (0.25, 0.25),
+          "thaumaturge:thaumostatic_harness": (0.5, 0.5), "kaleidoscope_nether:ghast_pendant": (1.5, 0.0),
+          "irons_spellbooks:tarnished_helmet": (0.0, 0.5), "irons_spellbooks:gold_crown": (0.0, 0.5),
+          "subterrous:pink_azalea_crown": (0.5, 0.0), "subterrous:yellow_azalea_crown": (0.5, 0.0), "subterrous:white_azalea_crown": (0.5, 0.0),
+          "subterrous:citrine_spectacles": (0.25, 0.0), "minecraft:elytra": (0.5, 0.0), "immersiveengineering:glider": (0.5, 0.0),
+          "minecraft:carved_pumpkin": (0.0, 0.5),
           **{f"undead_revamp2:{m}mask_helmet": (0.0, 0.5) for m in ("imbue", "nullify", "shield", "withercharge")}}
 # Protection Pixel: every plate is a set of its own, plain and reinforced ("as"), so each one counts as an iron piece
 PIXEL = {"helmet": ("bloodprisoner", "closed", "hammer", "hunter", "lancer", "nightdemon", "plague"),
