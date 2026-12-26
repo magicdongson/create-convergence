@@ -452,7 +452,7 @@
   "icon": "https://cdn.modrinth.com/data/F8BQNPWX/e52917ba0f5ecc1d827f0d4465a15422e0584bf5_96.webp",
   "name": "Naturalist",
   "slug": "naturalist",
-  "text": "Adds 47 animals *(and 66 variants)* to your world with immersive behaviors and drops."
+  "text": "Adds 59 animals (and over 100 variants) to your world with immersive behaviors and drops"
  },
  "FoVacERa": {
   "cats": [
@@ -508,7 +508,7 @@
    "decoration",
    "game-mechanics"
   ],
-  "icon": "https://cdn.modrinth.com/data/Iawrz1d2/8b632bb198d2a554c24f39ff2b2ccec62547dda0.gif",
+  "icon": "https://cdn.modrinth.com/data/Iawrz1d2/d36aee71c955a1d3a1d0465e57c2228fef9b8637_96.webp",
   "name": "Rustling Leaves",
   "slug": "rustling-leaves",
   "text": "Physically simulated leaves: falling leaves, leaf piles you can wade through and rake, gusts and whirlwinds. Client-side, works on any server."

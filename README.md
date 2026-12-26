@@ -12,6 +12,7 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-25**
 
+- Rain that falls in one place gets players there wet and cools them
 - Website: the recipes of the modular tools
 - Modular Alloy Gear in the pack: recipes, quests and a test of everything together
 - Tools are a head on a handle: changeable handles, repair in a Mechanical Press, broken heads instead of lost tools
@@ -26,7 +27,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - Fern teas and cooling food really work against heat and cold, lettuce grows wild
 - Add Lootr: every player gets their own loot from world chests
 - Fix glowing mobs drawn as a solid colour with a shader pack
-- Website: link the recipe explorer from the main page, refresh its recipes
 
 ## What do you want to do?
 
@@ -613,7 +613,7 @@ Waste Not, Chop Chop, Unravelling, Take It Apart, Out in the Rain, Laundry Day, 
 | [MossyLib](https://modrinth.com/mod/mossylib) | Library with basic utilities for Mossy projects. |
 | [Mouse Tweaks](https://modrinth.com/mod/mouse-tweaks) | Enhances inventory management by adding various functions to the mouse buttons.  |
 | [My Nether's Delight](https://modrinth.com/mod/my-nethers-delight) | New Nether addon for Farmer's Delight |
-| [Naturalist](https://modrinth.com/mod/naturalist) | Adds 47 animals *(and 66 variants)* to your world with immersive behaviors and drops. |
+| [Naturalist](https://modrinth.com/mod/naturalist) | Adds 59 animals (and over 100 variants) to your world with immersive behaviors and drops |
 | [Nature's Spirit](https://modrinth.com/mod/natures-spirit) | A minecraft mod which enhances world generation with new biomes, blocks, and items |
 | [Neruina - Ticking Entity Fixer](https://modrinth.com/mod/neruina) | A Mod that prevents ticking-related crashes from bricking worlds |
 | [NexusLib](https://modrinth.com/mod/nexuslib) | A multiloader general-purpose library mod |
