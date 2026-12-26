@@ -26,7 +26,38 @@ ARMOR = {"ec_ad:lushsaur": (1.0, 1.0), "ec_ad:therimoss": (0.5, 1.5), "ec_ad:cor
          "irons_spellbooks:electromancer": (1.0, 0.5), "irons_spellbooks:shadowwalker": (0.5, 1.0), "irons_spellbooks:wizard": (0.5, 1.0),
          "irons_spellbooks:wandering_magician": (0.5, 0.5), "irons_spellbooks:cultist": (0.0, 1.0), "irons_spellbooks:priest": (1.0, 0.5),
          "irons_spellbooks:archevoker": (0.5, 1.0), "undead_revamp2:cloggerarmor": (0.0, 1.5), "undead_revamp2:primodialarmour": (0.5, 1.5)}
-PIECES = {"helmet": .5, "helm": .5, "chestplate": 1, "chest": 1, "leggings": .8, "legs": .8, "boots": .35}
+ARMOR |= {  # light robes keep the sun off, heavy ones and metal for deep cold keep the warmth in
+         "ars_nouveau:sorcerer": (1.0, 0.5), "ars_nouveau:arcanist": (1.0, 1.0), "ars_nouveau:battlemage": (0.5, 1.5),
+         "irons_spellbooks:plagued": (0.5, 1.0), "irons_spellbooks:pumpkin": (0.5, 1.0), "irons_spellbooks:paladin": (1.0, 0.5),
+         "irons_spellbooks:infernal_sorcerer": (0.0, 2.5), "farmers_spell:gluttony_chef": (1.0, 0.5),
+         "kaleidoscope_cookery:farmer": (1.0, 0.0), "create:cardboard": (0.0, 1.0), "create:copper_diving": (0.5, 0.5), "create:netherite_diving": (0.5, 2.0),
+         "minecraft:chainmail": (0.5, 0.0), "alloyed:steel": (1.0, 0.0), "immersiveengineering:armor_steel": (1.0, 0.0),
+         "immersiveengineering:armor_faraday": (0.5, 0.0), "protection_pixel:linkplate": (1.0, 0.0), "protection_pixel:tosaki": (1.0, 0.0),
+         "advancednetherite:netherite_iron": (1.0, 2.0), "advancednetherite:netherite_gold": (0.0, 3.0),
+         "advancednetherite:netherite_emerald": (1.0, 2.5), "advancednetherite:netherite_diamond": (1.5, 2.0),
+         "oreganized:silver": (1.0, 0.0), "oreganized:electrum": (1.0, 0.5), "subterrous:wolfram": (1.5, 0.0),
+         "betternether:cincinnasite": (1.5, 0.0), "betternether:nether_ruby": (1.5, 0.0), "betternether:flaming_ruby": (0.0, 2.0),
+         "cataclysm:cursium": (3.0, 0.0),
+         "thaumaturge:thaumium": (1.0, 0.0), "thaumaturge:void": (1.0, 1.0), "thaumaturge:crimson_captain": (0.0, 1.0),
+         "thaumaturge:crimson_ranger": (0.0, 1.0), "thaumaturge:crimson_praetor": (0.0, 1.5), "thaumaturge:crimson": (0.0, 1.0),
+         "undead_revamp2:bostroxset": (0.5, 1.5), "upfall:levitite": (1.0, 1.0), "upfall:nimbusite": (1.5, 0.5)}
+PIECES = {"helmet": .5, "helm": .5, "hood": .5, "hat": .5, "chestplate": 1, "chest": 1, "chest_plate": 1, "robes": 1, "apron": 1,
+          "leggings": .8, "legs": .8, "boots": .35}
+SINGLE = {  # piece: (heat resistance, cold resistance)
+          "betterend:terminite_leggings": (1.0, 0.0), "betterend:terminite_boots": (1.0, 0.0),  # as its helmet and chestplate from Legendary Survival
+          "betterend:elytra_armored": (3.0, 0.0), "betterend:elytra_crystalite": (2.0, 0.0),
+          "create:copper_backtank": (0.5, 0.5), "create:netherite_backtank": (0.5, 2.0),
+          "kaleidoscope_cookery:straw_hat": (1.0, 0.0), "kaleidoscope_cookery:straw_hat_flower": (1.0, 0.0),
+          "irons_artifice:cowboy_hat": (0.5, 0.0), "irons_artifice:tricorne": (0.0, 0.5), "irons_spellbooks:speed_boots": (0.0, 0.5),
+          "minecraft:turtle_helmet": (0.5, 0.0), "thaumaturge:traveller_boots": (0.0, 0.5), "protection_pixel:socks_boots": (0.0, 0.5),
+          "upfall:veil_mask": (0.25, 0.25),
+          **{f"undead_revamp2:{m}mask_helmet": (0.0, 0.5) for m in ("imbue", "nullify", "shield", "withercharge")}}
+# Protection Pixel: every plate is a set of its own, plain and reinforced ("as"), so each one counts as an iron piece
+PIXEL = {"helmet": ("bloodprisoner", "closed", "hammer", "hunter", "lancer", "nightdemon", "plague"),
+         "chestplate": ("breaker", "falconnest", "hellsnake", "magneticstorm", "pioneer", "typhoon", "wingsofprism", "workerhornet"),
+         "leggings": ("anchorpoint", "buoyancy", "slingshot")}
+SINGLE |= {f"protection_pixel:{n}{a}_{p}": (PIECES[p], 0.0) for p, names in PIXEL.items() for n in names for a in ("", "as")}
+SINGLE["protection_pixel:floatshield_chestplate"] = (1.0, 0.0)
 
 SEASONS = {  # sapling or crop -> seasons it grows in
     "spring summer": ["natures_spirit:blue_wisteria_sapling", "natures_spirit:pink_wisteria_sapling", "natures_spirit:purple_wisteria_sapling",
@@ -53,16 +84,26 @@ def build(g):
         ns, path = block.split(":")
         if g.has(ns):
             g.file(base.format(ns, "blocks", path), [{"properties": p, "temperature": t} for p, t in states])
+    def wear(ns, path, heat, cold):
+        g.file(base.format(ns, "items", path), {"cold_resistance": round(cold, 2), "heat_resistance": round(heat, 2),
+               "temperature": 0.0, "thermal_resistance": 0.0})
+
     for armor, (heat, cold) in ARMOR.items():
         ns, path = armor.split(":")
-        if not g.has(ns):
+        if not (g.has(ns) or ns == "minecraft"):
             continue
-        found = [p for p in PIECES if f"{armor}_{p}" in g.items]
+        found = [p for p in PIECES if f"{armor}_{p}" in g.items or ns == "minecraft"]
         if not found:
             raise SystemExit(f"no armor pieces for {armor}")
         for p in found:
-            g.file(base.format(ns, "items", f"{path}_{p}"), {"cold_resistance": round(cold * PIECES[p], 2),
-                   "heat_resistance": round(heat * PIECES[p], 2), "temperature": 0.0, "thermal_resistance": 0.0})
+            if ns == "minecraft" and p not in ("helmet", "chestplate", "leggings", "boots"):
+                continue
+            wear(ns, f"{path}_{p}", heat * PIECES[p], cold * PIECES[p])
+    for piece, (heat, cold) in SINGLE.items():
+        ns, path = piece.split(":")
+        if g.has(ns) or ns == "minecraft":
+            g.need(piece)
+            wear(ns, path, heat, cold)
     if g.has("create"):
         # Insulated string without the sewing table: a Deployer presses the fern leaf in.
         for kind in ("cold_string_from_sewing_string_ice_fern_leaf", "warm_string_from_sewing_string_sun_fern_leaf"):
