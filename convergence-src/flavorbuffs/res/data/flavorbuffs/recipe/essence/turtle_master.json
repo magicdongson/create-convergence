@@ -1,0 +1,40 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "essence",
+ "ingredients": [
+  {
+   "type": "neoforge:compound",
+   "children": [
+    {
+     "type": "neoforge:components",
+     "items": "minecraft:potion",
+     "components": {
+      "minecraft:potion_contents": {
+       "potion": "minecraft:strong_turtle_master"
+      }
+     }
+    },
+    {
+     "type": "neoforge:components",
+     "items": "minecraft:potion",
+     "components": {
+      "minecraft:potion_contents": {
+       "potion": "minecraft:long_turtle_master"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "item": "minecraft:dragon_breath"
+  },
+  {
+   "item": "minecraft:netherite_scrap"
+  }
+ ],
+ "result": {
+  "id": "flavorbuffs:turtle_master_essence",
+  "count": 6
+ }
+}

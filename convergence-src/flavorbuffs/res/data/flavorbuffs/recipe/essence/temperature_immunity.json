@@ -1,0 +1,30 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "legendarysurvivaloverhaul"
+  },
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "wildorchard"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "essence",
+ "ingredients": [
+  {
+   "item": "wildorchard:twin_fern_tea"
+  },
+  {
+   "item": "minecraft:dragon_breath"
+  },
+  {
+   "item": "minecraft:netherite_scrap"
+  }
+ ],
+ "result": {
+  "id": "flavorbuffs:temperature_immunity_essence",
+  "count": 6
+ }
+}

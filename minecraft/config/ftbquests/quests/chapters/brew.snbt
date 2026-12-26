@@ -13,7 +13,7 @@
 			image: "convergence:textures/quests/bn_brew.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: 3.75d
+			x: 3.25d
 			y: -6.577d
 		}
 	]
@@ -34,7 +34,7 @@
 					id: "391588F9210DD224"
 					item: {
 						count: 1
-						id: "wildorchard:jam_toast"
+						id: "wildorchard:lemon_jam_toast"
 					}
 					type: "item"
 				}
@@ -1274,8 +1274,197 @@
 					type: "advancement"
 				}
 			]
-			x: -4.0d
+			x: -6.0d
 			y: 9.5d
+		}
+		{
+			dependencies: ["0721AF2194B1FEAA", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:healing_essence"
+			}
+			id: "2370A913945EE486"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "70A7DEDCDF744398"
+					item: {
+						count: 1
+						id: "minecraft:sugar"
+					}
+					type: "item"
+				}
+				{
+					id: "642BAC78A6E95801"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/mending"
+					criterion: ""
+					id: "7B51FCC1D7522A97"
+					type: "advancement"
+				}
+			]
+			x: -6.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["2370A913945EE486", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:turtle_master_essence"
+			}
+			id: "57E29AF548CFB341"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "4384D4DAE29F87E3"
+					item: {
+						count: 1
+						id: "minecraft:egg"
+					}
+					type: "item"
+				}
+				{
+					id: "2775CD6FC6E0963C"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/shelled"
+					criterion: ""
+					id: "7237CBE0054E0E9A"
+					type: "advancement"
+				}
+			]
+			x: -6.0d
+			y: 12.5d
+		}
+		{
+			dependencies: ["57E29AF548CFB341", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:regeneration_essence"
+			}
+			id: "14B7181C4023C5E0"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "037109BC113B4AA4"
+					item: {
+						count: 1
+						id: "minecraft:glass_bottle"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "2750B5B83E2D009F"
+					item: {
+						count: 1
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+				}
+				{
+					id: "2BD3A635658D7D99"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/renewing"
+					criterion: ""
+					id: "2D6B931001ACE34E"
+					type: "advancement"
+				}
+			]
+			x: -6.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["14B7181C4023C5E0", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:recovery_essence"
+			}
+			id: "12C8B1C9D167CF21"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "45F69F3D8F1D9EC7"
+					item: {
+						count: 1
+						id: "farmersdelight:onion"
+					}
+					type: "item"
+				}
+				{
+					id: "22400435DED09137"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/recovering"
+					criterion: ""
+					id: "23887EB729389ECD"
+					type: "advancement"
+				}
+			]
+			x: -6.0d
+			y: 15.5d
+		}
+		{
+			dependencies: ["12C8B1C9D167CF21", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:luck_essence"
+			}
+			id: "1EAEAABD8E41303D"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "61FE8889C42BD003"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:lettuce"
+					}
+					type: "item"
+				}
+				{
+					id: "2D1043284F8FB004"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/lucky"
+					criterion: ""
+					id: "016DB5E167438AA3"
+					type: "advancement"
+				}
+			]
+			x: -6.0d
+			y: 17.0d
 		}
 		{
 			dependencies: ["73DF0A05921067EC", "130446D8A60FC0D2"]
@@ -1317,51 +1506,188 @@
 					type: "advancement"
 				}
 			]
-			x: -2.0d
+			x: -4.0d
 			y: 9.5d
 		}
 		{
-			dependencies: ["73DF0A05921067EC", "130446D8A60FC0D2"]
+			dependencies: ["51E147FB8D702DD3", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			icon: {
-				id: "flavorbuffs:regeneration_essence"
+				id: "flavorbuffs:leaping_essence"
 			}
-			id: "14B7181C4023C5E0"
+			id: "5383ED74FBAFC32C"
+			optional: true
 			rewards: [
 				{
-					count: 4
-					id: "037109BC113B4AA4"
+					count: 6
+					id: "3AA1DA316AA34190"
 					item: {
 						count: 1
-						id: "minecraft:glass_bottle"
+						id: "minecraft:egg"
 					}
 					type: "item"
 				}
 				{
-					count: 1
-					id: "2750B5B83E2D009F"
-					item: {
-						count: 1
-						id: "minecraft:golden_apple"
-					}
-					type: "item"
-				}
-				{
-					id: "2BD3A635658D7D99"
+					id: "587A9B111976CF5A"
 					type: "xp"
-					xp: 100
+					xp: 60
 				}
 			]
+			shape: "diamond"
 			tasks: [
 				{
-					advancement: "flavorbuffs:infused/renewing"
+					advancement: "flavorbuffs:infused/leaping"
 					criterion: ""
-					id: "2D6B931001ACE34E"
+					id: "25E81CCF529FB8D5"
 					type: "advancement"
 				}
 			]
-			x: 0.0d
-			y: 9.5d
+			x: -4.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["5383ED74FBAFC32C", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:forest_dasher_essence"
+			}
+			id: "00D96F97013794CB"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "6DF71A15CD536256"
+					item: {
+						count: 1
+						id: "farmersdelight:onion"
+					}
+					type: "item"
+				}
+				{
+					id: "35AEFF3E6E708552"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/dashing"
+					criterion: ""
+					id: "334FB786AB00DA19"
+					type: "advancement"
+				}
+			]
+			x: -4.0d
+			y: 12.5d
+		}
+		{
+			dependencies: ["00D96F97013794CB", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:slow_falling_essence"
+			}
+			id: "4560E3FFCF7C108A"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "66CFD46EA4626841"
+					item: {
+						count: 1
+						id: "farmersdelight:onion"
+					}
+					type: "item"
+				}
+				{
+					id: "14B64BA7594158AA"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/feathered"
+					criterion: ""
+					id: "25264C2F01257DA1"
+					type: "advancement"
+				}
+			]
+			x: -4.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["4560E3FFCF7C108A", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:water_breathing_essence"
+			}
+			id: "4BADCD26B94A6C42"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "7F7A4F43FD28A828"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:tomato"
+					}
+					type: "item"
+				}
+				{
+					id: "59B429EF1CDD8FED"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/drowned"
+					criterion: ""
+					id: "0D1EC175B3AEB689"
+					type: "advancement"
+				}
+			]
+			x: -4.0d
+			y: 15.5d
+		}
+		{
+			dependencies: ["4BADCD26B94A6C42", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:hydration_essence"
+			}
+			id: "161A7A1B4F3642B9"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "4E2D4F2656859083"
+					item: {
+						count: 1
+						id: "farmersdelight:onion"
+					}
+					type: "item"
+				}
+				{
+					id: "76985A89F8A42731"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/quenched"
+					criterion: ""
+					id: "4BF5E5C1D3B4FD57"
+					type: "advancement"
+				}
+			]
+			x: -4.0d
+			y: 17.0d
 		}
 		{
 			dependencies: ["73DF0A05921067EC", "130446D8A60FC0D2"]
@@ -1403,8 +1729,206 @@
 					type: "advancement"
 				}
 			]
-			x: 2.0d
+			x: -2.0d
 			y: 9.5d
+		}
+		{
+			dependencies: ["5CC90B58D11DD183", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:heat_immunity_essence"
+			}
+			id: "5B2CE5F9AF9F3AE1"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "450F01C5F83A26A8"
+					item: {
+						count: 1
+						id: "minecraft:sugar"
+					}
+					type: "item"
+				}
+				{
+					id: "0A5139DB59909241"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/heatproof"
+					criterion: ""
+					id: "2047DD84F97337AF"
+					type: "advancement"
+				}
+			]
+			x: -2.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["5B2CE5F9AF9F3AE1", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:heat_resistance_essence"
+			}
+			id: "2740BDD6AC86558D"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "37E1379481478371"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:lettuce"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "3F6E2D3016399A4E"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:candied_apple_skewer"
+					}
+					type: "item"
+				}
+				{
+					id: "754D961495922A77"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/shaded"
+					criterion: ""
+					id: "1510C4EAF56F4BAB"
+					type: "advancement"
+				}
+			]
+			x: -2.0d
+			y: 12.5d
+		}
+		{
+			dependencies: ["2740BDD6AC86558D", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:cold_resistance_essence"
+			}
+			id: "5F4A2F5BAE6C9710"
+			optional: true
+			rewards: [
+				{
+					count: 3
+					id: "2592FF6FEF185E62"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:oil"
+					}
+					type: "item"
+				}
+				{
+					id: "1DCDA5D9857FEEED"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/sunned"
+					criterion: ""
+					id: "28CCF68AE00CA003"
+					type: "advancement"
+				}
+			]
+			x: -2.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["5F4A2F5BAE6C9710", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:cold_immunity_essence"
+			}
+			id: "732B81485142B5CC"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "48313928895F3406"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:tomato"
+					}
+					type: "item"
+				}
+				{
+					count: 3
+					id: "5F7E199C6EF0B9AE"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:mantou"
+					}
+					type: "item"
+				}
+				{
+					id: "67DBB07A8D6D422D"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/frostproof"
+					criterion: ""
+					id: "04349F610CFF42F5"
+					type: "advancement"
+				}
+			]
+			x: -2.0d
+			y: 15.5d
+		}
+		{
+			dependencies: ["732B81485142B5CC", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:temperature_immunity_essence"
+			}
+			id: "1BBED69D55D2324E"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "09A7926A6127B118"
+					item: {
+						count: 1
+						id: "minecraft:wheat"
+					}
+					type: "item"
+				}
+				{
+					id: "66A717A6584711A4"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/tempered"
+					criterion: ""
+					id: "250CB2910B5BBF55"
+					type: "advancement"
+				}
+			]
+			x: -2.0d
+			y: 17.0d
 		}
 		{
 			dependencies: ["73DF0A05921067EC", "130446D8A60FC0D2"]
@@ -1446,8 +1970,953 @@
 					type: "advancement"
 				}
 			]
+			x: 0.0d
+			y: 9.5d
+		}
+		{
+			dependencies: ["62C444B9B492FD17", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:invisibility_essence"
+			}
+			id: "606626F27A8BBE2E"
+			optional: true
+			rewards: [
+				{
+					count: 12
+					id: "4C3D3B23B76DB66E"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:rice"
+					}
+					type: "item"
+				}
+				{
+					id: "476AA1E31BF7A92B"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/unseen"
+					criterion: ""
+					id: "39D0D3376C0A3757"
+					type: "advancement"
+				}
+			]
+			x: 0.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["606626F27A8BBE2E", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:end_veil_essence"
+			}
+			id: "49122BFDBEA30B93"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "1F980CEC4FA7F8E0"
+					item: {
+						count: 1
+						id: "wildorchard:lemon"
+					}
+					type: "item"
+				}
+				{
+					id: "2ED49C256E7F1CCC"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/veiled"
+					criterion: ""
+					id: "7B636CEDF2CB5025"
+					type: "advancement"
+				}
+			]
+			x: 0.0d
+			y: 12.5d
+		}
+		{
+			dependencies: ["49122BFDBEA30B93", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:third_eye_essence"
+			}
+			id: "792AA29CE1713B01"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "570077EB5F5CE7AD"
+					item: {
+						count: 1
+						id: "minecraft:sugar"
+					}
+					type: "item"
+				}
+				{
+					count: 3
+					id: "2C283780A062EBB8"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:mantou"
+					}
+					type: "item"
+				}
+				{
+					id: "45A6FFA26F02CC79"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/sighted"
+					criterion: ""
+					id: "5E8242ACD862D07A"
+					type: "advancement"
+				}
+			]
+			x: 0.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["792AA29CE1713B01", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:minos_essence"
+			}
+			id: "1512DF5DF21EE87E"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "4D2EC30EDA015678"
+					item: {
+						count: 1
+						id: "wildorchard:lemon"
+					}
+					type: "item"
+				}
+				{
+					id: "623E09D9DB696E26"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/scented"
+					criterion: ""
+					id: "2F2A57F30453F39B"
+					type: "advancement"
+				}
+			]
+			x: 0.0d
+			y: 15.5d
+		}
+		{
+			dependencies: ["1512DF5DF21EE87E", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:antivenom_essence"
+			}
+			id: "0B652B068795D22D"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "6C1F0092E387C5C9"
+					item: {
+						count: 1
+						id: "minecraft:wheat"
+					}
+					type: "item"
+				}
+				{
+					id: "4209A9C07F9911A5"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/cleansing"
+					criterion: ""
+					id: "1D3A17044A064301"
+					type: "advancement"
+				}
+			]
+			x: 0.0d
+			y: 17.0d
+		}
+		{
+			dependencies: ["73DF0A05921067EC", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:mana_regen_essence"
+			}
+			id: "60F95CE6B52F3356"
+			optional: true
+			rewards: [
+				{
+					count: 3
+					id: "187AE2760909EC5E"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:oil"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "2936C5257C4008AC"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:samsa"
+					}
+					type: "item"
+				}
+				{
+					id: "5511B1F46F67A9B7"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/flowing"
+					criterion: ""
+					id: "69A0C100415620E0"
+					type: "advancement"
+				}
+			]
+			x: 2.0d
+			y: 9.5d
+		}
+		{
+			dependencies: ["60F95CE6B52F3356", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:spell_damage_essence"
+			}
+			id: "29BC4383A3645EDF"
+			optional: true
+			rewards: [
+				{
+					count: 3
+					id: "600DBABED40CA5C0"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:oil"
+					}
+					type: "item"
+				}
+				{
+					id: "083DA92B768C7655"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/spellbound"
+					criterion: ""
+					id: "2D2D809117730AC6"
+					type: "advancement"
+				}
+			]
+			x: 2.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["29BC4383A3645EDF", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:shielding_essence"
+			}
+			id: "51B5F2FC0F30EC7F"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "0AA798A69151B373"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:tomato"
+					}
+					type: "item"
+				}
+				{
+					id: "4E4A0AD82D41E782"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/shielded"
+					criterion: ""
+					id: "403CE6BB14968DF1"
+					type: "advancement"
+				}
+			]
+			x: 2.0d
+			y: 12.5d
+		}
+		{
+			dependencies: ["51B5F2FC0F30EC7F", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:instant_mana_essence"
+			}
+			id: "09A1FD089A080177"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "33E8A8834FA780D0"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:lettuce"
+					}
+					type: "item"
+				}
+				{
+					id: "7E3BC86521934B4C"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/brimming"
+					criterion: ""
+					id: "3115224B72EC0C47"
+					type: "advancement"
+				}
+			]
+			x: 2.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["73DF0A05921067EC", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:slowness_essence"
+			}
+			id: "3996ECEF748E5C84"
+			optional: true
+			rewards: [
+				{
+					count: 12
+					id: "39F9B72FC9FC6054"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:rice"
+					}
+					type: "item"
+				}
+				{
+					id: "249832192C0CAA1C"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/sluggish"
+					criterion: ""
+					id: "2B2EC41F76A2FB33"
+					type: "advancement"
+				}
+			]
 			x: 4.0d
 			y: 9.5d
+		}
+		{
+			dependencies: ["3996ECEF748E5C84", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:weakness_essence"
+			}
+			id: "38A2FD7BBEC6AA17"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "56705A8179BC29AE"
+					item: {
+						count: 1
+						id: "minecraft:cocoa_beans"
+					}
+					type: "item"
+				}
+				{
+					count: 6
+					id: "79C5F874D97221BC"
+					item: {
+						count: 1
+						id: "farmersdelight:honey_cookie"
+					}
+					type: "item"
+				}
+				{
+					id: "4EC0166A684DA1C3"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/feeble"
+					criterion: ""
+					id: "0D4919CC92A82EF7"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["38A2FD7BBEC6AA17", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:poison_essence"
+			}
+			id: "42A813FD5EB8CB9A"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "47F51FE1D9DC983C"
+					item: {
+						count: 1
+						id: "minecraft:cocoa_beans"
+					}
+					type: "item"
+				}
+				{
+					count: 6
+					id: "4AD1F5C8127E6638"
+					item: {
+						count: 1
+						id: "farmersdelight:honey_cookie"
+					}
+					type: "item"
+				}
+				{
+					id: "6A0D9E79DB74A6FF"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/venomous"
+					criterion: ""
+					id: "175137E46EC775FE"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: 12.5d
+		}
+		{
+			dependencies: ["42A813FD5EB8CB9A", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:harming_essence"
+			}
+			id: "55792A05613E3B9F"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "3F2EC8637734DBA4"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:tomato"
+					}
+					type: "item"
+				}
+				{
+					id: "7DDE7383BB8002C2"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/harmful"
+					criterion: ""
+					id: "223A7D4AADC88026"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["55792A05613E3B9F", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:mysterious_poison_essence"
+			}
+			id: "6A3241B3731449FC"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "5A066A11141E8330"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:tomato"
+					}
+					type: "item"
+				}
+				{
+					id: "52F6E66DD5D8F622"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/accursed"
+					criterion: ""
+					id: "141242D9A2506D67"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: 15.5d
+		}
+		{
+			dependencies: ["6A3241B3731449FC", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:thirst_essence"
+			}
+			id: "643BC9EDBE08544A"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "0D8EA12A45FD90B3"
+					item: {
+						count: 1
+						id: "minecraft:sugar"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "1CD268DD9EF160F1"
+					item: {
+						count: 1
+						id: "wildorchard:lemonade"
+					}
+					type: "item"
+				}
+				{
+					id: "41586BDC24CE9FDB"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/parched"
+					criterion: ""
+					id: "0368BD2B523C3327"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: 17.0d
+		}
+		{
+			dependencies: ["643BC9EDBE08544A", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:freezing_essence"
+			}
+			id: "6FD95BF6D17BFF29"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "1F2D7D8143610B35"
+					item: {
+						count: 1
+						id: "minecraft:cocoa_beans"
+					}
+					type: "item"
+				}
+				{
+					id: "336B23C72768EE48"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/chilled"
+					criterion: ""
+					id: "36CE2011F60C3D30"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: 18.5d
+		}
+		{
+			dependencies: ["73DF0A05921067EC", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:wind_charging_essence"
+			}
+			id: "52B23F2879E56D1E"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "5350EDD355E0DA7A"
+					item: {
+						count: 1
+						id: "minecraft:egg"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "349BE88C35101D2B"
+					item: {
+						count: 1
+						id: "wildorchard:tiramisu"
+					}
+					type: "item"
+				}
+				{
+					id: "52F1A5ED571E9551"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/gusty"
+					criterion: ""
+					id: "3F9E253B3219BABB"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 9.5d
+		}
+		{
+			dependencies: ["52B23F2879E56D1E", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:weaving_essence"
+			}
+			id: "28AE3A507CD58F45"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "5AA54FC5D2E84AF1"
+					item: {
+						count: 1
+						id: "minecraft:cocoa_beans"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "6550C8D2111C7024"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:baozi"
+					}
+					type: "item"
+				}
+				{
+					id: "2DB099A4FD626E8A"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/webbed"
+					criterion: ""
+					id: "6ECE593886DDF389"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 11.0d
+		}
+		{
+			dependencies: ["28AE3A507CD58F45", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:oozing_essence"
+			}
+			id: "1998C33A44DCB7E0"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "718D1D1C79C067A2"
+					item: {
+						count: 1
+						id: "minecraft:wheat"
+					}
+					type: "item"
+				}
+				{
+					id: "6B08FD2903B2D440"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/slimy"
+					criterion: ""
+					id: "1F290807D2F5ED0F"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 12.5d
+		}
+		{
+			dependencies: ["1998C33A44DCB7E0", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:infestation_essence"
+			}
+			id: "7CC23B3D14CDE48B"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "1FD83E269F94E97F"
+					item: {
+						count: 1
+						id: "minecraft:sugar"
+					}
+					type: "item"
+				}
+				{
+					id: "671BD32CF178AC10"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/infested"
+					criterion: ""
+					id: "596E7839C0AA7586"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 14.0d
+		}
+		{
+			dependencies: ["7CC23B3D14CDE48B", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:blasting_essence"
+			}
+			id: "7A16D3ADD312DF6B"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "38D4CD0CC3DD61A2"
+					item: {
+						count: 1
+						id: "minecraft:cocoa_beans"
+					}
+					type: "item"
+				}
+				{
+					count: 3
+					id: "5FCEBB2453EFF187"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:mantou"
+					}
+					type: "item"
+				}
+				{
+					id: "0B59DF4626657BA3"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/blasted"
+					criterion: ""
+					id: "2F05D449D6C1B6D9"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 15.5d
+		}
+		{
+			dependencies: ["7A16D3ADD312DF6B", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:stunning_essence"
+			}
+			id: "36E38B66716C9A1F"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "77F66F5190EBC167"
+					item: {
+						count: 1
+						id: "minecraft:egg"
+					}
+					type: "item"
+				}
+				{
+					id: "15313BB50E8D611A"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/dazed"
+					criterion: ""
+					id: "35976432504D00C7"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 17.0d
+		}
+		{
+			dependencies: ["36E38B66716C9A1F", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:sleepwalking_essence"
+			}
+			id: "516CA574FB5C71A4"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "2FEA28F453E55B65"
+					item: {
+						count: 1
+						id: "minecraft:cocoa_beans"
+					}
+					type: "item"
+				}
+				{
+					id: "461B9198F32F987D"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/drowsy"
+					criterion: ""
+					id: "23B764C668F0A7D3"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 18.5d
+		}
+		{
+			dependencies: ["516CA574FB5C71A4", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "flavorbuffs:stinky_honey_essence"
+			}
+			id: "0EFA31D0A99176B9"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "2BA4DC8CCA964E05"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:tomato"
+					}
+					type: "item"
+				}
+				{
+					count: 3
+					id: "6234B51952015EF9"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:mantou"
+					}
+					type: "item"
+				}
+				{
+					id: "5152B408E981E03D"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "flavorbuffs:infused/sticky"
+					criterion: ""
+					id: "09AD145F481754DB"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 20.0d
 		}
 	]
 }

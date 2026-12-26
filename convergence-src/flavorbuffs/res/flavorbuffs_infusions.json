@@ -222,9 +222,9 @@
  },
  "mighty": {
   "last": 2,
-  "level": 1,
+  "level": 2,
   "gives": [
-   "strength:240:1"
+   "strength:480:2"
   ],
   "lasts": 0,
   "after": [],
@@ -236,9 +236,9 @@
  },
  "swift": {
   "last": 2,
-  "level": 1,
+  "level": 2,
   "gives": [
-   "speed:240:1"
+   "speed:480:2"
   ],
   "lasts": 0,
   "after": [],
@@ -250,9 +250,9 @@
  },
  "renewing": {
   "last": 2,
-  "level": 1,
+  "level": 2,
   "gives": [
-   "regeneration:60:1"
+   "regeneration:90:2"
   ],
   "lasts": 0,
   "after": [],
@@ -264,9 +264,9 @@
  },
  "fireproof": {
   "last": 2,
-  "level": 1,
+  "level": 2,
   "gives": [
-   "fire_resistance:480"
+   "fire_resistance:960"
   ],
   "lasts": 0,
   "after": [],
@@ -278,9 +278,9 @@
  },
  "nocturnal": {
   "last": 2,
-  "level": 1,
+  "level": 2,
   "gives": [
-   "night_vision:480"
+   "night_vision:960"
   ],
   "lasts": 0,
   "after": [],
@@ -289,5 +289,539 @@
    "flavorbuffs:reagents/night_vision_essence"
   ],
   "colour": "7a7af0"
+ },
+ "leaping": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "jump_boost:480:2"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/leaping_essence"
+  ],
+  "colour": "a8e05a"
+ },
+ "feathered": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "slow_falling:480"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/slow_falling_essence"
+  ],
+  "colour": "f3cfb9"
+ },
+ "dashing": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "speed:80:3",
+   "weakness:80:1"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/forest_dasher_essence"
+  ],
+  "colour": "4ab87a"
+ },
+ "drowned": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "water_breathing:960"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/water_breathing_essence"
+  ],
+  "colour": "3a8ad8"
+ },
+ "unseen": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "invisibility:960"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/invisibility_essence"
+  ],
+  "colour": "d8dce4"
+ },
+ "mending": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "instant_health:1:2"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/healing_essence"
+  ],
+  "colour": "f82423"
+ },
+ "shelled": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "slowness:80:3",
+   "resistance:80:3"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/turtle_master_essence"
+  ],
+  "colour": "8a9a5a"
+ },
+ "lucky": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "luck:600:1"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/luck_essence"
+  ],
+  "colour": "59c106"
+ },
+ "cleansing": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "naturalist:antivenom:1"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/antivenom_essence"
+  ],
+  "colour": "6fd6b2"
+ },
+ "sighted": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "occultism:third_eye:600:1"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/third_eye_essence"
+  ],
+  "colour": "e8d83a"
+ },
+ "veiled": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "betterend:end_veil:960"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/end_veil_essence"
+  ],
+  "colour": "2a9a84"
+ },
+ "sunned": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "legendarysurvivaloverhaul:cold_resistance:480:2"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/cold_resistance_essence"
+  ],
+  "colour": "62aaff"
+ },
+ "shaded": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "legendarysurvivaloverhaul:heat_resistance:480:2"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/heat_resistance_essence"
+  ],
+  "colour": "fa8e37"
+ },
+ "frostproof": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "legendarysurvivaloverhaul:cold_immunity:480"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/cold_immunity_essence"
+  ],
+  "colour": "11ccee"
+ },
+ "heatproof": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "legendarysurvivaloverhaul:heat_immunity:480"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/heat_immunity_essence"
+  ],
+  "colour": "f0401c"
+ },
+ "tempered": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "legendarysurvivaloverhaul:temperature_immunity:480"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/temperature_immunity_essence"
+  ],
+  "colour": "a05ae0"
+ },
+ "quenched": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "legendarysurvivaloverhaul:hydration_fill:480"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/hydration_essence"
+  ],
+  "colour": "91f2ff"
+ },
+ "flowing": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "ars_nouveau:mana_regen:480:2"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/mana_regen_essence"
+  ],
+  "colour": "7b4dff"
+ },
+ "spellbound": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "ars_nouveau:spell_damage:480:2"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/spell_damage_essence"
+  ],
+  "colour": "1ec8c8"
+ },
+ "recovering": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "ars_nouveau:recovery:480:2"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/recovery_essence"
+  ],
+  "colour": "20c848"
+ },
+ "shielded": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "ars_nouveau:shielding:480:2"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/shielding_essence"
+  ],
+  "colour": "b030b0"
+ },
+ "brimming": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "irons_spellbooks:instant_mana:1:4"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/instant_mana_essence"
+  ],
+  "colour": "00b7ec"
+ },
+ "sluggish": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "slowness:240:4"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/slowness_essence"
+  ],
+  "colour": "8bafe0"
+ },
+ "feeble": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "weakness:240:1"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/weakness_essence"
+  ],
+  "colour": "7a807a"
+ },
+ "venomous": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "poison:90:2"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/poison_essence"
+  ],
+  "colour": "87a363"
+ },
+ "harmful": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "instant_damage:1:1"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/harming_essence"
+  ],
+  "colour": "a9454a"
+ },
+ "gusty": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "wind_charged:360"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/wind_charging_essence"
+  ],
+  "colour": "bdc9ff"
+ },
+ "webbed": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "weaving:360"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/weaving_essence"
+  ],
+  "colour": "a8947e"
+ },
+ "slimy": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "oozing:360"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/oozing_essence"
+  ],
+  "colour": "7ae084"
+ },
+ "infested": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "infested:360"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/infestation_essence"
+  ],
+  "colour": "8c9b8c"
+ },
+ "blasted": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "ars_nouveau:blasting:20:1"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/blasting_essence"
+  ],
+  "colour": "fa3a1a"
+ },
+ "chilled": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "ars_nouveau:freezing:90:2"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/freezing_essence"
+  ],
+  "colour": "3a5afa"
+ },
+ "parched": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "legendarysurvivaloverhaul:thirst:480:1"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/thirst_essence"
+  ],
+  "colour": "c8b44a"
+ },
+ "accursed": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "kaleidoscope_nether:mysterious_poison:90"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/mysterious_poison_essence"
+  ],
+  "colour": "8a2be2"
+ },
+ "dazed": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "oreganized:stunning:360"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/stunning_essence"
+  ],
+  "colour": "7e74b8"
+ },
+ "drowsy": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "undead_revamp2:sleepwalking:60"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/sleepwalking_essence"
+  ],
+  "colour": "4a4a9a"
+ },
+ "sticky": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "undead_revamp2:honeysplat:360"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/stinky_honey_essence"
+  ],
+  "colour": "d8780e"
+ },
+ "scented": {
+  "last": 2,
+  "level": 2,
+  "gives": [
+   "undead_revamp2:moonflowersscent:360"
+  ],
+  "lasts": 0,
+  "after": [],
+  "special": "",
+  "reagents": [
+   "flavorbuffs:reagents/minos_essence"
+  ],
+  "colour": "6a4a8a"
  }
 }

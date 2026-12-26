@@ -32,7 +32,7 @@
 					id: "2EB8E412EBF66BB8"
 					item: {
 						count: 1
-						id: "wildorchard:jam_toast"
+						id: "wildorchard:plum_jam_toast"
 					}
 					type: "item"
 				}
@@ -542,7 +542,7 @@
 					id: "2823C7452F4E7D26"
 					item: {
 						count: 1
-						id: "wildorchard:jam_toast"
+						id: "wildorchard:plum_jam_toast"
 					}
 					type: "item"
 				}

@@ -1,0 +1,17 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "legendarysurvivaloverhaul"
+  },
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "flavorbuffs:reagents/heat_immunity_essence"
+   }
+  }
+ ],
+ "type": "flavorbuffs:infusing",
+ "infusion": "heatproof"
+}

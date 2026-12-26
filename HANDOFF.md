@@ -579,10 +579,12 @@ Stats without a display name (they showed as `attribute.name...` in Nexus) are n
 - **Legendary Survival's fern leaves no longer brew into potions** (`worldrules` `FernBrewingMixin`). They make teas in `wildorchard` instead, in the
   stockpot or a heated Create mixer, three at a time: Sun and Ice Fern Tea (heat or cold resistance II, 3 min), Golden ones (immunity, 4 min), Twin Fern
   Tea (temperature immunity, 3 min). Arabic Chai (dried tea leaves and sugar) gives Comfort 2 min and Haste 1 min; the pack has no cardamom, so it is not in the recipe.
-- **Essences** (`tools/infusions.py`, `ESSENCES`): an upgraded potion, dragon's breath and netherite scrap make two. Crafted with any food they add the
-  potion's effect: Mighty, Swift, Renewing, Fireproof, Nocturnal. Each needs the strong or the long potion; a plain one does nothing.
+- **Essences** (`tools/essences.py`, `tools/infusions.py`): an upgraded potion, dragon's breath and netherite scrap make **six**. There are 43, one for every effect
+  a potion in the pack can hold (`tools/potions.tsv`). Crafted with any food they add the effect one level above the strongest potion for as long as the long one
+  (without levels: twice as long), and the food's own effects get two levels up for twice the time. Potions that cannot be brewed here have an item instead: ferns' teas,
+  Gildfruit Jam, clean water, kelp, and drops of The Undead Revamped. Instant effects are given once, like a potion (`FlavorBuffs.flavor`).
   If food and Essence give the same effect, the stronger one runs first and the longer one after it (`FlavorBuffs.given`).
-- Quests: `l.tea`, `l.goldtea` (`qc_world.py`), `cb.chai`, `cb.essence` and one per Essence (`qc_brew.py`).
+- Quests: `l.tea`, `l.goldtea` (`qc_world.py`), `cb.chai`, `cb.essence` and one per Essence (`essence_quests` in `qc_brew.py`; texts in `essences.py`).
 - `registered_items.txt` has no `wildorchard` items on purpose: once one is listed, `validate.py` wants all of them.
 - Test: `run.py teas teas` with Legendary Survival, Kaleidoscope, Create, Farmer's Delight and EMI. 37 of 37 passed.
 

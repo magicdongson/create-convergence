@@ -56,7 +56,7 @@ record Infusion(String id, List<TagKey<Item>> reagents, double last, int level, 
 
     private List<MobEffectInstance> effects(String specs) {
         if (specs.isEmpty()) return List.of();
-        return FlavorBuffs.Config.parse("Infusion " + id + " | effects=" + specs).effects.stream().map(e -> new MobEffectInstance(e.effect(), e.seconds() * 20, e.amplifier())).toList();
+        return FlavorBuffs.Config.parse("Infusion " + id + " | effects=" + specs).effects.stream().map(e -> new MobEffectInstance(e.effect(), e.effect().value().isInstantenous() ? 1 : e.seconds() * 20, e.amplifier())).toList();
     }
 
     /** A food's own effect as this infusion changes it. */

@@ -2168,7 +2168,7 @@
 					id: "1EFFFA91255DEAC5"
 					item: {
 						count: 1
-						id: "wildorchard:jam_toast"
+						id: "wildorchard:plum_jam_toast"
 					}
 					type: "item"
 				}
@@ -2980,7 +2980,7 @@
 					id: "6CCF3B8169E8B228"
 					item: {
 						count: 1
-						id: "wildorchard:jam_toast"
+						id: "wildorchard:plum_jam_toast"
 					}
 					type: "item"
 				}
@@ -3008,7 +3008,7 @@
 					id: "6D9AAD49591C52C3"
 					item: {
 						count: 1
-						id: "wildorchard:jam_toast"
+						id: "wildorchard:apple_jam_toast"
 					}
 					type: "item"
 				}

@@ -35,6 +35,45 @@ final class Teas {
         });
     }
 
+    /** Every Essence: all its recipes, and what bread infused with it gives. Reads the recipes and infusions of the mod itself. */
+    private static void essences() {
+        var all = server(p -> p.level().getRecipeManager().getRecipes().stream().filter(r -> r.id().toString().startsWith("flavorbuffs:essence/")).toList());
+        check("essence recipes: " + all.size(), all.size() == Integer.getInteger("nexustest.essences", all.size()) && !all.isEmpty());
+        var infusions = new com.google.gson.JsonObject();
+        try (var in = Class.forName("dev.convergence.flavorbuffs.FlavorBuffs").getResourceAsStream("/flavorbuffs_infusions.json")) {
+            infusions = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in)).getAsJsonObject();
+        } catch (Exception x) { check("infusions: " + x, false); }
+        var gives = new java.util.HashMap<String, List<String>>();
+        for (var e : infusions.entrySet()) {
+            var o = e.getValue().getAsJsonObject();
+            gives.put(o.getAsJsonArray("reagents").get(0).getAsString().replace("reagents/", ""), o.getAsJsonArray("gives").asList().stream().map(x -> x.getAsString()).toList());
+        }
+        for (var r : all) {
+            var made = server(p -> r.value().getResultItem(p.registryAccess()).copy());
+            String id = BuiltInRegistries.ITEM.getKey(made.getItem()).toString();
+            for (ItemStack base : r.value().getIngredients().get(0).getItems()) {
+                var out = craft(base.copyWithCount(1), new ItemStack(Items.DRAGON_BREATH), new ItemStack(Items.NETHERITE_SCRAP));
+                check(id + " from " + base.getHoverName().getString() + " x" + out.getCount(), out.is(made.getItem()) && out.getCount() == 6);
+            }
+            var food = craft(new ItemStack(Items.BREAD), made.copyWithCount(1));
+            srv(p -> p.setHealth(id.contains("healing") ? 2 : p.getMaxHealth()));
+            float before = server(p -> p.getHealth());
+            var got = eat(food);
+            float after = server(p -> p.getHealth());
+            boolean ok = true;
+            for (String g : gives.getOrDefault(id, List.of("none"))) {
+                String[] w = g.split(":");
+                boolean named = !w[1].matches("\\d+");
+                String effect = named ? w[0] + ":" + w[1] : "minecraft:" + w[0], rest = String.join(":", java.util.Arrays.copyOfRange(w, named ? 2 : 1, w.length));
+                var type = BuiltInRegistries.MOB_EFFECT.get(ResourceLocation.parse(effect));
+                if (type == null) ok = false;
+                else if (type.isInstantenous()) ok &= id.contains("healing") ? after - before >= 16 : id.contains("harming") ? before - after > 6 && after > 0 : got.stream().noneMatch(x -> x.startsWith(effect));
+                else ok &= got.contains(effect + ":" + rest + (rest.contains(":") ? "" : ":0"));
+            }
+            check(food.getHoverName().getString() + " gives " + got + (before == after ? "" : " health " + before + " to " + after), ok);
+        }
+    }
+
     static void main() {
         create();
         close();
@@ -54,16 +93,7 @@ final class Teas {
             check("recipe " + way + "iraqi_chai", server(p -> p.level().getRecipeManager().byKey(ResourceLocation.parse("wildorchard:" + way + "iraqi_chai")).isPresent()));
         var plain = eat(new ItemStack(Items.BREAD));
         log("plain bread " + plain);
-        String[][] essences = {{"strength", "strong_strength", "strength:240:1"}, {"strength", "long_strength", ""}, {"swiftness", "strong_swiftness", "speed:240:1"}, {"regeneration", "strong_regeneration", "regeneration:60:1"},
-            {"fire_resistance", "long_fire_resistance", "fire_resistance:480:0"}, {"night_vision", "long_night_vision", "night_vision:480:0"}};
-        for (String[] e : essences) {
-            var out = craft(potion("minecraft:" + e[1]), new ItemStack(Items.DRAGON_BREATH), new ItemStack(Items.NETHERITE_SCRAP));
-            check(e[1] + " makes " + out, out.is(item("flavorbuffs:" + e[0] + "_essence", 1).getItem()) && out.getCount() == 2);
-            if (e[2].isEmpty()) continue;
-            var food = craft(new ItemStack(Items.BREAD), out.copyWithCount(1));
-            var got = eat(food);
-            check(food.getHoverName().getString() + " gives " + got, got.contains("minecraft:" + e[2]) && got.size() == 2);
-        }
+        essences();
         var cookie = craft(item("farmersdelight:honey_cookie", 1), item("flavorbuffs:swiftness_essence", 1));
         var both = server(p -> {
             p.removeAllEffects();
@@ -76,7 +106,7 @@ final class Teas {
             p.removeAllEffects();
             return r;
         });
-        check("a food with speed of its own keeps the essence's too: " + both, both.contains("hidden_effect") && both.contains("4800"));
+        check("a food with speed of its own keeps the essence's too: " + both, both.contains("hidden_effect") && both.contains("9600"));
         check("a plain potion makes no essence", craft(potion("minecraft:strength"), new ItemStack(Items.DRAGON_BREATH), new ItemStack(Items.NETHERITE_SCRAP)).isEmpty());
         check("a plain long potion of another kind makes no essence", craft(potion("minecraft:long_slowness"), new ItemStack(Items.DRAGON_BREATH), new ItemStack(Items.NETHERITE_SCRAP)).isEmpty());
         try {

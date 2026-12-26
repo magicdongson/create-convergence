@@ -1,0 +1,26 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "undead_revamp2"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "essence",
+ "ingredients": [
+  {
+   "item": "undead_revamp2:beespheromones"
+  },
+  {
+   "item": "minecraft:dragon_breath"
+  },
+  {
+   "item": "minecraft:netherite_scrap"
+  }
+ ],
+ "result": {
+  "id": "flavorbuffs:stinky_honey_essence",
+  "count": 6
+ }
+}

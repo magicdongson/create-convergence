@@ -1,0 +1,32 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "kaleidoscope_nether"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "essence",
+ "ingredients": [
+  {
+   "type": "neoforge:components",
+   "items": "minecraft:potion",
+   "components": {
+    "minecraft:potion_contents": {
+     "potion": "kaleidoscope_nether:mysterious_poison"
+    }
+   }
+  },
+  {
+   "item": "minecraft:dragon_breath"
+  },
+  {
+   "item": "minecraft:netherite_scrap"
+  }
+ ],
+ "result": {
+  "id": "flavorbuffs:mysterious_poison_essence",
+  "count": 6
+ }
+}

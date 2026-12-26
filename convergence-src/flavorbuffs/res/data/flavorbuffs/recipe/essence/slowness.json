@@ -1,0 +1,40 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "essence",
+ "ingredients": [
+  {
+   "type": "neoforge:compound",
+   "children": [
+    {
+     "type": "neoforge:components",
+     "items": "minecraft:potion",
+     "components": {
+      "minecraft:potion_contents": {
+       "potion": "minecraft:strong_slowness"
+      }
+     }
+    },
+    {
+     "type": "neoforge:components",
+     "items": "minecraft:potion",
+     "components": {
+      "minecraft:potion_contents": {
+       "potion": "minecraft:long_slowness"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "item": "minecraft:dragon_breath"
+  },
+  {
+   "item": "minecraft:netherite_scrap"
+  }
+ ],
+ "result": {
+  "id": "flavorbuffs:slowness_essence",
+  "count": 6
+ }
+}

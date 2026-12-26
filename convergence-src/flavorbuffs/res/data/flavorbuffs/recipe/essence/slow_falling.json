@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "essence",
+ "ingredients": [
+  {
+   "type": "neoforge:components",
+   "items": "minecraft:potion",
+   "components": {
+    "minecraft:potion_contents": {
+     "potion": "minecraft:long_slow_falling"
+    }
+   }
+  },
+  {
+   "item": "minecraft:dragon_breath"
+  },
+  {
+   "item": "minecraft:netherite_scrap"
+  }
+ ],
+ "result": {
+  "id": "flavorbuffs:slow_falling_essence",
+  "count": 6
+ }
+}

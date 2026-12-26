@@ -32,9 +32,9 @@ def things(text):
 
 # theme: snacks | feasts | goods (materials for quests whose own recipe has nothing to give back)
 THEME = {k: [[t for t in things(part)] for part in v.split("|")] for k, v in {
-    "start": "bread*4 cookie*8 baked_potato*4 wo:jam_toast*2 wo:pear*4 apple*4 wo:cherries*8 pumpkin_pie*2 | fd:beef_stew fd:chicken_soup fd:barbecue_stick*3 wo:honey_glazed_carrots*2"
+    "start": "bread*4 cookie*8 baked_potato*4 wo:apple_jam_toast*2 wo:pear*4 apple*4 wo:cherries*8 pumpkin_pie*2 | fd:beef_stew fd:chicken_soup fd:barbecue_stick*3 wo:honey_glazed_carrots*2"
              "| torch*16 oak_planks*32 coal*8 string*6 leather*3 iron_nugget*9 paper*6 glass_bottle*4",
-    "shop": "fd:bacon_sandwich*2 fd:chicken_sandwich*2 wo:jam_toast*2 c:sweet_roll*2 wo:orange*4 fd:honey_cookie*6 | fd:hamburger*2 fd:pasta_with_meatballs fd:steak_and_potatoes"
+    "shop": "fd:bacon_sandwich*2 fd:chicken_sandwich*2 wo:plum_jam_toast*2 c:sweet_roll*2 wo:orange*4 fd:honey_cookie*6 | fd:hamburger*2 fd:pasta_with_meatballs fd:steak_and_potatoes"
             "| c:andesite_alloy*8 iron_ingot*4 copper_ingot*6 c:shaft*8 c:cogwheel*4 redstone*6 oak_log*16",
     "heat": "c:bar_of_chocolate*2 c:chocolate_glazed_berries*3 c:builders_tea*2 wo:coffee fd:egg_sandwich*2 wo:chocolate_coffee_beans*4 | fd:hamburger*2 fd:shepherds_pie fd:roasted_mutton_chops"
             "| c:iron_sheet*6 c:copper_sheet*4 redstone*8 copper_ingot*8 iron_ingot*6 coal*12 c:fluid_pipe*4",
@@ -119,7 +119,7 @@ hand("""
 w.start | bread*6 torch*8
 w.book | book paper*3
 w.jei | crafting_table cookie*8
-w.gates | wo:jam_toast*2
+w.gates | wo:pear_jam_toast*2
 w.blockxp | baked_potato*4
 w.flavor | wo:lemonade cooked_cod*2
 w.jade | glow_berries*8
@@ -145,11 +145,11 @@ fs.shield | arrow*16
 fs.canteen | leather*3 lso:carrot_juice
 fs.andesite | iron_nugget*18 andesite*16
 fs.death | baked_potato*4
-fs.now | fd:beef_stew*2 wo:jam_toast*2
+fs.now | fd:beef_stew*2 wo:cherry_jam_toast*2
 a.alloy | c:andesite_alloy*8 fd:bacon_sandwich*2
 a.pick | c:iron_sheet*4 fd:hamburger*2
 a.wrench | c:shaft*8 c:cogwheel*2
-a.goggles | wo:jam_toast*3
+a.goggles | wo:orange_jam_toast*3
 a.cog | c:shaft*8 c:large_cogwheel*2
 a.wheel | c:shaft*8 c:gearbox*2 fd:chicken_sandwich*2
 a.windmill | white_wool*8 c:super_glue
@@ -639,7 +639,7 @@ co.fly | firework_rocket*48 wo:iced_coffee*2
 co.orbs | iss:arcane_essence*16 diamond*3 fs:wine_beef_stew*2
 co.eyes | golden_apple*4 diamond*4 fd:honey_glazed_ham*2
 co.worlds | golden_apple*3 emerald*16 cake
-cb.intro | wo:jam_toast
+cb.intro | wo:lemon_jam_toast
 cb.cherry | wo:coffee_beans*4 bone_meal*8
 cb.bean | wo:coffee_beans*4 charcoal*4
 cb.roast | wo:roasted_coffee_beans*4

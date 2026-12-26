@@ -1,9 +1,29 @@
 """Coffee and infusions: Wild Orchard's coffee bush and the infused foods of Flavor Buffs. The infusion quests ask for the
 advancements flavorbuffs:infused/<id>, which the mod gives when an infused food is eaten."""
+import os, sys
 from quest_engine import *  # noqa
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+from essences import ESSENCES
 
 W, FB = "wildorchard:", "flavorbuffs:"
 EAT = "adv:" + FB + "infused/"
+
+
+def essence_quests():
+    """One quest per Essence, in columns below cb.essence; each points to the one below it. Texts: tools/essences.py."""
+    columns = ["mighty mending shelled renewing recovering lucky", "swift leaping dashing feathered drowned quenched", "fireproof heatproof shaded sunned frostproof tempered",
+               "nocturnal unseen veiled sighted scented cleansing", "flowing spellbound shielded brimming", "sluggish feeble venomous harmful accursed parched chilled", "gusty webbed slimy infested blasted dazed drowsy sticky"]
+    assert sorted(" ".join(columns).split()) == sorted(ESSENCES), set(ESSENCES) ^ set(" ".join(columns).split())
+    out = []
+    for i, column in enumerate(columns):
+        above = "cb.essence"
+        for j, n in enumerate(column.split()):
+            item, name, _, _, _, text = ESSENCES[n]
+            out.append(Q("cb." + n, EAT + n, n.capitalize(), f"&dEssence of {name}&r: {text}" if not text.startswith("Made of") else f"&dEssence of {name}&r. {text}", above, (i - 3) * 2, 9.5 + 1.5 * j,
+                         icon=FB + item + "_essence", xp=100 if j == 0 and i < 4 else 60, opt=j > 0 or i > 3))
+            above = "cb." + n
+    return out
+
 
 art.strip("st_coffee", "From bush to cup", [(W + "coffee_cherries", "Cherries"), (W + "coffee_beans", "Beans"), (W + "roasted_coffee_beans", "Roast"), (W + "ground_coffee", "Grind"), (W + "coffee", "Brew")], (190, 130, 80))
 art.strip("st_infuse", "Craft with any food", [("minecraft:bread", "Any food"), ("minecraft:redstone", "Lasting"), ("minecraft:glowstone_dust", "Potent"), ("minecraft:gold_ingot", "Gilded"), ("minecraft:blaze_powder", "Fiery")], (225, 90, 90), arrows=False)
@@ -52,11 +72,7 @@ chapter("brew", "&6Coffee & Infusions", W + "coffee", "world", "Wake up, dig fas
     Q("cb.withered", EAT + "withered", "Withered", "A &8Wither Rose&r gives Strength II and Resistance. Then you wither.", "cb.price", 1, 5.5, icon="minecraft:wither_rose", xp=50),
     Q("cb.volatile", EAT + "volatile", "Volatile", "&6Blaze powder and gunpowder&r: Strength III for a minute, then you go off like a small bomb. Blocks are safe. Friends are not.", "cb.price", 3, 5.5, icon="minecraft:gunpowder", xp=60),
     # essences: the strongest infusions ------------------------------------------------------------------------
-    Q("cb.essence", "check", "Bottled Power", "Potions can do more than be drunk. Craft an &6upgraded potion&r (level II or long) with &dDragon's Breath&r and a &8Netherite Scrap&r, and you get two &dEssences&r.\n---\n"
-      "Each infuses one food. The food's own effects get a level stronger and last twice as long, and the power of the potion comes on top. There is no price to pay later.", "cb.price", 0, 7.5, size=1.25, sh="hexagon", icon=FB + "strength_essence", xp=40),
-    Q("cb.mighty", EAT + "mighty", "Mighty", "&cEssence of Strength&r: Strength II for four minutes.", "cb.essence", -4, 9.5, icon=FB + "strength_essence", xp=100),
-    Q("cb.swift", EAT + "swift", "Swift", "&bEssence of Swiftness&r: Speed II for four minutes.", "cb.essence", -2, 9.5, icon=FB + "swiftness_essence", xp=100),
-    Q("cb.renewing", EAT + "renewing", "Renewing", "&dEssence of Regeneration&r: Regeneration II for a whole minute.", "cb.essence", 0, 9.5, icon=FB + "regeneration_essence", xp=100),
-    Q("cb.fireproof", EAT + "fireproof", "Fireproof", "&6Essence of Fire Resistance&r: eight minutes in which lava is only warm.", "cb.essence", 2, 9.5, icon=FB + "fire_resistance_essence", xp=100),
-    Q("cb.nocturnal", EAT + "nocturnal", "Nocturnal", "&9Essence of Night Vision&r: eight minutes without a torch.", "cb.essence", 4, 9.5, icon=FB + "night_vision_essence", xp=100),
+    Q("cb.essence", "check", "Bottled Power", "Potions can do more than be drunk. Craft an &6upgraded potion&r (level II or long) with &dDragon's Breath&r and a &8Netherite Scrap&r, and you get &6six&r &dEssences&r. There is one for every potion.\n---\n"
+      "Each infuses one food. The food's own effects get two levels stronger and last twice as long, and the power of the potion comes on top, one level above the best you can brew. There is no price to pay later, but some potions were never meant to be eaten.", "cb.price", 0, 7.5, size=1.25, sh="hexagon", icon=FB + "strength_essence", xp=40),
+    *essence_quests(),
 ], xp=25, accent=(190, 130, 80), icons=[W + "coffee", FB + "washed_redstone"])

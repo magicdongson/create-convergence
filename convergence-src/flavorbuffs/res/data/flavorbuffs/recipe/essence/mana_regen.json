@@ -1,0 +1,46 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "ars_nouveau"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "group": "essence",
+ "ingredients": [
+  {
+   "type": "neoforge:compound",
+   "children": [
+    {
+     "type": "neoforge:components",
+     "items": "minecraft:potion",
+     "components": {
+      "minecraft:potion_contents": {
+       "potion": "ars_nouveau:mana_regen_potion_strong"
+      }
+     }
+    },
+    {
+     "type": "neoforge:components",
+     "items": "minecraft:potion",
+     "components": {
+      "minecraft:potion_contents": {
+       "potion": "ars_nouveau:mana_regen_potion_long"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "item": "minecraft:dragon_breath"
+  },
+  {
+   "item": "minecraft:netherite_scrap"
+  }
+ ],
+ "result": {
+  "id": "flavorbuffs:mana_regen_essence",
+  "count": 6
+ }
+}

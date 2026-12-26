@@ -181,7 +181,7 @@
 					id: "71AE78F01E3D16DC"
 					item: {
 						count: 1
-						id: "wildorchard:jam_toast"
+						id: "wildorchard:plum_jam_toast"
 					}
 					type: "item"
 				}
@@ -224,7 +224,7 @@
 					id: "70E3D575CC518A62"
 					item: {
 						count: 1
-						id: "wildorchard:jam_toast"
+						id: "wildorchard:plum_jam_toast"
 					}
 					type: "item"
 				}
@@ -802,7 +802,7 @@
 					id: "6EA3CE7AC1F88694"
 					item: {
 						count: 1
-						id: "wildorchard:jam_toast"
+						id: "wildorchard:plum_jam_toast"
 					}
 					type: "item"
 				}
@@ -1158,7 +1158,7 @@
 					id: "44201369EFF082BC"
 					item: {
 						count: 1
-						id: "wildorchard:jam_toast"
+						id: "wildorchard:plum_jam_toast"
 					}
 					type: "item"
 				}

@@ -1,0 +1,13 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:not",
+   "value": {
+    "type": "neoforge:tag_empty",
+    "tag": "flavorbuffs:reagents/water_breathing_essence"
+   }
+  }
+ ],
+ "type": "flavorbuffs:infusing",
+ "infusion": "drowned"
+}

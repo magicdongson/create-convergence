@@ -9,7 +9,7 @@ Everything from this round in one branch, on top of `origin/main` 8ce20ef. **Con
 | Stockpots, jams and juices make three | done; recipes load in game, cooking a pot not tried | below |
 | Legendary Monsters | done; static checks only, never started on this base | `HANDOFF-legendary-monsters.md` |
 | Quest rewards, any order | done; checked in game with 8 mods | `HANDOFF-quest-rewards.md` |
-| Essences: stronger, more per craft, one per potion effect | **not started** | below |
+| Essences: stronger, six per craft, one per potion effect (43) | done; see "Test" | below |
 
 The combined tree was regenerated and passes `validate.py`, `gen_quests.py` and `tools/quest_flow.py` (same three `MISSING LINK` lines as `main`). **The combination itself has not been started in game.**
 
@@ -19,17 +19,15 @@ The combined tree was regenerated and passes `validate.py`, `gen_quests.py` and 
 - Still one: golden and enchanted golden apple jam and juice (three would copy the apple's blessing), boss dishes, the dragon stew block, hot cream, one-ingredient recipes, and recipes that already come in steps (`rice_1`). `KEEP` lists them with reasons.
 - Kaleidoscope's loose versions of its soups (`flex_stockpot`, one of each ingredient) also stay at one.
 
-## Next: essences
-The user's request: "make essences more potent and provide more per craft because they use netherite, and make one for each potion effect in the mod pack".
-- `convergence-src/tools/potions.tsv` lists all 92 potions of the full pack with effects, colours and whether they can be brewed. It comes from the new test word `potions` (`run.py NAME script --script FILE --all`).
-- Everything is made by `tools/infusions.py` (`ESSENCES`); the items are registered by name in `Infusions.java` (`ESSENCES`), which should read them from `flavorbuffs_infusions.json` instead.
-- Plan, not yet agreed in numbers: six per craft instead of two; one level above the strong potion for the time of the long one; effects without levels twice as long as the long potion; the food's own effects two levels up.
-- Group potions by effect (strip `long_`, `strong_`, `_long`, `_strong`). Keep the five ids and names that exist (`mighty`, `swift`, `renewing`, `fireproof`, `nocturnal`): items and quests use them.
-- **Trap:** instant effects (healing, harming, instant mana, antivenom) must be given for one tick. `Infusion.effects` multiplies seconds by 20, which would heal or hurt every tick.
-- Resistance must stay below level V, or nothing can hurt. Turtle Master and Forest Dasher have two effects each.
-- Potions that cannot be brewed need a decision: luck, Legendary Survival's heat and cold (their brewing is off on purpose, ferns make tea), and three of The Undead Revamped.
-- Recipes with another mod's potion need a `mod_loaded` condition.
-- Update the texts in `qc_brew.py` (`cb.essence` says "two Essences") and the expected values in `nexustest` `Teas.java`.
+## Essences
+- One table: `convergence-src/tools/essences.py` (item, sources, effects, colour, quest text, 7x7 badge). Then `python3 tools/infusions.py`, build `flavorbuffs`, `python3 gen_quests.py`. The mod registers the items from its own `flavorbuffs_infusions.json`.
+- Six per craft instead of two. One level above the strongest potion for as long as the long one; without levels twice as long. The food's own effects: two levels up, twice the time.
+- `tools/potions.tsv` lists all 92 potions of the pack. Write it again with the test word `potions` after a mod with potions is added.
+- Kept lower on purpose, because more would kill at full health: Harming (level II), Blasting (level II), Freezing (90 s), Mysterious Poison (90 s).
+- Not brewable here, so made of an item: Luck (Gildfruit Jam), heat and cold (fern teas), Hydration (clean water), Thirst (Dried Kelp Block), Sleepwalking, Stinky Honey and Minos (drops of The Undead Revamped).
+- `validate.py` needs the new `flavorbuffs.jar` and `wildorchard.jar` in `PACK_MODS`; with the played jars it reports missing essences. Use a folder of links with this branch's jars on top.
+- Test: `run.py NAME teas --all` checks every recipe and eats bread with every essence.
+- Quest rewards gave the old `jam_toast`; they now give apple, plum, pear, cherry, orange and lemon ones.
 
 ## Before merging into `main`
 1. Start the full pack in a new world: `run.py NAME script --script nexustest/jam_toast.txt --all --without voxy --without hdr_mod` with the jars of this branch through `--jar`, and the `order` test of the quest branch.
