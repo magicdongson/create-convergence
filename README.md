@@ -12,6 +12,8 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-25**
 
+- Terminals hand out the thermometer: its reading on the screen no longer hides it from the storage
+- Give the armor that Legendary Survival missed its heat and cold resistance
 - Rain that falls in one place gets players there wet and cools them
 - Website: the recipes of the modular tools
 - Modular Alloy Gear in the pack: recipes, quests and a test of everything together
@@ -25,8 +27,6 @@ This is the short version. **[Download the full interactive page](../../releases
 
 - Fix white sheets and hairlines in the sky with a shader pack
 - Fern teas and cooling food really work against heat and cold, lettuce grows wild
-- Add Lootr: every player gets their own loot from world chests
-- Fix glowing mobs drawn as a solid colour with a shader pack
 
 ## What do you want to do?
 
