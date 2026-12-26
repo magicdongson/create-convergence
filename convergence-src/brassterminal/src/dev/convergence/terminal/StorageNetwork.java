@@ -3,6 +3,8 @@ package dev.convergence.terminal;
 import com.simibubi.create.foundation.blockEntity.IMultiBlockEntityContainer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.ChestBlock;
@@ -154,6 +156,30 @@ public final class StorageNetwork {
                 if (ItemStack.isSameItemSameComponents(s, proto)) n += s.getCount();
             }
         return n;
+    }
+
+    /** What an item writes into itself while it is drawn. The server's own copy knows nothing of it. */
+    private static final List<ResourceLocation> DRAWN = List.of(ResourceLocation.fromNamespaceAndPath("legendarysurvivaloverhaul", "temperature_data"));
+
+    private static ItemStack undrawn(ItemStack s) {
+        ItemStack c = s.copyWithCount(1);
+        for (ResourceLocation id : DRAWN) {
+            var type = BuiltInRegistries.DATA_COMPONENT_TYPE.get(id);
+            if (type != null) c.remove(type);
+        }
+        return c;
+    }
+
+    /** The stored item that a player's screen means. Usually the very same; a thermometer there already shows a temperature. */
+    ItemStack stored(ItemStack proto) {
+        if (proto.isEmpty() || count(proto) > 0) return proto;
+        ItemStack want = undrawn(proto);
+        for (IItemHandler h : handlers)
+            for (int i = 0; i < h.getSlots(); i++) {
+                ItemStack s = h.getStackInSlot(i);
+                if (s.is(proto.getItem()) && ItemStack.isSameItemSameComponents(undrawn(s), want)) return s.copyWithCount(1);
+            }
+        return proto;
     }
 
     ItemStack extract(ItemStack proto, int amount) {

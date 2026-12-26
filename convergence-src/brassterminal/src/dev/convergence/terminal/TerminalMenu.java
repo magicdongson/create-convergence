@@ -242,6 +242,7 @@ public class TerminalMenu extends AbstractContainerMenu {
     void handleClick(ItemStack proto, int action) {
         StorageNetwork n = net();
         if (n == null) return;
+        proto = n.stored(proto);
         ItemStack carried = getCarried();
         switch (action) {
             case Payloads.TAKE, Payloads.HALF, Payloads.TAKE_ONE -> {
