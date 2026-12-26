@@ -1,7 +1,7 @@
 <!-- Made by tools/showcase.py after every push. Do not edit. -->
 # Create: Convergence
 
-Everything runs on gears. **187** mods, **1006** quests, **3,336** custom recipes, **15** mods made for this pack.
+Everything runs on gears. **188** mods, **1006** quests, **3,336** custom recipes, **16** mods made for this pack.
 
 This is the short version. **[Download the full interactive page](../../releases/download/showcase-page/create-convergence.html)** and open it in a browser. Both are rebuilt after every push.
 
@@ -12,6 +12,7 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-25**
 
+- Add a freecam with a 32 block reach, move death markers to the gravestone
 - Twelve pot dishes can be cooked again, handoff brought up to date
 - Coats sew four times, a planned way to every spell, temperature on every armor
 - Terminals hand out the thermometer: its reading on the screen no longer hides it from the storage
@@ -23,7 +24,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - Add quests for the Somber Key, the Eye Crystal and the Void Sword
 - Connect Legendary Monsters to the rest of the pack
 - Quest book: Mod Map texts from the mods that are played
-- Quest rewards: next steps in the handoff
 
 ## What do you want to do?
 
@@ -60,6 +60,7 @@ Easiest first.
 - **Crafting Tree:** Shows everything an item is made from and everything it is used in, as one tree. Client side; reads the recipes from EMI and uses the look of Nexus.
 - **Firebox:** An early burner for Create's Basin: burns coal, needs an Encased Fan blowing into it, and gets hot enough to melt soft metals. Brass, steel and the hotter metals still need a Blaze Burner.
 - **Flavor Buffs:** Foods grant fitting potion effects (fish: water breathing, chili: fire resistance), works on modded foods by keywords and tags.
+- **Freecam:** Press F6 to fly the camera away from your body, up to 32 blocks. Your body stays where it is.
 - **Nexus Inventory:** One inventory screen for equipment, accessories, backpacks, crafting, magic, skills, survival, quests and travel. Every integration is optional.
 - **Pack View:** Side panels beside the player inventory: equipped curios, backpacks, Tyz's skills, Iron's spellbook and Ars Nouveau spell book. Read-only, except the backpack button, which uses Backpacked's own open message.
 - **Quest Items:** Every item in the quest book works like an item in EMI: hover for its tooltip, left-click or R for recipes, right-click or U for uses. That covers tasks, recipe cards, item names in the text and the art on the maps. Closing EMI goes back to the quest.
