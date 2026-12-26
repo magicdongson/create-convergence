@@ -1,6 +1,6 @@
-# Handoff: four tasks built, check the rest before this goes into `main`
+# Handoff: merged into `main`, these checks are still open
 
-Branch `convergence-next`, 2026-12-25. **Do not merge it into `main` until every box below is checked and the user says so.**
+Branch `convergence-next`, merged into `main` on 2026-12-25 because the user said so. The boxes without a tick are still open; most need the game window.
 Do not trust the notes of earlier sessions: check each point again, in the game where it says so, and write what you saw next to the box.
 
 ## What is merged here
