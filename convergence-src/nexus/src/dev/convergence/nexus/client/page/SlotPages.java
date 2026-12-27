@@ -48,24 +48,44 @@ public final class SlotPages {
         /** A small window or a large GUI scale leaves four rows: everything moves up a little. */
         private boolean tight() { return h < 84; }
         private int second() { return y + (tight() ? 37 : 41); }
+        private int belt() { return second() + 30 - scroll; }
+        private static boolean hasBelt(NexusScreen s) { return !s.getMenu().slotsOf(NexusMenu.G_BELT).isEmpty(); }
+        private boolean shown(int ly, int height) { return ly >= y && ly + height <= y + h; }
+        private void label(GuiGraphics g, String key, int lx, int ly, int width) { if (shown(ly - scroll, 8)) Ui.label(g, t(key), lx, ly - scroll, width, Ui.dim()); }
+
+        /** Only a page of four rows is too low for the tools and has to scroll. */
+        @Override protected int contentHeight(NexusScreen s) { return hasBelt(s) ? second() - y + 48 : 0; }
 
         @Override
         public void place(NexusScreen s) {
-            s.row(NexusMenu.G_ARMOR, 0, x, y + 10);
-            s.row(NexusMenu.G_COSMETIC, 0, x + 5 * 18, y + 10);
-            s.row(NexusMenu.G_OFFHAND, 0, x, second());
+            int top = y - scroll, below = y + h;
+            s.grid(NexusMenu.G_ARMOR, 4, x, top + 10, y, below);
+            s.grid(NexusMenu.G_COSMETIC, 4, x + 5 * 18, top + 10, y, below);
+            s.grid(NexusMenu.G_OFFHAND, 1, x, second() - scroll, y, below);
+            s.grid(NexusMenu.G_BELT, 6, x, belt(), y, below);
             NexusMenu.Group packs = s.getMenu().group(NexusMenu.G_PACK_EQUIP);
-            if (packs != null) for (int i = 0; i < Math.min(6, packs.size()); i++) s.pos(packs.start() + i, x + 54 + i * 18, second());
+            if (packs != null && shown(second() - scroll, 18)) for (int i = 0; i < Math.min(6, packs.size()); i++) s.pos(packs.start() + i, x + 54 + i * 18, second() - scroll);
         }
 
         @Override
         public void draw(NexusScreen s, GuiGraphics g, int mx, int my, PageBuilder.Tip tip) {
-            Ui.label(g, t("nexus.armor"), x, y, 72, Ui.dim());
-            if (s.getMenu().group(NexusMenu.G_COSMETIC) != null) Ui.label(g, t("nexus.cosmetic"), x + 90, y, 72, Ui.dim());
-            Ui.label(g, t("nexus.offhand"), x, second() - 10, 52, Ui.dim());
-            if (s.getMenu().group(NexusMenu.G_PACK_EQUIP) != null) Ui.label(g, t("nexus.tab.backpacks"), x + 54, second() - 10, 108, Ui.dim());
+            label(g, "nexus.armor", x, y, 72);
+            if (s.getMenu().group(NexusMenu.G_COSMETIC) != null) label(g, "nexus.cosmetic", x + 90, y, 72);
+            label(g, "nexus.offhand", x, second() - 10, 52);
+            if (s.getMenu().group(NexusMenu.G_PACK_EQUIP) != null) label(g, "nexus.tab.backpacks", x + 54, second() - 10, 108);
             drawLocked(s, g, NexusMenu.G_PACK_EQUIP, mx, my, tip);
             Player p = s.getMenu().player;
+            if (hasBelt(s)) { // the tools take most of the width, so the numbers stand beside them and the rest is in the tooltip
+                label(g, "nexus.belt", x, second() + 20, 108);
+                int sx = x + 114, sy = second() + 20 - scroll;
+                if (shown(sy, 8)) stat(g, sx, sy, 48, "nexus.stat.armor", p.getArmorValue());
+                if (shown(sy + 10, 8)) stat(g, sx, sy + 10, 48, "nexus.stat.damage", p.getAttributeValue(Attributes.ATTACK_DAMAGE));
+                if (shown(sy + 20, 8)) stat(g, sx, sy + 20, 48, "nexus.stat.speed.short", p.getAttributeValue(Attributes.ATTACK_SPEED));
+                if (Ui.in(mx, my, sx, Math.max(y, sy), 48, Math.min(28, y + h - sy))) tip.lines = List.of(
+                        line("nexus.stat.armor", p.getArmorValue()), line("nexus.stat.toughness", p.getAttributeValue(Attributes.ARMOR_TOUGHNESS)),
+                        line("nexus.stat.damage", p.getAttributeValue(Attributes.ATTACK_DAMAGE)), line("nexus.stat.speed", p.getAttributeValue(Attributes.ATTACK_SPEED)));
+                return;
+            }
             int ty = second() + (tight() ? 18 : 23), step = tight() ? 9 : 11;
             stat(g, x, ty, "nexus.stat.armor", p.getArmorValue());
             stat(g, x + 84, ty, "nexus.stat.toughness", p.getAttributeValue(Attributes.ARMOR_TOUGHNESS));
@@ -75,11 +95,15 @@ public final class SlotPages {
 
         @Override public boolean click(NexusScreen s, double mx, double my, int button) { return clickLocked(s, NexusMenu.G_PACK_EQUIP, mx, my, button); }
 
-        private static void stat(GuiGraphics g, int x, int y, String key, double v) {
-            String n = v == Math.rint(v) ? Integer.toString((int) v) : String.format(java.util.Locale.ROOT, "%.1f", v);
+        private static String number(double v) { return v == Math.rint(v) ? Integer.toString((int) v) : String.format(java.util.Locale.ROOT, "%.1f", v); }
+        private static Component line(String key, double v) { return t(key).copy().append(": " + number(v)); }
+        private static void stat(GuiGraphics g, int x, int y, String key, double v) { stat(g, x, y, 78, key, v); }
+
+        private static void stat(GuiGraphics g, int x, int y, int width, String key, double v) {
+            String n = number(v);
             int w = Minecraft.getInstance().font.width(n);
-            Ui.label(g, t(key), x, y, 74 - w, Ui.dim());
-            g.drawString(Minecraft.getInstance().font, n, x + 78 - w, y, Ui.text(), Ui.glass());
+            Ui.label(g, t(key), x, y, width - 4 - w, Ui.dim());
+            g.drawString(Minecraft.getInstance().font, n, x + width - w, y, Ui.text(), Ui.glass());
         }
     }
 

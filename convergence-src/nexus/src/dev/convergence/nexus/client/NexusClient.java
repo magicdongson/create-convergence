@@ -61,7 +61,7 @@ public final class NexusClient {
         c.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC);
         c.registerExtensionPoint(IConfigScreenFactory.class, (mod, parent) -> new SettingsScreen(parent));
         bus.addListener((RegisterMenuScreensEvent e) -> e.register(Nexus.MENU.get(), NexusScreen::new));
-        bus.addListener((RegisterKeyMappingsEvent e) -> { e.register(OPEN); e.register(OPEN_PACK); e.register(LOCK); e.register(OVERLAYS); e.register(PRONE); });
+        bus.addListener((RegisterKeyMappingsEvent e) -> { e.register(OPEN); e.register(OPEN_PACK); e.register(LOCK); e.register(OVERLAYS); e.register(PRONE); e.register(BeltClient.KEY); });
         bus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             if (!ModList.get().isLoaded("sorted")) return;
             try {
@@ -74,6 +74,7 @@ public final class NexusClient {
         // the last one to look at a tooltip: other mods, Flavor Buffs too, add their effects as late as they can
         bus.addListener((net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent e) -> e.enqueueWork(() -> NeoForge.EVENT_BUS.register(Descriptions.class)));
         dev.convergence.nexus.client.tools.ToolHud.init();
+        if (ModList.get().isLoaded("curios")) BeltClient.init(bus);
     }
 
     public static boolean serverHasNexus() {
@@ -213,7 +214,7 @@ public final class NexusClient {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.screen != null) return;
         // the server cannot refuse a drop without losing the item, so the key is swallowed here
-        if (ClientConfig.get(ClientConfig.PROTECT_LOCKED) && Locks.locked(mc.player, mc.player.getInventory().selected))
+        if (ClientConfig.get(ClientConfig.PROTECT_LOCKED) && !dev.convergence.nexus.Belt.active(mc.player) && Locks.locked(mc.player, mc.player.getInventory().selected))
             while (mc.options.keyDrop.consumeClick()) {}
     }
 

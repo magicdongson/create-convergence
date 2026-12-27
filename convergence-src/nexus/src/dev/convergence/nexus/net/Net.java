@@ -86,6 +86,13 @@ public final class Net {
         @Override public Type<Prone> type() { return TYPE; }
     }
 
+    /** Which tool slot is in the hand, -1 for the hotbar. To the server: the player chose. To the client: what the server has. */
+    public record Belt(int slot) implements CustomPacketPayload {
+        public static final Type<Belt> TYPE = new Type<>(Nexus.rl("belt"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Belt> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Belt::slot, Belt::new);
+        @Override public Type<Belt> type() { return TYPE; }
+    }
+
     public static void register(RegisterPayloadHandlersEvent e) {
         PayloadRegistrar r = e.registrar("1").optional();
         r.playToServer(Open.TYPE, Open.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) NexusMenu.open(p); });
@@ -112,6 +119,10 @@ public final class Net {
         r.playBidirectional(Prone.TYPE, Prone.CODEC, (m, c) -> {
             dev.convergence.nexus.Prone.set(c.player(), m.on());
             if (c.player() instanceof ServerPlayer p && dev.convergence.nexus.Prone.is(p) != m.on()) toPlayer(p, new Prone(!m.on()));
+        });
+        r.playBidirectional(Belt.TYPE, Belt.CODEC, (m, c) -> {
+            if (!(c.player() instanceof ServerPlayer p)) dev.convergence.nexus.client.BeltClient.told(c.player(), m.slot());
+            else if (!p.isSpectator()) dev.convergence.nexus.Belt.put(p, m.slot());
         });
         r.playToClient(LockSync.TYPE, LockSync.CODEC, (m, c) -> Locks.clientMask = m.mask());
     }

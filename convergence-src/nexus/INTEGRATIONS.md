@@ -112,3 +112,16 @@ works inside the Nexus screen. "Panel" means Nexus shows the mod's own synced da
 ## What enchantments and effects do
 - `client/Descriptions.java` adds the text below the line while Shift is held. Mods that bring their own (`.desc` or `.description`) are used as they are; the rest is in
   Nexus's language file. After adding mods, `run.py NAME terminals --part modded --all` lists what is still missing. Write `%%` for a percent sign there.
+
+## Tool slots and the extra hotbar slot
+- `Belt.java`: six Curios slots (`nexus_tool_pickaxe`, `shovel`, `sword`, `axe`, `hoe`, `knife`), on the Equipment page. What fits is decided in code (predicate `nexus:belt`):
+  the vanilla tag or the matching tool ability; knives by Farmer's Delight's and the common tags, and a knife is never a sword.
+- The held tool never moves. While the slot is selected, `Inventory.getSelected` answers with the stack in the Curios slot (`InventoryMixin`), and what is put in the main hand
+  goes there (`PlayerMixin`). So there is one stack at all times. Do not change this to swapping items with the hotbar: that is how copies and losses start.
+- `Inventory.selected` keeps the last hotbar place, 0 to 8. A mod that reads `items.get(selected)` itself instead of asking for the held item sees that place, not the tool.
+  Ars Nouveau's pedestals, tables and apparatus and ItemPhysic's throw took items out that way; `HeldRemovalMixin` and `ItemPhysicMixin` send them to `Belt.takeHeld`. Look for this in new mods.
+- Each side keeps the number of the selected tool slot; `Net.Belt` carries it. The hotbar is selected again after joining and after death.
+- `client/BeltClient.java`: the slot beside the hotbar (hidden without tools), the wheel, the key (`key.nexus.belt`, default 0: tap switches, hold opens the wheel, scrolling while held goes through
+  the tools). The scroll wheel also passes the slot between places 9 and 1: client setting `scrollToToolSlot`.
+- The offhand key does nothing when the offhand item does not fit the tool slot.
+- Tests: `run.py belt belt --only nexus,curios,cosmeticarmorreworked,backpacked,farmersdelight,emi,ftbquests`, and `beltserver` with `server.py`.

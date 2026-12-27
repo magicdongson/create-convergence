@@ -722,5 +722,17 @@
   "nexus.describe.enchantment.mynethersdelight.poaching": "40%% chance to turn a kill's loot into knife drops for 4 to 9 durability. It can fail: no loot, or a worse mob.",
   "nexus.describe.enchantment.occultism.fracture_soul": "Mobs you kill have a 17%% chance per level to drop their soul shard, which can bring that mob back.",
   "nexus.describe.enchantment.subterrous.battering": "Bulwark shield bashes deal 1.5 more damage per level.",
-  "nexus.describe.enchantment.subterrous.concussive": "Bulwark shield bashes give Slowness II for 2.5 seconds and Weakness for 4 seconds."
+  "nexus.describe.enchantment.subterrous.concussive": "Bulwark shield bashes give Slowness II for 2.5 seconds and Weakness for 4 seconds.",
+  "key.nexus.belt": "Tool slot (tap) and tool wheel (hold)",
+  "nexus.belt": "Tools",
+  "nexus.belt.none": "No tool in your tool slots",
+  "nexus.stat.speed.short": "Speed",
+  "nexus.cfg.belt_scroll": "Scroll to the tool slot",
+  "nexus.cfg.belt_scroll.tip": "The scroll wheel also reaches the extra tool slot next to the hotbar",
+  "curios.identifier.nexus_tool_pickaxe": "Pickaxe",
+  "curios.identifier.nexus_tool_shovel": "Shovel",
+  "curios.identifier.nexus_tool_sword": "Sword",
+  "curios.identifier.nexus_tool_axe": "Axe",
+  "curios.identifier.nexus_tool_hoe": "Hoe",
+  "curios.identifier.nexus_tool_knife": "Knife"
 }

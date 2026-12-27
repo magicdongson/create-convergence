@@ -1,0 +1,9 @@
+{
+  "order": 921,
+  "size": 1,
+  "icon": "nexus:slot/tool_shovel",
+  "render_toggle": false,
+  "validators": [
+    "nexus:belt"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "order": 924,
+  "size": 1,
+  "icon": "nexus:slot/tool_hoe",
+  "render_toggle": false,
+  "validators": [
+    "nexus:belt"
+  ]
+}

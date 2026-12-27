@@ -2,7 +2,7 @@
   "required": true,
   "package": "dev.convergence.nexus.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["OpenersCounterMixin", "OffhandMixin", "HealSpellMixin", "AreaHealMixin", "GreaterHealMixin"],
-  "client": ["MouseTweaksMixin", "SortedMixin", "SortedGlanceMixin"],
+  "mixins": ["OpenersCounterMixin", "OffhandMixin", "HealSpellMixin", "AreaHealMixin", "GreaterHealMixin", "InventoryMixin", "PlayerMixin", "HeldRemovalMixin"],
+  "client": ["MouseTweaksMixin", "SortedMixin", "SortedGlanceMixin", "HotbarKeysMixin", "HotbarMixin", "ItemPhysicMixin"],
   "injectors": {"defaultRequire": 1}
 }

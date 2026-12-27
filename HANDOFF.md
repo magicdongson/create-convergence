@@ -744,3 +744,13 @@ The Arcane Pipe crash fix was checked in the whole pack: all pipes, pump and sip
 - In quest texts use `@card:<recipe id>` where an item has two ways; `@recipe:<item>` picks one by itself.
 - Test: `run.py NAME irons --all --without voxy --without hdr_mod --heap 7` (90 s; 80 of 80 passed). A short `--only` list cannot make a world, because the pack's worldgen names mobs of other mods.
 - The website's recipe explorer does not have these recipes yet (see "recipe explorer on the website").
+
+## 2026-12-27: tool slots and the extra hotbar slot (Nexus)
+- Six tool slots on the Equipment page and one extra hotbar slot that holds the chosen tool; hold 0 for the wheel. How it works and what not to change: end of `nexus/INTEGRATIONS.md`.
+- `nexus.jar` changed on both sides: server and every player update together.
+- `nexustest` compiles against the `nexus.jar` in `PACK_MODS`. In a worktree, point that at a folder of hard links to the mods with the new `nexus.jar` copied in.
+
+## 2026-12-27: one kind of ring slot
+- Cataclysm was the only mod with ring slots of its own (`rings`). `gen/modules/00d_one_ring_slot.py` removes them, tags the Ring of Grudged for the common `ring` slots and gives those the two places: four in all.
+- In existing worlds, rings in Cataclysm's old slots go back to the inventory when the world is loaded; the others stay on. Test: `run.py ringsold ringsold`, copy its save to the next run, `run.py ringsnew ringsnew`.
+- `convergence-1.0.0.jar` changed on both sides.
