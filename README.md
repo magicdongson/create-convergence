@@ -12,6 +12,7 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-27**
 
+- One kind of ring slot: Cataclysm's ring shares the common four
 - Tool slots in Nexus, and an extra hotbar slot with a wheel to choose the tool
 
 **2026-12-26**
@@ -29,7 +30,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - Give the armor that Legendary Survival missed its heat and cold resistance
 - Essences: instant effects come from nobody, checked in the full pack
 - An Essence for every potion effect, stronger and six per craft
-- Stockpots, jams and juices make three portions
 
 ## What do you want to do?
 
