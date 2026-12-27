@@ -1,7 +1,7 @@
 <!-- Made by tools/showcase.py after every push. Do not edit. -->
 # Create: Convergence
 
-Everything runs on gears. **188** mods, **1006** quests, **3,375** custom recipes, **16** mods made for this pack.
+Everything runs on gears. **188** mods, **1031** quests, **3,371** custom recipes, **16** mods made for this pack.
 
 This is the short version. **[Download the full interactive page](../../releases/download/showcase-page/create-convergence.html)** and open it in a browser. Both are rebuilt after every push.
 
@@ -12,6 +12,7 @@ This is the short version. **[Download the full interactive page](../../releases
 
 **2026-12-27**
 
+- Capacity bars, faster storing, keys that survive updates, shade that cools, Ancient Beasts quests
 - One kind of ring slot: Cataclysm's ring shares the common four
 - Tool slots in Nexus, and an extra hotbar slot with a wheel to choose the tool
 - Soul lanterns cool the air around them, a little more than soul torches
@@ -29,7 +30,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - Coats sew four times, a planned way to every spell, temperature on every armor
 - Terminals hand out the thermometer: its reading on the screen no longer hides it from the storage
 - Give the armor that Legendary Survival missed its heat and cold resistance
-- Essences: instant effects come from nobody, checked in the full pack
 
 ## What do you want to do?
 
@@ -247,9 +247,17 @@ Backpack, Oak Backpack Shelf, Backpack Dock, Unlock Token, Challenges, Augmented
 
 <img src="art/bn_fossils.png" width="420" alt="Fossils &amp; Beasts">
 
-<details><summary>Fossils &amp; Beasts: 25 quests</summary>
+<details><summary>Fossils &amp; Beasts: 20 quests</summary>
 
-Amber, Mossy Claw, Lush Core, Coral Rib, Obsidian Horn, Raptor Talon, Sculk Toxin, Chorus Fossil, Dinosaur Guidebook, Wolfram Armor, Fossil Armor, Coralosaur Chestplate, Obsidiceratops Chestplate, Sculksaur Chestplate, Chorusoatl Chestplate, Therimoss Chestplate, Lush Mace, Rib Bow, Lush Totem, Lushsaur, Hang Glider, Toxlacanth, Crusher, Cooked Ancient Meat, Reinforced Shield
+Amber, Mossy Claw, Lush Core, Coral Rib, Obsidian Horn, Raptor Talon, Sculk Toxin, Chorus Fossil, Dinosaur Guidebook, Wolfram Armor, Fossil Armor, Coralosaur Chestplate, Obsidiceratops Chestplate, Sculksaur Chestplate, Chorusoatl Chestplate, Therimoss Chestplate, Lush Mace, Rib Bow, Lush Totem, Lushsaur
+
+</details>
+
+<img src="art/bn_beasts.png" width="420" alt="Ancient Beasts">
+
+<details><summary>Ancient Beasts: 30 quests</summary>
+
+Life Finds a Way, Digging Deals, Home Museum, Nest, The Whole Zoo, Quick Sand Bucket, Eater Egg, Eater Tooth, Ancient Club, Don't Move a Muscle, Where's the Goat?, Crusher Egg, Crusher Spike, Reinforced Shield, Crusher, Glider Egg, Funky Moves, Hang Glider, Surfer Egg, Surf's Up, Surfer Armor, Lively Reef, Chisel, Walker Egg, Strolling Storage, Soarer Egg, Toxlacanth, Sky's the Limit, Cooked Ancient Meat, Primal Stew
 
 </details>
 
@@ -471,12 +479,12 @@ Waste Not, Chop Chop, Unravelling, Take It Apart, Out in the Rain, Laundry Day, 
 - **Thaumaturge:** Research and aspects. Its ores crush in Create, and its crucible turns one mod's magic into another's.
 - **Create: Thaumaturgy:** Machines that run on Thaumaturge metal and Create rotation.
 - **Cataclysm:** Eight bosses. Each eye is built from other mods' parts, and each trophy goes on to orbs, gear and the final cake.
-- **Archie's Fossils:** Fossils, ancient beasts and their armor. Fossils go into boss eyes, and the armor builds on wolfram.
+- **Archie's Fossils:** Dinosaurs, their fossils and their armor. Fossils go into boss eyes, and the armor builds on wolfram.
 - **Undead Revamped:** Harder nights and the Bostrox metal. Monster parts wash and crush into useful materials.
 - **BetterNether:** New Nether biomes, metal and gems. Its rubies go into the Flame Eye, and its ores crush in Create.
 - **BetterEnd:** New End islands and three metals. Create mixes the alloys, Terminite makes the Void Eye and Aeternium the Creative Crate.
 - **The Upfall:** A dimension above the clouds. Levitite and Aeternium open the way, and Create crushes and mixes its two metals.
-- **Wan's Ancient Beasts:** Wild bosses that roam the world. Their teeth and spikes crush in Create.
+- **Wan's Ancient Beasts:** Beasts you hatch from eggs in old ruins, to ride or to fear. Their teeth and spikes crush in Create.
 - **Survival Overhaul:** Thirst and temperature. Create purifies water and mixes juice, and cold string comes from Bulk Freezing.
 - **Naturalist:** 47 animals. Their meat goes in any pot, fur makes snow gear, and Create washes hides and grinds antlers.
 - **Nature's Spirit:** New biomes and woods. Ores found in chert crush in Create like any other.
@@ -563,7 +571,7 @@ Waste Not, Chop Chop, Unravelling, Take It Apart, Out in the Rain, Laundry Day, 
 | [End's Delight](https://modrinth.com/mod/ends-delight) | End's Delight is an addon mod for Farmer's Delight based around adding culinary content to the end! |
 | [[EMF] Entity Model Features](https://modrinth.com/mod/entity-model-features) | EMF is an, OptiFine format, Custom Entity Model replacement mod available for Fabric and Forge. |
 | [[ETF] Entity Texture Features](https://modrinth.com/mod/entitytexturefeatures) | Emissive, Random & Custom texture support for entities in resourcepacks just like Optifine but for Fabric |
-| [Farmer's Delight](https://modrinth.com/mod/farmers-delight) | A cozy expansion to farming and cooking! |
+| [Farmer's Delight](https://modrinth.com/mod/farmers-delight) | A farming and cooking expansion for Minecraft! |
 | [Farmer's Spell 'n Spell Book](https://modrinth.com/mod/farmers-spell) | A dual crossover addon for both Iron's Spells 'n Spellbooks and Farmer's Delight, featuring magical culinary recipes and the brand-new School of Gluttony. |
 | [FerriteCore](https://modrinth.com/mod/ferrite-core) | Memory usage optimizations |
 | [Forgified Fabric API](https://modrinth.com/mod/forgified-fabric-api) | Fabric API implemented on top of NeoForge |
