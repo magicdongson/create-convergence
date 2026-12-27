@@ -92,6 +92,8 @@ public final class NexusTest {
                     case "glance" -> Glance.main();
                     case "belt" -> Belts.main();
                     case "beltserver" -> Belts.dedicated();
+                    case "ringsold" -> Rings.old();
+                    case "ringsnew" -> Rings.migrated();
                     case "teas" -> Teas.main();
                     case "heat" -> Heat.main();
                     case "tips" -> Tips.main();

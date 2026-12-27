@@ -39,6 +39,7 @@ final class Belts {
         close();
         srv(p -> { p.setInvulnerable(true); p.getInventory().clearContent(); });
         sleep(300);
+        if (net.neoforged.fml.ModList.get().isLoaded("cataclysm") && net.neoforged.fml.ModList.get().isLoaded("convergence")) Rings.slots();
         shot("00_no_tools");
         tap(BeltClient.KEY);
         check("without tools the key changes nothing", client(() -> !Belt.active(mc.player)));
