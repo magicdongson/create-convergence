@@ -34,7 +34,7 @@ public final class SlotToggles {
         NexusMenu.Group g = menu.groupOf(s.index);
         if (g == null) return null;
         return switch (g.id()) {
-            case NexusMenu.G_CURIOS, NexusMenu.G_CURIOS_COSMETIC, NexusMenu.G_TOOLS, NexusMenu.G_TABLE -> CURIOS ? Curios.name(s) : null;
+            case NexusMenu.G_CURIOS, NexusMenu.G_CURIOS_COSMETIC, NexusMenu.G_TOOLS, NexusMenu.G_BELT, NexusMenu.G_TABLE -> CURIOS ? Curios.name(s) : null;
             case NexusMenu.G_BOOKS -> dev.convergence.nexus.Books.ALL.stream().filter(b -> CURIOS && b.id().equals(Curios.book(s))).findFirst().map(b -> b.sample().getHoverName()).orElse(null);
             case NexusMenu.G_ARMOR -> Component.translatable("nexus.armor");
             case NexusMenu.G_COSMETIC -> Component.translatable("nexus.cosmetic");

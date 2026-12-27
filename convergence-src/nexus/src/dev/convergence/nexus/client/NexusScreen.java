@@ -361,7 +361,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
             case NexusMenu.G_CURIOS, NexusMenu.G_CURIOS_COSMETIC, NexusMenu.G_TOOLS -> "accessories";
             case NexusMenu.G_BOOKS -> "books";
             case NexusMenu.G_TABLE -> { if (!shows(Pane.CRAFT)) press(Pane.CRAFT, false); yield ""; }
-            case NexusMenu.G_ARMOR, NexusMenu.G_OFFHAND, NexusMenu.G_COSMETIC, NexusMenu.G_PACK_EQUIP -> "equipment";
+            case NexusMenu.G_ARMOR, NexusMenu.G_OFFHAND, NexusMenu.G_COSMETIC, NexusMenu.G_PACK_EQUIP, NexusMenu.G_BELT -> "equipment";
             default -> g.id();
         };
         for (Page p : pages) if (p.id.equals(id)) { select(p); return; }
