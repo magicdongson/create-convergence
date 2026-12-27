@@ -10,6 +10,10 @@ This is the short version. **[Download the full interactive page](../../releases
 ## What's new
 
 
+**2026-12-27**
+
+- Tool slots in Nexus, and an extra hotbar slot with a wheel to choose the tool
+
 **2026-12-26**
 
 - Convergence Armor: every good effect of every mod in one, each with a switch
@@ -26,7 +30,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - Essences: instant effects come from nobody, checked in the full pack
 - An Essence for every potion effect, stronger and six per craft
 - Stockpots, jams and juices make three portions
-- Rain that falls in one place gets players there wet and cools them
 
 ## What do you want to do?
 
