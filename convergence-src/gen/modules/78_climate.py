@@ -14,6 +14,7 @@ def lit(t):
 HEAT = {"createaddition:liquid_blaze_burner": BLAZE, "create_thaumaturgy:ignis_burner": BLAZE,
         "mynethersdelight:nether_stove": lit(7.5), "ends_delight:end_stove": lit(5.0),
         "irons_spellbooks:brazier": lit(5.0), "irons_spellbooks:brazier_soul": lit(-3.0),
+        "minecraft:soul_lantern": [({}, -2.5)], "framedblocks:framed_soul_lantern": [({}, -2.5)],  # soul torch: -1.5
         "thaumaturge:infernal_furnace": [({}, 8.0)], "cataclysm:altar_of_fire": [({}, 6.0)],
         **{f"simulated:{c}_portable_engine": lit(4.0) for c in COLORS},
         **{f"thaumaturge:nitor_{c}": [({}, 1.5)] for c in COLORS}}
@@ -92,7 +93,7 @@ def build(g):
     base = "data/{}/legendarysurvivaloverhaul/temperature/{}/{}.json"
     for block, states in HEAT.items():
         ns, path = block.split(":")
-        if g.has(ns):
+        if g.has(ns) or ns == "minecraft":
             g.file(base.format(ns, "blocks", path), [{"properties": p, "temperature": t} for p, t in states])
     def wear(ns, path, heat, cold):
         g.file(base.format(ns, "items", path), {"cold_resistance": round(cold, 2), "heat_resistance": round(heat, 2),
