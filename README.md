@@ -14,6 +14,7 @@ This is the short version. **[Download the full interactive page](../../releases
 
 - One kind of ring slot: Cataclysm's ring shares the common four
 - Tool slots in Nexus, and an extra hotbar slot with a wheel to choose the tool
+- Soul lanterns cool the air around them, a little more than soul torches
 
 **2026-12-26**
 
@@ -29,7 +30,6 @@ This is the short version. **[Download the full interactive page](../../releases
 - Terminals hand out the thermometer: its reading on the screen no longer hides it from the storage
 - Give the armor that Legendary Survival missed its heat and cold resistance
 - Essences: instant effects come from nobody, checked in the full pack
-- An Essence for every potion effect, stronger and six per craft
 
 ## What do you want to do?
 
