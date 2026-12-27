@@ -121,7 +121,7 @@ public final class SettingsScreen extends Screen {
                 if (mods.isLoaded("tyzs_skills") || mods.isLoaded("legendarysurvivaloverhaul")) bool(l, "others_here", ClientConfig.OTHERS);
                 bool(l, "mounts_here", ClientConfig.MOUNTS);
                 bool(l, "storage_here", ClientConfig.STORAGE);
-                if (mods.isLoaded("brassterminal")) bool(l, "terminals_here", ClientConfig.TERMINALS);
+                if (mods.isLoaded("brassterminal")) { bool(l, "terminals_here", ClientConfig.TERMINALS); bool(l, "storage_capacity", ClientConfig.CAPACITY); }
                 bool(l, "return", ClientConfig.RETURN);
                 bool(l, "protect", ClientConfig.PROTECT_LOCKED);
                 if (mods.isLoaded("curios")) bool(l, "belt_scroll", ClientConfig.BELT_SCROLL);

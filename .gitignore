@@ -45,6 +45,8 @@ minecraft/.mixin.out/
 minecraft/.sable/
 minecraft/config/ars_nouveau/search_index/
 minecraft/options.txt.player
+# each player's own keys, remembered by Nexus
+minecraft/config/nexus-keys.txt*
 !minecraft/mods/packview.jar
 !minecraft/mods/worldrules.jar
 !minecraft/mods/tetheredcam.jar

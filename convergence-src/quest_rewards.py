@@ -67,7 +67,7 @@ CHAPTER = {k: (v.split()[0], int(v.split()[1])) for k, v in {
     "andesite": "shop 1", "storage": "shop 2", "extras": "shop 2", "home": "shop 1", "castforge": "shop 2", "metals": "shop 2", "collect": "start 1",
     "brass": "heat 2", "electric": "heat 3", "immersive": "heat 3", "xpworks": "heat 3", "pixel": "heat 3", "guns": "fight 3",
     "arcane": "spell 3", "spells": "spell 3", "wizardry": "spell 3", "mcook": "spell 3", "artifice": "fight 3", "ars": "source 2", "thaum": "arcana 2", "occult": "ritual 3",
-    "lso": "wild 1", "packs": "wild 1", "wilds": "wild 0", "animals": "wild 0", "under": "wild 1", "fossils": "wild 2",
+    "lso": "wild 1", "packs": "wild 1", "wilds": "wild 0", "animals": "wild 0", "under": "wild 1", "fossils": "wild 2", "beasts": "wild 2",
     "kitchen": "cook 0", "kaleido": "cook 0", "brew": "cook 1", "undead": "fight 1", "gauntlet": "fight 5", "spoils": "fight 5", "legends": "fight 4",
     "nether": "nether 3", "theend": "end 5", "upfall": "cloud 6", "sky": "sail 4", "convergence": "cook 6"}.items()}
 
@@ -371,6 +371,28 @@ f.toxl | nat:cooked_catfish*4 lso:bandage*3
 f.crusher | bone*12 golden_carrot*4
 f.meat | coal*16
 f.shield | iron_ingot*6
+wb.trader | brick*12 bread*4
+wb.skulls | wo:dried_pear*6 amethyst_shard*4
+wb.breed | fd:roast_chicken wheat*24
+wb.quicksand | arrow*16
+wb.eateregg | torch*16 lso:bandage*2
+wb.tooth | cooked_beef*4 leather*3
+wb.club | golden_carrot*3
+wb.fear | lso:bandage*4 golden_carrot*4
+wb.goat | cooked_mutton*4 string*6
+wb.crusheregg | torch*16 lso:purified_water_bottle*2
+wb.spike | flint*8 lso:bandage*3
+wb.glideregg | torch*16 bamboo*12
+wb.dance | salmon*4 feather*6
+wb.surferegg | torch*16 fd:kelp_roll
+wb.surfer | nat:cooked_bass*4 leather*4
+wb.surferarmor | dried_kelp*12
+wb.reef | fd:fish_stew bone_meal*12
+wb.walkeregg | torch*16 cooked_beef*3
+wb.walker | leather*6 wo:dried_apple*6
+wb.soareregg | torch*16 cooked_mutton*3
+wb.soarer | fd:grilled_salmon feather*8 leather*4
+wb.stew | kc:tomato*4 brown_mushroom*4
 x.intro | fd:honey_glazed_ham
 x.forge | obsidian*8 blaze_powder*8 fd:steak_and_potatoes
 x.helm | golden_apple*2 blaze_rod*4 fd:honey_glazed_ham

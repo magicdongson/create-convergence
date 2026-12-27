@@ -108,6 +108,8 @@ public final class NexusTest {
                     case "irons" -> IronsRecipes.main();
                     case "mounts" -> Mounts.main();
                     case "storages" -> Storages.storages(false);
+                    case "big" -> Big.main();
+                    case "looks" -> Looks.main();
                     case "storages2" -> Storages.storages(true);
                     default -> main();
                 }

@@ -48,7 +48,8 @@ public final class WorldRules {
     public WorldRules(IEventBus modBus, net.neoforged.fml.ModContainer container) {
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, Siphon.SPEC);
         NeoForge.EVENT_BUS.register(this);
-        NeoForge.EVENT_BUS.addListener(Coats::tooltip);
+        NeoForge.EVENT_BUS.addListener(LimitedUses::tooltip);
+        if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) modBus.addListener(dev.convergence.worldrules.client.UseBar::register);
         modBus.addListener(WorldRules::packs);
         Graves.register(modBus);
     }

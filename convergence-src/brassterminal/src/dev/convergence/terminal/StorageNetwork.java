@@ -16,10 +16,11 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import it.unimi.dsi.fastutil.ints.IntArrayList;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -113,7 +114,7 @@ public final class StorageNetwork {
     }
 
     /** One key per real storage, so double chests and multiblock vaults are counted once. */
-    private static Object storageKey(BlockPos pos, BlockState st, BlockEntity be) {
+    static Object storageKey(BlockPos pos, BlockState st, BlockEntity be) {
         if (be instanceof IMultiBlockEntityContainer mb) {
             BlockPos c = mb.getController();
             if (c != null) return "mb" + c.asLong();
@@ -125,20 +126,33 @@ public final class StorageNetwork {
         return pos.asLong();
     }
 
-    List<Entry> aggregate() { return aggregate(handlers); }
+    List<Entry> aggregate() { return aggregate(handlers, new Stats.Count()); }
+
+    /** As it was when the contents were last read as a whole. */
+    Stats stats = Stats.NONE;
+
+    /** What is stored and how full it all is, from one look at every place. */
+    List<Entry> read() {
+        Stats.Count c = new Stats.Count();
+        List<Entry> l = aggregate(handlers, c);
+        stats = c.done();
+        return l;
+    }
 
     /** What each storage holds, for Sorted's item search. */
     List<Payloads.Box> boxes() {
         List<Payloads.Box> l = new ArrayList<>();
-        for (int i = 0; i < handlers.size(); i++) l.add(new Payloads.Box(places.get(i), aggregate(List.of(handlers.get(i)))));
+        for (int i = 0; i < handlers.size(); i++) l.add(new Payloads.Box(places.get(i), aggregate(List.of(handlers.get(i)), new Stats.Count())));
         return l;
     }
 
-    private static List<Entry> aggregate(List<IItemHandler> handlers) {
+    private static List<Entry> aggregate(List<IItemHandler> handlers, Stats.Count fill) {
         Map<Key, long[]> m = new LinkedHashMap<>();
         for (IItemHandler h : handlers) {
-            for (int i = 0; i < h.getSlots(); i++) {
+            fill.storages++;
+            for (int i = 0, n = h.getSlots(); i < n; i++) {
                 ItemStack s = h.getStackInSlot(i);
+                fill.slot(h, i, s);
                 if (s.isEmpty()) continue;
                 m.computeIfAbsent(new Key(s.copyWithCount(1)), k -> new long[1])[0] += s.getCount();
             }
@@ -184,6 +198,7 @@ public final class StorageNetwork {
 
     ItemStack extract(ItemStack proto, int amount) {
         if (proto.isEmpty() || amount <= 0) return ItemStack.EMPTY;
+        maps = null;
         ItemStack out = ItemStack.EMPTY;
         for (IItemHandler h : handlers) {
             for (int i = 0; i < h.getSlots() && out.getCount() < amount; i++) {
@@ -198,20 +213,78 @@ public final class StorageNetwork {
         return out;
     }
 
-    /** Inserts, preferring inventories that already hold the item. Returns what did not fit. */
+    // ---- putting things in ----
+
+    /** Which places of one storage have which kind of item and which are empty, so that a whole inventory goes in after a single look at each.
+     *  Only the kind is noted, telling enchantments and the like apart is left to the few places in question. */
+    private static final class Places {
+        final Map<net.minecraft.world.item.Item, IntArrayList> where = new java.util.IdentityHashMap<>();
+        final IntArrayList empty = new IntArrayList();
+        final IItemHandler h;
+
+        Places(IItemHandler h) {
+            this.h = h;
+            for (int i = 0, n = h.getSlots(); i < n; i++) {
+                ItemStack s = h.getStackInSlot(i);
+                if (s.isEmpty()) empty.add(i); else put(s, i);
+            }
+        }
+
+        void put(ItemStack s, int i) { where.computeIfAbsent(s.getItem(), k -> new IntArrayList()).add(i); }
+
+        boolean has(ItemStack s) {
+            IntArrayList l = where.get(s.getItem());
+            if (l != null) for (int i = 0; i < l.size(); i++) if (ItemStack.isSameItemSameComponents(h.getStackInSlot(l.getInt(i)), s)) return true;
+            return false;
+        }
+    }
+
+    /** Valid during one request only, and not after something was taken out: anything else in the world may change a storage in between. */
+    private Places[] maps;
+
+    /** Begins a request: what was known about the places is forgotten, and vaults report all its changes at once. */
+    void moves(Runnable what) {
+        maps = null;
+        Batch.run(what);
+        maps = null;
+    }
+
+    private Places map(int i) {
+        if (maps == null) maps = new Places[handlers.size()];
+        return maps[i] == null ? maps[i] = new Places(handlers.get(i)) : maps[i];
+    }
+
+    /** Inserts, preferring inventories that already hold the item. Returns what did not fit. The storage itself decides about every place. */
     ItemStack insert(ItemStack stack) {
         if (stack.isEmpty()) return stack;
         ItemStack rest = stack.copy();
-        for (IItemHandler h : handlers) {
-            if (!contains(h, rest)) continue;
-            rest = ItemHandlerHelper.insertItemStacked(h, rest, false);
-            if (rest.isEmpty()) return rest;
+        boolean[] had = new boolean[handlers.size()];
+        for (int i = 0; i < had.length && !rest.isEmpty(); i++) if (had[i] = map(i).has(stack)) rest = insert(map(i), rest);
+        for (int i = 0; i < had.length && !rest.isEmpty(); i++) if (!had[i]) rest = insert(map(i), rest);
+        return rest;
+    }
+
+    /** First onto the same item, then into empty places. */
+    private static ItemStack insert(Places m, ItemStack rest) {
+        IntArrayList same = m.where.get(rest.getItem());
+        if (same != null && rest.isStackable()) for (int i = 0; i < same.size() && !rest.isEmpty(); i++) {
+            int slot = same.getInt(i);
+            if (ItemStack.isSameItemSameComponents(m.h.getStackInSlot(slot), rest)) rest = m.h.insertItem(slot, rest, false);
         }
-        for (IItemHandler h : handlers) {
-            rest = ItemHandlerHelper.insertItemStacked(h, rest, false);
-            if (rest.isEmpty()) return rest;
+        for (int i = 0; i < m.empty.size() && !rest.isEmpty(); i++) {
+            int slot = m.empty.getInt(i), had = rest.getCount();
+            ItemStack left = m.h.insertItem(slot, rest, false);
+            if (left.getCount() == had) continue; // not a place for this item
+            m.empty.removeInt(i--);
+            m.put(rest, slot);
+            rest = left;
         }
         return rest;
+    }
+
+    private boolean holds(ItemStack s) {
+        for (int i = 0; i < handlers.size(); i++) if (map(i).has(s)) return true;
+        return false;
     }
 
     // ---- whole inventories at once ----
@@ -221,7 +294,7 @@ public final class StorageNetwork {
         int moved = 0;
         for (int i = 0; i < Inventory.INVENTORY_SIZE; i++) {
             ItemStack s = inv.getItem(i);
-            if ((slots >> i & 1) == 0 || s.isEmpty() || TerminalMenu.host.locked(inv.player, i) || !all && handlers.stream().noneMatch(h -> contains(h, s))) continue;
+            if ((slots >> i & 1) == 0 || s.isEmpty() || TerminalMenu.host.locked(inv.player, i) || !all && !holds(s)) continue;
             ItemStack rest = insert(s);
             moved += s.getCount() - rest.getCount();
             inv.setItem(i, rest);
@@ -246,6 +319,7 @@ public final class StorageNetwork {
 
     /** Joins split stacks and puts every storage in order: by mod and item. @return how many storages changed */
     int tidy() {
+        maps = null;
         int n = 0;
         for (int i = 0; i < handlers.size(); i++) if (plain.get(i) && tidy((IItemHandlerModifiable) handlers.get(i))) n++;
         return n;
@@ -283,10 +357,5 @@ public final class StorageNetwork {
         if (same) return false;
         for (int i = 0; i < slots; i++) if (!ItemStack.matches(plan.get(i), now.get(i))) h.setStackInSlot(i, plan.get(i));
         return true;
-    }
-
-    private static boolean contains(IItemHandler h, ItemStack s) {
-        for (int i = 0; i < h.getSlots(); i++) if (ItemStack.isSameItemSameComponents(h.getStackInSlot(i), s)) return true;
-        return false;
     }
 }

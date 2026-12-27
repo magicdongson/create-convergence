@@ -169,6 +169,7 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
         nine(g, x + 4, y + 18, imageWidth - 8, 13, 0, 16, 16, 16, 2);                                    // search inset
         for (int r = 0; r < menu.rows; r++)
             for (int c = 0; c < TerminalMenu.COLS; c++) slot(g, x + TerminalMenu.GRID_X + c * 18, y + TerminalMenu.GRID_Y + r * 18);
+        if (bar()) CapacityBar.draw(g, menu.stats, x + 8, y + 15, imageWidth - 50, 2);
         // scrollbar
         int sx = x + 174, sy = y + TerminalMenu.GRID_Y - 1, sh = menu.rows * 18;
         nine(g, sx, sy, 12, sh, 16, 16, 12, 16, 2);
@@ -186,6 +187,9 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
         for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) slot(g, x + 8 + c * 18, y + menu.invY + r * 18);
         for (int c = 0; c < 9; c++) slot(g, x + 8 + c * 18, y + menu.invY + 58);
     }
+
+    private boolean bar() { return menu.stats != null && menu.stats.places() > 0 && CapacityBar.on(); }
+    private boolean overBar(int mx, int my) { return bar() && mx >= leftPos + 8 && mx < leftPos + imageWidth - 42 && my >= topPos + 4 && my < topPos + 18; }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mx, int my) {
@@ -238,7 +242,8 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
         if (hovered >= 0 && start + hovered < view.list().size() && menu.getCarried().isEmpty()) {
             var e = view.list().get(start + hovered);
             g.renderTooltip(font, TerminalView.tooltip(e), e.stack().getTooltipImage(), e.stack(), mx, my);
-        } else renderTooltip(g, mx, my);
+        } else if (overBar(mx, my) && menu.getCarried().isEmpty()) g.renderComponentTooltip(font, CapacityBar.tip(menu.stats), mx, my);
+        else renderTooltip(g, mx, my);
     }
 
     // ------------------------------------------------------------------ input

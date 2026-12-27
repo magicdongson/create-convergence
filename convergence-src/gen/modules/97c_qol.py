@@ -3,6 +3,8 @@ By hand: Kaleidoscope's chopping board with a kitchen knife, its bamboo tray, or
 By machine: Create saw, deployer, mixer, fan and spout; faster, and where it makes sense a better yield.
 Nothing here gives back more than an item cost. Conversions the pack already had are left alone.
 Slabs back to blocks and the woods are in 97d. Runs after 97b (which rewrites every cutting-board recipe) and before 98_dedupe."""
+import board_models
+
 REQUIRES = ["create", "kaleidoscope_cookery", "farmersdelight", "immersiveengineering"]
 MC, KC, CR, IE = "minecraft:", "kaleidoscope_cookery:", "create:", "immersiveengineering:"
 COLOURS = "white orange magenta light_blue yellow lime pink gray light_gray cyan purple blue brown green red black".split()
@@ -37,6 +39,9 @@ def build(g):
     for name, ing, tex, out, n, cuts in BOARD:
         add("chopping_board", name, {"type": KC + "chopping_board", "cut_count": cuts, "ingredient": I(ing),
                                      "model_id": "convergence:qol_" + name, "result": [{"id": MC + out, "count": n}]})
+        if tex.startswith("block/"):  # carpets are as thin here as on the floor
+            board_models.write(g, "qol_" + name, board_models.block(cuts, MC + tex, MC + tex, MC + "item/" + out, height=1 if name.startswith("carpet") else 10))
+            continue
         for i in range(cuts + 1):  # one model per cut: the piece gets smaller, the last one shows the result
             t, s = (MC + "item/" + out, 4) if i == cuts else (MC + tex, 3 + min(i, 3))
             face, edge = {"uv": [0, 0, 16, 16], "texture": "#0"}, {"uv": [0, 0, 16, 1], "texture": "#0"}

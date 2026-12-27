@@ -140,19 +140,45 @@ public class TerminalMenu extends AbstractContainerMenu {
         if (!(player instanceof ServerPlayer sp)) return;
         if (++ticks >= BrassTerminal.Config.REFRESH_TICKS.get() || forceSync) {
             ticks = 0;
-            network = null; // rescan: links or inventories may have changed
-            List<StorageNetwork.Entry> list = net().aggregate();
+            if (!forceSync) network = null; // rescan: links or inventories may have changed. A click has just done that
+            List<StorageNetwork.Entry> list = net().read();
+            if (sp.connection.hasChannel(Payloads.Delta.TYPE)) delta(sp, list, net().stats);
+            else {
             int hash = list.size();
             for (StorageNetwork.Entry e : list) hash = hash * 31 + ItemStack.hashItemAndComponents(e.stack()) * 17 + Long.hashCode(e.count());
             if (hash != lastHash || forceSync) {
                 lastHash = hash;
                 PacketDistributor.sendToPlayer(sp, new Payloads.Sync(containerId, list));
             }
+            }
             if (!told) { told = true; Payloads.sendContents(sp, net()); }
             forceSync = false;
         }
     }
     private boolean told;
+
+    /** What the client knows, and how often it was told. Null: nothing yet. */
+    private java.util.Map<StorageNetwork.Key, Long> sent;
+    private Stats sentStats = Stats.NONE;
+    private int step;
+
+    /** Tells only what is different from the last time. */
+    private void delta(ServerPlayer sp, List<StorageNetwork.Entry> list, Stats stats) {
+        boolean all = sent == null;
+        java.util.Map<StorageNetwork.Key, Long> before = all ? java.util.Map.of() : sent, now = new java.util.HashMap<>(list.size() * 2);
+        List<StorageNetwork.Entry> changed = new ArrayList<>();
+        for (StorageNetwork.Entry e : list) {
+            var k = new StorageNetwork.Key(e.stack());
+            now.put(k, e.count());
+            Long was = before.get(k);
+            if (was == null || was != e.count()) changed.add(e);
+        }
+        for (var k : before.keySet()) if (!now.containsKey(k)) changed.add(new StorageNetwork.Entry(k.stack(), 0));
+        if (!all && changed.isEmpty() && stats.equals(sentStats)) return;
+        sent = now;
+        sentStats = stats;
+        PacketDistributor.sendToPlayer(sp, new Payloads.Delta(containerId, all ? 0 : step, ++step, changed, stats));
+    }
 
     /** Shows the new state at once, in whichever menu the player looks at. */
     private void moved() {
@@ -165,12 +191,21 @@ public class TerminalMenu extends AbstractContainerMenu {
     public ItemStack put(ItemStack stack) {
         StorageNetwork n = net();
         forceSync = true;
-        return n == null ? stack : n.insert(stack);
+        if (n == null) return stack;
+        ItemStack[] rest = {stack};
+        n.moves(() -> rest[0] = n.insert(stack));
+        return rest[0];
     }
 
     void bulk(int kind, long slots) {
+        if (kind == Payloads.RESYNC) { sent = null; moved(); return; }
         StorageNetwork n = net();
         if (n == null) return;
+        n.moves(() -> bulk(n, kind, slots));
+        moved();
+    }
+
+    private void bulk(StorageNetwork n, int kind, long slots) {
         Inventory inv = player.getInventory();
         switch (kind) {
             case Payloads.STORE_MATCHING -> n.store(inv, slots, false);
@@ -182,7 +217,6 @@ public class TerminalMenu extends AbstractContainerMenu {
             }
             default -> {}
         }
-        moved();
     }
 
     // ---- recipes ----
@@ -190,7 +224,11 @@ public class TerminalMenu extends AbstractContainerMenu {
     /** Server: lays a recipe out in the grid. Again on the same recipe adds one more of each; {@code most}: as many as there are. */
     void fill(net.minecraft.resources.ResourceLocation id, boolean most) {
         StorageNetwork n = net();
-        if (!crafting || n == null || !(level instanceof ServerLevel sl)) return;
+        if (n != null) n.moves(() -> fill(n, id, most));
+    }
+
+    private void fill(StorageNetwork n, net.minecraft.resources.ResourceLocation id, boolean most) {
+        if (!crafting || !(level instanceof ServerLevel sl)) return;
         if (!(sl.getServer().getRecipeManager().byKey(id).map(RecipeHolder::value).orElse(null) instanceof CraftingRecipe r)) return;
         RecipeLayout plan = RecipeLayout.of(r);
         if (plan == null) return;
@@ -242,7 +280,11 @@ public class TerminalMenu extends AbstractContainerMenu {
     void handleClick(ItemStack proto, int action) {
         StorageNetwork n = net();
         if (n == null) return;
-        proto = n.stored(proto);
+        n.moves(() -> click(n, n.stored(proto), action));
+        moved();
+    }
+
+    private void click(StorageNetwork n, ItemStack proto, int action) {
         ItemStack carried = getCarried();
         switch (action) {
             case Payloads.TAKE, Payloads.HALF, Payloads.TAKE_ONE -> {
@@ -282,7 +324,6 @@ public class TerminalMenu extends AbstractContainerMenu {
             }
             default -> {}
         }
-        moved();
     }
 
     /** The grid belongs to the block, so another player can change it while this menu is open. */
@@ -369,7 +410,7 @@ public class TerminalMenu extends AbstractContainerMenu {
         // Grid or player inventory → network (falls back to the player inventory for grid items).
         StorageNetwork n = net();
         if (n == null) return ItemStack.EMPTY;
-        ItemStack rest = n.insert(stack);
+        ItemStack rest = put(stack);
         if (!rest.isEmpty() && index < invStart) moveItemStackTo(rest, invStart, invStart + 36, false);
         slot.setByPlayer(rest);
         forceSync = true;
@@ -393,6 +434,27 @@ public class TerminalMenu extends AbstractContainerMenu {
     void clientEntries(List<StorageNetwork.Entry> l) {
         entries = l;
         revision++;
+    }
+
+    /** How full it all is; null if the server does not say. */
+    public Stats stats;
+    private final java.util.LinkedHashMap<StorageNetwork.Key, StorageNetwork.Entry> known = new java.util.LinkedHashMap<>();
+    private int stepSeen;
+
+    void clientDelta(Payloads.Delta d) {
+        if (d.from() == 0) known.clear();
+        else if (d.from() != stepSeen) { // one was missed, while the screen changed for example
+            if (stepSeen >= 0) sendBulk(Payloads.RESYNC, 0);
+            stepSeen = -1;
+            return;
+        }
+        stepSeen = d.to();
+        for (StorageNetwork.Entry e : d.changed()) {
+            var k = new StorageNetwork.Key(e.stack());
+            if (e.count() == 0) known.remove(k); else known.put(k, e);
+        }
+        stats = d.stats();
+        clientEntries(new ArrayList<>(known.values()));
     }
 
     public void sendClick(ItemStack proto, int action) {

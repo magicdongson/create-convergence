@@ -1,0 +1,1252 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "beasts"
+	group: "72D36FC47BA7FB60"
+	icon: {
+		id: "wan_ancient_beasts:eater_tooth"
+	}
+	id: "57D2C875A628295D"
+	images: [
+		{
+			height: 1.805d
+			image: "convergence:textures/quests/bn_beasts.png"
+			rotation: 0.0d
+			width: 9.625d
+			x: 2.0d
+			y: -8.327d
+		}
+	]
+	order_index: 18
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "minecraft:brush"
+			}
+			id: "26B7064A8D20936F"
+			rewards: [
+				{
+					count: 1
+					id: "2DA149387F4099D8"
+					item: {
+						count: 1
+						id: "wildorchard:pear_juice"
+					}
+					type: "item"
+				}
+				{
+					id: "1C75511F687AC4AB"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "668E28268B0E6584"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["26B7064A8D20936F", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:emerald"
+			}
+			id: "5DE0B80F3A5FC04D"
+			rewards: [
+				{
+					count: 12
+					id: "488C055D192B7656"
+					item: {
+						count: 1
+						id: "minecraft:brick"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "53E5C0B51633DCEE"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+				}
+				{
+					id: "422D6241B7FB01C4"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					advancement: "wan_ancient_beasts:beasts/paleontologist_trade"
+					criterion: ""
+					id: "743E7AD4354376D0"
+					type: "advancement"
+				}
+			]
+			x: -2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["5DE0B80F3A5FC04D", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "wan_ancient_beasts:eater_skull"
+			}
+			id: "07DA61ECA6A8CF01"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "1ABBD0B8A3A4D24B"
+					item: {
+						count: 1
+						id: "wildorchard:dried_pear"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "0F873F3C3143123B"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_shard"
+					}
+					type: "item"
+				}
+				{
+					id: "7F933E074FD1B66A"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "wan_ancient_beasts:beasts/get_all_skulls"
+					criterion: ""
+					id: "790D31BE1026EAEC"
+					type: "advancement"
+				}
+			]
+			x: -4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["26B7064A8D20936F", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "7A893F5670C0C150"
+			rewards: [
+				{
+					count: 24
+					id: "4BA2BCCA86C001C7"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+				{
+					id: "6DEBEA4DFFD00150"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "29F26A7C5F6DB352"
+					item: {
+						count: 1
+						id: "wan_ancient_beasts:nest"
+					}
+					type: "item"
+				}
+			]
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7A893F5670C0C150", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "wan_ancient_beasts:nest"
+			}
+			id: "6EC56D83930A2167"
+			optional: true
+			rewards: [
+				{
+					count: 1
+					id: "40991F2A5F6DC436"
+					item: {
+						count: 1
+						id: "farmersdelight:roast_chicken"
+					}
+					type: "item"
+				}
+				{
+					count: 24
+					id: "55E7243DCFC9C24F"
+					item: {
+						count: 1
+						id: "minecraft:wheat"
+					}
+					type: "item"
+				}
+				{
+					id: "32FBA0328409158D"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "diamond"
+			size: 1.25d
+			tasks: [
+				{
+					advancement: "wan_ancient_beasts:beasts/bred_all_beasts"
+					criterion: ""
+					id: "4F4D8AEC4384AEF3"
+					type: "advancement"
+				}
+			]
+			x: -4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["26B7064A8D20936F", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "3948DA420D356080"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "3A9596B8C751DFCD"
+					item: {
+						count: 1
+						id: "minecraft:arrow"
+					}
+					type: "item"
+				}
+				{
+					id: "47229B9FA929769D"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "71EFB42A2319F572"
+					item: {
+						count: 1
+						id: "wan_ancient_beasts:quick_sand_bucket"
+					}
+					type: "item"
+				}
+			]
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["26B7064A8D20936F", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "10C46213152CACB5"
+			rewards: [
+				{
+					count: 16
+					id: "73ED292B7B32ACAE"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "73F7FEF35E06C459"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:bandage"
+					}
+					type: "item"
+				}
+				{
+					id: "718531033726207C"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "0DC36F4D7C44BECA"
+					item: {
+						count: 1
+						id: "wan_ancient_beasts:eater_egg"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["10C46213152CACB5", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "0C8DFE828200B48F"
+			rewards: [
+				{
+					count: 4
+					id: "1DC4782F244A9B4C"
+					item: {
+						count: 1
+						id: "minecraft:cooked_beef"
+					}
+					type: "item"
+				}
+				{
+					count: 3
+					id: "372F869B70B394FB"
+					item: {
+						count: 1
+						id: "minecraft:leather"
+					}
+					type: "item"
+				}
+				{
+					id: "3ECE564CF64457A0"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "09A41E85B7EFD709"
+					item: {
+						count: 1
+						id: "wan_ancient_beasts:eater_tooth"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["0C8DFE828200B48F", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "0091578E2457732F"
+			rewards: [
+				{
+					count: 3
+					id: "7D854A2B13B83FD4"
+					item: {
+						count: 1
+						id: "minecraft:golden_carrot"
+					}
+					type: "item"
+				}
+				{
+					id: "1027E8556F691CA3"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "6C048D3DDB9D3692"
+					item: {
+						count: 1
+						id: "wan_ancient_beasts:ancient_club"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["10C46213152CACB5", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "wan_ancient_beasts:eater_skull"
+			}
+			id: "6589F7FF6C8B312B"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "40B5E670D30EDBF9"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:bandage"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "4A0E27F02C6B4421"
+					item: {
+						count: 1
+						id: "minecraft:golden_carrot"
+					}
+					type: "item"
+				}
+				{
+					id: "153E9E87AA16D236"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "wan_ancient_beasts:beasts/eater_fear"
+					criterion: ""
+					id: "671F0F3C8A69CC21"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["6589F7FF6C8B312B", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:goat_horn"
+			}
+			id: "27918DD3550088F4"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "32322C1B9907AFE8"
+					item: {
+						count: 1
+						id: "minecraft:cooked_mutton"
+					}
+					type: "item"
+				}
+				{
+					count: 6
+					id: "407C976DBAD89132"
+					item: {
+						count: 1
+						id: "minecraft:string"
+					}
+					type: "item"
+				}
+				{
+					id: "1D3B4AEC91AF185B"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "wan_ancient_beasts:beasts/eater_kill_goat"
+					criterion: ""
+					id: "7CEA5026E590B440"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["26B7064A8D20936F", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "40090BFF36248704"
+			rewards: [
+				{
+					count: 16
+					id: "5ED32D94E8523ED5"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "1531CD5BFF2D42CA"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:purified_water_bottle"
+					}
+					type: "item"
+				}
+				{
+					id: "0B9D45D8B0D27178"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "2432D6E38593D3F9"
+					item: {
+						count: 1
+						id: "wan_ancient_beasts:crusher_egg"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["40090BFF36248704", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "7D7980FBD237DD8A"
+			rewards: [
+				{
+					count: 8
+					id: "0EB0113B9B5942A9"
+					item: {
+						count: 1
+						id: "minecraft:flint"
+					}
+					type: "item"
+				}
+				{
+					count: 3
+					id: "2C5D74618A68E040"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:bandage"
+					}
+					type: "item"
+				}
+				{
+					id: "6F5AC0F48EBB2ECE"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "3CB1D59455FA8E99"
+					item: {
+						count: 1
+						id: "wan_ancient_beasts:crusher_spike"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7D7980FBD237DD8A", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "22972D6FF05E89D4"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "3CADBA61F9798FEB"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "1E201739E1276AF9"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "76749A072EBEA09F"
+					item: {
+						count: 1
+						id: "wan_ancient_beasts:reinforced_shield"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["40090BFF36248704", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "6C9CCAD3EFF1CA4D"
+			optional: true
+			rewards: [
+				{
+					count: 12
+					id: "7C543C91C11ECFC8"
+					item: {
+						count: 1
+						id: "minecraft:bone"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "61913F1923155FF0"
+					item: {
+						count: 1
+						id: "minecraft:golden_carrot"
+					}
+					type: "item"
+				}
+				{
+					id: "240F57E0A19F6C5C"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "pentagon"
+			tasks: [
+				{
+					entity: "wan_ancient_beasts:crusher"
+					id: "5EA8416A285FEAAB"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["26B7064A8D20936F", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "49BDBE916540B921"
+			rewards: [
+				{
+					count: 16
+					id: "4803855625462975"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+				{
+					count: 12
+					id: "71007DFDF47D8D7D"
+					item: {
+						count: 1
+						id: "minecraft:bamboo"
+					}
+					type: "item"
+				}
+				{
+					id: "79212C74070B36F5"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "65BBE96614017128"
+					item: {
+						count: 1
+						id: "wan_ancient_beasts:glider_egg"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["49BDBE916540B921", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "wan_ancient_beasts:glider_feather"
+			}
+			id: "0052957326749C99"
+			rewards: [
+				{
+					count: 4
+					id: "0BD3C779D1AA4C05"
+					item: {
+						count: 1
+						id: "minecraft:salmon"
+					}
+					type: "item"
+				}
+				{
+					count: 6
+					id: "16EA6616EC96D79C"
+					item: {
+						count: 1
+						id: "minecraft:feather"
+					}
+					type: "item"
+				}
+				{
+					id: "675B5F74487169B5"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					advancement: "wan_ancient_beasts:beasts/glider_dance"
+					criterion: ""
+					id: "129FC6736C05A62E"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0052957326749C99", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "5EBBA2A05BD06C00"
+			rewards: [
+				{
+					count: 4
+					id: "1EE4344E4A89B095"
+					item: {
+						count: 1
+						id: "minecraft:leather"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "3070D3FD20A4DEBB"
+					item: {
+						count: 1
+						id: "wildorchard:dried_apple"
+					}
+					type: "item"
+				}
+				{
+					id: "4C2FA549E8AD9F51"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "7480DCD13EACFA18"
+					item: {
+						count: 1
+						id: "wan_ancient_beasts:hang_glider"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["26B7064A8D20936F", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "358A6AF4F4A71ED1"
+			rewards: [
+				{
+					count: 16
+					id: "16D70D1DE115A18F"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "40A7790F3ED3E8E5"
+					item: {
+						count: 1
+						id: "farmersdelight:kelp_roll"
+					}
+					type: "item"
+				}
+				{
+					id: "2D70301F1AE3D079"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "19AEF142FE63F58D"
+					item: {
+						count: 1
+						id: "wan_ancient_beasts:surfer_egg"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["358A6AF4F4A71ED1", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:tube_coral_fan"
+			}
+			id: "0BBA3D585761C034"
+			rewards: [
+				{
+					count: 4
+					id: "671295C45A353E10"
+					item: {
+						count: 1
+						id: "naturalist:cooked_bass"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "1A5F815CF8AE8182"
+					item: {
+						count: 1
+						id: "minecraft:leather"
+					}
+					type: "item"
+				}
+				{
+					id: "3CEE96D71213CD4E"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					advancement: "wan_ancient_beasts:beasts/surfer_max_jump"
+					criterion: ""
+					id: "4C83D70C143D5160"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0BBA3D585761C034", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "4755BBB327DCE42D"
+			optional: true
+			rewards: [
+				{
+					count: 12
+					id: "4742EBC8BE40AB03"
+					item: {
+						count: 1
+						id: "minecraft:dried_kelp"
+					}
+					type: "item"
+				}
+				{
+					id: "448935CD2A9396C4"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "2922A11FB7DAAAE5"
+					item: {
+						count: 1
+						id: "wan_ancient_beasts:surfer_armor"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["0BBA3D585761C034", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:fire_coral_fan"
+			}
+			id: "2FDF7842C2F8064F"
+			optional: true
+			rewards: [
+				{
+					count: 1
+					id: "57262AFE15B10088"
+					item: {
+						count: 1
+						id: "farmersdelight:fish_stew"
+					}
+					type: "item"
+				}
+				{
+					count: 12
+					id: "47436A7ECF611AD4"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+				}
+				{
+					id: "5E6422B7F361915E"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "wan_ancient_beasts:beasts/surfer_colors"
+					criterion: ""
+					id: "274D5D9B2D9D1E7B"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["26B7064A8D20936F", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "0683FD0C08D03AF7"
+			rewards: [
+				{
+					count: 3
+					id: "0BC39662622BE4C3"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "789EFA02529F65C8"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "1115F89903CF0669"
+					item: {
+						count: 1
+						id: "wan_ancient_beasts:chisel"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["0683FD0C08D03AF7", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "2E81DC81DDE8DD65"
+			rewards: [
+				{
+					count: 16
+					id: "74786AEC88416871"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+				{
+					count: 3
+					id: "1C6BDD55F672B0C9"
+					item: {
+						count: 1
+						id: "minecraft:cooked_beef"
+					}
+					type: "item"
+				}
+				{
+					id: "27D2BF49AD258130"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "10957E4ADE0C7974"
+					item: {
+						count: 1
+						id: "wan_ancient_beasts:walker_egg"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["2E81DC81DDE8DD65", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:chest"
+			}
+			id: "3C2A98FBC43B7148"
+			rewards: [
+				{
+					count: 6
+					id: "2AFD0BAC84EAE9C6"
+					item: {
+						count: 1
+						id: "minecraft:leather"
+					}
+					type: "item"
+				}
+				{
+					count: 6
+					id: "747DCADF291B85A5"
+					item: {
+						count: 1
+						id: "wildorchard:dried_apple"
+					}
+					type: "item"
+				}
+				{
+					id: "1225D6B868D01BE7"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					advancement: "wan_ancient_beasts:beasts/walker_chest"
+					criterion: ""
+					id: "6136CE2B72D2D75C"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["0683FD0C08D03AF7", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "5D0728DDDE445FA7"
+			rewards: [
+				{
+					count: 16
+					id: "59DB0A8E5CB6B4B8"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+				{
+					count: 3
+					id: "391424170B2E3850"
+					item: {
+						count: 1
+						id: "minecraft:cooked_mutton"
+					}
+					type: "item"
+				}
+				{
+					id: "1CE300079DFC8395"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "2FA052A3E20285A6"
+					item: {
+						count: 1
+						id: "wan_ancient_beasts:soarer_egg"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5D0728DDDE445FA7", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "56849FD465DC8961"
+			rewards: [
+				{
+					count: 4
+					id: "6053CAD54F3E88CF"
+					item: {
+						count: 1
+						id: "naturalist:cooked_catfish"
+					}
+					type: "item"
+				}
+				{
+					count: 3
+					id: "44F4472EEF2C4BE7"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:bandage"
+					}
+					type: "item"
+				}
+				{
+					id: "3C5B4563AA2FDCB9"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "pentagon"
+			tasks: [
+				{
+					entity: "wan_ancient_beasts:toxlacanth"
+					id: "60490499AAD803E4"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 6.0d
+			y: 7.5d
+		}
+		{
+			dependencies: ["5D0728DDDE445FA7", "56849FD465DC8961", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "wan_ancient_beasts:soarer_skull"
+			}
+			id: "0F7B2E0D12B3FD4D"
+			rewards: [
+				{
+					count: 1
+					id: "31B0990A81F3FF0F"
+					item: {
+						count: 1
+						id: "farmersdelight:grilled_salmon"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "1E9AB2583E9FA15B"
+					item: {
+						count: 1
+						id: "minecraft:feather"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "0F46415611746F70"
+					item: {
+						count: 1
+						id: "minecraft:leather"
+					}
+					type: "item"
+				}
+				{
+					id: "5032A3C0F0608EBF"
+					type: "xp"
+					xp: 100
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					advancement: "wan_ancient_beasts:beasts/fly_soarer"
+					criterion: ""
+					id: "02B6F0608D5FE810"
+					type: "advancement"
+				}
+			]
+			x: 8.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["0683FD0C08D03AF7", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "7B62EC68219EA06F"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "7AB707CD4279CC87"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+				}
+				{
+					id: "4A4B01B8A0C05C3D"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "77D4ABDBD06456AC"
+					item: {
+						count: 1
+						id: "wan_ancient_beasts:cooked_ancient_meat"
+					}
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 7.0d
+		}
+		{
+			dependencies: ["7B62EC68219EA06F", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "0B198B56522F2A11"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "2B457788C9BABE58"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:tomato"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "2BA3DAB40D6B59A2"
+					item: {
+						count: 1
+						id: "minecraft:brown_mushroom"
+					}
+					type: "item"
+				}
+				{
+					id: "77A2C064CDB98EC9"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "6D89FD43BA0D7484"
+					item: {
+						count: 1
+						id: "flavorbuffs:primal_stew"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 8.5d
+		}
+	]
+}

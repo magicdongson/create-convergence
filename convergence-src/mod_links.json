@@ -1261,7 +1261,7 @@
 ]
 ],
 "create immersiveengineering": [
-240,
+242,
 [
 "aeronauticswinds:thermometer",
 "cataclysm:mechanical_fusion_anvil",
@@ -1403,7 +1403,7 @@
 ]
 ],
 "create simulated": [
-38,
+39,
 [
 "supergear:convergence_leggings_frame",
 "create:andesite_alloy",
@@ -1435,7 +1435,7 @@
 ]
 ],
 "create thaumaturge": [
-189,
+190,
 [
 "alloygear:molten_thaumium",
 "alloygear:molten_void_metal",

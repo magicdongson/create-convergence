@@ -89,6 +89,19 @@ SEED = {"legendarysurvivaloverhaul:water_plant_crop": "legendarysurvivaloverhaul
         "natures_spirit:coconut_sprout": "natures_spirit:coconut"}
 
 
+# Biomes whose own temperature number says something else than what they look like. Legendary Survival brings numbers for the biomes of the
+# game's Nether, but other mods' biomes there all say 2.0, which made each of them hotter than basalt deltas.
+BIOMES = {
+    "betternether": {**dict.fromkeys("""bone_reef gravel_desert gloomwood nether_grasslands nether_swampland nether_swampland_terraces old_swampland poor_nether_grasslands
+                                     soul_plain sulfuric_bone_reef""".split(), 1.0),
+                     **dict.fromkeys("""crimson_glowing_woods crimson_pinewood nether_jungle nether_mushroom_forest nether_mushroom_forest_edge old_fungiwoods old_warped_woods
+                                     upside_down_forest upside_down_forest_cleared wart_forest wart_forest_edge""".split(), 0.75),
+                     "magma_land": 1.45, "flooded_deltas": 1.45},
+    "natures_spirit": {"tundra": 0.0, "tundra_river": 0.0},  # snow lies there
+    "betterend": {"ice_starfield": 0.1, "sulphur_springs": 1.1},  # the survival mod has these under the old name of the mod
+}
+
+
 def build(g):
     base = "data/{}/legendarysurvivaloverhaul/temperature/{}/{}.json"
     for block, states in HEAT.items():
@@ -115,6 +128,10 @@ def build(g):
         if g.has(ns) or ns == "minecraft":
             g.need(piece)
             wear(ns, path, heat, cold)
+    for ns, table in BIOMES.items():
+        if g.has(ns):
+            for biome, t in table.items():
+                g.file(f"data/{ns}/legendarysurvivaloverhaul/temperature/biomes/{biome}.json", {"is_dry": False, "temperature": t})
     if g.has("create"):
         # Insulated string without the sewing table: a Deployer presses the fern leaf in.
         for kind in ("cold_string_from_sewing_string_ice_fern_leaf", "warm_string_from_sewing_string_sun_fern_leaf"):

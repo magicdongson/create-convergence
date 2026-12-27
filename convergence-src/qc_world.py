@@ -28,7 +28,7 @@ chapter("lso", "&aLegendary Survival", LSO + "canteen", "world", "Thirst, temper
     Q("l.snow", "item:" + LSO + "snow_chestplate", "Snow gear", "Going somewhere cold? Sew this from fur and hide first. Wear all four pieces, or stay near a fire.", "l.thermo", 4, 0),
     Q("l.desert", "item:" + LSO + "desert_chestplate", "Desert gear", "Leather and string, nothing heavy. Wear it when the sun starts to hurt.", "l.thermo", 4, 1.5),
     Q("l.sew", "item:" + LSO + "sewing_table", None, "Put a piece of armor and a coat on it to join the two. This way your good armor keeps you warm as well. A coat can be sewn on four times, enough for a whole set.", ["l.snow", "l.desert"], 6, 0.7, size=1.25, xp=40),
-    Q("l.coat", "item:" + LSO + "thermal_coat_1", None, "Warm and cool coats come three at a time. Combine one of each, then add it to your armor at the Sewing Table. It helps in snow and in the desert.", "l.sew", 8, 0.7),
+    Q("l.coat", "item:" + LSO + "thermal_coat_1", None, "Combine a warm and a cool coat, then add it to your armor at the Sewing Table. It helps in snow and in the desert.", "l.sew", 8, 0.7),
     Q("l.heater", "item:" + LSO + "heater", None, "Place it in your house and feed it fuel. It keeps a room warm all winter.", "l.thermo", 2, 2),
     Q("l.cooler", "item:" + LSO + "cooler", None, "Place it where it is too hot. A small room with one of these makes a good base in the desert or the Nether.", "l.heater", 4, 3),
     Q("l.ring", "item:" + LSO + "thermal_resistance_ring", None, "Four special strings and two rings in one. It softens both heat and cold. Press &eG&r to put it on.", ["l.coat", "l.string"], 10, 0.7, opt=True),
@@ -77,7 +77,7 @@ art.strip("st_fossil", "Fossil drops", [
     ("ec_ad:raptor_talon", "Raptor talon"), ("ec_ad:chorus_fossil", "Chorus fossil")], (200, 160, 90))
 art.strip("st_armor", "Fossil armor", [
     ("subterrous:wolfram_chestplate", "Wolfram piece"), ("ec_ad:lush_core", "8 drops"), ("ec_ad:lushsaur_chestplate", "Fossil piece")], (200, 160, 90))
-chapter("fossils", "&eFossils & Beasts", "ec_ad:amber", "world", "Archie's Dinosaurs + Ancient Beasts", [
+chapter("fossils", "&eFossils & Beasts", "ec_ad:amber", "world", "Archie's Dinosaurs", [
     Q("f.amber", "item:ec_ad:amber", None, "Look for orange ore in badlands, or near ruined portals in deserts. Crush it for more. &6Levitite&r, the &cDesert Eye&r and every fossil totem need amber.\n"
       "@img:st_fossil",
       "w.archie", 0, 0, size=1.25, sh="hexagon", sub="Fossil resin", xp=50),
@@ -103,12 +103,80 @@ chapter("fossils", "&eFossils & Beasts", "ec_ad:amber", "world", "Archie's Dinos
     Q("f.ribbow", "item:ec_ad:rib_bow", None, "Coral ribs, raptor talons and string. A fine bow for a hunter.", ["f.coral", "f.talon"], 4, -0.2, opt=True),
     Q("f.totem", "item:ec_ad:lush_totem", None, "Seven amber around a totem core. You must collect every stamp of that dinosaur before you can place it. Your guidebook shows which ones are missing.", "f.core", -2, 0, opt=True),
     Q("f.archie", "kill:ec_ad:lushsaur", None, "It can take a beating, so bring good armor. Each one may drop the core you need.", "f.core", 0, -3, opt=True),
-    Q("f.glider", "item:wan_ancient_beasts:hang_glider", None, "Brush the sand and gravel of dig sites for Glider Feathers, then add three sticks. Jump off something high and sail down, long before your first airship.", "f.amber", -2, 2),
-    Q("f.toxl", "kill:wan_ancient_beasts:toxlacanth", "Toxlacanth", "A very old fish in rivers and caves. Kill it and cook what it drops.", "f.amber", -2, -2),
-    Q("f.crusher", "kill:wan_ancient_beasts:crusher", None, "A walking tank. Go around it, not through it, and take its spikes.", "f.glider", -4, 2, opt=True),
-    Q("f.meat", "item:wan_ancient_beasts:cooked_ancient_meat", None, "Cook raw ancient meat over a fire. One piece keeps you going for a long time.", "f.crusher", -6, 2, opt=True),
-    Q("f.shield", "item:wan_ancient_beasts:reinforced_shield", None, "At a Smithing Table, add a Crusher's spike to a shield. The Ancient Upgrade template hides in dig sites, so bring a brush.", "f.crusher", -4, 3.5, opt=True),
 ], xp=40, accent=(200, 160, 90), icons=["ec_ad:amber", "ec_ad:lush_core"])
+
+# ================================================================== ANCIENT BEASTS
+# Facts from wab-1.21.1-1.3.2.jar: no beast spawns in the wild (only the Toxlacanth has a biome modifier), so each one starts as an egg from its own ruin.
+WB, WA = "item:wan_ancient_beasts:", "adv:wan_ancient_beasts:beasts/"
+art.strip("st_beasts", "From egg to beast", [
+    ("minecraft:brush", "Brush a ruin"), ("wan_ancient_beasts:walker_egg", "Find an egg"), ("wan_ancient_beasts:nest", "Hatch it")], (190, 150, 100))
+chapter("beasts", "&6Ancient Beasts", "wan_ancient_beasts:eater_tooth", "world", "Find the eggs, raise the beasts", [
+    Q("wb.intro", "check", "Life Finds a Way", "Six ancient beasts live in this pack, but you will not meet them in the wild. Each one starts as an &6egg&r, hidden in the ruins of its own land.\n@img:st_beasts\n"
+      "Bring a &6Brush&r and look for suspicious sand and gravel. Never dig those blocks up: that destroys what is inside.\n"
+      "---\n&cEater:&r badlands temples. &6Crusher:&r desert ruins. &aGlider:&r abandoned villages in the jungle.\n"
+      "&bWalker:&r castles in the ice spikes. &fSoarer:&r nests on mountains. &3Surfer:&r dead coral on stony shores.\n"
+      "Dig sites can hold any egg but the Surfer's. They are rarer there.",
+      (), 0, 0, size=1.5, sh="gear", icon="minecraft:brush", xp=30),
+    # tools and helpers
+    Q("wb.trader", WA + "paleontologist_trade", "Digging Deals", "Every dig site has a &6Paleontologist&r who trades for emeralds. Look for one in badlands, deserts, savannas, jungles, plains, taigas, ice spikes and mountains.\n"
+      "They always sell a digging tool and pottery sherds. With luck they also have a tooth, a spike, a skull or even an egg.", "wb.intro", -2, -2, icon="minecraft:emerald"),
+    Q("wb.skulls", WA + "get_all_skulls", "Home Museum", "Collect all nine skulls. Dig sites hide six of them. The &eSurfer&r, &eCharger&r and &eRaider&r skulls only come from Paleontologists, so visit many.",
+      "wb.trader", -4, -2, icon="wan_ancient_beasts:eater_skull", opt=True, xp=150),
+    Q("wb.nest", WB + "nest", None, "Five straw blocks, made from wheat and sticks. Right-click it with an egg. A beast's egg hatches in about six minutes there, much sooner than on the ground.\n"
+      "Want to keep the egg as a decoration? Use a Chisel on the nest and it never hatches.\n@recipe:wan_ancient_beasts:nest", "wb.intro", -2, 0),
+    Q("wb.breed", WA + "bred_all_beasts", "The Whole Zoo", "Breed all six beasts and the Sniffer. Parents lay a new egg, so you never have to dig for that one again.\n"
+      "---\n&cEater:&r raw meat. &bWalker:&r Spore Blossom. &6Crusher:&r Hanging Roots. &aGlider:&r raw Salmon.\n&fSoarer:&r Pufferfish. &3Surfer:&r Sea Pickle. &eSniffer:&r Torchflower Seeds.",
+      "wb.nest", -4, 0, size=1.25, icon="wan_ancient_beasts:nest", opt=True, xp=200),
+    Q("wb.quicksand", WB + "quick_sand_bucket", None, "It looks like sand, but you sink in. Your breath is gone in about three seconds, and then it hurts right through armor. It hides in desert ruins. Badlands temples have the red kind.\n"
+      "Scoop it up with an empty bucket and use it for a trap of your own.", "wb.intro", -2, 2, opt=True),
+    # Eater
+    Q("wb.eateregg", WB + "eater_egg", None, "Brush the suspicious red sand in &6badlands temples&r. Husks guard them, and the floor may be quicksand.", "wb.intro", 2, -6),
+    Q("wb.tooth", WB + "eater_tooth", None, "An Eater hunts animals, villagers and raiders, and about one bite in twenty costs it a tooth. Let it hunt and pick up what falls. Keep your farm far away.\n"
+      "After six bites it lies down to sleep. Do not bump into it. Paleontologists sell teeth too.", "wb.eateregg", 4, -6),
+    Q("wb.club", WB + "ancient_club", None, "Five teeth, planks and a stick. A slow weapon that hits for 7. It counts your hits on the same target, so in a long fight its blows get stronger.\n@recipe:wan_ancient_beasts:ancient_club", "wb.tooth", 6, -6),
+    Q("wb.fear", WA + "eater_fear", "Don't Move a Muscle", "A grown Eater leaves you alone, unless you hit it, wake it or come near its young. Then it roars, and everything within 16 blocks is frozen for seven seconds.\n"
+      "&cCareful&r: it has 100 health and a bite does 30 damage.", "wb.eateregg", 4, -4.5, icon="wan_ancient_beasts:eater_skull", opt=True, xp=60),
+    Q("wb.goat", WA + "eater_kill_goat", "Where's the Goat?", "Bring a goat to a grown Eater and stay within 32 blocks to watch.\nFeed an Eater raw ancient meat and it becomes an &6Alpha&r for three minutes: every kill makes its bite stronger.",
+      "wb.fear", 6, -4.5, icon="minecraft:goat_horn", opt=True),
+    # Crusher
+    Q("wb.crusheregg", WB + "crusher_egg", None, "Brush the suspicious sand in &6desert ruins&r. Test the floor first: some of it is quicksand.", "wb.intro", 2, -3),
+    Q("wb.spike", WB + "crusher_spike", None, "Use a &6Chisel&r on a Crusher to break off a spike, then run. It lashes out all around and comes after you. It has a new spike five minutes later.\n"
+      "Dig sites and Paleontologists have spikes too. Placed on the ground, they hurt whoever walks into them.", ["wb.crusheregg"], 4, -3),
+    Q("f.shield", WB + "reinforced_shield", None, "At a Smithing Table, add a Crusher's spike to a shield. The Ancient Upgrade template hides in every ruin and dig site, so bring a brush.\n"
+      "An Eater's bite breaks any other shield in your hands. This one holds.", "wb.spike", 6, -3, opt=True),
+    Q("f.crusher", "kill:wan_ancient_beasts:crusher", None, "A walking tank with heavy armor and 50 health. It only fights when you start it. Arrows bounce off, and every hit you land hurts you as well.\n"
+      "It drops raw ancient meat. For spikes, keep it alive and use a Chisel.", "wb.crusheregg", 4, -1.5, opt=True),
+    # Glider
+    Q("wb.glideregg", WB + "glider_egg", None, "Look for &6abandoned villages&r in the jungle and brush the suspicious gravel there.", "wb.intro", 2, 0),
+    Q("wb.dance", WA + "glider_dance", "Funky Moves", "Tame a Glider with Pufferfish; about one in three works. Raw Salmon heals it and makes it breed.\n"
+      "Now play a disc in a Jukebox next to it. It dances, and drops a &6Glider Feather&r every couple of minutes.", "wb.glideregg", 4, 0, icon="wan_ancient_beasts:glider_feather"),
+    Q("f.glider", WB + "hang_glider", None, "Four Glider Feathers and three sticks. The feathers come from a dancing Glider, or from brushing dig sites.\n"
+      "Jump off something high, then hold right-click to sail down, long before your first airship. Repair it with another feather.", "wb.dance", 6, 0),
+    # Surfer
+    Q("wb.surferegg", WB + "surfer_egg", None, "Dead coral lies on &6stony shores&r. Brush the suspicious gravel around it. Dig sites never have this egg.", "wb.intro", 2, 2),
+    Q("wb.surfer", WA + "surfer_max_jump", "Surf's Up", "On a dry day a grown Surfer comes ashore to rest. &6Sneak&r up to it and right-click it, then feed it coral fans within half a minute. About one in five tames it.\n"
+      "Put a saddle on it, hold jump until the bar is full and let go. Out of breath under water? Press the &eSpecial Ability&r key (') and it shares its air with you.",
+      "wb.surferegg", 4, 2, icon="minecraft:tube_coral_fan", xp=80),
+    Q("wb.surferarmor", WB + "surfer_armor", None, "Five Turtle Scutes. It protects your Surfer, but slows it a little in the water.", "wb.surfer", 6, 1.5, opt=True),
+    Q("wb.reef", WA + "surfer_colors", "Lively Reef", "Keep feeding a Surfer one kind of coral fan and it takes that colour, after 64 fans at the latest. It never changes again, so all five colours need five Surfers.",
+      "wb.surfer", 6, 3, icon="minecraft:fire_coral_fan", opt=True, xp=150),
+    # Walker, Soarer: both under ice
+    Q("wb.chisel", WB + "chisel", None, "An iron ingot, a copper ingot and a stick. A brush does nothing to &bSuspicious Ice&r. Hold right-click with the Chisel instead. You need it for the ice spikes and the mountains.", "wb.intro", 2, 5),
+    Q("wb.walkeregg", WB + "walker_egg", None, "Search the &6castles in the ice spikes&r and chisel open their suspicious ice. Strays live there.", "wb.chisel", 4, 4.5),
+    Q("wb.walker", WA + "walker_chest", "Strolling Storage", "Only a young Walker can be tamed: feed it Spore Blossoms, about one in three works. Azalea Leaves make it grow faster.\n"
+      "When it is big, right-click it with a chest. It carries 21 stacks and up to four riders. Sneak and right-click to open its bags and give it a saddle, so you can steer.",
+      "wb.walkeregg", 6, 4.5, icon="minecraft:chest", xp=80),
+    Q("wb.soareregg", WB + "soarer_egg", None, "Climb to the &6ancient nests&r on mountain peaks and slopes. The egg is in the suspicious ice.", "wb.chisel", 4, 6),
+    Q("f.toxl", "kill:wan_ancient_beasts:toxlacanth", "Toxlacanth", "The one beast that lives wild: in swamps, warm oceans and deep underground water. If you hurt it and it survives, it squirts poison at everything close by. Shoot it, or kill it in one blow. It has only 10 health.\n"
+      "Never eat it raw. Keep some raw for a Soarer, though: it loves them.", "wb.soareregg", 6, 7.5),
+    Q("wb.soarer", WA + "fly_soarer", "Sky's the Limit", "Feed raw Toxlacanth to a grown Soarer; about every second one tames it. Then give it a saddle and climb on.\n"
+      "Each jump is one beat of its wings, and it has strength for 15. It gets one back every eight seconds on the ground, or ten from a Toxlacanth. Stay out of deep water.",
+      ["wb.soareregg", "f.toxl"], 8, 6, size=1.25, icon="wan_ancient_beasts:soarer_skull", xp=100),
+    Q("f.meat", WB + "cooked_ancient_meat", None, "Mountain nests, ice castles and cold dig sites hold &bFrozen Ancient Meat&r in their ice. Thaw it on a campfire, then cook it. Crushers and most other beasts drop it raw.\n"
+      "One piece keeps you going for a long time.", "wb.chisel", 2, 7, opt=True),
+    Q("wb.stew", "item:flavorbuffs:primal_stew", None, "Cooked ancient meat, brown mushroom, potato and tomato in the stockpot make three bowls. Each one fills you up and gives Strength and Haste.",
+      "f.meat", 4, 8.5, opt=True),
+], xp=40, accent=(190, 150, 100), icons=["wan_ancient_beasts:eater_tooth", "wan_ancient_beasts:glider_feather"])
 
 # ================================================================== CATACLYSM SPOILS
 chapter("spoils", "&cCataclysm Spoils", "cataclysm:ignitium_ingot", "world", "What the bosses leave behind", [

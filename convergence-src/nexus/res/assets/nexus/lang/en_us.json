@@ -382,6 +382,7 @@
   "nexus.cfg.panes.tip": "How many panels can be open side by side, as far as the window has room",
   "nexus.cfg.pane_adds": "Clicks add panels",
   "nexus.cfg.pane_adds.tip": "On: a click opens or closes a panel beside the others. Off: it switches to that panel, and Shift-click or right-click adds it",
+  "nexus.cfg.storage_capacity": "Storage capacity bar", "nexus.cfg.storage_capacity.tip": "Shows how full your storage is above the items of a terminal. Point at the bar for the numbers.",
   "nexus.cfg.terminals_here": "Open terminals here",
   "nexus.cfg.terminals_here.tip": "Storage Terminals and Crafting Terminals open as a page",
   "enchantment.minecraft.aqua_affinity.desc": "Mine underwater at normal speed instead of 5 times slower.",

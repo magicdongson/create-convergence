@@ -41,5 +41,15 @@
   "brassterminal.nearby.stored": "Stored %s items in the vaults nearby",
   "brassterminal.nearby.taken": "Took %s items from the vaults nearby",
   "brassterminal.configuration.search": "Search",
-  "brassterminal.configuration.linkEmiSearch": "Share EMI's search"
+  "brassterminal.configuration.linkEmiSearch": "Share EMI's search",
+  "brassterminal.capacity": "Storage %s%% full",
+  "brassterminal.capacity.stored": "Stored: %s items",
+  "brassterminal.capacity.free": "Room for %s more",
+  "brassterminal.capacity.most": "Holds %s at most",
+  "brassterminal.capacity.places": "%s of %s slots in use, %s storages",
+  "brassterminal.capacity.hint": "Items that do not stack fill a whole slot each",
+  "brassterminal.capacity.short": "%s / %s items",
+  "config.jade.plugin_brassterminal.capacity": "Vault and Silo capacity",
+  "brassterminal.configuration.display": "Display",
+  "brassterminal.configuration.showCapacity": "Show how full the storage is"
 }

@@ -55,7 +55,7 @@ public final class Payloads {
     }
 
     /** What Bulk can do. */
-    public static final int STORE_MATCHING = 0, STORE_ALL = 1, RESTOCK = 2, TIDY = 3;
+    public static final int STORE_MATCHING = 0, STORE_ALL = 1, RESTOCK = 2, TIDY = 3, RESYNC = 4;
 
     /** Client → server: move many items. A container id of -1 means the vaults around the player. {@code slots}: bit n allows inventory slot n to be stored. */
     public record Bulk(int containerId, int kind, long slots) implements CustomPacketPayload {
@@ -69,6 +69,46 @@ public final class Payloads {
         public static final Type<Fill> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(BrassTerminal.MODID, "fill"));
         static final StreamCodec<RegistryFriendlyByteBuf, Fill> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Fill::containerId, ResourceLocation.STREAM_CODEC, Fill::recipe, ByteBufCodecs.BOOL, Fill::most, Fill::new);
         @Override public Type<Fill> type() { return TYPE; }
+    }
+
+    /** Server to client: what changed in the network since step {@code from}; 0 means this is everything. A count of 0: the item is gone. */
+    public record Delta(int containerId, int from, int to, List<StorageNetwork.Entry> changed, Stats stats) implements CustomPacketPayload {
+        public static final Type<Delta> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(BrassTerminal.MODID, "delta"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Delta> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Delta::containerId, ByteBufCodecs.VAR_INT, Delta::from, ByteBufCodecs.VAR_INT, Delta::to,
+                Contents.ENTRY.apply(ByteBufCodecs.list()), Delta::changed, Stats.CODEC, Delta::stats, Delta::new);
+        @Override public Type<Delta> type() { return TYPE; }
+    }
+
+    /** Client to server: how full are the storages of the Stock Keeper I look at? And the answer. */
+    public record StockAsk(int containerId) implements CustomPacketPayload {
+        public static final Type<StockAsk> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(BrassTerminal.MODID, "stock_ask"));
+        static final StreamCodec<RegistryFriendlyByteBuf, StockAsk> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, StockAsk::containerId, StockAsk::new);
+        @Override public Type<StockAsk> type() { return TYPE; }
+    }
+    public record StockStats(int containerId, Stats stats) implements CustomPacketPayload {
+        public static final Type<StockStats> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(BrassTerminal.MODID, "stock_stats"));
+        static final StreamCodec<RegistryFriendlyByteBuf, StockStats> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, StockStats::containerId, Stats.CODEC, StockStats::stats, StockStats::new);
+        @Override public Type<StockStats> type() { return TYPE; }
+    }
+
+    /** Client: the last answer. */
+    public static StockStats stock;
+
+    static void handleStockAsk(StockAsk p, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            if (!(ctx.player() instanceof ServerPlayer sp) || sp.containerMenu.containerId != p.containerId) return;
+            Stats s = Stock.of(sp);
+            if (s != null) net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(sp, new StockStats(p.containerId, s));
+        });
+    }
+
+    static void handleStockStats(StockStats p, IPayloadContext ctx) { ctx.enqueueWork(() -> stock = p); }
+
+    static void handleDelta(Delta p, IPayloadContext ctx) {
+        ctx.enqueueWork(() -> {
+            TerminalMenu m = ctx.player().containerMenu instanceof TerminalMenu t ? t : TerminalMenu.shownHere;
+            if (m != null && m.containerId == p.containerId) m.clientDelta(p);
+        });
     }
 
     public record Box(net.minecraft.core.BlockPos pos, List<StorageNetwork.Entry> items) {}
@@ -105,7 +145,9 @@ public final class Payloads {
             if (p.containerId != -1 || !(ctx.player() instanceof ServerPlayer sp) || sp.isSpectator()) return;
             StorageNetwork n = StorageNetwork.nearby(sp);
             if (n.handlers.isEmpty()) return;
-            int moved = p.kind == RESTOCK ? n.restock(sp.getInventory()) : p.kind == TIDY ? 0 : n.store(sp.getInventory(), p.slots, p.kind == STORE_ALL);
+            int[] count = {0};
+            n.moves(() -> count[0] = p.kind == RESTOCK ? n.restock(sp.getInventory()) : p.kind == STORE_ALL || p.kind == STORE_MATCHING ? n.store(sp.getInventory(), p.slots, p.kind == STORE_ALL) : 0);
+            int moved = count[0];
             if (moved > 0) {
                 sp.displayClientMessage(net.minecraft.network.chat.Component.translatable(p.kind == RESTOCK ? "brassterminal.nearby.taken" : "brassterminal.nearby.stored", moved), true);
                 sp.containerMenu.broadcastChanges();

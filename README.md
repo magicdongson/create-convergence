@@ -15,6 +15,7 @@ You can also [read it on GitHub](https://github.com/magicdongson/create-converge
   - **Convergence Armor:** the last armor set, nearly unkillable, in any colors you like.
   - **Wild Orchard, Flavor Buffs:** fruit trees, coffee, tea, and food that does what it tastes like.
   - **Brass Terminal, Block XP, Alloy Gear:** storage for Create, experience for digging, and gear from every metal.
+- Keys that stay yours through updates: [the list](KEYBINDS.md).
 - One look for all of it: the Ashen textures, extended to the mods, and a tuned Eclipse shader.
 
 ## Install

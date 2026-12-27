@@ -345,7 +345,7 @@
 			y: 12.5d
 		}
 	]
-	order_index: 46
+	order_index: 47
 	progression_mode: "flexible"
 	quest_links: [
 		{
@@ -1351,43 +1351,43 @@
 		}
 		{
 			hide_dependency_lines: true
-			id: "7CEC368083D5A7F3"
-			linked_quest: "5EBBA2A05BD06C00"
+			id: "565E40AE27F4C067"
+			linked_quest: "26B7064A8D20936F"
 			x: 7.4d
 			y: 58.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "033C27231FEBC4D1"
-			linked_quest: "56849FD465DC8961"
+			id: "4CC6B503251F4E65"
+			linked_quest: "0091578E2457732F"
 			x: 9.200000000000001d
 			y: 58.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "2F1EC04E5CAAD197"
-			linked_quest: "6C9CCAD3EFF1CA4D"
+			id: "62F0EF7C183717D2"
+			linked_quest: "22972D6FF05E89D4"
 			x: 11.0d
 			y: 58.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "5CBB07F67C79A1A3"
-			linked_quest: "7B62EC68219EA06F"
+			id: "0FB40BB5CFBAB390"
+			linked_quest: "5EBBA2A05BD06C00"
 			x: 12.8d
 			y: 58.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "750612A72307B1C7"
-			linked_quest: "22972D6FF05E89D4"
+			id: "20D1CF2DF5F2C93D"
+			linked_quest: "3C2A98FBC43B7148"
 			x: 14.600000000000001d
 			y: 58.5d
 		}
 		{
 			hide_dependency_lines: true
-			id: "180399F11FD1D651"
-			linked_quest: "369B02104040EFD7"
+			id: "1F8CEF6FD0206686"
+			linked_quest: "0F7B2E0D12B3FD4D"
 			x: 16.4d
 			y: 58.5d
 		}

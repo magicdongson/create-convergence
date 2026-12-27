@@ -82,6 +82,9 @@ public final class BrassTerminal {
         PayloadRegistrar o = e.registrar("2").optional(); // a client or server with an older build of this mod can still connect
         o.playToServer(Payloads.Bulk.TYPE, Payloads.Bulk.CODEC, Payloads::handleBulk);
         o.playToServer(Payloads.Fill.TYPE, Payloads.Fill.CODEC, Payloads::handleFill);
+        o.playToClient(Payloads.Delta.TYPE, Payloads.Delta.CODEC, Payloads::handleDelta);
+        o.playToServer(Payloads.StockAsk.TYPE, Payloads.StockAsk.CODEC, Payloads::handleStockAsk);
+        o.playToClient(Payloads.StockStats.TYPE, Payloads.StockStats.CODEC, Payloads::handleStockStats);
         o.playToClient(Payloads.Contents.TYPE, Payloads.Contents.CODEC, Payloads::handleContents);
     }
 

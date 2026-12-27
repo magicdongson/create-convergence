@@ -13,7 +13,7 @@ public final class ClientConfig {
             "survival", "storage", "quests", "travel", "reference");
 
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue REPLACE, BACKPACKED, OTHERS, MOUNTS, STORAGE, TERMINALS, PANE_ADDS, DESCRIPTIONS, RETURN, MODEL, EFFECTS, ACCESSORIES_PANE, PACK_TABS, SEARCH_DIM, SEARCH_TOOLTIPS,
+    public static final ModConfigSpec.BooleanValue REPLACE, BACKPACKED, OTHERS, MOUNTS, STORAGE, TERMINALS, CAPACITY, PANE_ADDS, DESCRIPTIONS, RETURN, MODEL, EFFECTS, ACCESSORIES_PANE, PACK_TABS, SEARCH_DIM, SEARCH_TOOLTIPS,
             SEARCH_FOCUS, PROTECT_LOCKED, TOOL_LINES, TOOL_OVERLAYS, OVERLAYS, BELT_SCROLL;
     public static final ModConfigSpec.EnumValue<Theme> THEME;
     public static final ModConfigSpec.EnumValue<Preview> PREVIEW;
@@ -32,6 +32,7 @@ public final class ClientConfig {
         MOUNTS = b.comment("Open the inventories of horses, llamas, elephants and other animals as a Nexus page.").define("openMountsHere", true);
         STORAGE = b.comment("Open chests, barrels, shulker boxes, hoppers and other plain storage as a Nexus page.").define("openStorageHere", true);
         TERMINALS = b.comment("Open Storage Terminals and Crafting Terminals as a Nexus page.").define("openTerminalsHere", true);
+        CAPACITY = b.comment("Show how full the storage is, as a bar above the items of a terminal.").define("storageCapacityBar", true);
         PROTECT_LOCKED = b.comment("Also protect locked slots outside Nexus: shift-clicks in chests and the drop key.").define("protectLockedEverywhere", true);
         b.pop().push("interface");
         THEME = b.comment("Look of the screen.").defineEnum("theme", Theme.DARK);

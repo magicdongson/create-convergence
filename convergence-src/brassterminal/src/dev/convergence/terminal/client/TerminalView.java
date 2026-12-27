@@ -62,7 +62,7 @@ public final class TerminalView {
         if (linked() && !Emi.text().equals(emi)) query = emi = Emi.text();
         if (menu.revision == seen && query.equals(compiled)) return false;
         boolean sameSearch = query.equals(compiled);
-        if (!sameSearch) { compiled = query; test = compile(query); }
+        if (!sameSearch) { compiled = query; test = compile(query); known.clear(); }
         seen = menu.revision;
         rebuild(sameSearch && Screen.hasShiftDown());
         return true;
@@ -97,14 +97,24 @@ public final class TerminalView {
 
     // ---- order ----
 
+    private record Known(String name, String id, boolean shown) {}
+    /** Name and search result of every item, so that only new ones are looked at when something is stored. */
+    private final Map<Key, Known> known = new HashMap<>();
+    private record Key(ItemStack s) {
+        @Override public boolean equals(Object o) { return o instanceof Key k && ItemStack.isSameItemSameComponents(s, k.s); }
+        @Override public int hashCode() { return ItemStack.hashItemAndComponents(s); }
+    }
+
     /** @param hold keep items where they are, so the one under the mouse does not move away while taking */
     private void rebuild(boolean hold) {
         record Row(Entry e, String name, String id) {}
         List<Row> rows = new ArrayList<>();
         total = 0;
+        if (known.size() > 2 * menu.entries.size() + 64) known.clear();
         for (Entry e : menu.entries) {
-            if (!test.test(e.stack())) continue;
-            rows.add(new Row(e, e.stack().getHoverName().getString().toLowerCase(Locale.ROOT), BuiltInRegistries.ITEM.getKey(e.stack().getItem()).toString()));
+            Known k = known.computeIfAbsent(new Key(e.stack()), n -> new Known(n.s.getHoverName().getString().toLowerCase(Locale.ROOT), BuiltInRegistries.ITEM.getKey(n.s.getItem()).toString(), test.test(n.s)));
+            if (!k.shown) continue;
+            rows.add(new Row(e, k.name, k.id));
             total += e.count();
         }
         Comparator<Row> byName = Comparator.comparing(Row::name), by = switch (sort) {

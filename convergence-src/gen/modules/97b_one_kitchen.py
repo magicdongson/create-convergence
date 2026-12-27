@@ -11,6 +11,7 @@ import io, json, os, re, sys, zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 import pack_paths  # noqa: E402
+import board_models  # noqa: E402
 
 REQUIRES = ["kaleidoscope_cookery", "farmersdelight", "create"]
 KC, KN, FD, MND = "kaleidoscope_cookery:", "kaleidoscope_nether:", "farmersdelight:", "mynethersdelight:"
@@ -123,6 +124,11 @@ def tag_lists(mods_dir):
         if f.endswith(".jar") and not f.startswith("convergence"):
             scan(zipfile.ZipFile(os.path.join(mods_dir, f)))
     return got
+
+# whole blocks on the chopping board: another mod's model and its number of cuts, or side and end texture for ours
+BOARD_MODEL = {"minecraft:melon": ("kaleidoscope_compat:minecraft/melon", 4)}
+BOARD_BLOCKS = {"minecraft:melon": ("minecraft:block/melon_side", "minecraft:block/melon_top"), "minecraft:pumpkin": ("minecraft:block/pumpkin_side", "minecraft:block/pumpkin_top"),
+                "minecraft:carved_pumpkin": ("minecraft:block/pumpkin_side", "minecraft:block/pumpkin_top")}
 
 
 def build(g):
@@ -279,8 +285,13 @@ def build(g):
                 board_inputs[key] = {main["id"]}
                 mid = re.sub(r"[^a-z0-9_]", "_", rid.split(":", 1)[1].split("/")[-1])
                 mid = f"{rid.split(':')[0]}_{mid}"
-                models_needed[mid] = (ing, main["id"])
-                put(rid, {"type": KC + "chopping_board", "cut_count": 3, "ingredient": ing, "model_id": "convergence:" + mid,
+                model, cuts = BOARD_MODEL.get(ing.get("item") if isinstance(ing, dict) else None, (None, 3))
+                if model and model.split(":")[0] in g.loaded:
+                    models_needed.pop(mid, None)
+                else:
+                    model, cuts = "convergence:" + mid, 3
+                    models_needed[mid] = (ing, main["id"])
+                put(rid, {"type": KC + "chopping_board", "cut_count": cuts, "ingredient": ing, "model_id": model,
                           "result": [{"id": x["id"], "count": x.get("count", 1)} for x in res if "chance" not in x]} | conds)
                 log["board"] += 1
                 continue
@@ -401,6 +412,9 @@ def build(g):
     for mid, (ing, out) in sorted(models_needed.items()):
         a = texture(first_item(ing)) or "minecraft:item/paper"
         b = texture(out) or a
+        if first_item(ing) in BOARD_BLOCKS:  # a whole block, no flat picture
+            board_models.write(g, mid, board_models.block(3, *BOARD_BLOCKS[first_item(ing)], b))
+            continue
         for i in range(4):
             tex, s = (b, 4) if i == 3 else (a, 3 + i)
             face = {"uv": [0, 0, 16, 16], "texture": "#0"}

@@ -145,7 +145,7 @@ unless it's marked **PENDING**.
   - Exploits closed: crucible iron and gold nuggets, Drygmy boss trophies, dinosaur egg trades, BetterEnd alloying bonus metal, electrum without mithril, and a two-player dupe in the Crafting Terminal. Not audited: villager trades and other code-only behaviour.
   - `qc_goals.py` is the "What Do You Want to Do?" page: wishes that link to quests. Add a line to `WISHES` to add one.
   - Removed as duplicates, on request: Particular, Inventory Particles, Particle Effects, Inventory Essentials. Subtle Effects draws the waterfalls now, Atmospherics the fireflies; Mouse Tweaks and Sorted cover the inventory. MossyLib is left over and nothing needs it.
-  - `options.txt` in git carries the default keybinds (J opens the quest book). It is also each player's live file, so commit only key lines.
+  - Default keys are in `minecraft/config/nexus-default-keys.txt` (J opens the quest book), listed in `KEYBINDS.md`. `options.txt` in git has no key lines any more and must stay as it is: it is each player's live file.
 - `g.tag()` merges when several modules add to one tag (it used to overwrite).
 - **Immersive Engineering, Occultism, Protection Pixel (2026-12-22):** Create moves things and makes the power, Immersive Engineering does heavy industry, and each metal part exists once.
   - `87_immersive.py`: IE's windmill, watermill, dynamo, fancy conveyors, chutes, sorters, cloche, glider, Tesla coil and razor wire are off and hidden; its parts take Create parts; its Crusher gives Create's crushed ore (3 per ore); its plates, wires, nuggets and electrum that Create or Crafts & Additions already have are hidden and removed from the `c:` tags. Steam engines, accumulators and the Clockwork Rifle need steel.
@@ -166,7 +166,7 @@ unless it's marked **PENDING**.
 - `99w_spell_ways.py` + `registered_spells.txt`: every Iron's spell needs a planned way to get it. After adding a spell mod, refresh the list with the `nexustest` word `spells`.
 - `99y_armor_climate_check.py`: every armor piece needs a temperature value (`78_climate.py`), or a line in its `FREE` list.
 - `99d_pot_milk.py`: Kaleidoscope's stockpot and wok refuse buckets, bowls and bottles as ingredients. Use the milk bottle, or lava, milk or water as `soup_base`.
-- A coat can be sewn on four times: `worldrules`, `Coats.java` (`USES`) and `SewingTableMixin.java`. The recipes give three (`99c_three_coats.py`).
+- A coat can be sewn on four times: `worldrules`, `Coats.java` (`USES`) and `SewingTableMixin.java`. The recipes give one; the bar on the item is `LimitedUses.java` and `client/UseBar.java`.
 - `nexustest` words `armor` (nothing stays after taking armor off) and `spells`.
 
 ## Rain and weather
@@ -483,7 +483,7 @@ Findings and open decisions of the audit: `AUDIT.md`.
 
 - **Later chapters rewritten too** (about 550 texts): Arcane to Convergence, magic, survival, kitchen, world, Nether, End, Upfall and storage. Facts come from the live recipes, loot tables and the mods' own guides, tooltips and Ponder texts. Check there before you write how something works: several old texts were wrong (Ars glyphs are made at the Scribe's Table; Thaumaturge starts with Salis Mundus on a bookshelf, then the Arcane Workbench, then the Thaumometer).
 - `tools/quest_retext.py`: `retext({key: text}, "qc_x.py")` replaces quest texts in the source.
-- Key names in the texts (V, C, X, B, G, I, R, Alt + K, Alt + J) are the ones in this pack's `options.txt`.
+- Key names in the texts (V, C, X, B, G, I, R, Alt + K, Alt + J) are the ones in `minecraft/config/nexus-default-keys.txt`.
 
 **Left as they were:** Immersive, Occultism, Protection Pixel, Guns, Cast and Forge, Legendary Monsters, Kaleidoscope and Gear Extras already explain their steps. `quest_flow.py` prints 647 DEAD END lines for `convergence:qol/*`, probably blocks it does not count as found.
 
@@ -754,3 +754,67 @@ The Arcane Pipe crash fix was checked in the whole pack: all pipes, pump and sip
 - Cataclysm was the only mod with ring slots of its own (`rings`). `gen/modules/00d_one_ring_slot.py` removes them, tags the Ring of Grudged for the common `ring` slots and gives those the two places: four in all.
 - In existing worlds, rings in Cataclysm's old slots go back to the inventory when the world is loaded; the others stay on. Test: `run.py ringsold ringsold`, copy its save to the next run, `run.py ringsnew ringsnew`.
 - `convergence-1.0.0.jar` changed on both sides.
+
+## 2026-12-27: update 16: capacity bars, faster storing, keys that stay, shade, hearts, Ancient Beasts
+
+### Uses left on an item (`convergence-src/worldrules`)
+- `LimitedUses.java` lists the kinds of items with a few uses (now: the coats). `client/UseBar.java` draws an upright bar at the left edge of the icon, one step per use, and the tooltip says "Sewing uses: 3 of 4 left". The usual durability bar below is not touched.
+- Another item: one more entry in `LimitedUses`. Canteens, teapots, flasks, backtanks and jars already have a bar of their own, so they are not in it.
+- One coat per recipe again (`99c_three_coats.py` is gone).
+
+### How full storage is (`convergence-src/brassterminal`, Nexus)
+- Shown in: both terminals (own screen and Nexus page), Create's Stock Keeper, and Jade's panel when you look at an Item Vault or Item Silo. Point at a bar for stored, free, most, slots and number of storages.
+- `Stats.java` counts. An empty slot counts as a stack of 64, a slot with an item as what that item stacks to, slots that hold more (drawers) as their own limit. The small light mark on a bar is the share of slots in use, when that is higher.
+- Sent only when something changed, with the contents (`Payloads.Delta`). The Stock Keeper asks every 2 seconds while it is open (`Stock.java`, linked inventories that are loaded, each once).
+- Switches: Nexus settings "Storage capacity bar"; `showCapacity` in `brassterminal-client.toml` for the terminal's own screen and the Stock Keeper; Jade's plugin settings for vaults.
+
+### Storing is faster (`brassterminal`)
+Measured with `run.py NAME big --only emi,ftbquests,brassterminal,create,create_connected,sorted,curios,backpacked` on a vault and a silo of 1,620 slots:
+
+| | before | now |
+|---|---|---|
+| Put 27 stacks in, vault | 1.6 ms | 0.8 ms |
+| Put 27 stacks in, silo | 3.4 ms | 0.7 ms |
+| Player's screen after each change, 1,500 kinds, with a search typed in | 15 ms | 0.3 ms |
+| Sent to the player after storing 27 kinds | 10,249 bytes | 150 bytes |
+
+- The search was the hitch one could see: every change searched the whole list again (`client/TerminalView.java` now remembers the result per item).
+- `StorageNetwork.Places`: one look at every slot per request instead of one per stack. It is thrown away after the request, and `insertItem` of the storage still decides about every slot.
+- `Batch.java` with `mixin/VaultMixin` and `SiloMixin`: a vault updates the comparators around it once per request, not once per slot.
+- A single shift-click costs the server about the same as before (0.4 ms).
+- A client or server without the new message still uses the old one (`Payloads.Sync`).
+
+### Keys (`nexus`): see `KEYBINDS.md`
+- An update cannot reset keys any more, and a new player gets the pack's keys. `setup.py` marks `options.txt` as skip-worktree.
+- Two actions opened something while another used the same key; new players do not have that: Living Horizons (J, K), Dynamic Surroundings' config (=), FramedBlocks' cache (F9). Players with saved keys keep theirs, so they still have the double until they change it in Controls.
+
+### Weather, seasons and heat: who does what
+| | Mod | |
+|---|---|---|
+| Seasons | Serene Seasons | 8 days per part, 24 per season. Follows the in-game day |
+| Length of day and night | Better Days | set per season by Serene Seasons Plus; Create Atmospherics' own is off |
+| Weather and where it falls | Create Atmospherics | reads Serene Seasons' season; writes the game's rain flags, so other mods see its weather |
+| Player temperature | Legendary Survival | biome, season, time, weather, wetness, height. Create Atmospherics' own temperature and hypothermia are off (one switch, `enablePlayerTemperatureEffects`), as is wind chill |
+| Crops by season | Create Atmospherics | `seasonal_crops` of Serene Seasons is off, so nothing is slowed twice |
+| Snow and ice | both | Serene Seasons decides where it is cold enough, Create Atmospherics limits it to its clouds and melts it |
+| Grass and flowers growing | Serene Seasons Plus | |
+
+Fixed:
+- Shade and rain cooled a hot player only until the first noon of the world: Legendary Survival compared the running clock with noon. `worldrules`, `mixin/ShadeMixin.java`. Now 6 degrees cooler in the shade at noon, every day.
+- All 23 BetterNether biomes were hotter than basalt deltas; Nature's Spirit's snowy tundra was hotter than plains; two BetterEnd biomes were looked up under an old name. `gen/modules/78_climate.py`, `BIOMES`.
+
+Not changed, known: tropical biomes have a temperate winter in Legendary Survival (`Tropical Seasons Enabled`). On mild winter afternoons Create Atmospherics may melt snow that Serene Seasons would keep.
+
+### Hearts (`worldrules`)
+- Order: real, broken, golden (absorption), shield, also over several rows. `client/Hearts.java`, `mixin/client/GuiHeartsMixin.java`, `BrokenHeartsMixin.java`. Only where they are drawn changes. Legendary Survival's "Append Broken/Shield Hearts To Health Bar" turns it off.
+
+### Looks
+- Boards: melon, pumpkins, wool, carpet, nether wart and honeycomb blocks are blocks that get smaller with each cut (`gen/board_models.py`, `97b`, `97c`). Carpets and wool of every color look white, because one recipe is for all colors.
+- Brushed gravel and sand look like the gravel and sand around them (`Convergence Fixes`, `assets/lootr/models/block`).
+
+### Quests
+- New chapter Ancient Beasts (after Fossils), 25 new quests, 5 moved there with their ids. Taming odds and times in the texts were read from the mod's code, not tried out.
+
+### Also
+- `fml.toml`: `earlyWindowControl = false`. With `true` the HDR mod stopped a new player's very first start.
+- Tests: `run.py NAME looks --all --packs` (`Looks.java`; `--part keys,coat,hearts,boards,gravel,vault,shade`), `big` (`Big.java`), `terminals`.

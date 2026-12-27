@@ -56,6 +56,7 @@ for j in ("nexus.jar", "nexustest.jar", "questitems.jar"):
     shutil.copy(f"{inst}/convergence-src/{j[:-4]}/{j}", f"{run}/mods/{j}")
 for j in a.jar: shutil.copy(j, run + "/mods/")
 shutil.copytree(src + "/config", run + "/config", ignore=shutil.ignore_patterns("nexus-*"))
+if os.path.exists(src + "/config/nexus-default-keys.txt"): shutil.copy(src + "/config/nexus-default-keys.txt", run + "/config/")
 if a.shaders:
     pack = "Eclipse Convergence.zip"; os.makedirs(run + "/shaderpacks"); shutil.copy(a.shaders, f"{run}/shaderpacks/{pack}")
     open(f"{run}/shaderpacks/{pack}.txt", "w").write(open(f"{src}/shaderpacks/{pack}.txt").read() + "\n" + os.environ.get("SHADER_OPTIONS", "").replace(",", "\n"))

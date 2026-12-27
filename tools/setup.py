@@ -19,6 +19,11 @@ if os.path.basename(os.path.dirname(root)) == "instances" and os.path.exists(os.
     if "\niconKey=default\n" in text:
         open(cfg, "w", encoding="utf-8", newline="\n").write(text.replace("\niconKey=default\n", f"\niconKey={KEY}\n"))
         print("chose the pack's icon in Prism")
+
+# options.txt in git is only a start for new installs. From here on the file is the player's: git leaves it alone when updating
+if os.path.isdir(os.path.join(root, ".git")) and shutil.which("git"):
+    subprocess.run(["git", "-C", root, "update-index", "--skip-worktree", "minecraft/options.txt"], stderr=subprocess.DEVNULL)
+
 failed = []
 for name in ("fetch_mods.py", "build_packs.py"):  # in this order: the packs read textures from the mods
     print(f"\n== {name}", flush=True)

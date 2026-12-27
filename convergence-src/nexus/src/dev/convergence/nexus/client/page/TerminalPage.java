@@ -1,12 +1,14 @@
 package dev.convergence.nexus.client.page;
 
 import dev.convergence.nexus.NexusMenu;
+import dev.convergence.nexus.client.ClientConfig;
 import dev.convergence.nexus.client.NexusClient;
 import dev.convergence.nexus.client.NexusScreen;
 import dev.convergence.nexus.client.Ui;
 import dev.convergence.terminal.Payloads;
 import dev.convergence.terminal.StorageNetwork;
 import dev.convergence.terminal.TerminalMenu;
+import dev.convergence.terminal.client.CapacityBar;
 import dev.convergence.terminal.client.TerminalView;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -83,6 +85,10 @@ public final class TerminalPage extends Page {
             if (hover) tip.lines = i == 0 ? tip(TerminalView.sortName(), "brassterminal.sort.hint")
                     : tip(Component.translatable(on ? "brassterminal.link.on" : "brassterminal.link.off"), "brassterminal.link.hint");
         }
+        if (bar()) {
+            CapacityBar.draw(g, menu.stats, x, y + HEAD - 2, COLS * 18, 2);
+            if (Ui.in(mx, my, x, y + HEAD - 3, COLS * 18, 4)) tip.lines = CapacityBar.tip(menu.stats);
+        }
         var font = Minecraft.getInstance().font;
         for (int r = 0; r < rows(); r++) for (int c = 0; c < COLS; c++) {
             int sx = x + c * 18, sy = y + HEAD + r * 18, i = (first + r) * COLS + c;
@@ -112,6 +118,8 @@ public final class TerminalPage extends Page {
             Ui.label(g, Component.translatable(none ? "brassterminal.none.hint" : "brassterminal.nothing.hint"), x + 6, y + HEAD + 20, w - 12, Ui.dim());
         }
     }
+
+    private boolean bar() { return menu.stats != null && menu.stats.places() > 0 && ClientConfig.get(ClientConfig.CAPACITY); }
 
     private static List<Component> tip(Component name, String hint) { return List.of(name, Component.translatable(hint).withStyle(ChatFormatting.GRAY)); }
 
