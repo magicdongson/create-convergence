@@ -24,6 +24,12 @@ if os.path.basename(os.path.dirname(root)) == "instances" and os.path.exists(os.
 if os.path.isdir(os.path.join(root, ".git")) and shutil.which("git"):
     subprocess.run(["git", "-C", root, "update-index", "--skip-worktree", "minecraft/options.txt"], stderr=subprocess.DEVNULL)
 
+# settings a new player starts with; from then on the file is theirs. HDR starts switched off, because it needs an HDR screen (F9 in the game)
+for name in os.listdir(os.path.join(root, "tools", "defaults")):
+    to = os.path.join(root, "minecraft", "config", name)
+    if not os.path.exists(to):
+        shutil.copy(os.path.join(root, "tools", "defaults", name), to)
+
 failed = []
 for name in ("fetch_mods.py", "build_packs.py"):  # in this order: the packs read textures from the mods
     print(f"\n== {name}", flush=True)

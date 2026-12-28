@@ -773,6 +773,14 @@
   "version": "7.2.11-neoforge-1.21"
  },
  {
+  "file": "entityculling-neoforge-1.12.3-mc1.21.1.jar",
+  "sha1": "70b0e98f8f44c7b2d00d9249a2c88b07ae2cf604",
+  "size": 1526850,
+  "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/pp9lpd91/entityculling-neoforge-1.12.3-mc1.21.1.jar",
+  "project": "NNAgCjsB",
+  "version": "1.12.3"
+ },
+ {
   "file": "extra-mod-integrations-all-neoforge-1.0.3+1.21.1.jar",
   "sha1": "70429571ccf7faa4c1811092739fb7d645829eef",
   "size": 316330,
@@ -871,6 +879,14 @@
   "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/k7D9pAsm/geckolib-neoforge-1.21.1-4.9.6.jar",
   "project": "8BmcQJ2H",
   "version": "4.9.6"
+ },
+ {
+  "file": "hdr_mod-neoforge-2.5.2-1.21.1.jar",
+  "sha1": "b9626ebeb2246da465443dc13d8823a199af5104",
+  "size": 1059060,
+  "url": "https://cdn.modrinth.com/data/tycXenOB/versions/ekkMvpQM/hdr_mod-neoforge-2.5.2-1.21.1.jar",
+  "project": "tycXenOB",
+  "version": "2.5.2-1.21.1+neoforge"
  },
  {
   "file": "icys-better-horses-2.1.8-neo-1.21.1.jar",
@@ -1024,6 +1040,14 @@
   "url": "https://cdn.modrinth.com/data/FoVacERa/versions/fTRMVgyZ/lionfishapi-3.1.jar",
   "project": "FoVacERa",
   "version": "3.1"
+ },
+ {
+  "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+  "sha1": "97212e45c963730bbfc7c44780df99317814c21b",
+  "size": 774220,
+  "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/DDUrRVCA/lithium-neoforge-0.15.4%2Bmc1.21.1.jar",
+  "project": "gvQqBUqZ",
+  "version": "mc1.21.1-0.15.4-neoforge"
  },
  {
   "file": "lithostitched-1.8.1-neoforge-21.1.jar",
