@@ -31,7 +31,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * A click asks the server to fill the grid. What can be made is worked out in small steps, a few milliseconds each tick.
  */
 final class RecipeBook {
-    static final int TOP = 68, COLS = 5;
+    static final int TOP = 82, COLS = 5;
     private static final long BUDGET = 3_000_000; // nanoseconds per tick
 
     /** A result and the recipes for it. */

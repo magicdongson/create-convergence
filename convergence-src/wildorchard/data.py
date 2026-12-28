@@ -15,23 +15,30 @@ FRUIT = {
     "lemon": (W + "lemon", "lemon_slice", "minecraft:acacia_log", ["minecraft:acacia_leaves", "?natures_spirit:palo_verde_leaves", "?natures_spirit:ghaf_leaves"]),
     "cherry": (W + "cherries", "pitted_cherries", "minecraft:cherry_log", ["minecraft:cherry_leaves", "minecraft:azalea_leaves", "minecraft:flowering_azalea_leaves", "?subterrous:white_azalea_leaves", "?subterrous:yellow_azalea_leaves"]),
 }
-def blob(radius, height, offset=0): return dict(type="minecraft:blob_foliage_placer", radius=radius, offset=offset, height=height)
-def ball(radius, height, offset=1): return dict(type="minecraft:fancy_foliage_placer", radius=radius, offset=offset, height=height)
-def straight(base, a=1, b=0): return dict(type="minecraft:straight_trunk_placer", base_height=base, height_rand_a=a, height_rand_b=b)
-def branched(base, a=2, b=0): return dict(type="minecraft:fancy_trunk_placer", base_height=base, height_rand_a=a, height_rand_b=b)
-def forked(base, a=1, b=1): return dict(type="minecraft:forking_trunk_placer", base_height=base, height_rand_a=a, height_rand_b=b)
-
-
-# Every fruit grows in three sizes: (chance, trunk, crown); the last one takes the rest. Low branches stay within reach of a player
-# on the ground (6 blocks) on every size, and no leaf is more than 6 blocks from the trunk, or it would decay.
+def trunk(base, more, limbs=(0, 0), reach=(1, 2), low=3, lean=.4, rise=.5):
+    """base to base + more blocks high; limbs, reach: from, to; low: height of the lowest limb; rise: chance that a limb climbs with each block."""
+    return dict(type=W + "orchard_trunk", base_height=base, height_rand_a=more, height_rand_b=0, lean=lean, fewest_limbs=limbs[0], most_limbs=limbs[1],
+                shortest_limb=reach[0], longest_limb=reach[1], lowest_limb=low, rise=rise)
+def crown(radius, height, offset=1, taper=0, uneven=.6):
+    """radius: number or (from, to); taper: above 0 narrow at the top, below 0 narrow at the bottom."""
+    return dict(type=W + "orchard_crown", radius=radius if isinstance(radius, int) else {"type": "minecraft:uniform", "min_inclusive": radius[0], "max_inclusive": radius[1]}, offset=offset, height=height, taper=taper, uneven=uneven)
+# Every fruit grows in three sizes: (chance, trunk, crown); the last one takes the rest. Each tree leans, branches and rounds off by chance
+# (OrchardTrunk, OrchardCrown), but keeps what tells its fruit apart. Some leaves stay within reach of a player on the ground (6 blocks) on every size.
 TREE = {
-    "apple": [(.3, straight(4), ball(2, 3)), (.4, straight(6), ball(3, 5)), (1, branched(8, 3), ball(2, 6, 4))],     # round and broad, old ones branch
-    "pear": [(.3, straight(5), ball(2, 5)), (.4, straight(7), ball(2, 7)), (1, straight(10, 2), ball(2, 10))],     # a slim column
-    "plum": [(.35, forked(4, 1, 0), ball(2, 3)), (.4, forked(5), ball(2, 4)), (1, branched(8, 1), ball(2, 6, 3))],   # splits low, spreads
-    "orange": [(.3, straight(4), ball(2, 4)), (.4, straight(6), ball(3, 5)), (1, straight(8), ball(3, 7))],          # a dense ball
-    "lemon": [(.4, straight(3), blob(2, 3, 1)), (.4, straight(5), blob(2, 4, 1)), (1, forked(6), ball(2, 5))],       # small and pointed, old ones split
-    "cherry": [(.3, straight(5), ball(2, 4)), (.4, forked(7, 1, 0), ball(2, 5)), (1, branched(11, 3), ball(2, 7, 4))],  # the biggest of all
+    # round and broad, old ones with strong limbs all around
+    "apple": [(.3, trunk(4, 1, (0, 1)), crown(2, 4)), (.45, trunk(5, 2, (1, 3), (2, 3)), crown((2, 3), 5)), (1, trunk(7, 2, (3, 5), (2, 4), lean=.6), crown(3, 5))],
+    # slim and pointed, hardly any limbs
+    "pear": [(.3, trunk(5, 1, lean=.2), crown((1, 2), 5, taper=.3)), (.4, trunk(7, 2, (0, 2), (1, 1), lean=.3), crown(2, 7, taper=.35)), (1, trunk(9, 3, (1, 3), (1, 2), lean=.4, rise=.8), crown(2, 10, taper=.35))],
+    # splits low and spreads
+    "plum": [(.35, trunk(3, 1, (1, 2), (1, 2), 1, rise=.8), crown(2, 3)), (.4, trunk(4, 2, (2, 3), (2, 3), 1, rise=.8), crown(2, 4)), (1, trunk(6, 2, (3, 5), (2, 4), 2, .6, .7), crown((2, 3), 4))],
+    # dense and full down to the ground
+    "orange": [(.3, trunk(4, 1, lean=.2), crown(2, 4, uneven=.45)), (.4, trunk(5, 2, (0, 2), (1, 2), lean=.3), crown(3, 6, uneven=.5)), (1, trunk(7, 2, (1, 3), (1, 3), lean=.4), crown(3, 7, uneven=.5))],
+    # small, crooked and open
+    "lemon": [(.4, trunk(3, 1, lean=.5), crown(2, 4, taper=.4, uneven=.7)), (.4, trunk(4, 1, (0, 2), (1, 2), 2, .6), crown(2, 4, taper=.4, uneven=.7)), (1, trunk(5, 2, (2, 3), (2, 3), 2, .7), crown(2, 5, taper=.4, uneven=.7))],
+    # the biggest of all, wide under a flat top
+    "cherry": [(.3, trunk(5, 1, (0, 2), (1, 2)), crown(2, 4, taper=-.15)), (.4, trunk(6, 2, (2, 4), (2, 3), rise=.6), crown((2, 3), 5, taper=-.15)), (1, trunk(8, 3, (4, 6), (3, 4), 3, .7, .6), crown(3, 5, 1, -.15))],
 }
+BONUS_SEED = .25  # chance of one more seed when a fruit is sliced
 
 
 def save(path, data):
@@ -67,13 +74,17 @@ def dry(what, out, mod=None):
     recipe(f"dried/{out}_tray", {**extra, "type": "kaleidoscope_cookery:bamboo_tray", "subtype": "drying", "duration": 1800, "ingredient": item(what), "result": stack(W + out)})
 
 
-def guests(slices, jams, juices, dried, compost):
+def guests(slices, jams, juices, dried, compost, bonus):
     """Fruit that other mods grow. Olives cannot be sliced, so the board takes out the stone instead."""
     def when(mod, name, data): recipe(name, {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": m} for m in mod.split()], **data})
 
-    def cut(mod, fruit, model, *results):
+    def cut(mod, fruit, model, *results, seed=None):
+        """seed: comes along once, and sometimes once more"""
+        if seed:
+            results += (stack(seed),)
+            bonus[fruit] = {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": mod}], "seed": seed, "chance": BONUS_SEED}
         when(mod, "chopping_board/" + model, {"type": "kaleidoscope_cookery:chopping_board", "ingredient": item(fruit), "cut_count": 3, "model_id": W + model, "result": list(results)})
-        when(mod + " create", "create/" + model, {"type": "create:cutting", "ingredients": [item(fruit)], "processing_time": 50, "results": list(results)})
+        when(mod + " create", "create/" + model, {"type": "create:cutting", "ingredients": [item(fruit)], "processing_time": 50, "results": list(results) + ([{**stack(seed), "chance": BONUS_SEED}] if seed else [])})
 
     def cook(mod, name, station, parts, out, n=1, carrier=None):
         when(mod, f"{station}/{name}", {"type": "kaleidoscope_cookery:" + station, "ingredients": [item(p) for p in parts], "result": stack(out, n), **({"carrier": item(carrier)} if carrier else {})})
@@ -82,7 +93,7 @@ def guests(slices, jams, juices, dried, compost):
 
     olive, coconut, glass = W + "pitted_olives", W + "coconut_slice", "minecraft:glass_bottle"
     NS = "natures_spirit"
-    cut(NS, NS + ":olives", "olive", stack(olive, 2), stack(W + "olive_pit"))
+    cut(NS, NS + ":olives", "olive", stack(olive, 2), seed=W + "olive_pit")
     cook(NS, "marinated_olives", "stockpot", [olive] * 4 + ["kaleidoscope_cookery:oil", "#c:crops/onion"], W + "marinated_olives", 3, glass)
     cook(NS, "olive_focaccia", "pot", ["#c:foods/dough"] * 2 + [olive] * 3 + ["#c:crops/tomato"], W + "olive_focaccia", 2)
     when(NS, "olive_salad", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [item(i) for i in (olive, olive, "#c:crops/tomato", "#c:crops/cabbage", "#c:crops/onion", "minecraft:bowl")], "result": stack(W + "olive_salad")})
@@ -92,7 +103,7 @@ def guests(slices, jams, juices, dried, compost):
     when(NS, "coconut_macaroon", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [item(i) for i in (coconut, coconut, "minecraft:sugar", "#c:eggs")], "result": stack(W + "coconut_macaroon", 4)})
     for mod, fruit, name, seed in (("betternether", "betternether:black_apple", "black_apple", "betternether:black_apple_seed"), ("upfall", "upfall:gildfruit", "gildfruit", W + "gildfruit_seeds")):
         s = f"{W}{name}_slice"
-        cut(mod, fruit, name, stack(s, 4), stack(seed))
+        cut(mod, fruit, name, stack(s, 4), seed=seed)
         cook(mod, name + "_jam", "stockpot", [s] * 4 + ["minecraft:sugar"] * 2, f"{W}{name}_jam", 3, glass)
         cook(mod, name + "_juice", "stockpot", [s] * 4 + ["minecraft:sugar"], f"{W}{name}_juice", 3, glass)
         slices.append(s); jams.append(f"{W}{name}_jam"); juices.append(f"{W}{name}_juice"); compost[s] = .3; drink(name + "_slice", 1, .25); drink(name + "_juice", 6, 3)
@@ -176,7 +187,7 @@ def teas():
 
 def main():
     shutil.rmtree(DATA, ignore_errors=True)
-    seeds_all, slices, jams, juices, pies, fruits, leaves, saplings, hanging, dried, compost = [], [], [], [], [], [], [], [], [], [], {}
+    seeds_all, slices, jams, juices, pies, fruits, leaves, saplings, hanging, dried, compost, bonus = [], [], [], [], [], [], [], [], [], [], {}, {}
     for name, (fruit, cut, log, hosts) in FRUIT.items():
         s = W + cut
         seeds = W + name + ("_pit" if name in ("plum", "cherry") else "_seeds")
@@ -187,7 +198,8 @@ def main():
         tag(f"wildorchard/tags/block/bears/{name}", hosts)
         # chopping: four pieces and always something to plant
         recipe("chopping_board/" + cut, {"type": "kaleidoscope_cookery:chopping_board", "ingredient": item(fruit), "cut_count": 3, "model_id": W + name, "result": [stack(s, 4), stack(seeds)]})
-        recipe("create/" + cut, {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "create"}], "type": "create:cutting", "ingredients": [item(fruit)], "processing_time": 50, "results": [stack(s, 4), stack(seeds)]})
+        recipe("create/" + cut, {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "create"}], "type": "create:cutting", "ingredients": [item(fruit)], "processing_time": 50, "results": [stack(s, 4), stack(seeds), {**stack(seeds), "chance": BONUS_SEED}]})
+        bonus[fruit] = {"seed": seeds, "chance": BONUS_SEED}
         jam = W + name + "_jam"
         jams.append(jam)
         pot(name + "_jam", [s] * 4 + ["minecraft:sugar"] * 2, jam)
@@ -222,7 +234,7 @@ def main():
         save(f"wildorchard/worldgen/configured_feature/{name}_tree.json", {"type": "minecraft:random_selector", "config": {"features": sizes[:-1], "default": sizes[-1]["feature"]}})
 
     # apple pie, apple cider, apple juice and fruit salad already have a recipe elsewhere in the pack: no second one here
-    guests(slices, jams, juices, dried, compost)
+    guests(slices, jams, juices, dried, compost, bonus)
     coffee_seeds, coffee_foods = coffee(compost)
     coffee_foods += teas()
     tag("wildorchard/tags/item/dried_fruit", dried)
@@ -231,6 +243,8 @@ def main():
     tag("wildorchard/tags/item/jam_toasts", toasts)
     compost.update({d: .3 for d in dried})
     save("neoforge/data_maps/item/compostables.json", {"values": {k: {"chance": v} for k, v in compost.items()}})
+
+    save("wildorchard/data_maps/item/bonus_seed.json", {"values": bonus})
 
     for t, v in {"c/tags/item/foods/fruit": fruits, "c/tags/item/foods/pie": [p + "_slice" for p in pies], "c/tags/item/foods/edible_when_placed": pies, "c/tags/item/drinks/juice": juices, "c/tags/item/seeds": seeds_all + [W + "olive_pit", W + "gildfruit_seeds"] + coffee_seeds,
                  "c/tags/item/foods": coffee_foods + slices + jams + toasts + juices + dried + [p + "_slice" for p in pies] + [W + n for n in ("honey_glazed_carrots", "black_apple_crumble", "root_fruit_stew", "golden_fruit_salad", "pitted_olives", "marinated_olives", "olive_focaccia", "olive_salad", "coconut_water", "coconut_macaroon")], "minecraft/tags/item/leaves": leaves,

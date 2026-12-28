@@ -164,7 +164,7 @@ final class Quests {
         p = middle(tasks.get(0));
         ask("task", p[0], p[1], q, true);
 
-        q = show("Blaze Burner");
+        q = show("Empty Blaze Burner");
         p = null;
         for (Widget w : widgets("QuestDescriptionTextField")) if ((p = seek(w, 3)) != null) break;
         check("a name in the text is live", p != null);
@@ -181,25 +181,9 @@ final class Quests {
         for (Widget w : widgets("QuestButton")) if ((icon = seek(w, 6)) != null) break;
         check("a quest on the page has a live icon", icon != null);
         if (icon != null) ask("map icon", icon[0], icon[1], null, false);
-        for (String t : new String[]{"Pressed for Time", "Crushing Wheels", "Heavy Metal", "Orbital", "Table for One", "Patch Job", "Laundry Day"}) { show(t); shot("s_" + t.replace(' ', '_')); }
+        for (String t : new String[]{"Pressed for Time", "Crushing Wheels", "Heavy Metal", "Orbital", "Laundry Day"}) { show(t); shot("s_" + t.replace(' ', '_')); }
 
-        Quest wood = show("Knock on Wood");
-        boolean went = false;
-        for (Widget w : widgets("QuestDescriptionTextField")) {
-            double[] b = client(() -> new double[]{w.getX(), w.getY(), w.width, w.height});
-            for (double x = b[0] + 40; x < b[0] + b[2] && !went; x += 12) for (double y = b[1] + 4; y < b[1] + b[3] && !went; y += 9) {
-                if (book().getViewedQuest() != wood) break;
-                double fx = x, fy = y;
-                if (!client(() -> { book().updateGui((int) fx, (int) fy, 0F); return w.isMouseOver(); })) continue;
-                click(x, y, 0);
-                until(() -> book() == null || book().getViewedQuest() != wood, 400); // the recipe screen may take a moment in the full pack
-                if (client(() -> book() == null)) until(Quests::emi, 3000);
-                if (emi()) { key(GLFW.GLFW_KEY_ESCAPE); until(() -> book() != null, 4000); sleep(400); break; }
-                went = client(() -> book() != null && book().getViewedQuest() == quest("Table Manners"));
-            }
-            if (went) break;
-        }
-        check("the Next line leads to the next quest", went);
+        // "Next" links: see NextLink
 
         Chapter web = client(() -> ClientQuestFile.getInstance().getAllChapters().stream().filter(c -> c.getTitle().getString().contains("Mod Map")).findFirst().orElseThrow());
         run(() -> { book().closeQuest(); book().selectChapter(web); });

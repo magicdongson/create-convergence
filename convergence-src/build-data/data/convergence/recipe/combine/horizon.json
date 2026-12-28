@@ -1,0 +1,46 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    " MGM ",
+    "MaXbM",
+    " MGM "
+  ],
+  "key": {
+    "M": {
+      "item": "supergear:convergent_alloy"
+    },
+    "G": {
+      "item": "minecraft:nether_star"
+    },
+    "X": {
+      "item": "supergear:convergence_core"
+    },
+    "a": {
+      "item": "combine:last_light"
+    },
+    "b": {
+      "item": "combine:doomspeaker"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "combine:horizon"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "combine"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "supergear"
+    }
+  ]
+}

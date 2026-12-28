@@ -89,9 +89,9 @@ chapter("metals", "&7Lead, Silver and Alloys", OG + "silver_mirror", "world", "O
       icon=OG + "dark_grimstone_bricks", opt=True),
     Q("og.electrum", f"item:{OG}electrum_chestplate", "Electrum Gear", "Electrum upgrades &bdiamond&r tools and armor at a Smithing Table, as an alternative to netherite. "
       "The armor makes you faster, and the tools hit harder the faster you move.\n"
-      "The &6Electrum Upgrade Template&r is in Woodland Mansion chests (70%), and diamonds copy it. EMI shows how this pack makes Electrum Ingots.",
+      "The &6Electrum Upgrade Template&r has its own quest before this one.",
       ["og.mirror", "og.template"], 4, 4, size=1.5, sh="gear", xp=200),
-    Q("og.template", f"item:{OG}electrum_upgrade_smithing_template", None, "Look in the chests of a Woodland Mansion. Copy it with seven diamonds, so one is enough for all your gear.", (), 6, 6, xp=80),
+    Q("og.template", f"item:{OG}electrum_upgrade_smithing_template", None, "Look in the chests of a Woodland Mansion: seven in ten have one. Copy it with seven diamonds, so one is enough for all your gear.", (), 6, 6, xp=80),
     Q("og.speed", f"item:{OG}speedometer", None, "A compass and an electrum ingot. Hold it on a train to see how fast you go.", "og.electrum", 6, 4, opt=True),
 
     Q("al.forge", f"item:{AL}forge", "Alloy Forge", "&6Alloyed&r adds Bronze and Steel, made in this new workstation. Bronze makes early tools, swords and armor, and instruments too. Steel makes stronger gear and structures.\n"
@@ -121,7 +121,7 @@ chapter("legends", "&cLegendary Monsters", LM + "eye_of_moss", "world", "Bosses 
       "lm.frost", 4, -4, opt=True),
     Q("lm.moss", f"kill:{LM}overgrown_colossus", "Overgrown Colossus", "Lives deep in the jungle and can poison you. At half and at a quarter of its health it calls a Mossy Golem. Drops the &aNature Crystal&r: the trophy of the &aNature orb&r, and the stone of the Poisonward Ring.",
       "lm.eyes", 6, -2, size=1.25, hide=True),
-    Q("lm.totem", f"item:{LM}totem_of_moss", None, "Right-click to summon a Mossy Golem that fights beside you and makes young crops grow faster. It can be called again if it dies. "
+    Q("lm.totem", f"item:{LM}totem_of_moss", None, "Right-click to summon a Mossy Golem. It is yours from the start, fights beside you and makes young crops grow faster. Right-click it to make it sit, wander or stand guard. It can be called again if it dies. "
       "It takes an Earth Essence from Ars Nouveau. The Nature Crystal also makes the Mossy Hammer and the Mossy Chestplate.", "lm.moss", 6, -4, opt=True),
     Q("lm.cloud", f"kill:{LM}cloud_golem", "Cumulonimbus", "The Cloud Golem of the mountain temples. It drops explosive clouds on you; in its second phase it fights with both arms and calls lightning. "
       "Drops the &fAir Rune&r, also used for the Expulsion Ring, and two or more &fCloud Rods&r. Hovering Hurricanes drop rods too.", "lm.eyes", 8, -2, size=1.25, hide=True),
@@ -136,8 +136,8 @@ chapter("legends", "&cLegendary Monsters", LM + "eye_of_moss", "world", "Bosses 
     Q("lm.key", f"item:{LM}somber_key", None, "The Paladin sleeps behind a &8Somber Trapdoor&r in the Collapsed Kingdom. The &eBeheaded Knight&r drops the key's blade and the &eResurrected Knight&r its ring; both walk the rooms around the door. "
       "Put the parts together and right-click the middle of the door.", "lm.eyes", 2, 2, xp=60),
     Q("lm.knight", f"item:{LM}knight_summoner", "Knights and Guards", "A Haunted Knight drops half a sword blade (Knight's Sword); a Haunted Guard drops half a long stick (Golden Halberd). "
-      "Either one with a Corrupted Soul and a Spirit Attuned Gem makes a summoner. Tame the summoned Knight or Guard with iron ingots; right-click to make it stay or follow. "
-      "Shift-right-click with a gem or ingot to recolour its armor.", "lm.paladin", 4, 4, xp=80),
+      "Either one with a Corrupted Soul and a Spirit Attuned Gem makes a summoner. Sneak and right-click the summoned Knight or Guard with iron ingots to tame it; one in three works. It fights for you. Sneak and right-click it to make it sit, wander, guard or follow. "
+      "Do the same with a gem or ingot to recolour its armor.", "lm.paladin", 4, 4, xp=80),
     Q("lm.sentinel", f"kill:{LM}dune_sentinel", "Dune Sentinel", "An ancient war machine in the Ruined Pyramid, in the desert. Drops the &eCrystal of Sandstorm&r, also a trophy for the &3Cooldown orb&r; Bombers there drop Ancient Sandstone Shards.",
       "lm.eyes", 6, 2, size=1.25, hide=True),
     Q("lm.cannon", f"item:{LM}sand_cannon", None, "Crystal of Sandstorm, sandstone shards and &8Blackpowder&r from Iron's Artifice. The same parts make the Blastproof Helmet.", "lm.sentinel", 6, 4, opt=True),
@@ -145,7 +145,7 @@ chapter("legends", "&cLegendary Monsters", LM + "eye_of_moss", "world", "Bosses 
     Q("lm.nether", "check", "Nether Lairs", "Four lairs wait in the Nether. Bring fire resistance.", ["lm.intro", "bn.intro"], 0, 7, icon=LM + "eye_of_soul", xp=30, hide=True),
     Q("lm.skeleto", f"kill:{LM}skeletosaurus", "Skeletosaurus", "A prehistoric skeleton in its nest in a soul sand valley. Drops at least two &fDinosaur Bones&r: a club, a shield, or an egg.",
       "lm.nether", 2, 7, size=1.25),
-    Q("lm.raptor", f"item:{LM}skeletosaurus_egg", "Skeloraptor", "Crafted from Dinosaur Bones. It hatches faster on soul sand. Tame the Skeloraptor with raw beef and ride it once grown: "
+    Q("lm.raptor", f"item:{LM}skeletosaurus_egg", "Skeloraptor", "Crafted from Dinosaur Bones. It hatches faster on soul sand. Tame the Skeloraptor with any raw meat, one in three works, and ride it once grown, without a saddle: "
       "very fast, a higher jump than a horse, and it heals by itself.", "lm.skeleto", 2, 9, xp=80),
     Q("lm.fungus", f"kill:{LM}warped_fungussus", "Warped Fungussus", "A walking mushroom of the warped forest that teleports after it attacks. Its cap part makes the &5Entity Warper&r, and goes into Thaumaturge's Hand Mirror.",
       "lm.nether", 4, 7, size=1.25, hide=True),
@@ -175,8 +175,8 @@ chapter("legends", "&cLegendary Monsters", LM + "eye_of_moss", "world", "Bosses 
 art.strip("st_kaleido", "Cook by hand", [(KC + "stove", "Stove"), (KC + "pot", "Wok"), (KC + "stockpot", "Stockpot"), (KC + "steamer", "Steamer"), (KC + "teapot", "Teapot")], (240, 180, 80))
 chapter("kaleido", "&eKaleidoscope Kitchen", KC + "pot", "world", "The one kitchen: Kaleidoscope Cookery, Nether and Chinese Food", [
     Q("kc.intro", "check", "Cooking by Hand", "&6Kaleidoscope Cookery&r is a hands-on kitchen: you oil the wok, stir, cover the pot and serve. Dishes come out Poor, Standard, Excellent or Superb.\n@img:st_kaleido\n"
-      "---\nWrong ingredients or cooking too long gives a Suspicious Stir-Fry or Dark Cuisine. This is the pack's only kitchen: every Farmer's Delight and add-on dish "
-      "cooks here too, soups in the stockpot and the rest in the wok, and all kitchens share one tomato, one rice and one lettuce.",
+      "---\nWrong ingredients or cooking too long gives a Suspicious Stir-Fry or Dark Cuisine. Every Farmer's Delight and add-on dish cooks here too, "
+      "and all kitchens share one tomato, one rice and one lettuce.",
       (), 0, 0, size=1.5, sh="gear", icon=KC + "pot", xp=30),
     Q("kc.stove", f"item:{KC}stove", None, "Cobblestone around a campfire. Light it with flint and steel. Every cooking block here needs heat under it; a campfire works too.", "kc.intro", 2, -2),
     Q("kc.knife", f"item:{KC}iron_kitchen_knife", None, "Kill pigs, piglins or hoglins with it to get &6Oil&r. It also cuts meat on the Chopping Board. Gold, diamond and netherite knives exist.", "kc.intro", 2, 2),

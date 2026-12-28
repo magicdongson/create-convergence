@@ -1,0 +1,80 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "GaG",
+    "bXc",
+    "MdM"
+  ],
+  "key": {
+    "M": {
+      "item": "thaumaturge:ingot_thaumium"
+    },
+    "G": {
+      "item": "occultism:iesnium_ingot"
+    },
+    "X": {
+      "item": "irons_spellbooks:blood_vial"
+    },
+    "a": {
+      "item": "thaumaturge:crimson_blade"
+    },
+    "b": {
+      "item": "cataclysm:athame"
+    },
+    "c": {
+      "item": "create_thaumaturgy:flux_syringe_blade"
+    },
+    "d": [
+      {
+        "item": "occultism:butcher_knife"
+      },
+      {
+        "item": "occultism:iesnium_butcher_knife"
+      },
+      {
+        "item": "farmers_spell:echoing_knife"
+      }
+    ]
+  },
+  "result": {
+    "count": 1,
+    "id": "combine:bloodrite"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "combine"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_thaumaturgy"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmers_spell"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ]
+}

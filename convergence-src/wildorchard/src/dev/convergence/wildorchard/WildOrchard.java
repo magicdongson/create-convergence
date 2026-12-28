@@ -1,5 +1,7 @@
 package dev.convergence.wildorchard;
 
+import dev.convergence.wildorchard.mixin.CrownTypeAccess;
+import dev.convergence.wildorchard.mixin.TrunkTypeAccess;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
@@ -26,6 +28,8 @@ import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
+import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
@@ -38,6 +42,7 @@ import net.neoforged.neoforge.common.BasicItemListing;
 import net.neoforged.neoforge.event.village.WandererTradesEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 import vectorwing.farmersdelight.common.block.PieBlock;
 
 @Mod(WildOrchard.ID)
@@ -47,6 +52,10 @@ public final class WildOrchard {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, ID);
     private static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, ID);
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
+    private static final DeferredRegister<TrunkPlacerType<?>> TRUNKS = DeferredRegister.create(Registries.TRUNK_PLACER_TYPE, ID);
+    private static final DeferredRegister<FoliagePlacerType<?>> CROWNS = DeferredRegister.create(Registries.FOLIAGE_PLACER_TYPE, ID);
+    static final DeferredHolder<TrunkPlacerType<?>, TrunkPlacerType<OrchardTrunk>> TRUNK = TRUNKS.register("orchard_trunk", () -> TrunkTypeAccess.create(OrchardTrunk.CODEC));
+    static final DeferredHolder<FoliagePlacerType<?>, FoliagePlacerType<OrchardCrown>> CROWN = CROWNS.register("orchard_crown", () -> CrownTypeAccess.create(OrchardCrown.CODEC));
     private static final List<Supplier<Item>> SHOWN = new ArrayList<>();
     static final DeferredHolder<Block, CoffeeBushBlock> COFFEE_BUSH = BLOCKS.register("coffee_bush", () -> new CoffeeBushBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT)
         .noCollission().noOcclusion().instabreak().randomTicks().sound(SoundType.SWEET_BERRY_BUSH).ignitedByLava().pushReaction(PushReaction.DESTROY)));
@@ -131,6 +140,9 @@ public final class WildOrchard {
         ITEMS.register(bus);
         FEATURES.register(bus);
         TABS.register(bus);
+        TRUNKS.register(bus);
+        CROWNS.register(bus);
+        bus.addListener((RegisterDataMapTypesEvent e) -> e.register(BonusSeed.MAP));
         container.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
         NeoForge.EVENT_BUS.addListener(Wild::tick);
         // coffee only grows wild in new chunks; an old world gets it from the trader

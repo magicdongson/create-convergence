@@ -525,3 +525,37 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 012 were written af
 - Instead of: keeping them for the second reward. Items asked for twice for a different lesson stay, for example the Mechanical Arm at the Enchanting Apparatus
 - Where: `quest_merge.py`, used by `gen_quests.py`. Their lines in `quest_rewards.py` are gone
 - To change it: take the line out of `MERGE` (or the name out of `SPOILS`) and give the quest its reward line back. It gets its old id
+
+### QUESTS-059: No reward finishes another quest
+- Date, status: 2026-12-28, Active
+- Decided by: this agent; the wish is the user's ("prevent one quest from completing another via their rewards")
+- Choice: no reward is an item that any quest asks for. 74 items were, in 574 rewards of 497 quests. One table, `INSTEAD`, swaps each for something of about the same worth that nobody asks for: raw iron for iron ingots, lanterns for torches, rabbit hide for leather, copper sheets for iron sheets, steel plates for steel ingots. The generator stops when a reward is an item of another quest, or brings an advancement of another quest by being held or eaten. The one exception is the Creative Blaze Cake of the full Convergence Armor: that armor already took four of them
+- Why: every quest is open from the start, and an item quest counts what lies in the inventory, however it came there
+- Instead of: a mod that remembers which items were a reward. It would have to mark the stacks, so they no longer stack with others, or count per player and be wrong as soon as the items went through a chest. "Only from crafting" and "hand in" would undo quests for people who find or buy the item. A reward can still be worked into something a quest asks for; that is playing
+- Where: `quest_rewards.py` (`INSTEAD`, `MAY_FINISH`, `finishers`, `problems`). The ids of quests, tasks and rewards are the same, so what was claimed stays claimed
+- To change it: the line in `INSTEAD`. The generator says when a new quest needs one or an old line is no longer needed
+
+### QUESTS-060: The book tells everything once (second round)
+- Date, status: 2026-12-28, Active
+- Decided by: this agent; the wish is the user's ("remove duplicate quests or unify sections")
+- Choice: 21 quests go. Ten asked for an item another quest already asks for (`MERGE`), eleven explained what another quest explains (`TOPIC`): graves, EMI, TreeChop, biome titles, cosmetic armor, the pocket calendar, the skill menu and its tab in Nexus, wolfram and mithril nuggets. What only the lost quest said moved into the one that stays, and a link stands at the old place on other pages. Texts that stood in many quests (how an Eye is thrown, how an Upgrade Orb is made) stand once in the quest before them
+- Why: one pick-up ticked two quests, and the same tip was read two or three times
+- Instead of: a different item for each twin, which only hides the double. The two kitchen chapters stay apart: one is the way through the Kaleidoscope kitchen, the other the farm and the Farmer's Delight dishes; they link to each other
+- Where: `quest_merge.py`, and the texts in `qc_main.py`, `qc_magic.py`, `qc_tech.py`, `qc_guides.py`, `qc_world.py`
+- To change it: take the line out of `MERGE` or `TOPIC`; a quest that comes back needs a reward line in `quest_rewards.py` again. No id of a quest that stays has changed
+### QUESTS-061: Each tier page says what changes, why, and what to expect, in numbers
+- Date, status: 2026-12-28, Active
+- Decided by: this agent; the wish is the user's (say what changes in "The World Is Changing" if it is not told elsewhere)
+- Choice: the first page of `tiers` explains elites once; each tier quest lists its own elites with health, hit and drops. Tier 2 has a page on the crimson patrols (from day 20). Names, health and hits are read from `96b_world_tiers.py` when the book is made
+- Why: numbers typed by hand go wrong as soon as the table changes
+- Instead of: one long page about all tiers, which gives away what comes later
+- Where: `qc_tiers.py`
+- To change it: the numbers in `gen/modules/96b_world_tiers.py`, the words and drops in `qc_tiers.py`
+### QUESTS-062: Taming is told where you meet the creature, with one new quest for the basics
+- Date, status: 2026-12-28, Active
+- Decided by: this agent; the wish is the user's (add taming info to the fitting quests)
+- Choice: foods, odds and gains stand in the quest of each creature (dinosaurs, Cataclysm pets, familiars, horses, Legendary Monsters); the Naturalist animals stand in the Whistle quest. One new quest, `an.pets` (any tamed animal), holds the basics and the vanilla animals. All numbers were read from the code of the installed versions
+- Why: the vanilla animals had no fitting quest, and one quest per animal would be 40 more
+- Instead of: a taming chapter, which would tell again what the other chapters tell
+- Where: `qc_new.py`, `qc_main.py`, `qc_guides.py`, `qc_world.py`, `qc_magic.py`, `qc_occult.py`, `quest_rewards.py`, `quest_layout.json`
+- To change it: edit the text; after an update of one of these mods the odds must be read again

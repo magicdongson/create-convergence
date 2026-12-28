@@ -17,7 +17,7 @@
 			y: -6.327d
 		}
 	]
-	order_index: 44
+	order_index: 45
 	progression_mode: "flexible"
 	quest_links: [
 		{
@@ -25,6 +25,15 @@
 			id: "1641682A8EEEAE96"
 			linked_quest: "1CBB110D23B01656"
 			x: 2.0d
+			y: -3.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+		{
+			hide_dependency_lines: true
+			id: "609BF6FF5C143155"
+			linked_quest: "17BF007DB7CF17B3"
+			x: -2.0d
 			y: -3.0d
 			size: 1.0d
 			shape: "rsquare"
@@ -64,7 +73,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["1CBB110D23B01656", "130446D8A60FC0D2"]
+			dependencies: ["1CBB110D23B01656", "545C9390A5EB3769", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "6F0EE42A89584E3C"
 			rewards: [
@@ -73,7 +82,7 @@
 					id: "055F98F726D08F9C"
 					item: {
 						count: 1
-						id: "minecraft:string"
+						id: "minecraft:feather"
 					}
 					type: "item"
 				}
@@ -106,7 +115,7 @@
 			y: -4.0d
 		}
 		{
-			dependencies: ["1CBB110D23B01656", "130446D8A60FC0D2"]
+			dependencies: ["1ED9EF404FB597D7", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "49056266921E921D"
 			optional: true
@@ -155,11 +164,11 @@
 			id: "1ED9EF404FB597D7"
 			rewards: [
 				{
-					count: 6
+					count: 2
 					id: "234903DE528DC0A8"
 					item: {
 						count: 1
-						id: "minecraft:string"
+						id: "minecraft:white_wool"
 					}
 					type: "item"
 				}
@@ -216,40 +225,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["545C9390A5EB3769", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "5DB6615543AB2D5C"
-			rewards: [
-				{
-					count: 8
-					id: "23EE2757E4709922"
-					item: {
-						count: 1
-						id: "minecraft:oak_log"
-					}
-					type: "item"
-				}
-				{
-					id: "7F9FDE2A44023F21"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "18DFB3EBB0E99220"
-					item: {
-						count: 16
-						id: "minecraft:stick"
-					}
-					type: "item"
-				}
-			]
-			x: -2.0d
-			y: -3.0d
-		}
-		{
-			dependencies: ["5DB6615543AB2D5C", "130446D8A60FC0D2"]
+			dependencies: ["17BF007DB7CF17B3", "545C9390A5EB3769", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "58DB17022656010E"
 			rewards: [
@@ -282,7 +258,7 @@
 			y: -4.0d
 		}
 		{
-			dependencies: ["5DB6615543AB2D5C", "130446D8A60FC0D2"]
+			dependencies: ["328D00AE7B43E0D0", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "73BE4218D86F2227"
 			rewards: [
@@ -407,11 +383,11 @@
 			id: "4C375F3764D1926B"
 			rewards: [
 				{
-					count: 3
+					count: 9
 					id: "6AC8D055FD1A1324"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -610,11 +586,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 6
+					count: 2
 					id: "0D6BCB278F76DC72"
 					item: {
 						count: 1
-						id: "minecraft:string"
+						id: "minecraft:white_wool"
 					}
 					type: "item"
 				}

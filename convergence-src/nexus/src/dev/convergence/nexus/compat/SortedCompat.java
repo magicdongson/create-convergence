@@ -40,7 +40,50 @@ public final class SortedCompat {
         c.storageBlockList = with(c.storageBlockList, STORAGE);
         c.storageMenus = with(c.storageMenus, MENUS);
         if (ModList.get().isLoaded("backpacked")) SortedStorage.register("backpacked:backpack", Packs::storage);
+        // written before LearnedMixin: these blocks were taken for something that opens Nexus, and Sorted then turned away their real menu
+        if (c.storageBlocks != null && c.storageBlocks.values().removeIf(b -> b != null && "nexus:nexus".equals(b.menu))) com.sorted.config.ConfigManager.save();
     }
+
+    // ---- sorting in one step, see Arrange ----
+
+    private static int request, pending, tries;
+    private static boolean again;
+    /** Sorted's own way, for the test that compares the two. */
+    static boolean clicksOnly;
+
+    /** Asks the server for the whole layout at once. @return false if it cannot: Sorted then clicks as it always did */
+    public static boolean ask(AbstractContainerMenu menu, List<Integer> slots, List<net.minecraft.world.item.ItemStack> now, List<net.minecraft.world.item.ItemStack> want, Runnable clicks) {
+        int[] moves = dev.convergence.nexus.Arrange.moves(slots, now, want);
+        if (moves == null || moves.length == 0) return false;
+        return send(menu, false, moves, clicks);
+    }
+
+    public static boolean askQuick(AbstractContainerMenu menu, List<Integer> slots, Runnable clicks) {
+        return !slots.isEmpty() && slots.size() <= 2048 && send(menu, true, slots.stream().mapToInt(Integer::intValue).toArray(), clicks);
+    }
+
+    private static boolean send(AbstractContainerMenu menu, boolean quick, int[] moves, Runnable clicks) {
+        var con = Minecraft.getInstance().getConnection();
+        if (clicksOnly || con == null || !con.hasChannel(dev.convergence.nexus.net.Net.Arrange.TYPE)) return false;
+        com.sorted.sort.SortQueue.awaitServer(menu.containerId, clicks);
+        pending = ++request;
+        if (!again) tries = 0;
+        net.neoforged.neoforge.network.PacketDistributor.sendToServer(new dev.convergence.nexus.net.Net.Arrange(pending, menu.containerId, menu.slots.size(), quick, moves));
+        return true;
+    }
+
+    /** Something changed while the plan was under way: plan again from what is there now, a few times, before falling back to clicks. */
+    public static void arranged(int id, int result) {
+        if (id != pending || !com.sorted.sort.SortQueue.awaitsServer()) return;
+        pending = 0;
+        again = result == dev.convergence.nexus.Arrange.CHANGED && ++tries <= 3;
+        if (!again) tries = 0;
+        com.sorted.sort.SortQueue.serverAnswered(result == dev.convergence.nexus.Arrange.DONE);
+        again = false;
+    }
+
+    /** Asked by Sorted's planner: may this plan go to the server? A repeated one normally may not. */
+    public static boolean viaServer(boolean sorted) { return sorted || again; }
 
     /** Inventory slots that Sorted would store: never the hotbar, nor anything that is locked, kept or on its lists. */
     public static long storable() {

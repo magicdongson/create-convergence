@@ -29,6 +29,15 @@
 			shape: "gear"
 			size: 1.5d
 		}
+		{
+			hide_dependency_lines: true
+			id: "47FCA5A6A8619153"
+			linked_quest: "570E53499C855CD5"
+			x: 10.0d
+			y: -5.7d
+			size: 1.0d
+			shape: "rsquare"
+		}
 	]
 	quests: [
 		{
@@ -165,11 +174,11 @@
 					type: "item"
 				}
 				{
-					count: 2
+					count: 4
 					id: "0515B7EE0972FD2E"
 					item: {
 						count: 1
-						id: "ars_nouveau:source_gem"
+						id: "minecraft:amethyst_shard"
 					}
 					type: "item"
 				}
@@ -317,7 +326,7 @@
 					id: "2F287E39F2BDAE24"
 					item: {
 						count: 1
-						id: "minecraft:nether_wart"
+						id: "minecraft:glowstone_dust"
 					}
 					type: "item"
 				}
@@ -356,11 +365,11 @@
 			id: "2D13A153809873E8"
 			rewards: [
 				{
-					count: 3
+					count: 6
 					id: "01AE1236C6EF7E33"
 					item: {
 						count: 1
-						id: "ars_nouveau:source_gem"
+						id: "minecraft:amethyst_shard"
 					}
 					type: "item"
 				}
@@ -440,11 +449,11 @@
 			id: "3610177CE80DE3DB"
 			rewards: [
 				{
-					count: 3
+					count: 6
 					id: "705FA508E724BD51"
 					item: {
 						count: 1
-						id: "ars_nouveau:source_gem"
+						id: "minecraft:amethyst_shard"
 					}
 					type: "item"
 				}
@@ -482,11 +491,11 @@
 			id: "59DD2996A19ADBBC"
 			rewards: [
 				{
-					count: 4
+					count: 8
 					id: "189F135B9234C878"
 					item: {
 						count: 1
-						id: "ars_nouveau:source_gem"
+						id: "minecraft:amethyst_shard"
 					}
 					type: "item"
 				}
@@ -534,11 +543,11 @@
 			id: "3D8CA3DFB9FC1AC3"
 			rewards: [
 				{
-					count: 3
+					count: 6
 					id: "69F324D2EFC24729"
 					item: {
 						count: 1
-						id: "ars_nouveau:source_gem"
+						id: "minecraft:amethyst_shard"
 					}
 					type: "item"
 				}
@@ -571,7 +580,7 @@
 					id: "3505C4502E953396"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -635,11 +644,11 @@
 			id: "094793F48DBB5B72"
 			rewards: [
 				{
-					count: 6
+					count: 12
 					id: "6C1B19B1E1571E56"
 					item: {
 						count: 1
-						id: "ars_nouveau:source_gem"
+						id: "minecraft:amethyst_shard"
 					}
 					type: "item"
 				}
@@ -699,7 +708,7 @@
 					id: "77C465601D3CF00E"
 					item: {
 						count: 1
-						id: "arsdelight:arch_soup"
+						id: "arsdelight:mendosteen_chicken"
 					}
 					type: "item"
 				}
@@ -1004,7 +1013,7 @@
 					id: "376DE943C192D0B6"
 					item: {
 						count: 1
-						id: "minecraft:nether_wart"
+						id: "minecraft:glowstone_dust"
 					}
 					type: "item"
 				}
@@ -1078,11 +1087,11 @@
 			id: "324178B1D5BED64D"
 			rewards: [
 				{
-					count: 2
+					count: 4
 					id: "2EFB8C79B572E22A"
 					item: {
 						count: 1
-						id: "ars_nouveau:source_gem"
+						id: "minecraft:amethyst_shard"
 					}
 					type: "item"
 				}
@@ -1091,7 +1100,7 @@
 					id: "6BDC567FCB0E93D5"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -1124,7 +1133,7 @@
 					id: "4CB0B276BEB8D6D4"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -1198,11 +1207,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 3
+					count: 6
 					id: "099843FCFB060EBF"
 					item: {
 						count: 1
-						id: "ars_nouveau:source_gem"
+						id: "minecraft:amethyst_shard"
 					}
 					type: "item"
 				}
@@ -1304,61 +1313,17 @@
 			y: -6.0d
 		}
 		{
-			dependencies: ["53FF22A7950A8E13", "570E53499C855CD5", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "762BF79D786943F2"
-			optional: true
-			rewards: [
-				{
-					count: 2
-					id: "771F573452CC9800"
-					item: {
-						count: 1
-						id: "create:brass_sheet"
-					}
-					type: "item"
-				}
-				{
-					count: 1
-					id: "174EFFFF916BAF29"
-					item: {
-						count: 1
-						id: "arsdelight:source_berry_tea"
-					}
-					type: "item"
-				}
-				{
-					id: "48A8AA74CAB9E90D"
-					type: "xp"
-					xp: 30
-				}
-			]
-			shape: "diamond"
-			tasks: [
-				{
-					id: "5B08265438F9EAD9"
-					item: {
-						count: 1
-						id: "create:mechanical_arm"
-					}
-					type: "item"
-				}
-			]
-			x: 11.0d
-			y: -4.5d
-		}
-		{
 			dependencies: ["584CC7DD29F2C4A8", "60AA154D81B6B011", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "586385B9117F644E"
 			optional: true
 			rewards: [
 				{
-					count: 3
+					count: 6
 					id: "51E52CEB5C0AD34C"
 					item: {
 						count: 1
-						id: "ars_nouveau:source_gem"
+						id: "minecraft:amethyst_shard"
 					}
 					type: "item"
 				}
@@ -1424,11 +1389,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 3
+					count: 6
 					id: "61C8EC280D81FD2C"
 					item: {
 						count: 1
-						id: "ars_nouveau:source_gem"
+						id: "minecraft:amethyst_shard"
 					}
 					type: "item"
 				}
@@ -1437,7 +1402,7 @@
 					id: "7021D9468DDF907A"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:purified_water_bottle"
+						id: "legendarysurvivaloverhaul:cactus_juice"
 					}
 					type: "item"
 				}

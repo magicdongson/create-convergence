@@ -129,20 +129,20 @@
 			id: "6D140BBCCF595CA4"
 			rewards: [
 				{
-					count: 2
+					count: 18
 					id: "6CCA93E60787C033"
 					item: {
 						count: 1
-						id: "create:brass_sheet"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
 				{
-					count: 2
+					count: 4
 					id: "23A9716EA151D05F"
 					item: {
 						count: 1
-						id: "create:fluid_tank"
+						id: "create:fluid_pipe"
 					}
 					type: "item"
 				}
@@ -151,7 +151,7 @@
 					id: "63F9EEEA3E23977F"
 					item: {
 						count: 1
-						id: "wildorchard:coffee"
+						id: "farmersdelight:hot_cocoa"
 					}
 					type: "item"
 				}
@@ -182,11 +182,11 @@
 			id: "7CF4939BE12EAE63"
 			rewards: [
 				{
-					count: 4
+					count: 8
 					id: "2EFBE6EC9B96483A"
 					item: {
 						count: 1
-						id: "immersiveengineering:coal_coke"
+						id: "minecraft:coal"
 					}
 					type: "item"
 				}
@@ -236,7 +236,7 @@
 					id: "1429D50B9E03DF65"
 					item: {
 						count: 1
-						id: "create:brass_casing"
+						id: "create:copper_casing"
 					}
 					type: "item"
 				}
@@ -254,7 +254,7 @@
 					id: "53B713F2E01C6A0B"
 					item: {
 						count: 1
-						id: "create:builders_tea"
+						id: "kaleidoscope_cookery:barley_tea"
 					}
 					type: "item"
 				}
@@ -285,11 +285,11 @@
 			id: "5FFCD19446120EF1"
 			rewards: [
 				{
-					count: 2
+					count: 18
 					id: "64652B5BD5EECFA7"
 					item: {
 						count: 1
-						id: "create:brass_sheet"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -327,11 +327,11 @@
 					type: "item"
 				}
 				{
-					count: 8
+					count: 16
 					id: "34433C3014DF6BAE"
 					item: {
 						count: 1
-						id: "create:andesite_alloy"
+						id: "create:shaft"
 					}
 					type: "item"
 				}
@@ -372,11 +372,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 2
+					count: 18
 					id: "772AC5859E1A6855"
 					item: {
 						count: 1
-						id: "create:brass_ingot"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -427,7 +427,7 @@
 					id: "7314C25FDBEAD28F"
 					item: {
 						count: 1
-						id: "wildorchard:coffee"
+						id: "farmersdelight:hot_cocoa"
 					}
 					type: "item"
 				}
@@ -464,11 +464,11 @@
 			id: "139E12B0AA4703EB"
 			rewards: [
 				{
-					count: 2
+					count: 18
 					id: "3708CAC0EA0E7D85"
 					item: {
 						count: 1
-						id: "create:brass_ingot"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -497,11 +497,11 @@
 			id: "48B1B365FBD6AC4A"
 			rewards: [
 				{
-					count: 2
+					count: 18
 					id: "24A6B1A1E83DCF9A"
 					item: {
 						count: 1
-						id: "create:brass_ingot"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -530,20 +530,20 @@
 			id: "3E5A97C73BEE2407"
 			rewards: [
 				{
-					count: 2
+					count: 18
 					id: "266332D0D46BFBDB"
 					item: {
 						count: 1
-						id: "create:brass_ingot"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
 				{
-					count: 4
+					count: 2
 					id: "5407983529EE6DA7"
 					item: {
 						count: 1
-						id: "wildorchard:chocolate_coffee_beans"
+						id: "create:bar_of_chocolate"
 					}
 					type: "item"
 				}
@@ -602,7 +602,7 @@
 					id: "1A5BC79DB08B0209"
 					item: {
 						count: 1
-						id: "wildorchard:coffee"
+						id: "farmersdelight:hot_cocoa"
 					}
 					type: "item"
 				}
@@ -642,11 +642,11 @@
 					type: "item"
 				}
 				{
-					count: 3
+					count: 27
 					id: "0216C47054F0FC7D"
 					item: {
 						count: 1
-						id: "create:brass_ingot"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -695,11 +695,11 @@
 					type: "item"
 				}
 				{
-					count: 2
+					count: 4
 					id: "630079D49D0BF7D3"
 					item: {
 						count: 1
-						id: "create:fluid_tank"
+						id: "create:fluid_pipe"
 					}
 					type: "item"
 				}
@@ -818,7 +818,7 @@
 					id: "4429EFECD0004196"
 					item: {
 						count: 1
-						id: "create:iron_sheet"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -847,11 +847,11 @@
 			id: "5CAA0AE27C283AC8"
 			rewards: [
 				{
-					count: 4
+					count: 2
 					id: "1741EF9CCB2F4337"
 					item: {
 						count: 1
-						id: "create:cogwheel"
+						id: "create:large_cogwheel"
 					}
 					type: "item"
 				}

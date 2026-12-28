@@ -93,6 +93,29 @@ public final class Net {
         @Override public Type<Belt> type() { return TYPE; }
     }
 
+    /** "Clear Items" on the inventory or a crafting table, outside Nexus. */
+    public record ClearGrid(int menuId) implements CustomPacketPayload {
+        public static final Type<ClearGrid> TYPE = new Type<>(Nexus.rl("clear_grid"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, ClearGrid> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, ClearGrid::menuId, ClearGrid::new);
+        @Override public Type<ClearGrid> type() { return TYPE; }
+    }
+
+    /** Sorting in one step. moves: from, to, count; or, when quick, the slots to shift-click. */
+    public record Arrange(int request, int menuId, int slots, boolean quick, int[] moves) implements CustomPacketPayload {
+        public static final Type<Arrange> TYPE = new Type<>(Nexus.rl("arrange"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Arrange> CODEC = StreamCodec.ofMember((a, b) -> {
+            b.writeVarInt(a.request); b.writeVarInt(a.menuId); b.writeVarInt(a.slots); b.writeBoolean(a.quick); b.writeVarIntArray(a.moves);
+        }, b -> new Arrange(b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readVarIntArray(3 * 2048)));
+        @Override public Type<Arrange> type() { return TYPE; }
+    }
+
+    public record Arranged(int request, int result) implements CustomPacketPayload {
+        public static final Type<Arranged> TYPE = new Type<>(Nexus.rl("arranged"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Arranged> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Arranged::request, ByteBufCodecs.VAR_INT, Arranged::result, Arranged::new);
+        @Override public Type<Arranged> type() { return TYPE; }
+    }
+
     public static void register(RegisterPayloadHandlersEvent e) {
         PayloadRegistrar r = e.registrar("1").optional();
         r.playToServer(Open.TYPE, Open.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) NexusMenu.open(p); });
@@ -124,6 +147,9 @@ public final class Net {
             if (!(c.player() instanceof ServerPlayer p)) dev.convergence.nexus.client.BeltClient.told(c.player(), m.slot());
             else if (!p.isSpectator()) dev.convergence.nexus.Belt.put(p, m.slot());
         });
+        r.playToServer(ClearGrid.TYPE, ClearGrid.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) dev.convergence.nexus.GridClear.clear(p, m.menuId()); });
+        r.playToServer(Arrange.TYPE, Arrange.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) dev.convergence.nexus.Arrange.answer(p, m); });
+        r.playToClient(Arranged.TYPE, Arranged.CODEC, (m, c) -> dev.convergence.nexus.client.NexusClient.arranged(m.request(), m.result()));
         r.playToClient(LockSync.TYPE, LockSync.CODEC, (m, c) -> Locks.clientMask = m.mask());
     }
 

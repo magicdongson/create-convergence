@@ -51,11 +51,11 @@
 					type: "item"
 				}
 				{
-					count: 4
+					count: 1
 					id: "4EEED73A72689359"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -289,11 +289,11 @@
 			id: "059841E3F2717C30"
 			rewards: [
 				{
-					count: 3
+					count: 1
 					id: "4C6A8026A1C51BBD"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -376,11 +376,11 @@
 					type: "item"
 				}
 				{
-					count: 4
+					count: 1
 					id: "78CC47A291B41BBD"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -424,7 +424,7 @@
 					id: "758031B8B0718DA5"
 					item: {
 						count: 1
-						id: "minecraft:nether_wart"
+						id: "minecraft:glowstone_dust"
 					}
 					type: "item"
 				}
@@ -455,11 +455,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 3
+					count: 1
 					id: "4F8A174EC369032D"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -490,11 +490,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 6
+					count: 2
 					id: "477B6F59D1CF2DD3"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -503,7 +503,7 @@
 					id: "751EB85664520E2D"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -611,11 +611,11 @@
 					type: "item"
 				}
 				{
-					count: 4
+					count: 1
 					id: "610D79C0A2CBB17F"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -653,11 +653,11 @@
 					type: "item"
 				}
 				{
-					count: 4
+					count: 1
 					id: "1938AA0620427621"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -690,16 +690,16 @@
 					id: "03729CD7880FBB03"
 					item: {
 						count: 1
-						id: "minecraft:copper_ingot"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
 				{
-					count: 4
+					count: 1
 					id: "192997AED6FF7E64"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -732,16 +732,16 @@
 					id: "0B232AB4ACA03BA9"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
 				{
-					count: 4
+					count: 1
 					id: "5F680F841F090D62"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -779,11 +779,11 @@
 					type: "item"
 				}
 				{
-					count: 4
+					count: 1
 					id: "38F4710FCEFA8091"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -821,11 +821,11 @@
 					type: "item"
 				}
 				{
-					count: 4
+					count: 1
 					id: "5918ED9F4937416C"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -863,11 +863,11 @@
 					type: "item"
 				}
 				{
-					count: 4
+					count: 1
 					id: "66925F71CAA7104F"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -905,11 +905,11 @@
 					type: "item"
 				}
 				{
-					count: 4
+					count: 1
 					id: "518BF082B3CEB618"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -947,11 +947,11 @@
 					type: "item"
 				}
 				{
-					count: 4
+					count: 1
 					id: "787CD6827C2EBE68"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -984,16 +984,16 @@
 					id: "1908ADF1E57BDD5E"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
 				{
-					count: 4
+					count: 1
 					id: "2E28AAD9FA3D95CE"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -1078,7 +1078,7 @@
 					id: "58E2DB424957B31D"
 					item: {
 						count: 1
-						id: "minecraft:nether_wart"
+						id: "minecraft:glowstone_dust"
 					}
 					type: "item"
 				}

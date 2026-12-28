@@ -147,11 +147,11 @@
 			id: "7A893F5670C0C150"
 			rewards: [
 				{
-					count: 24
+					count: 6
 					id: "4BA2BCCA86C001C7"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -261,11 +261,11 @@
 			id: "10C46213152CACB5"
 			rewards: [
 				{
-					count: 16
+					count: 4
 					id: "73ED292B7B32ACAE"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -274,7 +274,7 @@
 					id: "73F7FEF35E06C459"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:bandage"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}
@@ -312,11 +312,11 @@
 					type: "item"
 				}
 				{
-					count: 3
+					count: 9
 					id: "372F869B70B394FB"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -386,7 +386,7 @@
 					id: "40B5E670D30EDBF9"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:bandage"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}
@@ -436,11 +436,11 @@
 					type: "item"
 				}
 				{
-					count: 6
+					count: 2
 					id: "407C976DBAD89132"
 					item: {
 						count: 1
-						id: "minecraft:string"
+						id: "minecraft:white_wool"
 					}
 					type: "item"
 				}
@@ -468,11 +468,11 @@
 			id: "40090BFF36248704"
 			rewards: [
 				{
-					count: 16
+					count: 4
 					id: "5ED32D94E8523ED5"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -481,7 +481,7 @@
 					id: "1531CD5BFF2D42CA"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:purified_water_bottle"
+						id: "legendarysurvivaloverhaul:cactus_juice"
 					}
 					type: "item"
 				}
@@ -523,7 +523,7 @@
 					id: "2C5D74618A68E040"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:bandage"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}
@@ -557,7 +557,7 @@
 					id: "3CADBA61F9798FEB"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -629,11 +629,11 @@
 			id: "49BDBE916540B921"
 			rewards: [
 				{
-					count: 16
+					count: 4
 					id: "4803855625462975"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -714,11 +714,11 @@
 			id: "5EBBA2A05BD06C00"
 			rewards: [
 				{
-					count: 4
+					count: 12
 					id: "1EE4344E4A89B095"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -756,11 +756,11 @@
 			id: "358A6AF4F4A71ED1"
 			rewards: [
 				{
-					count: 16
+					count: 4
 					id: "16D70D1DE115A18F"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -810,11 +810,11 @@
 					type: "item"
 				}
 				{
-					count: 4
+					count: 12
 					id: "1A5F815CF8AE8182"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -925,7 +925,7 @@
 					id: "0BC39662622BE4C3"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -954,11 +954,11 @@
 			id: "2E81DC81DDE8DD65"
 			rewards: [
 				{
-					count: 16
+					count: 4
 					id: "74786AEC88416871"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -999,11 +999,11 @@
 			id: "3C2A98FBC43B7148"
 			rewards: [
 				{
-					count: 6
+					count: 18
 					id: "2AFD0BAC84EAE9C6"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -1039,11 +1039,11 @@
 			id: "5D0728DDDE445FA7"
 			rewards: [
 				{
-					count: 16
+					count: 4
 					id: "59DB0A8E5CB6B4B8"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -1094,7 +1094,7 @@
 					id: "44F4472EEF2C4BE7"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:bandage"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}
@@ -1143,11 +1143,11 @@
 					type: "item"
 				}
 				{
-					count: 4
+					count: 12
 					id: "0F46415611746F70"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -1215,7 +1215,7 @@
 					id: "2B457788C9BABE58"
 					item: {
 						count: 1
-						id: "kaleidoscope_cookery:tomato"
+						id: "kaleidoscope_cookery:red_chili"
 					}
 					type: "item"
 				}

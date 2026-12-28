@@ -5,7 +5,7 @@ usage: run.py <name> <what> [--mods list.txt | --all | --only modid,modid] [--wi
 --config DIR takes the settings from there, --world DIR puts a copy of that world into the game as "nexustest".
 The game folder is <instance>/testrun/<name>. Only the game started here is ever stopped.
 Linux needs gamescope. On Windows the game runs on a desktop of its own that is never shown, at idle priority on half of the processors.
-PRISM_DATA is Prism's folder if this is not an instance in it, PACK_MODS the mods folder to use instead of minecraft/mods."""
+PACK_RESOURCES is a folder with other resource packs for --packs. PRISM_DATA is Prism's folder if this is not an instance in it, PACK_MODS the mods folder to use instead of minecraft/mods."""
 import argparse, glob, json, os, shutil, subprocess, sys, zipfile, time
 ap = argparse.ArgumentParser()
 ap.add_argument("name"); ap.add_argument("what"); ap.add_argument("--mods"); ap.add_argument("--all", action="store_true")
@@ -56,7 +56,10 @@ for j in jars: os.link(f"{mods}/{j}", f"{run}/mods/{j}")
 for j in ("nexus.jar", "nexustest.jar", "questitems.jar"):
     if os.path.exists(f"{run}/mods/{j}"): os.unlink(f"{run}/mods/{j}")
     shutil.copy(f"{inst}/convergence-src/{j[:-4]}/{j}", f"{run}/mods/{j}")
-for j in a.jar: shutil.copy(j, run + "/mods/")
+for j in a.jar:
+    to = f"{run}/mods/{os.path.basename(j)}"
+    if os.path.exists(to): os.unlink(to)  # a hard link: copying onto it would overwrite the installed jar
+    shutil.copy(j, to)
 shutil.copytree(a.config or src + "/config", run + "/config", ignore=shutil.ignore_patterns("nexus-*"))
 if a.world: shutil.copytree(a.world, run + "/saves/nexustest")
 if os.path.exists(src + "/config/nexus-default-keys.txt"): shutil.copy(src + "/config/nexus-default-keys.txt", run + "/config/")
@@ -98,7 +101,7 @@ def s(x):
 java = prism + "/java/java-runtime-delta/bin/java" + (".exe" if win else "")
 cmd = [java, f"-Xmx{a.heap}g", "-Xms1g", "-XX:+UseSerialGC" if float(a.heap) < 3 else "-XX:+UseG1GC", "-XX:+IgnoreUnrecognizedVMOptions", "-XX:-UseBASE64Intrinsics", f"-Dnexustest={a.what}", f"-Dnexustest.sync={a.sync}", f"-Dnexustest.part={a.part}", *(["-Dnexustest.script=" + os.path.abspath(a.script)] if a.script else []), *(["-Djdk.net.unixdomain.tmpdir=C:/nonexistent"] if win else []), *map(s, ver["arguments"]["jvm"]),
        "-cp", os.pathsep.join(cp), ver["mainClass"], "--username", a.user, "--version", "1.21.1", "--gameDir", run, "--assetsDir", prism + "/assets", "--assetIndex", "17",
-       "--uuid", "0" * 31 + str(len(a.user) % 10), "--accessToken", "0", "--userType", "legacy", "--versionType", "test", "--width", "1280", "--height", "720", *(["--resourcePackDir", src + "/resourcepacks"] if a.packs else []), *ver["arguments"]["game"]]
+       "--uuid", "0" * 31 + str(len(a.user) % 10), "--accessToken", "0", "--userType", "legacy", "--versionType", "test", "--width", "1280", "--height", "720", *(["--resourcePackDir", os.environ.get("PACK_RESOURCES") or src + "/resourcepacks"] if a.packs else []), *ver["arguments"]["game"]]
 BROKEN = ("Error during pre-loading phase", "Failed to load registries due to", "to a broken mod state")
 def windows():
     """subprocess cannot name a desktop, so this calls CreateProcess itself."""

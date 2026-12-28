@@ -17,7 +17,7 @@
 			y: -6.327d
 		}
 	]
-	order_index: 39
+	order_index: 40
 	progression_mode: "flexible"
 	quest_links: [ ]
 	quests: [
@@ -91,11 +91,11 @@
 			id: "1681BD31A58ACB41"
 			rewards: [
 				{
-					count: 3
+					count: 27
 					id: "0840E5F038110160"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_lead"
+						id: "immersiveengineering:nugget_lead"
 					}
 					type: "item"
 				}
@@ -159,11 +159,11 @@
 			id: "7FFAA55B78713DA1"
 			rewards: [
 				{
-					count: 4
+					count: 36
 					id: "57FD7148D86903C8"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_lead"
+						id: "immersiveengineering:nugget_lead"
 					}
 					type: "item"
 				}
@@ -193,11 +193,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 3
+					count: 27
 					id: "0BE3DF31D412529F"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_lead"
+						id: "immersiveengineering:nugget_lead"
 					}
 					type: "item"
 				}
@@ -237,11 +237,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 3
+					count: 27
 					id: "6B4AC9A65D09151C"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_lead"
+						id: "immersiveengineering:nugget_lead"
 					}
 					type: "item"
 				}
@@ -271,11 +271,11 @@
 			id: "5B8F504BE6EE03B1"
 			rewards: [
 				{
-					count: 2
+					count: 18
 					id: "4D766F7BFAFE8FA2"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_silver"
+						id: "immersiveengineering:nugget_silver"
 					}
 					type: "item"
 				}
@@ -304,11 +304,11 @@
 			id: "5A52F72292F88036"
 			rewards: [
 				{
-					count: 2
+					count: 18
 					id: "5690D4662CCEB2A8"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_silver"
+						id: "immersiveengineering:nugget_silver"
 					}
 					type: "item"
 				}
@@ -337,11 +337,11 @@
 			id: "56AB36F6B2C5666E"
 			rewards: [
 				{
-					count: 2
+					count: 18
 					id: "33F0F7A6CBA58BEC"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_silver"
+						id: "immersiveengineering:nugget_silver"
 					}
 					type: "item"
 				}
@@ -408,16 +408,16 @@
 					id: "176398A6CD29062A"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
 				{
-					count: 6
+					count: 54
 					id: "69DA5855972DD927"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_silver"
+						id: "immersiveengineering:nugget_silver"
 					}
 					type: "item"
 				}
@@ -598,7 +598,7 @@
 					id: "62D492F6A863FF15"
 					item: {
 						count: 1
-						id: "minecraft:copper_ingot"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
@@ -641,7 +641,7 @@
 					id: "1AB9B48F631DFF92"
 					item: {
 						count: 1
-						id: "minecraft:copper_ingot"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
@@ -676,16 +676,16 @@
 					id: "46E7ECFE60FF2E76"
 					item: {
 						count: 1
-						id: "minecraft:copper_ingot"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
 				{
-					count: 8
+					count: 32
 					id: "32790359A0D60FB3"
 					item: {
 						count: 1
-						id: "minecraft:oak_log"
+						id: "minecraft:oak_planks"
 					}
 					type: "item"
 				}

@@ -282,8 +282,8 @@
 		}
 		{
 			hide_dependency_lines: true
-			id: "6D2D02890C9C5816"
-			linked_quest: "5109268D07A608AF"
+			id: "7E793435D9104D38"
+			linked_quest: "570E53499C855CD5"
 			x: 29.3d
 			y: 23.25d
 			shape: "rsquare"

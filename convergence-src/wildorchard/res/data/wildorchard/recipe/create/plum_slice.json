@@ -20,6 +20,11 @@
   {
    "id": "wildorchard:plum_pit",
    "count": 1
+  },
+  {
+   "id": "wildorchard:plum_pit",
+   "count": 1,
+   "chance": 0.25
   }
  ]
 }

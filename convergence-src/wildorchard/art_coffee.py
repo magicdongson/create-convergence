@@ -216,6 +216,7 @@ def main(lang):
               "sun_fern_tea": tea(SUN), "ice_fern_tea": tea(ICE), "golden_sun_tea": tea(SUN, True), "golden_ice_tea": tea(ICE, True), "twin_fern_tea": tea(SUN, True, ICE), "iraqi_chai": istikan()}
     for n, img in things.items():
         store(img, "item/" + n); flat(n); lang["item.wildorchard." + n] = n.replace("_", " ").title()
+    lang["item.wildorchard.iraqi_chai"] = "Arabic Chai"
     lang["item.wildorchard.coffee_beans"] = "Green Coffee Beans"
     lang["item.wildorchard.tiramisu"] = "Slice of Tiramisu"  # Farmer's Spell has a spell book called Tiramisu
     lang["block.wildorchard.coffee_bush"] = "Coffee Bush"

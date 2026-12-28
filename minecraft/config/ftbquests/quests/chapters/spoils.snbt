@@ -64,7 +64,7 @@
 					id: "623988922BB44396"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -106,7 +106,7 @@
 					id: "652B7728E74AB4B8"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -190,7 +190,7 @@
 					id: "659415E3F9079B02"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -413,7 +413,7 @@
 					id: "4C932BA6066D4357"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -543,7 +543,7 @@
 					id: "3B352BE5DBB0295A"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}

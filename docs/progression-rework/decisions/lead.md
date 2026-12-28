@@ -690,3 +690,12 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 018 were written af
 - Instead of: Leaving the grid; more biomes for the pyramid.
 - Where: `gen/modules/95e_arena_spacing.py`, `DENSER`
 - To change it: `DENSER`. Only new chunks change, and in a world begun before the change the buildings of the old grid stay.
+
+### LEAD-070: A player's config.zip as the pack's default
+- Date, status: 2026-12-28, Active
+- Decided by: user ("make my config server default"); what to leave out: lead
+- Choice: `sorted.json` (inventory sorted, crates, cabinets, baskets, freezers and the repository count as storage), `livinghorizons.json` (tufts 0.11, pebbles 0.30, fallen leaves 0.19) and Jade's two new tooltips come from the zip. The other 550 files were equal to the pack's.
+- Why: these are all the settings that really differ.
+- Instead of: taking the whole folder. It is older than two later wishes of the user, so `enableSeasonalGrassAndFlowerGrowth` stays false and `crimsonPatrolChance` stays 15.0 with its day and tier rule. Also left out: Nexus' dark theme (personal), its quest book (older), lists the mods wrote about that player's own chests and worlds.
+- Where: `minecraft/config/`
+- To change it: edit those four files

@@ -1,0 +1,60 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "GMaMG",
+    "bMXMc",
+    "GMdMG"
+  ],
+  "key": {
+    "M": {
+      "item": "cataclysm:witherite_ingot"
+    },
+    "G": {
+      "item": "legendary_monsters:enderitium_ingot"
+    },
+    "X": {
+      "item": "minecraft:nether_star"
+    },
+    "a": {
+      "item": "combine:resonant_torc"
+    },
+    "b": {
+      "item": "irons_spellbooks:teleportation_amulet"
+    },
+    "c": {
+      "item": "irons_spellbooks:greater_conjurers_talisman"
+    },
+    "d": {
+      "item": "cataclysm:berserker_soul_amulet"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "combine:reliquary_of_echoes"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "combine"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "legendary_monsters"
+    }
+  ]
+}

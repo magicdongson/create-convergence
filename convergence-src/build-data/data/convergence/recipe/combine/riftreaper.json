@@ -1,0 +1,62 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "MaM",
+    "bXc",
+    "MGM"
+  ],
+  "key": {
+    "M": {
+      "item": "legendary_monsters:enderitium_ingot"
+    },
+    "G": {
+      "item": "betterend:aeternium_ingot"
+    },
+    "X": {
+      "item": "minecraft:dragon_breath"
+    },
+    "a": {
+      "item": "ec_ad:chorus_scythe"
+    },
+    "b": {
+      "item": "legendary_monsters:chorus_blade"
+    },
+    "c": [
+      {
+        "item": "legendary_monsters:void_sword"
+      },
+      {
+        "item": "legendary_monsters:chorus_cannon"
+      }
+    ]
+  },
+  "result": {
+    "count": 1,
+    "id": "combine:riftreaper"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterend"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "combine"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ec_ad"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "legendary_monsters"
+    }
+  ]
+}

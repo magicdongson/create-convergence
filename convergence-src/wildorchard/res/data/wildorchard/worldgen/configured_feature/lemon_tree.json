@@ -36,16 +36,25 @@
         }
        },
        "trunk_placer": {
-        "type": "minecraft:straight_trunk_placer",
+        "type": "wildorchard:orchard_trunk",
         "base_height": 3,
         "height_rand_a": 1,
-        "height_rand_b": 0
+        "height_rand_b": 0,
+        "lean": 0.5,
+        "fewest_limbs": 0,
+        "most_limbs": 0,
+        "shortest_limb": 1,
+        "longest_limb": 2,
+        "lowest_limb": 3,
+        "rise": 0.5
        },
        "foliage_placer": {
-        "type": "minecraft:blob_foliage_placer",
+        "type": "wildorchard:orchard_crown",
         "radius": 2,
         "offset": 1,
-        "height": 3
+        "height": 4,
+        "taper": 0.4,
+        "uneven": 0.7
        },
        "minimum_size": {
         "type": "minecraft:two_layers_feature_size",
@@ -94,16 +103,25 @@
         }
        },
        "trunk_placer": {
-        "type": "minecraft:straight_trunk_placer",
-        "base_height": 5,
+        "type": "wildorchard:orchard_trunk",
+        "base_height": 4,
         "height_rand_a": 1,
-        "height_rand_b": 0
+        "height_rand_b": 0,
+        "lean": 0.6,
+        "fewest_limbs": 0,
+        "most_limbs": 2,
+        "shortest_limb": 1,
+        "longest_limb": 2,
+        "lowest_limb": 2,
+        "rise": 0.5
        },
        "foliage_placer": {
-        "type": "minecraft:blob_foliage_placer",
+        "type": "wildorchard:orchard_crown",
         "radius": 2,
         "offset": 1,
-        "height": 4
+        "height": 4,
+        "taper": 0.4,
+        "uneven": 0.7
        },
        "minimum_size": {
         "type": "minecraft:two_layers_feature_size",
@@ -151,16 +169,25 @@
       }
      },
      "trunk_placer": {
-      "type": "minecraft:forking_trunk_placer",
-      "base_height": 6,
-      "height_rand_a": 1,
-      "height_rand_b": 1
+      "type": "wildorchard:orchard_trunk",
+      "base_height": 5,
+      "height_rand_a": 2,
+      "height_rand_b": 0,
+      "lean": 0.7,
+      "fewest_limbs": 2,
+      "most_limbs": 3,
+      "shortest_limb": 2,
+      "longest_limb": 3,
+      "lowest_limb": 2,
+      "rise": 0.5
      },
      "foliage_placer": {
-      "type": "minecraft:fancy_foliage_placer",
+      "type": "wildorchard:orchard_crown",
       "radius": 2,
       "offset": 1,
-      "height": 5
+      "height": 5,
+      "taper": 0.4,
+      "uneven": 0.7
      },
      "minimum_size": {
       "type": "minecraft:two_layers_feature_size",

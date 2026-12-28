@@ -19,7 +19,26 @@
 	]
 	order_index: 22
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "6CE160B1DF6C6B40"
+			linked_quest: "570E53499C855CD5"
+			x: 2.0d
+			y: -5.0d
+			size: 1.25d
+			shape: "rsquare"
+		}
+		{
+			hide_dependency_lines: true
+			id: "4F88EA7EE275EA6C"
+			linked_quest: "4A720F9284F69E3E"
+			x: 4.0d
+			y: -5.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+	]
 	quests: [
 		{
 			dependencies: ["17932F051861A622", "130446D8A60FC0D2"]
@@ -120,11 +139,11 @@
 			id: "29044AC05E12EB22"
 			rewards: [
 				{
-					count: 3
+					count: 6
 					id: "23247602C713C1DC"
 					item: {
 						count: 1
-						id: "kaleidoscope_cookery:oil"
+						id: "kaleidoscope_cookery:flour"
 					}
 					type: "item"
 				}
@@ -162,11 +181,11 @@
 			id: "355C58478047C9D5"
 			rewards: [
 				{
-					count: 4
+					count: 8
 					id: "7C01D6D04480F308"
 					item: {
 						count: 1
-						id: "kaleidoscope_cookery:oil"
+						id: "kaleidoscope_cookery:flour"
 					}
 					type: "item"
 				}
@@ -638,7 +657,7 @@
 					id: "1129E8786C9D83E1"
 					item: {
 						count: 1
-						id: "kaleidoscope_cookery:tomato"
+						id: "kaleidoscope_cookery:red_chili"
 					}
 					type: "item"
 				}
@@ -775,7 +794,7 @@
 					id: "4AEE68817D9E5643"
 					item: {
 						count: 1
-						id: "kaleidoscope_cookery:tomato"
+						id: "kaleidoscope_cookery:red_chili"
 					}
 					type: "item"
 				}
@@ -814,11 +833,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 2
+					count: 4
 					id: "158B6FDF72CAE95D"
 					item: {
 						count: 1
-						id: "kaleidoscope_cookery:oil"
+						id: "kaleidoscope_cookery:flour"
 					}
 					type: "item"
 				}
@@ -910,11 +929,11 @@
 					type: "item"
 				}
 				{
-					count: 4
+					count: 2
 					id: "11666EAAAD9D0390"
 					item: {
 						count: 1
-						id: "mynethersdelight:bullet_pepper"
+						id: "mynethersdelight:hot_wings"
 					}
 					type: "item"
 				}
@@ -979,20 +998,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 3
+					count: 5
 					id: "1B27EFCE962A083A"
 					item: {
 						count: 1
 						id: "mynethersdelight:hot_wings"
-					}
-					type: "item"
-				}
-				{
-					count: 4
-					id: "27B641945ADBACE9"
-					item: {
-						count: 1
-						id: "mynethersdelight:bullet_pepper"
 					}
 					type: "item"
 				}
@@ -1065,11 +1075,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 4
+					count: 8
 					id: "723F9DEB6C599E48"
 					item: {
 						count: 1
-						id: "kaleidoscope_cookery:oil"
+						id: "kaleidoscope_cookery:flour"
 					}
 					type: "item"
 				}
@@ -1109,11 +1119,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 4
+					count: 8
 					id: "5BB0F0CA03D52C69"
 					item: {
 						count: 1
-						id: "kaleidoscope_cookery:oil"
+						id: "kaleidoscope_cookery:flour"
 					}
 					type: "item"
 				}
@@ -1145,93 +1155,6 @@
 			]
 			x: 14.0d
 			y: 2.0d
-		}
-		{
-			dependencies: ["08B6E9A30736B175", "080D8BEB2D487DB5", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "5109268D07A608AF"
-			rewards: [
-				{
-					count: 4
-					id: "45DEA542DF3D8DD4"
-					item: {
-						count: 1
-						id: "kaleidoscope_cookery:oil"
-					}
-					type: "item"
-				}
-				{
-					count: 16
-					id: "53121969C5DAB6FD"
-					item: {
-						count: 1
-						id: "kaleidoscope_cookery:rice"
-					}
-					type: "item"
-				}
-				{
-					count: 2
-					id: "0CC84C3E6779FE42"
-					item: {
-						count: 1
-						id: "kaleidoscope_cookery:baozi"
-					}
-					type: "item"
-				}
-				{
-					id: "071E6F3CE3F39086"
-					type: "xp"
-					xp: 80
-				}
-			]
-			size: 1.25d
-			tasks: [
-				{
-					id: "7D36BDD715B641C9"
-					item: {
-						count: 1
-						id: "create:mechanical_arm"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: -2.0d
-		}
-		{
-			dependencies: ["5109268D07A608AF", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "0A448403938B5B3F"
-			optional: true
-			rewards: [
-				{
-					count: 3
-					id: "32BB4060FD72745E"
-					item: {
-						count: 1
-						id: "minecraft:iron_ingot"
-					}
-					type: "item"
-				}
-				{
-					id: "46610E5749346E10"
-					type: "xp"
-					xp: 25
-				}
-			]
-			shape: "diamond"
-			tasks: [
-				{
-					id: "160E6586632DF909"
-					item: {
-						count: 1
-						id: "create:mechanical_saw"
-					}
-					type: "item"
-				}
-			]
-			x: 5.0d
-			y: -4.5d
 		}
 		{
 			dependencies: ["1CBB110D23B01656", "130446D8A60FC0D2"]
@@ -1290,11 +1213,11 @@
 					type: "item"
 				}
 				{
-					count: 12
+					count: 3
 					id: "31B9F8D434522EC8"
 					item: {
 						count: 1
-						id: "minecraft:string"
+						id: "minecraft:white_wool"
 					}
 					type: "item"
 				}
@@ -1375,11 +1298,11 @@
 			id: "3D2EAFA837BF180F"
 			rewards: [
 				{
-					count: 4
+					count: 8
 					id: "7B2B1763C810B921"
 					item: {
 						count: 1
-						id: "kaleidoscope_cookery:oil"
+						id: "kaleidoscope_cookery:flour"
 					}
 					type: "item"
 				}

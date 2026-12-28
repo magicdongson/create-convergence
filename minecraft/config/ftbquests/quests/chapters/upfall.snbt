@@ -258,7 +258,7 @@
 					id: "0C0F21FFEE21235C"
 					item: {
 						count: 1
-						id: "upfall:cloudberry_tart"
+						id: "upfall:cloudberry_jelly"
 					}
 					type: "item"
 				}
@@ -298,7 +298,7 @@
 					id: "69C642547AEAC335"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -307,7 +307,7 @@
 					id: "16A199F5ED953567"
 					item: {
 						count: 1
-						id: "upfall:cloudberry_tart"
+						id: "upfall:cloudberry_jelly"
 					}
 					type: "item"
 				}
@@ -402,7 +402,7 @@
 					id: "55DD0F9111844299"
 					item: {
 						count: 1
-						id: "upfall:cooked_skygrazer_meat"
+						id: "minecraft:golden_carrot"
 					}
 					type: "item"
 				}
@@ -479,7 +479,7 @@
 					id: "755C49C780C6835D"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:bandage"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}
@@ -521,7 +521,7 @@
 					id: "4D821643873D3571"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -647,7 +647,7 @@
 					id: "51430EABFDC2295A"
 					item: {
 						count: 1
-						id: "upfall:cooked_skygrazer_meat"
+						id: "minecraft:golden_carrot"
 					}
 					type: "item"
 				}
@@ -786,7 +786,7 @@
 					id: "46914DD0D1A8BE7B"
 					item: {
 						count: 1
-						id: "upfall:cloudberry_tart"
+						id: "upfall:cloudberry_jelly"
 					}
 					type: "item"
 				}
@@ -942,7 +942,7 @@
 					id: "54992CAE59A97C44"
 					item: {
 						count: 1
-						id: "upfall:cloudberry_tart"
+						id: "upfall:cloudberry_jelly"
 					}
 					type: "item"
 				}

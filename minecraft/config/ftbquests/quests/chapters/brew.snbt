@@ -17,7 +17,7 @@
 			y: -6.577d
 		}
 	]
-	order_index: 46
+	order_index: 47
 	progression_mode: "flexible"
 	quest_links: [ ]
 	quests: [
@@ -65,7 +65,7 @@
 					id: "204C5B561ADF0C6C"
 					item: {
 						count: 1
-						id: "wildorchard:coffee_beans"
+						id: "minecraft:cocoa_beans"
 					}
 					type: "item"
 				}
@@ -107,7 +107,7 @@
 					id: "6E3B1F46A8F839A7"
 					item: {
 						count: 1
-						id: "wildorchard:coffee_beans"
+						id: "minecraft:cocoa_beans"
 					}
 					type: "item"
 				}
@@ -178,11 +178,11 @@
 			id: "555318C97E242D9D"
 			rewards: [
 				{
-					count: 3
+					count: 6
 					id: "626FE04A2FD92F9A"
 					item: {
 						count: 1
-						id: "wildorchard:ground_coffee"
+						id: "minecraft:sugar"
 					}
 					type: "item"
 				}
@@ -224,7 +224,7 @@
 					id: "2F9373B9946D6BD9"
 					item: {
 						count: 1
-						id: "wildorchard:ground_coffee"
+						id: "minecraft:cocoa_beans"
 					}
 					type: "item"
 				}
@@ -242,7 +242,7 @@
 					id: "602F619CE13AD2DB"
 					item: {
 						count: 1
-						id: "wildorchard:tiramisu"
+						id: "wildorchard:coconut_macaroon"
 					}
 					type: "item"
 				}
@@ -273,11 +273,11 @@
 			id: "11659A8390BDBBCA"
 			rewards: [
 				{
-					count: 4
+					count: 8
 					id: "12C23C0C68253BE3"
 					item: {
 						count: 1
-						id: "wildorchard:ground_coffee"
+						id: "minecraft:sugar"
 					}
 					type: "item"
 				}
@@ -408,11 +408,11 @@
 					type: "item"
 				}
 				{
-					count: 3
+					count: 6
 					id: "146226019DB7416A"
 					item: {
 						count: 1
-						id: "wildorchard:ground_coffee"
+						id: "minecraft:sugar"
 					}
 					type: "item"
 				}
@@ -741,7 +741,7 @@
 					id: "6C5648286E37B168"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:healing_herbs"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}
@@ -823,11 +823,11 @@
 			id: "29BC695461FB84FF"
 			rewards: [
 				{
-					count: 4
+					count: 8
 					id: "55D441993A7D8BAA"
 					item: {
 						count: 1
-						id: "wildorchard:ground_coffee"
+						id: "minecraft:sugar"
 					}
 					type: "item"
 				}
@@ -921,7 +921,7 @@
 					id: "78AE5E01271DE417"
 					item: {
 						count: 1
-						id: "minecraft:copper_ingot"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
@@ -973,7 +973,7 @@
 					id: "701C9D1CAEDA9ECF"
 					item: {
 						count: 1
-						id: "wildorchard:espresso"
+						id: "farmersdelight:hot_cocoa"
 					}
 					type: "item"
 				}
@@ -1009,7 +1009,7 @@
 					id: "24AF23BD380423CD"
 					item: {
 						count: 1
-						id: "wildorchard:tiramisu"
+						id: "wildorchard:coconut_macaroon"
 					}
 					type: "item"
 				}
@@ -1179,7 +1179,7 @@
 					id: "285A1A6DF8227F80"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:bandage"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}
@@ -1631,7 +1631,7 @@
 					id: "7F7A4F43FD28A828"
 					item: {
 						count: 1
-						id: "kaleidoscope_cookery:tomato"
+						id: "kaleidoscope_cookery:red_chili"
 					}
 					type: "item"
 				}
@@ -1823,11 +1823,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 3
+					count: 6
 					id: "2592FF6FEF185E62"
 					item: {
 						count: 1
-						id: "kaleidoscope_cookery:oil"
+						id: "kaleidoscope_cookery:flour"
 					}
 					type: "item"
 				}
@@ -1863,7 +1863,7 @@
 					id: "48313928895F3406"
 					item: {
 						count: 1
-						id: "kaleidoscope_cookery:tomato"
+						id: "kaleidoscope_cookery:red_chili"
 					}
 					type: "item"
 				}
@@ -2172,11 +2172,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 3
+					count: 6
 					id: "187AE2760909EC5E"
 					item: {
 						count: 1
-						id: "kaleidoscope_cookery:oil"
+						id: "kaleidoscope_cookery:flour"
 					}
 					type: "item"
 				}
@@ -2217,11 +2217,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 3
+					count: 6
 					id: "600DBABED40CA5C0"
 					item: {
 						count: 1
-						id: "kaleidoscope_cookery:oil"
+						id: "kaleidoscope_cookery:flour"
 					}
 					type: "item"
 				}
@@ -2257,7 +2257,7 @@
 					id: "0AA798A69151B373"
 					item: {
 						count: 1
-						id: "kaleidoscope_cookery:tomato"
+						id: "kaleidoscope_cookery:red_chili"
 					}
 					type: "item"
 				}
@@ -2455,7 +2455,7 @@
 					id: "3F2EC8637734DBA4"
 					item: {
 						count: 1
-						id: "kaleidoscope_cookery:tomato"
+						id: "kaleidoscope_cookery:red_chili"
 					}
 					type: "item"
 				}
@@ -2491,7 +2491,7 @@
 					id: "5A066A11141E8330"
 					item: {
 						count: 1
-						id: "kaleidoscope_cookery:tomato"
+						id: "kaleidoscope_cookery:red_chili"
 					}
 					type: "item"
 				}
@@ -2617,7 +2617,7 @@
 					id: "349BE88C35101D2B"
 					item: {
 						count: 1
-						id: "wildorchard:tiramisu"
+						id: "wildorchard:coconut_macaroon"
 					}
 					type: "item"
 				}
@@ -2887,7 +2887,7 @@
 					id: "2BA4DC8CCA964E05"
 					item: {
 						count: 1
-						id: "kaleidoscope_cookery:tomato"
+						id: "kaleidoscope_cookery:red_chili"
 					}
 					type: "item"
 				}

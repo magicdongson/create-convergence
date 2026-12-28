@@ -49,6 +49,8 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 011 and 016 were wr
 | QA-043 | A search in the recipe pane goes on to its end | this agent |
 | QA-044 | Tests run client tasks at once when they are on the client thread | this agent |
 | QA-045 | Frames are measured in three rounds | this agent |
+| QA-046 | The server asks often and waits long | user (the wish), this agent (how) |
+| QA-047 | 30 frames in the background, 10 minimized | user (the wish), this agent (how) |
 
 ### QA-001: One command, on copies
 - Date, status: 2026-12-27, Active
@@ -454,3 +456,21 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 011 and 016 were wr
 - Instead of: Raising the limit.
 - Where: `nexustest/Load.java`
 - To change it: -
+
+### QA-046: The server asks often and waits long
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), this agent (how)
+- Choice: The server asks every 15 s whether a player is there and waits 60 s for the answer. A connection may be silent for 60 s, before it was 30 s. The client answers at once from its network thread, even while its window hangs.
+- Why: Packet Fixer (`timeout=120`) makes the server ask only every 120 s, but by a mistake it never raises the 30 s after which the server closes a silent connection. A game that hangs sends nothing, so it was dropped after 30 s, before it was asked. A test with a dedicated server shows it: dropped after about 30 s without this mod, still there after 150 s with it. Minecraft's client also holds its answer back while Windows keeps the window's message queue.
+- Instead of: `timeout=15` in Packet Fixer, which makes slow joins fail; replacing Packet Fixer.
+- Where: new mod `steadyconnection`, on server and clients; test `Steady` with a dedicated server
+- To change it: `askEverySeconds`, `timeoutSeconds` in `config/steadyconnection-common.toml`. Keep `timeout=120` in `packetfixer.properties`.
+
+### QA-047: 30 frames in the background, 10 minimized
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), this agent (how)
+- Choice: In a world, a window without the focus draws at most 30 frames per second and a minimized one 10. The game still ticks 20 times a second. A standstill of 8 s or more is written to the log with what the render thread was doing.
+- Why: Minecraft 1.21.1 draws at full speed in the background, with shaders on a wide screen. What makes the game hang there is not known: no log shows it. The note in the log will name it next time.
+- Instead of: Changing `pauseOnLostFocus`, which has no effect on a server. Blaming a mod without proof.
+- Where: `steadyconnection/.../Client.java`
+- To change it: `config/steadyconnection-client.toml`, or Mods > Steady Connection. 0 switches a limit off.

@@ -17,7 +17,7 @@
 			y: -4.577d
 		}
 	]
-	order_index: 45
+	order_index: 46
 	progression_mode: "flexible"
 	quest_links: [ ]
 	quests: [
@@ -90,7 +90,7 @@
 					id: "3F23C03A4D3DB315"
 					item: {
 						count: 1
-						id: "farmersdelight:beef_stew"
+						id: "farmersdelight:chicken_soup"
 					}
 					type: "item"
 				}
@@ -193,11 +193,11 @@
 			id: "16534F66EA15E818"
 			rewards: [
 				{
-					count: 3
+					count: 27
 					id: "777BAE0FCCE4D167"
 					item: {
 						count: 1
-						id: "create:brass_ingot"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -206,7 +206,7 @@
 					id: "5D7642493E5218CF"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -780,11 +780,11 @@
 					type: "item"
 				}
 				{
-					count: 2
+					count: 4
 					id: "44FF6B4DC98754EE"
 					item: {
 						count: 1
-						id: "createaddition:copper_spool"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -793,7 +793,7 @@
 					id: "0050E035BDC5D7D9"
 					item: {
 						count: 1
-						id: "wildorchard:espresso"
+						id: "farmersdelight:hot_cocoa"
 					}
 					type: "item"
 				}
@@ -901,7 +901,7 @@
 					id: "4FCC4725405ABA63"
 					item: {
 						count: 1
-						id: "wildorchard:iced_coffee"
+						id: "wildorchard:lemonade"
 					}
 					type: "item"
 				}
@@ -972,11 +972,11 @@
 			id: "1E58CB6917B75709"
 			rewards: [
 				{
-					count: 16
+					count: 5
 					id: "4B4E0F57F73475B3"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}

@@ -1,0 +1,16 @@
+{
+ "values": [
+  {
+   "id": "kaleidoscope_cookery:sickle",
+   "required": false
+  },
+  {
+   "id": "legendary_monsters:enderitium_sickle",
+   "required": false
+  },
+  {
+   "id": "legendary_monsters:sickle_of_harvest",
+   "required": false
+  }
+ ]
+}

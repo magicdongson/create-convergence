@@ -356,7 +356,7 @@
 					id: "6777D4401AF28596"
 					item: {
 						count: 1
-						id: "create:brass_casing"
+						id: "create:copper_casing"
 					}
 					type: "item"
 				}
@@ -395,11 +395,11 @@
 			id: "65E18D50BEC0CBCB"
 			rewards: [
 				{
-					count: 8
+					count: 16
 					id: "6B1DF6659A03AA83"
 					item: {
 						count: 1
-						id: "createaddition:copper_spool"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -408,7 +408,7 @@
 					id: "487A790460CE0C11"
 					item: {
 						count: 1
-						id: "wildorchard:coffee"
+						id: "farmersdelight:hot_cocoa"
 					}
 					type: "item"
 				}
@@ -438,11 +438,11 @@
 			id: "1CE04644AA95F4A3"
 			rewards: [
 				{
-					count: 8
+					count: 16
 					id: "21D5CD5FDE07A108"
 					item: {
 						count: 1
-						id: "create:fluid_tank"
+						id: "create:fluid_pipe"
 					}
 					type: "item"
 				}
@@ -485,7 +485,7 @@
 					id: "4E4A324417D784E6"
 					item: {
 						count: 1
-						id: "create:item_vault"
+						id: "create:copper_casing"
 					}
 					type: "item"
 				}
@@ -642,7 +642,7 @@
 					id: "799D7496A89ECBF0"
 					item: {
 						count: 1
-						id: "create:blaze_cake"
+						id: "create:blaze_cake_base"
 					}
 					type: "item"
 				}
@@ -729,7 +729,7 @@
 					id: "609D405AC9F7A727"
 					item: {
 						count: 1
-						id: "create:blaze_cake"
+						id: "create:blaze_cake_base"
 					}
 					type: "item"
 				}
@@ -773,7 +773,7 @@
 					id: "217FECF37B8FE1CF"
 					item: {
 						count: 1
-						id: "create:blaze_cake"
+						id: "create:blaze_cake_base"
 					}
 					type: "item"
 				}
@@ -817,7 +817,7 @@
 					id: "4037291A8E5DCD10"
 					item: {
 						count: 1
-						id: "create:blaze_cake"
+						id: "create:blaze_cake_base"
 					}
 					type: "item"
 				}
@@ -826,7 +826,7 @@
 					id: "6DC5F3E28E8C3FEF"
 					item: {
 						count: 1
-						id: "wildorchard:tiramisu"
+						id: "wildorchard:coconut_macaroon"
 					}
 					type: "item"
 				}
@@ -861,7 +861,7 @@
 					id: "40AF7E468D9CD1D0"
 					item: {
 						count: 1
-						id: "create:blaze_cake"
+						id: "create:blaze_cake_base"
 					}
 					type: "item"
 				}

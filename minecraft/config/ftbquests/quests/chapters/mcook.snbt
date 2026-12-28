@@ -277,7 +277,7 @@
 					id: "5FB1BCA82CE47862"
 					item: {
 						count: 1
-						id: "kaleidoscope_cookery:tomato"
+						id: "kaleidoscope_cookery:red_chili"
 					}
 					type: "item"
 				}
@@ -405,16 +405,16 @@
 					id: "2EF49F042DD16D65"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
 				{
-					count: 6
+					count: 12
 					id: "3168900D42357C49"
 					item: {
 						count: 1
-						id: "ars_nouveau:source_gem"
+						id: "minecraft:amethyst_shard"
 					}
 					type: "item"
 				}
@@ -443,11 +443,11 @@
 			id: "04DF742E3F63B2E7"
 			rewards: [
 				{
-					count: 3
+					count: 1
 					id: "069E792AEEA3A55B"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -722,7 +722,7 @@
 					id: "027593277D366D3E"
 					item: {
 						count: 1
-						id: "kaleidoscope_cookery:tomato"
+						id: "kaleidoscope_cookery:red_chili"
 					}
 					type: "item"
 				}
@@ -752,11 +752,11 @@
 			id: "562EFE4E5BB96476"
 			rewards: [
 				{
-					count: 3
+					count: 1
 					id: "1C57732D034E7545"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -827,11 +827,11 @@
 			id: "65EEFA30267D138B"
 			rewards: [
 				{
-					count: 6
+					count: 2
 					id: "75F7422752BF3D58"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}

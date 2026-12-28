@@ -17,7 +17,7 @@ The request: "rework all quest rewards - let them be completed out of order as w
 - So there is a hidden chapter `open` with one empty quest that completes itself at login. Every quest with predecessors also depends on that chapter and needs only one of its dependencies. The lines are still drawn as guidance.
 - In a world from before this change, the next login finishes every quest whose items were already found. That can show many toasts at once.
 - After an admin resets all progress, quests are locked until the player logs in again.
-- A reward can finish another quest that asks for the same item (iron sheets, for example).
+- A reward can no longer finish another quest (2026-12-28, QUESTS-059): `quest_rewards.INSTEAD` swaps whatever a quest asks for, and the generator stops when one is left.
 
 ## Checked
 - `gen_quests.py`, `validate.py`, `tools/quest_flow.py` are clean apart from three `MISSING LINK` lines and the `DEAD END` lines. The three missing links are on `main` too. The `DEAD END` lines were not read one by one.

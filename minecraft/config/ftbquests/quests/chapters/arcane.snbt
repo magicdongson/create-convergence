@@ -100,11 +100,11 @@
 			id: "297DB299F9D89536"
 			rewards: [
 				{
-					count: 3
+					count: 1
 					id: "4F7AE2CCECF880D2"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -185,20 +185,20 @@
 			id: "6D5C5742C4D89DE7"
 			rewards: [
 				{
-					count: 3
+					count: 1
 					id: "7BB2075094E18FA3"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
 				{
-					count: 4
+					count: 12
 					id: "135FB9609FFEEA0B"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -282,7 +282,7 @@
 					id: "1497E16BCD895F8F"
 					item: {
 						count: 1
-						id: "minecraft:nether_wart"
+						id: "minecraft:glowstone_dust"
 					}
 					type: "item"
 				}
@@ -355,11 +355,11 @@
 			id: "6561233A630DDBD8"
 			rewards: [
 				{
-					count: 4
+					count: 1
 					id: "078FC41068427161"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -398,11 +398,11 @@
 			id: "0FAFCB258157885B"
 			rewards: [
 				{
-					count: 4
+					count: 1
 					id: "769CC72E43CF7A72"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -431,11 +431,11 @@
 			id: "077905B592676E7F"
 			rewards: [
 				{
-					count: 6
+					count: 2
 					id: "1923AFA1C3704D74"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -444,7 +444,7 @@
 					id: "6C46818C89F3EE5B"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -483,11 +483,11 @@
 			id: "7B90B2FBE6D4B56A"
 			rewards: [
 				{
-					count: 2
+					count: 1
 					id: "4F00114D242A4908"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -496,7 +496,7 @@
 					id: "7EED78F0CFB5E766"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -526,11 +526,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 4
+					count: 12
 					id: "628361CCA1A9ACEC"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -643,7 +643,7 @@
 			y: 3.5d
 		}
 		{
-			dependencies: ["3610177CE80DE3DB", "6D2CB4BD44D77D43", "2D4183B49C51EC3B", "16CFB14C03316BB0", "537405799D3D169A", "130446D8A60FC0D2"]
+			dependencies: ["3610177CE80DE3DB", "6D2CB4BD44D77D43", "2D4183B49C51EC3B", "16CFB14C03316BB0", "57F92CC5E1EDF296", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "53FF22A7950A8E13"
 			rewards: [
@@ -652,16 +652,16 @@
 					id: "7E9DFC07D53FA064"
 					item: {
 						count: 1
-						id: "ars_nouveau:sourcestone"
+						id: "ars_nouveau:archwood_planks"
 					}
 					type: "item"
 				}
 				{
-					count: 4
+					count: 8
 					id: "62FC3AD1635F5787"
 					item: {
 						count: 1
-						id: "ars_nouveau:source_gem"
+						id: "minecraft:amethyst_shard"
 					}
 					type: "item"
 				}
@@ -710,11 +710,11 @@
 					type: "item"
 				}
 				{
-					count: 8
+					count: 3
 					id: "17CC5102E9613226"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -762,11 +762,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 3
+					count: 1
 					id: "54B9D81B56B2DE98"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -804,11 +804,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 4
+					count: 8
 					id: "49AA10EF3C1BF5BF"
 					item: {
 						count: 1
-						id: "ars_nouveau:source_gem"
+						id: "minecraft:amethyst_shard"
 					}
 					type: "item"
 				}

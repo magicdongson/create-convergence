@@ -35,11 +35,11 @@
 			id: "057D872EB7A79DD5"
 			rewards: [
 				{
-					count: 4
+					count: 12
 					id: "56CFBFE26ACB5DB5"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -79,11 +79,11 @@
 			id: "0A94B21C5686417D"
 			rewards: [
 				{
-					count: 24
+					count: 6
 					id: "16617442D86AC2AB"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -92,7 +92,7 @@
 					id: "073D1FFC1AB21718"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:apple_juice"
+						id: "legendarysurvivaloverhaul:beetroot_juice"
 					}
 					type: "item"
 				}
@@ -126,7 +126,7 @@
 					id: "3231B7C1AAD49577"
 					item: {
 						count: 1
-						id: "minecraft:copper_ingot"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
@@ -178,7 +178,7 @@
 					id: "5936E1CB177DBBEE"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:apple_juice"
+						id: "legendarysurvivaloverhaul:beetroot_juice"
 					}
 					type: "item"
 				}
@@ -348,7 +348,7 @@
 					id: "0B9EC4C25A512780"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:apple_juice"
+						id: "legendarysurvivaloverhaul:beetroot_juice"
 					}
 					type: "item"
 				}
@@ -382,7 +382,7 @@
 					id: "17108B3A5763617F"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:apple_juice"
+						id: "legendarysurvivaloverhaul:beetroot_juice"
 					}
 					type: "item"
 				}

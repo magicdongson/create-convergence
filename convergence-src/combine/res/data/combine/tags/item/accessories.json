@@ -1,0 +1,15 @@
+{
+ "replace": false,
+ "values": [
+  "combine:wardens_band",
+  "combine:archmages_seal",
+  "combine:resonant_torc",
+  "combine:skystride_boots",
+  "combine:reavers_grips",
+  "combine:allseeing_visor",
+  "combine:phoenix_heart",
+  "combine:signet_of_accord",
+  "combine:reliquary_of_echoes",
+  "combine:worldwalkers"
+ ]
+}

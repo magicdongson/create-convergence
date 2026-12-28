@@ -69,11 +69,11 @@
 			id: "5B344697FA1331D1"
 			rewards: [
 				{
-					count: 2
+					count: 18
 					id: "19AD50F0EF0CB216"
 					item: {
 						count: 1
-						id: "create:brass_sheet"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -124,7 +124,7 @@
 					id: "7BDEC1A1D2F1D874"
 					item: {
 						count: 1
-						id: "create:brass_casing"
+						id: "create:copper_casing"
 					}
 					type: "item"
 				}
@@ -164,11 +164,11 @@
 			id: "5E4B4E7FFF5DE99F"
 			rewards: [
 				{
-					count: 3
+					count: 27
 					id: "01BAC9499417CB1A"
 					item: {
 						count: 1
-						id: "create:brass_sheet"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -344,11 +344,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 8
+					count: 16
 					id: "4D52996F0AC7189B"
 					item: {
 						count: 1
-						id: "create:andesite_alloy"
+						id: "create:shaft"
 					}
 					type: "item"
 				}
@@ -383,7 +383,7 @@
 					id: "0B1A68F755D750AA"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}

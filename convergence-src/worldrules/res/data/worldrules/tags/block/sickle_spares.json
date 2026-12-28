@@ -1,0 +1,44 @@
+{
+ "values": [
+  {
+   "id": "farmersdelight:budding_tomatoes",
+   "required": false
+  },
+  {
+   "id": "farmersdelight:rice",
+   "required": false
+  },
+  {
+   "id": "mynethersdelight:powdery_cane",
+   "required": false
+  },
+  {
+   "id": "mynethersdelight:powdery_cannon",
+   "required": false
+  },
+  {
+   "id": "wildorchard:apple_sapling",
+   "required": false
+  },
+  {
+   "id": "wildorchard:pear_sapling",
+   "required": false
+  },
+  {
+   "id": "wildorchard:plum_sapling",
+   "required": false
+  },
+  {
+   "id": "wildorchard:orange_sapling",
+   "required": false
+  },
+  {
+   "id": "wildorchard:lemon_sapling",
+   "required": false
+  },
+  {
+   "id": "wildorchard:cherry_sapling",
+   "required": false
+  }
+ ]
+}

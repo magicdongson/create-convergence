@@ -1,0 +1,1448 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "combine"
+	group: "51396F7FD6A4C7B7"
+	icon: {
+		id: "combine:confluence"
+	}
+	id: "3F45DA7E4137F382"
+	images: [
+		{
+			height: 1.805d
+			image: "convergence:textures/quests/bn_combine.png"
+			rotation: 0.0d
+			width: 9.625d
+			x: 3.5d
+			y: -10.827d
+		}
+	]
+	order_index: 38
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["4D2EAC1D6297D46A", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "combine:confluence"
+			}
+			id: "12BB9766A1E3A794"
+			rewards: [
+				{
+					count: 2
+					id: "04DC219B5E639F78"
+					item: {
+						count: 1
+						id: "farmersdelight:mutton_wrap"
+					}
+					type: "item"
+				}
+				{
+					id: "39DBC13BE48DCEFF"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "68B30F03A92B7EBD"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["12BB9766A1E3A794", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "6BF11D752638CC28"
+			rewards: [
+				{
+					count: 1
+					id: "3AC906E2DCAF4095"
+					item: {
+						count: 1
+						id: "irons_spellbooks:cinder_essence"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "369F9D6074A8341E"
+					item: {
+						count: 1
+						id: "minecraft:cooked_beef"
+					}
+					type: "item"
+				}
+				{
+					id: "51D03D0E3E0B3845"
+					type: "xp"
+					xp: 150
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "4524429D5F8B03D3"
+					item: {
+						count: 1
+						id: "combine:cinderjaw"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -8.25d
+		}
+		{
+			dependencies: ["6BF11D752638CC28", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "38EC39E1A2273DFA"
+			rewards: [
+				{
+					count: 1
+					id: "4F7E5BC9FAF55365"
+					item: {
+						count: 1
+						id: "irons_spellbooks:cinder_essence"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "112C5251B3D5F66B"
+					item: {
+						count: 1
+						id: "farmersdelight:steak_and_potatoes"
+					}
+					type: "item"
+				}
+				{
+					id: "32C60A6677B61C23"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "14A98262C310A43D"
+					item: {
+						count: 1
+						id: "combine:pyre_sovereign"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -8.25d
+		}
+		{
+			dependencies: ["12BB9766A1E3A794", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "32C0B54054BDD3A6"
+			rewards: [
+				{
+					count: 4
+					id: "371C221DE3EE791E"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:plaster"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "6914608FE829787B"
+					item: {
+						count: 1
+						id: "wildorchard:dried_cherries"
+					}
+					type: "item"
+				}
+				{
+					id: "24BDCBDD1F63CD0D"
+					type: "xp"
+					xp: 150
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "323B9673E24E1FB4"
+					item: {
+						count: 1
+						id: "combine:galepiercer"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -6.75d
+		}
+		{
+			dependencies: ["32C0B54054BDD3A6", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "529F9CFF47C36664"
+			rewards: [
+				{
+					count: 4
+					id: "616517ADC745B2C4"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:plaster"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "79CC7899C54BD437"
+					item: {
+						count: 1
+						id: "farmersdelight:bone_broth"
+					}
+					type: "item"
+				}
+				{
+					id: "204314250D4AF099"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "1FE9316C423CDEE9"
+					item: {
+						count: 1
+						id: "combine:tempest_crown"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -6.75d
+		}
+		{
+			dependencies: ["12BB9766A1E3A794", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "4F4B00A896FAD39C"
+			rewards: [
+				{
+					count: 12
+					id: "57CC05D12B3C009F"
+					item: {
+						count: 1
+						id: "minecraft:rabbit_hide"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "099A27EA54CEF4E0"
+					item: {
+						count: 1
+						id: "farmersdelight:mutton_wrap"
+					}
+					type: "item"
+				}
+				{
+					id: "6817A81FA09B25B0"
+					type: "xp"
+					xp: 150
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "2EC36A76F3162C2B"
+					item: {
+						count: 1
+						id: "combine:undertow"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -5.25d
+		}
+		{
+			dependencies: ["4F4B00A896FAD39C", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "5E971E9FD684F1EB"
+			rewards: [
+				{
+					count: 24
+					id: "1046A29D39CA5EED"
+					item: {
+						count: 1
+						id: "minecraft:arrow"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "0ECF92B1D83B74E3"
+					item: {
+						count: 1
+						id: "farmersdelight:honey_glazed_ham"
+					}
+					type: "item"
+				}
+				{
+					id: "56CDD61A1DDEA379"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "6CF47F1CDB672F41"
+					item: {
+						count: 1
+						id: "combine:leviathans_due"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -5.25d
+		}
+		{
+			dependencies: ["12BB9766A1E3A794", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "5475748BFE8FD8FA"
+			rewards: [
+				{
+					count: 12
+					id: "1C0FCA4AF9AACCB8"
+					item: {
+						count: 1
+						id: "minecraft:rabbit_hide"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "0E7C2459C5C8BADE"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:carrot_juice"
+					}
+					type: "item"
+				}
+				{
+					id: "2D2A0554613C6196"
+					type: "xp"
+					xp: 150
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "6BAAE8D21E3B1B79"
+					item: {
+						count: 1
+						id: "combine:rimefang"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -3.75d
+		}
+		{
+			dependencies: ["12BB9766A1E3A794", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "19A6494F80E53089"
+			rewards: [
+				{
+					count: 4
+					id: "39B1CC5D493F0D9C"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:plaster"
+					}
+					type: "item"
+				}
+				{
+					count: 3
+					id: "52E24210B54785C1"
+					item: {
+						count: 1
+						id: "minecraft:golden_carrot"
+					}
+					type: "item"
+				}
+				{
+					id: "611C389B7B60F206"
+					type: "xp"
+					xp: 150
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "65BBB6256BA166CD"
+					item: {
+						count: 1
+						id: "combine:gravewarden"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -2.25d
+		}
+		{
+			dependencies: ["5475748BFE8FD8FA", "19A6494F80E53089", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "2E6650EBCCD7FA21"
+			rewards: [
+				{
+					count: 3
+					id: "3DDBB9559681D18F"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:plaster"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "6DECE5C02090E732"
+					item: {
+						count: 1
+						id: "farmersdelight:steak_and_potatoes"
+					}
+					type: "item"
+				}
+				{
+					id: "2BB7F504CFDECE2A"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "00321CC1015426F2"
+					item: {
+						count: 1
+						id: "combine:soulwinter"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["12BB9766A1E3A794", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "4F61F1F0BB56577F"
+			rewards: [
+				{
+					count: 6
+					id: "086B76B899FEB002"
+					item: {
+						count: 1
+						id: "minecraft:gunpowder"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "54A33E3A1C76EE96"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:carrot_juice"
+					}
+					type: "item"
+				}
+				{
+					id: "50DA3A31B0F6C2FD"
+					type: "xp"
+					xp: 150
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "677413D9BE1D68AE"
+					item: {
+						count: 1
+						id: "combine:riftreaper"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -0.75d
+		}
+		{
+			dependencies: ["12BB9766A1E3A794", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "05553A57909D65FE"
+			rewards: [
+				{
+					count: 3
+					id: "0480C8B5CC8164CA"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:plaster"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "03062D45482A90EA"
+					item: {
+						count: 1
+						id: "wildorchard:dried_cherries"
+					}
+					type: "item"
+				}
+				{
+					id: "2876F062BEEA9218"
+					type: "xp"
+					xp: 150
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "45532ABD06CCB164"
+					item: {
+						count: 1
+						id: "combine:bloodrite"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.75d
+		}
+		{
+			dependencies: ["4F61F1F0BB56577F", "05553A57909D65FE", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "69DB159DAD4ED9BC"
+			rewards: [
+				{
+					count: 3
+					id: "4022F2530153271D"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:plaster"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "403BA638D9437EDD"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:braised_beef"
+					}
+					type: "item"
+				}
+				{
+					id: "1C7AA97C5B14CC12"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "4130070C45E68A99"
+					item: {
+						count: 1
+						id: "combine:nightfall"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["12BB9766A1E3A794", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "6A98076B4EFE583C"
+			rewards: [
+				{
+					count: 4
+					id: "440008D096CAC24B"
+					item: {
+						count: 1
+						id: "minecraft:raw_iron"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "50558ABB084BF05A"
+					item: {
+						count: 1
+						id: "minecraft:cooked_beef"
+					}
+					type: "item"
+				}
+				{
+					id: "31B3FF6005C3D2C5"
+					type: "xp"
+					xp: 150
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "48F1651C7168A0D9"
+					item: {
+						count: 1
+						id: "combine:worldroot"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 2.25d
+		}
+		{
+			dependencies: ["12BB9766A1E3A794", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "75D64C407B5C851C"
+			rewards: [
+				{
+					count: 6
+					id: "59EE1998D0654943"
+					item: {
+						count: 1
+						id: "minecraft:gunpowder"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "288DD596511FE761"
+					item: {
+						count: 1
+						id: "farmersdelight:mutton_wrap"
+					}
+					type: "item"
+				}
+				{
+					id: "1C7E30FD73EB10FA"
+					type: "xp"
+					xp: 150
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "06DE264F8D046C7E"
+					item: {
+						count: 1
+						id: "combine:marrowmaw"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.75d
+		}
+		{
+			dependencies: ["6A98076B4EFE583C", "75D64C407B5C851C", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "61ADE755D1DD1223"
+			rewards: [
+				{
+					count: 24
+					id: "62DF91E38EC67E3E"
+					item: {
+						count: 1
+						id: "minecraft:arrow"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "4F2C26394FAE82B6"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:braised_beef"
+					}
+					type: "item"
+				}
+				{
+					id: "7011CB5F3E2C79D8"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "110B85ADF2741F40"
+					item: {
+						count: 1
+						id: "combine:worldbreaker"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["12BB9766A1E3A794", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "09EDFD1A985BC6C2"
+			rewards: [
+				{
+					count: 4
+					id: "1676BCA6A4231892"
+					item: {
+						count: 1
+						id: "minecraft:raw_iron"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "1CA347A18BA580CF"
+					item: {
+						count: 1
+						id: "minecraft:cooked_beef"
+					}
+					type: "item"
+				}
+				{
+					id: "3B1CD242CD4C9F2F"
+					type: "xp"
+					xp: 150
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "1E546D840CE09982"
+					item: {
+						count: 1
+						id: "combine:echostring"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 5.25d
+		}
+		{
+			dependencies: ["12BB9766A1E3A794", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "12C4A4BC3AAC2DE6"
+			rewards: [
+				{
+					count: 6
+					id: "5573CEE09C1D7DB2"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_shard"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "358CA61E2B2B77B7"
+					item: {
+						count: 1
+						id: "farmersdelight:mutton_wrap"
+					}
+					type: "item"
+				}
+				{
+					id: "7032147B43DD00C8"
+					type: "xp"
+					xp: 150
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "1FE7CE94F90CEE1F"
+					item: {
+						count: 1
+						id: "combine:spellrender"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.75d
+		}
+		{
+			dependencies: ["09EDFD1A985BC6C2", "12C4A4BC3AAC2DE6", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "7B5B87E2F921276E"
+			rewards: [
+				{
+					count: 4
+					id: "5FAC2A25CDBEDAA9"
+					item: {
+						count: 1
+						id: "minecraft:raw_iron"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "682384F3ACA88384"
+					item: {
+						count: 1
+						id: "kaleidoscope_cookery:braised_beef"
+					}
+					type: "item"
+				}
+				{
+					id: "0B5A204265420204"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "0012716B681D0F90"
+					item: {
+						count: 1
+						id: "combine:last_light"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["12BB9766A1E3A794", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "1C78A144F53A09D0"
+			rewards: [
+				{
+					count: 12
+					id: "42711BC214FF70DE"
+					item: {
+						count: 1
+						id: "minecraft:rabbit_hide"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "0C1A775BF4F44BD5"
+					item: {
+						count: 1
+						id: "farmersdelight:mutton_wrap"
+					}
+					type: "item"
+				}
+				{
+					id: "51E8C216C5B32B54"
+					type: "xp"
+					xp: 150
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "64F16BD1BFC1A05B"
+					item: {
+						count: 1
+						id: "combine:fusillade"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 8.25d
+		}
+		{
+			dependencies: ["1C78A144F53A09D0", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "5A063EB96B2A9A51"
+			rewards: [
+				{
+					count: 6
+					id: "06223B44515BA07D"
+					item: {
+						count: 1
+						id: "minecraft:gunpowder"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "6ED2C70624A9298C"
+					item: {
+						count: 1
+						id: "farmersdelight:steak_and_potatoes"
+					}
+					type: "item"
+				}
+				{
+					id: "27DBCD9F06C20068"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "7BFD31C165E25C46"
+					item: {
+						count: 1
+						id: "combine:doomspeaker"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 8.25d
+		}
+		{
+			dependencies: ["38EC39E1A2273DFA", "529F9CFF47C36664", "5E971E9FD684F1EB", "2E6650EBCCD7FA21", "69DB159DAD4ED9BC", "61ADE755D1DD1223", "69D7951500775DC2", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "10E79D9D313F28D7"
+			rewards: [
+				{
+					count: 12
+					id: "7036235C967974F7"
+					item: {
+						count: 1
+						id: "minecraft:rabbit_hide"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "3161FD83490BF038"
+					item: {
+						count: 1
+						id: "farmersdelight:steak_and_potatoes"
+					}
+					type: "item"
+				}
+				{
+					id: "655453831FD16D96"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			shape: "gear"
+			size: 2.25d
+			tasks: [
+				{
+					id: "1F602B7D76611481"
+					item: {
+						count: 1
+						id: "combine:confluence"
+					}
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7B5B87E2F921276E", "5A063EB96B2A9A51", "69D7951500775DC2", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "28A979C83EE3108A"
+			rewards: [
+				{
+					count: 4
+					id: "2E13C2AA42103365"
+					item: {
+						count: 1
+						id: "minecraft:raw_iron"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "1BBE173106726B61"
+					item: {
+						count: 1
+						id: "farmersdelight:honey_glazed_ham"
+					}
+					type: "item"
+				}
+				{
+					id: "2010FE57EED95A19"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			shape: "gear"
+			size: 2.25d
+			tasks: [
+				{
+					id: "2DD0964C04EDE6F5"
+					item: {
+						count: 1
+						id: "combine:horizon"
+					}
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: 6.75d
+		}
+		{
+			dependencies: ["12BB9766A1E3A794", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "2A5067849B89249A"
+			rewards: [
+				{
+					count: 4
+					id: "146A5656A8BFAFDC"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:plaster"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "189D5C0BCE2EE613"
+					item: {
+						count: 1
+						id: "minecraft:cooked_beef"
+					}
+					type: "item"
+				}
+				{
+					id: "01AFAB20E21FC6B0"
+					type: "xp"
+					xp: 150
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "38563B81BDB86CE2"
+					item: {
+						count: 1
+						id: "combine:wardens_band"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["12BB9766A1E3A794", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "3F27869BCD397DBD"
+			rewards: [
+				{
+					count: 6
+					id: "40A3A0315E16A44D"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_shard"
+					}
+					type: "item"
+				}
+				{
+					count: 3
+					id: "03EA8E8372C2E66D"
+					item: {
+						count: 1
+						id: "minecraft:golden_carrot"
+					}
+					type: "item"
+				}
+				{
+					id: "073AB5043745D24D"
+					type: "xp"
+					xp: 150
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "42BC059C4F129D4A"
+					item: {
+						count: 1
+						id: "combine:archmages_seal"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["2A5067849B89249A", "3F27869BCD397DBD", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "36D2B5416DB6410C"
+			rewards: [
+				{
+					count: 3
+					id: "7881E07337E45FA9"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:plaster"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "723CF87CB3642843"
+					item: {
+						count: 1
+						id: "farmersdelight:steak_and_potatoes"
+					}
+					type: "item"
+				}
+				{
+					id: "18F9093AE4AD3191"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3205A92BCD2F62F7"
+					item: {
+						count: 1
+						id: "combine:signet_of_accord"
+					}
+					type: "item"
+				}
+			]
+			x: -7.0d
+			y: -3.75d
+		}
+		{
+			dependencies: ["12BB9766A1E3A794", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "3C2EAC7AAF4DD9C7"
+			rewards: [
+				{
+					count: 6
+					id: "6764B498A4113CE8"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_shard"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "1936A7C408BBD2D8"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:carrot_juice"
+					}
+					type: "item"
+				}
+				{
+					id: "3820F67E8219787F"
+					type: "xp"
+					xp: 150
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "3500D4EB2CC26F1D"
+					item: {
+						count: 1
+						id: "combine:resonant_torc"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["3C2EAC7AAF4DD9C7", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "576102711228252A"
+			rewards: [
+				{
+					count: 24
+					id: "2CF455A2F212C900"
+					item: {
+						count: 1
+						id: "minecraft:arrow"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "5E27C9014E828578"
+					item: {
+						count: 1
+						id: "farmersdelight:bone_broth"
+					}
+					type: "item"
+				}
+				{
+					id: "32AC9CF932921485"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "070178DB0344C615"
+					item: {
+						count: 1
+						id: "combine:reliquary_of_echoes"
+					}
+					type: "item"
+				}
+			]
+			x: -7.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["12BB9766A1E3A794", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "4B3B83A6EF13A9E9"
+			rewards: [
+				{
+					count: 4
+					id: "1E6D894D501C3AC6"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:plaster"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "770BB38215689E25"
+					item: {
+						count: 1
+						id: "wildorchard:dried_cherries"
+					}
+					type: "item"
+				}
+				{
+					id: "053F6FD24CE981F7"
+					type: "xp"
+					xp: 150
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "4ED6DFAF1425D153"
+					item: {
+						count: 1
+						id: "combine:skystride_boots"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4B3B83A6EF13A9E9", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "1432DD8F82D7B842"
+			rewards: [
+				{
+					count: 4
+					id: "494C813116F7BA15"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:plaster"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "258DAECE4EDB900B"
+					item: {
+						count: 1
+						id: "farmersdelight:bone_broth"
+					}
+					type: "item"
+				}
+				{
+					id: "794F7A19CF1B3EAD"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "68374418C53B4398"
+					item: {
+						count: 1
+						id: "combine:worldwalkers"
+					}
+					type: "item"
+				}
+			]
+			x: -7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["12BB9766A1E3A794", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "36F8CE8151A73DC2"
+			rewards: [
+				{
+					count: 18
+					id: "0197FEAA5FE25E4E"
+					item: {
+						count: 1
+						id: "create:brass_nugget"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "3DC83144CE3B29CA"
+					item: {
+						count: 1
+						id: "farmersdelight:bacon_sandwich"
+					}
+					type: "item"
+				}
+				{
+					id: "1D2C1457626F6DC2"
+					type: "xp"
+					xp: 150
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "21A71E27E7354506"
+					item: {
+						count: 1
+						id: "combine:allseeing_visor"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["12BB9766A1E3A794", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "4ED8DEBD570BFCA5"
+			rewards: [
+				{
+					count: 2
+					id: "3E5757AA4C02B3A0"
+					item: {
+						count: 1
+						id: "minecraft:raw_gold"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "4A7B44960157CFF8"
+					item: {
+						count: 1
+						id: "farmersdelight:bacon_sandwich"
+					}
+					type: "item"
+				}
+				{
+					id: "5DDF67159F693E6E"
+					type: "xp"
+					xp: 150
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "16708B38B72AB787"
+					item: {
+						count: 1
+						id: "combine:phoenix_heart"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["12BB9766A1E3A794", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "29AD3F99948B493D"
+			rewards: [
+				{
+					count: 4
+					id: "7C97F8F16E217DCF"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:plaster"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "4727D9A44D1031A0"
+					item: {
+						count: 1
+						id: "minecraft:cooked_beef"
+					}
+					type: "item"
+				}
+				{
+					id: "53AB8BCB31EC4DD6"
+					type: "xp"
+					xp: 150
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "4E52C40DB2DF4B54"
+					item: {
+						count: 1
+						id: "combine:reavers_grips"
+					}
+					type: "item"
+				}
+			]
+			x: -3.0d
+			y: 4.5d
+		}
+	]
+}

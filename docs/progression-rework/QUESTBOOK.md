@@ -583,6 +583,8 @@ It has 190 health. Once your world has reached &eEmbers&r, its fall brings the n
 ## 9. Build plan
 **Built on 2026-12-27: steps 1 to 12.** Where the build differs from this plan, `decisions/quests.md` says why (QUESTS-013 to 057). Of step 13 only the test in game is open. All 18 new quests are in, and one more, `m.fac.mithril` (`56F92D9B8F3CF308`). The book now has 1,105.
 
+**2026-12-28, second round (QUESTS-059 to 062):** no reward is an item another quest asks for, 21 doubled quests are merged (`quest_merge.py`), the tier pages give health, hits and drops, taming is told in the quest of each creature, and `an.pets` is new. The book then has 1,067 quests in 50 chapters.
+
 Small steps, one commit each. After every step the generator runs into a scratch folder and its check must say "none".
 
 | # | Step | Files | Waits for |

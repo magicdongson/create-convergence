@@ -84,7 +84,7 @@ chapter("mcook", "&dThe Enchanted Kitchen", F + "alchemist_pot", "magic", "Magic
 
 art.strip("st_animals", "Wild things", [(N + "antler", "Antler"), (N + "fur", "Fur"), (N + "butterfly", "Butterfly")], (150, 200, 90))
 chapter("animals", "&2Naturalist", N + "antler", "world", "47 animals: what they give, and what it is for", [
-    Q("an.intro", "check", "Wild Neighbours", "You are not alone out here. Deer walk in the woods, lions in the savanna and whales in the sea. Most of them leave you in peace. Keep away from bears, tigers and hippos.\n"
+    Q("an.intro", "check", "Wild Neighbours", "You are not alone out here. Deer walk in the woods, lions in the savanna and whales in the sea. Most of them leave you in peace. Keep away from grown bears, tigers and hippos: only their babies can become your friends.\n"
       "@img:st_animals",
       "w.start", 0, 0, size=1.5, sh="gear", icon=N + "butterfly", xp=30),
     Q("an.net", f"item:{N}capture_net", None, "Bamboo and string. Right-click a butterfly, a bird or another small animal to catch it.", "an.intro", 2, 0),
@@ -105,5 +105,21 @@ chapter("animals", "&2Naturalist", N + "antler", "world", "47 animals: what they
       "@card:convergence:mixing/fat_candle", "an.intro", -2, 2),
     Q("an.gland", f"item:{N}scorpion_poison_gland", None, "Kill a scorpion in the desert or the jungle. The sting is a focus for the &2Nature Rune&r.", "an.intro", 0, -2, xp=40),
     Q("an.tooth", f"item:{N}tooth", None, "Lions, sharks and alligators have plenty. Getting one is the hard part.", "an.gland", 2, -2, opt=True),
-    Q("an.whistle", f"item:{N}whistle", None, "Copper and string. Use it to tell your animals to follow you or to stay around.", "an.intro", 2, -3.5, opt=True),
+    Q("an.pets", "adv:minecraft:husbandry/tame_an_animal", "Best Friends", "Hold out the right food and right-click. Smoke means no, hearts mean yes, so bring a stack. What you tamed never despawns and follows you; right-click it with an empty hand to make it sit.\n"
+      "&eWolf&r: bones, 1 in 3. It fights beside you.\n&eCat&r: raw cod or salmon, 1 in 3. Stand still. It keeps creepers and phantoms away.\n&eParrot&r: seeds, 1 in 10. It rides on your shoulder. Never give it a cookie.\n"
+      "---\n&eHorse, donkey, mule, llama, zebra&r: climb on with an empty hand until it stops throwing you off. Food makes that quicker. Better Horses in The Wilds tells you more.\n"
+      "&eFox&r: breed two wild ones with sweet berries. The kit trusts you and bites what hurts you.\n&eOcelot&r: raw fish makes it trust you, but it does not follow.\n"
+      "&eAllay&r: give it an item, and it brings you more of the same.\n---\nOther creatures are explained where you meet them: dinosaurs in Fossils & Beasts, the great beasts in Ancient Beasts, pets of the bosses with their bosses, spirits in Occultism, helpers in Ars Nouveau. "
+      "A &cGhost&r of a cemetery is yours after three glowstone dust.\nNothing from Undead Revamped, Nature's Spirit or the Upfall can be tamed.",
+      "an.intro", 4, -2, size=1.25, sub="How taming works", icon="minecraft:bone", xp=40),
+    Q("an.whistle", f"item:{N}whistle", None, "Copper and string. Use it on a pet of Naturalist: it follows you, or roams on its own.\n---\n&6Tame them grown:&r\n"
+      "&eCapybara&r: melon slices, 2 in 3.\n&eRat&r: bread, 7 in 10. Catch your rat with a Capture Net and let it out on a chest: it harvests the crops around and fills the chest.\n"
+      "&eHedgehog&r: sweet or glow berries, 1 in 2.\n&eTortoise&r: dandelions, bamboo, cactus or brown mushrooms, 1 in 3.\n&eLizard&r: spider eyes, 1 in 3.\n"
+      "&eCrab&r: tropical fish, 1 in 3. It fights for you.\n&eSnake&r: rabbit or spider eyes, 1 in 2. It fights for you.\n&eBird&r: throw seeds on the ground near it, 1 in 10. It sits on your head and slows your fall.\n"
+      "---\n&6Tame them as babies.&r A grown one never listens, and its parents attack, so get the baby alone.\n"
+      "&eBear&r: salmon, venison, honeycomb or sweet berries, 1 in 3. It guards you.\n&eLion, tiger&r: any meat, 1 in 3. They guard you.\n&eHippo&r: a whole melon, always works. It guards you.\n"
+      "&eDuck&r: raw fish, 1 in 3.\n&eOstrich&r: seeds, always works. Saddle it when it is grown.\n&eGiraffe&r: apples or hay, 1 in 3. Ride it without a saddle.\n"
+      "&eElephant, mammoth&r: five cakes. Grown up, it takes a saddle and a chest with 25 slots.\n"
+      "---\nThe same food heals a pet. A dye changes the colour of your bear, bird, duck, capybara, hedgehog, lizard or ostrich.\n&eAnts&r: set down a &6Queen Ant&r and the hill she builds is yours. Its workers defend you nearby.",
+      "an.pets", 6, -2, opt=True),
 ], xp=25, accent=(150, 200, 90), icons=[N + "antler", N + "butterfly"])

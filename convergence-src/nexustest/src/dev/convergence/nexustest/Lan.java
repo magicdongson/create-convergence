@@ -101,8 +101,26 @@ final class Lan {
         catch (java.io.IOException e) { throw new RuntimeException(e); }
     }
     static boolean has(String slot, String item) { return console("execute if items entity Guest " + slot + " " + item).contains("passed"); }
+    static int port = PORT;
+    /** From now on connects through a relay that holds everything back, like a server far away. */
+    static void far(int ms) {
+        try {
+            var in = new java.net.ServerSocket(0, 5, java.net.InetAddress.getByName("127.0.0.1"));
+            port = in.getLocalPort();
+            Thread t = new Thread(() -> { try { while (true) { var c = in.accept(); var s = new java.net.Socket("127.0.0.1", PORT); c.setTcpNoDelay(true); s.setTcpNoDelay(true); late(c, s, ms); late(s, c, ms); } } catch (java.io.IOException e) { log("relay ended " + e); } }, "relay");
+            t.setDaemon(true);
+            t.start();
+        } catch (java.io.IOException e) { throw new RuntimeException(e); }
+    }
+    private static void late(java.net.Socket from, java.net.Socket to, int ms) {
+        record Part(long at, byte[] data) {}
+        var q = new java.util.concurrent.LinkedBlockingQueue<Part>();
+        Thread r = new Thread(() -> { try { byte[] b = new byte[65536]; int n; while ((n = from.getInputStream().read(b)) >= 0) q.add(new Part(System.nanoTime() + ms * 1_000_000L, java.util.Arrays.copyOf(b, n))); } catch (java.io.IOException e) { /* closed */ } q.add(new Part(System.nanoTime(), null)); }, "relay in");
+        Thread w = new Thread(() -> { try { while (true) { Part p = q.take(); long wait = p.at() - System.nanoTime(); if (wait > 0) Thread.sleep(wait / 1_000_000L, (int) (wait % 1_000_000L)); if (p.data() == null) break; to.getOutputStream().write(p.data()); } to.close(); } catch (Exception e) { /* closed */ } }, "relay out");
+        r.setDaemon(true); w.setDaemon(true); r.start(); w.start();
+    }
     static void connect(String what) {
-        run(() -> ConnectScreen.startConnecting(new TitleScreen(), mc, new ServerAddress("127.0.0.1", PORT), new ServerData("ded", "127.0.0.1:" + PORT, ServerData.Type.OTHER), false, null));
+        run(() -> ConnectScreen.startConnecting(new TitleScreen(), mc, new ServerAddress("127.0.0.1", port), new ServerData("ded", "127.0.0.1:" + port, ServerData.Type.OTHER), false, null));
         inWorld(what);
     }
     static void disconnect() {
@@ -189,6 +207,8 @@ final class Lan {
         int sp = client(() -> c.METADATA.getSp());
         int owned = client(() -> c.SKILLS.getOwnedSkills().size());
         inPage(9, 60, 0); inPage(9, 60, 0);
+        check("a server asks before a skill is bought", SkillAsk.asked() && client(() -> c.SKILLS.getOwnedSkills().size()) == owned);
+        sleep(500); SkillAsk.tap(true);
         sleep(800);
         check("a skill is bought (" + sp + " points)", client(() -> c.SKILLS.getOwnedSkills().size()) == owned + 1);
         String bought = client(() -> c.SKILLS.getOwnedSkills().toString());

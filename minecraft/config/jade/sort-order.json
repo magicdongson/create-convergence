@@ -3,6 +3,7 @@
   "balm:jade": null,
   "betterend:plant_growth": null,
   "betternether:plant_growth": null,
+  "brassterminal:capacity": null,
   "framedblocks:framed_block_generic": null,
   "framedblocks:framed_item_frame": null,
   "immersiveengineering:multiblock_icon": null,
@@ -89,5 +90,6 @@
   "thaumaturge:golem": null,
   "thaumaturge:machine_icon": null,
   "thaumaturge:node": null,
-  "treechop:plugin": null
+  "treechop:plugin": null,
+  "waystones:waystone": null
 }

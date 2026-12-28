@@ -17,9 +17,28 @@
 			y: -12.327d
 		}
 	]
-	order_index: 38
+	order_index: 39
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "605FD5D7A9825378"
+			linked_quest: "5D9737E8BF3AF2C6"
+			x: 8.0d
+			y: 3.0d
+			size: 1.5d
+			shape: "gear"
+		}
+		{
+			hide_dependency_lines: true
+			id: "21819BD5E5776D4E"
+			linked_quest: "6E8F3E07CE1FAA1B"
+			x: 8.0d
+			y: 5.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+	]
 	quests: [
 		{
 			icon: {
@@ -59,20 +78,20 @@
 			id: "3BFDC8170D73DA92"
 			rewards: [
 				{
-					count: 3
+					count: 9
 					id: "7386301CF6C7BFD8"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
 				{
-					count: 6
+					count: 2
 					id: "046299C411C24298"
 					item: {
 						count: 1
-						id: "minecraft:string"
+						id: "minecraft:white_wool"
 					}
 					type: "item"
 				}
@@ -105,7 +124,7 @@
 					id: "23D2160F7D54F803"
 					item: {
 						count: 1
-						id: "minecraft:copper_ingot"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
@@ -147,7 +166,7 @@
 					id: "7A13ED5C05AD9429"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -180,7 +199,7 @@
 					id: "38F91D6E89A3B5D9"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -189,7 +208,7 @@
 					id: "4E236B014CB0124C"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:purified_water_bottle"
+						id: "legendarysurvivaloverhaul:cactus_juice"
 					}
 					type: "item"
 				}
@@ -226,7 +245,7 @@
 					id: "094864C49CFB91A5"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -256,11 +275,11 @@
 			id: "4D62293CE46499DD"
 			rewards: [
 				{
-					count: 3
+					count: 9
 					id: "52FCC198BF05576C"
 					item: {
 						count: 1
-						id: "create_wt:handle"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -269,7 +288,7 @@
 					id: "71E662CA00257BEC"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -294,93 +313,7 @@
 			y: 3.0d
 		}
 		{
-			dependencies: ["4D62293CE46499DD", "3BFDC8170D73DA92", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "23AA39CB698BD692"
-			rewards: [
-				{
-					count: 3
-					id: "25FE54583722E818"
-					item: {
-						count: 1
-						id: "create_wt:handle"
-					}
-					type: "item"
-				}
-				{
-					count: 2
-					id: "6AB952039888E8EA"
-					item: {
-						count: 1
-						id: "farmersdelight:hamburger"
-					}
-					type: "item"
-				}
-				{
-					id: "13BE59CFE26E4C82"
-					type: "xp"
-					xp: 100
-				}
-			]
-			shape: "gear"
-			size: 1.5d
-			tasks: [
-				{
-					id: "6E7EADE02B446158"
-					item: {
-						count: 1
-						id: "minecraft:iron_pickaxe"
-					}
-					type: "item"
-				}
-			]
-			x: 8.0d
-			y: 3.0d
-		}
-		{
-			dependencies: ["23AA39CB698BD692", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "66447F440F3907B2"
-			rewards: [
-				{
-					count: 4
-					id: "1EB9AB3B80F482AF"
-					item: {
-						count: 1
-						id: "minecraft:iron_ingot"
-					}
-					type: "item"
-				}
-				{
-					count: 1
-					id: "3035DEA158318D82"
-					item: {
-						count: 1
-						id: "create_wt:handle"
-					}
-					type: "item"
-				}
-				{
-					id: "20BF94C922C41354"
-					type: "xp"
-					xp: 40
-				}
-			]
-			tasks: [
-				{
-					id: "7D6E8C829693C329"
-					item: {
-						count: 1
-						id: "create:depot"
-					}
-					type: "item"
-				}
-			]
-			x: 8.0d
-			y: 5.0d
-		}
-		{
-			dependencies: ["66447F440F3907B2", "130446D8A60FC0D2"]
+			dependencies: ["6E8F3E07CE1FAA1B", "4D62293CE46499DD", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			icon: {
 				id: "create_wt:iron_pickaxe_head"
@@ -412,7 +345,7 @@
 			y: 7.0d
 		}
 		{
-			dependencies: ["23AA39CB698BD692", "130446D8A60FC0D2"]
+			dependencies: ["5D9737E8BF3AF2C6", "4D62293CE46499DD", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "6D2DF494FEA245F6"
 			rewards: [
@@ -421,7 +354,7 @@
 					id: "4C1D68DE7CD7D86F"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -489,7 +422,7 @@
 					id: "45452154EB7AF099"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -529,11 +462,11 @@
 			id: "55CC8133CB67591A"
 			rewards: [
 				{
-					count: 8
+					count: 16
 					id: "4E63FD7D6881B2C9"
 					item: {
 						count: 1
-						id: "create:andesite_alloy"
+						id: "create:shaft"
 					}
 					type: "item"
 				}
@@ -650,7 +583,7 @@
 					id: "424BD7663ED264D5"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -909,11 +842,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 32
+					count: 64
 					id: "2D7F42528CD6CD5F"
 					item: {
 						count: 1
-						id: "minecraft:oak_log"
+						id: "minecraft:oak_planks"
 					}
 					type: "item"
 				}

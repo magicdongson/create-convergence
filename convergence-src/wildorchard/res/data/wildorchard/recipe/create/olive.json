@@ -24,6 +24,11 @@
   {
    "id": "wildorchard:olive_pit",
    "count": 1
+  },
+  {
+   "id": "wildorchard:olive_pit",
+   "count": 1,
+   "chance": 0.25
   }
  ]
 }

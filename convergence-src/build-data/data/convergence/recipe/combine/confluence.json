@@ -1,0 +1,67 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "MGaGM",
+    "GbMcG",
+    "dMXMe",
+    "GfMgG",
+    "MGMGM"
+  ],
+  "key": {
+    "M": {
+      "item": "supergear:convergent_alloy"
+    },
+    "G": {
+      "item": "minecraft:nether_star"
+    },
+    "X": {
+      "item": "supergear:convergence_core"
+    },
+    "a": {
+      "item": "combine:pyre_sovereign"
+    },
+    "b": {
+      "item": "combine:tempest_crown"
+    },
+    "c": {
+      "item": "combine:leviathans_due"
+    },
+    "d": {
+      "item": "combine:soulwinter"
+    },
+    "e": {
+      "item": "combine:nightfall"
+    },
+    "f": {
+      "item": "combine:worldbreaker"
+    },
+    "g": {
+      "item": "legendary_monsters:the_tesseract"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "combine:confluence"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "combine"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "legendary_monsters"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "supergear"
+    }
+  ]
+}

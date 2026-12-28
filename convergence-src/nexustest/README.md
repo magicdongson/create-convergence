@@ -36,3 +36,5 @@ final class Tiers {
 
 ## What exists
 `rework.py` (recipes, machine outputs, server restart) is described in `docs/progression-rework/QA.md` section 3. Older tests are the `case` lines in `NexusTest.java`.
+
+`BookLook` opens every page of the quests in `--part` (hex ids with commas between them), checks that they fit, and takes a picture of each and of every chapter page.

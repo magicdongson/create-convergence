@@ -10,8 +10,13 @@ A new quest gets a reward from these rules. A new chapter needs a line in CHAPTE
 
 STAGE keeps rewards from running ahead of the player: an item may only be given by a quest of that stage or later. GATED items (what
 the tiers are about, boss drops, trophies, templates) are never given. problems() checks both; tools/quest_flow.py checks that every
-reward can be had in the world. Rewards are claimed once by each player, and no quest repeats, so nothing here can be farmed."""
-import hashlib, re
+reward can be had in the world. Rewards are claimed once by each player, and no quest repeats, so nothing here can be farmed.
+
+NO REWARD MAY FINISH A QUEST. An item quest is done as soon as the thing is in the inventory, however it got there. So whatever any
+quest asks for is swapped for the thing in INSTEAD, wherever a table below or a recipe names it. problems() stops the build when a
+reward is still something another quest asks for, or something that brings an advancement a quest asks for. A new quest that asks for a
+common reward therefore needs a line in INSTEAD, not a change of the tables."""
+import glob, hashlib, io, json, os, re, zipfile
 
 NS = {"c": "create", "ca": "createaddition", "wo": "wildorchard", "fd": "farmersdelight", "kc": "kaleidoscope_cookery", "kn": "kaleidoscope_nether",
       "cf": "kaleidoscope_chinesefood", "ad": "arsdelight", "an": "ars_nouveau", "fs": "farmers_spell", "mnd": "mynethersdelight",
@@ -104,6 +109,85 @@ GATED = re.compile(r"kairite_gear|cataclysm:|cataclysm_weaponery:|legendary_mons
 STAGE = {i: s for i, (n, s) in REFUND.items()} | {"subterrous:wolfram_nugget": 1, "minecraft:golden_apple": 1, "minecraft:experience_bottle": 2, "minecraft:emerald": 1,
          "minecraft:nether_wart": 2, "minecraft:magma_cream": 2, "minecraft:chorus_fruit": 5, "minecraft:end_stone": 5, "upfall:cloudberry_seeds": 5}
 FOOD = {i for snacks, feasts, goods in THEME.values() for i, n in snacks + feasts}
+
+# asked for by a quest -> what is given in its place, for how many. Several: the first the quest does not give already.
+INSTEAD = {k.strip(): v.split() for k, v in (ln.split("|") for ln in """
+iron_ingot | raw_iron*1 iron_nugget*9
+gold_ingot | raw_gold*1 gold_nugget*9
+copper_ingot | raw_copper*1 c:copper_sheet*1
+c:zinc_ingot | c:zinc_nugget*9
+ie:ingot_silver | ie:nugget_silver*9
+ie:ingot_lead | ie:nugget_lead*9
+ie:ingot_steel | ie:plate_steel*1 ie:component_steel*0.5
+c:brass_ingot | c:brass_nugget*9 c:electron_tube*1
+c:brass_sheet | c:brass_nugget*9 c:electron_tube*1
+c:iron_sheet | c:copper_sheet*1 c:golden_sheet*0.5 raw_iron*1
+bn:cincinnasite_ingot | quartz*4 gold_nugget*6
+be:terminite_ingot | be:thallasium_nugget*9
+iron_block | raw_iron*9
+c:andesite_alloy | c:shaft*2 c:large_cogwheel*0.5 c:fluid_pipe*0.5
+c:andesite_casing | c:large_cogwheel*2 c:gearbox*0.5 c:shaft*4
+c:cogwheel | c:large_cogwheel*0.5 c:shaft*2
+c:belt_connector | dried_kelp*8
+c:depot | c:shaft*8
+c:super_glue | slime_ball*2
+c:brass_casing | c:copper_casing*1 c:electron_tube*1
+c:fluid_tank | c:fluid_pipe*2 c:copper_sheet*2
+c:item_vault | c:copper_casing*1
+c:blaze_cake | c:blaze_cake_base*1
+ca:copper_spool | c:copper_sheet*2 raw_copper*3
+ca:copper_wire | raw_copper*0.5 c:copper_sheet*0.5
+ie:coal_coke | coal*2 charcoal*2
+ie:component_iron | ie:component_steel*1
+ie:treated_wood_horizontal | spruce_planks*1
+fb:framed_cube | oak_planks*1
+crafting_table | oak_planks*4
+oak_log | oak_planks*4 charcoal*1
+stick | bamboo*1 oak_planks*0.5
+torch | lantern*0.25 coal*0.25
+string | white_wool*0.25 feather*1
+leather | rabbit_hide*3 feather*2
+nat:hide | rabbit_hide*3
+wt:handle | rabbit_hide*3 raw_iron*2
+nether_wart | glowstone_dust*1 quartz*1
+iss:arcane_essence | iss:common_ink*0.34 lapis_lazuli*2
+an:source_gem | amethyst_shard*2 lapis_lazuli*2
+an:sourcestone | an:archwood_planks*1
+tm:quicksilver | amethyst_shard*2 gold_nugget*6
+oc:otherstone | oc:otherstone_slab*2
+be:ender_dust | ender_pearl*0.5 be:thallasium_nugget*2
+ia:blackpowder | gunpowder*1 copper_nugget*6
+lso:bandage | lso:plaster*1 honey_bottle*0.5
+lso:healing_herbs | lso:plaster*1 honey_bottle*0.5
+lso:medkit | lso:plaster*6
+lso:purified_water_bottle | lso:cactus_juice*1
+lso:apple_juice | lso:beetroot_juice*1
+kc:oil | kc:flour*2 egg*2
+kc:tomato | kc:red_chili*1 carrot*1
+kc:raw_dough | kc:flour*2
+cf:salt | sugar*1 kc:flour*1
+wo:coffee_beans | cocoa_beans*1
+wo:ground_coffee | sugar*2 cocoa_beans*1
+wo:chocolate_coffee_beans | c:bar_of_chocolate*0.5
+wo:coffee | fd:hot_cocoa*1 kc:flower_tea*1
+wo:espresso | fd:hot_cocoa*1
+wo:iced_coffee | wo:lemonade*1
+wo:tiramisu | wo:coconut_macaroon*1
+c:builders_tea | kc:barley_tea*1
+od:guardian_soup | od:kelp_encrusted_cod*1
+fd:beef_stew | fd:chicken_soup*1 fd:bone_broth*1
+ad:arch_soup | ad:mendosteen_chicken*1
+nat:cooked_venison | cooked_mutton*1
+kn:crimson_fruit | kn:warped_fruit*1
+mnd:bullet_pepper | mnd:hot_wings*0.5
+mnd:hoglin_loin | mnd:hoglin_sausage*1
+uf:cloudberry | uf:cloudberry_jelly*0.5
+uf:cloudberry_tart | uf:cloudberry_jelly*1
+uf:cooked_skygrazer_meat | golden_carrot*1 cooked_beef*1
+""".strip().splitlines())}
+INSTEAD = {things(k)[0][0]: [(things(w.partition("*")[0])[0][0], float(w.partition("*")[2])) for w in v] for k, v in INSTEAD.items()}
+# the last present of the book: the armor that asks for it took four of the same cakes to make
+MAY_FINISH = {("s2.set", "create:creative_blaze_cake")}
 
 HAND = {}
 
@@ -294,7 +378,6 @@ th.ore | lso:bandage*3 torch*16
 th.quick | gold_nugget*18
 th.workbench | paper*8 oak_planks*32
 th.crucible | tm:quicksilver*3 fd:mushroom_rice
-th.brass | copper_ingot*8 c:zinc_ingot*4
 th.thaumium | iron_ingot*8 tm:quicksilver*3 fd:stuffed_potato*2
 th.void | ender_pearl*3
 th.tube | glass*8 gold_nugget*9
@@ -346,7 +429,6 @@ s.orb.protection | iron_ingot*12 iss:arcane_essence*4
 s.apoth | fs:butter_potato*3 nether_wart*4
 s.pyromancer | blaze_powder*4 fs:salmon_burger
 wz.bucket | c:fluid_pipe*4
-wz.nugget | gold_nugget*18
 wz.scone | sugar*8 wheat*12
 wz.mithril | iss:mithril_scrap
 ia.bullet | ia:blackpowder*6
@@ -413,7 +495,6 @@ x.golem | ender_pearl*4 fd:steak_and_potatoes
 x.kobo | bone*8 cooked_beef*4
 x.coral | prismarine_shard*8 cooked_salmon*4
 u.raw | torch*24 sub:wolfram_nugget*3
-u.nugget | iron_nugget*18
 u.tools | sub:wolfram_nugget*3 stick*16
 u.spark | glow_berries*8
 u.sparkslime | slime_ball*4 nat:cooked_bass*3
@@ -564,7 +645,6 @@ an.hide | leather*4
 an.fur | leather*4 nat:cooked_venison*4
 an.antler | bone_meal*12 apple*4
 an.venison | potato*6 coal*8
-an.stew | carrot*8 potato*8 bowl*4
 an.mammoth | coal*16 leather*6
 an.fat | string*8 torch*16
 an.gland | lso:bandage*4 honey_bottle*2
@@ -611,7 +691,6 @@ cw.shape | iron_ingot*4
 cw.molten | iron_ingot*8 lso:purified_water_bottle*2
 cw.ingot | iron_ingot*4
 cw.head | wt:handle*3 iron_ingot*4
-cw.tool | wt:handle*3 fd:hamburger*2
 an.iron | iron_ingot*16 fd:bacon_sandwich*2
 an.armor | golden_apple*2 diamond*2 fd:steak_and_potatoes*2
 cy.pick | golden_carrot*8 obsidian*8
@@ -736,7 +815,6 @@ n.lantern | glow_berries*6 paper*6
 x.slicer | kc:tomato*6 fd:onion*6 kc:mantou*3
 x.sprinkler | wheat_seeds*16 carrot*8
 x.pepper | mnd:hot_wings*2
-x.arm | kc:oil*4 kc:rice*16 kc:baozi*2
 x.vacuum | wheat*24 bone_meal*16 kc:sticky_rice_cake*2
 z.mace | lso:bandage*4 cooked_beef*4
 z.smokebomb | gunpowder*6
@@ -770,6 +848,7 @@ ek.beet | fs:amethyst_beetroot_seeds*2 bone_meal*8
 ek.egg | snowball*16 fs:goodberry_muffin*2
 an.sack | leather*3 wo:dried_pear*6
 an.whistle | bone*6 cooked_beef*2
+an.pets | beef*12 bread*6
 ie.intro | book ie:treated_wood_horizontal*16 fd:hamburger
 ie.blast | coal*24 brick*24
 ie.ores | iron_ingot*6 torch*24
@@ -786,7 +865,6 @@ pp.tosaki | ie:plate_steel*4 c:fluid_tank*2 fd:hamburger*2
 cg.sulfur | gunpowder*12
 cg.engine | c:copper_sheet*6 coal*16 fd:mutton_wrap*2
 cw.handle | leather*3 string*6
-cw.repair | iron_ingot*4 wt:handle
 cw.broken | iron_nugget*9
 s2.goal | cookie*16
 s2.alloy | c:blaze_cake*8 golden_apple*2
@@ -800,7 +878,6 @@ l.goldtea | honey_bottle*3 bone_meal*16
 ie.kiln | coal*16 sand*16
 ie.hemp | string*8 bone_meal*8
 ie.create | copper_ingot*4 iron_nugget*9
-ie.bulk | ie:treated_wood_horizontal*16 wo:coffee*2
 ie.hot | c:fluid_pipe*8 fd:shepherds_pie
 ie.plastic | ie:treated_wood_horizontal*16 wo:coffee*2
 ie.board | redstone*16 copper_ingot*8
@@ -870,7 +947,8 @@ def xp(c, q):
     return min(n, 10 if c["key"] in ("web", "goals") else 30) if effortless(q) else n
 
 
-def rewards(c, q):
+def planned(c, q):
+    """What the tables give, before INSTEAD."""
     if q["rw"]:
         return list(q["rw"])
     if q["key"] in HAND:
@@ -894,9 +972,85 @@ def rewards(c, q):
     return out
 
 
+def asked_items(q):
+    return {t[5:].split("*")[0] for t in q["task"].split("+") if t.startswith("item:")}
+
+
+def rewards(c, q):
+    """[(item, count)], with nothing in it that a quest asks for."""
+    got = planned(c, q)
+    out, taken = {}, {i for i, n in got if i not in INSTEAD} | asked_items(q)
+    for i, n in got:
+        if i in INSTEAD and (q["key"], i) not in MAY_FINISH:
+            free = [w for w in INSTEAD[i] if w[0] not in taken]
+            i, times = (free or INSTEAD[i])[0]
+            n = max(1, round(n * times))
+            taken.add(i)
+        out[i] = min(64, out.get(i, 0) + n)
+    return list(out.items())
+
+
+def tagged(tag, seen=()):
+    """Every item of an item tag."""
+    import quest_art as art
+    art.tag_item(tag)  # loads the index
+    out = set()
+    for v in art._INV.get("item" + tag, []):
+        if isinstance(v, str) and ":" in v:
+            out |= ({v} if not v.startswith("#") else tagged(v, (*seen, v)) if v not in seen else set())
+    return out
+
+
+def advancement_items(wanted):
+    """Advancement -> the items that bring it: having, eating or using one is enough for it."""
+    from pack_paths import MODS
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build-data", "data")
+    paths = {f"data/{a.split(':')[0]}/advancement/{a.split(':')[1]}.json": a for a in wanted}
+    found = {}
+
+    def scan(z):
+        for n in z.namelist():
+            if n in paths:
+                found[paths[n]] = json.loads(z.read(n).decode("utf-8-sig"))
+            elif n.endswith(".jar"):
+                scan(zipfile.ZipFile(io.BytesIO(z.read(n))))
+    for f in glob.glob(os.path.join(glob.escape(MODS), "*.jar")):
+        with zipfile.ZipFile(f) as z:
+            scan(z)
+    for p, a in paths.items():
+        if os.path.exists(os.path.join(here, p[5:])):
+            found[a] = json.load(open(os.path.join(here, p[5:]), encoding="utf-8"))
+    out = {}
+    for a, d in found.items():
+        for crit in d.get("criteria", {}).values():
+            text = json.dumps(crit.get("conditions", {}))
+            if re.search("inventory_changed|consume_item|using_item|item_used", crit["trigger"]):
+                for i in re.findall(r'"(#?[a-z0-9_.-]+:[a-z0-9_./-]+)"', text):
+                    out.setdefault(a, set()).update(tagged(i) if i.startswith("#") else {i})
+    return out
+
+
+def finishers(chapters):
+    """Item -> the quests it could finish, or help to finish, as soon as somebody has it."""
+    out = {}
+    advs = {}
+    for c in chapters:
+        for q in c["quests"]:
+            for i in asked_items(q):
+                out.setdefault(i, []).append(q["key"])
+            for t in q["task"].split("+"):
+                if t.startswith("adv:"):
+                    advs.setdefault(t[4:], []).append(q["key"])
+    for a, items in advancement_items(advs).items():
+        for i in items:
+            out.setdefault(i, []).extend(advs[a])
+    return out
+
+
 def problems(chapters):
     """Rewards that break the rules above."""
     out, keys = [], set()
+    asks = finishers(chapters)
     for c in chapters:
         if c["quests"] and c["key"] not in CHAPTER:
             out.append(f"chapter {c['key']} has no line in quest_rewards.CHAPTER")
@@ -907,6 +1061,10 @@ def problems(chapters):
                 out.append(f"{q['key']}: no reward")
             if len({i for i, n in got}) < len(got):
                 out.append(f"{q['key']}: the same reward twice")
+            for i, n in got:
+                others = [k for k in asks.get(i, ()) if k != q["key"]]
+                if others and (q["key"], i) not in MAY_FINISH:
+                    out.append(f"{q['key']}: its reward {i} could finish {', '.join(others)}. Add a line for it to quest_rewards.INSTEAD")
             if q["rw"]:
                 continue  # chosen in the quest itself
             for i, n in got:
@@ -914,4 +1072,5 @@ def problems(chapters):
                     out.append(f"{q['key']}: {i} is never a reward")
                 elif STAGE.get(i, 0) > stage(c, q) and i not in FOOD:
                     out.append(f"{q['key']}: {i} comes too early (stage {STAGE[i]}, the quest is stage {stage(c, q)})")
+    out += [f"INSTEAD swaps {i}, which no quest asks for any more: take the line out" for i in INSTEAD if i not in asks]
     return out + [f"HAND names a quest that does not exist: {k}" for k in HAND if k not in keys]

@@ -69,11 +69,11 @@
 					type: "item"
 				}
 				{
-					count: 4
+					count: 8
 					id: "1D702D9350721A81"
 					item: {
 						count: 1
-						id: "create:andesite_alloy"
+						id: "create:shaft"
 					}
 					type: "item"
 				}
@@ -102,11 +102,11 @@
 			id: "3772BF3CF14C3100"
 			rewards: [
 				{
-					count: 2
+					count: 4
 					id: "76B704E07CDCBEE2"
 					item: {
 						count: 1
-						id: "create:andesite_casing"
+						id: "create:large_cogwheel"
 					}
 					type: "item"
 				}
@@ -135,11 +135,11 @@
 			id: "0E44BF6F41527332"
 			rewards: [
 				{
-					count: 2
+					count: 4
 					id: "48F75B75994FF14A"
 					item: {
 						count: 1
-						id: "create:andesite_casing"
+						id: "create:large_cogwheel"
 					}
 					type: "item"
 				}
@@ -168,11 +168,11 @@
 			id: "34A172424E8537DF"
 			rewards: [
 				{
-					count: 2
+					count: 4
 					id: "7E662F816001BBD7"
 					item: {
 						count: 1
-						id: "create:andesite_casing"
+						id: "create:large_cogwheel"
 					}
 					type: "item"
 				}
@@ -258,7 +258,7 @@
 					id: "2A9A3D38FC98F34B"
 					item: {
 						count: 1
-						id: "create:iron_sheet"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -296,11 +296,11 @@
 					type: "item"
 				}
 				{
-					count: 8
+					count: 16
 					id: "5752BE2CC8FFC920"
 					item: {
 						count: 1
-						id: "create:andesite_alloy"
+						id: "create:shaft"
 					}
 					type: "item"
 				}
@@ -340,11 +340,11 @@
 			id: "285A88F7457B52A8"
 			rewards: [
 				{
-					count: 8
+					count: 16
 					id: "491F3ED18E2F0EB7"
 					item: {
 						count: 1
-						id: "create:andesite_alloy"
+						id: "create:shaft"
 					}
 					type: "item"
 				}
@@ -360,7 +360,7 @@
 				{
 					id: "024C9F90174B2A1B"
 					type: "xp"
-					xp: 30
+					xp: 80
 				}
 			]
 			tasks: [
@@ -429,7 +429,7 @@
 					id: "08749C65581BFE1A"
 					item: {
 						count: 1
-						id: "create:brass_casing"
+						id: "create:copper_casing"
 					}
 					type: "item"
 				}
@@ -459,11 +459,11 @@
 			id: "158BC6B2DE2352C8"
 			rewards: [
 				{
-					count: 2
+					count: 4
 					id: "0E17A6EBEEC522E9"
 					item: {
 						count: 1
-						id: "create:andesite_casing"
+						id: "create:large_cogwheel"
 					}
 					type: "item"
 				}
@@ -563,11 +563,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 2
+					count: 18
 					id: "4C5A76705FFF59FB"
 					item: {
 						count: 1
-						id: "create:brass_ingot"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -641,11 +641,11 @@
 			id: "308AB6474AEA6EA6"
 			rewards: [
 				{
-					count: 2
+					count: 4
 					id: "15601B9CD099C002"
 					item: {
 						count: 1
-						id: "create:andesite_casing"
+						id: "create:large_cogwheel"
 					}
 					type: "item"
 				}
@@ -719,11 +719,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 4
+					count: 2
 					id: "02D343558BDAE9E4"
 					item: {
 						count: 1
-						id: "create:cogwheel"
+						id: "create:large_cogwheel"
 					}
 					type: "item"
 				}
@@ -789,11 +789,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 4
+					count: 2
 					id: "0700F3D1E67910C7"
 					item: {
 						count: 1
-						id: "create:cogwheel"
+						id: "create:large_cogwheel"
 					}
 					type: "item"
 				}
@@ -1042,11 +1042,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 2
+					count: 4
 					id: "5682E78520E8431D"
 					item: {
 						count: 1
-						id: "create:andesite_casing"
+						id: "create:large_cogwheel"
 					}
 					type: "item"
 				}
@@ -1077,11 +1077,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 2
+					count: 4
 					id: "08BFFCBE68FF8D6C"
 					item: {
 						count: 1
-						id: "create:andesite_casing"
+						id: "create:large_cogwheel"
 					}
 					type: "item"
 				}
@@ -1115,7 +1115,7 @@
 					id: "7AFF7689DE547750"
 					item: {
 						count: 1
-						id: "minecraft:copper_ingot"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
@@ -1149,7 +1149,7 @@
 					id: "57CF4B72C35D50E0"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}

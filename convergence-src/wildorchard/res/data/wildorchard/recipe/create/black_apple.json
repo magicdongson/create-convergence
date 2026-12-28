@@ -24,6 +24,11 @@
   {
    "id": "betternether:black_apple_seed",
    "count": 1
+  },
+  {
+   "id": "betternether:black_apple_seed",
+   "count": 1,
+   "chance": 0.25
   }
  ]
 }

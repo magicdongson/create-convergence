@@ -14,12 +14,22 @@
 			rotation: 0.0d
 			width: 9.625d
 			x: 2.0d
-			y: -4.327d
+			y: -3.827d
 		}
 	]
 	order_index: 21
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "0D02D604FAF622AD"
+			linked_quest: "17BF007DB7CF17B3"
+			x: -2.0d
+			y: 0.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+	]
 	quests: [
 		{
 			dependencies: ["071B553232C99598", "130446D8A60FC0D2"]
@@ -261,7 +271,7 @@
 					id: "23D710DE2BADE9BB"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:purified_water_bottle"
+						id: "legendarysurvivaloverhaul:cactus_juice"
 					}
 					type: "item"
 				}
@@ -291,11 +301,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 8
+					count: 2
 					id: "3CB61F534CCDECBB"
 					item: {
 						count: 1
-						id: "minecraft:string"
+						id: "minecraft:white_wool"
 					}
 					type: "item"
 				}
@@ -521,7 +531,7 @@
 					id: "14DC62CC87B3EC30"
 					item: {
 						count: 1
-						id: "oceansdelight:guardian_soup"
+						id: "oceansdelight:kelp_encrusted_cod"
 					}
 					type: "item"
 				}
@@ -542,75 +552,6 @@
 			]
 			x: -2.0d
 			y: 2.0d
-		}
-		{
-			dependencies: ["7F2D78FC593D45CB", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "7B96DF67F3F671AB"
-			optional: true
-			rewards: [
-				{
-					count: 3
-					id: "5885D05E83129D84"
-					item: {
-						count: 1
-						id: "minecraft:iron_ingot"
-					}
-					type: "item"
-				}
-				{
-					id: "618B6B1456AA22DD"
-					type: "xp"
-					xp: 25
-				}
-			]
-			shape: "diamond"
-			tasks: [
-				{
-					id: "4B5239FD310BFEEB"
-					item: {
-						count: 1
-						id: "minecraft:iron_axe"
-					}
-					type: "item"
-				}
-			]
-			x: -2.0d
-			y: 0.0d
-		}
-		{
-			dependencies: ["7F2D78FC593D45CB", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			icon: {
-				id: "minecraft:map"
-			}
-			id: "5DDD3A2F984979FF"
-			optional: true
-			rewards: [
-				{
-					count: 3
-					id: "4B017ED797B895DE"
-					item: {
-						count: 1
-						id: "naturalist:cooked_bass"
-					}
-					type: "item"
-				}
-				{
-					id: "7A8EA72E4EE97AA5"
-					type: "xp"
-					xp: 25
-				}
-			]
-			shape: "diamond"
-			tasks: [
-				{
-					id: "5115B249A490A061"
-					type: "checkmark"
-				}
-			]
-			x: -2.0d
-			y: -2.0d
 		}
 	]
 }

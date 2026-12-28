@@ -17,9 +17,37 @@
 			y: -4.327d
 		}
 	]
-	order_index: 42
+	order_index: 43
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "2DB06E87F6CF99D9"
+			linked_quest: "4FDD6279A042E8C5"
+			x: 2.0d
+			y: 2.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+		{
+			hide_dependency_lines: true
+			id: "39E87854D755262A"
+			linked_quest: "2C271FB17A8B0360"
+			x: -2.0d
+			y: 2.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+		{
+			hide_dependency_lines: true
+			id: "218F27BEA36C775E"
+			linked_quest: "5EF0730321166AF7"
+			x: 0.0d
+			y: 3.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+	]
 	quests: [
 		{
 			icon: {
@@ -87,39 +115,7 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["57A4E0CC66BCCCFC", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			icon: {
-				id: "minecraft:leather_chestplate"
-			}
-			id: "64E8C6F45E34625B"
-			rewards: [
-				{
-					count: 4
-					id: "711BA0DE6ABB9D64"
-					item: {
-						count: 1
-						id: "minecraft:apple"
-					}
-					type: "item"
-				}
-				{
-					id: "3A526E7C5DA58218"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "4CE0BC443F24E577"
-					type: "checkmark"
-				}
-			]
-			x: 2.0d
-			y: 2.0d
-		}
-		{
-			dependencies: ["64E8C6F45E34625B", "130446D8A60FC0D2"]
+			dependencies: ["4FDD6279A042E8C5", "57A4E0CC66BCCCFC", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			icon: {
 				id: "minecraft:iron_sword"
@@ -156,38 +152,6 @@
 			dependencies: ["57A4E0CC66BCCCFC", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			icon: {
-				id: "minecraft:chest"
-			}
-			id: "7EE67533DFD5654B"
-			rewards: [
-				{
-					count: 2
-					id: "5E463A840BA227DA"
-					item: {
-						count: 1
-						id: "minecraft:pumpkin_pie"
-					}
-					type: "item"
-				}
-				{
-					id: "54C0E5A8FC807857"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "6173B1BB0F5D605F"
-					type: "checkmark"
-				}
-			]
-			x: -2.0d
-			y: 2.0d
-		}
-		{
-			dependencies: ["57A4E0CC66BCCCFC", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			icon: {
 				id: "ancient_remnants:monolith_codex"
 			}
 			id: "67BA75E332D13040"
@@ -217,39 +181,7 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["57A4E0CC66BCCCFC", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			icon: {
-				id: "yagm:grave_tier_2"
-			}
-			id: "4BC86F49633CD024"
-			rewards: [
-				{
-					count: 4
-					id: "49BD86FCFB0464DD"
-					item: {
-						count: 1
-						id: "wildorchard:pear"
-					}
-					type: "item"
-				}
-				{
-					id: "1606EF52700C7091"
-					type: "xp"
-					xp: 10
-				}
-			]
-			tasks: [
-				{
-					id: "661FD3339DE76738"
-					type: "checkmark"
-				}
-			]
-			x: 0.0d
-			y: 3.0d
-		}
-		{
-			dependencies: ["4BC86F49633CD024", "130446D8A60FC0D2"]
+			dependencies: ["5EF0730321166AF7", "57A4E0CC66BCCCFC", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "1015ECF2DEA5A799"
 			rewards: [
@@ -267,7 +199,7 @@
 					id: "404DAD1E3DCD3D3D"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -291,7 +223,7 @@
 			y: 4.5d
 		}
 		{
-			dependencies: ["4BC86F49633CD024", "2CD4EBA0FE712617", "297DB299F9D89536", "1B13D87A9B93E2D6", "130446D8A60FC0D2"]
+			dependencies: ["5EF0730321166AF7", "57A4E0CC66BCCCFC", "2CD4EBA0FE712617", "297DB299F9D89536", "1B13D87A9B93E2D6", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "3CDBADFB8C3A27B5"
 			rewards: [
@@ -352,7 +284,7 @@
 					id: "3513A9F68EF2DA11"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:bandage"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}

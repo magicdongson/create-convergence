@@ -110,19 +110,6 @@ def salad():
     return img
 
 
-def coconut_slice():
-    img = new()
-    crescent = lambda x, y: A.math.hypot(x - 8, y - 2.6) <= 9.4 and A.math.hypot(x - 8, y + 2.2) > 9 and y > 3
-    shade(img, crescent, lambda x, y: .9 - (x - 3) * .03, MILK)
-    for y in range(16):
-        for x in range(16):
-            if img.getpixel((x, y))[3]:
-                d = A.math.hypot(x + .5 - 8, y + .5 - 2.6)
-                if d > 8.5: img.putpixel((x, y), HUSK[0])
-                elif d > 7.5: img.putpixel((x, y), HUSK[3] if x < 7 else HUSK[2])
-    return img
-
-
 def macaroon():
     img, rng = new(), A.random.Random("mac")
     c = ramp("8a5a2a c99a58 eed9a8 f9efd2 ffffff")
@@ -160,7 +147,7 @@ def main(lang):
         for x in range(16):
             if water.getpixel((x, y)) in swap: water.putpixel((x, y), swap[water.getpixel((x, y))])
     dots(water, ".00.\n0230\n0330\n.00.", (1, 1), {"0": HUSK[2], "2": MILK[2], "3": MILK[4]})
-    things = {"pitted_olives": pitted(), "olive_pit": olive_pit(), "marinated_olives": marinated(), "olive_focaccia": focaccia(), "olive_salad": salad(), "coconut_slice": coconut_slice(),
+    things = {"pitted_olives": pitted(), "olive_pit": olive_pit(), "marinated_olives": marinated(), "olive_focaccia": focaccia(), "olive_salad": salad(), "coconut_slice": A.item_slice("coconut"),
               "coconut_macaroon": macaroon(), "coconut_water": water, "gildfruit_seeds": seeds}
     for n, img in things.items(): store(img, "item/" + n)
     for n in [*things, "black_apple_slice", "black_apple_jam", "gildfruit_slice", "gildfruit_jam"]:

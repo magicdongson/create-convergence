@@ -19,7 +19,17 @@
 	]
 	order_index: 11
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "45A34594AB7E8FA8"
+			linked_quest: "6D577AB12CA5F25B"
+			x: 8.0d
+			y: 3.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+	]
 	quests: [
 		{
 			dependencies: ["7C094ACA02699496", "130446D8A60FC0D2"]
@@ -122,11 +132,11 @@
 					type: "item"
 				}
 				{
-					count: 3
+					count: 9
 					id: "5220583808517372"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -159,7 +169,7 @@
 					id: "58046C2C30B67C9A"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -192,16 +202,16 @@
 					id: "35FA554AFD3E2497"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:bandage"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}
 				{
-					count: 16
+					count: 4
 					id: "0CDE5EA107608A1B"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -383,11 +393,11 @@
 			id: "2CEDA2B9D890B21A"
 			rewards: [
 				{
-					count: 3
+					count: 6
 					id: "43B0992679D479EB"
 					item: {
 						count: 1
-						id: "thaumaturge:quicksilver"
+						id: "minecraft:amethyst_shard"
 					}
 					type: "item"
 				}
@@ -423,48 +433,6 @@
 		{
 			dependencies: ["2CEDA2B9D890B21A", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
-			id: "03200F7A7187F930"
-			rewards: [
-				{
-					count: 8
-					id: "126A99A40B521B2E"
-					item: {
-						count: 1
-						id: "minecraft:copper_ingot"
-					}
-					type: "item"
-				}
-				{
-					count: 4
-					id: "751D5ADF4089C40D"
-					item: {
-						count: 1
-						id: "create:zinc_ingot"
-					}
-					type: "item"
-				}
-				{
-					id: "35663D598D0285CF"
-					type: "xp"
-					xp: 40
-				}
-			]
-			tasks: [
-				{
-					id: "57D3C4282BDC7162"
-					item: {
-						count: 1
-						id: "create:brass_ingot"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 5.5d
-		}
-		{
-			dependencies: ["2CEDA2B9D890B21A", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
 			id: "1C514FFD6FCC8FBB"
 			rewards: [
 				{
@@ -472,16 +440,16 @@
 					id: "17D8F1951EB8E405"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
 				{
-					count: 3
+					count: 6
 					id: "0256BB068AA8226A"
 					item: {
 						count: 1
-						id: "thaumaturge:quicksilver"
+						id: "minecraft:amethyst_shard"
 					}
 					type: "item"
 				}
@@ -676,11 +644,11 @@
 			id: "0FCBD6E1753A8898"
 			rewards: [
 				{
-					count: 2
+					count: 18
 					id: "3B04DF617D4A1B3A"
 					item: {
 						count: 1
-						id: "create:brass_sheet"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -731,7 +699,7 @@
 					id: "7CFCE81EC143F853"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -825,7 +793,7 @@
 					id: "6FA97A595F5EDA1A"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -899,11 +867,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 12
+					count: 3
 					id: "6228B4C3663ED938"
 					item: {
 						count: 1
-						id: "minecraft:string"
+						id: "minecraft:white_wool"
 					}
 					type: "item"
 				}
@@ -943,11 +911,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 4
+					count: 12
 					id: "2AAF62948184A7C0"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -956,7 +924,7 @@
 					id: "0777D63ADAEF78D7"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -1043,7 +1011,7 @@
 					id: "64A47E2F5516D89C"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -1155,7 +1123,7 @@
 					id: "1B02018EE18BA9BF"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -1251,7 +1219,7 @@
 					id: "0BB2896A3C43106F"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:bandage"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}
@@ -1331,11 +1299,11 @@
 					type: "item"
 				}
 				{
-					count: 8
+					count: 32
 					id: "4BC9E7D6EB7B1DCB"
 					item: {
 						count: 1
-						id: "minecraft:oak_log"
+						id: "minecraft:oak_planks"
 					}
 					type: "item"
 				}
@@ -1364,11 +1332,11 @@
 			id: "0942183D2EDA4CED"
 			rewards: [
 				{
-					count: 3
+					count: 27
 					id: "0CC9E6E5BBA065C7"
 					item: {
 						count: 1
-						id: "create:brass_sheet"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -1449,20 +1417,20 @@
 			id: "1B9CD706FE05DA42"
 			rewards: [
 				{
-					count: 6
+					count: 3
 					id: "7E7DF168A37B242E"
 					item: {
 						count: 1
-						id: "create:cogwheel"
+						id: "create:large_cogwheel"
 					}
 					type: "item"
 				}
 				{
-					count: 2
+					count: 18
 					id: "6CDFC35AFDE451A5"
 					item: {
 						count: 1
-						id: "create:brass_sheet"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -1590,11 +1558,11 @@
 					type: "item"
 				}
 				{
-					count: 8
+					count: 16
 					id: "0D27B42B9505C85A"
 					item: {
 						count: 1
-						id: "create:andesite_alloy"
+						id: "create:shaft"
 					}
 					type: "item"
 				}
@@ -1701,11 +1669,11 @@
 			id: "214332398D092753"
 			rewards: [
 				{
-					count: 3
+					count: 6
 					id: "0908A7E9C4174F61"
 					item: {
 						count: 1
-						id: "ars_nouveau:source_gem"
+						id: "minecraft:amethyst_shard"
 					}
 					type: "item"
 				}

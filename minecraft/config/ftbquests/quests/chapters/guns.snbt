@@ -65,7 +65,7 @@
 					id: "094013104CAE4CAC"
 					item: {
 						count: 1
-						id: "create:iron_sheet"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -107,7 +107,7 @@
 					id: "5DEA620A817C609C"
 					item: {
 						count: 1
-						id: "irons_artifice:blackpowder"
+						id: "minecraft:gunpowder"
 					}
 					type: "item"
 				}
@@ -141,7 +141,7 @@
 					id: "531454D9510A9B64"
 					item: {
 						count: 1
-						id: "create:iron_sheet"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -208,7 +208,7 @@
 					id: "68D44AD3865192E0"
 					item: {
 						count: 1
-						id: "irons_artifice:blackpowder"
+						id: "minecraft:gunpowder"
 					}
 					type: "item"
 				}
@@ -295,7 +295,7 @@
 					id: "75ADD0505846831F"
 					item: {
 						count: 1
-						id: "minecraft:copper_ingot"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
@@ -334,11 +334,11 @@
 					type: "item"
 				}
 				{
-					count: 2
+					count: 18
 					id: "44115F23198361E7"
 					item: {
 						count: 1
-						id: "create:brass_sheet"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -378,11 +378,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 2
+					count: 18
 					id: "4DE154B26C211A28"
 					item: {
 						count: 1
-						id: "create:brass_sheet"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -467,16 +467,16 @@
 					id: "0632AAF37808D1FE"
 					item: {
 						count: 1
-						id: "immersiveengineering:component_iron"
+						id: "immersiveengineering:component_steel"
 					}
 					type: "item"
 				}
 				{
-					count: 2
+					count: 18
 					id: "19250AA2DA3DE573"
 					item: {
 						count: 1
-						id: "create:brass_sheet"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -663,11 +663,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 2
+					count: 18
 					id: "0DBCD9A5F53FD869"
 					item: {
 						count: 1
-						id: "create:brass_sheet"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -697,11 +697,11 @@
 			id: "6C64A7D596139E69"
 			rewards: [
 				{
-					count: 8
+					count: 16
 					id: "12F0402621782DFF"
 					item: {
 						count: 1
-						id: "create:andesite_alloy"
+						id: "create:shaft"
 					}
 					type: "item"
 				}
@@ -739,11 +739,11 @@
 					type: "item"
 				}
 				{
-					count: 2
+					count: 18
 					id: "1851A2B85738DADE"
 					item: {
 						count: 1
-						id: "create:brass_sheet"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -830,7 +830,7 @@
 					id: "55A742F7558FFB4F"
 					item: {
 						count: 1
-						id: "irons_artifice:blackpowder"
+						id: "minecraft:gunpowder"
 					}
 					type: "item"
 				}
@@ -911,11 +911,11 @@
 					type: "item"
 				}
 				{
-					count: 2
+					count: 18
 					id: "5869261FEEBCA234"
 					item: {
 						count: 1
-						id: "create:brass_sheet"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}

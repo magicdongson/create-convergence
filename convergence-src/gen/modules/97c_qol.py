@@ -42,13 +42,7 @@ def build(g):
         if tex.startswith("block/"):  # carpets are as thin here as on the floor
             board_models.write(g, "qol_" + name, board_models.block(cuts, MC + tex, MC + tex, MC + "item/" + out, height=1 if name.startswith("carpet") else 10))
             continue
-        for i in range(cuts + 1):  # one model per cut: the piece gets smaller, the last one shows the result
-            t, s = (MC + "item/" + out, 4) if i == cuts else (MC + tex, 3 + min(i, 3))
-            face, edge = {"uv": [0, 0, 16, 16], "texture": "#0"}, {"uv": [0, 0, 16, 1], "texture": "#0"}
-            g.file(f"assets/convergence/models/chopping_board/qol_{name}/{i}.json", {
-                "textures": {"0": t, "particle": t},
-                "elements": [{"from": [s, 0, s], "to": [16 - s, 0.5, 16 - s],
-                              "faces": {"up": face, "down": face, "north": edge, "south": edge, "east": edge, "west": edge}}]})
+        board_models.write(g, "qol_" + name, board_models.flat(cuts, MC + tex, MC + "item/" + out, n))
 
     # ---- washing out dye: slowly on a wet bamboo tray, in bulk with a fan (Create washes wool and glass already, Ultimate Factory terracotta)
     for name, item, plain, tray, fan in (

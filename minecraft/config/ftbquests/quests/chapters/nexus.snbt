@@ -14,15 +14,24 @@
 			rotation: 0.0d
 			width: 9.625d
 			x: 0.0d
-			y: -4.327d
+			y: -4.827d
 		}
 	]
-	order_index: 43
+	order_index: 44
 	progression_mode: "flexible"
 	quest_links: [
 		{
 			hide_dependency_lines: true
-			id: "2D7AB7759D6A5472"
+			id: "7321355E2903D5F0"
+			linked_quest: "506BDA200233DBDF"
+			x: 2.5d
+			y: -2.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+		{
+			hide_dependency_lines: true
+			id: "2502BD03914BFA62"
 			linked_quest: "057D872EB7A79DD5"
 			x: -2.5d
 			y: 0.0d
@@ -31,9 +40,18 @@
 		}
 		{
 			hide_dependency_lines: true
-			id: "3DBD9CC9186E3D68"
+			id: "20D78EF33CBCE4E5"
 			linked_quest: "07CFDDE4181E6937"
 			x: -2.5d
+			y: 2.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+		{
+			hide_dependency_lines: true
+			id: "716120A9BD2AD30D"
+			linked_quest: "7A1292E2A80E3E10"
+			x: -5.0d
 			y: 2.0d
 			size: 1.0d
 			shape: "rsquare"
@@ -71,39 +89,6 @@
 			]
 			x: 0.0d
 			y: 0.0d
-		}
-		{
-			dependencies: ["013B83A1E86D54E5", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "51133E4351123970"
-			rewards: [
-				{
-					count: 16
-					id: "18CD775AD071B134"
-					item: {
-						count: 1
-						id: "minecraft:oak_planks"
-					}
-					type: "item"
-				}
-				{
-					id: "38D2A8CF05127ADE"
-					type: "xp"
-					xp: 15
-				}
-			]
-			tasks: [
-				{
-					id: "0454022B008B3C91"
-					item: {
-						count: 1
-						id: "minecraft:crafting_table"
-					}
-					type: "item"
-				}
-			]
-			x: 2.5d
-			y: -2.0d
 		}
 		{
 			dependencies: ["013B83A1E86D54E5", "130446D8A60FC0D2"]
@@ -252,11 +237,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 3
+					count: 9
 					id: "52FC91B3283A3C45"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -279,40 +264,6 @@
 			]
 			x: -5.0d
 			y: -2.0d
-		}
-		{
-			dependencies: ["07CFDDE4181E6937", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			icon: {
-				id: "minecraft:experience_bottle"
-			}
-			id: "3D0AE1201F9A5A14"
-			optional: true
-			rewards: [
-				{
-					count: 8
-					id: "5B14892FB45BE887"
-					item: {
-						count: 1
-						id: "wildorchard:cherries"
-					}
-					type: "item"
-				}
-				{
-					id: "23B78F1B1480DF07"
-					type: "xp"
-					xp: 10
-				}
-			]
-			shape: "diamond"
-			tasks: [
-				{
-					id: "4A43ACF77C38C073"
-					type: "checkmark"
-				}
-			]
-			x: -5.0d
-			y: 2.0d
 		}
 		{
 			dependencies: ["447A89C2A35B1ACC", "130446D8A60FC0D2"]
@@ -349,7 +300,7 @@
 			y: 2.0d
 		}
 		{
-			dependencies: ["51133E4351123970", "130446D8A60FC0D2"]
+			dependencies: ["506BDA200233DBDF", "013B83A1E86D54E5", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			icon: {
 				id: "minecraft:painting"

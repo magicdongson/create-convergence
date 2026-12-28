@@ -564,7 +564,7 @@ ASHEN_ON = True
 ASHEN_STRENGTH = 1.0           # 0 = leave textures alone, 1 = full Ashen transform
 ASHEN_INCLUDE: list[str] = []  # non-empty = ONLY these namespaces
 ASHEN_VANILLA = True           # also recolour vanilla 1.21.1 block textures that no source pack provides
-ASHEN_OURS = {"flavorbuffs", "brassterminal", "wildorchard", "nexus", "firebox", "alloygear", "supergear", "convergence", "craftingtree", "comforts"}  # drawn in Ashen's colours by us
+ASHEN_OURS = {"flavorbuffs", "brassterminal", "wildorchard", "nexus", "firebox", "alloygear", "supergear", "convergence", "craftingtree", "comforts", "shaderfixes", "combine"}  # drawn in Ashen's colours by us
 ASHEN_EXCLUDE = ASHEN_OURS | {              # functional / data / tinted / library textures that must keep their exact pixels
     "minecraft", "ftbquests", "jei", "iris", "sodium", "embeddium", "rubidium", "oculus", "emi", "rei", "xaeros_minimap",
     "moonlight", "framedblocks", "sereneseasons", "delicate_dyes", "rustling_leaves", "backpacked", "icys-better-horses",

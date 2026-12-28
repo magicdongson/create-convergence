@@ -1,0 +1,8 @@
+{
+  "steadyconnection.configuration.title": "Steady Connection",
+  "steadyconnection.configuration.askEverySeconds": "Seconds between checks",
+  "steadyconnection.configuration.timeoutSeconds": "Seconds until Timed out",
+  "steadyconnection.configuration.unfocusedFps": "FPS in the background",
+  "steadyconnection.configuration.minimizedFps": "FPS while minimized",
+  "steadyconnection.configuration.logFreezeSeconds": "Log a freeze after seconds"
+}

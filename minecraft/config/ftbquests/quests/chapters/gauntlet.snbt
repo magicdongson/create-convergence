@@ -98,11 +98,11 @@
 					type: "item"
 				}
 				{
-					count: 1
+					count: 6
 					id: "15A8730A51D6942D"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:medkit"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}
@@ -149,11 +149,11 @@
 					type: "item"
 				}
 				{
-					count: 2
+					count: 18
 					id: "56F070A04CF43816"
 					item: {
 						count: 1
-						id: "minecraft:iron_block"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -195,7 +195,7 @@
 					id: "3AED9BD87D931DEF"
 					item: {
 						count: 1
-						id: "oceansdelight:guardian_soup"
+						id: "oceansdelight:kelp_encrusted_cod"
 					}
 					type: "item"
 				}
@@ -264,7 +264,7 @@
 					id: "491AE2DB01D254AF"
 					item: {
 						count: 1
-						id: "oceansdelight:guardian_soup"
+						id: "oceansdelight:kelp_encrusted_cod"
 					}
 					type: "item"
 				}
@@ -459,7 +459,7 @@
 					id: "38D8296740332E7E"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -765,7 +765,7 @@
 					id: "4E51ED7B2821A600"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -966,11 +966,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 3
+					count: 1
 					id: "41A3F44EEC20721D"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}

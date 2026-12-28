@@ -343,7 +343,7 @@ Without the jar the generator skips the recipes, and the quest pictures have no 
   - `97_dishes`: food drops for 23 animals and 11 new foods.
   - TrimsEffects config: `minecraft/config/trimseffects-config2.json`.
 - **New own mods:**
-  - `alloygear`: bronze, brass and constantan gear. Spec in `res/alloygear_materials.json`; art from `tools/alloygear_art.py`.
+  - `alloygear`: bronze, brass and constantan gear. Spec in `res/alloygear_materials.json`; art from `tools/gear_art.py` (which `tools/alloygear_art.py` runs).
   - `packview`: inventory side panels.
 - **Guides:** `qc_guides.py`, 97 quests in 5 chapters.
 - **Test tools:** test with `tools/test_launch.sh "Test World"` and stop with `tools/test_stop.sh`. These use the lowest view and simulation distance and restore the player's settings afterwards. `tools/test_world.py` makes a fresh world; only use it when worldgen changed.
@@ -526,7 +526,7 @@ Findings and open decisions of the audit: `AUDIT.md`.
 - **Wild fruit:** natural trees rarely carry fruit: oak and greatwood apples; birch, aspen and willow pears; dark oak, maple and wisteria plums; jungle, mangrove and mahogany oranges; acacia, palo verde and ghaf lemons; cherry and azalea trees cherries. The lists are the block tags `wildorchard:bears/<fruit>`: add a modded leaf there. A feature (no mixins) tries one of six chunks after the trees stand; near players one buds now and then, so old chunks get some too (`config/wildorchard-common.toml`).
 - **Limits of wild fruit (`Wild.java`):** only leaves a log still reaches and no player placed; never the same fruit within 15 blocks, other kinds do not count, planted fruit trees neither count nor obey. The check reads the block lists of the chunk sections, so it costs microseconds.
 - **Regrowth (`Regrowth.java`):** the place of a picked or broken wild fruit is saved with a random time (1.5 to 4.5 days by default, `regrowDays`). Then it blossoms again half of the time, otherwise it waits again; it is forgotten once the leaf is gone.
-- **Orchards:** a fruit on the chopping board (or in a Create saw) gives 4 slices and a seed or pit. That grows a dedicated tree whose leaves bloom and bear again after picking.
+- **Orchards:** a fruit on the chopping board (or in a Create saw) gives 4 slices and a seed or pit, and in a quarter of cuts one more (data map `wildorchard:bonus_seed`, `BONUS_SEED` in `data.py`). That grows a dedicated tree whose leaves bloom and bear again after picking.
 - **Fruit of other mods:** Nature's Spirit olives are pitted (the pit plants their olive tree) and coconuts are sliced; BetterNether's black apple and Upfall's gildfruit are sliced and give their own seed. Gildfruit seeds hang under Upfall soil like the gildroot sapling does.
 - **No second recipes:** apple pie, apple cider, apple juice and fruit salad exist elsewhere, so the mod adds none for them. Carrot, golden carrot and golden apple juice come from Legendary Survival Overhaul. Cooking is Kaleidoscope's stockpot and wok only.
 - **Variants:** golden, enchanted golden and honeyed apples, carrots, golden carrots and both root fruits are sliced and have their own jam, dried slices and (where none existed) juice. A slice of a golden or enchanted apple holds a quarter of its effects; four in a jam make the whole again. These items are on Flavor Buffs' exclude list.
@@ -534,7 +534,7 @@ Findings and open decisions of the audit: `AUDIT.md`.
 - **Coffee:** `coffee_bush` grows wild in jungles and savannas (new chunks only; the Wandering Trader sells beans), keeps standing when picked, and follows the coffee profile Create: Atmospherics ships (16 to 38 C, best in summer, no growth in winter outside a greenhouse). Cherry, green bean, roasted bean, ground coffee (Millstone or Create), then the stockpot: water for coffee and espresso, milk for latte and mocha. Quests: `qc_brew.py`. Its strength is written out in `Spec.java`; the number of cooking steps does not change it.
 - **Art baseline:** the Ashen pack. Open its closest block or item first and match its shapes and muted palette, with own pixels. Bushes get several textures per stage, picked by position. `art_coffee.py` is the example to follow.
 - **Tree leaves (`art_foliage.py`):** drawn like Ashen's `*_bushy` textures: four flat, muted tones, gaps, no light from one side. Every fruit has its own leaf shape (`SHAPES`), density (`LOOK`) and colours (`leaf` in `art.py`). Two plain textures and one with blossoms; `BLOOM` sets how many of twelve leaf blocks bloom. The leaves are on Create: Atmospherics' no-tint list (`82_leaf_colours.py`).
-- **Tree shapes (`TREE` in `data.py`):** three sizes per fruit, 5 to 16 blocks high. Keep every leaf within 6 blocks of the trunk (a `blob` or `ball` of radius 3 on a forked or branched trunk is too wide, the edge decays) and the lowest leaves at 6 or less, so fruit can be picked from the ground. Checked with 40 trees of each fruit.
+- **Tree shapes (`TREE` in `data.py`):** three sizes per fruit, drawn by `OrchardTrunk` (leaning, limbs) and `OrchardCrown` (uneven crowns), so no two are alike. The crown only keeps leaves within 5 blocks of wood, so nothing decays. Keep the lowest limb at 3 or less, so fruit can be picked from the ground. Checked by the test `Play` with 24 trees of each fruit: `run.py NAME Play --all --part trees`.
 - **Generated, do not edit by hand:** `art.py` (with `art_guests.py`, `art_variants.py`, `art_coffee.py` and `art_foliage.py`: bushy leaf blocks, flat saplings like Ashen's) writes all models, textures and names, `data.py` all recipes, tags, loot and world generation. Then `tools/build.sh wildorchard` and copy the jar to `minecraft/mods`.
 
 ### Tests (2026-12-23)
@@ -659,6 +659,11 @@ Create: Atmospherics fakes half see-through with rows of stripes in `veil_covera
 
 Eclipse's `TAA_UPSCALING` leaves the depth small in a corner of the screen, so late effects were hidden by a shrunken landscape. `LateDepth` enlarges it once a frame. `Mist` replaces the Sea of Clouds with a few smooth layers.
 Create: Atmospherics' solar eclipse is drawn by the pack itself: `lib/convergence_eclipse.glsl` in Eclipse Convergence, fed by the uniform `convergenceEclipse` from `PackEclipse`. To see one: `/atmospherics event start solar_eclipse`, darkest about halfway (2 minutes); `/tick rate 200` hurries it.
+**Two skies a frame:** Ars Nouveau draws the sky again into a picture, before the view matrix of the camera is set. Anything that keeps meshes between frames and leaves out what is not in view must sit that pass out (`SecondSky`). It was the reason for clouds popping in and out without a shader pack.
+Puddles (`PuddleModel`): the wetness of a point lies on u of `puddle.png`; Eclipse reads the depth from its alpha. Block ids 9 and 10 in Eclipse Convergence are ours (`OWN` in `patch_shader_ids.py`).
+Voxy takes biome colours once, at 0 0 0: a mod that tints by position colours all far terrain by that one spot (`HorizonsFarTintMixin`).
+Open: without a shader pack, deep sea shows a line where Voxy begins: near water is an even bright blue, far water shows the dark sea floor. Not Sodium's fog culling and not the render distance (both tried); Living Horizons only moves water. With Eclipse there is no line.
+Test: `run.py NAME Light --all --without hdr_mod --packs --shaders PACK.zip --part clouds,hole,chests,puddles,slabs,far`: pictures with and without the pack, and films of the clouds (raw RGB, 320 x 180). Voxy runs in the hidden game.
 Test: `run.py NAME script --shaders PACK.zip ...`. After changing the pack: `tools/make_pack_patch.py "Eclipse Convergence"`.
 
 ## 2026-12-25: terminals in Nexus, Sorted for vaults, descriptions, panes
@@ -826,3 +831,10 @@ Not changed, known: tropical biomes have a temperate winter in Legendary Surviva
 ### Also
 - `fml.toml`: `earlyWindowControl = false`. With `true` the HDR mod stopped a new player's very first start.
 - Tests: `run.py NAME looks --all --packs` (`Looks.java`; `--part keys,coat,hearts,boards,gravel,vault,shade`), `big` (`Big.java`), `terminals`.
+
+## 2026-12-28: Pictures: slices, knives, Immersive Engineering, gear, chopping boards
+- **Kit:** `tools/pixel.py` draws 16x16 sprites from ramps. `slice_art.py`, `knife_art.py`, `gear_art.py`, `ie_metals.py` (run by `ie_style.py`) and `wildorchard/art_slices.py` use it. Run one of them after a change; they write to `Convergence Fixes` or into the mod's `res`.
+- **Order after a change to `ie_style.py` or `extend_ashen.py`:** game closed, `extend_ashen.py --only '^assets/(immersiveengineering|betterend/textures/(models|entity/elytra))'`, then `tools/make_pack_patch.py "Ashen Bundle"`, commit `ashen.patch`. `ASHEN_BUNDLE` names another copy of the pack to try it on.
+- **Chopping board:** `gen/board_models.py` has `block`, `cake` and `flat`. `cut_count + 1` models, as before.
+- **Test:** `run.py art Art --all --packs` checks every item and board stage of 15 mods for the missing texture and takes pictures.
+- Decisions: VISUALS-070 to 078.

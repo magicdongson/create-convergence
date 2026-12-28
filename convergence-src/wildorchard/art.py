@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draws every texture and builds every model of Wild Orchard into res/assets. Run it after changing a fruit: python3 art.py
 All art is made here from scratch; nothing is taken from another mod. Needs Pillow."""
-import json, math, os, random
+import json, math, os, random, re
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -284,7 +284,23 @@ def dots(img, text, at, pal):
                 if 0 <= x < img.width and 0 <= y < img.height: img.putpixel((x, y), pal[ch])
 
 
+PLANT = re.compile(r"bushy|sapling|coffee_bush|blossom")     # drawn in Ashen's shades from the start
+
+
+def ashen(img):
+    """Darker and calmer, as Ashen keeps its own apple, carrot and berries: 0.86 of the lightness, 0.74 of the colour."""
+    out = img.convert("RGBA").copy()
+    for y in range(img.height):
+        for x in range(img.width):
+            *p, a = out.getpixel((x, y))
+            if a:
+                l = .299 * p[0] + .587 * p[1] + .114 * p[2]
+                out.putpixel((x, y), tuple(max(0, min(255, round(.86 * l + 5 + .74 * (v - l)))) for v in p) + (a,))
+    return out
+
+
 def store(img, path):
+    if not PLANT.search(path): img = ashen(img)
     p = os.path.join(OUT, "textures", path + ".png")
     os.makedirs(os.path.dirname(p), exist_ok=True)
     img.save(p)
@@ -440,56 +456,15 @@ def item_fruit(name):
 
 
 def item_slice(name):
+    if name != "cherry":
+        import art_slices
+        return art_slices.slice_of(name)
     img, c, s = new(), FRUIT[name]["flesh"], FRUIT[name]["skin"]
     P = pal(c)
-    if name in ("orange", "lemon"):
-        # half a wheel, flat side up
-        cx, cy, R = 8, 4.2, 7.6
-        for y in range(16):
-            for x in range(16):
-                u, v = x + .5 - cx, y + .5 - cy
-                d = math.hypot(u, v)
-                if v < 0 or d > R: continue
-                a = math.degrees(math.atan2(v, u))
-                col = c[3] if (d < 4 and a > 90) else c[2]
-                if min(abs(a - q) for q in (45, 90, 135)) < 5.5 + 9 / max(d, 1) * .5: col = CREAM[4]
-                if v < 1: col = CREAM[3]
-                if d > R - 2: col = CREAM[4]
-                if d > R - 1.1: col = s[2] if a > 60 else s[1]
-                if d < 1.2: col = CREAM[4]
-                img.putpixel((x, y), col)
-        for x in range(16):  # shadow under the rind
-            ys = [y for y in range(16) if img.getpixel((x, y))[3]]
-            if ys and max(ys) < 15: img.putpixel((x, max(ys) + 1), s[0])
-        for q in ((5, 7), (11, 7), (7, 9)): img.putpixel(q, c[4])
-    elif name == "apple":
-        i, l = (lambda x, y: math.hypot(x - 8, y - 3.5) <= 8.2 and y > 4 + abs(x - 8) * .05), (lambda x, y: .95 - math.hypot(x - 7, y - 4) * .055)
-        shade(img, i, l, c)
-        for y in range(16):
-            for x in range(16):
-                d = math.hypot(x + .5 - 8, y + .5 - 3.5)
-                if img.getpixel((x, y))[3] and d > 6.7: img.putpixel((x, y), s[2] if x < 9 else s[1])
-                if img.getpixel((x, y))[3] and d > 7.6: img.putpixel((x, y), s[0])
-        dots(img, "x.x\nw.w", (7, 6), P)
-        dots(img, "1111", (6, 4), P)
-    elif name == "pear":
-        i, l = union(ball(7.5, 10, 5.2, 5), ball(8, 5, 2.9, 3.9))
-        shade(img, i, lambda x, y: l(x, y) * .5 + .5, [s[1]] + c[1:])
-        for y in range(16):
-            for x in range(16):
-                if img.getpixel((x, y)) == c[1]: img.putpixel((x, y), s[2])
-        dots(img, ".1.\n1x1\n1w1\n.1.", (5, 8), P); dots(img, ".1.\n1x1\n1w1\n.1.", (8, 8), P)
-        dots(img, ".x\nxy", (8, 0), P)
-    elif name == "plum":
-        shade(img, *ball(7.8, 8.4, 6.4, 5.8), s)
-        i, _ = ball(7.5, 7.8, 5.2, 4.6)
-        shade(img, i, lambda x, y: .9 - abs(y - 5) * .08, c, outline=False)
-        shade(img, *ball(7.6, 8.2, 2.5, 2.2), ramp("5e1f1e 7d302a 9c4632 b9603c c97a4a"))
-    elif name == "cherry":
-        for cx, cy in ((4.8, 6), (10.8, 9.8)):
-            shade(img, *ball(cx, cy, 4.2, 4), s)
-            shade(img, ball(cx, cy, 3, 2.8)[0], lambda x, y: .75 - (y - cy) * .1, c, outline=False)
-            dots(img, ".0.\n000\n.0." if cx > 8 else ".0.\n000\n.0.", (int(cx) - 1, int(cy) - 1), P)
+    for cx, cy in ((4.8, 6), (10.8, 9.8)):
+        shade(img, *ball(cx, cy, 4.2, 4), s)
+        shade(img, ball(cx, cy, 3, 2.8)[0], lambda x, y: .75 - (y - cy) * .1, c, outline=False)
+        dots(img, ".0.\n000\n.0.", (int(cx) - 1, int(cy) - 1), P)
     return img
 
 
@@ -605,23 +580,8 @@ def item_pie(name):
 
 
 def item_pie_slice(name):
-    img, c = new(), FILL[name]
-    P = pal(c, g=CRUST[0], h=CRUST[1], i=CRUST[2], j=CRUST[3], k=CRUST[4])
-    dots(img, """
-..........ggg..
-........ggjkjg.
-......gg3ikjhg.
-.....gj234ijhg.
-...gg34j32iihg.
-..gj2332j3ihg..
-.g3234j332ihg..
-gjj3323ji2hhg..
-g2122332i2hg...
-ghh12221122hg..
-.gghhh121122g..
-...ggghhhhhg...
-......ggggg....""", (1, 2), P)
-    return img
+    import art_slices
+    return art_slices.pie_slice(name)
 
 
 def item_toast(name):

@@ -238,7 +238,7 @@ final class Terminals {
         check("as many as possible: " + sat(c + 1) + " left " + stored("oak_planks"), sat(c).is(Items.CHEST) && sat(c + 1).getCount() == 12 && stored("oak_planks") == 4);
         quick(c + 1);
         check("shift-click on the grid stores it: " + stored("oak_planks"), stored("oak_planks") == 16);
-        double[] b = client(() -> new double[]{nexus().getGuiLeft() + 77 + 8, nexus().getGuiTop() + 23 + 8 + 37 + 8});
+        double[] b = client(() -> new double[]{nexus().getGuiLeft() + 50, nexus().getGuiTop() + 23 + 8 + 57 + 7});
         click(b[0], b[1], 0); sleep(700);
         check("the grid is cleared into storage: " + stored("oak_planks"), stored("oak_planks") == 100);
         // the book, and EMI's list, know the network

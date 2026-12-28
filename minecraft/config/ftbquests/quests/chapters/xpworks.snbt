@@ -36,11 +36,11 @@
 					type: "item"
 				}
 				{
-					count: 8
+					count: 4
 					id: "259BCE97A99B930A"
 					item: {
 						count: 1
-						id: "create:andesite_alloy"
+						id: "create:large_cogwheel"
 					}
 					type: "item"
 				}
@@ -313,7 +313,7 @@
 					id: "237BBFD046CA7349"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -362,11 +362,11 @@
 			id: "09074E38E5E820B5"
 			rewards: [
 				{
-					count: 2
+					count: 18
 					id: "085E9008ECF73AFD"
 					item: {
 						count: 1
-						id: "create:brass_sheet"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}

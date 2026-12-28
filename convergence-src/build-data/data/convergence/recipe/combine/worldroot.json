@@ -1,0 +1,80 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "MaM",
+    "bXc",
+    "MGM"
+  ],
+  "key": {
+    "M": {
+      "item": "thaumaturge:ingot_thaumium"
+    },
+    "G": {
+      "item": "irons_spellbooks:arcane_ingot"
+    },
+    "X": {
+      "item": "irons_spellbooks:nature_rune"
+    },
+    "a": {
+      "item": "thaumaturge:primal_crusher"
+    },
+    "b": [
+      {
+        "item": "thaumaturge:elemental_axe"
+      },
+      {
+        "item": "thaumaturge:elemental_sword"
+      }
+    ],
+    "c": [
+      {
+        "item": "ec_ad:lush_mace"
+      },
+      {
+        "item": "farmers_spell:grow_knife"
+      },
+      {
+        "item": "irons_spellbooks:graybeard_staff"
+      },
+      {
+        "item": "farmers_spell:iris_fork"
+      },
+      {
+        "item": "farmers_spell:cherry_spoon"
+      }
+    ]
+  },
+  "result": {
+    "count": 1,
+    "id": "combine:worldroot"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "combine"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ec_ad"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmers_spell"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ]
+}

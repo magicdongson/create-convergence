@@ -29,7 +29,7 @@ from pack_paths import INST, MODS, need_vanilla
 sys.path.insert(1, os.path.join(HERE, "tools"))
 import ashen_rules, ie_style
 
-PACK = f"{INST}/minecraft/resourcepacks/Ashen Bundle (dino magic).zip"
+PACK = os.environ.get("ASHEN_BUNDLE") or f"{INST}/minecraft/resourcepacks/Ashen Bundle (dino magic).zip"
 ADDED = "convergence_added.txt"
 VAN_JAR = zipfile.ZipFile(need_vanilla())
 VAN_NAMES = VAN_JAR.namelist()
@@ -43,15 +43,17 @@ for _n in ast.parse(open(f"{HERE}/../build_ashen_bundle.py", encoding="utf-8").r
         exec(compile(ast.Module([_n], []), "build_ashen_bundle.py", "exec"), globals())
 
 EXCLUDE = {"minecraft", "convergence", "ftbquests", "delicate_dyes", "moonlight", "iris", "sodium", "ars_n_spells", "comforts",
-           "flavorbuffs", "brassterminal", "wildorchard", "nexus", "firebox", "alloygear", "supergear", "craftingtree"}  # drawn in Ashen's colours already: grading them again left them grey
+           "flavorbuffs", "brassterminal", "wildorchard", "nexus", "firebox", "alloygear", "supergear", "craftingtree", "shaderfixes", "combine"}  # drawn in Ashen's colours already: grading them again left them grey
 # build_ashen_bundle.py adds these, but the mod's own version is the finished one
 DROP = {"assets/brassterminal/textures/block/storage_link_port.png"}
 # food keeps at least this much colour (85th percentile of max - min), unless the original has less; one texture per line
 FOOD, FOOD_CHROMA = set(open(f"{HERE}/tools/food_textures.txt").read().split()), .22
 SKIP = re.compile(r"(leaves|leaf|grass|foliage|vine|moss_carpet|tint|glow(?!shroom)|highlight|emissive|eyes|overlay|mask|lightmap|frame_data|_mcm|atlas|"
                   r"(^|[_/])water(?!_wheel)|water_(still|flow))", re.I)
+AURORA = re.compile(r"betterend/textures/(models/armor/crystalite|entity/elytra_)")
 # folders with names of their own -> how to treat them
-OTHER = [(re.compile(r"assets/(undead_revamp2|protection_pixel)/textures/entities/"), "entity"),
+OTHER = [(ie_style.MODELS, "machine"),
+         (re.compile(r"assets/(undead_revamp2|protection_pixel)/textures/entities/"), "entity"),
          (re.compile(r"assets/(cgs/textures/(weapons|projectile)|ntgl/textures/weapons)/"), "entity"),
          (re.compile(r"assets/(backpacked|backpacked_shells|leans_extra_backpacks)/textures/backpack/"), "entity"),   # not backpackedwoc: dyes
          (re.compile(r"assets/cataclysm/textures/(armor|curiositem)/"), "entity"),
@@ -209,14 +211,15 @@ def main():
             other = None if m else next((k for rx, k in OTHER if rx.match(n)), None)
             if other:
                 m = re.match(r"assets/([^/]+)/textures/()(.+)\.png$", n)
-            industry = bool(m) and m[1] == "immersiveengineering" and not ie_style.KEEP.search(f"{m[2]}/{m[3]}") and not re.search(r"_[ens]$", m[3])
+            thing = m and (f"{m[2]}/{m[3]}" if m[2] else m[3])
+            industry = bool(m) and m[1] == "immersiveengineering" and ie_style.wants(thing) and not re.search(r"_[ens]$", m[3])
             if not m or (n in have and not industry) or n in new or m[1] in EXCLUDE:
                 continue
             ns, kind, rel = m.groups()
             kind = other or kind
             tail = re.search(r"_[ens]$", rel)
-            if industry and f"{ns}:{kind}/{rel}" not in tint:   # Create's materials instead of a plain grading
-                r = ie_style.restyle(load(z.read(n)), f"{kind}/{rel}")
+            if industry and (ie_style.MASKED.search(rel) or f"{ns}:{kind}/{rel}" not in tint):   # Create's materials instead of a plain grading
+                r = ie_style.restyle(load(z.read(n)), thing)
                 if r is not None:
                     new[n] = png(r)
                     if n + ".mcmeta" in zn:
@@ -266,6 +269,8 @@ def main():
                 else:
                     r = grade(a, .89, .03, .89)
                     rules.copper(a, r, rel)
+                    if AURORA.search(n):               # as muted on the body as in the hand
+                        r = ashen_rules.calm(grade(a, .84, .04, .55), "item")
                     if ns == "undead_revamp2" and kind == "entity":
                         r = ashen_rules.calm(r, "entity")
             except Exception as e:

@@ -1,0 +1,76 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "MaM",
+    "bXc",
+    "MGM"
+  ],
+  "key": {
+    "M": {
+      "item": "irons_spellbooks:arcane_ingot"
+    },
+    "G": {
+      "item": "minecraft:echo_shard"
+    },
+    "X": {
+      "item": "irons_spellbooks:arcane_rune"
+    },
+    "a": [
+      {
+        "item": "ec_ad:rib_bow"
+      },
+      {
+        "item": "ec_ad:sculk_bow"
+      }
+    ],
+    "b": [
+      {
+        "item": "ars_nouveau:spell_bow"
+      },
+      {
+        "item": "ars_nouveau:spell_crossbow"
+      }
+    ],
+    "c": [
+      {
+        "item": "irons_spellbooks:autoloader_crossbow"
+      },
+      {
+        "item": "kaleidoscope_nether:blowgun"
+      }
+    ]
+  },
+  "result": {
+    "count": 1,
+    "id": "combine:echostring"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "combine"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ec_ad"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "kaleidoscope_nether"
+    }
+  ]
+}

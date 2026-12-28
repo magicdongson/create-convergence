@@ -17,7 +17,7 @@
 			y: -6.327d
 		}
 	]
-	order_index: 40
+	order_index: 41
 	progression_mode: "flexible"
 	quest_links: [ ]
 	quests: [
@@ -372,11 +372,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 4
+					count: 12
 					id: "20CF4ED523C79E8E"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -438,7 +438,7 @@
 					id: "2E887AF2351C6943"
 					item: {
 						count: 1
-						id: "oceansdelight:guardian_soup"
+						id: "oceansdelight:kelp_encrusted_cod"
 					}
 					type: "item"
 				}
@@ -472,7 +472,7 @@
 					id: "38B77B5EE07F8C66"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -524,7 +524,7 @@
 					id: "4B10BF7CB0FE0741"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -566,7 +566,7 @@
 					id: "5CF938C2C950F594"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -599,7 +599,7 @@
 					id: "4F0BA7CF854A0299"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -651,7 +651,7 @@
 					id: "4AE00FEC0F1FF6B1"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -694,7 +694,7 @@
 					id: "12B97D8AB7FA6E8C"
 					item: {
 						count: 1
-						id: "irons_artifice:blackpowder"
+						id: "minecraft:gunpowder"
 					}
 					type: "item"
 				}
@@ -891,7 +891,7 @@
 					id: "5C1E9C78337D6C2D"
 					item: {
 						count: 1
-						id: "minecraft:nether_wart"
+						id: "minecraft:glowstone_dust"
 					}
 					type: "item"
 				}
@@ -1289,7 +1289,7 @@
 					id: "00977F84D83B4054"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -1488,7 +1488,7 @@
 					id: "4E53FE1DF3ED14A6"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:bandage"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}

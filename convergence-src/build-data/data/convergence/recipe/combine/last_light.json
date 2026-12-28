@@ -1,0 +1,56 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "GMaMG",
+    "bMXMc",
+    "GMdMG"
+  ],
+  "key": {
+    "M": {
+      "item": "cataclysm:cursium_ingot"
+    },
+    "G": {
+      "item": "ars_nouveau:source_gem_block"
+    },
+    "X": {
+      "item": "minecraft:nether_star"
+    },
+    "a": {
+      "item": "combine:echostring"
+    },
+    "b": {
+      "item": "combine:spellrender"
+    },
+    "c": {
+      "item": "cataclysm:cursed_bow"
+    },
+    "d": {
+      "item": "cataclysm:wrath_of_the_desert"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "combine:last_light"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "combine"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

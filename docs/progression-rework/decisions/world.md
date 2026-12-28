@@ -46,6 +46,9 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 022 were written af
 | WORLD-040 | A maze boss also gives an Upgrade Orb and arcane material | this agent | Proposed |
 | WORLD-041 | The arena test counts hanging columns over all sites | lead | Active |
 | WORLD-042 | Pyramid and prison twice as dense | lead | Active |
+| WORLD-043 | A sickle picks bushes and leaves them standing | user (the wish), this agent (how) | Active |
+| WORLD-044 | Fruit trees grow crooked | user (the wish), this agent (how) | Active |
+| WORLD-045 | Double doors open together | user (the wish), this agent (how) | Active |
 
 ### WORLD-001: Five places count as worlds, three do not
 - Date, status: 2026-12-27, Active
@@ -425,3 +428,30 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 022 were written af
 - Instead of: Leaving it to the eyes that point the way, and to airships. Building it at once: one seed is thin, and not all biomes were measured.
 - Where: `gen/modules/95e_arena_spacing.py`, a commit of its own that can be left out; measured with `nexustest/arenas.py find`; effects in `DIMENSIONS.md` 9
 - To change it: Take a building out of `DENSER` there, or delete the module. Only new chunks change.
+
+### WORLD-043: A sickle picks bushes and leaves them standing
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), this agent (how)
+- Choice: Kaleidoscope's sickle uses sweet berry, coffee, sourceberry and wild cotton bushes like an empty hand does, in its whole sweep. Ripe root fruit drops and starts again. Young bushes, fruit saplings, budding tomatoes, rice and powdery cane are left alone. No sickle can break the bushes with a blow either. Grass and flowers are still mown, crops still replanted.
+- Why: The sickle cut down every plant that is not a crop, so a sweep through a coffee field destroyed it.
+- Instead of: Kaleidoscope's own blacklist tag, which would also stop the harvest. Other tools keep their behaviour. The two sickles of Legendary Monsters are plain weapons, they only got the rule about blows.
+- Where: `worldrules/.../Sickles.java`; tags `worldrules:sickle_picks`, `sickle_regrows`, `sickle_spares` (blocks), `sickles` (items); test `Play`, part `sickles`
+- To change it: Add a bush to one of the tags. No code is needed.
+
+### WORLD-044: Fruit trees grow crooked
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), this agent (how)
+- Choice: Trunks may step to the side once or twice, limbs leave at different heights and have different lengths, and every crown is an uneven egg with dents. Each fruit still has three sizes and its own character: broad apple, slim pear, low plum, dense orange, small lemon, big cherry. The first limb stays low.
+- Why: The crowns were perfect balls and columns, two trees of a size looked the same.
+- Instead of: Building files for each tree, which repeat; bigger trees, which put fruit out of reach.
+- Where: `wildorchard/.../OrchardTrunk.java`, `OrchardCrown.java`, `TREE` in `wildorchard/data.py`; test `Play`, part `trees`
+- To change it: Numbers in `TREE`, then `data.py` and build. `uneven` and `lean` set how wild it gets. Only newly grown trees change.
+
+### WORLD-045: Double doors open together
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), this agent (how)
+- Choice: When a player uses a door, the matching door beside it (same kind, same direction, other hinge) is used too. Sneaking moves only one. Works for wood, copper and modded doors. Fence gates and trapdoors are not included.
+- Why: The friend asked for it. Using the second door the normal way lets locked and warded doors keep their own rules.
+- Instead of: Following every change of a door, which would also react to redstone, villagers and machines. Fence gates and trapdoors: people use rows of them on purpose one by one. Create's sliding doors already do it themselves.
+- Where: new mod `pairdoors`; test `Play`, part `doors`, with all 97 doors of the pack
+- To change it: `doubleDoors` in `config/pairdoors-common.toml`.

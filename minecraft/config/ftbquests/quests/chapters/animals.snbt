@@ -14,12 +14,22 @@
 			rotation: 0.0d
 			width: 9.625d
 			x: -0.5d
-			y: -7.327d
+			y: -7.077d
 		}
 	]
 	order_index: 33
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "099197C23758AB98"
+			linked_quest: "2595DEAEAFF2A21B"
+			x: -4.0d
+			y: 2.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+	]
 	quests: [
 		{
 			dependencies: ["4C8B593C2AC9F143", "130446D8A60FC0D2"]
@@ -61,11 +71,11 @@
 			id: "332DD8E97C8D5F74"
 			rewards: [
 				{
-					count: 8
+					count: 2
 					id: "7862B2F87FCAEF34"
 					item: {
 						count: 1
-						id: "minecraft:string"
+						id: "minecraft:white_wool"
 					}
 					type: "item"
 				}
@@ -189,11 +199,11 @@
 			id: "7F05BD38FEE2FA1A"
 			rewards: [
 				{
-					count: 4
+					count: 12
 					id: "6647F6F7F57D50C6"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -222,11 +232,11 @@
 			id: "587B51FBF16B2A68"
 			rewards: [
 				{
-					count: 3
+					count: 9
 					id: "1220888AA2390EFB"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -264,11 +274,11 @@
 			id: "2F73BD20B90BF920"
 			rewards: [
 				{
-					count: 4
+					count: 12
 					id: "25A5256081903D58"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -277,7 +287,7 @@
 					id: "212417501A6F7B0E"
 					item: {
 						count: 1
-						id: "naturalist:cooked_venison"
+						id: "minecraft:cooked_mutton"
 					}
 					type: "item"
 				}
@@ -387,57 +397,6 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["2211B994CD731CF3", "080D8BEB2D487DB5", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "5EB1B134F8537223"
-			rewards: [
-				{
-					count: 8
-					id: "65FC550BE2306319"
-					item: {
-						count: 1
-						id: "minecraft:carrot"
-					}
-					type: "item"
-				}
-				{
-					count: 8
-					id: "31EA822100AF983E"
-					item: {
-						count: 1
-						id: "minecraft:potato"
-					}
-					type: "item"
-				}
-				{
-					count: 4
-					id: "5E02FB69DCAA5822"
-					item: {
-						count: 1
-						id: "minecraft:bowl"
-					}
-					type: "item"
-				}
-				{
-					id: "6010A19E1565A9E0"
-					type: "xp"
-					xp: 25
-				}
-			]
-			tasks: [
-				{
-					id: "54DC6A3392BDFD5B"
-					item: {
-						count: 1
-						id: "farmersdelight:beef_stew"
-					}
-					type: "item"
-				}
-			]
-			x: -5.0d
-			y: 1.5d
-		}
-		{
 			dependencies: ["2211B994CD731CF3", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "7D76F9839F8DC6D9"
@@ -452,11 +411,11 @@
 					type: "item"
 				}
 				{
-					count: 6
+					count: 18
 					id: "7E13E2E99B851B9D"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -485,20 +444,20 @@
 			id: "6911C06ED23EE8C5"
 			rewards: [
 				{
-					count: 8
+					count: 2
 					id: "295234AA9B5FD82A"
 					item: {
 						count: 1
-						id: "minecraft:string"
+						id: "minecraft:white_wool"
 					}
 					type: "item"
 				}
 				{
-					count: 16
+					count: 4
 					id: "6938BCB6596A9C49"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -531,7 +490,7 @@
 					id: "2E7A4D9338FBFC4C"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:bandage"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}
@@ -601,6 +560,50 @@
 		{
 			dependencies: ["00344EA054EB0B15", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:bone"
+			}
+			id: "1B5F01519C4440B7"
+			rewards: [
+				{
+					count: 12
+					id: "3CEEBF3D21A368EA"
+					item: {
+						count: 1
+						id: "minecraft:beef"
+					}
+					type: "item"
+				}
+				{
+					count: 6
+					id: "507189DA12D3D62C"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+				}
+				{
+					id: "71D583C8B8020380"
+					type: "xp"
+					xp: 40
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					advancement: "minecraft:husbandry/tame_an_animal"
+					criterion: ""
+					id: "4C5A6F2F14FA7AF0"
+					type: "advancement"
+				}
+			]
+			x: -2.5d
+			y: -2.75d
+		}
+		{
+			dependencies: ["1B5F01519C4440B7", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "40A2C2DE8D85BC00"
 			optional: true
 			rewards: [
@@ -639,8 +642,8 @@
 					type: "item"
 				}
 			]
-			x: -1.0d
-			y: -5.0d
+			x: -2.5d
+			y: -4.75d
 		}
 	]
 }

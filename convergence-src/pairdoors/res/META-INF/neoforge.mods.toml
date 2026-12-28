@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="pairdoors"
+version="1.0.0"
+displayName="Pair Doors"
+authors="Generated for this instance"
+description='''Two matching doors side by side open and close together when a player uses one. Sneak to move only one. Redstone, villagers and machines work as before.'''
+
+[[dependencies.pairdoors]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.pairdoors]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[mixins]]
+config="pairdoors.mixins.json"

@@ -31,7 +31,7 @@
 					id: "39F7FC9EFC9221E5"
 					item: {
 						count: 1
-						id: "irons_artifice:blackpowder"
+						id: "minecraft:gunpowder"
 					}
 					type: "item"
 				}
@@ -125,7 +125,7 @@
 					id: "72D1C1FE82D6D228"
 					item: {
 						count: 1
-						id: "irons_artifice:blackpowder"
+						id: "minecraft:gunpowder"
 					}
 					type: "item"
 				}
@@ -159,7 +159,7 @@
 					id: "771A9D26475D6B74"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -193,7 +193,7 @@
 					id: "45F2815F5A3D7603"
 					item: {
 						count: 1
-						id: "irons_artifice:blackpowder"
+						id: "minecraft:gunpowder"
 					}
 					type: "item"
 				}
@@ -235,7 +235,7 @@
 					id: "032DCDA3DCB7AF53"
 					item: {
 						count: 1
-						id: "irons_artifice:blackpowder"
+						id: "minecraft:gunpowder"
 					}
 					type: "item"
 				}
@@ -268,7 +268,7 @@
 					id: "5BAA2E76BFABDAC4"
 					item: {
 						count: 1
-						id: "create:iron_sheet"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -302,7 +302,7 @@
 					id: "1692221F3EB16A49"
 					item: {
 						count: 1
-						id: "create:iron_sheet"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -388,7 +388,7 @@
 					id: "2B94247C8AA2D8EC"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_steel"
+						id: "immersiveengineering:plate_steel"
 					}
 					type: "item"
 				}
@@ -433,7 +433,7 @@
 					id: "1137A5953C3163E1"
 					item: {
 						count: 1
-						id: "irons_artifice:blackpowder"
+						id: "minecraft:gunpowder"
 					}
 					type: "item"
 				}
@@ -464,11 +464,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 3
+					count: 9
 					id: "30889BEA414779D3"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -512,7 +512,7 @@
 					id: "57EDBBBEBF598CF4"
 					item: {
 						count: 1
-						id: "irons_artifice:blackpowder"
+						id: "minecraft:gunpowder"
 					}
 					type: "item"
 				}
@@ -563,7 +563,7 @@
 					id: "4288160E57B531FC"
 					item: {
 						count: 1
-						id: "irons_artifice:blackpowder"
+						id: "minecraft:gunpowder"
 					}
 					type: "item"
 				}

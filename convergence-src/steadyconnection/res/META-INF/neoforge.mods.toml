@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="steadyconnection"
+version="1.0.0"
+displayName="Steady Connection"
+authors="Generated for this instance"
+description='''Keeps players connected while their game stands still, for example in the background. The server asks every 15 seconds and waits up to 60, the game answers at once from its network thread, draws fewer frames in the background, and writes long freezes to the log.'''
+
+[[dependencies.steadyconnection]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.steadyconnection]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[mixins]]
+config="steadyconnection.mixins.json"

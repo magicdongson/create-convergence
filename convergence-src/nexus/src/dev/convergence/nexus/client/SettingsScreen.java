@@ -124,6 +124,7 @@ public final class SettingsScreen extends Screen {
                 if (mods.isLoaded("brassterminal")) { bool(l, "terminals_here", ClientConfig.TERMINALS); bool(l, "storage_capacity", ClientConfig.CAPACITY); }
                 bool(l, "return", ClientConfig.RETURN);
                 bool(l, "protect", ClientConfig.PROTECT_LOCKED);
+                if (mods.isLoaded("tyzs_skills")) bool(l, "confirm_skills", ClientConfig.CONFIRM_SKILLS);
                 if (mods.isLoaded("curios")) bool(l, "belt_scroll", ClientConfig.BELT_SCROLL);
                 if (mods.isLoaded("diorama")) bool(l, "tool_lines", ClientConfig.TOOL_LINES);
                 if (mods.isLoaded("immersiveoverlays")) bool(l, "tool_overlays", ClientConfig.TOOL_OVERLAYS);

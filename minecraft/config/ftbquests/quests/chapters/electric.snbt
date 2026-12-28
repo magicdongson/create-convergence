@@ -95,7 +95,7 @@
 					id: "292E276F11294FDD"
 					item: {
 						count: 1
-						id: "create:iron_sheet"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -104,7 +104,7 @@
 					id: "4BB0198B5F4FD8C3"
 					item: {
 						count: 1
-						id: "wildorchard:coffee"
+						id: "farmersdelight:hot_cocoa"
 					}
 					type: "item"
 				}
@@ -172,7 +172,7 @@
 					id: "0DD6539DD5F2D832"
 					item: {
 						count: 1
-						id: "minecraft:copper_ingot"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
@@ -201,11 +201,11 @@
 			id: "6B5271BF38DD83DC"
 			rewards: [
 				{
-					count: 6
+					count: 3
 					id: "0F96199DBD150326"
 					item: {
 						count: 1
-						id: "createaddition:copper_wire"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
@@ -234,11 +234,11 @@
 			id: "325DCD22006ACC67"
 			rewards: [
 				{
-					count: 2
+					count: 4
 					id: "345D590090C0AF25"
 					item: {
 						count: 1
-						id: "createaddition:copper_spool"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -277,11 +277,11 @@
 			id: "550E447EED17D724"
 			rewards: [
 				{
-					count: 8
+					count: 4
 					id: "48F3A7EF5861237D"
 					item: {
 						count: 1
-						id: "createaddition:copper_wire"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
@@ -352,11 +352,11 @@
 			id: "4336E19ADA7883F8"
 			rewards: [
 				{
-					count: 2
+					count: 4
 					id: "31053667EC4B5DA6"
 					item: {
 						count: 1
-						id: "createaddition:copper_spool"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -399,16 +399,16 @@
 					id: "24AC575FF4D64DC1"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
 				{
-					count: 4
+					count: 36
 					id: "0F4EF88E32369950"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_silver"
+						id: "immersiveengineering:nugget_silver"
 					}
 					type: "item"
 				}
@@ -417,7 +417,7 @@
 					id: "3C800E5EEDCA7433"
 					item: {
 						count: 1
-						id: "create:builders_tea"
+						id: "kaleidoscope_cookery:barley_tea"
 					}
 					type: "item"
 				}
@@ -523,11 +523,11 @@
 			id: "4D3A14E0FB018D7D"
 			rewards: [
 				{
-					count: 2
+					count: 4
 					id: "03F0110CEB7648A7"
 					item: {
 						count: 1
-						id: "createaddition:copper_spool"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -694,11 +694,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 1
+					count: 2
 					id: "771AB0507E8D23E4"
 					item: {
 						count: 1
-						id: "createaddition:copper_spool"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -741,7 +741,7 @@
 					id: "216E64E001DFAAD1"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -824,11 +824,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 1
+					count: 2
 					id: "02AE6340752E390C"
 					item: {
 						count: 1
-						id: "createaddition:copper_spool"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -951,7 +951,7 @@
 					id: "34E2EEF67AFDA7BC"
 					item: {
 						count: 1
-						id: "create:builders_tea"
+						id: "kaleidoscope_cookery:barley_tea"
 					}
 					type: "item"
 				}
@@ -986,7 +986,7 @@
 					id: "032E622233A5F3E6"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -1017,11 +1017,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 3
+					count: 27
 					id: "2ADF3A37F7DD2848"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_lead"
+						id: "immersiveengineering:nugget_lead"
 					}
 					type: "item"
 				}
@@ -1030,7 +1030,7 @@
 					id: "6A6F6FCA4EA7A22B"
 					item: {
 						count: 1
-						id: "create:builders_tea"
+						id: "kaleidoscope_cookery:barley_tea"
 					}
 					type: "item"
 				}
@@ -1074,7 +1074,7 @@
 					id: "140D3399E4309F7F"
 					item: {
 						count: 1
-						id: "kaleidoscope_nether:crimson_fruit"
+						id: "kaleidoscope_nether:warped_fruit"
 					}
 					type: "item"
 				}

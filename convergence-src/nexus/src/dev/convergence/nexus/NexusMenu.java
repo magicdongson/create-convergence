@@ -210,6 +210,13 @@ public final class NexusMenu extends AbstractContainerMenu {
         return true;
     }
 
+    /** Before slots are read or written past {@link #clicked}. @return false if they are not the ones the client saw */
+    boolean ready(ServerPlayer p) {
+        if (refresh(p)) return false;
+        flush(p);
+        return true;
+    }
+
     private void flush(ServerPlayer p) {
         for (SlotModule m : Modules.active()) {
             try {
@@ -337,6 +344,16 @@ public final class NexusMenu extends AbstractContainerMenu {
     }
 
     /** Puts the grid's items back into the inventory. @return false if something did not fit; it is still in the grid */
+    private void clearGrid(ServerPlayer p) {
+        if (returnGrid()) return;
+        for (int i = CRAFT; i < CRAFT + 9; i++) {
+            ItemStack left = slots.get(i).getItem();
+            if (left.isEmpty()) continue;
+            slots.get(i).set(ItemStack.EMPTY);
+            p.drop(left, false);
+        }
+    }
+
     boolean returnGrid() {
         boolean all = true;
         for (int i = CRAFT; i < CRAFT + 9; i++) {
@@ -471,6 +488,7 @@ public final class NexusMenu extends AbstractContainerMenu {
             case "view" -> setView(group);
             case "lock" -> Locks.toggle(p, arg);
             case "trash" -> trash.clearContent();
+            case "clear_grid" -> clearGrid(p);
             case "read" -> Books.read(p, this, arg);
             case "rotate" -> { if (ServerConfig.on(ServerConfig.ROTATE)) rotate(p, arg < 0 ? 3 : 1); }
             default -> Nexus.LOG.debug("Nexus: unknown action {}", kind);

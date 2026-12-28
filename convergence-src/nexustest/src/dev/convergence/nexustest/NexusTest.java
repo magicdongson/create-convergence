@@ -724,6 +724,7 @@ public final class NexusTest {
 
     static void skills() {
         var c = com.tyzsskills.impl.client.cache.ClientCache.get();
+        run(() -> dev.convergence.nexus.client.ClientConfig.set(dev.convergence.nexus.client.ClientConfig.CONFIRM_SKILLS, false)); // the question has its own test, SkillAsk
         tab("skills");
         shot("85_skills");
         srv(p -> com.tyzsskills.impl.server.sp.SpManager.tryAddSp(p, 200));

@@ -25,6 +25,8 @@ EXTRA = {
     82: ["terrain_slabs:snow_slab", "terrain_slabs:snow_on_top", "terrain_slabs:moss_slab"],  # weak sss (snow_block, moss_block)
     336: ["terrain_slabs:ice_slab", "betterend:emerald_ice", "oreganized:grooved_ice"],                                                # ice / frosted_ice
 }
+# ids of our own: dimensions/all_translucent.* in Eclipse Convergence knows them (BLOCK_PUDDLE, BLOCK_PUDDLE_ICE in lib/blocks.glsl)
+OWN = {9: ["aeronauticswinds:puddle:frozen=false"], 10: ["aeronauticswinds:puddle:frozen=true"]}
 SKIP_NS = {"minecraft", "convergence", "byg", "biomeswevegone"}
 # what light passes through, by name: (group, id, names). visual_audit.py uses the same table.
 GROUPS = [("leaves", 56, r"(leaves|leaf_pile|foliage)$"),
@@ -33,6 +35,7 @@ GROUPS = [("leaves", 56, r"(leaves|leaf_pile|foliage)$"),
           ("snow, moss, wool, melon, mushroom blocks", 82, r"(snow_block|snow_slab|moss_block|moss|wool|(?<!stone_)melon|pumpkin|hay_block|bale|mushroom_block|shroom_block|cap|wart_block|honeycomb_block|sail|cushion|petal_block|cobweb)$"),
           ("ice", 79, r"(^|[_:])ice$"),
           ("crystals", 82, r"(crystal|cluster|amethyst|crystal_block|geode|shard_block|amber_block|budding_\w+)$"),
+          ("sand", 84, r":(?!soul_|quick)(\w+_)?sand$"),
           ("wax, jelly, flesh", 82, r"(wax_block|slime_block|jelly|flesh_block|tallow_block|cheese_block|cheesecake|cake)$")]
 NOT = re.compile(r"(stone|plank|brick|_log|_wood|_ore$|_pot$|potted_|stem|stairs|_wall$|fence|glass|door|sign|button|pressure|lamp|lantern|_bookshelf|grindstone|table|crate|stuffed_|ladder|gate|chest|chair|stool|barrel|taburet|umbrella_tree_cluster|altar)")
 ORE = re.compile(r"(^|_)ore(_|$)|^bostro(xore|kestone)$")
@@ -146,6 +149,30 @@ def modded(files, taken):
     return out
 
 
+SSS_IDS = (79, 80, 81, 82, 84, 336)          # full blocks that light passes through, see EXTRA
+PLANT_IDS = (12, 15, 54, 80, 81, 87)
+
+
+def terrain_slabs(files, ids):
+    """{id: [blocks]}: every slab of Terrain Slabs looks like the full block it stands beside, so it gets that block's id. The
+    full block is what the double slab shows. The plants that stand on a slab (short_grass_on_top) get the id of the plant."""
+    out = collections.defaultdict(list)
+    for n in sorted(files):
+        m = re.match(r"assets/terrain_slabs/blockstates/([^/]+)\.json$", n)
+        if not m or f"terrain_slabs:{m[1]}" in ids:
+            continue
+        if m[1].endswith("_on_top"):
+            full, good = m[1][:-7], PLANT_IDS
+        else:
+            d = re.search(r'"type=double[^"]*"\s*:\s*[\[{][^}]*?"model"\s*:\s*"minecraft:block/([^"]+)"', files[n].decode("utf-8", "replace"))
+            full, good = d and d[1], SSS_IDS
+        for i in ids.get(f"minecraft:{full}", ()):
+            if i in good:
+                out[i].append(f"terrain_slabs:{m[1]}")
+                break
+    return out
+
+
 def tidy(text):
     """Without the comment lines inside a list that goes on with a backslash. Iris turns such a comment into an empty line, which
     ends the list: every block after it lost its id (29 leaves of Nature's Spirit)."""
@@ -180,11 +207,18 @@ def main():
     zin = zipfile.ZipFile(SRC)
     name = next(n for n in zin.namelist() if n.endswith("shaders/block.properties"))
     text = tidy(zin.read(name).decode("utf-8"))
+    # a snowy grass slab is what a snowy grass block is: snow on top, dirt below
+    assert text.count("terrain_slabs:grass_slab ") == 1 and len(re.findall(r"^block\.90=", text, re.M)) == 1, "grass slab not found"
+    text = text.replace("terrain_slabs:grass_slab ", "terrain_slabs:grass_slab:snowy=false ").replace("block.90=", "block.90=terrain_slabs:grass_slab:snowy=true ")
     extra = {k: list(v) for k, v in EXTRA.items()}
     present = set(re.findall(r"[^\s\\]+", text))
-    for k, v in modded(mod_files(), set(ids_of(text)) | {b for v in EXTRA.values() for b in v}).items():
+    files, ids = mod_files(), ids_of(text)
+    named = {b: {k} for k, v in EXTRA.items() for b in v}
+    slabs = terrain_slabs(files, {**ids, **named})
+    for k, v in [*slabs.items(), *modded(files, set(ids) | set(named) | {b for v in slabs.values() for b in v}).items()]:
         extra[k] = extra.get(k, []) + v
-    lines = text.split("\n")
+    assert not re.search(r"^block\.(%s)=" % "|".join(map(str, OWN)), text, re.M), "one of our own block ids is in use in this Eclipse"
+    lines = text.rstrip("\n").split("\n") + ["", "    ## Convergence"] + [f"block.{k}=" + " ".join(v) for k, v in OWN.items()] + [""]
     added = {}
     for i, l in enumerate(lines):
         m = re.match(r"^block\.(\d+)=", l)

@@ -52,6 +52,7 @@ public final class WorldRules {
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) modBus.addListener(dev.convergence.worldrules.client.UseBar::register);
         modBus.addListener(WorldRules::packs);
         Graves.register(modBus);
+        Sickles.register();
     }
 
     public static final String TOP_PACK = "mod/worldrules_convergence_top";

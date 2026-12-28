@@ -95,7 +95,7 @@
 					id: "1FF8E61F0FFC8DF8"
 					item: {
 						count: 1
-						id: "minecraft:copper_ingot"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
@@ -234,11 +234,11 @@
 			id: "2F6275CF8A5ED7CF"
 			rewards: [
 				{
-					count: 2
+					count: 6
 					id: "2A4AA4F4D0D224A8"
 					item: {
 						count: 1
-						id: "create_wt:handle"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -378,16 +378,16 @@
 					id: "0A94501DF3DC6C3B"
 					item: {
 						count: 1
-						id: "minecraft:copper_ingot"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
 				{
-					count: 4
+					count: 36
 					id: "5444894D5F270775"
 					item: {
 						count: 1
-						id: "create:zinc_ingot"
+						id: "create:zinc_nugget"
 					}
 					type: "item"
 				}
@@ -396,7 +396,7 @@
 					id: "6FBA33DFCEFE800C"
 					item: {
 						count: 1
-						id: "create:builders_tea"
+						id: "kaleidoscope_cookery:barley_tea"
 					}
 					type: "item"
 				}
@@ -427,11 +427,11 @@
 			id: "76BFF81E1592C807"
 			rewards: [
 				{
-					count: 2
+					count: 18
 					id: "594FED0DFACF3068"
 					item: {
 						count: 1
-						id: "create:brass_sheet"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -460,20 +460,20 @@
 			id: "09D6189A49791EE2"
 			rewards: [
 				{
-					count: 2
+					count: 18
 					id: "5AD9F6014C121CAD"
 					item: {
 						count: 1
-						id: "create:brass_ingot"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
 				{
-					count: 8
+					count: 32
 					id: "1FD463D6650FC365"
 					item: {
 						count: 1
-						id: "minecraft:oak_log"
+						id: "minecraft:oak_planks"
 					}
 					type: "item"
 				}
@@ -502,11 +502,11 @@
 			id: "6B09046C00819CF9"
 			rewards: [
 				{
-					count: 2
+					count: 18
 					id: "4F752CB25D8CBCD4"
 					item: {
 						count: 1
-						id: "create:brass_sheet"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -553,11 +553,11 @@
 					type: "item"
 				}
 				{
-					count: 8
+					count: 4
 					id: "54CFA6EFFCD0AE30"
 					item: {
 						count: 1
-						id: "create:cogwheel"
+						id: "create:large_cogwheel"
 					}
 					type: "item"
 				}
@@ -619,7 +619,7 @@
 					id: "1279A245605A7C04"
 					item: {
 						count: 1
-						id: "create:brass_casing"
+						id: "create:copper_casing"
 					}
 					type: "item"
 				}
@@ -649,11 +649,11 @@
 			id: "724CA22E0FCD7929"
 			rewards: [
 				{
-					count: 12
+					count: 24
 					id: "7D3A303035009F62"
 					item: {
 						count: 1
-						id: "create:andesite_alloy"
+						id: "create:shaft"
 					}
 					type: "item"
 				}
@@ -692,11 +692,11 @@
 			id: "570E53499C855CD5"
 			rewards: [
 				{
-					count: 3
+					count: 27
 					id: "145C18F3EE78A1B2"
 					item: {
 						count: 1
-						id: "create:brass_sheet"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -738,7 +738,7 @@
 					id: "6EAEA0FE789C1F4D"
 					item: {
 						count: 1
-						id: "create:iron_sheet"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -768,11 +768,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 1
+					count: 9
 					id: "59DA2B113BDE7F17"
 					item: {
 						count: 1
-						id: "create:brass_ingot"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -891,11 +891,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 2
+					count: 18
 					id: "5DEF3565C85510CA"
 					item: {
 						count: 1
-						id: "create:brass_sheet"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -904,7 +904,7 @@
 					id: "5AD042B378B82BA1"
 					item: {
 						count: 1
-						id: "create:builders_tea"
+						id: "kaleidoscope_cookery:barley_tea"
 					}
 					type: "item"
 				}

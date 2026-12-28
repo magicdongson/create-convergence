@@ -70,11 +70,11 @@
 			id: "0832112BE6C886AB"
 			rewards: [
 				{
-					count: 4
+					count: 2
 					id: "1B0172B3890123FA"
 					item: {
 						count: 1
-						id: "betterend:ender_dust"
+						id: "minecraft:ender_pearl"
 					}
 					type: "item"
 				}
@@ -145,11 +145,11 @@
 			id: "7A88057CCF10370F"
 			rewards: [
 				{
-					count: 4
+					count: 2
 					id: "357F9758294BD83C"
 					item: {
 						count: 1
-						id: "betterend:ender_dust"
+						id: "minecraft:ender_pearl"
 					}
 					type: "item"
 				}
@@ -220,11 +220,11 @@
 			id: "1200283F20F961AE"
 			rewards: [
 				{
-					count: 4
+					count: 2
 					id: "40902497BEF82696"
 					item: {
 						count: 1
-						id: "betterend:ender_dust"
+						id: "minecraft:ender_pearl"
 					}
 					type: "item"
 				}
@@ -273,11 +273,11 @@
 			id: "59CAA1AF50F86D05"
 			rewards: [
 				{
-					count: 1
+					count: 9
 					id: "667E3769F452FBCB"
 					item: {
 						count: 1
-						id: "betterend:terminite_ingot"
+						id: "betterend:thallasium_nugget"
 					}
 					type: "item"
 				}
@@ -357,11 +357,11 @@
 			id: "444E9242293C2940"
 			rewards: [
 				{
-					count: 2
+					count: 18
 					id: "769A90B8FCA58FC8"
 					item: {
 						count: 1
-						id: "betterend:terminite_ingot"
+						id: "betterend:thallasium_nugget"
 					}
 					type: "item"
 				}
@@ -816,11 +816,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 12
+					count: 3
 					id: "0A5621D12F7AAF13"
 					item: {
 						count: 1
-						id: "minecraft:string"
+						id: "minecraft:white_wool"
 					}
 					type: "item"
 				}
@@ -858,11 +858,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 16
+					count: 4
 					id: "49C28A4B2B26D26F"
 					item: {
 						count: 1
-						id: "minecraft:string"
+						id: "minecraft:white_wool"
 					}
 					type: "item"
 				}

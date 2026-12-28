@@ -54,7 +54,7 @@ chapter("extras", "&3Create Extras", "create_connected:brass_gearbox", "tech", "
     Q("v.brake", "item:create_connected:brake", None, "Give it redstone and the whole line slows down and stops.", "v.clutch", 6, -3.5, opt=True),
     Q("v.crank", "item:create_connected:crank_wheel", None, "Hold right-click to turn it by hand. A strong push when nothing else runs.", "v.clutch", 8, -3.5, opt=True),
     Q("v.fanc", "item:create_connected:blue_fan_dyeing_catalyst", None, "Fill an empty catalyst with dye and put it in front of a fan. Whatever passes gets that colour.", "v.clutch", 8, -2, opt=True),
-    Q("v.sail", "item:aeronauticswinds:cotton_sail", "Create Atmospherics", "Now there is wind in the world. Build a mast, hang a yard on it and use the sail on the yard. The wind does the rest.",
+    Q("v.sail", "item:aeronauticswinds:cotton_sail", "Create Atmospherics", "Now there is wind in the world, and it pushes sails. This one is made with cotton instead of wool. Rig it like the &6Canvas Sail&r: a mast, a yard, and the sail on the yard.",
       "v.intro", 6, 2.2, xp=40),
     Q("v.cotton", "item:aeronauticswinds:cotton_seeds", None, "Plant them and pick the white tufts. You need cotton for sails and cloth.", "v.sail", 8, 2.2, opt=True),
     Q("v.green", "item:aeronauticswinds:greenhouse_radiator", None, "Put it in a glass house and give it heat. Crops keep growing when it snows.", "v.sail", 10, 2.2, opt=True),

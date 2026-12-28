@@ -14,6 +14,7 @@ public final class ShaderFixes {
         if (ModList.get().isLoaded("create_wizardry")) bus.addListener(EventPriority.HIGHEST, ShaderFixes::wizardryModels);
         NeoForge.EVENT_BUS.addListener(LateSunBeams::onStage);
         if (ModList.get().isLoaded("iris")) NeoForge.EVENT_BUS.addListener(LateDraws::onStage);
+        if (ModList.get().isLoaded("aeronauticswinds")) bus.addListener(PuddleModel::replace);
     }
 
     /** Create: Wizardry names its models in client setup, which runs beside model loading. When loading is first, they stay

@@ -41,18 +41,20 @@ Minecraft 1.21.1, NeoForge 21.1.268, about 195 mods. Other authors' mods are nev
 | `nexus` | One inventory screen for equipment, accessories, backpacks, crafting, magic, terminals | faster: B13, B15; recipe book after `/reload`: B19 |
 | `brassterminal` | Storage Terminal, Crafting Terminal and Storage Links | limit for requests: B16 |
 | `supergear` | The Convergence armor | faster: B13 |
-| `worldrules` | Rules for the world: waystones, graves, hearts, uses left on items | `/graves` cheaper: B18 |
+| `worldrules` | Rules for the world: waystones, graves, hearts, uses left on items, sickles | `/graves` cheaper: B18; `Sickles`: WORLD-043 |
 | `blockxp` | Experience for breaking blocks | marks of placed blocks no longer pile up: B17 |
 | `craftingtree` | What an item is made from and used for, as one tree | no |
 | `firebox` | A burner for the Basin before the Nether | no |
 | `flavorbuffs` | Foods give fitting effects | no |
+| `pairdoors` | Matching double doors open and close together | **new**, WORLD-045 |
 | `packview` | Side panels beside the vanilla inventory | no |
 | `questitems` | Items in the quest book answer to EMI, client only | no |
-| `shaderfixes` | Effects a shader pack cannot show | no |
+| `shaderfixes` | Effects a shader pack cannot show, leaning rain kept out of houses | `RainRoofs`: VISUALS-060 |
+| `steadyconnection` | No time-out while a game hangs, fewer frames in the background | **new**, QA-046, QA-047 |
 | `tetheredcam` | Freecam with a leash of 32 blocks | no |
 | `thinoutline` | How thick the block outline is | no |
 | `titlescreen` | The pack's title screen | no |
-| `wildorchard` | Fruit trees | no |
+| `wildorchard` | Fruit trees | extra seed: RECIPES-051; tree shapes: WORLD-044 |
 | `nexustest` | Tests in the game. **Never in the pack** | many new tests |
 
 A mod's `deps` file lists the jars it compiles against. Its `README.md`, where there is one, says more.

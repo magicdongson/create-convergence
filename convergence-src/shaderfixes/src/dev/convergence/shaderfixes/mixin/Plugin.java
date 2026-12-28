@@ -13,6 +13,9 @@ public final class Plugin implements IMixinConfigPlugin {
     @Override public String getRefMapperConfig() { return null; }
     @Override public boolean shouldApplyMixin(String target, String mixin) {
         if (mixin.contains(".Thaumaturge")) return LoadingModList.get().getModFileById("thaumaturge") != null;
+        if (mixin.contains(".Sorted")) return LoadingModList.get().getModFileById("sorted") != null;
+        if (mixin.contains(".Ars")) return LoadingModList.get().getModFileById("ars_nouveau") != null;
+        if (mixin.contains(".Horizons")) return LoadingModList.get().getModFileById("livinghorizons") != null;
         if (mixin.endsWith("BclibAutoFixMixin")) return LoadingModList.get().getModFileById("bclib") != null;
         if (mixin.endsWith("ExmiUpgradeOrbMixin")) return LoadingModList.get().getModFileById("extra_mod_integrations_irons_spellbooks") != null;
         boolean iris = LoadingModList.get().getModFileById("iris") != null;

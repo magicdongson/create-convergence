@@ -80,11 +80,11 @@
 			id: "53D86D3344753DA7"
 			rewards: [
 				{
-					count: 8
+					count: 16
 					id: "53BACAFDC93C6ABD"
 					item: {
 						count: 1
-						id: "create:andesite_alloy"
+						id: "create:shaft"
 					}
 					type: "item"
 				}
@@ -128,7 +128,7 @@
 					id: "551C22D33639B02B"
 					item: {
 						count: 1
-						id: "create:iron_sheet"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -144,7 +144,7 @@
 				{
 					id: "2B88175197616044"
 					type: "xp"
-					xp: 60
+					xp: 100
 				}
 			]
 			shape: "hexagon"
@@ -177,11 +177,11 @@
 					type: "item"
 				}
 				{
-					count: 2
+					count: 1
 					id: "7C3649992B4E746C"
 					item: {
 						count: 1
-						id: "create:cogwheel"
+						id: "create:large_cogwheel"
 					}
 					type: "item"
 				}
@@ -346,11 +346,11 @@
 					type: "item"
 				}
 				{
-					count: 1
+					count: 2
 					id: "3031FEE0484A2739"
 					item: {
 						count: 1
-						id: "create:super_glue"
+						id: "minecraft:slime_ball"
 					}
 					type: "item"
 				}
@@ -419,7 +419,7 @@
 					id: "4D907F6603E59CBF"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -452,16 +452,16 @@
 					id: "44E959C9ED47F876"
 					item: {
 						count: 1
-						id: "create:iron_sheet"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
 				{
-					count: 3
+					count: 9
 					id: "2E3955538977616F"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -523,11 +523,11 @@
 			id: "151CF5FB826B866A"
 			rewards: [
 				{
-					count: 1
+					count: 8
 					id: "0D89732806FA7267"
 					item: {
 						count: 1
-						id: "create:depot"
+						id: "create:shaft"
 					}
 					type: "item"
 				}
@@ -565,11 +565,11 @@
 			id: "5825D9A3D05CED6F"
 			rewards: [
 				{
-					count: 8
+					count: 16
 					id: "63DDA86C218ADEC0"
 					item: {
 						count: 1
-						id: "create:andesite_alloy"
+						id: "create:shaft"
 					}
 					type: "item"
 				}
@@ -599,11 +599,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 16
+					count: 64
 					id: "4C13DF774848773B"
 					item: {
 						count: 1
-						id: "minecraft:oak_log"
+						id: "minecraft:oak_planks"
 					}
 					type: "item"
 				}
@@ -633,11 +633,11 @@
 			id: "6E8F3E07CE1FAA1B"
 			rewards: [
 				{
-					count: 4
+					count: 8
 					id: "2554A6AAF842C14F"
 					item: {
 						count: 1
-						id: "create:andesite_alloy"
+						id: "create:shaft"
 					}
 					type: "item"
 				}
@@ -712,7 +712,7 @@
 					id: "27FC58896ADA3F20"
 					item: {
 						count: 1
-						id: "create:iron_sheet"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -741,20 +741,20 @@
 			id: "172F9B1FCC60B647"
 			rewards: [
 				{
-					count: 8
+					count: 16
 					id: "3AC3C1335AF52761"
 					item: {
 						count: 1
-						id: "create:andesite_alloy"
+						id: "create:shaft"
 					}
 					type: "item"
 				}
 				{
-					count: 4
+					count: 16
 					id: "469F4FF389EDF66E"
 					item: {
 						count: 1
-						id: "minecraft:oak_log"
+						id: "minecraft:oak_planks"
 					}
 					type: "item"
 				}
@@ -796,7 +796,7 @@
 					id: "64F8C8923A2C28FE"
 					item: {
 						count: 1
-						id: "minecraft:copper_ingot"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
@@ -826,11 +826,11 @@
 			id: "4B76E2D62B219686"
 			rewards: [
 				{
-					count: 8
+					count: 16
 					id: "3F7124736859A020"
 					item: {
 						count: 1
-						id: "create:andesite_alloy"
+						id: "create:shaft"
 					}
 					type: "item"
 				}
@@ -872,7 +872,7 @@
 					id: "2943EBA9AB5786A4"
 					item: {
 						count: 1
-						id: "wildorchard:coffee"
+						id: "farmersdelight:hot_cocoa"
 					}
 					type: "item"
 				}
@@ -903,20 +903,20 @@
 			id: "371E26C977A1DAA8"
 			rewards: [
 				{
-					count: 4
+					count: 2
 					id: "137B7354E34DF511"
 					item: {
 						count: 1
-						id: "create:cogwheel"
+						id: "create:large_cogwheel"
 					}
 					type: "item"
 				}
 				{
-					count: 8
+					count: 16
 					id: "41F2F03039AE791F"
 					item: {
 						count: 1
-						id: "create:andesite_alloy"
+						id: "create:shaft"
 					}
 					type: "item"
 				}
@@ -952,7 +952,7 @@
 					id: "1DD2D8C5EC129307"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:purified_water_bottle"
+						id: "legendarysurvivaloverhaul:cactus_juice"
 					}
 					type: "item"
 				}
@@ -970,7 +970,7 @@
 					id: "245E9309E15BE5C8"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -1001,7 +1001,7 @@
 					id: "29537F40B5C12B18"
 					item: {
 						count: 1
-						id: "create:iron_sheet"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}

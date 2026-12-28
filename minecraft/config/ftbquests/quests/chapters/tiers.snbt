@@ -17,7 +17,7 @@
 			y: -2.577d
 		}
 	]
-	order_index: 48
+	order_index: 49
 	progression_mode: "flexible"
 	quest_links: [
 		{
@@ -130,11 +130,11 @@
 			id: "1B8701E0BB0227C7"
 			rewards: [
 				{
-					count: 8
+					count: 2
 					id: "22B685C4E0E2E2CA"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -173,11 +173,11 @@
 			id: "381F9138DBD6D69E"
 			rewards: [
 				{
-					count: 24
+					count: 6
 					id: "2B658F882E2C5FC8"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -186,7 +186,7 @@
 					id: "252912EEDF66A954"
 					item: {
 						count: 1
-						id: "farmersdelight:beef_stew"
+						id: "farmersdelight:chicken_soup"
 					}
 					type: "item"
 				}

@@ -407,11 +407,11 @@
 					type: "item"
 				}
 				{
-					count: 4
+					count: 12
 					id: "50614AA7A20D6291"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -449,11 +449,11 @@
 					type: "item"
 				}
 				{
-					count: 6
+					count: 18
 					id: "12B7E9DC60FA6D55"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -682,7 +682,7 @@
 					id: "2E82A8CDB46E1015"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:healing_herbs"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}
@@ -726,7 +726,7 @@
 					id: "3937D6863F9B4DBF"
 					item: {
 						count: 1
-						id: "naturalist:cooked_venison"
+						id: "minecraft:cooked_mutton"
 					}
 					type: "item"
 				}
@@ -766,11 +766,11 @@
 					type: "item"
 				}
 				{
-					count: 6
+					count: 2
 					id: "43AA2F4D1E9360D3"
 					item: {
 						count: 1
-						id: "minecraft:string"
+						id: "minecraft:white_wool"
 					}
 					type: "item"
 				}
@@ -814,7 +814,7 @@
 					id: "0273A3414032E4A0"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:bandage"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}

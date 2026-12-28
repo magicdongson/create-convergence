@@ -1,0 +1,65 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "GMaMG",
+    "bMXMc",
+    "GMdMG"
+  ],
+  "key": {
+    "M": {
+      "item": "cataclysm:cursium_ingot"
+    },
+    "G": {
+      "item": "createaddition:electrum_ingot"
+    },
+    "X": {
+      "item": "cataclysm:essence_of_the_storm"
+    },
+    "a": {
+      "item": "combine:galepiercer"
+    },
+    "b": [
+      {
+        "item": "cataclysm:astrape"
+      },
+      {
+        "item": "legendary_monsters:axe_of_lightning"
+      }
+    ],
+    "c": {
+      "item": "cataclysm:brontes"
+    },
+    "d": {
+      "item": "legendary_monsters:wand_of_clouds"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "combine:tempest_crown"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "combine"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "legendary_monsters"
+    }
+  ]
+}

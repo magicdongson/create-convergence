@@ -78,6 +78,9 @@ def main():
         lang[f"item.flavorbuffs.{f['id']}"] = f["name"]
     with open(lang_file, "w", encoding="utf-8") as fh:
         json.dump(lang, fh, indent=1)
+    sys.path.insert(1, os.path.join(SRC, "tools"))
+    import slice_art
+    slice_art.fillets()     # the four fillets are drawn new
     print(f"{len(spec)} dishes: textures, models, lang written to {OUT}")
 
 

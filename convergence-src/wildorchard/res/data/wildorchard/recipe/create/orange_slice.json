@@ -20,6 +20,11 @@
   {
    "id": "wildorchard:orange_seeds",
    "count": 1
+  },
+  {
+   "id": "wildorchard:orange_seeds",
+   "count": 1,
+   "chance": 0.25
   }
  ]
 }

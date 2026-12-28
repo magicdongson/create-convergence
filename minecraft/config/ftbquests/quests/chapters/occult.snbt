@@ -116,11 +116,11 @@
 			id: "10927497528B440C"
 			rewards: [
 				{
-					count: 8
+					count: 16
 					id: "04B72A17429C2157"
 					item: {
 						count: 1
-						id: "occultism:otherstone"
+						id: "occultism:otherstone_slab"
 					}
 					type: "item"
 				}
@@ -248,7 +248,7 @@
 					id: "7E5D81B1B97E1A5C"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -334,16 +334,16 @@
 					id: "67D0059E77207A38"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
 				{
-					count: 3
+					count: 27
 					id: "231CF8FA52F27EEC"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_silver"
+						id: "immersiveengineering:nugget_silver"
 					}
 					type: "item"
 				}
@@ -382,11 +382,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 8
+					count: 2
 					id: "3BD5971AC838EFB4"
 					item: {
 						count: 1
-						id: "minecraft:string"
+						id: "minecraft:white_wool"
 					}
 					type: "item"
 				}
@@ -523,7 +523,7 @@
 					id: "242451CACC8F3963"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -552,11 +552,11 @@
 			id: "715365E0561AE489"
 			rewards: [
 				{
-					count: 3
+					count: 9
 					id: "1555B2316E69655F"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -649,11 +649,11 @@
 			id: "2CA75251EB7075A3"
 			rewards: [
 				{
-					count: 4
+					count: 36
 					id: "668F526019852C88"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_silver"
+						id: "immersiveengineering:nugget_silver"
 					}
 					type: "item"
 				}
@@ -695,7 +695,7 @@
 					id: "40FFBF9D76B955E0"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -844,7 +844,7 @@
 					id: "2B7035612BB2C442"
 					item: {
 						count: 1
-						id: "minecraft:copper_ingot"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
@@ -929,16 +929,16 @@
 					id: "0A679B9DAA6AE31D"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
 				{
-					count: 16
+					count: 32
 					id: "771C99466C444D48"
 					item: {
 						count: 1
-						id: "occultism:otherstone"
+						id: "occultism:otherstone_slab"
 					}
 					type: "item"
 				}
@@ -982,16 +982,16 @@
 					id: "130EC0B7EA793482"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
 				{
-					count: 32
+					count: 8
 					id: "78C1F6C19E804294"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -1024,7 +1024,7 @@
 					id: "19C8FF6C7214B75E"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -1066,7 +1066,7 @@
 					id: "48E53CCB5959F5FA"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}

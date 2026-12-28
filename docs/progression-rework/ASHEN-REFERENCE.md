@@ -66,7 +66,9 @@ All vanilla planks share one drawing with five tones; only the shades change. A 
 | zinc ingot | 28383b 364b48 4e6059 6b7168 808579 91a28e a3c1a8 bad3be |
 | electrum ingot | 6a483c 936846 b48f5b be9f5e ccb871 d1cd7d d5d4c2 |
 | mithril ingot | 374a53 4a5f6e 637279 749193 8bacb3 a8caca bfd4d4 |
-| steel (`ie_style.py`) | 313033 3b3a3d 444343 4d4d4d 625f5f 6f6d6d 7c7f7c 8b918c 9aa49d a8b3ab |
+| steel (`ie_style.py`) | 17171a 212024 29282c 313033 3b3a3d 444343 4d4d4d 575555 625f5f 6f6d6d 7d7b79 8b8885 9a9691 aaa59f bdb8b1 d4cfc7 |
+| treated wood (`ie_style.py`) | 17100d 221711 2e1e17 3b271d 482f23 54382a 614232 6e4d3a 7d5a44 8d6950 a07d61 b69679 |
+| aluminium (`ie_style.py`) | 1d2223 2b3233 3c4446 4a5557 596567 6a7776 7b8786 8b9795 9ba7a4 abb5b1 bac3be cbd2cc dbe1da |
 
 ## 4. Light, edges, outline
 - **Terrain blocks** have no direction of light. The correlation of lightness with left/right and up/down is close to zero in the median (-0.02 and -0.05), like vanilla. Do not shade a stone from a corner.
@@ -111,7 +113,7 @@ Order of loading: vanilla, mods, `Ashen Bundle`, then `Convergence Fixes`. The l
 | `textures/block` | average lightness m becomes 0.77 m + 0.05, differences from the average x 0.90, colour x 0.70, red against blue another 15% less | cut to 8 per texture, more for animations |
 | `textures/item`, `chopping_board`, `stockpot` | lightness 0.80 L + 0.04, colour x 0.62 (food keeps more) | 12, metals 8 |
 | `textures/entity`, `models/armor`, and the folders in `OTHER` (`entities`, `weapons`, `backpack`, ...) | lightness 0.89 L + 0.03, colour x 0.89 | not reduced |
-| Immersive Engineering | each pixel moves to the nearest shade of Create's steel, wood, copper or brass | the ramp's |
+| Immersive Engineering | each pixel moves to the nearest shade of steel, treated wood, copper, brass, aluminium or cloth; metal items are drawn (`ie_metals.py`) | the ramp's |
 | `textures/gui` | only menus drawn in vanilla's grey | unchanged |
 | any other folder | **nothing happens** (overlays, dyed backpacks, ...). `particle`: only too strong colours come down, to 0.56 | |
 

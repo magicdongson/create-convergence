@@ -12,7 +12,7 @@ AFTER = ["kaleidoscope_nether", "kaleidoscope_chinesefood", "kaleidoscope_compat
          "leans_extra_backpacks", "cgs", "ntgl", "windchimes", "waystones", "create_dragons_plus", "streamsreflowing", "trading_floor", "deployer",
          "alloyed", "create_wt", "kaleidoscope_cookery", "advancednetherite", "cataclysm_weaponery", "legendary_monsters",
          "alloygear", "oreganized", "oreganized_argentum", "oreganized_plumbum", "oreganized_electrum", "oreganized_engraved",
-         "oreganized_armament", "oreganized_antiques", "oreganized_device", "oreganized_glance", "oreganized_gothic", "oreganized_waxed", "firebox", "comforts", "supergear"]
+         "oreganized_armament", "oreganized_antiques", "oreganized_device", "oreganized_glance", "oreganized_gothic", "oreganized_waxed", "firebox", "comforts", "supergear", "combine"]
 toml = '''modLoader="lowcodefml"
 loaderVersion="[4,)"
 license="MIT"

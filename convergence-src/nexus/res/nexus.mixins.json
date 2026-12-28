@@ -3,6 +3,6 @@
   "package": "dev.convergence.nexus.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["OpenersCounterMixin", "OffhandMixin", "HealSpellMixin", "AreaHealMixin", "GreaterHealMixin", "InventoryMixin", "PlayerMixin", "HeldRemovalMixin"],
-  "client": ["MouseTweaksMixin", "SortedMixin", "SortedGlanceMixin", "HotbarKeysMixin", "HotbarMixin", "ItemPhysicMixin", "KeyMappingAccess", "OptionsMixin"],
+  "client": ["MouseTweaksMixin", "SortedMixin", "SortedServerMixin", "SortedPlanMixin", "SortedLearnMixin", "SortedGlanceMixin", "HotbarKeysMixin", "HotbarMixin", "ItemPhysicMixin", "KeyMappingAccess", "OptionsMixin", "BodyHudMixin", "TemperatureHudMixin", "SkillConfirmMixin", "WeaponsOnBackMixin", "OthersWeaponsMixin", "BackpackUnderTankMixin", "CuriosityBandMixin"],
   "injectors": {"defaultRequire": 1}
 }

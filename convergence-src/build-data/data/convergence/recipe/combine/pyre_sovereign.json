@@ -1,0 +1,73 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "GMaMG",
+    "bMXMc",
+    "GMdMG"
+  ],
+  "key": {
+    "M": {
+      "item": "cataclysm:ignitium_ingot"
+    },
+    "G": {
+      "item": "irons_spellbooks:cinder_essence"
+    },
+    "X": {
+      "item": "cataclysm:burning_ashes"
+    },
+    "a": {
+      "item": "combine:cinderjaw"
+    },
+    "b": {
+      "item": "cataclysm:the_incinerator"
+    },
+    "c": [
+      {
+        "item": "cataclysm:the_immolator"
+      },
+      {
+        "item": "cataclysm_weaponery:ignitium_sword"
+      },
+      {
+        "item": "cataclysm_weaponery:ignitium_axe"
+      }
+    ],
+    "d": [
+      {
+        "item": "irons_spellbooks:hellrazor"
+      },
+      {
+        "item": "irons_spellbooks:decrepit_scythe"
+      }
+    ]
+  },
+  "result": {
+    "count": 1,
+    "id": "combine:pyre_sovereign"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm_weaponery"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "combine"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ]
+}

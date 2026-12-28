@@ -255,8 +255,28 @@
 "supergear:convergence_helmet_frame"
 ]
 ],
+"alloyed cataclysm": [
+1,
+[
+"combine:gravewarden"
+]
+],
+"alloyed cgs": [
+1,
+[
+"combine:fusillade"
+]
+],
+"alloyed combine": [
+3,
+[
+"combine:fusillade",
+"combine:gravewarden",
+"combine:marrowmaw"
+]
+],
 "alloyed create": [
-36,
+39,
 [
 "alloyed:bronze_ingot",
 "alloyed:bronze_ingot",
@@ -272,8 +292,9 @@
 ]
 ],
 "alloyed createaddition": [
-1,
+2,
 [
+"combine:fusillade",
 "immersiveengineering:toolupgrade_revolver_bayonet"
 ]
 ],
@@ -294,9 +315,22 @@
 ]
 ],
 "alloyed irons_artifice": [
+2,
+[
+"combine:fusillade",
+"irons_artifice:bayonet_attachment_modifier"
+]
+],
+"alloyed irons_spellbooks": [
 1,
 [
-"irons_artifice:bayonet_attachment_modifier"
+"combine:fusillade"
+]
+],
+"alloyed legendary_monsters": [
+1,
+[
+"combine:gravewarden"
 ]
 ],
 "alloyed oreganized": [
@@ -338,11 +372,11 @@
 ]
 ],
 "alloyed undead_revamp2": [
-8,
+9,
 [
+"combine:marrowmaw",
 "supergear:convergence_boots_frame",
-"supergear:convergence_chestplate_frame",
-"supergear:convergence_helmet_frame"
+"supergear:convergence_chestplate_frame"
 ]
 ],
 "alloyed upfall": [
@@ -532,15 +566,23 @@
 ]
 ],
 "ars_nouveau cataclysm": [
-9,
+12,
 [
 "supergear:convergence_boots",
 "supergear:convergence_chestplate",
 "supergear:convergence_helmet"
 ]
 ],
+"ars_nouveau combine": [
+7,
+[
+"combine:archmages_seal",
+"combine:echostring",
+"combine:last_light"
+]
+],
 "ars_nouveau create": [
-47,
+54,
 [
 "ars_nouveau:arcane_core",
 "ars_nouveau:enchanting_apparatus",
@@ -573,6 +615,12 @@
 "ars_nouveau:enchanting_apparatus"
 ]
 ],
+"ars_nouveau ec_ad": [
+1,
+[
+"combine:echostring"
+]
+],
 "ars_nouveau farmers_spell": [
 1,
 [
@@ -602,7 +650,7 @@
 ]
 ],
 "ars_nouveau irons_spellbooks": [
-22,
+27,
 [
 "ars_nouveau:amulet_of_mana_regen",
 "irons_spellbooks:fang_swirl",
@@ -623,6 +671,12 @@
 "ars_nouveau:jump_ring",
 "ars_nouveau:void_jar",
 "supergear:convergence_boots"
+]
+],
+"ars_nouveau legendarysurvivaloverhaul": [
+1,
+[
+"combine:worldwalkers"
 ]
 ],
 "ars_nouveau occultism": [
@@ -650,16 +704,17 @@
 ]
 ],
 "ars_nouveau thaumaturge": [
-18,
+19,
 [
+"combine:skystride_boots",
 "ars_nouveau:air_essence",
-"ars_nouveau:earth_essence",
-"ars_nouveau:fire_essence"
+"ars_nouveau:earth_essence"
 ]
 ],
 "ars_nouveau upfall": [
-2,
+3,
 [
+"combine:worldwalkers",
 "ars_nouveau:source_gem",
 "supergear:convergence_core"
 ]
@@ -737,8 +792,14 @@
 "supergear:convergent_alloy"
 ]
 ],
+"betterend combine": [
+1,
+[
+"combine:riftreaper"
+]
+],
 "betterend create": [
-73,
+74,
 [
 "betterend:aeternium_axe_head",
 "betterend:aeternium_hoe_head",
@@ -754,11 +815,11 @@
 ]
 ],
 "betterend ec_ad": [
-6,
+7,
 [
+"combine:riftreaper",
 "supergear:convergence_boots_frame",
-"supergear:convergence_chestplate_frame",
-"supergear:convergence_helmet_frame"
+"supergear:convergence_chestplate_frame"
 ]
 ],
 "betterend farmersdelight": [
@@ -784,8 +845,9 @@
 ]
 ],
 "betterend legendary_monsters": [
-1,
+2,
 [
+"combine:riftreaper",
 "legendary_monsters:ender_anchor"
 ]
 ],
@@ -1027,8 +1089,16 @@
 "cataclysm_weaponery:ignitium_hoe"
 ]
 ],
+"cataclysm combine": [
+15,
+[
+"combine:bloodrite",
+"combine:doomspeaker",
+"combine:gravewarden"
+]
+],
 "cataclysm create": [
-51,
+66,
 [
 "cataclysm:abyss_eye",
 "cataclysm:ancient_spear",
@@ -1048,11 +1118,18 @@
 "create_enchantment_industry:super_enchanting_template"
 ]
 ],
+"cataclysm create_thaumaturgy": [
+1,
+[
+"combine:bloodrite"
+]
+],
 "cataclysm createaddition": [
-2,
+4,
 [
 "cataclysm:desert_eye",
-"cataclysm:mech_eye"
+"cataclysm:mech_eye",
+"combine:doomspeaker"
 ]
 ],
 "cataclysm ec_ad": [
@@ -1080,7 +1157,7 @@
 ]
 ],
 "cataclysm irons_spellbooks": [
-21,
+28,
 [
 "cataclysm:cursed_eye",
 "cataclysm:flame_eye",
@@ -1103,11 +1180,17 @@
 ]
 ],
 "cataclysm legendary_monsters": [
-6,
+11,
 [
 "supergear:convergence_boots",
 "supergear:convergence_chestplate",
 "supergear:convergence_helmet"
+]
+],
+"cataclysm legendarysurvivaloverhaul": [
+1,
+[
+"combine:worldwalkers"
 ]
 ],
 "cataclysm lendersdelight": [
@@ -1119,8 +1202,9 @@
 ]
 ],
 "cataclysm occultism": [
-2,
+3,
 [
+"combine:bloodrite",
 "supergear:convergence_core",
 "supergear:convergent_alloy"
 ]
@@ -1148,26 +1232,39 @@
 ]
 ],
 "cataclysm thaumaturge": [
-4,
+6,
 [
 "cataclysm:void_eye",
-"ars_nouveau:enchanters_shield",
-"supergear:convergence_core"
+"combine:bloodrite",
+"combine:skystride_boots"
 ]
 ],
 "cataclysm upfall": [
-2,
+3,
 [
+"combine:worldwalkers",
 "supergear:convergence_core",
 "supergear:convergent_alloy"
 ]
 ],
+"cgs combine": [
+1,
+[
+"combine:fusillade"
+]
+],
 "cgs create": [
-54,
+55,
 [
 "cgs:flintlock",
 "cgs:frag_grenade",
 "cgs:blazegun"
+]
+],
+"cgs createaddition": [
+1,
+[
+"combine:fusillade"
 ]
 ],
 "cgs immersiveengineering": [
@@ -1179,7 +1276,7 @@
 ]
 ],
 "cgs irons_artifice": [
-13,
+14,
 [
 "cgs:flintlock",
 "cgs:frag_grenade",
@@ -1187,9 +1284,108 @@
 ]
 ],
 "cgs irons_spellbooks": [
+2,
+[
+"cgs:blazegun",
+"combine:fusillade"
+]
+],
+"combine create": [
+32,
+[
+"combine:allseeing_visor",
+"combine:archmages_seal",
+"combine:bloodrite"
+]
+],
+"combine create_thaumaturgy": [
 1,
 [
-"cgs:blazegun"
+"combine:bloodrite"
+]
+],
+"combine createaddition": [
+4,
+[
+"combine:doomspeaker",
+"combine:fusillade",
+"combine:galepiercer"
+]
+],
+"combine ec_ad": [
+2,
+[
+"combine:echostring",
+"combine:riftreaper"
+]
+],
+"combine farmers_spell": [
+1,
+[
+"combine:rimefang"
+]
+],
+"combine irons_artifice": [
+1,
+[
+"combine:fusillade"
+]
+],
+"combine irons_spellbooks": [
+17,
+[
+"combine:archmages_seal",
+"combine:bloodrite",
+"combine:cinderjaw"
+]
+],
+"combine legendary_monsters": [
+9,
+[
+"combine:cinderjaw",
+"combine:confluence",
+"combine:gravewarden"
+]
+],
+"combine legendarysurvivaloverhaul": [
+1,
+[
+"combine:worldwalkers"
+]
+],
+"combine occultism": [
+2,
+[
+"combine:allseeing_visor",
+"combine:bloodrite"
+]
+],
+"combine supergear": [
+2,
+[
+"combine:confluence",
+"combine:horizon"
+]
+],
+"combine thaumaturge": [
+5,
+[
+"combine:allseeing_visor",
+"combine:bloodrite",
+"combine:phoenix_heart"
+]
+],
+"combine undead_revamp2": [
+1,
+[
+"combine:marrowmaw"
+]
+],
+"combine upfall": [
+2,
+[
+"combine:undertow",
+"combine:worldwalkers"
 ]
 ],
 "create create_connected": [
@@ -1224,11 +1420,11 @@
 ]
 ],
 "create create_thaumaturgy": [
-69,
+70,
 [
+"combine:bloodrite",
 "create_thaumaturgy:mirror_gate",
-"create_thaumaturgy:arcane_assembler",
-"create_thaumaturgy:arcane_projector"
+"create_thaumaturgy:arcane_assembler"
 ]
 ],
 "create create_wizardry": [
@@ -1248,7 +1444,7 @@
 ]
 ],
 "create createaddition": [
-76,
+80,
 [
 "ars_nouveau:enchanting_apparatus",
 "cataclysm:desert_eye",
@@ -1256,7 +1452,7 @@
 ]
 ],
 "create ec_ad": [
-35,
+37,
 [
 "cataclysm:abyss_eye",
 "cataclysm:cursed_eye",
@@ -1272,11 +1468,11 @@
 ]
 ],
 "create farmers_spell": [
-18,
+19,
 [
+"combine:rimefang",
 "farmers_spell:amethyst_beetroot_seeds",
-"farmers_spell:amethyst_sugar",
-"farmers_spell:foodgeist_seasoning"
+"farmers_spell:amethyst_sugar"
 ]
 ],
 "create farmersdelight": [
@@ -1324,7 +1520,7 @@
 ]
 ],
 "create irons_artifice": [
-31,
+32,
 [
 "cgs:flintlock",
 "cgs:frag_grenade",
@@ -1332,7 +1528,7 @@
 ]
 ],
 "create irons_spellbooks": [
-274,
+291,
 [
 "cataclysm:cursed_eye",
 "cataclysm:flame_eye",
@@ -1364,19 +1560,19 @@
 ]
 ],
 "create legendary_monsters": [
-36,
+45,
 [
-"minecraft:gold_nugget",
-"minecraft:bone_meal",
-"minecraft:amethyst_shard"
+"combine:cinderjaw",
+"combine:confluence",
+"combine:gravewarden"
 ]
 ],
 "create legendarysurvivaloverhaul": [
-18,
+19,
 [
+"combine:worldwalkers",
 "legendarysurvivaloverhaul:cold_string",
-"legendarysurvivaloverhaul:warm_string",
-"legendarysurvivaloverhaul:apple_juice"
+"legendarysurvivaloverhaul:warm_string"
 ]
 ],
 "create lendersdelight": [
@@ -1420,11 +1616,11 @@
 ]
 ],
 "create occultism": [
-27,
+29,
 [
-"create:experience_nugget",
-"occultism:iesnium_dust",
-"occultism:otherstone"
+"combine:allseeing_visor",
+"combine:bloodrite",
+"create:experience_nugget"
 ]
 ],
 "create oceansdelight": [
@@ -1482,15 +1678,15 @@
 ]
 ],
 "create supergear": [
-6,
+8,
 [
-"supergear:convergence_core",
-"supergear:convergence_boots_frame",
-"supergear:convergence_chestplate_frame"
+"combine:confluence",
+"combine:horizon",
+"supergear:convergence_core"
 ]
 ],
 "create thaumaturge": [
-193,
+198,
 [
 "cataclysm:void_eye",
 "alloygear:molten_thaumium",
@@ -1504,15 +1700,15 @@
 ]
 ],
 "create undead_revamp2": [
-19,
+20,
 [
 "alloygear:molten_bostrox",
-"minecraft:bone",
-"minecraft:bone_meal"
+"combine:marrowmaw",
+"minecraft:bone"
 ]
 ],
 "create upfall": [
-39,
+41,
 [
 "alloygear:molten_levitite",
 "alloygear:molten_nimbusite",
@@ -1584,18 +1780,30 @@
 "create_integrated_farming:roost"
 ]
 ],
+"create_thaumaturgy irons_spellbooks": [
+1,
+[
+"combine:bloodrite"
+]
+],
 "create_thaumaturgy legendary_monsters": [
 1,
 [
 "create_thaumaturgy:mirror_gate"
 ]
 ],
-"create_thaumaturgy thaumaturge": [
-134,
+"create_thaumaturgy occultism": [
+1,
 [
+"combine:bloodrite"
+]
+],
+"create_thaumaturgy thaumaturge": [
+135,
+[
+"combine:bloodrite",
 "create_thaumaturgy:void_door",
-"create_thaumaturgy:mirror_gate",
-"create_thaumaturgy:arcane_assembler"
+"create_thaumaturgy:mirror_gate"
 ]
 ],
 "create_thaumaturgy trading_floor": [
@@ -1674,17 +1882,19 @@
 ]
 ],
 "createaddition irons_artifice": [
-2,
+3,
 [
+"combine:fusillade",
 "immersiveengineering:toolupgrade_revolver_magazine",
 "irons_artifice:voltaic_core_modifier"
 ]
 ],
 "createaddition irons_spellbooks": [
-2,
+4,
 [
 "irons_spellbooks:lightning_bottle",
-"createaddition:tesla_coil"
+"combine:fusillade",
+"combine:galepiercer"
 ]
 ],
 "createaddition kaleidoscope_cookery": [
@@ -1694,8 +1904,9 @@
 ]
 ],
 "createaddition legendary_monsters": [
-1,
+2,
 [
+"combine:tempest_crown",
 "legendary_monsters:axe_of_lightning"
 ]
 ],
@@ -1758,11 +1969,17 @@
 ]
 ],
 "ec_ad irons_spellbooks": [
-3,
+4,
 [
 "cataclysm:cursed_eye",
 "cataclysm:flame_eye",
 "cataclysm:storm_eye"
+]
+],
+"ec_ad legendary_monsters": [
+1,
+[
+"combine:riftreaper"
 ]
 ],
 "ec_ad occultism": [
@@ -1857,11 +2074,11 @@
 ]
 ],
 "farmers_spell irons_spellbooks": [
-48,
+49,
 [
 "farmers_spell:goodberry",
-"farmers_spell:foodgeist_seasoning",
-"farmers_spell:alchemist_pot"
+"combine:rimefang",
+"farmers_spell:foodgeist_seasoning"
 ]
 ],
 "farmers_spell kaleidoscope_cookery": [
@@ -2205,8 +2422,9 @@
 []
 ],
 "irons_artifice irons_spellbooks": [
-2,
+3,
 [
+"combine:fusillade",
 "irons_artifice:bloodletting_tip_modifier",
 "irons_artifice:frozen_jacket_modifier"
 ]
@@ -2247,19 +2465,19 @@
 ]
 ],
 "irons_spellbooks legendary_monsters": [
-10,
+13,
 [
-"supergear:convergence_core",
-"irons_spellbooks:expulsion_ring",
-"irons_spellbooks:fireward_ring"
+"combine:cinderjaw",
+"combine:reliquary_of_echoes",
+"combine:soulwinter"
 ]
 ],
 "irons_spellbooks occultism": [
-8,
+9,
 [
+"combine:bloodrite",
 "supergear:convergence_core",
-"supergear:convergent_alloy",
-"irons_spellbooks:greater_conjurers_talisman"
+"supergear:convergent_alloy"
 ]
 ],
 "irons_spellbooks simulated": [
@@ -2276,11 +2494,11 @@
 ]
 ],
 "irons_spellbooks thaumaturge": [
-21,
+24,
 [
-"irons_spellbooks:arcane_essence",
-"irons_spellbooks:arcane_essence",
-"irons_spellbooks:ancient_knowledge_fragment"
+"combine:bloodrite",
+"combine:skystride_boots",
+"combine:worldroot"
 ]
 ],
 "irons_spellbooks upfall": [
@@ -2422,7 +2640,7 @@
 ]
 ],
 "legendary_monsters supergear": [
-5,
+6,
 [
 "supergear:convergence_boots",
 "supergear:convergence_chestplate",
@@ -2438,8 +2656,9 @@
 ]
 ],
 "legendary_monsters upfall": [
-1,
+2,
 [
+"combine:undertow",
 "supergear:convergence_core"
 ]
 ],
@@ -2455,6 +2674,12 @@
 1,
 [
 "legendarysurvivaloverhaul:seasonal_calendar"
+]
+],
+"legendarysurvivaloverhaul upfall": [
+1,
+[
+"combine:worldwalkers"
 ]
 ],
 "legendarysurvivaloverhaul wildorchard": [
@@ -2481,11 +2706,11 @@
 ]
 ],
 "occultism thaumaturge": [
-8,
+10,
 [
-"supergear:convergence_core",
-"supergear:convergent_alloy",
-"occultism:familiar_ring"
+"combine:allseeing_visor",
+"combine:bloodrite",
+"supergear:convergence_core"
 ]
 ],
 "occultism upfall": [

@@ -1,0 +1,74 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "GMaMG",
+    "bMXMc",
+    "GMdMG"
+  ],
+  "key": {
+    "M": {
+      "item": "cataclysm:witherite_ingot"
+    },
+    "G": {
+      "item": "createaddition:electrum_ingot"
+    },
+    "X": {
+      "item": "minecraft:nether_star"
+    },
+    "a": {
+      "item": "combine:fusillade"
+    },
+    "b": {
+      "item": "cataclysm:laser_gatling"
+    },
+    "c": [
+      {
+        "item": "cataclysm:wither_assault_shoulder_weapon"
+      },
+      {
+        "item": "cataclysm:void_assault_shoulder_weapon"
+      }
+    ],
+    "d": [
+      {
+        "item": "immersiveengineering:railgun"
+      },
+      {
+        "item": "protection_pixel:cannonarm"
+      }
+    ]
+  },
+  "result": {
+    "count": 1,
+    "id": "combine:doomspeaker"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "combine"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createaddition"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "protection_pixel"
+    }
+  ]
+}

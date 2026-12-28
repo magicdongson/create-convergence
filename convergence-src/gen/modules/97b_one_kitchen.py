@@ -86,7 +86,7 @@ def scan_jars(mods_dir):
                 except Exception:
                     pass
             elif re.match(r"data/[^/]+/(loot_table|loot_modifiers)/.+\.json$", n) or \
-                    re.match(r"assets/[^/]+/models/(item|block)/.+\.json$", n):
+                    re.match(r"assets/[^/]+/models/(item|block|custom)/.+\.json$", n):
                 found.setdefault(n, z.read(n))
     for f in sorted(os.listdir(mods_dir)):
         if f.endswith(".jar") and not f.startswith("convergence"):
@@ -127,7 +127,22 @@ def tag_lists(mods_dir):
     return got
 
 # whole blocks on the chopping board: another mod's model and its number of cuts, or side and end texture for ours
-BOARD_MODEL = {"minecraft:melon": ("kaleidoscope_compat:minecraft/melon", 4)}
+BOARD_MODEL = {"minecraft:melon": ("kaleidoscope_compat:minecraft/melon", 4), "minecraft:cake": ("kaleidoscope_compat:farmersdelight/cake", 2),
+               "minecraft:pumpkin": ("kaleidoscope_compat:farmersdelight/pumpkin", 4), "minecraft:carved_pumpkin": ("kaleidoscope_compat:farmersdelight/pumpkin", 4),
+               **{f"farmersdelight:{n}": (f"kaleidoscope_compat:farmersdelight/{n}", 2) for n in ("apple_pie", "chocolate_pie", "sweet_berry_cheesecake", "kelp_roll")}}
+# pies, cakes and loaves: the block's own model, its inside, how many parts (along x, z) after every cut
+QUARTERS = ((1, 1), (2, 1), (2, 2))
+BOARD_CAKES = {**{f"arsdelight:{n}_pie": (f"arsdelight:block/{n}_pie", "#inner", QUARTERS) for n in ("bastion", "bombegrante", "frostaya", "mendosteen")},
+               "minecraft:pumpkin_pie": ("farmersdelight:block/pumpkin_pie", "farmersdelight:block/pumpkin_pie_inner", QUARTERS),
+               "ends_delight:chorus_fruit_pie": ("ends_delight:block/chorus_fruit_pie", "ends_delight:block/chorus_fruit_pie_inner", QUARTERS),
+               "farmers_spell:goodberry_pie": ("farmers_spell:block/goodberry_pie", "farmers_spell:block/goodberry_pie_inner", QUARTERS),
+               "farmers_spell:eden_apple_tart": ("farmers_spell:block/eden_apple_tart", None, QUARTERS),
+               "farmers_spell:red_velvet_cake": ("farmers_spell:block/red_velvet_cake", None, QUARTERS),
+               "lendersdelight:crystallized_coral_pie": ("lendersdelight:block/crystallized_coral_pie", "#3", QUARTERS),
+               "mynethersdelight:magma_cake_block": ("mynethersdelight:block/double_cake/magma_cake_full", "#2", QUARTERS),
+               "mynethersdelight:bread_loaf": ("mynethersdelight:block/bread_loaf_stage0", None, ((1, 1), (1, 2), (1, 3), (1, 4)))}
+# items whose model does not name the picture they are seen with
+BOARD_PICTURES = {"farmers_spell:wheat_book": "farmers_spell:item/wheat_book", "cataclysm:coral_chunk": "cataclysm:item/coral_chunk_red"}
 BOARD_BLOCKS = {"minecraft:melon": ("minecraft:block/melon_side", "minecraft:block/melon_top"), "minecraft:pumpkin": ("minecraft:block/pumpkin_side", "minecraft:block/pumpkin_top"),
                 "minecraft:carved_pumpkin": ("minecraft:block/pumpkin_side", "minecraft:block/pumpkin_top")}
 
@@ -291,7 +306,8 @@ def build(g):
                     models_needed.pop(mid, None)
                 else:
                     model, cuts = "convergence:" + mid, 3
-                    models_needed[mid] = (ing, main["id"])
+                    if (c := BOARD_CAKES.get(ing.get("item") if isinstance(ing, dict) else None)): cuts = len(c[2]) - 1
+                    models_needed[mid] = (ing, main["id"], main.get("count", 1))
                 put(rid, {"type": KC + "chopping_board", "cut_count": cuts, "ingredient": ing, "model_id": model,
                           "result": [{"id": x["id"], "count": x.get("count", 1)} for x in res if "chance" not in x]} | conds)
                 log["board"] += 1
@@ -408,22 +424,32 @@ def build(g):
         if "item" in ing:
             return ing["item"]
         tag = ing.get("tag", "")
-        return {"c:foods/dough": KC + "raw_dough", "c:doughs": KC + "raw_dough"}.get(tag, "minecraft:paper")
+        return {"c:foods/dough": KC + "raw_dough", "c:doughs": KC + "raw_dough", "c:hides/hoglin": "mynethersdelight:hoglin_hide"}.get(tag, "minecraft:paper")
 
-    for mid, (ing, out) in sorted(models_needed.items()):
-        a = texture(first_item(ing)) or "minecraft:item/paper"
+    def whole(rid, depth=0):
+        """A block model with its parents' parts and textures."""
+        ns, path = rid.split(":", 1) if ":" in rid else ("minecraft", rid)
+        n = f"assets/{ns}/models/{path}.json"
+        if n not in jar or depth > 6:
+            return {"textures": {}, "elements": []}
+        m = _json(jar[n])
+        up = whole(m["parent"], depth + 1) if m.get("parent") else {"textures": {}, "elements": []}
+        return {**up, **m, "textures": {**up["textures"], **m.get("textures", {})}}
+
+    for mid, (ing, out, count) in sorted(models_needed.items()):
+        cake = BOARD_CAKES.get(first_item(ing))
+        if cake and whole(cake[0])["elements"]:
+            m, inner = whole(cake[0]), cake[1]
+            if inner and not inner.startswith("#"):
+                m["textures"], inner = {**m["textures"], "inside": inner}, "#inside"
+            board_models.write(g, mid, board_models.cake(m, cake[2], inner, gap=1.3 if cake[2][-1][0] == 1 else 0.7))
+            continue
+        a = BOARD_PICTURES.get(first_item(ing)) or texture(first_item(ing)) or "minecraft:item/paper"
         b = texture(out) or a
         if first_item(ing) in BOARD_BLOCKS:  # a whole block, no flat picture
             board_models.write(g, mid, board_models.block(3, *BOARD_BLOCKS[first_item(ing)], b))
             continue
-        for i in range(4):
-            tex, s = (b, 4) if i == 3 else (a, 3 + i)
-            face = {"uv": [0, 0, 16, 16], "texture": "#0"}
-            edge = {"uv": [0, 0, 16, 1], "texture": "#0"}
-            g.file(f"assets/convergence/models/chopping_board/{mid}/{i}.json", {
-                "textures": {"0": tex, "particle": tex},
-                "elements": [{"from": [s, 0, s], "to": [16 - s, 0.5, 16 - s],
-                              "faces": {"up": face, "down": face, "north": edge, "south": edge, "east": edge, "west": edge}}]})
+        board_models.write(g, mid, board_models.flat(3, a, b, count))
 
     # loot: the loser item never drops; the doubled hoglin drops stop
     # (a block condition keeps its block: the table of Farmer's Delight's wild rice still belongs to that block)

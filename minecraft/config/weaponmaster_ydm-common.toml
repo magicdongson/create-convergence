@@ -274,7 +274,7 @@
 		#z position23
 		# Default: 12
 		# Range: > -2147483648
-		z_position23 = 12
+		z_position23 = 6
 		#x rotation21
 		# Default: 0
 		# Range: > -2147483648

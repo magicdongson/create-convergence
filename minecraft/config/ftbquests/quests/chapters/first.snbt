@@ -102,7 +102,7 @@
 				{
 					id: "5195F08BC7A5B800"
 					type: "xp"
-					xp: 10
+					xp: 15
 				}
 			]
 			tasks: [
@@ -166,11 +166,11 @@
 					type: "item"
 				}
 				{
-					count: 8
+					count: 2
 					id: "00D3A054F39B532E"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -200,11 +200,11 @@
 			id: "06F535415ABB6051"
 			rewards: [
 				{
-					count: 4
+					count: 12
 					id: "54A7189F53C6D1DA"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -270,7 +270,7 @@
 					id: "509B7FE3AB5251D2"
 					item: {
 						count: 1
-						id: "minecraft:stick"
+						id: "minecraft:bamboo"
 					}
 					type: "item"
 				}
@@ -363,7 +363,7 @@
 					id: "79FA4B5CA42E2F05"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:apple_juice"
+						id: "legendarysurvivaloverhaul:beetroot_juice"
 					}
 					type: "item"
 				}
@@ -448,11 +448,11 @@
 					type: "item"
 				}
 				{
-					count: 4
+					count: 1
 					id: "047CAE4F0BC6AC48"
 					item: {
 						count: 1
-						id: "minecraft:string"
+						id: "minecraft:white_wool"
 					}
 					type: "item"
 				}
@@ -484,7 +484,7 @@
 					id: "5CE74900288622E8"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -557,11 +557,11 @@
 			id: "119F382799E4BB4A"
 			rewards: [
 				{
-					count: 3
+					count: 9
 					id: "4E884C9D0F401FD6"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -681,7 +681,7 @@
 					id: "7FF350F9BAD5C6D2"
 					item: {
 						count: 1
-						id: "farmersdelight:beef_stew"
+						id: "farmersdelight:chicken_soup"
 					}
 					type: "item"
 				}

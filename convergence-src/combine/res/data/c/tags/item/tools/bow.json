@@ -1,0 +1,7 @@
+{
+ "replace": false,
+ "values": [
+  "combine:echostring",
+  "combine:last_light"
+ ]
+}

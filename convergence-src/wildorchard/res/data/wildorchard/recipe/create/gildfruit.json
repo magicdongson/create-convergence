@@ -24,6 +24,11 @@
   {
    "id": "wildorchard:gildfruit_seeds",
    "count": 1
+  },
+  {
+   "id": "wildorchard:gildfruit_seeds",
+   "count": 1,
+   "chance": 0.25
   }
  ]
 }

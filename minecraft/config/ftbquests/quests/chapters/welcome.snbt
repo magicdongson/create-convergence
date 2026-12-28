@@ -37,11 +37,11 @@
 					type: "item"
 				}
 				{
-					count: 8
+					count: 2
 					id: "159A68CC865B4A15"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -112,11 +112,11 @@
 			id: "2C271FB17A8B0360"
 			rewards: [
 				{
-					count: 1
+					count: 4
 					id: "5BE32ACCA7F85E8C"
 					item: {
 						count: 1
-						id: "minecraft:crafting_table"
+						id: "minecraft:oak_planks"
 					}
 					type: "item"
 				}
@@ -402,7 +402,7 @@
 					id: "1A3951B012F545B9"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:purified_water_bottle"
+						id: "legendarysurvivaloverhaul:cactus_juice"
 					}
 					type: "item"
 				}

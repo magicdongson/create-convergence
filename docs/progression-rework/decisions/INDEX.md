@@ -2,10 +2,55 @@
 
 Made by `tools/decisions.py --index` from the logs in this folder. Do not edit it: change the log.
 
-423 decisions: 377 active, 14 proposed, 32 replaced. Newest first.
+468 decisions: 422 active, 14 proposed, 32 replaced. Newest first.
 
 | No. | Date | Decision | Decided by | Status |
 |---|---|---|---|---|
+| [VISUALS-078](visuals.md) | 2026-12-28 | Food on the chopping board keeps its size and is really cut | this agent | Active |
+| [VISUALS-077](visuals.md) | 2026-12-28 | Crystalite is only calmed | this agent | Active |
+| [VISUALS-076](visuals.md) | 2026-12-28 | A cast head has the outline of Create Weaponry's heads | this agent | Active |
+| [VISUALS-075](visuals.md) | 2026-12-28 | Gear of Alloy Gear, BetterEnd and BetterNether is one collection | this agent | Active |
+| [VISUALS-074](visuals.md) | 2026-12-28 | Scaffolding and models of Immersive Engineering are recoloured too | this agent | Active |
+| [VISUALS-073](visuals.md) | 2026-12-28 | Immersive Engineering: warm steel, red-brown treated wood, one drawing per kind of metal thing | this agent | Active |
+| [VISUALS-072](visuals.md) | 2026-12-28 | Knives are one family, cleavers another | this agent | Active |
+| [VISUALS-071](visuals.md) | 2026-12-28 | Wild Orchard's food takes Ashen's tone | this agent | Active |
+| [VISUALS-070](visuals.md) | 2026-12-28 | Slices are cut faces on a slant, never the whole food made small | this agent | Active |
+| [VISUALS-060](visuals.md) | 2026-12-28 | Leaning rain stops at the house | user, this agent | Active |
+| [UI-006](ui.md) | 2026-12-28 | What hangs on the back makes room for the backpack | this agent | Active |
+| [UI-005](ui.md) | 2026-12-28 | A question before a skill is bought or refunded | this agent | Active |
+| [UI-004](ui.md) | 2026-12-28 | A wide "Clear Items" button under the crafting grid | this agent | Active |
+| [UI-003](ui.md) | 2026-12-28 | The HUD beside the hotbar makes room for the tool slot | this agent | Active |
+| [UI-002](ui.md) | 2026-12-28 | Nexus is never learned as a block's menu | this agent | Active |
+| [UI-001](ui.md) | 2026-12-28 | Sorting is done by the server in one step | this agent | Active |
+| [COMBINE-012](combine.md) | 2026-12-28 | A chapter of its own, as a proposal | this agent | Active |
+| [COMBINE-011](combine.md) | 2026-12-28 | One mesh for each effect | this agent | Active |
+| [COMBINE-010](combine.md) | 2026-12-28 | Our own shapes, drawn by script | this agent | Active |
+| [COMBINE-009](combine.md) | 2026-12-28 | Teleports ask first | this agent | Active |
+| [COMBINE-008](combine.md) | 2026-12-28 | A combination is its parts | this agent | Active |
+| [COMBINE-007](combine.md) | 2026-12-28 | Who can be hurt | this agent | Active |
+| [COMBINE-006](combine.md) | 2026-12-28 | Effects take a share of the swing | this agent | Active |
+| [COMBINE-005](combine.md) | 2026-12-28 | No wear from step 2 | this agent | Active |
+| [COMBINE-004](combine.md) | 2026-12-28 | What the parts carried goes over | this agent | Active |
+| [COMBINE-003](combine.md) | 2026-12-28 | Age of a combination | this agent | Active |
+| [COMBINE-002](combine.md) | 2026-12-28 | Every unique weapon has a use, four may share a place | this agent | Active |
+| [COMBINE-001](combine.md) | 2026-12-28 | The crafter is the forge | this agent | Active |
+| [RECIPES-051](recipes.md) | 2026-12-28 | One more seed from a quarter of sliced fruit | user, this agent | Active |
+| [QA-047](qa.md) | 2026-12-28 | 30 frames in the background, 10 minimized | user, this agent | Active |
+| [QA-046](qa.md) | 2026-12-28 | The server asks often and waits long | user, this agent | Active |
+| [WORLD-045](world.md) | 2026-12-28 | Double doors open together | user, this agent | Active |
+| [WORLD-044](world.md) | 2026-12-28 | Fruit trees grow crooked | user, this agent | Active |
+| [WORLD-043](world.md) | 2026-12-28 | A sickle picks bushes and leaves them standing | user, this agent | Active |
+| [VISUALS-043](visuals.md) | 2026-12-28 | The fallstreak hole with a shader pack is seen in the game and stays | this agent | Active |
+| [VISUALS-042](visuals.md) | 2026-12-28 | Voxy's far grass and leaves take the plain colour | this agent | Active |
+| [VISUALS-041](visuals.md) | 2026-12-28 | Terrain slabs get the shader id of their full block | this agent | Active |
+| [VISUALS-040](visuals.md) | 2026-12-28 | Puddles share one surface, and Eclipse draws it as water | this agent | Active |
+| [VISUALS-039](visuals.md) | 2026-12-28 | The labels of Sorted take the light of their place | this agent | Active |
+| [VISUALS-038](visuals.md) | 2026-12-28 | Clouds without a shader pack stop popping: the layers sit out Ars Nouveau's second sky | this agent | Active |
+| [QUESTS-062](quests.md) | 2026-12-28 | Taming is told where you meet the creature, with one new quest for the basics | this agent | Active |
+| [QUESTS-061](quests.md) | 2026-12-28 | Each tier page says what changes, why, and what to expect, in numbers | this agent | Active |
+| [QUESTS-060](quests.md) | 2026-12-28 | The book tells everything once (second round) | this agent | Active |
+| [QUESTS-059](quests.md) | 2026-12-28 | No reward finishes another quest | this agent | Active |
+| [LEAD-070](lead.md) | 2026-12-28 | A player's config.zip as the pack's default | user | Active |
 | [COMBAT-057](combat.md) | 2026-12-28 | Crimson patrols wait for tier 2 and day 20 | the user asked to keep them and to fit day and chance to the pack | Active |
 | [QUESTS-058](quests.md) | 2026-12-28 | Eighteen more double quests become one each | the lead, after the user reported duplicate quests in play | Active |
 | [LEAD-069](lead.md) | 2026-12-27 | Cursed Pyramid and Frosted Prison stand closer together | lead, by the rule set before the measurement | Active |

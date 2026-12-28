@@ -677,7 +677,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
             case CRAFT -> {
                 g.drawString(font, "\u2192", x + 65, y + GRID_Y + 11, Ui.dim(), Ui.glass());
                 NexusMenu.Group terminal = menu.group(NexusMenu.G_TERMINAL_CRAFT);
-                if (terminal != null) iconSmall(g, "deposit", clearX(), clearY(), mx, my, "brassterminal.clear");
+                drawClear(g, terminal != null, mx, my);
                 boolean table = terminal == null && ServerConfig.crafting() == ServerConfig.CraftingGrid.NEEDS_CRAFTING_TABLE;
                 for (int i = 0; i < 9 && table; i++) {
                     if (menu.craftCellOpen(i) || menu.slots.get(NexusMenu.CRAFT + i).hasItem()) continue;
@@ -695,18 +695,31 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         }
     }
 
-    private int clearX() { return paneX(Pane.CRAFT) + 77; }
-    private int clearY() { return topPos + BODY + GRID_Y + 37; }
+    private static final int CLEAR_H = 15;
+    private int clearX() { return paneX(Pane.CRAFT) + GRID_X; }
+    private int clearY() { return topPos + BODY + GRID_Y + 57; }
+    private static int clearW() { return LEFT_W - 2 * GRID_X; }
 
-    private void iconSmall(GuiGraphics g, String icon, int x, int y, int mx, int my, String key) {
-        boolean hover = Ui.in(mx, my, x, y, 16, 16);
-        Ui.button(g, x, y, 16, 16, false, hover);
+    private boolean gridHolds() {
+        NexusMenu.Group c = menu.group(NexusMenu.G_TERMINAL_CRAFT);
+        int from = c == null ? NexusMenu.CRAFT : c.start() + 1;
+        for (int i = from; i < from + 9; i++) if (menu.slots.get(i).hasItem()) return true;
+        return false;
+    }
+
+    /** Empties the grid: into the inventory, or into the storage of a terminal. */
+    private void drawClear(GuiGraphics g, boolean terminal, int mx, int my) {
+        boolean any = gridHolds(), over = Ui.in(mx, my, clearX(), clearY(), clearW(), CLEAR_H);
+        Ui.button(g, clearX(), clearY(), clearW(), CLEAR_H, false, any && over);
+        Component c = Component.translatable("nexus.craft.clear");
+        int color = !any ? Ui.dim() : over ? Ui.accent() : Ui.text(), w = 12 + font.width(c), at = clearX() + (clearW() - w) / 2;
         g.pose().pushPose();
-        g.pose().translate(x + 3, y + 3, 0);
+        g.pose().translate(at, clearY() + 2.5f, 0);
         g.pose().scale(0.625f, 0.625f, 1f);
-        Ui.icon(g, icon, 0, 0, hover ? Ui.accent() : Ui.icon());
+        Ui.icon(g, "deposit", 0, 0, color);
         g.pose().popPose();
-        if (hover) tip.lines = List.of(Component.translatable(key), Component.translatable(key + ".hint").withStyle(ChatFormatting.GRAY));
+        g.drawString(font, c, at + 12, clearY() + 4, color, Ui.glass());
+        if (over) tip.lines = List.of(c, Component.translatable(terminal ? "brassterminal.clear.hint" : "nexus.craft.clear.hint").withStyle(ChatFormatting.GRAY));
     }
 
     private boolean previewing() {
@@ -936,8 +949,9 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     private boolean handleClick(double mx, double my, int button) {
         if (shows(Pane.BACKPACK) && packPane.click(mx, my, button)) return true;
         if (shows(Pane.CRAFT) && book.click(mx, my, button)) return true;
-        if (shows(Pane.CRAFT) && menu.group(NexusMenu.G_TERMINAL_CRAFT) != null && button == 0 && pressed(mx, my, clearX(), clearY(), 16, 16)) {
-            dev.convergence.nexus.compat.TerminalCompat.clearGrid(menu);
+        if (shows(Pane.CRAFT) && button == 0 && gridHolds() && pressed(mx, my, clearX(), clearY(), clearW(), CLEAR_H)) {
+            if (menu.group(NexusMenu.G_TERMINAL_CRAFT) != null) dev.convergence.nexus.compat.TerminalCompat.clearGrid(menu);
+            else act("clear_grid", "", 0);
             return true;
         }
         if (button <= 1) {

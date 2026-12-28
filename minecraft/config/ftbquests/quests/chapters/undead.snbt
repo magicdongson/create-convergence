@@ -30,11 +30,11 @@
 			id: "43AAB140AF110519"
 			rewards: [
 				{
-					count: 8
+					count: 2
 					id: "39B7EDF8F38CF765"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -154,11 +154,11 @@
 					type: "item"
 				}
 				{
-					count: 4
+					count: 12
 					id: "42FD05DBEF43665B"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -234,7 +234,7 @@
 					id: "20327D320C82E844"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:healing_herbs"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}
@@ -300,7 +300,7 @@
 					id: "59F88C18D033679D"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:bandage"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}
@@ -351,7 +351,7 @@
 					id: "19EE16EC2F75B1C8"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:healing_herbs"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}
@@ -428,7 +428,7 @@
 					id: "0A8DA3A717846B91"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -540,11 +540,11 @@
 			id: "70495E6176CB7400"
 			rewards: [
 				{
-					count: 24
+					count: 6
 					id: "08E2C865690D793C"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -553,7 +553,7 @@
 					id: "37A2D0317DA90C49"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:bandage"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}
@@ -587,7 +587,7 @@
 					id: "4D2E6A48D5249C81"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -626,11 +626,11 @@
 			id: "415D822E57EA4509"
 			rewards: [
 				{
-					count: 2
+					count: 6
 					id: "59C7059608F13AE7"
 					item: {
 						count: 1
-						id: "create_wt:handle"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -639,7 +639,7 @@
 					id: "0881022039435437"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:bandage"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}
@@ -672,7 +672,7 @@
 					id: "3484471282082E93"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -724,7 +724,7 @@
 					id: "5BF025BEE37D011B"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:bandage"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}
@@ -766,7 +766,7 @@
 					id: "2A1B901BDF4A5484"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:bandage"
+						id: "legendarysurvivaloverhaul:plaster"
 					}
 					type: "item"
 				}
@@ -799,7 +799,7 @@
 					id: "17651DE529D626BC"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -895,7 +895,7 @@
 					id: "512AFAA47CE3E96D"
 					item: {
 						count: 1
-						id: "wildorchard:coffee"
+						id: "farmersdelight:hot_cocoa"
 					}
 					type: "item"
 				}
@@ -937,7 +937,7 @@
 					id: "7C5F907D826F315E"
 					item: {
 						count: 1
-						id: "wildorchard:espresso"
+						id: "farmersdelight:hot_cocoa"
 					}
 					type: "item"
 				}
@@ -1028,11 +1028,11 @@
 			id: "34168CFA153DE3C7"
 			rewards: [
 				{
-					count: 8
+					count: 24
 					id: "09B5D50DAEBFBAF8"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -1077,7 +1077,7 @@
 					id: "2D58CCB6CA23092F"
 					item: {
 						count: 1
-						id: "create:iron_sheet"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}

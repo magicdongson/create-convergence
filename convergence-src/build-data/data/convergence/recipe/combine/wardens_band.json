@@ -1,0 +1,52 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "GaG",
+    "bXc",
+    "MdM"
+  ],
+  "key": {
+    "M": {
+      "item": "irons_spellbooks:arcane_ingot"
+    },
+    "G": {
+      "item": "irons_spellbooks:mithril_ingot"
+    },
+    "X": {
+      "item": "irons_spellbooks:protection_rune"
+    },
+    "a": {
+      "item": "irons_spellbooks:fireward_ring"
+    },
+    "b": {
+      "item": "irons_spellbooks:frostward_ring"
+    },
+    "c": {
+      "item": "irons_spellbooks:poisonward_ring"
+    },
+    "d": {
+      "item": "irons_spellbooks:expulsion_ring"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "combine:wardens_band"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "combine"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ]
+}

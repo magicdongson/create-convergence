@@ -136,6 +136,9 @@
     "remembered_contents.items": 6,
     "remembered_contents.seen": true
   },
+  "brassterminal": {
+    "capacity": true
+  },
   "betternether": {
     "plant_growth": true
   },
@@ -149,5 +152,8 @@
   },
   "betterend": {
     "plant_growth": true
+  },
+  "waystones": {
+    "waystone": true
   }
 }

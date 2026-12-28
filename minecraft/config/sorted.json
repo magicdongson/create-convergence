@@ -37,7 +37,7 @@
   "containerClickSort": "AUTO",
   "autoSortInventory": false,
   "resortAfterTransfers": true,
-  "playerInventorySorted": false,
+  "playerInventorySorted": true,
   "playerSortMode": 0,
   "transfersUseHotbar": false,
   "itemBlacklist": [],
@@ -97,8 +97,23 @@
   "guardServerMenus": true,
   "menuIgnorePatterns": [],
   "menuAllowPatterns": [],
-  "storageMenus": [],
-  "storageBlockList": [],
+  "storageMenus": [
+    "immersiveengineering:woodencrate",
+    "kaleidoscope_chinesefood:freezer_menu"
+  ],
+  "storageBlockList": [
+    "betterend:*_cabinet",
+    "betternether:*_cabinet",
+    "betternether:chest_of_drawers",
+    "mynethersdelight:*_cabinet",
+    "arsdelight:*_cabinet",
+    "farmers_spell:*_cabinet",
+    "farmersdelight:*basket",
+    "immersiveengineering:crate",
+    "immersiveengineering:reinforced_crate",
+    "ars_nouveau:repository",
+    "kaleidoscope_chinesefood:*freezer"
+  ],
   "storageBlocks": {},
   "menuGuardByServer": {}
 }

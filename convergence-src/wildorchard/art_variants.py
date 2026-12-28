@@ -113,27 +113,6 @@ def like(name, base, draw):
     finally: A.FRUIT[base] = keep
 
 
-def coin(img, cx, cy, r, c, s, seeds=False):
-    """A round slice seen a little from above, with its rim below."""
-    shade(img, ball(cx, cy + 1.2, r, r * .86)[0], lambda x, y: .6 - (x - cx) * .06, s)
-    shade(img, ball(cx, cy, r, r * .86)[0], lambda x, y: .85 - (x - cx + y - cy) * .05, [s[1], s[2]] + c[2:])
-    shade(img, ball(cx, cy, r - 1.1, (r - 1.1) * .86)[0], lambda x, y: .85 - (x - cx + y - cy) * .07, c, outline=False)
-    n = 5 if seeds else 6
-    for k in range(n):
-        a = k * A.math.tau / n - A.math.pi / 2
-        x, y = int(cx + A.math.cos(a) * r * .5), int(cy + A.math.sin(a) * r * .43)
-        img.putpixel((x, y), s[0] if seeds else c[1])
-    img.putpixel((int(cx), int(cy)), c[4])
-
-
-def coins(name):
-    img, c, s = new(), A.FRUIT[name]["flesh"], A.FRUIT[name]["skin"]
-    if name.endswith("root_fruit"): coin(img, 8, 7.4, 6.6, c, s, True)
-    else:
-        coin(img, 10.6, 5, 4.2, c, s); coin(img, 5.6, 9.6, 4.6, c, s)
-    return img
-
-
 def dry(c, much=.38):
     """Colours after a long time in the sun."""
     return [tuple(int(p * (1 - much) + q * much) for p, q in zip(x[:3], (112, 58, 20))) + (255,) for x in c]
@@ -218,7 +197,7 @@ def main(lang):
     for n in LYING:
         store(side(n), "block/" + n); store(disc(n), f"block/{n}_flesh")
         if n.endswith("carrot"): store(greens(n), f"block/{n}_greens")
-        things[n + "_slice"] = coins(n)
+        things[n + "_slice"] = A.item_slice(n)
         for i in range(4): save(f"models/chopping_board/{n}/{i}.json", lying_on_board(n, i))
     for n in ("golden_apple", "enchanted_golden_apple", "honeyed_apple", *LYING): things[n + "_jam"] = A.item_jam(n)
     for n in ("black_apple", "gildfruit", "enchanted_golden_apple", "root_fruit", "golden_root_fruit"): things[n + "_juice"] = A.item_juice(n)

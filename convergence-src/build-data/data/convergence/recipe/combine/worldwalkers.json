@@ -1,0 +1,64 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "GMaMG",
+    "bMXMc",
+    "GMdMG"
+  ],
+  "key": {
+    "M": {
+      "item": "cataclysm:ignitium_ingot"
+    },
+    "G": {
+      "item": "upfall:levitite_ingot"
+    },
+    "X": {
+      "item": "minecraft:nether_star"
+    },
+    "a": {
+      "item": "combine:skystride_boots"
+    },
+    "b": {
+      "item": "ars_nouveau:belt_of_levitation"
+    },
+    "c": {
+      "item": "legendarysurvivaloverhaul:thermal_resistance_ring"
+    },
+    "d": {
+      "item": "create:netherite_diving_boots"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "combine:worldwalkers"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "combine"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "legendarysurvivaloverhaul"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "upfall"
+    }
+  ]
+}

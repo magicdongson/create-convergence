@@ -118,7 +118,7 @@
 					id: "211D22DCA03B8BF4"
 					item: {
 						count: 1
-						id: "kaleidoscope_nether:crimson_fruit"
+						id: "kaleidoscope_nether:warped_fruit"
 					}
 					type: "item"
 				}
@@ -190,11 +190,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 3
+					count: 12
 					id: "78682D3AB97F150A"
 					item: {
 						count: 1
-						id: "betternether:cincinnasite_ingot"
+						id: "minecraft:quartz"
 					}
 					type: "item"
 				}
@@ -224,11 +224,11 @@
 			id: "34CDD784351AF7E9"
 			rewards: [
 				{
-					count: 3
+					count: 12
 					id: "250867E21717B6E6"
 					item: {
 						count: 1
-						id: "betternether:cincinnasite_ingot"
+						id: "minecraft:quartz"
 					}
 					type: "item"
 				}
@@ -257,20 +257,20 @@
 			id: "46468A233042B191"
 			rewards: [
 				{
-					count: 3
+					count: 12
 					id: "5C504B9689705130"
 					item: {
 						count: 1
-						id: "betternether:cincinnasite_ingot"
+						id: "minecraft:quartz"
 					}
 					type: "item"
 				}
 				{
-					count: 2
+					count: 6
 					id: "06C4DC4347F41923"
 					item: {
 						count: 1
-						id: "create_wt:handle"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -334,11 +334,11 @@
 			id: "513A3CF1B917585F"
 			rewards: [
 				{
-					count: 3
+					count: 12
 					id: "1540EB5BD4CB9B13"
 					item: {
 						count: 1
-						id: "betternether:cincinnasite_ingot"
+						id: "minecraft:quartz"
 					}
 					type: "item"
 				}
@@ -424,7 +424,7 @@
 					id: "168CAF5D568A8EB6"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -466,7 +466,7 @@
 					id: "1F93C77CE5C49750"
 					item: {
 						count: 1
-						id: "minecraft:gold_ingot"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 				}
@@ -659,7 +659,7 @@
 					id: "63AD0F0005BC9525"
 					item: {
 						count: 1
-						id: "minecraft:nether_wart"
+						id: "minecraft:glowstone_dust"
 					}
 					type: "item"
 				}
@@ -816,11 +816,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 6
+					count: 18
 					id: "044C085124DB0D65"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}

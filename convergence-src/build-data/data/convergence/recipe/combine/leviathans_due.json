@@ -1,0 +1,57 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "GMaMG",
+    "bMXMc",
+    "GMdMG"
+  ],
+  "key": {
+    "M": {
+      "item": "cataclysm:cursium_ingot"
+    },
+    "G": {
+      "item": "cataclysm:lacrima"
+    },
+    "X": {
+      "item": "minecraft:heart_of_the_sea"
+    },
+    "a": {
+      "item": "combine:undertow"
+    },
+    "b": {
+      "item": "cataclysm:ceraunus"
+    },
+    "c": {
+      "item": "cataclysm:tidal_claws"
+    },
+    "d": [
+      {
+        "item": "cataclysm:gauntlet_of_maelstrom"
+      },
+      {
+        "item": "cataclysm:gauntlet_of_bulwark"
+      }
+    ]
+  },
+  "result": {
+    "count": 1,
+    "id": "combine:leviathans_due"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "combine"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

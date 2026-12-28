@@ -1,0 +1,58 @@
+{
+ "values": {
+  "minecraft:apple": {
+   "seed": "wildorchard:apple_seeds",
+   "chance": 0.25
+  },
+  "wildorchard:pear": {
+   "seed": "wildorchard:pear_seeds",
+   "chance": 0.25
+  },
+  "wildorchard:plum": {
+   "seed": "wildorchard:plum_pit",
+   "chance": 0.25
+  },
+  "wildorchard:orange": {
+   "seed": "wildorchard:orange_seeds",
+   "chance": 0.25
+  },
+  "wildorchard:lemon": {
+   "seed": "wildorchard:lemon_seeds",
+   "chance": 0.25
+  },
+  "wildorchard:cherries": {
+   "seed": "wildorchard:cherry_pit",
+   "chance": 0.25
+  },
+  "natures_spirit:olives": {
+   "neoforge:conditions": [
+    {
+     "type": "neoforge:mod_loaded",
+     "modid": "natures_spirit"
+    }
+   ],
+   "seed": "wildorchard:olive_pit",
+   "chance": 0.25
+  },
+  "betternether:black_apple": {
+   "neoforge:conditions": [
+    {
+     "type": "neoforge:mod_loaded",
+     "modid": "betternether"
+    }
+   ],
+   "seed": "betternether:black_apple_seed",
+   "chance": 0.25
+  },
+  "upfall:gildfruit": {
+   "neoforge:conditions": [
+    {
+     "type": "neoforge:mod_loaded",
+     "modid": "upfall"
+    }
+   ],
+   "seed": "wildorchard:gildfruit_seeds",
+   "chance": 0.25
+  }
+ }
+}

@@ -105,6 +105,22 @@ works inside the Nexus screen. "Panel" means Nexus shows the mod's own synced da
 - `SortedCompat.STORAGE` and `MENUS` name storage of other mods that Sorted would only learn after one was opened (cabinets, baskets, crates, repositories, freezers).
   Framed Blocks' chests do not work with it, even when listed; the reason is not known. Lootr's chests are left out on purpose.
 
+## Sorting in one step
+- `SortedServerMixin` gives Sorted's finished plan to the server (`Net.Arrange`), and `Arrange.java` carries it out at once or not at all: same menu, same counts, only slots that may be taken from and
+  put into, own inventory without locked slots, Nexus's storage and backpack groups, and the menus in `StorageModule.takes`. The answers are DONE, CHANGED (Sorted plans again, three times) and REFUSED (Sorted clicks as before).
+- `SortedPlanMixin`: slots that cannot be picked from stay fixed, and components that print a memory address no longer change the order. `SortedLearnMixin`: `nexus:nexus` is never learned as a block's menu.
+- Tests: `run.py NAME Sorting`, and `SortServer` with `server.py` and `enable-command-block=true`; it connects through `Lan.far`, a relay that adds 150 ms.
+
+## Beside the hotbar
+- `BeltClient.taken(right)` says how much room the tool slot and the attack indicator take. `BodyHudMixin` and `TemperatureHudMixin` move Legendary Survival Overhaul's parts by it. Combat Roll's arrows stand above the slot by its own config.
+- Test: `HudRoom` (pictures).
+
+## Skills
+- `SkillConfirmMixin` stops every purchase and refund in `SkillsCache.triggerAction` and opens `SkillConfirm` as a layer over the screen that asked, so the Nexus menu stays open. Client setting `confirmSkills`. Test: `SkillAsk`.
+
+## Worn on the back
+- `OnTheBack.java` measures the backpack's model and hangs Weapon Master's items outside it. Test: `Worn` (pictures of before and after).
+
 ## Panes
 - `NexusScreen.open` holds the open panes, `land()` the ones to start with (`landingPanels`, default the character), `columns()` how many fit (`panelsAtOnce`).
 - The page starts at `mainX` and the buttons at `railX`; both move with the number of panes, so never use fixed numbers for them.

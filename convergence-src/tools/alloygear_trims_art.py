@@ -1,5 +1,5 @@
 """Assets and data for Alloy Gear's casting and trim effects, from alloygear/res/alloygear_casting.json and
-alloygear_trims.json: cast head textures (Create Weaponry's iron heads recoloured to each metal's ingot), the one
+alloygear_trims.json: models of the cast heads (gear_art.py draws them), the one
 greyscale molten-metal texture (tinted in code), trim palettes and trim_material entries for metals that had none,
 the minecraft:trim_materials tag, and English names. Run with the game's mods folder reachable (PACK_MODS in a
 worktree):  python3 -I convergence-src/tools/alloygear_trims_art.py"""
@@ -67,20 +67,6 @@ def ramp(im):
     return dark, light
 
 
-def recolour(base, dark, light):
-    a = np.asarray(base, np.float64) / 255.0
-    rgb, al = a[..., :3], a[..., 3]
-    mx, mn = rgb.max(-1), rgb.min(-1)
-    sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
-    metal = (al > 0.05) & (sat < 0.2)
-    v = mx
-    lo, hi = np.percentile(v[metal], 2), np.percentile(v[metal], 98)
-    t = np.clip((v - lo) / max(hi - lo, 1e-3), 0, 1)
-    d, l = dark / 255.0, light / 255.0
-    out = np.where(metal[..., None], d + (l - d) * t[..., None], rgb)
-    return Image.fromarray((np.dstack([out, al]) * 255 + 0.5).astype(np.uint8), "RGBA")
-
-
 def palette(im):
     """8 colours, light to dark, like vanilla's trims/color_palettes."""
     px = metal_pixels(im)
@@ -133,7 +119,6 @@ def main():
             if m["heads"] == "own":
                 for t in m.get("only", TOOLS):
                     name = f"{m['id']}_{t}_head"
-                    save(recolour(tex(f"create_wt:item/heads/iron/{t}"), dark, light), os.path.join(A, "textures", "item", name + ".png"))
                     dump(os.path.join(A, "models", "item", name + ".json"), {"parent": "minecraft:item/generated", "textures": {"layer0": f"alloygear:item/{name}"}})
                     lang[f"item.alloygear.{name}"] = f"{m['name']} {'Sword' if t == 'sword' else t.title()} Head"
     dump(os.path.join(RES, "alloygear_fluid_colours.json"), colours)

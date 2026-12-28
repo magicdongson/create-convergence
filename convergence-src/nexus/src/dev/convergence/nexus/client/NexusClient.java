@@ -71,6 +71,7 @@ public final class NexusClient {
             }
         }));
         NeoForge.EVENT_BUS.register(NexusClient.class);
+        NeoForge.EVENT_BUS.addListener(ClearButton::add);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RecipesUpdatedEvent e) -> RecipeBook.reloaded());
         // the last one to look at a tooltip: other mods, Flavor Buffs too, add their effects as late as they can
         bus.addListener((net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent e) -> e.enqueueWork(() -> NeoForge.EVENT_BUS.register(Descriptions.class)));
@@ -133,6 +134,9 @@ public final class NexusClient {
         mc.player.containerMenu = held.getMenu();
         showHeld(held.getMenu().containerId);
     }
+
+    /** The server's answer to a sort. */
+    public static void arranged(int request, int result) { if (SORTED) dev.convergence.nexus.compat.SortedCompat.arranged(request, result); }
 
     private static final boolean SORTED = ModList.get().isLoaded("sorted");
     private static int recorded;

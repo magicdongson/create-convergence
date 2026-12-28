@@ -49,7 +49,10 @@ public final class BeltClient {
 
     private BeltClient() {}
 
+    private static boolean on;
+
     static void init(IEventBus bus) {
+        on = true;
         bus.addListener((RegisterGuiLayersEvent e) -> {
             e.registerAbove(VanillaGuiLayers.HOTBAR, Nexus.rl("tool_slot"), BeltClient::drawSlot);
             e.registerAboveAll(Nexus.rl("tool_wheel"), BeltClient::drawWheel);
@@ -179,6 +182,18 @@ public final class BeltClient {
 
     private static boolean hidden(Minecraft mc) { return mc.player == null || mc.options.hideGui || mc.player.isSpectator(); }
 
+    /** The sword that fills up stands between the hotbar and the slot. */
+    private static int bar() { return Minecraft.getInstance().options.attackIndicator().get() == AttackIndicatorStatus.HOTBAR ? 22 : 0; }
+
+    /** How much room the tool slot and the attack indicator take beside the hotbar, for the mods that draw there. */
+    public static int taken(boolean rightSide) {
+        Minecraft mc = Minecraft.getInstance();
+        if (hidden(mc) || rightSide != (mc.player.getMainArm() == HumanoidArm.RIGHT)) return 0;
+        return bar() + (!on || current(mc.player) < 0 ? 0 : SLOT_W);
+    }
+
+    private static final int SLOT_W = 29;
+
     /** Across the hotbar from the offhand, with the game's own sprites, so resource packs restyle it too. */
     private static void drawSlot(GuiGraphics g, DeltaTracker time) {
         Minecraft mc = Minecraft.getInstance();
@@ -187,7 +202,7 @@ public final class BeltClient {
         int n = current(p);
         if (n < 0) return;
         boolean right = p.getMainArm() == HumanoidArm.RIGHT;
-        int bar = mc.options.attackIndicator().get() == AttackIndicatorStatus.HOTBAR ? 22 : 0; // the sword that fills up stands there
+        int bar = bar();
         int middle = g.guiWidth() / 2, y = g.guiHeight() - 23;
         int x = right ? middle + 91 + bar : middle - 91 - 29 - bar, ix = right ? x + 10 : x + 3;
         RenderSystem.enableBlend();

@@ -91,11 +91,11 @@
 			id: "160288286B75F286"
 			rewards: [
 				{
-					count: 12
+					count: 24
 					id: "64F7AB26CFD2E54C"
 					item: {
 						count: 1
-						id: "create:andesite_alloy"
+						id: "create:shaft"
 					}
 					type: "item"
 				}
@@ -143,20 +143,20 @@
 			id: "1215FFF100A08EDD"
 			rewards: [
 				{
-					count: 3
+					count: 27
 					id: "7D4DCC1C3A3F6EC7"
 					item: {
 						count: 1
-						id: "create:brass_ingot"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
 				{
-					count: 2
+					count: 1
 					id: "3D9485E24B25EA2D"
 					item: {
 						count: 1
-						id: "irons_spellbooks:arcane_essence"
+						id: "irons_spellbooks:common_ink"
 					}
 					type: "item"
 				}
@@ -200,7 +200,7 @@
 					id: "2372C9AB0D2A5560"
 					item: {
 						count: 1
-						id: "create:brass_casing"
+						id: "create:copper_casing"
 					}
 					type: "item"
 				}
@@ -284,7 +284,7 @@
 					id: "40C7854756A71CAA"
 					item: {
 						count: 1
-						id: "wildorchard:iced_coffee"
+						id: "wildorchard:lemonade"
 					}
 					type: "item"
 				}
@@ -313,11 +313,11 @@
 			id: "3086A6CC201BC45C"
 			rewards: [
 				{
-					count: 12
+					count: 24
 					id: "3B3D2F832737EC46"
 					item: {
 						count: 1
-						id: "create:andesite_alloy"
+						id: "create:shaft"
 					}
 					type: "item"
 				}
@@ -355,11 +355,11 @@
 					type: "item"
 				}
 				{
-					count: 4
+					count: 36
 					id: "42C2AB0672DE271A"
 					item: {
 						count: 1
-						id: "create:brass_sheet"
+						id: "create:brass_nugget"
 					}
 					type: "item"
 				}
@@ -454,7 +454,7 @@
 					id: "2A4299203C52A301"
 					item: {
 						count: 1
-						id: "minecraft:string"
+						id: "minecraft:feather"
 					}
 					type: "item"
 				}
@@ -525,11 +525,11 @@
 			id: "1AD2606BDDA9CADE"
 			rewards: [
 				{
-					count: 2
+					count: 4
 					id: "43965C6A84EDDAD9"
 					item: {
 						count: 1
-						id: "create:andesite_casing"
+						id: "create:large_cogwheel"
 					}
 					type: "item"
 				}
@@ -568,11 +568,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 2
+					count: 16
 					id: "7B919FA557137DDE"
 					item: {
 						count: 1
-						id: "create:belt_connector"
+						id: "minecraft:dried_kelp"
 					}
 					type: "item"
 				}
@@ -607,7 +607,7 @@
 					id: "610FE9789BA33F5F"
 					item: {
 						count: 1
-						id: "create:iron_sheet"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -650,7 +650,7 @@
 					id: "1265B906830991E4"
 					item: {
 						count: 1
-						id: "minecraft:stick"
+						id: "minecraft:bamboo"
 					}
 					type: "item"
 				}
@@ -722,11 +722,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 16
+					count: 4
 					id: "7B7376423FF403CC"
 					item: {
 						count: 1
-						id: "minecraft:string"
+						id: "minecraft:white_wool"
 					}
 					type: "item"
 				}
@@ -757,11 +757,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 3
+					count: 9
 					id: "65894FD7B5311CFE"
 					item: {
 						count: 1
-						id: "minecraft:leather"
+						id: "minecraft:rabbit_hide"
 					}
 					type: "item"
 				}
@@ -1017,11 +1017,11 @@
 					type: "item"
 				}
 				{
-					count: 4
+					count: 2
 					id: "6E9B4A20E56C80D6"
 					item: {
 						count: 1
-						id: "upfall:cloudberry"
+						id: "upfall:cloudberry_jelly"
 					}
 					type: "item"
 				}
@@ -1110,7 +1110,7 @@
 					id: "570A9FE6E780CFB5"
 					item: {
 						count: 1
-						id: "upfall:cloudberry_tart"
+						id: "upfall:cloudberry_jelly"
 					}
 					type: "item"
 				}
@@ -1152,7 +1152,7 @@
 					id: "0ED4C75F143C0629"
 					item: {
 						count: 1
-						id: "wildorchard:iced_coffee"
+						id: "wildorchard:lemonade"
 					}
 					type: "item"
 				}

@@ -19,7 +19,17 @@
 	]
 	order_index: 34
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "1F4A53CF8E13963F"
+			linked_quest: "285A88F7457B52A8"
+			x: 4.0d
+			y: 6.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+	]
 	quests: [
 		{
 			dependencies: ["3EFC042F7D90033E", "130446D8A60FC0D2"]
@@ -40,7 +50,7 @@
 					id: "7FDAF021D6D19681"
 					item: {
 						count: 1
-						id: "immersiveengineering:treated_wood_horizontal"
+						id: "minecraft:spruce_planks"
 					}
 					type: "item"
 				}
@@ -84,7 +94,7 @@
 					id: "67A678ECC69763D0"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -93,7 +103,7 @@
 					id: "7AD6049B3FAB2BDC"
 					item: {
 						count: 1
-						id: "create:builders_tea"
+						id: "kaleidoscope_cookery:barley_tea"
 					}
 					type: "item"
 				}
@@ -240,11 +250,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 8
+					count: 2
 					id: "70B95DAAA01F80D5"
 					item: {
 						count: 1
-						id: "minecraft:string"
+						id: "minecraft:white_wool"
 					}
 					type: "item"
 				}
@@ -329,16 +339,16 @@
 					id: "5514A686AD830743"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_steel"
+						id: "immersiveengineering:plate_steel"
 					}
 					type: "item"
 				}
 				{
-					count: 8
+					count: 16
 					id: "34D3F482CFE7D846"
 					item: {
 						count: 1
-						id: "immersiveengineering:coal_coke"
+						id: "minecraft:coal"
 					}
 					type: "item"
 				}
@@ -382,16 +392,16 @@
 					id: "7BE13FC0C036CA19"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
 				{
-					count: 24
+					count: 6
 					id: "3B498721ABF83811"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -449,7 +459,7 @@
 					id: "5CF85667AACF1387"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -494,7 +504,7 @@
 					id: "1116F2CCFB9B51C6"
 					item: {
 						count: 1
-						id: "minecraft:copper_ingot"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
@@ -525,50 +535,6 @@
 			y: 8.0d
 		}
 		{
-			dependencies: ["54F49A5CF07C21A6", "36799B89BF897968", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "6242BDCA4E53E77A"
-			optional: true
-			rewards: [
-				{
-					count: 16
-					id: "23C7D4E8E372371B"
-					item: {
-						count: 1
-						id: "immersiveengineering:treated_wood_horizontal"
-					}
-					type: "item"
-				}
-				{
-					count: 2
-					id: "03B3CA160ED08AE6"
-					item: {
-						count: 1
-						id: "wildorchard:coffee"
-					}
-					type: "item"
-				}
-				{
-					id: "7423CB6CD706F0B6"
-					type: "xp"
-					xp: 80
-				}
-			]
-			shape: "diamond"
-			tasks: [
-				{
-					id: "5BB6E98189D7D735"
-					item: {
-						count: 12
-						id: "create:track"
-					}
-					type: "item"
-				}
-			]
-			x: 4.0d
-			y: 5.5d
-		}
-		{
 			dependencies: ["2631D79ED13EB5A8", "4F8A08223D96EF1E", "4946A7A58B3D0CF2", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "0601BEBB00C06D29"
@@ -578,7 +544,7 @@
 					id: "25775266AC669E64"
 					item: {
 						count: 1
-						id: "create:iron_sheet"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -620,7 +586,7 @@
 					id: "1EAC040AE95A6732"
 					item: {
 						count: 1
-						id: "immersiveengineering:component_iron"
+						id: "immersiveengineering:component_steel"
 					}
 					type: "item"
 				}
@@ -705,7 +671,7 @@
 					id: "076DC91B87394C2A"
 					item: {
 						count: 1
-						id: "minecraft:copper_ingot"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
@@ -756,7 +722,7 @@
 					id: "74E2F936F35294AA"
 					item: {
 						count: 1
-						id: "minecraft:copper_ingot"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
@@ -765,7 +731,7 @@
 					id: "275B417183F52499"
 					item: {
 						count: 1
-						id: "create:builders_tea"
+						id: "kaleidoscope_cookery:barley_tea"
 					}
 					type: "item"
 				}
@@ -800,7 +766,7 @@
 					id: "63879CE9F14A15E0"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "minecraft:raw_iron"
 					}
 					type: "item"
 				}
@@ -834,7 +800,7 @@
 					id: "056A78B053BF4CBF"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_steel"
+						id: "immersiveengineering:plate_steel"
 					}
 					type: "item"
 				}
@@ -870,7 +836,7 @@
 					id: "38CC3CFF28A52178"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_steel"
+						id: "immersiveengineering:plate_steel"
 					}
 					type: "item"
 				}
@@ -879,7 +845,7 @@
 					id: "29019C49C6D2C077"
 					item: {
 						count: 1
-						id: "create:iron_sheet"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -923,7 +889,7 @@
 					id: "5B7F52A119AAAD62"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_steel"
+						id: "immersiveengineering:plate_steel"
 					}
 					type: "item"
 				}
@@ -975,7 +941,7 @@
 					id: "0740A2CE6976950F"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_steel"
+						id: "immersiveengineering:plate_steel"
 					}
 					type: "item"
 				}
@@ -1111,7 +1077,7 @@
 					id: "7D4A2E83BB442DAB"
 					item: {
 						count: 1
-						id: "wildorchard:coffee"
+						id: "farmersdelight:hot_cocoa"
 					}
 					type: "item"
 				}
@@ -1243,7 +1209,7 @@
 					id: "5436FC459E3C40C9"
 					item: {
 						count: 1
-						id: "immersiveengineering:treated_wood_horizontal"
+						id: "minecraft:spruce_planks"
 					}
 					type: "item"
 				}
@@ -1252,7 +1218,7 @@
 					id: "63CA290552611D05"
 					item: {
 						count: 1
-						id: "wildorchard:coffee"
+						id: "farmersdelight:hot_cocoa"
 					}
 					type: "item"
 				}
@@ -1296,7 +1262,7 @@
 					id: "38A6AD5D0B43F90F"
 					item: {
 						count: 1
-						id: "minecraft:copper_ingot"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
@@ -1325,11 +1291,11 @@
 			id: "68A68E2DE9778EEC"
 			rewards: [
 				{
-					count: 8
+					count: 16
 					id: "727FB6A828DD0AE5"
 					item: {
 						count: 1
-						id: "immersiveengineering:coal_coke"
+						id: "minecraft:coal"
 					}
 					type: "item"
 				}
@@ -1365,16 +1331,16 @@
 					id: "446AECD005C4A93B"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_steel"
+						id: "immersiveengineering:plate_steel"
 					}
 					type: "item"
 				}
 				{
-					count: 16
+					count: 32
 					id: "54DD285C77E43CF0"
 					item: {
 						count: 1
-						id: "immersiveengineering:coal_coke"
+						id: "minecraft:coal"
 					}
 					type: "item"
 				}
@@ -1416,7 +1382,7 @@
 					id: "2E84361FE68FEF77"
 					item: {
 						count: 1
-						id: "create:iron_sheet"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -1452,16 +1418,16 @@
 					id: "5874865EAC10E907"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_steel"
+						id: "immersiveengineering:plate_steel"
 					}
 					type: "item"
 				}
 				{
-					count: 32
+					count: 8
 					id: "1AA0D392E3827A7E"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -1503,11 +1469,11 @@
 			optional: true
 			rewards: [
 				{
-					count: 32
+					count: 8
 					id: "0A58E532077420E1"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -1537,16 +1503,16 @@
 					id: "6F7B375F0C45F35A"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_steel"
+						id: "immersiveengineering:plate_steel"
 					}
 					type: "item"
 				}
 				{
-					count: 32
+					count: 8
 					id: "6E47348676EF4806"
 					item: {
 						count: 1
-						id: "minecraft:torch"
+						id: "minecraft:lantern"
 					}
 					type: "item"
 				}
@@ -1555,7 +1521,7 @@
 					id: "55013DB8D5EE6FD5"
 					item: {
 						count: 1
-						id: "create:builders_tea"
+						id: "kaleidoscope_cookery:barley_tea"
 					}
 					type: "item"
 				}
@@ -1607,7 +1573,7 @@
 					id: "7776F5464EA4271A"
 					item: {
 						count: 1
-						id: "minecraft:copper_ingot"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
@@ -1650,7 +1616,7 @@
 					id: "3A1AC7518407E1D8"
 					item: {
 						count: 1
-						id: "minecraft:copper_ingot"
+						id: "minecraft:raw_copper"
 					}
 					type: "item"
 				}
@@ -1694,7 +1660,7 @@
 					id: "674EDA17C67839A5"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_steel"
+						id: "immersiveengineering:plate_steel"
 					}
 					type: "item"
 				}
@@ -1728,16 +1694,16 @@
 					id: "47345466B023B89F"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_steel"
+						id: "immersiveengineering:plate_steel"
 					}
 					type: "item"
 				}
 				{
-					count: 2
+					count: 4
 					id: "5616A5174809BB28"
 					item: {
 						count: 1
-						id: "createaddition:copper_spool"
+						id: "create:copper_sheet"
 					}
 					type: "item"
 				}
@@ -1782,7 +1748,7 @@
 					id: "544E52751B2748AA"
 					item: {
 						count: 1
-						id: "immersiveengineering:ingot_steel"
+						id: "immersiveengineering:plate_steel"
 					}
 					type: "item"
 				}

@@ -20,6 +20,11 @@
   {
    "id": "wildorchard:cherry_pit",
    "count": 1
+  },
+  {
+   "id": "wildorchard:cherry_pit",
+   "count": 1,
+   "chance": 0.25
   }
  ]
 }

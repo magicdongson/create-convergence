@@ -1,0 +1,83 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "MaM",
+    "bXc",
+    "MGM"
+  ],
+  "key": {
+    "M": {
+      "item": "undead_revamp2:bostroxingot"
+    },
+    "G": {
+      "item": "alloyed:steel_ingot"
+    },
+    "X": {
+      "item": "create:precision_mechanism"
+    },
+    "a": [
+      {
+        "item": "undead_revamp2:toothmace"
+      },
+      {
+        "item": "wan_ancient_beasts:ancient_club"
+      },
+      {
+        "item": "legendary_monsters:dinosaur_bone_club"
+      }
+    ],
+    "b": [
+      {
+        "item": "undead_revamp2:chainsword"
+      },
+      {
+        "item": "undead_revamp2:bostroxsword"
+      }
+    ],
+    "c": [
+      {
+        "item": "undead_revamp2:bonedagger"
+      },
+      {
+        "item": "ec_ad:mossy_claw"
+      }
+    ]
+  },
+  "result": {
+    "count": 1,
+    "id": "combine:marrowmaw"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloyed"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "combine"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ec_ad"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "legendary_monsters"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "undead_revamp2"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "wan_ancient_beasts"
+    }
+  ]
+}

@@ -14,7 +14,7 @@
 			rotation: 0.0d
 			width: 9.625d
 			x: 0.0d
-			y: -5.527d
+			y: -2.577d
 		}
 	]
 	order_index: 27
@@ -54,72 +54,6 @@
 			]
 			x: 0.0d
 			y: 0.0d
-		}
-		{
-			dependencies: ["7A1292E2A80E3E10", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			icon: {
-				id: "minecraft:book"
-			}
-			id: "255C9FD566271275"
-			rewards: [
-				{
-					count: 2
-					id: "773F602366C69673"
-					item: {
-						count: 1
-						id: "minecraft:pumpkin_pie"
-					}
-					type: "item"
-				}
-				{
-					id: "1B0A2F16C7D93704"
-					type: "xp"
-					xp: 20
-				}
-			]
-			tasks: [
-				{
-					id: "57B5349B3D2A82E3"
-					type: "checkmark"
-				}
-			]
-			x: 2.0d
-			y: -1.5d
-		}
-		{
-			dependencies: ["255C9FD566271275", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			icon: {
-				id: "minecraft:paper"
-			}
-			id: "786AB1BB1DCAAF3B"
-			optional: true
-			rewards: [
-				{
-					count: 8
-					id: "1DC4485A98117B13"
-					item: {
-						count: 1
-						id: "minecraft:cookie"
-					}
-					type: "item"
-				}
-				{
-					id: "16BBA602C8E1FBE5"
-					type: "xp"
-					xp: 10
-				}
-			]
-			shape: "diamond"
-			tasks: [
-				{
-					id: "1011DAF1D7788403"
-					type: "checkmark"
-				}
-			]
-			x: 2.0d
-			y: -3.2d
 		}
 		{
 			dependencies: ["7A1292E2A80E3E10", "130446D8A60FC0D2"]

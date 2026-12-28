@@ -1,0 +1,53 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "MaM",
+    "bXc",
+    "MGM"
+  ],
+  "key": {
+    "M": {
+      "item": "create:brass_sheet"
+    },
+    "G": {
+      "item": "thaumaturge:ingot_thaumium"
+    },
+    "X": {
+      "item": "create:precision_mechanism"
+    },
+    "a": {
+      "item": "create:goggles"
+    },
+    "b": {
+      "item": "thaumaturge:goggles_revealing"
+    },
+    "c": {
+      "item": "occultism:otherworld_goggles"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "combine:allseeing_visor"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "combine"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "occultism"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ]
+}

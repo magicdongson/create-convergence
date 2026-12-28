@@ -65,3 +65,6 @@ minecraft/shaderpacks/Eclipse Original.zip
 tools/packs/cache/
 convergence-src/build-data/packdata.pickle
 !minecraft/mods/cloudcache.jar
+!minecraft/mods/steadyconnection.jar
+!minecraft/mods/pairdoors.jar
+!minecraft/mods/combine.jar

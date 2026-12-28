@@ -31,7 +31,7 @@
 					id: "68650BD59285B657"
 					item: {
 						count: 1
-						id: "create:brass_casing"
+						id: "create:copper_casing"
 					}
 					type: "item"
 				}
@@ -231,41 +231,6 @@
 			]
 			x: 2.0d
 			y: 2.0d
-		}
-		{
-			dependencies: ["57F92CC5E1EDF296", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "537405799D3D169A"
-			optional: true
-			rewards: [
-				{
-					count: 18
-					id: "0B0844E93302FF33"
-					item: {
-						count: 1
-						id: "minecraft:gold_nugget"
-					}
-					type: "item"
-				}
-				{
-					id: "61B2EA978CDFC36A"
-					type: "xp"
-					xp: 40
-				}
-			]
-			shape: "diamond"
-			tasks: [
-				{
-					id: "17A6351E0697ACB9"
-					item: {
-						count: 1
-						id: "create_wizardry:mithril_nugget"
-					}
-					type: "item"
-				}
-			]
-			x: 2.0d
-			y: 0.5d
 		}
 		{
 			dependencies: ["57F92CC5E1EDF296", "130446D8A60FC0D2"]

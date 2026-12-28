@@ -1,0 +1,64 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "pattern": [
+    "GaG",
+    "bXc",
+    "MdM"
+  ],
+  "key": {
+    "M": {
+      "item": "thaumaturge:ingot_thaumium"
+    },
+    "G": {
+      "item": "irons_spellbooks:mithril_ingot"
+    },
+    "X": {
+      "item": "minecraft:wind_charge"
+    },
+    "a": {
+      "item": "cataclysm:sturdy_boots"
+    },
+    "b": {
+      "item": "thaumaturge:cloud_ring"
+    },
+    "c": {
+      "item": "ars_nouveau:jump_ring"
+    },
+    "d": {
+      "item": "thaumaturge:traveller_boots"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "combine:skystride_boots"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "combine"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ]
+}

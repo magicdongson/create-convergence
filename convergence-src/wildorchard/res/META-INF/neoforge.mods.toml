@@ -50,3 +50,10 @@ type="optional"
 versionRange="*"
 ordering="AFTER"
 side="BOTH"
+
+[[mixins]]
+config="wildorchard.mixins.json"
+
+[[mixins]]
+config="wildorchard.contraption.mixins.json"
+requiredMods=["kaleidoscope_contraption"]

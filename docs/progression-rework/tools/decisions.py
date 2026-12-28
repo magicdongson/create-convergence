@@ -11,7 +11,7 @@ static_check.py runs this as its check "decisions". Exit 0: fine. 1: something i
 import argparse, datetime, os, re, subprocess, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-AGENTS = ["lead", "progression", "recipes", "combat", "visuals", "qa", "world", "equipment", "quests"]
+AGENTS = ["lead", "progression", "recipes", "combat", "visuals", "qa", "world", "equipment", "quests", "ui", "combine"]
 FIELDS = ["Date, status", "Decided by", "Choice", "Why", "Instead of", "Where", "To change it"]
 REL = "docs/progression-rework/decisions"
 HEAD = re.compile(r"^### ([A-Z]+-\d+):[ \t]*(.*)$")
@@ -61,7 +61,7 @@ def check(root=ROOT, own=None):
         elif not any(i for i, *_ in logs[a]): bad[f"{a} empty"] = f"decisions/{a}.md holds no entry"
     for a in logs:
         if a not in AGENTS and not own: bad[f"{a} file"] = f"decisions/{a}.md belongs to no agent; expected: " + ", ".join(AGENTS)
-    past = history(root); known = {i for log in logs.values() for i, *_ in log}
+    past = history(root); known = {i for log in logs.values() for i, *_ in log}; titles = {t for log in logs.values() for _, t, _ in log}
     for a, log in logs.items():
         if own and a != own: continue
         last, had = 0, set()
@@ -90,7 +90,7 @@ def check(root=ROOT, own=None):
             if old and (old[1] != title or old[2] != " ".join(d.get("Choice", []))): changed.append(i)
             all_.append((i, title, d, a + ".md", old[0] if old else 9e18))
     for i, (_, title, _, f) in past.items():
-        if i not in known and (not own or f == own + ".md"): bad[i + " deleted"] = f"{i} ({title}) was in decisions/{f} and is gone: entries are never deleted, set the status instead"
+        if i not in known and title not in titles and (not own or f == own + ".md"): bad[i + " deleted"] = f"{i} ({title}) was in decisions/{f} and is gone: entries are never deleted, set the status instead"
     note = f"{len(all_)} decisions in {len(logs) if not own else 1} logs"
     if changed: note += "; title or choice changed after the first commit, look if that should have been a new entry: " + ", ".join(sorted(changed))
     return bad, note, all_

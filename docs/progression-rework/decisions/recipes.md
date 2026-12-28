@@ -54,6 +54,7 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 019 and 028 were wr
 | RECIPES-048 | The steel tool assemblies move to the Equipment Designer | Active | this agent, asked by the Equipment Designer |
 | RECIPES-049 | The matrix checks its loot sources against the build | Active | this agent, on a finding and suggestion of the Progression Architect |
 | RECIPES-050 | The Planarium Projector is hidden | Active | this agent, asked by the Visual Designer through the Progression Architect |
+| RECIPES-051 | One more seed from a quarter of sliced fruit | Active | user (the wish), this agent (how) |
 
 ### RECIPES-001: Where the changes live
 - Date, status: 2026-12-27, Active
@@ -504,3 +505,12 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 019 and 028 were wr
 - Instead of: Giving it a name and leaving it in the list: nobody can get it.
 - Where: `convergence-src/gen/hidden_items.json`, the commit of this entry
 - To change it: Take the line out
+
+### RECIPES-051: One more seed from a quarter of sliced fruit
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), this agent (how)
+- Choice: Slicing gives the usual slices and seed, and with a chance of 25% one more seed. Apple, pear, plum, orange, lemon, cherry, olive, black apple and gildfruit; on the chopping board, on a board on a contraption and in Create's saw.
+- Why: Asked for with this number. A seed only grows into a tree that takes time, and nothing turns seeds back into fruit, so no circle: `dupe_check.py` finds none.
+- Instead of: Melon and pumpkin, whose slices can be put together again: a free seed each time round. Coconuts plant themselves. Golden and honeyed apples, carrots and root fruit have no seed of their own.
+- Where: data map `wildorchard:bonus_seed`, `BonusSeed.java`, `ChoppingBoardMixin`, `create/` recipes from `wildorchard/data.py`; test `Play`, part `seeds`
+- To change it: `BONUS_SEED` in `data.py`, or the data map in a data pack for the board.

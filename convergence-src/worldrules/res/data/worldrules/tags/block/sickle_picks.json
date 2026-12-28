@@ -1,0 +1,17 @@
+{
+ "values": [
+  "minecraft:sweet_berry_bush",
+  {
+   "id": "wildorchard:coffee_bush",
+   "required": false
+  },
+  {
+   "id": "ars_nouveau:sourceberry_bush",
+   "required": false
+  },
+  {
+   "id": "aeronauticswinds:wild_cotton",
+   "required": false
+  }
+ ]
+}

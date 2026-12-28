@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.convergence.wildorchard.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ChoppingBoardMixin", "CrownTypeAccess", "TrunkTypeAccess"],
+  "injectors": {"defaultRequire": 1}
+}
