@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Create: Convergence</title>
-<meta name="description" content="Showcase of the Create: Convergence Minecraft modpack. An interactive wheel shows how its mods share recipes, with the quest book, custom mods, full mod list and latest changes. Brass and verdigris colours, pixel lettering.">
+<title>Create: Convergence, Progression Rework</title>
+<meta name="description" content="Showcase of the progression rework of the Create: Convergence Minecraft modpack. An interactive wheel shows how its mods share recipes, with the quest book, custom mods, full mod list and latest changes. Brass and verdigris colours, pixel lettering.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta property="og:title" content="Create: Convergence">
+<meta property="og:title" content="Create: Convergence, Progression Rework">
 <meta property="og:description" content="A Minecraft pack where every mod feeds the same machine.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='%23d1902b' stroke-width='4' stroke-dasharray='3 1.71'/%3E%3Ccircle cx='8' cy='8' r='4' fill='none' stroke='%23d1902b' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,13 +84,13 @@ dialog{border:0;padding:0;width:min(820px,100vw - 24px);max-height:min(88vh,1000
 <body>
 <header id="top" class="band"><div class="in">
   <div><h1>Create: Convergence</h1>
-  <p>A Minecraft pack where every mod feeds the same machine. Magic, monsters, cooking and flight all share recipes, and it all ends in one very expensive cake.</p>
+  <p><b>Progression Rework.</b> Every mod feeds the same machine, and now the world answers back: beat a boss and new enemies, elites and drops arrive. It all still ends in one very expensive cake.</p>
   <a id="explore" class="tobook" href="recipes.html">Open the recipe explorer</a>
   <div class="stats" id="stats"></div>
   <div id="info" aria-live="polite"><select id="pick" aria-label="Choose a mod"></select><div id="what"></div></div></div>
   <svg id="wheel" viewBox="0 0 900 900" role="group" aria-label="Wheel of mods. Lines join mods that share recipes. Arrow keys move around it."></svg>
 </div></header>
-<nav aria-label="Sections"><div><a href="#ages">Seven ages</a><a href="#wish">What to do</a><a class="tobook" href="recipes.html">Recipe explorer</a><a href="#own">Made for this pack</a><a href="#book">Quest book</a><a href="#mods">Every mod</a><a href="#how">How it connects</a><a href="#new">What's new</a><a href="#join">Install</a></div></nav>
+<nav aria-label="Sections"><div><a href="#ages">Seven ages</a><a href="#wish">What to do</a><a class="tobook" href="recipes.html">Recipe explorer</a><a href="#own">Made for this pack</a><a href="#book">Quest book</a><a href="#mods">Every mod</a><a href="#how">How it connects</a><a href="#new">What's new</a><a href="#join">Install</a><a href="https://magicdongson.github.io/create-convergence/">Original pack</a></div></nav>
 <main>
 <section id="ages" class="band"><div class="in"><h2>The main road, start to cake</h2><p class="lead">Each age opens the next. Pick one to read its quests.</p><ol class="ages" id="agelist"></ol></div></section>
 <section id="wish" class="band"><div class="in"><h2>What do you want to do?</h2><p class="lead">Ways to get there, easiest first. The pink one is the best.</p><div id="wishes"></div></div></section>
@@ -100,16 +100,11 @@ dialog{border:0;padding:0;width:min(820px,100vw - 24px);max-height:min(88vh,1000
 <section id="mods" class="band"><div class="in"><h2>Every mod in the pack</h2><p class="lead" id="modcount" role="status"></p><div class="tools"><input id="ms" type="search" placeholder="Search mods" aria-label="Search mods"></div><div class="chips" id="kinds"></div><div class="mods" id="modlist"></div></div></section>
 <section id="how" class="band" style="background:var(--card)"><div class="in"><h2>How it all connects</h2><div class="two" id="notes"></div></div></section>
 <section id="new" class="band"><div class="in"><h2>What's new</h2><p class="lead">Straight from the pack's change history.</p><div id="news" style="margin-top:24px"></div></div></section>
-<section id="join" class="band"><div class="in"><h2>Install it</h2><p class="lead">You need Prism Launcher, Git and Python 3. Run this inside Prism's instances folder, with Prism closed.</p>
-<h3>First time</h3><pre id="c1">git clone https://github.com/magicdongson/create-convergence.git "Create Convergence"
-cd "Create Convergence"
-python3 tools/setup.py</pre><button class="copy" data-c="c1">Copy</button>
-<h3>Update, with the game closed</h3><pre id="c2">cp minecraft/options.txt ../options-backup.txt
-git stash
-git pull
-cp ../options-backup.txt minecraft/options.txt
-python3 tools/setup.py</pre><button class="copy" data-c="c2">Copy</button>
-<p style="margin-top:14px">On Windows use <code>python</code> instead of <code>python3</code>, and run it in Git Bash. Run the update inside the Create Convergence folder. It keeps your keys and video settings, but resets mod settings you changed.</p></div></section>
+<section id="join" class="band"><div class="in"><h2>Install it</h2><p class="lead">You need Prism Launcher and a Minecraft account. One command makes a new instance called Create Convergence Progression Rework, next to anything you already have.</p>
+<h3>Windows, in PowerShell</h3><pre id="c1">irm https://raw.githubusercontent.com/magicdongson/create-convergence/convergence-progression-rework/install.ps1 | iex</pre><button class="copy" data-c="c1">Copy</button>
+<h3>Linux and Mac</h3><pre id="c2">curl -fsSL https://raw.githubusercontent.com/magicdongson/create-convergence/convergence-progression-rework/install.sh | bash</pre><button class="copy" data-c="c2">Copy</button>
+<p style="margin-top:14px">Linux and Mac need Git and Python 3.11 or newer. To update, close the game and run the same command again. It keeps your keys and video settings, and puts mod settings you changed aside.</p>
+<p style="margin-top:14px">Start a new world: worlds of the original pack do not fit.</p></div></section>
 </main>
 <dialog id="dlg" aria-labelledby="dt"><div id="dh"><h3 id="dt"></h3><button id="dx">Close</button></div><div id="db"></div></dialog>
 <script>

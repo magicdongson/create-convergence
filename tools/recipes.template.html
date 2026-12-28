@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Convergence recipes</title>
-<meta name="description" content="Every recipe of the Create: Convergence Minecraft modpack: search an item, see how it is made, where it drops and what it is used in, and open its whole crafting tree with a shopping list.">
+<title>Convergence Rework recipes</title>
+<meta name="description" content="Every recipe of the reworked Create: Convergence Minecraft modpack: search an item, see how it is made, where it drops and what it is used in, and open its whole crafting tree with a shopping list.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta property="og:title" content="Create: Convergence recipes">
+<meta property="og:title" content="Create: Convergence Rework recipes">
 <meta property="og:description" content="Search any item, follow what it is made from and what it makes.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='%23d1902b' stroke-width='4' stroke-dasharray='3 1.71'/%3E%3Ccircle cx='8' cy='8' r='4' fill='none' stroke='%23d1902b' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,6 +99,7 @@ main{display:block}aside{position:static;height:auto;border:0;padding:12px max(3
 </head>
 <body>
 <header><h1><a href="#">Recipe explorer</a></h1><input id="q" type="search" placeholder="Search 0 items" aria-label="Search items" autocomplete="off" spellcheck="false" aria-controls="hits"><a href="index.html">About the pack</a></header>
+<p id="stale" style="margin:0;padding:10px max(3vw,16px);background:var(--card)">These recipes are from December 25, before the rework. Some have changed since. In the game, EMI always shows the right ones.</p>
 <main>
 <aside aria-label="Items"><div id="side2"><select id="modpick" aria-label="Show one mod"><option value="">All mods</option></select><p id="count" role="status"></p><div id="hits"></div></div></aside>
 <section id="view" aria-live="off"><h2>Loading the recipes</h2><p id="load" style="margin:12px 0">Starting</p><progress id="pg" max="100"></progress></section>
@@ -226,10 +227,10 @@ const home=()=>`<div class="start"><h2 id="h" tabindex="-1">What do you want to 
 let count=[],kindAt=-1;
 const go=(focus)=>{let h=decodeURIComponent(location.hash.slice(1));page=0;only=null;const k=h.startsWith('with/')?K.findIndex(x=>x[0]===h.slice(5)):-1;kindAt=k;
   if(h.startsWith('find/')){$('q').value=h.slice(5);search();h=''}
-  if(k>=0){cur=-1;document.body.classList.remove('item');$('view').innerHTML=`<h2 id="h" tabindex="-1">${E(K[k][1])}</h2><p class="facts" style="margin-bottom:18px">${count[k].toLocaleString()} recipes${K[k][2].length?', made with '+K[k][2].slice(0,6).map(i=>`<b>${E(I[i][0])}</b>`).join(', '):''}</p><div id="body"></div>`;kindPage();document.title=K[k][1]+', Convergence recipes'}
+  if(k>=0){cur=-1;document.body.classList.remove('item');$('view').innerHTML=`<h2 id="h" tabindex="-1">${E(K[k][1])}</h2><p class="facts" style="margin-bottom:18px">${count[k].toLocaleString()} recipes${K[k][2].length?', made with '+K[k][2].slice(0,6).map(i=>`<b>${E(I[i][0])}</b>`).join(', '):''}</p><div id="body"></div>`;kindPage();document.title=K[k][1]+', Convergence Rework recipes'}
   else{const m=h.match(/^(.*?)(?:\/(made|used|tree|into))?$/),i=key[m[1]];
-    if(i===undefined){cur=-1;document.body.classList.remove('item');$('view').innerHTML=(h?`<p style="margin-bottom:16px">There is no item called ${E(h)} here.</p>`:'')+home();document.title='Convergence recipes'}
-    else{const d=m[2]!=='into',t=m[2]==='into'?'tree':m[2]||((made[i]||[]).length||!(uses[i]||[]).length?'made':'used');if(i!==cur||d!==down)T=null;if(i!==cur)want=1;cur=i;down=d;tab=t;document.body.classList.add('item');$('view').innerHTML=item(i);body();document.title=I[i][0]+', Convergence recipes'}}
+    if(i===undefined){cur=-1;document.body.classList.remove('item');$('view').innerHTML=(h?`<p style="margin-bottom:16px">There is no item called ${E(h)} here.</p>`:'')+home();document.title='Convergence Rework recipes'}
+    else{const d=m[2]!=='into',t=m[2]==='into'?'tree':m[2]||((made[i]||[]).length||!(uses[i]||[]).length?'made':'used');if(i!==cur||d!==down)T=null;if(i!==cur)want=1;cur=i;down=d;tab=t;document.body.classList.add('item');$('view').innerHTML=item(i);body();document.title=I[i][0]+', Convergence Rework recipes'}}
   if(focus){scrollTo(0,0);$('h')?.focus({preventScroll:true})}};
 const kindPage=()=>{const l=[];D.recipes.forEach((r,n)=>{if(r[0].includes(kindAt))l.push(n)});const end=(page+1)*24;$('body').innerHTML=`<div class="cards">${l.slice(0,end).map(n=>card(n)).join('')}</div>`+(l.length>end?`<button class="more" id="pm">Show ${Math.min(24,l.length-end)} more of ${(l.length-end).toLocaleString()}</button>`:'')};
 const to=(i,t)=>{if(innerWidth<=900){$('q').value='';$('modpick').value='';search();$('q').blur()}location.hash=keys[i]+(t?'/'+t:'')};

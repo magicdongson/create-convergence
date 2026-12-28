@@ -1,9 +1,9 @@
-"""Builds the pack's showcase from the files in this repo, so it never needs upkeep by hand. It writes to showcase/:
+"""Builds the reworked pack's showcase from the files in this repo, so it never needs upkeep by hand. It writes to showcase/:
   index.html   the full page, pictures included, so the one file can be sent to anyone
   README.md    the short version, for reading on GitHub (with art/)
   mods.json    names, descriptions and icons from Modrinth, reused when Modrinth cannot be reached
-GitHub runs this after every push to main (.github/workflows/showcase.yml): the page goes to the "showcase-page" release and
-the short version to the "showcase" branch. Nothing it makes is committed to main. The look is in showcase.template.html.
+The rework is the subpage "rework" of the normal pack's website. After a push to this branch .github/workflows/rework-site.yml starts the workflow
+showcase.yml of main, which builds both pages and publishes them together. The look is in showcase.template.html.
 
   python tools/showcase.py [--offline]
 Needs only Python 3.11 or newer. Reads: quest files, qc_web.py (mod map), qc_goals.py (wishes), mod_links.json,
@@ -180,7 +180,7 @@ def mod_map(titles):
 
 
 def news():
-    skip = re.compile(r"^(handoff|readme|status|restore|take |merge|update the showcase|rebuild showcase|test |docs|create ars nouveau left out)", re.I)
+    skip = re.compile(r"^(handoff|readme|status|restore|take |merge|update the showcase|rebuild showcase|test |docs|documents?:|qa\b|tracker|hold back |pack jar |.*\bmerged build|create ars nouveau left out)", re.I)
     out = []
     for c in git("log", "-80", "--format=%ad%x1f%s%x1f%b%x1e", "--date=format:%Y-%m-%d").split("\x1e"):
         p = c.strip("\n").split("\x1f")
@@ -295,15 +295,15 @@ def recipe_page():
     pic = lambda k: os.path.join(src, "start", k.replace(":", "_") + ".png")
     png = lambda k: "data:image/png;base64," + base64.b64encode(open(pic(k), "rb").read()).decode()
     owner, _, repo = os.environ.get("GITHUB_REPOSITORY", "magicdongson/create-convergence").partition("/")
-    return {"recipes": len(d["recipes"]), "items": len(d["items"]), "site": f"https://{owner}.github.io/{repo}/",
+    return {"recipes": len(d["recipes"]), "items": len(d["items"]), "site": f"https://{owner}.github.io/{repo}/rework/",
             "start": [[k, names[k], png(k)] for k in START if k in names and os.path.exists(pic(k))]}
 
 
 def markdown(d):
     esc = lambda s: s.replace("|", "\\|").replace("<", "&lt;")
-    L = ["<!-- Made by tools/showcase.py after every push. Do not edit. -->", "# Create: Convergence", "",
+    L = ["<!-- Made by tools/showcase.py after every push. Do not edit. -->", "# Create: Convergence, Progression Rework", "",
          "Everything runs on gears. " + ", ".join(f"**{a}** {b}" for a, b in d["stats"]) + ".", "",
-         "This is the short version. **[Download the full interactive page](../../releases/download/showcase-page/create-convergence.html)** and open it in a browser. Both are rebuilt after every push.", "",
+         "This is the short version. **[Open the full interactive page](https://magicdongson.github.io/create-convergence/rework/)**, or [download it as one file](https://magicdongson.github.io/create-convergence/rework/create-convergence-rework.html). Both follow the pack by themselves.", "",
          "[What's new](#whats-new) · [What do you want to do?](#what-do-you-want-to-do) · [Made for this pack](#made-for-this-pack) · [Quest book](#quest-book) · [Every mod](#every-mod)", "", "## What's new", ""]
     day = None
     for n in d["news"][:12]:

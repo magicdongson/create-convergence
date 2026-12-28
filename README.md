@@ -30,6 +30,8 @@ irm https://raw.githubusercontent.com/magicdongson/create-convergence/convergenc
 ```bash
 curl -fsSL https://raw.githubusercontent.com/magicdongson/create-convergence/convergence-progression-rework/install.sh | bash
 ```
+**[Explore the rework](https://magicdongson.github.io/create-convergence/rework/)**: its quests, recipes, mods and what is new.
+
 Start a new world: worlds of the normal pack do not fit.
 
 ## Install the normal pack by hand

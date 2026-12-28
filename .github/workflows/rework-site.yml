@@ -1,0 +1,15 @@
+# The rework's page is a part of the website that main publishes. A push here only asks main to build it again.
+name: Rework site
+on:
+  push:
+    branches: [convergence-progression-rework]
+permissions:
+  actions: write
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: gh workflow run showcase.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
