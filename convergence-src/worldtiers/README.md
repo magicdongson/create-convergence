@@ -9,6 +9,7 @@ Runs on the server. It has no packets and no registry entries of its own, so a c
 |---|---|---|
 | `tiers/0.json` to `6.json` | a tier | `name`, `line` (the text under the title), `deeds`: any one of these kills opens it. `last`: of a swarm, only the last one counts |
 | `gates/` | mobs that are held back | `entities`, `min_tier`, `max_block_light` in the wild; `vanilla_rule`: also ask for ground and darkness, for mobs whose mod does not |
+| `patrols/` | patrols another mod sends to players | `entities`, `first_day`, `share`: how many of them come at tier 0, 1, 2 and so on, 0 to 1. The other mod's own chance is rolled first |
 | `guests/` | a mob that comes to new places | `entity`, `min_tier`, `weight`, `min`, `max`, `biomes`; if needed `structure`, `sky`, `escort`, `no_drops` |
 | `elites/` | an elite | among others `name`, `base`, `min_tier`, `chance`, `biomes`, `health`, `hit`, `sign`, `moves`, `loot`; `trial`: only with the switch below. Times are in ticks |
 
@@ -23,6 +24,7 @@ Everything but `status` needs operator rights.
 | `/worldtiers set <tier>` | sets it, up or down |
 | `/worldtiers deed`, `deed add <deed>`, `deed remove <deed>` | shows, adds or forgets deeds. Forgetting one does not lower the tier |
 | `/worldtiers check <mob> <pos>` | may this mob spawn there, and if not, why |
+| `/worldtiers patrol <mob> <pos>` | sends a mob as a patrol, so the day and the tier decide whether it comes |
 | `/worldtiers elite <name> <pos>` | calls an elite, also one on trial. With `check` behind it: may one come there, and if not, why |
 
 ## Config

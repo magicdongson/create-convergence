@@ -11,6 +11,7 @@ TIERS = [
      "In forests and taigas, the &cPackleader&r carries a red banner on its back. Hit it while it blows its horn, or both wolves leap at you.", "z.clogger z.dungeon"),
     ("Embers", "minecraft:blaze_powder", "Beat the &cPossessed Paladin&r or &cCumulonimbus&r, the golem of the mountain temples.",
      "The Nether fills up. Blazes come in bigger groups in fortresses, and skeletons in soul sand valleys. Now and then an Ancient Knight walks with them.\nIn a fortress, look out for the &cHollow Marshal&r: a Wither Skeleton with a light blue banner and three archers.\n"
+     "From day 20 on, a &cCrimson patrol&r may come for you by day. Its captain opens a portal that sends more of them: hide from its view, or break it. Each of the next two tiers brings more patrols.\n"
      "The &cCinder Herald&r is a big Blaze inside a ring of basalt rods. Arrows bounce off until a blow or a snowball breaks the ring.", "lm.paladin lm.cloud"),
     ("The Watched Hour", "minecraft:ender_eye", "Beat the &cWithered Abomination&r in the Nether.",
      "At night you may meet a Cultist with two skeletons as guards. In the Outer Lands more Eldritch Guardians wait.\n"

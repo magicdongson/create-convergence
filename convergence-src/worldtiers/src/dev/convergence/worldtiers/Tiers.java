@@ -29,10 +29,10 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 
-/** What the data files say: data/<any>/worldtiers/{tiers,gates,guests,elites}/*.json, written by gen/modules/96b_world_tiers.py. */
-record Tiers(List<Tier> list, Map<EntityType<?>, TierRules.Gate> gates, List<Guest> guests, Map<String, Kind> elites, Set<String> last) {
+/** What the data files say: data/<any>/worldtiers/{tiers,gates,guests,elites,patrols}/*.json, written by gen/modules/96b_world_tiers.py. */
+record Tiers(List<Tier> list, Map<EntityType<?>, TierRules.Gate> gates, List<Guest> guests, Map<String, Kind> elites, Set<String> last, Map<EntityType<?>, TierRules.Patrol> patrols) {
     /** Read by worldgen threads as well, so it is swapped whole and never changed. */
-    static volatile Tiers now = new Tiers(List.of(new Tier("", "", Set.of())), Map.of(), List.of(), Map.of(), Set.of());
+    static volatile Tiers now = new Tiers(List.of(new Tier("", "", Set.of())), Map.of(), List.of(), Map.of(), Set.of(), Map.of());
 
     record Tier(String name, String line, Set<String> deeds) {}
 
@@ -85,12 +85,14 @@ record Tiers(List<Tier> list, Map<EntityType<?>, TierRules.Gate> gates, List<Gue
         List<Guest> guests = new ArrayList<>();
         Map<String, Kind> elites = new TreeMap<>();
         Set<String> last = new LinkedHashSet<>();
+        Map<EntityType<?>, TierRules.Patrol> patrols = new HashMap<>();
         for (var e : new TreeMap<>(files.listResources("worldtiers", p -> p.getPath().endsWith(".json"))).entrySet()) {
             String path = e.getKey().getPath().substring("worldtiers/".length());
             try (var in = e.getValue().openAsReader()) {
                 JsonObject o = JsonParser.parseReader(in).getAsJsonObject();
                 if (path.startsWith("tiers/")) tiers.put(GsonHelper.getAsInt(o, "tier"), tier(o, last));
                 else if (path.startsWith("gates/")) gates(o, gates);
+                else if (path.startsWith("patrols/")) patrol(o, patrols);
                 else if (path.startsWith("elites/")) { var k = elite(path.substring("elites/".length(), path.length() - 5), o); elites.put(k.id(), k); }
                 else if (path.startsWith("guests/")) guests.add(guest(e.getKey().withPath(path.substring("guests/".length(), path.length() - 5)), o));
             } catch (Exception x) {
@@ -101,8 +103,8 @@ record Tiers(List<Tier> list, Map<EntityType<?>, TierRules.Gate> gates, List<Gue
         list.add(tiers.getOrDefault(0, new Tier("", "", Set.of())));
         while (tiers.containsKey(list.size())) list.add(tiers.get(list.size()));
         if (list.size() < tiers.size()) WorldTiers.LOG.error("World tiers: tier {} is missing, so the tiers above it are out of reach", list.size());
-        now = new Tiers(List.copyOf(list), Collections.unmodifiableMap(gates), List.copyOf(guests), Collections.unmodifiableMap(elites), Set.copyOf(last));
-        WorldTiers.LOG.info("World tiers: {} tiers, {} mobs held to a rule, {} groups of new mobs, {} elites", list.size(), gates.size(), guests.size(), elites.size());
+        now = new Tiers(List.copyOf(list), Collections.unmodifiableMap(gates), List.copyOf(guests), Collections.unmodifiableMap(elites), Set.copyOf(last), Map.copyOf(patrols));
+        WorldTiers.LOG.info("World tiers: {} tiers, {} mobs held to a rule, {} groups of new mobs, {} elites, {} mobs of patrols", list.size(), gates.size(), guests.size(), elites.size(), patrols.size());
     }
 
     private static Tier tier(JsonObject o, Set<String> last) {
@@ -127,6 +129,13 @@ record Tiers(List<Tier> list, Map<EntityType<?>, TierRules.Gate> gates, List<Gue
                 WorldTiers.LOG.warn("World tiers: {}", x.getMessage());  // the mod was removed: the other mobs of the file still count
             }
         }
+    }
+
+    private static void patrol(JsonObject o, Map<EntityType<?>, TierRules.Patrol> out) {
+        List<Double> share = new ArrayList<>();
+        GsonHelper.getAsJsonArray(o, "share").forEach(s -> share.add(s.getAsDouble()));
+        var patrol = new TierRules.Patrol(GsonHelper.getAsInt(o, "first_day"), List.copyOf(share));
+        for (JsonElement id : GsonHelper.getAsJsonArray(o, "entities")) out.put(mob(id.getAsString()), patrol);
     }
 
     private static Guest guest(ResourceLocation id, JsonObject o) {

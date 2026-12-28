@@ -1,0 +1,14 @@
+{
+  "entities": [
+    "thaumaturge:cultist_ranger_captain",
+    "thaumaturge:cultist_ranger"
+  ],
+  "first_day": 20,
+  "share": [
+    0,
+    0,
+    0.3333,
+    0.6667,
+    1
+  ]
+}

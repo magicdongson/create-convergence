@@ -566,3 +566,12 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 011 were written af
 - Instead of: Letting arrows through for the elite only: it would need a mixin into the other mod, and players would learn two rules for one mob.
 - Where: `COMBAT.md` 3.1; `agents/combat.md`, section Immune base mobs
 - To change it: A mixin on `ChoruslingEntity.hurt`. Not tried in a game.
+
+### COMBAT-057: Crimson patrols wait for tier 2 and day 20
+- Date, status: 2026-12-28, Active
+- Decided by: the user asked to keep them and to fit day and chance to the pack; the numbers by the lead
+- Choice: None at tier 0 and 1 or before day 20. Then 5% at tier 2, 10% at tier 3, 15% from tier 4, for each try, about every ten minutes of the day. Before: 10% from day 5.
+- Why: A patrol killed two players eight times on day 5. Its captain (60 health) opens a portal (100 health) that keeps up to four cultists around it. By our own rule the world answers to deeds, so the tier counts first; the day only keeps a fast group from meeting them at once.
+- Instead of: A later day alone, which says nothing about gear; the portal taken away, which is the point of the patrol and the cult's only way into the Overworld.
+- Where: `PATROLS` in `96b_world_tiers.py`, `SpawnGate.patrol`, `crimsonPatrolChance = 15.0` in `thaumaturge-common.toml`, a line in `qc_tiers.py`
+- To change it: Those numbers. The config is the chance at the highest tier; `share` is multiplied with it.

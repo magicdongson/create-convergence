@@ -12,6 +12,13 @@ public final class TierRules {
      *  plain: its mod gave it no rule for wild spawns, so it gets that of vanilla monsters: on the ground and in the dark. */
     public record Gate(int tier, int light, boolean plain) {}
 
+    /** A patrol that another mod sends to a player. share.get(tier): how many of its patrols come, 0 to 1; above the list the last one counts. */
+    public record Patrol(int firstDay, List<Double> share) {
+        public double share(int tier, long day) {
+            return day < firstDay || share.isEmpty() ? 0 : share.get(Math.max(0, Math.min(tier, share.size() - 1)));
+        }
+    }
+
     public enum Verdict { ALLOWED, TIER_TOO_LOW, TOO_BRIGHT, NO_GROUND }
 
     /** deeds.get(n) are the deeds that open tier n, any one is enough. Deeds done early wait here until the tiers before are open. */

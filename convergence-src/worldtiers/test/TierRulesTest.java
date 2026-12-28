@@ -49,6 +49,14 @@ public class TierRulesTest {
         is("on the ground at night", Verdict.ALLOWED, TierRules.judge(draugr, 5, 0, true, true, true));
         is("any light", Verdict.ALLOWED, TierRules.judge(new Gate(0, 15, false), 0, 15, true, true, true));
 
+        var patrol = new TierRules.Patrol(20, List.of(0.0, 0.0, 0.25, 0.5, 1.0));
+        is("no patrol at tier 0, however late", 0.0, patrol.share(0, 900));
+        is("no patrol at tier 1", 0.0, patrol.share(1, 20));
+        is("no patrol before its day, however high the tier", 0.0, patrol.share(6, 19));
+        is("the first patrols", 0.25, patrol.share(2, 20));
+        is("more at tier 3", 0.5, patrol.share(3, 20));
+        is("above the list the last share counts", 1.0, patrol.share(6, 20));
+
         for (int asked : new int[]{0, 5, 20, 30}) {
             var c = new MoveClock(asked, 8, 100);
             int windup = 0, active = 0, t = 0;

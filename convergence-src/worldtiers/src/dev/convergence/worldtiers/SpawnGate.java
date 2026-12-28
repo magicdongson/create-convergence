@@ -17,6 +17,7 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.levelgen.structure.StructureSpawnOverride;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.MobDespawnEvent;
@@ -46,6 +47,25 @@ final class SpawnGate {
         if (gate == null) return TierRules.Verdict.ALLOWED;
         return TierRules.judge(gate, TierData.current, level.getBrightness(LightLayer.BLOCK, pos),
                 !gate.plain() || SpawnPlacementTypes.ON_GROUND.isSpawnPositionOk(level, pos, type), !gate.plain() || Monster.isDarkEnoughToSpawn(level, pos, level.getRandom()), Config.LIGHT.get());
+    }
+
+    private static long patrolTurn = -1;
+    private static boolean patrolComes;
+
+    /** The mod that sends a patrol rolls first, this thins it out. Its members join in one tick, so one roll decides for all of them.
+     *  Thaumaturge asks no spawn event about its patrols, so they are met at the door of the world. */
+    @SubscribeEvent
+    static void patrol(EntityJoinLevelEvent e) {
+        if (e.loadedFromDisk() || !(e.getLevel() instanceof ServerLevel level) || !(e.getEntity() instanceof Mob mob) || mob.getSpawnType() != MobSpawnType.PATROL || !Config.GATE.get()) return;
+        var rule = Tiers.now.patrols().get(mob.getType());
+        if (rule == null) return;
+        if (patrolTurn != level.getGameTime()) {
+            patrolTurn = level.getGameTime();
+            double share = rule.share(TierData.current, level.getDayTime() / 24000L);
+            patrolComes = level.getRandom().nextDouble() < share;
+            WorldTiers.LOG.info("World tiers: a patrol of {} {} (tier {}, day {}, share {})", mob.getType().toShortString(), patrolComes ? "comes" : "is held back", TierData.current, level.getDayTime() / 24000L, share);
+        }
+        if (!patrolComes) e.setCanceled(true);
     }
 
     /** Whether a structure here names this mob as its own, like the necromancers of the catacombs. */

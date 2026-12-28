@@ -34,6 +34,12 @@ GATES = {
     "gauntlet": (5, True, [CA + "draugr"]),
 }
 
+# Patrols another mod sends to players: first day, how many of them come at tier 0, 1, 2... Thaumaturge rolls first: 15% about every ten minutes of the
+# day (crimsonPatrolChance), so this makes none, none, 5%, 10%, 15%. A captain opens a portal, which is too much for iron gear.
+PATROLS = {
+    "crimson": (20, [0, 0, 0.3333, 0.6667, 1], [TH + "cultist_ranger_captain", TH + "cultist_ranger"]),
+}
+
 SOUL = ["minecraft:soul_sand_valley", "betternether:soul_plain", "betternether:bone_reef"]  # BetterNether makes the vanilla valley rare
 # file: tier, mob, weight, group, biomes, more. Weights are beside about 540 of a surface biome and 17 to 180 of a Nether biome.
 GUESTS = {
@@ -141,7 +147,7 @@ def _mobs(g, mods):
 
 def build(g):
     here = lambda i: i.lstrip("#").split(":")[0] in ("minecraft", "c", "convergence") or g.has(i.lstrip("#").split(":")[0])
-    used = [d for t in TIERS for d in t[3]] + [m for v in GATES.values() for m in v[2]] + [v[1] for v in GUESTS.values()] + [e["base"] for e in ELITES.values()] + [e["guards"]["entity"] for e in ELITES.values() if "guards" in e]
+    used = [d for t in TIERS for d in t[3]] + [m for v in GATES.values() for m in v[2]] + [m for v in PATROLS.values() for m in v[2]] + [v[1] for v in GUESTS.values()] + [e["base"] for e in ELITES.values()] + [e["guards"]["entity"] for e in ELITES.values() if "guards" in e]
     known = _mobs(g, {i.split(":")[0] for i in used if not i.startswith("minecraft:")})
     bad = sorted({i for i in used if not i.startswith("minecraft:") and here(i) and i not in known})
     if bad:
@@ -161,6 +167,10 @@ def build(g):
         mobs = [m for m in mobs if here(m)]
         if mobs:
             g.file(f"{out}gates/{name}.json", {"entities": mobs, "min_tier": tier, "max_block_light": 0, "vanilla_rule": plain})
+    for name, (day, share, mobs) in PATROLS.items():
+        mobs = [m for m in mobs if here(m)]
+        if mobs:
+            g.file(f"{out}patrols/{name}.json", {"entities": mobs, "first_day": day, "share": share})
     for name, (tier, mob, weight, (lo, hi), biomes, more) in GUESTS.items():
         biomes = [b for b in biomes if here(b)]
         if here(mob) and biomes:

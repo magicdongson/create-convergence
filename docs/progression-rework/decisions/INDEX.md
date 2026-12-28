@@ -2,10 +2,11 @@
 
 Made by `tools/decisions.py --index` from the logs in this folder. Do not edit it: change the log.
 
-422 decisions: 376 active, 14 proposed, 32 replaced. Newest first.
+423 decisions: 377 active, 14 proposed, 32 replaced. Newest first.
 
 | No. | Date | Decision | Decided by | Status |
 |---|---|---|---|---|
+| [COMBAT-057](combat.md) | 2026-12-28 | Crimson patrols wait for tier 2 and day 20 | the user asked to keep them and to fit day and chance to the pack | Active |
 | [QUESTS-058](quests.md) | 2026-12-28 | Eighteen more double quests become one each | the lead, after the user reported duplicate quests in play | Active |
 | [LEAD-069](lead.md) | 2026-12-27 | Cursed Pyramid and Frosted Prison stand closer together | lead, by the rule set before the measurement | Active |
 | [QA-045](qa.md) | 2026-12-27 | Frames are measured in three rounds | this agent | Active |

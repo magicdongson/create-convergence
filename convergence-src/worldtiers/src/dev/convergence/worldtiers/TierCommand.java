@@ -35,6 +35,8 @@ final class TierCommand {
             .then(literal("deed").requires(s -> s.hasPermission(2)).executes(TierCommand::deeds)
                 .then(literal("add").then(argument("deed", StringArgumentType.greedyString()).suggests(KNOWN).executes(TierCommand::add)))
                 .then(literal("remove").then(argument("deed", StringArgumentType.greedyString()).suggests(DONE).executes(TierCommand::remove))))
+            .then(literal("patrol").requires(s -> s.hasPermission(2)).then(argument("mob", ResourceArgument.resource(e.getBuildContext(), Registries.ENTITY_TYPE))
+                .then(argument("pos", BlockPosArgument.blockPos()).executes(TierCommand::patrol))))
             .then(literal("check").requires(s -> s.hasPermission(2)).then(argument("mob", ResourceArgument.resource(e.getBuildContext(), Registries.ENTITY_TYPE))
                 .then(argument("pos", BlockPosArgument.blockPos()).executes(TierCommand::check)))));
     }
@@ -101,6 +103,15 @@ final class TierCommand {
         String no = Elites.refusal(k, c.getSource().getLevel(), BlockPosArgument.getLoadedBlockPos(c, "pos"));
         say(c, Component.literal(no == null ? "elite=ALLOWED" : "elite=REFUSED because: " + no));
         return no == null ? 1 : 0;
+    }
+
+    /** Sends this mob as if its mod had sent it on patrol, so the day and the tier decide whether it comes. */
+    private static int patrol(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        var type = ResourceArgument.getResource(c, "mob", Registries.ENTITY_TYPE).value();
+        var mob = type.create(c.getSource().getLevel(), null, BlockPosArgument.getLoadedBlockPos(c, "pos"), net.minecraft.world.entity.MobSpawnType.PATROL, false, false);
+        boolean came = mob != null && c.getSource().getLevel().addFreshEntity(mob);
+        say(c, Component.literal(came ? "patrol=CAME" : "patrol=HELD_BACK"));
+        return came ? 1 : 0;
     }
 
     /** Why a mob could or could not spawn at a place. "own rule" is that of the mob's mod and may contain chance. */
