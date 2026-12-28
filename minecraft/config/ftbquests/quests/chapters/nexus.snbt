@@ -19,7 +19,26 @@
 	]
 	order_index: 43
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "2D7AB7759D6A5472"
+			linked_quest: "057D872EB7A79DD5"
+			x: -2.5d
+			y: 0.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+		{
+			hide_dependency_lines: true
+			id: "3DBD9CC9186E3D68"
+			linked_quest: "07CFDDE4181E6937"
+			x: -2.5d
+			y: 2.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+	]
 	quests: [
 		{
 			icon: {
@@ -262,91 +281,7 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["013B83A1E86D54E5", "057D872EB7A79DD5", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "2FE9901015852FA3"
-			rewards: [
-				{
-					count: 3
-					id: "5AFA9B2025DFA685"
-					item: {
-						count: 1
-						id: "minecraft:leather"
-					}
-					type: "item"
-				}
-				{
-					count: 6
-					id: "03A8C28291224C0E"
-					item: {
-						count: 1
-						id: "wildorchard:dried_apple"
-					}
-					type: "item"
-				}
-				{
-					id: "5F846DF6D29F1EC2"
-					type: "xp"
-					xp: 40
-				}
-			]
-			tasks: [
-				{
-					id: "796CEA93EC8F8E7C"
-					item: {
-						count: 1
-						id: "backpacked:backpack"
-					}
-					type: "item"
-				}
-			]
-			x: -2.5d
-			y: 0.0d
-		}
-		{
-			dependencies: ["013B83A1E86D54E5", "07CFDDE4181E6937", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "7E227457F202AFB7"
-			rewards: [
-				{
-					count: 2
-					id: "79C8FFC43D270226"
-					item: {
-						count: 1
-						id: "legendarysurvivaloverhaul:bandage"
-					}
-					type: "item"
-				}
-				{
-					count: 2
-					id: "6A05B052ABBE44FD"
-					item: {
-						count: 1
-						id: "legendarysurvivaloverhaul:healing_herbs"
-					}
-					type: "item"
-				}
-				{
-					id: "3A505B5A4CD63862"
-					type: "xp"
-					xp: 30
-				}
-			]
-			tasks: [
-				{
-					id: "600DFDAFB36D0316"
-					item: {
-						count: 1
-						id: "legendarysurvivaloverhaul:bandage"
-					}
-					type: "item"
-				}
-			]
-			x: -2.5d
-			y: 2.0d
-		}
-		{
-			dependencies: ["7E227457F202AFB7", "130446D8A60FC0D2"]
+			dependencies: ["07CFDDE4181E6937", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			icon: {
 				id: "minecraft:experience_bottle"

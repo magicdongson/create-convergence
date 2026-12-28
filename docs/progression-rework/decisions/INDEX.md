@@ -2,10 +2,11 @@
 
 Made by `tools/decisions.py --index` from the logs in this folder. Do not edit it: change the log.
 
-421 decisions: 375 active, 14 proposed, 32 replaced. Newest first.
+422 decisions: 376 active, 14 proposed, 32 replaced. Newest first.
 
 | No. | Date | Decision | Decided by | Status |
 |---|---|---|---|---|
+| [QUESTS-058](quests.md) | 2026-12-28 | Eighteen more double quests become one each | the lead, after the user reported duplicate quests in play | Active |
 | [LEAD-069](lead.md) | 2026-12-27 | Cursed Pyramid and Frosted Prison stand closer together | lead, by the rule set before the measurement | Active |
 | [QA-045](qa.md) | 2026-12-27 | Frames are measured in three rounds | this agent | Active |
 | [QA-044](qa.md) | 2026-12-27 | Tests run client tasks at once when they are on the client thread | this agent | Active |

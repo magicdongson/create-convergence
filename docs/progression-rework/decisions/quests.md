@@ -516,3 +516,12 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 012 were written af
 - Instead of: a quest for each elite, which would ask for rare spawns; a list of drops, which would make them look like a needed source
 - Where: `qc_tiers.py`
 - To change it: the text of that tier in `TIERS`
+
+### QUESTS-058: Eighteen more double quests become one each
+- Date, status: 2026-12-28, Active
+- Decided by: the lead, after the user reported duplicate quests in play. Goes further than QUESTS-004
+- Choice: seven boss drops of page VII (the ones the Spoils page asks for too), six of the Kaleidoscope page, `hd.board`, `l.canteen`, `l.purified`, `nx.pack` and `nx.heal` are folded into the quest that asks for the same item. A link to it stands in their old place, so both pages stay complete. What only the old text said moved into the quest that stays
+- Why: one pick-up ticked two or three quests, mostly with the same title. The book has 1,088 quests now, counting the hidden one
+- Instead of: keeping them for the second reward. Items asked for twice for a different lesson stay, for example the Mechanical Arm at the Enchanting Apparatus
+- Where: `quest_merge.py`, used by `gen_quests.py`. Their lines in `quest_rewards.py` are gone
+- To change it: take the line out of `MERGE` (or the name out of `SPOILS`) and give the quest its reward line back. It gets its old id

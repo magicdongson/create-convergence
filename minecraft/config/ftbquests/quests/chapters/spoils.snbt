@@ -80,7 +80,7 @@
 				{
 					id: "263B18AE3FF6EE19"
 					type: "xp"
-					xp: 40
+					xp: 60
 				}
 			]
 			tasks: [
@@ -122,7 +122,7 @@
 				{
 					id: "670E1CB26A71AC72"
 					type: "xp"
-					xp: 40
+					xp: 60
 				}
 			]
 			tasks: [
@@ -164,7 +164,7 @@
 				{
 					id: "4F7E56FD2E82EC84"
 					type: "xp"
-					xp: 40
+					xp: 60
 				}
 			]
 			tasks: [
@@ -206,7 +206,7 @@
 				{
 					id: "23502DB12C991EFD"
 					type: "xp"
-					xp: 40
+					xp: 60
 				}
 			]
 			tasks: [
@@ -248,7 +248,7 @@
 				{
 					id: "1930D1AD786DFCA5"
 					type: "xp"
-					xp: 40
+					xp: 60
 				}
 			]
 			tasks: [
@@ -316,7 +316,7 @@
 			y: 2.0d
 		}
 		{
-			dependencies: ["7353BFECFD0ECAC0", "2756005AB1141990", "130446D8A60FC0D2"]
+			dependencies: ["7353BFECFD0ECAC0", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "65201CF1B15235C1"
 			rewards: [
@@ -403,7 +403,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["1A8C72A812953712", "57ECD224304F6336", "130446D8A60FC0D2"]
+			dependencies: ["1A8C72A812953712", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "47F633D743ECE3F1"
 			optional: true
@@ -447,7 +447,7 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["7353BFECFD0ECAC0", "2756005AB1141990", "130446D8A60FC0D2"]
+			dependencies: ["7353BFECFD0ECAC0", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "79231C888F52ACAE"
 			optional: true
@@ -516,7 +516,7 @@
 				{
 					id: "632881E82EF4664E"
 					type: "xp"
-					xp: 40
+					xp: 60
 				}
 			]
 			tasks: [
@@ -533,7 +533,7 @@
 			y: 2.0d
 		}
 		{
-			dependencies: ["1CB1F9ACBE82D32E", "748ACA9592E7927E", "57ECD224304F6336", "130446D8A60FC0D2"]
+			dependencies: ["1CB1F9ACBE82D32E", "5F16C313FEDBCCC1", "1A8C72A812953712", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "528C8234B36592F7"
 			optional: true
@@ -577,7 +577,7 @@
 			y: 4.0d
 		}
 		{
-			dependencies: ["7353BFECFD0ECAC0", "2756005AB1141990", "130446D8A60FC0D2"]
+			dependencies: ["7353BFECFD0ECAC0", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "7751199B18BE4DD7"
 			optional: true
@@ -646,7 +646,7 @@
 				{
 					id: "4778213F22A428D6"
 					type: "xp"
-					xp: 40
+					xp: 60
 				}
 			]
 			shape: "hexagon"

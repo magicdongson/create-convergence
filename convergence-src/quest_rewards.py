@@ -354,9 +354,7 @@ ia.gunslinger | ia:blackpowder*6 cooked_beef*4
 ia.rifle | ie:ingot_steel*2 fd:honey_glazed_ham
 ia.illificer | golden_apple ia:blackpowder*12 fd:steak_and_potatoes
 l.intro | lso:purified_water_bottle
-l.canteen | lso:purified_water_bottle*2 leather*2
 l.purifier | charcoal*8 lso:apple_juice*2
-l.purified | glass_bottle*6 lso:carrot_juice
 l.thermo | snowball*16 lso:purified_water_bottle
 l.string | string*12
 l.aid | lso:healing_herbs*4 lso:bandage*2
@@ -639,9 +637,6 @@ lm.annihilator | golden_apple*2 diamond*2 kc:braised_beef*2
 kc.rice | egg*6 kc:rice*8
 kc.borscht | beetroot*8 kc:tomato*6 bowl*4
 kc.oil | kc:oil*4 potato*8
-kc.wok | kc:oil*4 kc:rice*8 egg*4
-kc.stockpot | bowl*8 bone*4 carrot*6
-kc.paddy | kc:rice*8 kc:tomato_seed*4
 kc.dough | wheat*16 kc:mantou*2
 kc.steamer | kc:raw_dough*4 kc:baozi*2
 kc.teapot | kc:tea_seed*4 kc:oolong
@@ -663,8 +658,6 @@ gx.shrine | glow_berries*8 iron_ingot*3
 gx.waystone | ender_pearl pumpkin_pie*2
 gx.scrap | paper*8 lso:bandage*2
 nx.curio | paper*6 cookie*8
-nx.pack | leather*3 wo:dried_apple*6
-nx.heal | lso:bandage*2 lso:healing_herbs*2
 hd.drip | glass_bottle*2
 hd.string | string*4 white_wool*2
 hd.saddle | hay_block*2 apple*4
@@ -707,14 +700,7 @@ cb.hushed | white_wool*8 honey_bottle*2
 cb.withered | bone*8 milk_bucket
 cb.volatile | gunpowder*8 lso:bandage*3
 cb.washed | redstone*8 wo:lemonade
-c.trophy.ancient_metal_ingot | wheat*24 lso:cactus_juice*2
-c.trophy.ignitium_ingot | cocoa_beans*12 blaze_powder*4
-c.trophy.witherite_ingot | sugar*16 wo:espresso*2
-c.trophy.cursium_ingot | egg*8 wo:plum_pie_slice*2
-c.trophy.black_steel_ingot | coal*24 wo:cherry_pie_slice*2
 c.trophy.essence_of_the_storm | milk_bucket cooked_salmon*4
-c.trophy.abyssal_egg | egg*8 prismarine_shard*8
-c.trophy.gauntlet_of_guard | sugar*16 ed:chorus_cookie*6
 c.trophy.monstrous_horn | milk_bucket golden_carrot*8
 c.trophy.void_core | wheat*24 ender_pearl*3
 c.trophy.divine_soulshard | honey_bottle*4 sweet_berries*16
@@ -843,11 +829,8 @@ lm.raptor | bone*12 cooked_beef*6
 lm.scythe | bone*12 golden_carrot*4
 lm.blade | ender_pearl*3 golden_carrot*4
 lm.enderitium | ender_pearl*6 golden_carrot*6
-kc.stove | coal*8 beef*4
-kc.board | carrot*6 potato*6
 kc.shovel | kc:oil*2 egg*4
 kc.millstone | wheat*24
-hd.board | beef*3 carrot*6
 hd.wart | glass_bottle*3 baked_potato*4
 hd.soil | brown_mushroom*4 red_mushroom*4
 hd.horse | wheat*12 apple*4

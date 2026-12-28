@@ -14,7 +14,7 @@
 			rotation: 0.0d
 			width: 9.625d
 			x: -0.3d
-			y: -7.702d
+			y: -6.327d
 		}
 	]
 	order_index: 9
@@ -38,233 +38,71 @@
 			shape: "rsquare"
 			size: 1.0d
 		}
+		{
+			hide_dependency_lines: true
+			id: "463681C78684B3AD"
+			linked_quest: "609F43401D56F450"
+			x: -3.6d
+			y: -3.5d
+			size: 0.75d
+			shape: "hexagon"
+		}
+		{
+			hide_dependency_lines: true
+			id: "30E72FC7A62EEA97"
+			linked_quest: "7353BFECFD0ECAC0"
+			x: -2.1d
+			y: -3.5d
+			size: 0.75d
+			shape: "hexagon"
+		}
+		{
+			hide_dependency_lines: true
+			id: "09D4BD3D77FB45AE"
+			linked_quest: "1CB1F9ACBE82D32E"
+			x: -0.6000000000000001d
+			y: -3.5d
+			size: 0.75d
+			shape: "hexagon"
+		}
+		{
+			hide_dependency_lines: true
+			id: "43BCF1E75D7F6530"
+			linked_quest: "1A8C72A812953712"
+			x: 0.8999999999999999d
+			y: -3.5d
+			size: 0.75d
+			shape: "hexagon"
+		}
+		{
+			hide_dependency_lines: true
+			id: "08F73B7100FFB46C"
+			linked_quest: "5F16C313FEDBCCC1"
+			x: 2.4d
+			y: -3.5d
+			size: 0.75d
+			shape: "hexagon"
+		}
+		{
+			hide_dependency_lines: true
+			id: "5BD2A5E8F93BAA2B"
+			linked_quest: "77F80F38812CB3F8"
+			x: -3.6d
+			y: -2.0d
+			size: 0.75d
+			shape: "hexagon"
+		}
+		{
+			hide_dependency_lines: true
+			id: "0FA13D59F2A8BA3E"
+			linked_quest: "0013639E611052ED"
+			x: -2.1d
+			y: -2.0d
+			size: 0.75d
+			shape: "hexagon"
+		}
 	]
 	quests: [
-		{
-			dependencies: ["2CE189831C64C7FD", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			hide_dependency_lines: true
-			id: "56936CA40D84E42C"
-			rewards: [
-				{
-					count: 24
-					id: "5549A9A03DF4614A"
-					item: {
-						count: 1
-						id: "minecraft:wheat"
-					}
-					type: "item"
-				}
-				{
-					count: 2
-					id: "275955E3022FBD71"
-					item: {
-						count: 1
-						id: "legendarysurvivaloverhaul:cactus_juice"
-					}
-					type: "item"
-				}
-				{
-					id: "4702B61EAC6947D5"
-					type: "xp"
-					xp: 60
-				}
-			]
-			shape: "hexagon"
-			size: 0.75d
-			tasks: [
-				{
-					id: "3A45B1033B97E7DD"
-					item: {
-						count: 1
-						id: "cataclysm:ancient_metal_ingot"
-					}
-					type: "item"
-				}
-			]
-			x: -4.6d
-			y: -4.0d
-		}
-		{
-			dependencies: ["710BCD3AE9693621", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			hide_dependency_lines: true
-			id: "2756005AB1141990"
-			rewards: [
-				{
-					count: 12
-					id: "1249B2AF4A96C12D"
-					item: {
-						count: 1
-						id: "minecraft:cocoa_beans"
-					}
-					type: "item"
-				}
-				{
-					count: 4
-					id: "0255C72F10E328FE"
-					item: {
-						count: 1
-						id: "minecraft:blaze_powder"
-					}
-					type: "item"
-				}
-				{
-					id: "70FD2B3114CA1508"
-					type: "xp"
-					xp: 60
-				}
-			]
-			shape: "hexagon"
-			size: 0.75d
-			tasks: [
-				{
-					id: "4A8B3E29AC216A84"
-					item: {
-						count: 1
-						id: "cataclysm:ignitium_ingot"
-					}
-					type: "item"
-				}
-			]
-			x: -3.0d
-			y: -3.5d
-		}
-		{
-			dependencies: ["6D4B4CDA68228254", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			hide_dependency_lines: true
-			id: "60D8B61F8DEBF4E8"
-			rewards: [
-				{
-					count: 16
-					id: "785DBEA77E50E51F"
-					item: {
-						count: 1
-						id: "minecraft:sugar"
-					}
-					type: "item"
-				}
-				{
-					count: 2
-					id: "288B3B6B8DCB417A"
-					item: {
-						count: 1
-						id: "wildorchard:espresso"
-					}
-					type: "item"
-				}
-				{
-					id: "44226A09B391E8ED"
-					type: "xp"
-					xp: 60
-				}
-			]
-			shape: "hexagon"
-			size: 0.75d
-			tasks: [
-				{
-					id: "6D9AB3B74C9753C5"
-					item: {
-						count: 1
-						id: "cataclysm:witherite_ingot"
-					}
-					type: "item"
-				}
-			]
-			x: -1.0d
-			y: -3.5d
-		}
-		{
-			dependencies: ["4CE08654E1AE6C91", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			hide_dependency_lines: true
-			id: "57ECD224304F6336"
-			rewards: [
-				{
-					count: 8
-					id: "1309917C7EFE84D3"
-					item: {
-						count: 1
-						id: "minecraft:egg"
-					}
-					type: "item"
-				}
-				{
-					count: 2
-					id: "16F145035ECDA5D2"
-					item: {
-						count: 1
-						id: "wildorchard:plum_pie_slice"
-					}
-					type: "item"
-				}
-				{
-					id: "1908A202717102CE"
-					type: "xp"
-					xp: 60
-				}
-			]
-			shape: "hexagon"
-			size: 0.75d
-			tasks: [
-				{
-					id: "6CA91D2456BE2D10"
-					item: {
-						count: 1
-						id: "cataclysm:cursium_ingot"
-					}
-					type: "item"
-				}
-			]
-			x: 1.0d
-			y: -3.5d
-		}
-		{
-			dependencies: ["0FCDFD097B46F107", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			hide_dependency_lines: true
-			id: "748ACA9592E7927E"
-			rewards: [
-				{
-					count: 24
-					id: "1AF8F4A12749044D"
-					item: {
-						count: 1
-						id: "minecraft:coal"
-					}
-					type: "item"
-				}
-				{
-					count: 2
-					id: "30BF371A50F4CBC3"
-					item: {
-						count: 1
-						id: "wildorchard:cherry_pie_slice"
-					}
-					type: "item"
-				}
-				{
-					id: "6D5E31C2FA448E39"
-					type: "xp"
-					xp: 60
-				}
-			]
-			shape: "hexagon"
-			size: 0.75d
-			tasks: [
-				{
-					id: "6E1A2EFC9E91CCA8"
-					item: {
-						count: 1
-						id: "cataclysm:black_steel_ingot"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: -5.0d
-		}
 		{
 			dependencies: ["53FCE9D4E524CFC2", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
@@ -309,96 +147,6 @@
 			]
 			x: 4.0d
 			y: -3.5d
-		}
-		{
-			dependencies: ["3881A7F23416C082", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			hide_dependency_lines: true
-			id: "250CCCC0D60C101F"
-			rewards: [
-				{
-					count: 8
-					id: "7839180BA2939653"
-					item: {
-						count: 1
-						id: "minecraft:egg"
-					}
-					type: "item"
-				}
-				{
-					count: 8
-					id: "0AD31E4B42AC1BCE"
-					item: {
-						count: 1
-						id: "minecraft:prismarine_shard"
-					}
-					type: "item"
-				}
-				{
-					id: "66FC86B008ACE483"
-					type: "xp"
-					xp: 60
-				}
-			]
-			shape: "hexagon"
-			size: 0.75d
-			tasks: [
-				{
-					id: "1B50E78DB39F2149"
-					item: {
-						count: 1
-						id: "cataclysm:abyssal_egg"
-					}
-					type: "item"
-				}
-			]
-			x: -4.0d
-			y: -2.0d
-		}
-		{
-			dependencies: ["0BDEBAA10D9FF828", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			hide_dependency_lines: true
-			id: "0FB44C3E2E58FE64"
-			rewards: [
-				{
-					count: 16
-					id: "3C8B56F2D0A770F8"
-					item: {
-						count: 1
-						id: "minecraft:sugar"
-					}
-					type: "item"
-				}
-				{
-					count: 6
-					id: "6C8B433A0A50F1C4"
-					item: {
-						count: 1
-						id: "ends_delight:chorus_cookie"
-					}
-					type: "item"
-				}
-				{
-					id: "77299008D99191F9"
-					type: "xp"
-					xp: 60
-				}
-			]
-			shape: "hexagon"
-			size: 0.75d
-			tasks: [
-				{
-					id: "77D1D5961E0370E2"
-					item: {
-						count: 1
-						id: "cataclysm:gauntlet_of_guard"
-					}
-					type: "item"
-				}
-			]
-			x: -2.0d
-			y: -5.5d
 		}
 		{
 			dependencies: ["77619181B6CF1C65", "130446D8A60FC0D2"]
@@ -536,7 +284,7 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["56936CA40D84E42C", "2756005AB1141990", "60D8B61F8DEBF4E8", "57ECD224304F6336", "748ACA9592E7927E", "5EE257CD1DB87086", "250CCCC0D60C101F", "0FB44C3E2E58FE64", "64FEDAE0CC580506", "216866376F65C389", "4E574D35DFB43BA8", "2D4183B49C51EC3B", "21D86CC9146A3995", "077905B592676E7F", "7D580D9F77E9060E", "053EC8E2846F6202", "7140E7073B9CDEF1", "130446D8A60FC0D2"]
+			dependencies: ["609F43401D56F450", "7353BFECFD0ECAC0", "1CB1F9ACBE82D32E", "1A8C72A812953712", "5F16C313FEDBCCC1", "5EE257CD1DB87086", "77F80F38812CB3F8", "0013639E611052ED", "64FEDAE0CC580506", "216866376F65C389", "4E574D35DFB43BA8", "2D4183B49C51EC3B", "21D86CC9146A3995", "077905B592676E7F", "7D580D9F77E9060E", "053EC8E2846F6202", "7140E7073B9CDEF1", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			hide_dependency_lines: true
 			id: "369ADDFED79DC092"

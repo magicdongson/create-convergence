@@ -19,7 +19,26 @@
 	]
 	order_index: 15
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "53FF67BEE0B1BB74"
+			linked_quest: "119F382799E4BB4A"
+			x: 2.0d
+			y: -2.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+		{
+			hide_dependency_lines: true
+			id: "46D5A19A13182A4E"
+			linked_quest: "5E3A004D0BD984FF"
+			x: 6.0d
+			y: -3.5d
+			size: 1.25d
+			shape: "hexagon"
+		}
+	]
 	quests: [
 		{
 			dependencies: ["19626B2036B559BC", "130446D8A60FC0D2"]
@@ -56,49 +75,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["6F65DCEBE64D4BCB", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "471106DA07E96435"
-			rewards: [
-				{
-					count: 2
-					id: "7ECEBD262CC70F2C"
-					item: {
-						count: 1
-						id: "legendarysurvivaloverhaul:purified_water_bottle"
-					}
-					type: "item"
-				}
-				{
-					count: 2
-					id: "0641CC8D21E18B55"
-					item: {
-						count: 1
-						id: "minecraft:leather"
-					}
-					type: "item"
-				}
-				{
-					id: "58E23F72A7C5B97D"
-					type: "xp"
-					xp: 30
-				}
-			]
-			tasks: [
-				{
-					id: "70936CCA529F53A6"
-					item: {
-						count: 1
-						id: "legendarysurvivaloverhaul:canteen"
-					}
-					type: "item"
-				}
-			]
-			x: 2.0d
-			y: -2.0d
-		}
-		{
-			dependencies: ["471106DA07E96435", "4D2EAC1D6297D46A", "130446D8A60FC0D2"]
+			dependencies: ["119F382799E4BB4A", "4D2EAC1D6297D46A", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "6DFA91A022709224"
 			optional: true
@@ -133,7 +110,7 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["471106DA07E96435", "130446D8A60FC0D2"]
+			dependencies: ["119F382799E4BB4A", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "08C335993635BEB9"
 			rewards: [
@@ -175,51 +152,7 @@
 			y: -3.5d
 		}
 		{
-			dependencies: ["08C335993635BEB9", "4B76E2D62B219686", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "3457802BFB35725E"
-			rewards: [
-				{
-					count: 6
-					id: "779934C40469C27C"
-					item: {
-						count: 1
-						id: "minecraft:glass_bottle"
-					}
-					type: "item"
-				}
-				{
-					count: 1
-					id: "03275F101F33E20E"
-					item: {
-						count: 1
-						id: "legendarysurvivaloverhaul:carrot_juice"
-					}
-					type: "item"
-				}
-				{
-					id: "5A69FAC35B5B8869"
-					type: "xp"
-					xp: 40
-				}
-			]
-			shape: "hexagon"
-			size: 1.25d
-			tasks: [
-				{
-					id: "2931B69A68E9A21F"
-					item: {
-						count: 1
-						id: "legendarysurvivaloverhaul:purified_water_bottle"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: -3.5d
-		}
-		{
-			dependencies: ["3457802BFB35725E", "5E3A004D0BD984FF", "130446D8A60FC0D2"]
+			dependencies: ["5E3A004D0BD984FF", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "0A07259E8CA989A3"
 			optional: true

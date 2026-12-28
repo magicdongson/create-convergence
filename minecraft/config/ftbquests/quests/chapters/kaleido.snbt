@@ -19,7 +19,62 @@
 	]
 	order_index: 41
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "1EEEDA19140F049D"
+			linked_quest: "29044AC05E12EB22"
+			x: 2.0d
+			y: -2.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+		{
+			hide_dependency_lines: true
+			id: "722CA01526B7C423"
+			linked_quest: "5D157819DA6685C3"
+			x: 2.0d
+			y: 2.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+		{
+			hide_dependency_lines: true
+			id: "1E6A99BEBB30F461"
+			linked_quest: "1CBB110D23B01656"
+			x: 4.0d
+			y: 4.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+		{
+			hide_dependency_lines: true
+			id: "5245730590C82CED"
+			linked_quest: "355C58478047C9D5"
+			x: 6.0d
+			y: 0.0d
+			size: 1.25d
+			shape: "hexagon"
+		}
+		{
+			hide_dependency_lines: true
+			id: "49CC2EAFC0270C77"
+			linked_quest: "080D8BEB2D487DB5"
+			x: 4.0d
+			y: -2.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+		{
+			hide_dependency_lines: true
+			id: "243C696EF7E5E0AA"
+			linked_quest: "2BF1FA99F86FADF1"
+			x: -2.0d
+			y: -2.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+	]
 	quests: [
 		{
 			icon: {
@@ -54,124 +109,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["204CE85A5DB8D242", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "6056C140F5FE4CAC"
-			rewards: [
-				{
-					count: 8
-					id: "1FA246A4603ADA28"
-					item: {
-						count: 1
-						id: "minecraft:coal"
-					}
-					type: "item"
-				}
-				{
-					count: 4
-					id: "136DD5CEAA3B1498"
-					item: {
-						count: 1
-						id: "minecraft:beef"
-					}
-					type: "item"
-				}
-				{
-					id: "2C4ABAE7B9A2DEC2"
-					type: "xp"
-					xp: 30
-				}
-			]
-			tasks: [
-				{
-					id: "38B601028D2A8FFF"
-					item: {
-						count: 1
-						id: "kaleidoscope_cookery:stove"
-					}
-					type: "item"
-				}
-			]
-			x: 2.0d
-			y: -2.0d
-		}
-		{
-			dependencies: ["204CE85A5DB8D242", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "2955599D3718C346"
-			rewards: [
-				{
-					count: 3
-					id: "6637C4F39CE906D8"
-					item: {
-						count: 1
-						id: "minecraft:iron_ingot"
-					}
-					type: "item"
-				}
-				{
-					id: "5E10B7A211C03E34"
-					type: "xp"
-					xp: 30
-				}
-			]
-			tasks: [
-				{
-					id: "33F959EA81122CB2"
-					item: {
-						count: 1
-						id: "kaleidoscope_cookery:iron_kitchen_knife"
-					}
-					type: "item"
-				}
-			]
-			x: 2.0d
-			y: 2.0d
-		}
-		{
-			dependencies: ["2955599D3718C346", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "4E27912BC8B09B14"
-			rewards: [
-				{
-					count: 6
-					id: "67F066161A8BFA5C"
-					item: {
-						count: 1
-						id: "minecraft:carrot"
-					}
-					type: "item"
-				}
-				{
-					count: 6
-					id: "313B78EE76D92F02"
-					item: {
-						count: 1
-						id: "minecraft:potato"
-					}
-					type: "item"
-				}
-				{
-					id: "59E56D7DD51BE276"
-					type: "xp"
-					xp: 30
-				}
-			]
-			tasks: [
-				{
-					id: "3044F027C535B649"
-					item: {
-						count: 1
-						id: "kaleidoscope_cookery:chopping_board"
-					}
-					type: "item"
-				}
-			]
-			x: 4.0d
-			y: 4.0d
-		}
-		{
-			dependencies: ["2955599D3718C346", "130446D8A60FC0D2"]
+			dependencies: ["5D157819DA6685C3", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "6F845C1FF8A2C655"
 			rewards: [
@@ -213,60 +151,7 @@
 			y: 2.0d
 		}
 		{
-			dependencies: ["6056C140F5FE4CAC", "6F845C1FF8A2C655", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "5FE2341A326DFCD2"
-			rewards: [
-				{
-					count: 4
-					id: "75DD0D3615B3B82B"
-					item: {
-						count: 1
-						id: "kaleidoscope_cookery:oil"
-					}
-					type: "item"
-				}
-				{
-					count: 8
-					id: "46FB5EC90BCB25CB"
-					item: {
-						count: 1
-						id: "kaleidoscope_cookery:rice"
-					}
-					type: "item"
-				}
-				{
-					count: 4
-					id: "393CDBFB1394ABDA"
-					item: {
-						count: 1
-						id: "minecraft:egg"
-					}
-					type: "item"
-				}
-				{
-					id: "0AAB417E7945BC9A"
-					type: "xp"
-					xp: 60
-				}
-			]
-			shape: "hexagon"
-			size: 1.25d
-			tasks: [
-				{
-					id: "4A2A5ACA0FED086A"
-					item: {
-						count: 1
-						id: "kaleidoscope_cookery:pot"
-					}
-					type: "item"
-				}
-			]
-			x: 6.0d
-			y: 0.0d
-		}
-		{
-			dependencies: ["5FE2341A326DFCD2", "130446D8A60FC0D2"]
+			dependencies: ["355C58478047C9D5", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "4027AF36E867B031"
 			rewards: [
@@ -308,7 +193,7 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["5FE2341A326DFCD2", "130446D8A60FC0D2"]
+			dependencies: ["355C58478047C9D5", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "1A336774FCE2896A"
 			rewards: [
@@ -350,58 +235,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["6056C140F5FE4CAC", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "7900B4EB952115A6"
-			rewards: [
-				{
-					count: 8
-					id: "05B7583C1BFDBAE1"
-					item: {
-						count: 1
-						id: "minecraft:bowl"
-					}
-					type: "item"
-				}
-				{
-					count: 4
-					id: "47D13F9A5F982334"
-					item: {
-						count: 1
-						id: "minecraft:bone"
-					}
-					type: "item"
-				}
-				{
-					count: 6
-					id: "02E137FE040C9F38"
-					item: {
-						count: 1
-						id: "minecraft:carrot"
-					}
-					type: "item"
-				}
-				{
-					id: "480223E73DD3E6F4"
-					type: "xp"
-					xp: 40
-				}
-			]
-			tasks: [
-				{
-					id: "4936D791323D977E"
-					item: {
-						count: 1
-						id: "kaleidoscope_cookery:stockpot"
-					}
-					type: "item"
-				}
-			]
-			x: 4.0d
-			y: -2.0d
-		}
-		{
-			dependencies: ["7900B4EB952115A6", "130446D8A60FC0D2"]
+			dependencies: ["080D8BEB2D487DB5", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "4F9B482871017E5D"
 			rewards: [
@@ -492,48 +326,6 @@
 			]
 			x: -2.0d
 			y: 0.0d
-		}
-		{
-			dependencies: ["008C44521410D24E", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "1CB79E36E1D6F17E"
-			rewards: [
-				{
-					count: 8
-					id: "0D85E346DCEF5012"
-					item: {
-						count: 1
-						id: "kaleidoscope_cookery:rice"
-					}
-					type: "item"
-				}
-				{
-					count: 4
-					id: "67BC8C556A84AA7C"
-					item: {
-						count: 1
-						id: "kaleidoscope_cookery:tomato_seed"
-					}
-					type: "item"
-				}
-				{
-					id: "3C88F815C0C81F56"
-					type: "xp"
-					xp: 40
-				}
-			]
-			tasks: [
-				{
-					id: "36E1E20A937642C6"
-					item: {
-						count: 1
-						id: "kaleidoscope_cookery:rice_panicle"
-					}
-					type: "item"
-				}
-			]
-			x: -2.0d
-			y: -2.0d
 		}
 		{
 			dependencies: ["008C44521410D24E", "130446D8A60FC0D2"]
@@ -653,7 +445,7 @@
 			y: 4.0d
 		}
 		{
-			dependencies: ["6056C140F5FE4CAC", "130446D8A60FC0D2"]
+			dependencies: ["29044AC05E12EB22", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "34CE4A16A0D9BF99"
 			rewards: [
@@ -1179,7 +971,7 @@
 			y: 2.0d
 		}
 		{
-			dependencies: ["4E27912BC8B09B14", "130446D8A60FC0D2"]
+			dependencies: ["1CBB110D23B01656", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			icon: {
 				id: "kaleidoscope_chinesefood:sichuan_boiled_fish"

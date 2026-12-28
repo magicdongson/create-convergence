@@ -19,7 +19,17 @@
 	]
 	order_index: 44
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "1641682A8EEEAE96"
+			linked_quest: "1CBB110D23B01656"
+			x: 2.0d
+			y: -3.0d
+			size: 1.0d
+			shape: "rsquare"
+		}
+	]
 	quests: [
 		{
 			icon: {
@@ -54,49 +64,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["545C9390A5EB3769", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "6E35D92A7658E06C"
-			rewards: [
-				{
-					count: 3
-					id: "1A03E2C80049D11F"
-					item: {
-						count: 1
-						id: "minecraft:beef"
-					}
-					type: "item"
-				}
-				{
-					count: 6
-					id: "2FA35828E1A0D6CA"
-					item: {
-						count: 1
-						id: "minecraft:carrot"
-					}
-					type: "item"
-				}
-				{
-					id: "6242727CA64CABCA"
-					type: "xp"
-					xp: 30
-				}
-			]
-			tasks: [
-				{
-					id: "62514CB7BC7AFF96"
-					item: {
-						count: 1
-						id: "kaleidoscope_cookery:chopping_board"
-					}
-					type: "item"
-				}
-			]
-			x: 2.0d
-			y: -3.0d
-		}
-		{
-			dependencies: ["6E35D92A7658E06C", "130446D8A60FC0D2"]
+			dependencies: ["1CBB110D23B01656", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "6F0EE42A89584E3C"
 			rewards: [
@@ -138,7 +106,7 @@
 			y: -4.0d
 		}
 		{
-			dependencies: ["6E35D92A7658E06C", "130446D8A60FC0D2"]
+			dependencies: ["1CBB110D23B01656", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "49056266921E921D"
 			optional: true

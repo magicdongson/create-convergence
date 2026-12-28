@@ -18,7 +18,7 @@
 
 [seasonalPlantGrowth]
 	#Allow the mod to apply extra grass and flower growth during warm seasons.
-	enableSeasonalGrassAndFlowerGrowth = true
+	enableSeasonalGrassAndFlowerGrowth = false
 
 [snowLimits]
 	#Maximum number of snow layers allowed in one vertical column. Eight layers equal one full snow block; the default of 24 equals three blocks.

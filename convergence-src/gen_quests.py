@@ -18,6 +18,8 @@ import qc_main, qc_magic, qc_world, qc_tech, qc_dims, qc_new, qc_immersive, qc_o
 
 # links to quests in other chapters, worked out from the recipes by tools/quest_flow.py
 _links = json.load(open(os.path.join(E.HERE, "quest_links.json"), encoding="utf-8"))
+import quest_merge  # noqa
+MERGED = quest_merge.apply(E.CH, _links)
 _src = json.load(open(os.path.join(E.HERE, "quest_sources.json"), encoding="utf-8"))
 from quest_hints import HINTS, NEEDS  # noqa
 for c in E.CH:
@@ -31,6 +33,7 @@ for c in E.CH:
         q["deps"] += [d for d in _links.get(q["key"], []) if d not in q["deps"]]
 
 import qc_flow  # noqa
+qc_flow.NODES = {g: (col, " ".join(dict.fromkeys(MERGED.get(k, k) for k in ks.split()))) for g, (col, ks) in qc_flow.NODES.items()}
 print("flowchart: %d crossing lines, starts at %s, %d arrows" % qc_flow.build())
 import qc_goals  # noqa
 print("wishes: %d cards, %d links" % qc_goals.build())

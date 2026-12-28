@@ -390,7 +390,7 @@
 			y: -4.0d
 		}
 		{
-			dependencies: ["3881A7F23416C082", "36DACACB2E1C0B9D", "7B90B2FBE6D4B56A", "748ACA9592E7927E", "130446D8A60FC0D2"]
+			dependencies: ["3881A7F23416C082", "36DACACB2E1C0B9D", "7B90B2FBE6D4B56A", "5F16C313FEDBCCC1", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "3EF0E73EB3586821"
 			rewards: [
@@ -798,7 +798,7 @@
 			y: 2.5d
 		}
 		{
-			dependencies: ["2CE189831C64C7FD", "172A7F4ED221BC39", "60D8B61F8DEBF4E8", "130446D8A60FC0D2"]
+			dependencies: ["2CE189831C64C7FD", "172A7F4ED221BC39", "1CB1F9ACBE82D32E", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "69C8374C1A840BF8"
 			rewards: [
