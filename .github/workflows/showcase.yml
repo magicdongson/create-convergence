@@ -1,5 +1,6 @@
 # Rebuilds the showcase after every push to main. It never commits to main:
 # the page goes to the "showcase-page" release and to GitHub Pages, the version you can read on GitHub to the "showcase" branch.
+# The rework's page (branch convergence-progression-rework) is published with it as the subpage "rework"; a push to that branch starts this too.
 name: Showcase
 on:
   push:
@@ -50,6 +51,16 @@ jobs:
           gh release view showcase-page >/dev/null 2>&1 || gh release create showcase-page --latest=false --title "Showcase page" \
             --notes "Everything in the pack on one page. Download create-convergence.html and open it in a browser. Rebuilt after every push to main."
           gh release upload showcase-page create-convergence.html --clobber
+      # The progression rework lives in a branch of its own and gets the subpage "rework". If it does not build, the rest is published without it.
+      - name: Add the page of the rework
+        continue-on-error: true
+        run: |
+          git clone -q --depth 100 --filter=blob:none --sparse --branch convergence-progression-rework "https://github.com/$GITHUB_REPOSITORY.git" rework
+          git -C rework sparse-checkout set tools convergence-src minecraft/mods minecraft/config/ftbquests
+          python rework/tools/showcase.py
+          cd rework/showcase
+          cp index.html create-convergence-rework.html
+          mkdir ready && mv index.html create-convergence-rework.html recipes.html recipes ready/ && mv ready ../../site/rework
       - name: Update the version on GitHub
         working-directory: showcase
         run: |
