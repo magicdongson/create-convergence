@@ -13,18 +13,36 @@ for c in python3 python3.14 python3.13 python3.12 python3.11; do
     if command -v "$c" >/dev/null && "$c" -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>/dev/null; then py=$c; break; fi
 done
 [ -n "$py" ] || stop "Python 3.11 or newer is missing. Please install it, then run this again."
-prism="${PRISM_DATA:-}"
+# where an instances folder really is: Prism can be told to keep it elsewhere
+instances_of() {
+    local sub; sub=$(sed -n 's/^InstanceDir=//p' "$1/prismlauncher.cfg" 2>/dev/null | head -n 1 | tr -d '"\r')
+    case "$sub" in "") echo "$1/instances" ;; /*) echo "$sub" ;; "~/"*) echo "$HOME/${sub#??}" ;; *) echo "$1/$sub" ;; esac
+}
+# Prism can be there twice (Flatpak and a normal package, say): take the one that was used last
+prism="${PRISM_DATA:-}"; all=()
 if [ -z "$prism" ]; then
-    for d in "${XDG_DATA_HOME:-$HOME/.local/share}/PrismLauncher" "$HOME/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher" "$HOME/Library/Application Support/PrismLauncher"; do
-        if [ -f "$d/prismlauncher.cfg" ]; then prism=$d; break; fi
+    newest=""
+    for d in "${XDG_DATA_HOME:-$HOME/.local/share}/PrismLauncher" "$HOME/.local/share/PrismLauncher" "$HOME/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher" "$HOME/Library/Application Support/PrismLauncher"; do
+        [ -f "$d/prismlauncher.cfg" ] || continue
+        all+=("$d"); used="$d/prismlauncher.cfg"
+        for f in "$d"/logs/PrismLauncher-0.log "$d"/PrismLauncher-0.log "$d"/accounts.json; do if [ "$f" -nt "$used" ]; then used=$f; fi; done
+        if [ -z "$newest" ] || [ "$used" -nt "$newest" ]; then newest=$used; prism=$d; fi
     done
 fi
-[ -n "$prism" ] || stop "Prism Launcher was not found. Install it, open it once and sign in, then run this again."
+[ -n "$prism" ] || stop "Prism Launcher was not found. Install it, open it once and sign in, then run this again.
+If it keeps its files somewhere unusual: in Prism, click Folders > Launcher Root, copy that path, and run
+  export PRISM_DATA='that path'
+before this command."
 export PRISM_DATA="$prism"
-sub=$(sed -n 's/^InstanceDir=//p' "$prism/prismlauncher.cfg" | head -n 1 | tr -d '"\r')
-case "$sub" in "") instances="$prism/instances" ;; /*) instances=$sub ;; *) instances="$prism/$sub" ;; esac
+instances=$(instances_of "$prism")
 mkdir -p "$instances"
 dir="$instances/$name"
+echo "Prism's folder: $prism"
+# an earlier run may have put the pack into the other Prism: bring it over instead of downloading it again
+for d in ${all[@]+"${all[@]}"}; do
+    other="$(instances_of "$d")/$name"
+    if [ "$d" != "$prism" ] && [ -d "$other/.git" ] && [ ! -e "$dir" ]; then echo "Moving the pack here from $other"; mv "$other" "$dir"; fi
+done
 if [ -d "$dir/.git" ]; then
     echo "Updating the pack"
     opt="$dir/minecraft/options.txt"; keep=$(mktemp)
@@ -46,6 +64,7 @@ if [ ! -f "$dir/instance.cfg" ]; then
 fi
 echo "Downloading the mods and textures (about 1 GB the first time)"
 "$py" "$dir/tools/setup.py" || stop "Not everything could be downloaded. Read the messages above, then run the same command again: it only gets what is missing."
-echo; echo "Done. Restart Prism Launcher and start \"$name\"."
+echo; echo "Done. It is in: $dir"
+echo "Close Prism Launcher completely, open it again and start \"$name\"."
 }
 main "$@"
