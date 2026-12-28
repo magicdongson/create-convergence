@@ -106,7 +106,7 @@
 	# Range: 0.0 ~ 100.0
 	shieldCost = 1.0
 	#Allows champion mobs to spawn.
-	allowChampionMobs = true
+	allowChampionMobs = false
 	#Setting this to true will make you get the recipe book for salis mundus without having to sleep first.
 	noSleep = false
 

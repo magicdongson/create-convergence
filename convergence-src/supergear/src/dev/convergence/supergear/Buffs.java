@@ -47,8 +47,15 @@ public final class Buffs {
     /** Client: what this player switched, as the server last said. */
     static Set<String> switchedHere = Set.of();
 
-    /** Client: every effect the player can switch, whether it is on or off. */
-    public static List<Buff> here() { return list(switchedHere); }
+    private static List<Object> madeFrom = List.of();
+    private static List<Buff> here = List.of();
+
+    /** Client: every effect the player can switch, whether it is on or off. The same list again until a switch or the config changes, as a screen asks every frame. */
+    public static List<Buff> here() {
+        List<Object> from = List.of(switchedHere, Config.get(Config.NEVER), Config.get(Config.OFF_AT_FIRST), Config.get(Config.BUFF_LEVEL), Config.get(Config.FLIGHT), Config.get(Config.NIGHT_VISION));
+        if (!from.equals(madeFrom)) { here = List.copyOf(list(switchedHere)); madeFrom = from; }
+        return here;
+    }
 
     /** Client: switches one effect. */
     public static void toggle(Holder<MobEffect> effect) {

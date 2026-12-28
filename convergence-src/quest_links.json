@@ -1,9 +1,9 @@
 {
+ "ar.apparatus": [
+  "wz.nugget"
+ ],
  "ar.thread": [
   "th.arcana"
- ],
- "b.firebox": [
-  "a.sheet"
  ],
  "boss.cursed.eye": [
   "c.trophy.black_steel_ingot"
@@ -11,30 +11,35 @@
  "boss.flame.eye": [
   "bn.ruby"
  ],
+ "boss.mech.eye": [
+  "b.crafter"
+ ],
  "boss.monstrous.eye": [
   "c.trophy.witherite_ingot"
- ],
- "boss.void.eye": [
-  "be.term"
  ],
  "c.cake": [
   "b.cake",
   "f.core"
  ],
  "c.crate": [
-  "be.aet",
   "b.vault"
- ],
- "c.energy": [
-  "e.alt",
-  "e.accum"
  ],
  "c.motor": [
   "e.tesla"
  ],
+ "cg.blaze": [
+  "a.chute",
+  "b.tank"
+ ],
+ "cg.engine": [
+  "b.tank"
+ ],
  "cg.hammer": [
   "v.tank",
   "v.piston"
+ ],
+ "cg.launcher": [
+  "a.chute"
  ],
  "cg.nailgun": [
   "v.tank"
@@ -62,15 +67,16 @@
   "b.crafter"
  ],
  "e.motor": [
-  "b.sheet",
-  "b.crafter"
+  "b.sheet"
+ ],
+ "e.pei": [
+  "a.chute"
+ ],
+ "e.pump": [
+  "b.pump"
  ],
  "e.servo": [
   "v.bearing"
- ],
- "e.tesla": [
-  "b.sheet",
-  "b.crafter"
  ],
  "ei.hatch": [
   "v.hatch"
@@ -101,9 +107,6 @@
  "k.cannon": [
   "b.crafter"
  ],
- "k.gbearing": [
-  "b.casing"
- ],
  "k.goggles": [
   "a.goggles"
  ],
@@ -112,9 +115,6 @@
  ],
  "k.rock": [
   "a.crush"
- ],
- "k.smart": [
-  "b.casing"
  ],
  "k.tire": [
   "a.belt"
@@ -172,6 +172,7 @@
   "b.sheet"
  ],
  "pp.jet": [
+  "b.pump",
   "b.precision"
  ],
  "pp.legs": [
@@ -181,6 +182,7 @@
   "ie.armor"
  ],
  "pp.tosaki": [
+  "b.tank",
   "b.crafter"
  ],
  "s.pyro": [
@@ -218,11 +220,11 @@
  "v.hatch": [
   "b.drain"
  ],
+ "v.trade": [
+  "a.depot"
+ ],
  "wz.casing": [
   "m.arcaneingot"
- ],
- "wz.channeler": [
-  "m.core"
  ],
  "wz.mithril": [
   "a.crush"
@@ -252,6 +254,9 @@
  ],
  "x.tea": [
   "b.spout"
+ ],
+ "x.vacuum": [
+  "a.chute"
  ],
  "z.chain": [
   "a.saw"

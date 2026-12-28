@@ -14,7 +14,7 @@ strictly better.
 
 ## 1. Audit (2026-12-22, 175 jars)
 
-**Alloy gear in the pack:** bronze, brass, constantan (this mod); steel (Create: Alloyed set, IE steel tools and armour);
+**Alloy gear in the pack:** bronze, brass, constantan (this mod); steel (Create: Alloyed set; pieces of the IE set that exist keep working);
 electrum (Oreganized, a diamond upgrade with its own "kinetic hit" perk); Advanced Netherite iron/gold/emerald/diamond
 (already have perks: mob pacifying armour and extra drops); thaumium and void metal (Thaumaturge; void already repairs
 itself); terminite and aeternium (BetterEnd); black steel tools (Cataclysm).
@@ -67,7 +67,7 @@ turns its `enableVanillaRecipeOverwrite` on, so iron/gold/diamond/netherite tool
   aeternium and the Advanced Netherite alloys.
 - **Heads:** new head items (`alloygear:<metal>_<tool>_head`) for metals without any; BetterEnd's own head items are
   cast directly (its Smithing Table recipes still work too); Create Weaponry's brass and steel heads now also make the
-  Alloy Gear brass tools and the IE steel tools (IE: with a treated wood handle, so it does not clash with Alloyed's).
+  Alloy Gear brass tools and Create: Alloyed's steel tools (Immersive Engineering's are no longer made; old ones keep their repair).
 - **Upgrade gear is upgrade-cast:** electrum (an Oreganized diamond upgrade) spouts 100 mB molten electrum onto a diamond
   head; the Advanced Netherite alloys and nimbusite spout 100 mB onto a netherite head, levitite onto a nimbusite head.
   These heads are pressed in a Basin together with the smithing template the smithing route needs. So casting never skips a

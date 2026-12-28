@@ -1,0 +1,10 @@
+{
+  "tier": 6,
+  "name": "Convergence",
+  "line": "Nothing is held back any more.",
+  "deeds": [
+    {
+      "kill": "cataclysm:netherite_monstrosity"
+    }
+  ]
+}

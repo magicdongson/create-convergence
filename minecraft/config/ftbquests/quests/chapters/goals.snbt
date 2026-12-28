@@ -678,8 +678,8 @@
 		}
 		{
 			hide_dependency_lines: true
-			id: "7F2B642737701AD3"
-			linked_quest: "65201CF1B15235C1"
+			id: "508799D367C250F5"
+			linked_quest: "0D859B6324899D20"
 			x: 11.600000000000001d
 			y: 57.550000000000004d
 			shape: "rsquare"
@@ -687,8 +687,8 @@
 		}
 		{
 			hide_dependency_lines: true
-			id: "75E992BDDC55E84F"
-			linked_quest: "0D859B6324899D20"
+			id: "70F5B3B234EB7B47"
+			linked_quest: "65201CF1B15235C1"
 			x: 14.700000000000001d
 			y: 57.550000000000004d
 			shape: "rsquare"
@@ -804,26 +804,26 @@
 		}
 		{
 			hide_dependency_lines: true
-			id: "213AB9D511E0B65C"
-			linked_quest: "0FCDFD097B46F107"
+			id: "11CF64CA931ACBF8"
+			linked_quest: "5AB81E181C9CC905"
 			x: 26.2d
-			y: 63.45d
-			shape: "rsquare"
-			size: 1.0d
-		}
-		{
-			hide_dependency_lines: true
-			id: "489B6CDD2849CCD4"
-			linked_quest: "50322B861B4D2A8D"
-			x: 29.3d
 			y: 63.45d
 			shape: "octagon"
 			size: 1.0d
 		}
 		{
 			hide_dependency_lines: true
-			id: "487830F0242C187C"
-			linked_quest: "5AB81E181C9CC905"
+			id: "5FC097C3F1261519"
+			linked_quest: "0FCDFD097B46F107"
+			x: 29.3d
+			y: 63.45d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "7F10B725994B4150"
+			linked_quest: "50322B861B4D2A8D"
 			x: 32.4d
 			y: 63.45d
 			shape: "octagon"

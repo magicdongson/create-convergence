@@ -1,0 +1,39 @@
+{
+  "name": "Slagback",
+  "base": "undead_revamp2:theheavy",
+  "min_tier": 1,
+  "chance": 0.3,
+  "biomes": [
+    "#minecraft:is_overworld"
+  ],
+  "health": 160,
+  "hit": 13,
+  "notice": "minecraft:entity.ravager.roar",
+  "sign": {
+    "closed": "minecraft:polished_blackstone",
+    "open": "minecraft:magma_block",
+    "size": [
+      0.8,
+      0.8,
+      0.8
+    ],
+    "height": 1.35,
+    "behind": 0.55
+  },
+  "moves": [
+    {
+      "id": "closed_plates",
+      "front": 0.2
+    },
+    {
+      "id": "pour",
+      "windup": 30,
+      "ticks": 80,
+      "rest": 160,
+      "length": 5,
+      "damage": 4,
+      "open": 100
+    }
+  ],
+  "loot": "worldtiers:elites/slagback"
+}

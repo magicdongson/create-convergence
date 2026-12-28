@@ -1,0 +1,34 @@
+{
+  "type": "create:crushing",
+  "processing_time": 250,
+  "ingredients": [
+    {
+      "item": "betterend:dragon_bone_block"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:bone_meal",
+      "count": 6
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "count": 3,
+      "chance": 0.5
+    },
+    {
+      "id": "betterend:ender_dust",
+      "chance": 0.25
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterend"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

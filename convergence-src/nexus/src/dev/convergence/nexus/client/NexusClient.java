@@ -71,6 +71,7 @@ public final class NexusClient {
             }
         }));
         NeoForge.EVENT_BUS.register(NexusClient.class);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RecipesUpdatedEvent e) -> RecipeBook.reloaded());
         // the last one to look at a tooltip: other mods, Flavor Buffs too, add their effects as late as they can
         bus.addListener((net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent e) -> e.enqueueWork(() -> NeoForge.EVENT_BUS.register(Descriptions.class)));
         dev.convergence.nexus.client.tools.ToolHud.init();

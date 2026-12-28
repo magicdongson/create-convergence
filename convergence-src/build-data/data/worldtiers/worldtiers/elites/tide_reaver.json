@@ -1,0 +1,53 @@
+{
+  "name": "Tide Reaver",
+  "base": "cataclysm:deepling_brute",
+  "min_tier": 5,
+  "chance": 0.1,
+  "instead_of": {
+    "cataclysm:deepling": 0.03
+  },
+  "biomes": [
+    "#minecraft:is_deep_ocean"
+  ],
+  "health": 180,
+  "hit": 21,
+  "scale": 1.2,
+  "notice": "minecraft:entity.drowned.ambient_water",
+  "sign": {
+    "closed": "minecraft:horn_coral_block",
+    "open": "minecraft:horn_coral_block",
+    "ring": 4,
+    "size": [
+      0.3,
+      0.5,
+      0.3
+    ],
+    "height": 1.1,
+    "behind": 1.75,
+    "shine": "closed"
+  },
+  "moves": [
+    {
+      "id": "beached",
+      "takes": 1.5,
+      "gives": 0.5
+    },
+    {
+      "id": "undertow",
+      "windup": 30,
+      "ticks": 60,
+      "rest": 180,
+      "range": 14,
+      "pull": 0.15
+    },
+    {
+      "id": "harpoon",
+      "windup": 30,
+      "ticks": 5,
+      "rest": 140,
+      "range": 16,
+      "damage": 14
+    }
+  ],
+  "loot": "worldtiers:elites/tide_reaver"
+}

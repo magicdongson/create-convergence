@@ -194,7 +194,7 @@
 		blazeForgerMaxLevelExtension = 1
 		#.
 		#If Super Enchanting and Super Forging ignores enchantment compatibility
-		ignoreEnchantmentCompatibility = true
+		ignoreEnchantmentCompatibility = false
 		#.
 		#If Enchantment extraction respects over-capped level
 		extractEnchantmentRespectLevelExtension = false

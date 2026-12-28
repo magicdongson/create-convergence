@@ -2,6 +2,7 @@
 """Start a private test game, without Prism and without a window on the desktop.
 usage: run.py <name> <what> [--mods list.txt | --all | --only modid,modid] [--without substring]... [--heap GB] [--user Name] [--sync dir] [--packs] [--script file] [--shaders zip] [--jar file]...
 --only takes the named mods and whatever they require. --packs loads the pack's resource packs, --shaders FILE plays with that shader pack. "script" plays the lines of a file, see Script.java.
+--config DIR takes the settings from there, --world DIR puts a copy of that world into the game as "nexustest".
 The game folder is <instance>/testrun/<name>. Only the game started here is ever stopped.
 Linux needs gamescope. On Windows the game runs on a desktop of its own that is never shown, at idle priority on half of the processors.
 PRISM_DATA is Prism's folder if this is not an instance in it, PACK_MODS the mods folder to use instead of minecraft/mods."""
@@ -11,6 +12,7 @@ ap.add_argument("name"); ap.add_argument("what"); ap.add_argument("--mods"); ap.
 ap.add_argument("--without", action="append", default=[]); ap.add_argument("--heap", default="4"); ap.add_argument("--user", default="NexusTester")
 ap.add_argument("--sync", default=""); ap.add_argument("--timeout", type=int, default=900); ap.add_argument("--part", default="")
 ap.add_argument("--only", default=""); ap.add_argument("--jar", action="append", default=[]); ap.add_argument("--packs", action="store_true"); ap.add_argument("--script", default=""); ap.add_argument("--shaders", default="")
+ap.add_argument("--config", default=""); ap.add_argument("--world", default="")
 a = ap.parse_args()
 inst = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 win = os.name == "nt"
@@ -55,7 +57,8 @@ for j in ("nexus.jar", "nexustest.jar", "questitems.jar"):
     if os.path.exists(f"{run}/mods/{j}"): os.unlink(f"{run}/mods/{j}")
     shutil.copy(f"{inst}/convergence-src/{j[:-4]}/{j}", f"{run}/mods/{j}")
 for j in a.jar: shutil.copy(j, run + "/mods/")
-shutil.copytree(src + "/config", run + "/config", ignore=shutil.ignore_patterns("nexus-*"))
+shutil.copytree(a.config or src + "/config", run + "/config", ignore=shutil.ignore_patterns("nexus-*"))
+if a.world: shutil.copytree(a.world, run + "/saves/nexustest")
 if os.path.exists(src + "/config/nexus-default-keys.txt"): shutil.copy(src + "/config/nexus-default-keys.txt", run + "/config/")
 if a.shaders:
     pack = "Eclipse Convergence.zip"; os.makedirs(run + "/shaderpacks"); shutil.copy(a.shaders, f"{run}/shaderpacks/{pack}")

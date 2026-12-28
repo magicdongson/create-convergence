@@ -564,7 +564,8 @@ ASHEN_ON = True
 ASHEN_STRENGTH = 1.0           # 0 = leave textures alone, 1 = full Ashen transform
 ASHEN_INCLUDE: list[str] = []  # non-empty = ONLY these namespaces
 ASHEN_VANILLA = True           # also recolour vanilla 1.21.1 block textures that no source pack provides
-ASHEN_EXCLUDE = {              # functional / data / tinted / library textures that must keep their exact pixels
+ASHEN_OURS = {"flavorbuffs", "brassterminal", "wildorchard", "nexus", "firebox", "alloygear", "supergear", "convergence", "craftingtree", "comforts"}  # drawn in Ashen's colours by us
+ASHEN_EXCLUDE = ASHEN_OURS | {              # functional / data / tinted / library textures that must keep their exact pixels
     "minecraft", "ftbquests", "jei", "iris", "sodium", "embeddium", "rubidium", "oculus", "emi", "rei", "xaeros_minimap",
     "moonlight", "framedblocks", "sereneseasons", "delicate_dyes", "rustling_leaves", "backpacked", "icys-better-horses",
 }
@@ -706,6 +707,7 @@ if ASHEN_ON and ASHEN_STRENGTH > 0:
     if ASHEN_VANILLA:
         _jl.append(("vanilla", VAN_JAR))
     _tint = _tinted_textures([j for j in _jl if j[0] != "vanilla"])
+    _raw: dict[str, bytes] = {}      # what was recoloured, for the rules afterwards
     decisions: dict[str, str] = {}   # texture path -> "ok" | skip reason (dumped when ASHEN_DEBUG is set)
     for _label, _z in _jl:
         for _n in _z.namelist():
@@ -738,10 +740,25 @@ if ASHEN_ON and ASHEN_STRENGTH > 0:
                 ashen_skip[_ns] = ashen_skip.get(_ns, 0) + 1
                 continue
             decisions[_n] = "ok"
-            files[_n] = _d
+            files[_n], _raw[_n] = _d, _z.read(_n)
             if _n + ".mcmeta" in _z.namelist() and _n + ".mcmeta" not in files:
                 files[_n + ".mcmeta"] = _z.read(_n + ".mcmeta")
             ashen_log[_ns] = ashen_log.get(_ns, 0) + 1
+    # rock behind ores, copied shades, Create's copper, strong colours: convergence-src/tools/ashen_rules.py
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "convergence-src", "tools"))
+    import ashen_rules
+    _rules = ashen_rules.Rules(lambda n: VAN_JAR.read(n) if n in VAN_NAMES else None, files.get)
+    _hosts = {}
+    for _n, _b in _raw.items():
+        _m = re.match(r"assets/([^/]+)/textures/blocks?/(.+)\.png$", _n)
+        if _m[1] == "minecraft":
+            continue
+        _px, _h = _rules.finish(ashen_rules.load(_b), ashen_rules.load(files[_n]), _m[1], _m[2])
+        files[_n] = ashen_rules.png(_px)
+        if _h:
+            _hosts[_n] = _h
+    files[ashen_rules.HOSTS] = json.dumps({"onto": _hosts, "look": {}}, indent=0, sort_keys=True).encode()
+    log.append(f"on Ashen's own rock: {len(_hosts)} textures")
     if os.environ.get("ASHEN_DEBUG"):
         json.dump(decisions, open(os.environ["ASHEN_DEBUG"], "w"))
     log.append(f"ashenify: {sum(ashen_log.values())} textures recoloured (strength {ASHEN_STRENGTH}), {sum(ashen_skip.values())} skipped (tinted/data/odd size)")

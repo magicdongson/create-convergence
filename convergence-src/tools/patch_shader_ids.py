@@ -2,15 +2,20 @@
 """Patch the Eclipse shader pack so modded snow/ice/moss slabs and modded leaves get the same SSS ids as their vanilla
 counterparts. Reads the original zip, writes "Eclipse Convergence.zip" (and a copy of its .zip.txt option file) next to it;
 the original is never touched. New ids are PREFIXED to the matching `block.N=` line (always safe, even with `\\` continuations
-or `#define` macros).
+or `#define` macros). Modded plants, moss, ice, crystals and ores get ids too, see GROUPS and ore().
+
 Usage: patch_shader_ids.py [shaderpacks dir] [mods dir]   (defaults relative to this file: ../../minecraft/...)
+The finished pack also holds edits made by hand (the solar eclipse, solid particles). So when "Eclipse Convergence.zip" is there
+already, only its block ids are made anew and every other file stays as it is. --all makes everything from the original and
+LOSES those edits.
 Then set  shaderPack=Eclipse Convergence.zip  in minecraft/config/iris.properties (back it up first)."""
-import glob, os, re, shutil, sys, zipfile
+import collections, glob, io, os, re, shutil, sys, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MC = os.path.normpath(os.path.join(HERE, "..", "..", "minecraft"))
-SP = sys.argv[1] if len(sys.argv) > 1 else os.path.join(MC, "shaderpacks")
-MODS = sys.argv[2] if len(sys.argv) > 2 else os.path.join(MC, "mods")
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")] if __name__ == "__main__" else []
+SP = ARGS[0] if ARGS else os.path.join(MC, "shaderpacks")
+MODS = ARGS[1] if len(ARGS) > 1 else os.environ.get("PACK_MODS") or os.path.join(MC, "mods")
 SRC = os.path.join(SP, "Eclipse Original.zip")
 DST = os.path.join(SP, "Eclipse Convergence.zip")
 
@@ -18,11 +23,22 @@ DST = os.path.join(SP, "Eclipse Convergence.zip")
 EXTRA = {
     79: ["terrain_slabs:packed_ice_slab", "terrain_slabs:blue_ice_slab"],          # strong sss (packed_ice, blue_ice)
     82: ["terrain_slabs:snow_slab", "terrain_slabs:snow_on_top", "terrain_slabs:moss_slab"],  # weak sss (snow_block, moss_block)
-    336: ["terrain_slabs:ice_slab"],                                                # ice / frosted_ice
+    336: ["terrain_slabs:ice_slab", "betterend:emerald_ice", "oreganized:grooved_ice"],                                                # ice / frosted_ice
 }
-LEAVES = 56                                                                         # leaves (waving + sss)
-LEAF_RE = re.compile(r"^assets/([^/]+)/blockstates/([^/]+_leaves)\.json$")
-SKIP_NS = {"minecraft", "convergence"}
+SKIP_NS = {"minecraft", "convergence", "byg", "biomeswevegone"}
+# what light passes through, by name: (group, id, names). visual_audit.py uses the same table.
+GROUPS = [("leaves", 56, r"(leaves|leaf_pile|foliage)$"),
+          ("saplings", 15, r"(sapling|seedling)$"),
+          ("plants", 54, r"(flower|grass|fern|bush|crop|plant|roots|sprouts|reeds?|cattail|clover|bloom|petals|lily|tulip|orchid|lavender|berries|vines?|moss_carpet|lichen|thistle|mushroom|fungus|shroom|kelp|seagrass|anemone|coral|wheat|tomatoes|cabbages|onions)$"),
+          ("snow, moss, wool, melon, mushroom blocks", 82, r"(snow_block|snow_slab|moss_block|moss|wool|(?<!stone_)melon|pumpkin|hay_block|bale|mushroom_block|shroom_block|cap|wart_block|honeycomb_block|sail|cushion|petal_block|cobweb)$"),
+          ("ice", 79, r"(^|[_:])ice$"),
+          ("crystals", 82, r"(crystal|cluster|amethyst|crystal_block|geode|shard_block|amber_block|budding_\w+)$"),
+          ("wax, jelly, flesh", 82, r"(wax_block|slime_block|jelly|flesh_block|tallow_block|cheese_block|cheesecake|cake)$")]
+NOT = re.compile(r"(stone|plank|brick|_log|_wood|_ore$|_pot$|potted_|stem|stairs|_wall$|fence|glass|door|sign|button|pressure|lamp|lantern|_bookshelf|grindstone|table|crate|stuffed_|ladder|gate|chest|chair|stool|barrel|taburet|umbrella_tree_cluster|altar)")
+ORE = re.compile(r"(^|_)ore(_|$)|^bostro(xore|kestone)$")
+# plants stand on one block and sway as a whole (54). These hang, float, are stiff or grow in columns: light, but no movement (81)
+STIFF = re.compile(r"vine|coral|lily|lotus|chorus|mushroom|shroom|fungus|anemone|kelp|_plant$|lichen|pillar|petal_block|jelly|stalk|wall|ceiling|eye_")
+STAND = re.compile(r"(cross|crop|flower|grass)", re.I)
 
 
 HDR = "#if defined HDR_MOD_INSTALLED && defined HDR_ENABLED"
@@ -61,26 +77,113 @@ def hdr(path, src):
     return src.replace("\n", "\r\n") if crlf else src
 
 
-def modded_leaves():
-    out = set()
-    for j in sorted(glob.glob(os.path.join(MODS, "*.jar"))):
+def ore(name):
+    """The glow that vanilla's ores have (id 502). Chert is so yellow and bright that the rock itself would glow, not the ore."""
+    return bool(ORE.search(name)) and not name.startswith("chert_")
+
+
+def mod_files():
+    """{path: bytes} of the mods' blockstates and block models."""
+    out = {}
+
+    def walk(z):
+        for n in z.namelist():
+            if re.match(r"assets/[^/]+/(blockstates/|models/block/).+\.json$", n):
+                out.setdefault(n, z.read(n))
+            elif n.endswith(".jar") and "META-INF/jarjar" in n:
+                walk(zipfile.ZipFile(io.BytesIO(z.read(n))))
+    for j in sorted(glob.glob(os.path.join(glob.escape(MODS), "*.jar"))):
         try:
-            for n in zipfile.ZipFile(j).namelist():
-                m = LEAF_RE.match(n)
-                if m and m[1] not in SKIP_NS:
-                    out.add(f"{m[1]}:{m[2]}")
-        except Exception:
+            walk(zipfile.ZipFile(j))
+        except zipfile.BadZipFile:
             pass
     return out
 
 
+def stands(files, ns, name):
+    """Is it drawn as a plant (crossed planes)? Read from its models."""
+    try:
+        text = files[f"assets/{ns}/blockstates/{name}.json"].decode("utf-8", "replace")
+    except KeyError:
+        return False
+    for m in re.findall(r'"model"\s*:\s*"([^"]+)"', text)[:4]:
+        for _ in range(6):
+            mns, _, path = m.rpartition(":")
+            if STAND.search(path.rsplit("/", 1)[-1]) and mns in ("", "minecraft"):
+                return True
+            b = files.get(f"assets/{mns or 'minecraft'}/models/{path}.json")
+            par = b and re.search(r'"parent"\s*:\s*"([^"]+)"', b.decode("utf-8", "replace"))
+            if not par:
+                break
+            m = par[1]
+    return False
+
+
+def modded(files, taken):
+    """{id: [blocks]} for every modded block that needs one and has none."""
+    out = collections.defaultdict(list)
+    for n in sorted(files):
+        m = re.match(r"assets/([^/]+)/blockstates/([^/]+)\.json$", n)
+        if not m or m[1] in SKIP_NS or f"{m[1]}:{m[2]}" in taken:
+            continue
+        ns, name = m.groups()
+        block = f"{ns}:{name}"
+        if ore(name):
+            out[502].append(block)
+            continue
+        i = next((i for _, i, rx in GROUPS if re.search(rx, block)), None)
+        if i is None or NOT.search(name):
+            continue
+        if i == 54:
+            text = files[n].decode("utf-8", "replace")
+            if "half=lower" in text and "half=upper" in text and not STIFF.search(name):   # two blocks high: they bend together
+                out[13].append(block + ":half=lower")
+                out[14].append(block + ":half=upper")
+                continue
+            if STIFF.search(name) or not stands(files, ns, name):
+                i = 81
+        out[i].append(block)
+    return out
+
+
+def tidy(text):
+    """Without the comment lines inside a list that goes on with a backslash. Iris turns such a comment into an empty line, which
+    ends the list: every block after it lost its id (29 leaves of Nature's Spirit)."""
+    out, going = [], False
+    for l in text.split("\n"):
+        if going and re.match(r"\s*#(?!\s*(if|ifdef|ifndef|elif|else|endif|define|undef)\b)", l):
+            continue
+        out.append(l)
+        going = l.rstrip("\r").rstrip().endswith("\\")
+    return "\n".join(out)
+
+
+def ids_of(text):
+    """{block: ids} as the game reads the lists (state conditions cut off)."""
+    out, key = collections.defaultdict(set), None
+    for l in text.split("\n"):
+        l = l.rstrip()
+        m = re.match(r"block\.(\d+)\s*=(.*)", l)
+        if m:
+            key, l = int(m[1]), m[2]
+        if key is not None:
+            for w in l.rstrip("\\").split():
+                w = w.split(":")
+                out[":".join(w[:2]) if len(w) > 1 and "=" not in w[1] else "minecraft:" + w[0]].add(key)
+        if not l.endswith("\\"):
+            key = None
+    return out
+
+
 def main():
+    everything = "--all" in sys.argv or not os.path.exists(DST)
     zin = zipfile.ZipFile(SRC)
     name = next(n for n in zin.namelist() if n.endswith("shaders/block.properties"))
-    text = zin.read(name).decode("utf-8")
-    present = set(re.findall(r"[^\s\\]+", text))
+    text = tidy(zin.read(name).decode("utf-8"))
     extra = {k: list(v) for k, v in EXTRA.items()}
-    extra[LEAVES] = sorted(modded_leaves())
+    present = set(re.findall(r"[^\s\\]+", text))
+    for k, v in modded(mod_files(), set(ids_of(text)) | {b for v in EXTRA.values() for b in v}).items():
+        extra[k] = extra.get(k, []) + v
     lines = text.split("\n")
     added = {}
     for i, l in enumerate(lines):
@@ -125,6 +228,8 @@ def main():
             new = new.replace("(data_in.blockID == 502 ?", "(blockID == 502 ?")
         if new != src:
             patches[f] = new
+    if not everything:   # keep what was edited by hand: every file but the list of ids comes from the finished pack
+        zin, patches = zipfile.ZipFile(DST), {}
     tmp = DST + ".tmp"
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
         for it in zin.infolist():
@@ -135,13 +240,17 @@ def main():
             else:
                 data = zin.read(it.filename)
             zout.writestr(it, data)
+    zin.close()
     os.replace(tmp, DST)
     if os.path.exists(SRC + ".txt") and not os.path.exists(DST + ".txt"):
         shutil.copy(SRC + ".txt", DST + ".txt")
     for n, v in sorted(added.items()):
         print(f"block.{n}: +{len(v)} ids" + (f" ({', '.join(v[:6])}{' ...' if len(v) > 6 else ''})" if len(v) else ""))
-    print("emissive-ore gate patched in:", ", ".join(os.path.basename(f) for f in sorted(patches)) or "NOTHING (check Eclipse version)")
+    if everything:
+        print("NOTE: made from the original. The edits by hand (solar eclipse, solid particles) are not in it.")
+        print("emissive-ore gate patched in:", ", ".join(os.path.basename(f) for f in sorted(patches)) or "NOTHING (check Eclipse version)")
     print("wrote", DST)
 
 
-main()
+if __name__ == "__main__":
+    main()

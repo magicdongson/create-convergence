@@ -32,8 +32,8 @@ chapter("occult", "&5Occultism", O + "dictionary_of_spirits", "magic", "Chalk ci
       ["oc.chalk", "oc.bowl", "oc.foliot", "ie.ores"], 10, 0, size=1.5, sh="gear", icon="immersiveengineering:dust_iron", sub="The first ritual", xp=100),
     Q("oc.lumber", f"item:{O}book_of_calling_foliot_lumberjack", "Foliot Lumberjack", "Cuts the trees in its area, replants them and fills a chest. The ritual takes an axe, three kinds of sapling and a &5Stable Otherworld Sapling&r, which another Foliot trades for the natural kind.\n"
       "Its Book of Calling sets the work area and the chest.", "oc.crusher", 10, -2, opt=True),
-    Q("oc.colour", f"item:{O}chalk_gold+item:{O}chalk_purple", "Yellow and Purple", "&eYellow&r chalk is for spirits in living bodies: glowstone and gold dust. Summon a &5Possessed Endermite&r with it, by throwing an egg when the ritual asks, and it drops End Stone.\n"
-      "&5Purple&r chalk is for spirits in items: crushed End Stone and obsidian dust. Your crusher makes these dusts.\n@card:occultism:crafting/chalk_purple_impure", "oc.crusher", 12, 0, size=1.25, sh="hexagon", xp=80),
+    Q("oc.colour", f"item:{O}chalk_gold+item:{O}chalk_purple", "Yellow and Purple", "&eYellow&r chalk is for spirits in living bodies: glowstone and gold dust. Summon a &5Possessed Endermite&r with it, by throwing an egg when the ritual asks, and it drops ender pearls.\n"
+      "&5Purple&r chalk is for spirits in items: ender dust and obsidian dust. Your crusher makes both, and a pearl gives the ender dust.\n@card:occultism:crafting/chalk_purple_impure", "oc.crusher", 12, 0, size=1.25, sh="hexagon", xp=80),
     Q("oc.gem", f"item:{O}spirit_attuned_gem", None, "Throw a diamond into Spiritfire. An Ars Nouveau &dImbuement Chamber&r does it too.\n@img:cd_attuned", "oc.fire", 4, 4, xp=50),
     Q("oc.rod", f"item:{O}divination_rod", None, "Finds Otherworld blocks. Sneak and use it on a normal block, then hold it to search:\nAndesite finds Otherstone. Oak wood or leaves find an underground &5Otherworld Grove&r. Netherrack finds &dIesnium&r.\n"
       "Craft it from an attuned gem, two glass and two gold ingots.", "oc.gem", 4, 6),

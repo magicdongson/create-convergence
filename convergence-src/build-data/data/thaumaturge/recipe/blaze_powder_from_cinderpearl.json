@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thaumaturge:cinderpearl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "create:cinder_flour"
+  }
+}

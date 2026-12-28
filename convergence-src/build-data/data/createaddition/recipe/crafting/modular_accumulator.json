@@ -12,7 +12,7 @@
       "item": "create:brass_casing"
     },
     "C": {
-      "item": "createaddition:capacitor"
+      "item": "immersiveengineering:component_electronic"
     },
     "R": {
       "tag": "c:rods/copper"

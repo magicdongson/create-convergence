@@ -57,7 +57,7 @@ WISHES = [  # band, colour, then: key, icon, title, hint, quests from easiest to
     ("Growing stronger", (225, 110, 120), [
         ("armor", "minecraft:iron_chestplate", "I want stronger armor",
          "Every world hides a better metal. Dinosaurs and bosses leave behind armor with powers of its own.",
-         "bn.armor f.armor pp.chest x.helm uf.narmor"),
+         "bn.armor f.armor pp.chest uf.narmor x.helm"),
         ("spells", "minecraft:blaze_powder", "I want to cast spells",
          "There are four kinds of magic. You can invent spells, collect them, study for them, or let a spirit do the work.",
          "ar.book th.workbench m.book s.staff oc.djinni"),
@@ -66,7 +66,7 @@ WISHES = [  # band, colour, then: key, icon, title, hint, quests from easiest to
          "ei.template ar.apparatus be.pedestal ei.enchanter ei.forger"),
         ("bosses", "minecraft:netherite_sword", "I want to fight something big",
          "Some giants roam freely, others wait to be found. What they drop goes into the best gear in the pack.",
-         "f.crusher boss.deadking g.intro boss.firelord uf.warden"),
+         "f.crusher boss.deadking uf.warden g.intro boss.firelord"),
     ]),
 ]
 LABEL = {

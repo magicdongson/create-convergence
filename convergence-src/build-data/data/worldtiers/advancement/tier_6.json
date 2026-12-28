@@ -1,0 +1,17 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": "Convergence",
+    "description": "Nothing is held back any more.",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "tier": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "worldtiers:tier_5"
+}

@@ -1,0 +1,92 @@
+id	age	slots	effect	source
+aeronauticswinds:captains_hat	1	goggles/head	not checked	item tags curios:*
+ars_nouveau:alchemists_crown	4	head	not checked	item tags curios:*
+ars_nouveau:amulet_of_mana_boost	4	necklace	more mana	item tags curios:*; class, language file or attributes for the effect
+ars_nouveau:amulet_of_mana_regen	4	necklace	mana regeneration	item tags curios:*; class, language file or attributes for the effect
+ars_nouveau:belt_of_levitation	5	belt	not checked	item tags curios:*
+ars_nouveau:belt_of_unstable_gifts	4	belt	not checked	item tags curios:*
+ars_nouveau:jump_ring	4	ring	not checked	item tags curios:*
+ars_nouveau:ring_of_greater_discount	4	ring	not checked	item tags curios:*
+ars_nouveau:ring_of_lesser_discount	4	ring	not checked	item tags curios:*
+ars_nouveau:shapers_focus	4	an_focus	not checked	item tags curios:*
+ars_nouveau:summon_focus	4	an_focus	not checked	item tags curios:*
+cataclysm:belt_of_beginner	0	waist	not checked	item tags curios:*
+cataclysm:berserker_soul_amulet	2	necklace	not checked	item tags curios:*
+cataclysm:blazing_grips	6	hands	chance of Blazing Brand on hit	item tags curios:*; class, language file or attributes for the effect
+cataclysm:chitin_claw	2	hands	not checked	item tags curios:*
+cataclysm:draugr_head	2	head	not checked	item tags curios:*
+cataclysm:kobolediator_skull	2	head	not checked	item tags curios:*
+cataclysm:ring_of_grudged	2	ring/rings	not checked	item tags curios:*
+cataclysm:sticky_gloves	0	hands	stops Koboleton theft	item tags curios:*; class, language file or attributes for the effect
+cataclysm:sturdy_boots	2	feet	walks on powder snow	item tags curios:*; class, language file or attributes for the effect
+create:goggles	1	head	not checked	item tags curios:*
+farmers_spell:foodgeist_ring	4	ring	eats twice as fast; while well fed +75 mana, +10% move, attack and mining speed	item tags curios:*; class, language file or attributes for the effect
+farmers_spell:lasagnowledge	3	spellbook	not checked	item tags curios:*
+farmers_spell:tiramisu	0	spellbook	not checked	item tags curios:*
+farmers_spell:wheat_book	0	spellbook	not checked	item tags curios:*
+immersiveengineering:earmuffs	1	head	not checked	item tags curios:*
+immersiveengineering:powerpack	1	back	not checked	item tags curios:*
+irons_spellbooks:affinity_ring	4	ring	not checked	item tags curios:*
+irons_spellbooks:amethyst_resonance_charm	0	necklace	not checked	item tags curios:*
+irons_spellbooks:betrayer_signet	6	ring	more damage against targets with much mana	item tags curios:*; class, language file or attributes for the effect
+irons_spellbooks:blaze_spell_book	2	spellbook	not checked	item tags curios:*
+irons_spellbooks:cast_time_ring	4	ring	cast time -15%	item tags curios:*; class, language file or attributes for the effect
+irons_spellbooks:concentration_amulet	4	necklace	long casts cannot be interrupted	item tags curios:*; class, language file or attributes for the effect
+irons_spellbooks:conjurers_talisman	4	necklace	summon damage +15%	item tags curios:*; class, language file or attributes for the effect
+irons_spellbooks:cooldown_ring	4	ring	cooldown -15%	item tags curios:*; class, language file or attributes for the effect
+irons_spellbooks:copper_spell_book	0	spellbook	not checked	item tags curios:*
+irons_spellbooks:cursed_doll_spell_book	4	spellbook	not checked	item tags curios:*
+irons_spellbooks:diamond_spell_book	3	spellbook	not checked	item tags curios:*
+irons_spellbooks:dragonskin_spell_book	3	spellbook	not checked	item tags curios:*
+irons_spellbooks:druidic_spell_book	4	spellbook	not checked	item tags curios:*
+irons_spellbooks:emerald_stoneplate_ring	4	ring	+25% experience	item tags curios:*; class, language file or attributes for the effect
+irons_spellbooks:evoker_spell_book	0	spellbook	not checked	item tags curios:*
+irons_spellbooks:expulsion_ring	4	ring	gust when hit	item tags curios:*; class, language file or attributes for the effect
+irons_spellbooks:fireward_ring	4	ring	no fire damage	item tags curios:*; class, language file or attributes for the effect
+irons_spellbooks:frostward_ring	4	ring	no freezing	item tags curios:*; class, language file or attributes for the effect
+irons_spellbooks:gold_spell_book	2	spellbook	not checked	item tags curios:*
+irons_spellbooks:greater_conjurers_talisman	4	necklace	summons that time out cause no cooldown	item tags curios:*; class, language file or attributes for the effect
+irons_spellbooks:heavy_chain_necklace	4	necklace	spell resistance +15%	item tags curios:*; class, language file or attributes for the effect
+irons_spellbooks:ice_spell_book	4	spellbook	not checked	item tags curios:*
+irons_spellbooks:invisibility_ring	4	ring	not checked	item tags curios:*
+irons_spellbooks:iron_spell_book	0	spellbook	not checked	item tags curios:*
+irons_spellbooks:mana_ring	4	ring	+100 mana	item tags curios:*; class, language file or attributes for the effect
+irons_spellbooks:necronomicon_spell_book	6	spellbook	not checked	item tags curios:*
+irons_spellbooks:netherite_spell_book	3	spellbook	not checked	item tags curios:*
+irons_spellbooks:poisonward_ring	4	ring	no poison	item tags curios:*; class, language file or attributes for the effect
+irons_spellbooks:rotten_spell_book	4	spellbook	not checked	item tags curios:*
+irons_spellbooks:silver_ring	4	ring	+25 mana	item tags curios:*; class, language file or attributes for the effect
+irons_spellbooks:teleportation_amulet	5	necklace	evasion for 3 s after a teleport	item tags curios:*; class, language file or attributes for the effect
+irons_spellbooks:villager_spell_book	4	spellbook	not checked	item tags curios:*
+irons_spellbooks:visibility_ring	4	ring	not checked	item tags curios:*
+irons_spellbooks:wicked_bone_ring	6	ring	spell projectiles bounce once more	item tags curios:*; class, language file or attributes for the effect
+kaleidoscope_cookery:straw_hat	0	head	not checked	item tags curios:*
+kaleidoscope_cookery:straw_hat_flower	0	head	not checked	item tags curios:*
+legendarysurvivaloverhaul:cold_resistance_ring	2	ring	not checked	item tags curios:*
+legendarysurvivaloverhaul:first_aid_supplies	0	charm	not checked	item tags curios:*
+legendarysurvivaloverhaul:heat_resistance_ring	0	ring	not checked	item tags curios:*
+legendarysurvivaloverhaul:nether_chalice	2	necklace	not checked	item tags curios:*
+legendarysurvivaloverhaul:sponge	0	body	not checked	item tags curios:*
+legendarysurvivaloverhaul:thermal_resistance_ring	2	ring	not checked	item tags curios:*
+legendarysurvivaloverhaul:water_purifier	0	head	not checked	item tags curios:*
+occultism:ender_satchel	4	belt	not checked	item tags curios:*
+occultism:familiar_ring	4	ring	not checked	item tags curios:*
+occultism:otherworld_goggles	0	head	shows otherworld blocks	item tags curios:*; class, language file or attributes for the effect
+occultism:satchel	0	belt	not checked	item tags curios:*
+occultism:storage_remote	4	hands	not checked	item tags curios:*
+occultism:true_sight_staff	6	hands	not checked	item tags curios:*
+thaumaturge:amulet_fancy	0	necklace	not checked	item tags curios:*
+thaumaturge:amulet_mundane	2	necklace	not checked	item tags curios:*
+thaumaturge:amulet_vis_crafted	4	necklace	not checked	item tags curios:*
+thaumaturge:charm_undying	4	charm	totem that can be used again	item tags curios:*; class, language file or attributes for the effect
+thaumaturge:cloud_ring	4	ring	higher jumps, softer falls	item tags curios:*; class, language file or attributes for the effect
+thaumaturge:curiosity_band	4	head	not checked	item tags curios:*
+thaumaturge:focus_pouch	2	belt	not checked	item tags curios:*
+thaumaturge:girdle_fancy	0	belt	not checked	item tags curios:*
+thaumaturge:girdle_mundane	2	belt	not checked	item tags curios:*
+thaumaturge:goggles_revealing	2	head	not checked	item tags curios:*
+thaumaturge:ring_fancy	0	ring	not checked	item tags curios:*
+thaumaturge:ring_mundane	2	ring	not checked	item tags curios:*
+thaumaturge:thaumostatic_harness	4	back	flight	item tags curios:*; class, language file or attributes for the effect
+thaumaturge:verdant_charm	4	charm	not checked	item tags curios:*
+thaumaturge:voidseer_charm	4	charm	not checked	item tags curios:*

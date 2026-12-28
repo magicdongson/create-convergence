@@ -40,18 +40,19 @@ chapter("castforge", "&6Cast and Forge", W + "iron_pickaxe_head", "tech", "Creat
     Q("cw.mace", f"item:{W}diamond_mace", None, "Diamond does not melt. Press three diamonds into the iron head in a Basin.\n@card:convergence:compacting/diamond_mace_head", "cw.weapons", 12, 3, opt=True),
 
     Q("an.iron", f"item:{AN}netherite_iron_ingot", "Advanced Netherite", "Four more tiers above netherite. Each ingot is the last one plus its material: "
-      "netherite with iron, then gold, then emerald, then diamond.\n@img:st_advnether\n"
-      "---\nEvery tier has tools, armor and a storage block, and repairs with its own ingot.", "bn.intro", 0, -5, size=1.25, sh="hexagon", xp=80),
+      
+      "netherite with iron, then gold, then emerald, then diamond. From gold on, each also takes one ingot of a rarer metal: &dmithril&r, &6iesnium&r, &bnimbusite&r.\n@img:st_advnether\n"
+      "---\nEvery tier has tools, armor and a storage block, and repairs with its own ingot.", "e.netherite", 0, -5, size=1.25, sh="hexagon", xp=80),
     Q("an.smith", f"item:{AN}netherite_iron_pickaxe", "Smithing Up", "Upgrade a netherite tool or armor piece at a &6Smithing Table&r with the next ingot and a "
       "&6Netherite Upgrade Smithing Template&r, one tier at a time. Each upgrade uses a template.\n"
       "Netherite-Iron armor keeps &ePhantoms&r calm. The pickaxe has a 20% chance of extra raw iron from iron ore, and the sword gets more phantom membranes.",
       "an.iron", 2, -5, xp=80),
     Q("an.gold", f"item:{AN}netherite_gold_ingot", None, "Netherite-Gold armor keeps &ePiglins&r calm, and piglins want to pick up its items. "
-      "The pickaxe finds extra gold, and the sword gets extra gold from piglins.", "an.smith", 4, -5),
+      "The pickaxe finds extra gold, and the sword gets extra gold from piglins.", ["an.smith", "m.mithril"], 4, -5),
     Q("an.emerald", f"item:{AN}netherite_emerald_ingot", None, "Netherite-Emerald armor keeps &eEndermen&r calm. The pickaxe has a 40% chance of an extra emerald, "
-      "and the sword gets extra ender pearls.", "an.gold", 6, -5),
+      "and the sword gets extra ender pearls.", ["an.gold", "oc.iesnium"], 6, -5),
     Q("an.diamond", f"item:{AN}netherite_diamond_ingot", None, "The top tier. Its armor calms phantoms, piglins and endermen all at once, "
-      "and the pickaxe has a 25% chance of an extra diamond.", "an.emerald", 8, -5, size=1.25, sh="hexagon", xp=150),
+      "and the pickaxe has a 25% chance of an extra diamond.", ["an.emerald", "uf.nimb"], 8, -5, size=1.25, sh="hexagon", xp=150),
     Q("an.armor", f"item:{AN}netherite_diamond_chestplate", "Netherite-Diamond Armor", "Netherite-Iron, Gold and Emerald armor have 3.5 toughness and Netherite-Diamond 4, against netherite's 3. "
       "Any advanced hoe also drops extra wheat, carrots, potatoes and beetroot. Hold Shift over an item to read all its perks.",
       "an.diamond", 10, -5, size=1.5, sh="gear", xp=300),
@@ -93,9 +94,9 @@ chapter("metals", "&7Lead, Silver and Alloys", OG + "silver_mirror", "world", "O
     Q("og.template", f"item:{OG}electrum_upgrade_smithing_template", None, "Look in the chests of a Woodland Mansion. Copy it with seven diamonds, so one is enough for all your gear.", (), 6, 6, xp=80),
     Q("og.speed", f"item:{OG}speedometer", None, "A compass and an electrum ingot. Hold it on a train to see how fast you go.", "og.electrum", 6, 4, opt=True),
 
-    Q("al.forge", f"item:{AL}forge", "Alloy Forge", "&6Alloyed&r adds Bronze and Steel, made in this new workstation. Bronze is for decoration and instruments; steel for strong structures and tools.\n"
+    Q("al.forge", f"item:{AL}forge", "Alloy Forge", "&6Alloyed&r adds Bronze and Steel, made in this new workstation. Bronze makes early tools, swords and armor, and instruments too. Steel makes stronger gear and structures.\n"
       "@card:alloyed:crafting/forge", "og.intro", -2.5, 0, size=1.25, sh="hexagon", xp=60),
-    Q("al.bronze", f"item:{AL}bronze_ingot", None, "Forge copper with an iron nugget and a fire charge, or mix copper, zinc and cinder flour in a Create Mixer. "
+    Q("al.bronze", f"item:{AL}bronze_ingot", None, "Forge copper with an iron nugget and a fire charge, or mix copper, zinc and cinder flour in a Create Mixer, without any heat. "
       "Bronze blocks weather like copper; wax them to keep their colour.", "al.forge", -4.5, -2, xp=40),
     Q("al.bell", f"item:{AL}bronze_bell", None, "Rings a note when hit or powered by redstone. Tune it with a Wrench, and let a Deployer ring it for you.", "al.bronze", -6.5, -2, opt=True),
     Q("al.casing", f"item:{AL}bronze_casing", None, "Bronze on a stripped log, like Create's own casings. Shafts and cogwheels can be encased in bronze or steel.", "al.bronze", -4.5, -4, opt=True),
@@ -165,8 +166,8 @@ chapter("legends", "&cLegendary Monsters", LM + "eye_of_moss", "world", "Bosses 
       "lm.crystal", 8, 12, size=1.5, sh="octagon", xp=300, hide=True),
     Q("lm.enderitium", f"item:{LM}enderitium_ingot", None, "Made from Enderitium Gems. Crushing the ore gives three gems or more, and a Fortune pickaxe helps as well. It upgrades diamond tools at a Smithing Table with an Enderitium template, "
       "and with a Bottle of Annihilation goes into the Atom Splitter, the Tesseract and the Ender Anchor. A Mirror Gate and a beacon take the ingot too.", "lm.obliterator", 10, 12, xp=100),
-    Q("lm.annihilator", f"item:{LM}annihilator_chestplate", "Annihilator Armor", "Netherite armor, a Portal Shard and the Annihilator template at a Smithing Table.\n@card:legendary_monsters:annihilator_chestplate",
-      "lm.obliterator", 8, 14, size=1.25, sh="gear", xp=200),
+    Q("lm.annihilator", f"item:{LM}annihilator_chestplate", "Annihilator Armor", "Netherite armor, a Portal Shard and the Annihilator template at a Smithing Table. The template takes four Levitite.\n@card:legendary_monsters:annihilator_chestplate",
+      ["lm.obliterator", "k.levitite"], 8, 14, size=1.25, sh="gear", xp=200),
     Q("lm.voidsword", f"item:{LM}void_sword", None, "Two &5Void Gems&r and a Withered Bone. Ars Nouveau's Enchanting Apparatus makes a gem from an Enderitium Gem, two Void Jaws from Endermaptera, Manipulation Essence and Infected Chorus Fruit.", "lm.enderitium", 10, 14, opt=True),
 ], xp=60, accent=(200, 90, 90), icons=[LM + "eye_of_moss", LM + "shulker_helmet"])
 

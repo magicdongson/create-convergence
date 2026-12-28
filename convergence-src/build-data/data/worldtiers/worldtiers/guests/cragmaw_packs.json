@@ -1,0 +1,13 @@
+{
+  "min_tier": 4,
+  "entity": "upfall:cragmaw",
+  "weight": 5,
+  "min": 2,
+  "max": 3,
+  "biomes": [
+    "upfall:drifting_archipelago",
+    "upfall:rustworks",
+    "upfall:gilded_ridge",
+    "upfall:hanging_roots"
+  ]
+}

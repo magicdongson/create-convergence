@@ -3,26 +3,9 @@
   "head": {
     "item": "create_wt:steel_axe_head"
   },
-  "handle": [
-    {
-      "item": "create_wt:handle"
-    },
-    {
-      "item": "alloygear:bamboo_handle"
-    },
-    {
-      "item": "alloygear:copper_handle"
-    },
-    {
-      "item": "alloygear:brass_handle"
-    },
-    {
-      "item": "alloygear:steel_handle"
-    },
-    {
-      "item": "alloygear:arcane_handle"
-    }
-  ],
+  "handle": {
+    "tag": "alloygear:handles"
+  },
   "result": {
     "id": "alloyed:steel_axe"
   },

@@ -19,7 +19,26 @@
 	]
 	order_index: 9
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "3E6F4351ABF20112"
+			linked_quest: "053B27E61A3AA715"
+			x: -3.75d
+			y: 10.5d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "40F54E73250C3416"
+			linked_quest: "61C845C730484388"
+			x: 3.75d
+			y: 10.5d
+			shape: "rsquare"
+			size: 1.0d
+		}
+	]
 	quests: [
 		{
 			dependencies: ["2CE189831C64C7FD", "130446D8A60FC0D2"]
@@ -517,7 +536,7 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["56936CA40D84E42C", "2756005AB1141990", "60D8B61F8DEBF4E8", "57ECD224304F6336", "748ACA9592E7927E", "5EE257CD1DB87086", "250CCCC0D60C101F", "0FB44C3E2E58FE64", "64FEDAE0CC580506", "216866376F65C389", "4E574D35DFB43BA8", "2D4183B49C51EC3B", "21D86CC9146A3995", "077905B592676E7F", "053EC8E2846F6202", "7140E7073B9CDEF1", "130446D8A60FC0D2"]
+			dependencies: ["56936CA40D84E42C", "2756005AB1141990", "60D8B61F8DEBF4E8", "57ECD224304F6336", "748ACA9592E7927E", "5EE257CD1DB87086", "250CCCC0D60C101F", "0FB44C3E2E58FE64", "64FEDAE0CC580506", "216866376F65C389", "4E574D35DFB43BA8", "2D4183B49C51EC3B", "21D86CC9146A3995", "077905B592676E7F", "7D580D9F77E9060E", "053EC8E2846F6202", "7140E7073B9CDEF1", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			hide_dependency_lines: true
 			id: "369ADDFED79DC092"
@@ -623,7 +642,7 @@
 			y: 0.5d
 		}
 		{
-			dependencies: ["369ADDFED79DC092", "325DCD22006ACC67", "24C54E224D7ADD67", "130446D8A60FC0D2"]
+			dependencies: ["369ADDFED79DC092", "4D3A14E0FB018D7D", "24C54E224D7ADD67", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "65E18D50BEC0CBCB"
 			rewards: [
@@ -666,7 +685,7 @@
 			y: 6.5d
 		}
 		{
-			dependencies: ["369ADDFED79DC092", "130446D8A60FC0D2"]
+			dependencies: ["369ADDFED79DC092", "3A4DFBE0CEB7D002", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "1CE04644AA95F4A3"
 			rewards: [
@@ -709,7 +728,7 @@
 			y: 2.5d
 		}
 		{
-			dependencies: ["369ADDFED79DC092", "444E9242293C2940", "17BFC59148D34EB5", "130446D8A60FC0D2"]
+			dependencies: ["369ADDFED79DC092", "17BFC59148D34EB5", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "3C55FFE8D69E4C13"
 			rewards: [

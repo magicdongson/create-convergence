@@ -1,0 +1,1115 @@
+mod	thing	state	problem	distance	seen
+betterend	betterend:block/umbralith	recoloured	too dark	0.013	9.0
+betterend	betterend:block/umbralith_2	recoloured	too dark	0.012	9.0
+betterend	betterend:block/umbralith_3	recoloured	too dark	0.013	9.0
+betterend	betterend:block/umbralith_4	recoloured	too dark	0.013	9.0
+betterend	betterend:block/umbralith_5	recoloured	too dark	0.013	9.0
+betterend	betterend:block/umbralith_6	recoloured	too dark	0.012	9.0
+betterend	betterend:block/umbralith_7	recoloured	too dark	0.012	9.0
+create	create:block/gearbox	untouched	too many tones	0.012	8.6
+betterend	betterend:block/dragon_tree_log_side	recoloured	too dark	0.010	7.6
+betterend	betterend:block/dragon_tree_log_side_2	recoloured	too dark	0.011	7.6
+betterend	betterend:block/dragon_tree_log_side_3	recoloured	too dark	0.011	7.6
+betterend	betterend:block/dragon_tree_log_side_4	recoloured	too dark	0.012	7.6
+ars_nouveau	ars_nouveau:block/purple_archwood_sapling	recoloured	off palette	0.053	7.0
+subterrous	subterrous:block/pink_azalea_lilies	recoloured	off palette	0.055	6.6
+subterrous	subterrous:block/redstone_buds_pulsing	recoloured	too much contrast	0.026	6.6
+thaumaturge	thaumaturge:block/obsidian_tile	own pixels	too dark	0.010	6.6
+thaumaturge	thaumaturge:block/obsidian_totem_1	own pixels	too dark	0.006	6.6
+thaumaturge	thaumaturge:block/obsidian_totem_2	own pixels	too dark	0.006	6.6
+thaumaturge	thaumaturge:block/obsidian_totem_3	own pixels	too dark	0.006	6.6
+thaumaturge	thaumaturge:block/obsidian_totem_4	own pixels	too dark	0.006	6.6
+thaumaturge	thaumaturge:block/obsidian_totem_base	own pixels	too dark	0.004	6.6
+thaumaturge	thaumaturge:block/obsidian_totem_base_shaded	own pixels	too dark	0.004	6.6
+waystones	waystones:block/red_nether_bricks_waystone	recoloured	too dark	0.008	6.6
+ars_nouveau	ars_nouveau:item/magebloom_fiber	recoloured	off palette	0.046	6.0
+betterend	betterend:block/bushy_grass_1	untouched	too many tones; off palette	0.048	6.0
+betterend	betterend:block/bushy_grass_2	untouched	too many tones; off palette	0.049	6.0
+betterend	betterend:block/charnia_purple	recoloured	off palette	0.051	6.0
+betterend	betterend:block/creeping_moss_leaves	untouched	too many tones	0.033	6.0
+betterend	betterend:block/needlegrass_01	untouched	too much contrast	0.006	6.0
+betterend	betterend:block/needlegrass_02	untouched	too much contrast	0.008	6.0
+betterend	betterend:block/neon_cactus_medium_side_moss_overlay	untouched	too colourful	0.037	6.0
+betterend	betterend:block/neon_cactus_small_side_moss_overlay	untouched	too colourful	0.037	6.0
+betterend	betterend:block/purple_polypore	recoloured	off palette	0.048	6.0
+betterend	betterend:block/tail_moss	recoloured	too dark	0.007	6.0
+betterend	betterend:block/twisted_umbrella_moss_sporophyte	recoloured	off palette	0.053	6.0
+betterend	betterend:item/charnia_purple	recoloured	off palette	0.052	6.0
+betterend	betterend:item/crystal_shards	recoloured	off palette	0.051	6.0
+betternether	betternether:block/flowered_vine_1	untouched	too many tones	0.037	6.0
+betternether	betternether:block/flowered_vine_2	untouched	too many tones	0.030	6.0
+betternether	betternether:block/flowered_vine_3	untouched	too many tones	0.029	6.0
+betternether	betternether:block/flowered_vine_bottom_1	untouched	too much contrast; too many tones	0.030	6.0
+betternether	betternether:block/gloomsculk_geode_alt_side	recoloured	too much contrast	0.012	6.0
+betternether	betternether:block/gloomsculk_geode_side	recoloured	too much contrast	0.014	6.0
+betternether	betternether:block/golden_vine	recoloured	too many tones	0.022	6.0
+betternether	betternether:block/golden_vine_bottom	recoloured	too many tones	0.026	6.0
+betternether	betternether:block/ngrass_1	untouched	too many tones	0.018	6.0
+betternether	betternether:block/ngrass_2	untouched	too many tones	0.018	6.0
+betternether	betternether:block/ngrass_3	untouched	too dark; too many tones	0.027	6.0
+betternether	betternether:block/whispering_gourd_leaf	untouched	too many tones; off palette	0.056	6.0
+betternether	betternether:block/whispering_gourd_vine	untouched	too many tones	0.029	6.0
+betternether	betternether:block/whispering_gourd_vine_end	untouched	too many tones	0.044	6.0
+betternether	betternether:item/basalt_stalactite	recoloured	too dark	0.011	6.0
+betternether	betternether:item/blackstone_stalactite	recoloured	too dark	0.008	6.0
+betternether	betternether:item/golden_vine	recoloured	too colourful; too many tones	0.019	6.0
+create	create:block/fluid_tank_inner	recoloured	background is vanilla copper_block (47% of the picture, 0.054 off)	0.015	6.0
+create	create:block/fluid_tank_top	recoloured	background is vanilla copper_block (41% of the picture, 0.066 off)	0.014	6.0
+create_thaumaturgy	create_thaumaturgy:block/silent_engine	recoloured	too many tones	0.009	6.0
+ec_ad	ec_ad:item/obsidian_horn	recoloured	too dark	0.013	6.0
+framedblocks	framedblocks:block/framed_reinforcement	recoloured	too dark	0.003	6.0
+immersiveengineering	immersiveengineering:item/blueprint	recoloured	off palette	0.048	6.0
+irons_spellbooks	irons_spellbooks:item/cinder_essence	recoloured	too dark	0.011	6.0
+kaleidoscope_cookery	kaleidoscope_cookery:item/oil	recoloured	too bright	0.014	6.0
+natures_spirit	natures_spirit:block/anemone	recoloured	off palette	0.053	6.0
+natures_spirit	natures_spirit:item/anemone	recoloured	off palette	0.054	6.0
+occultism	occultism:block/spirit_fire_0	untouched	too bright	0.024	6.0
+occultism	occultism:block/spirit_fire_2	untouched	too dark; too many tones	0.035	6.0
+occultism	occultism:block/spirit_fire_3	untouched	too bright	0.007	6.0
+subterrous	subterrous:block/redstone_crust_top	recoloured	too dark	0.017	6.0
+thaumaturge	thaumaturge:block/crucible_inner	recoloured	background is vanilla cauldron_side (54% of the picture, 0.078 off)	0.004	6.0
+thaumaturge	thaumaturge:block/crucible_side	recoloured	background is vanilla cauldron_side (48% of the picture, 0.074 off)	0.005	6.0
+thaumaturge	thaumaturge:item/salis_mundus	recoloured	off palette	0.046	6.0
+undead_revamp2	undead_revamp2:block/dark_oak_log_inducer	recoloured	too much contrast; background is vanilla dark_oak_log (64% of the picture, 0.028 off)	0.022	6.0
+upfall	upfall:block/pearlstone_coal_ore	recoloured	too much contrast	0.021	6.0
+ars_nouveau	ars_nouveau:block/source_gem_block	recoloured	off palette	0.056	5.9
+mynethersdelight	mynethersdelight:block/powdery_top	untouched	never recoloured	0.018	5.8
+mynethersdelight	mynethersdelight:block/powdery_top_bloomed	untouched	too colourful; never recoloured	0.027	5.8
+farmers_spell	farmers_spell:block/amethyst_beet_crop2	recoloured	off palette	0.045	5.7
+farmers_spell	farmers_spell:block/amethyst_beet_crop3	recoloured	off palette	0.047	5.7
+farmers_spell	farmers_spell:block/amethyst_beet_crop4	recoloured	off palette	0.046	5.7
+betterend	betterend:item/amber_gem	recoloured	too colourful	0.020	5.6
+thaumaturge	thaumaturge:item/amber	recoloured	too colourful	0.014	5.6
+betterend	betterend:block/blossom_berry_flower	recoloured	off palette	0.056	5.0
+betterend	betterend:block/blue_vine	recoloured	too many tones	0.030	5.0
+betterend	betterend:block/blue_vine_roots	recoloured	too many tones	0.030	5.0
+betterend	betterend:block/bulb_vine	untouched	too many tones	0.034	5.0
+betterend	betterend:block/bulb_vine_roots	untouched	too many tones; off palette	0.056	5.0
+betterend	betterend:block/cave_bush_leaves_1	recoloured	off palette	0.047	5.0
+betterend	betterend:block/cave_bush_leaves_2	recoloured	off palette	0.045	5.0
+betterend	betterend:block/cave_grass_1	untouched	off palette	0.057	5.0
+betterend	betterend:block/cave_grass_2	untouched	off palette	0.055	5.0
+betterend	betterend:block/cave_moss_top	recoloured	off palette	0.046	5.0
+betterend	betterend:block/chorus_grass_01	untouched	too many tones; off palette	0.049	5.0
+betterend	betterend:block/chorus_grass_02	untouched	too many tones	0.045	5.0
+betterend	betterend:block/chorus_grass_03	untouched	too many tones; off palette	0.046	5.0
+betterend	betterend:block/chorus_grass_04	untouched	too many tones; off palette	0.050	5.0
+betterend	betterend:block/chorus_mushroom_1	recoloured	off palette	0.045	5.0
+betterend	betterend:block/dense_vine	recoloured	too many tones	0.037	5.0
+betterend	betterend:block/dense_vine_bottom	recoloured	too many tones; off palette	0.047	5.0
+betterend	betterend:block/dense_vine_roots	untouched	too many tones	0.031	5.0
+betterend	betterend:block/end_lily_flower	recoloured	off palette	0.056	5.0
+betterend	betterend:block/end_lily_flower_small	recoloured	off palette	0.056	5.0
+betterend	betterend:block/jellyshroom_cap_small	recoloured	off palette	0.046	5.0
+betterend	betterend:block/lanceleaf_leaf_middle	recoloured	too colourful	0.023	5.0
+betterend	betterend:block/lucernia_outer_leaves_3	recoloured	too colourful	0.027	5.0
+betterend	betterend:block/pythadendron_leaves	untouched	too many tones; off palette	0.052	5.0
+betterend	betterend:block/rubinea_bottom	recoloured	off palette	0.047	5.0
+betterend	betterend:block/shadow_grass_path_top	untouched	too dark; too many tones	0.011	5.0
+betterend	betterend:block/shadow_grass_side	recoloured	too much contrast; too many tones	0.008	5.0
+betterend	betterend:block/shadow_grass_top	untouched	too dark; too many tones	0.009	5.0
+betterend	betterend:block/twisted_vine	untouched	too many tones	0.006	5.0
+betterend	betterend:block/twisted_vine_bottom	untouched	too many tones	0.006	5.0
+betterend	betterend:block/twisted_vine_roots	untouched	too many tones	0.004	5.0
+betterend	betterend:item/chorus_mushroom_seed	recoloured	off palette	0.046	5.0
+betterend	betterend:item/end_stone_stalactite	recoloured	too bright	0.021	5.0
+betterend	betterend:item/flammalix	recoloured	too colourful	0.025	5.0
+betternether	betternether:block/agave_leaf	untouched	too many tones	0.036	5.0
+betternether	betternether:block/agave_leaf_02	untouched	too many tones	0.032	5.0
+betternether	betternether:block/agave_leaf_03	untouched	too many tones	0.038	5.0
+betternether	betternether:block/black_bush	recoloured	too dark	0.011	5.0
+betternether	betternether:block/black_vine	untouched	too dark; too many tones	0.017	5.0
+betternether	betternether:block/black_vine_bottom	untouched	too many tones	0.018	5.0
+betternether	betternether:block/bone_grass_1	untouched	too many tones	0.045	5.0
+betternether	betternether:block/bone_grass_2	untouched	too many tones; off palette	0.046	5.0
+betternether	betternether:block/bone_grass_3	untouched	too many tones; off palette	0.046	5.0
+betternether	betternether:block/egg_plant_vine	untouched	too many tones	0.031	5.0
+betternether	betternether:block/eye_bottom	recoloured	too much contrast	0.011	5.0
+betternether	betternether:block/eye_small_bottom	recoloured	too much contrast	0.014	5.0
+betternether	betternether:block/eye_vine	untouched	too many tones	0.018	5.0
+betternether	betternether:block/feather_fern_base	recoloured	off palette	0.046	5.0
+betternether	betternether:block/feather_fern_base_1	recoloured	off palette	0.048	5.0
+betternether	betternether:block/feather_fern_leaf	untouched	too many tones; off palette	0.062	5.0
+betternether	betternether:block/feather_fern_leaf_1	untouched	too many tones; off palette	0.062	5.0
+betternether	betternether:block/feather_fern_leaf_2	untouched	off palette	0.054	5.0
+betternether	betternether:block/gloomsculk_vine	untouched	too much contrast; too many tones	0.015	5.0
+betternether	betternether:block/gloomsculk_vine_bottom	untouched	too much contrast	0.017	5.0
+betternether	betternether:block/gloomwisp_vine_fire_still	recoloured	too many tones	0.027	5.0
+betternether	betternether:block/gloomwisp_vine_glow	untouched	too dark	0.010	5.0
+betternether	betternether:block/gloomwisp_vine_head	untouched	too much contrast; too many tones	0.013	5.0
+betternether	betternether:block/gloomwisp_vine_head_b	untouched	too much contrast; too many tones	0.013	5.0
+betternether	betternether:block/gloomwisp_vine_head_c	untouched	too much contrast; too many tones	0.013	5.0
+betternether	betternether:block/gloomwisp_vine_head_d	untouched	too much contrast; too many tones	0.013	5.0
+betternether	betternether:block/gloomwisp_vine_head_side	untouched	too many tones	0.013	5.0
+betternether	betternether:block/gloomwisp_vine_head_still	untouched	too much contrast; too many tones	0.013	5.0
+betternether	betternether:block/golden_lumabus_leaves	untouched	too many tones	0.026	5.0
+betternether	betternether:block/golden_lumabus_vine	recoloured	too many tones	0.039	5.0
+betternether	betternether:block/ink_bush_leaves	untouched	too dark	0.007	5.0
+betternether	betternether:block/jellyfish_mushroom_side	recoloured	off palette	0.050	5.0
+betternether	betternether:block/jellyfish_mushroom_top_sepia	recoloured	off palette	0.048	5.0
+betternether	betternether:block/lumabus_leaves	untouched	too many tones	0.023	5.0
+betternether	betternether:block/lumabus_vine	untouched	too many tones	0.043	5.0
+betternether	betternether:block/magma_flower_leaf	untouched	too many tones	0.041	5.0
+betternether	betternether:block/neon_equisetum	recoloured	off palette	0.046	5.0
+betternether	betternether:block/neon_equisetum_middle	recoloured	off palette	0.047	5.0
+betternether	betternether:block/neon_equisetum_middle_2	recoloured	off palette	0.049	5.0
+betternether	betternether:block/pale_gloomgrass_1	untouched	too many tones	0.021	5.0
+betternether	betternether:block/sepia_bone_grass_1	untouched	too many tones	0.035	5.0
+betternether	betternether:block/sepia_bone_grass_2	untouched	too many tones	0.034	5.0
+betternether	betternether:block/sepia_bone_grass_3	untouched	too many tones	0.038	5.0
+betternether	betternether:block/smoker_top	recoloured	too dark	0.012	5.0
+betternether	betternether:block/soul_grass_1	untouched	too many tones	0.035	5.0
+betternether	betternether:block/soul_lily_leaf_bottom_medium	untouched	too many tones	0.021	5.0
+betternether	betternether:block/soul_lily_leaf_top_medium	recoloured	too many tones	0.023	5.0
+betternether	betternether:block/stalagnate_trunk_leaves	untouched	too many tones	0.040	5.0
+betternether	betternether:block/stalagnate_trunk_leaves_2	untouched	too many tones	0.041	5.0
+betternether	betternether:block/swamp_grass_1	recoloured	too many tones	0.033	5.0
+betternether	betternether:block/swamp_grass_2	untouched	too many tones	0.031	5.0
+betternether	betternether:block/swamp_grass_3	untouched	too many tones	0.031	5.0
+irons_spellbooks	irons_spellbooks:item/pyromancer_chestplate	recoloured	too dark	0.014	5.0
+kaleidoscope_nether	kaleidoscope_nether:block/twisting_cave_vines	untouched	too colourful	0.041	5.0
+kaleidoscope_nether	kaleidoscope_nether:block/twisting_cave_vines_berries	untouched	too colourful	0.039	5.0
+kaleidoscope_nether	kaleidoscope_nether:block/twisting_cave_vines_plant	untouched	too colourful	0.035	5.0
+kaleidoscope_nether	kaleidoscope_nether:block/twisting_cave_vines_plant_berries	untouched	too colourful	0.033	5.0
+kaleidoscope_nether	kaleidoscope_nether:block/weeping_cave_vines	untouched	too dark	0.013	5.0
+kaleidoscope_nether	kaleidoscope_nether:block/weeping_cave_vines_berries	untouched	too colourful	0.024	5.0
+kaleidoscope_nether	kaleidoscope_nether:block/weeping_cave_vines_plant	untouched	too colourful	0.019	5.0
+kaleidoscope_nether	kaleidoscope_nether:block/weeping_cave_vines_plant_berries	untouched	too colourful	0.028	5.0
+legendarysurvivaloverhaul	legendarysurvivaloverhaul:block/ice_fern_3	untouched	too many tones	0.019	5.0
+legendarysurvivaloverhaul	legendarysurvivaloverhaul:block/sun_fern_3	untouched	too many tones	0.030	5.0
+natures_spirit	natures_spirit:block/blue_wisteria_vines	untouched	off palette	0.046	5.0
+natures_spirit	natures_spirit:block/helvola_pad	untouched	never recoloured	0.027	5.0
+natures_spirit	natures_spirit:block/large_lush_fern_bottom	untouched	never recoloured	0.018	5.0
+natures_spirit	natures_spirit:block/large_lush_fern_top	untouched	never recoloured	0.018	5.0
+natures_spirit	natures_spirit:block/lush_fern	untouched	never recoloured	0.018	5.0
+natures_spirit	natures_spirit:block/pink_wisteria_vines	untouched	off palette	0.046	5.0
+natures_spirit	natures_spirit:block/purple_wisteria_vines	untouched	off palette	0.053	5.0
+natures_spirit	natures_spirit:block/purple_wisteria_vines_plant	untouched	off palette	0.045	5.0
+thaumaturge	thaumaturge:block/animatedglow	recoloured	too many tones	0.008	5.0
+thaumaturge	thaumaturge:item/ingot_void	recoloured	too dark	0.013	5.0
+undead_revamp2	undead_revamp2:block/dark_oak_log_inducer_inactive	recoloured	too dark; background is vanilla dark_oak_log (63% of the picture, 0.027 off)	0.011	5.0
+undead_revamp2	undead_revamp2:block/oak_log_inducer_inactive	recoloured	background is vanilla oak_log (53% of the picture, 0.042 off)	0.005	5.0
+undead_revamp2	undead_revamp2:block/oak_log_top_inducer	recoloured	background is vanilla oak_log_top (75% of the picture, 0.053 off)	0.016	5.0
+create	create:block/copper_underside	recoloured	background is vanilla copper_block (47% of the picture, 0.054 off)	0.015	4.8
+irons_spellbooks	irons_spellbooks:block/arcane_anvil	recoloured	background is vanilla amethyst_block (88% of the picture, 0.182 off)	0.012	4.8
+betterend	betterend:item/shadow_berry_cooked	recoloured	too dark	0.031	4.6
+irons_spellbooks	irons_spellbooks:item/upgrade_orb_fire	recoloured	too colourful	0.023	4.6
+irons_spellbooks	irons_spellbooks:item/upgrade_orb_holy	recoloured	too bright	0.024	4.6
+naturalist	naturalist:item/glow_goop	untouched	too colourful; too bright	0.031	4.6
+naturalist	naturalist:item/glow_goop_1	untouched	too colourful	0.022	4.6
+naturalist	naturalist:item/glow_goop_2	untouched	too colourful	0.031	4.6
+naturalist	naturalist:item/glow_goop_3	untouched	too colourful; too much contrast	0.028	4.6
+subterrous	subterrous:item/sparkgel	recoloured	too colourful	0.027	4.6
+cataclysm	cataclysm:item/abyss_eye	recoloured	too dark	0.022	4.3
+irons_spellbooks	irons_spellbooks:block/scroll_forge_bottom	recoloured	too dark	0.017	4.3
+thaumaturge	thaumaturge:block/metal_brass	untouched	too colourful	0.017	4.3
+thaumaturge	thaumaturge:item/scanner	recoloured	too many tones	0.024	4.3
+ars_nouveau	ars_nouveau:item/abjuration_essence	recoloured	off palette	0.049	4.0
+ars_nouveau	ars_nouveau:item/magebloom	recoloured	off palette	0.047	4.0
+ars_nouveau	ars_nouveau:item/water_essence	untouched	too colourful; off palette	0.068	4.0
+betterend	betterend:block/bulb_vine_lantern_bulb	untouched	too bright	0.025	4.0
+betterend	betterend:block/tenanea_planks	recoloured	off palette	0.050	4.0
+betternether	betternether:item/quartz_glass_framed	recoloured	too colourful	0.020	4.0
+create_dragons_plus	create_dragons_plus:block/fragile_fluid_tank_top	recoloured	background is vanilla copper_block (28% of the picture, 0.066 off)	0.023	4.0
+farmersdelight	farmersdelight:item/milk_bottle	recoloured	too bright	0.012	4.0
+farmersdelight	farmersdelight:item/pumpkin_slice	recoloured	too colourful	0.025	4.0
+immersiveengineering	immersiveengineering:block/multiblocks/arc_furnace	recoloured	too many tones	0.006	4.0
+legendarysurvivaloverhaul	legendarysurvivaloverhaul:item/juice/glow_berries_juice	untouched	too colourful; too many tones	0.035	4.0
+livingwind	livingwind:item/flag	recoloured	too bright	0.006	4.0
+naturalist	naturalist:entity/snail/magenta	recoloured	off palette	0.049	4.0
+naturalist	naturalist:entity/snail/orange	recoloured	too colourful	0.019	4.0
+naturalist	naturalist:entity/snail/purple	recoloured	off palette	0.050	4.0
+naturalist	naturalist:entity/snail/yellow	recoloured	too colourful	0.032	4.0
+natures_spirit	natures_spirit:block/aspen_planks	hand made	too colourful	0.019	4.0
+occultism	occultism:block/large_candle	untouched	too bright	0.018	4.0
+occultism	occultism:item/chalk_base_impure	recoloured	too dark	0.008	4.0
+subterrous	subterrous:item/antenna	recoloured	too dark	0.018	4.0
+thaumaturge	thaumaturge:item/plate_void	recoloured	too dark	0.018	4.0
+cataclysm	cataclysm:block/obsidian_bricks	recoloured	too dark	0.016	3.9
+create_enchantment_industry	create_enchantment_industry:fluid/experience_still	untouched	too colourful; too many tones; never recoloured; off palette	0.122	3.8
+immersiveengineering	immersiveengineering:block/metal_decoration/steel_scaffolding	untouched	never recoloured	0.003	3.8
+thaumaturge	thaumaturge:item/seal_blank	recoloured	too dark	0.011	3.8
+betternether	betternether:block/blue_obsidian_bricks	recoloured	too dark	0.021	3.7
+betternether	betternether:block/obsidian_bricks	recoloured	too dark	0.013	3.7
+aeronautics	aeronautics:gyroscopic_propeller_bearing	1 pixels per block	wrong pixel size	0.000	3.6
+ars_nouveau	ars_nouveau:block/mana_still	recoloured	off palette	0.057	3.6
+ars_nouveau	ars_nouveau:block/scribes_table	recoloured	too many tones	0.014	3.6
+ars_nouveau	ars_nouveau:scribes_table	32 pixels per block	wrong pixel size	0.000	3.6
+betterend	betterend:block/umbralith_bricks	recoloured	too dark	0.013	3.6
+cgs	cgs:item/tank_water	untouched	too colourful	0.034	3.6
+create	create:block/copper/copper_roof_top	recoloured	background is vanilla copper_block (100% of the picture, 0.062 off)	0.017	3.6
+create	create:item/transmitter	recoloured	too colourful	0.022	3.6
+create_wizardry	create_wizardry:block/lapis_pump	recoloured	off palette	0.046	3.6
+farmersdelight	farmersdelight:block/tray_bottom	recoloured	too dark	0.017	3.6
+firebox	firebox:block/firebox_bottom	own pixels	too many tones	0.015	3.6
+firebox	firebox:block/firebox_side	own pixels	too many tones	0.012	3.6
+firebox	firebox:block/firebox_side_hot	own pixels	too many tones	0.015	3.6
+firebox	firebox:block/firebox_side_lit	own pixels	too many tones	0.013	3.6
+flavorbuffs	flavorbuffs:item/washed_redstone	own pixels	too colourful	0.015	3.6
+immersiveengineering	immersiveengineering:item/graphite_electrode	recoloured	too dark	0.010	3.6
+irons_spellbooks	irons_spellbooks:item/ice_staff	recoloured	too bright	0.019	3.6
+irons_spellbooks	irons_spellbooks:item/wizard_boots_overlay	untouched	too dark	0.025	3.6
+irons_spellbooks	irons_spellbooks:item/wizard_leggings_overlay	untouched	too dark	0.026	3.6
+oceansdelight	oceansdelight:block/guardian_soup	recoloured	too many tones	0.020	3.6
+betternether	betternether:block/blue_obsidian	recoloured	too dark	0.011	3.5
+kaleidoscope_cookery	kaleidoscope_cookery:item/glow_berry_skewer	untouched	too colourful	0.021	3.5
+farmers_spell	farmers_spell:item/wsip_butter	recoloured	too colourful	0.021	3.3
+kaleidoscope_cookery	kaleidoscope_cookery:item/candied_chorus_fruit_skewer	recoloured	off palette	0.046	3.3
+kaleidoscope_cookery	kaleidoscope_cookery:item/candied_glow_berry_skewer	untouched	too colourful	0.023	3.3
+betterend	betterend:block/tenanea_stripped_log_side	recoloured	off palette	0.054	3.2
+betterend	betterend:block/tenanea_stripped_log_top	recoloured	off palette	0.048	3.2
+betternether	betternether:block/blue_obsidian_tile_small	recoloured	too dark	0.020	3.2
+betternether	betternether:block/obsidian_tile	recoloured	too dark	0.012	3.2
+betternether	betternether:block/obsidian_tile_small	recoloured	too dark	0.016	3.2
+cataclysm	cataclysm:block/polished_obsidian	recoloured	too dark	0.015	3.2
+ends_delight	ends_delight:item/dried_endermite_meat	recoloured	off palette	0.049	3.2
+ars_n_spells	ars_n_spells:block/spell_loom_crystal	recoloured	off palette	0.045	3.0
+ars_n_spells	ars_n_spells:item/mana_well	untouched	never recoloured	0.023	3.0
+ars_n_spells	ars_n_spells:item/spell_transcription	untouched	never recoloured	0.019	3.0
+ars_nouveau	ars_nouveau:block/alteration_table	recoloured	too many tones	0.013	3.0
+betterend	betterend:block/infusion_pedestal_base	recoloured	too dark	0.011	3.0
+betterend	betterend:block/infusion_pedestal_pillar	recoloured	too dark	0.014	3.0
+betterend	betterend:block/infusion_pedestal_top	recoloured	too dark	0.014	3.0
+betternether	betternether:block/blue_obsidian_tile	recoloured	too dark	0.019	3.0
+cataclysm_weaponery	cataclysm_weaponery:block/ignitiumhoetexture	recoloured	too much contrast	0.019	3.0
+cataclysm_weaponery	cataclysm_weaponery:block/ignitiumshoveltexture	recoloured	too much contrast	0.020	3.0
+cataclysm_weaponery	cataclysm_weaponery:block/ignitiumswordtexture	recoloured	too much contrast	0.021	3.0
+create	create:block/funnel/funnel_open	recoloured	too dark	0.007	3.0
+create	create:fluid/chocolate_still	untouched	too many tones; never recoloured	0.023	3.0
+create_enchantment_industry	create_enchantment_industry:block/experience_lantern_bulb	recoloured	off palette	0.052	3.0
+create_thaumaturgy	create_thaumaturgy:block/infernal_crusher_plates	recoloured	too dark	0.014	3.0
+create_wizardry	create_wizardry:block/channeler_coils_powered	recoloured	too bright	0.015	3.0
+ends_delight	ends_delight:item/chorus_cookie	recoloured	off palette	0.055	3.0
+ends_delight	ends_delight:item/liquid_dragon_egg	recoloured	off palette	0.050	3.0
+ends_delight	ends_delight:item/roasted_dragon_meat	recoloured	too dark	0.022	3.0
+farmers_spell	farmers_spell:item/amethyst_tequila	recoloured	off palette	0.053	3.0
+farmersdelight	farmersdelight:block/rich_soil	recoloured	too dark	0.019	3.0
+immersiveengineering	immersiveengineering:block/metal_decoration/aluminum_scaffolding	untouched	never recoloured	0.017	3.0
+immersiveengineering	immersiveengineering:block/wooden_device/watermill	recoloured	too dark	0.010	3.0
+kaleidoscope_nether	kaleidoscope_nether:block/nether_stove_front	recoloured	too dark	0.007	3.0
+kaleidoscope_nether	kaleidoscope_nether:block/nether_stove_front_lit	recoloured	too dark	0.008	3.0
+kaleidoscope_nether	kaleidoscope_nether:block/nether_stove_top	recoloured	too dark	0.008	3.0
+occultism	occultism:item/otherworld_ashes	recoloured	too bright	0.009	3.0
+protection_pixel	protection_pixel:block/table	recoloured	too many tones	0.011	3.0
+supergear	supergear:item/convergence_boots_trim	own pixels	too bright	0.006	3.0
+supergear	supergear:item/convergence_helmet_trim	own pixels	too bright	0.006	3.0
+supergear	supergear:item/convergence_leggings_trim	own pixels	too bright	0.006	3.0
+thaumaturge	thaumaturge:block/alchemy_fittings	untouched	too colourful	0.015	3.0
+wan_ancient_beasts	wan_ancient_beasts:block/soarer_egg_not_cracked_bottom	recoloured	too dark	0.019	3.0
+wan_ancient_beasts	wan_ancient_beasts:block/soarer_egg_slightly_cracked_bottom	recoloured	too dark	0.017	3.0
+wan_ancient_beasts	wan_ancient_beasts:block/soarer_egg_very_cracked_bottom	recoloured	too dark	0.017	3.0
+wan_ancient_beasts	wan_ancient_beasts:block/walker_egg_not_cracked_top	recoloured	off palette	0.050	3.0
+wan_ancient_beasts	wan_ancient_beasts:block/walker_egg_slightly_cracked_top	recoloured	off palette	0.046	3.0
+wan_ancient_beasts	wan_ancient_beasts:block/walker_egg_very_cracked_top	recoloured	off palette	0.045	3.0
+ars_nouveau	ars_nouveau:block/magebloom_block	recoloured	too colourful; off palette	0.071	2.8
+ars_nouveau	ars_nouveau:item/flask_overlay	untouched	too bright	0.006	2.8
+betterend	betterend:item/shadow_berry	recoloured	too dark	0.020	2.8
+betternether	betternether:block/gloomwood_dark_log_side	recoloured	too dark	0.011	2.8
+betternether	betternether:block/gloomwood_dark_log_top	recoloured	too dark	0.013	2.8
+cataclysm	cataclysm:block/void_stone	recoloured	off palette	0.066	2.8
+cataclysm	cataclysm:item/void_jaw	recoloured	too colourful; off palette	0.055	2.8
+create	create:fluid/honey_still	untouched	too colourful; never recoloured	0.030	2.8
+create_enchantment_industry	create_enchantment_industry:fluid/apotheotic_essence_still	untouched	too colourful; never recoloured; off palette	0.049	2.8
+irons_spellbooks	irons_spellbooks:item/dragonskin	recoloured	too dark	0.010	2.8
+legendary_monsters	legendary_monsters:item/withered_bone	recoloured	too dark	0.008	2.8
+thaumaturge	thaumaturge:item/void_seed	recoloured	too dark	0.024	2.8
+betternether	betternether:block/wart_bark	recoloured	too dark	0.018	2.6
+cataclysm	cataclysm:item/abyssal_sacrifice	recoloured	off palette	0.046	2.6
+create_thaumaturgy	create_thaumaturgy:block/dense_tube	untouched	too much contrast	0.007	2.6
+ends_delight	ends_delight:item/roasted_dragon_meat_cuts	recoloured	too dark	0.025	2.6
+ftbquests	ftbquests:block/screen_front	untouched	never recoloured	0.011	2.6
+ftbquests	ftbquests:block/screen_side	untouched	never recoloured	0.003	2.6
+immersiveengineering	immersiveengineering:item/material_wire_steel	recoloured	too dark	0.009	2.6
+irons_spellbooks	irons_spellbooks:item/divine_pearl	untouched	too colourful	0.034	2.6
+legendary_monsters	legendary_monsters:item/lava_eaters_skin2	recoloured	too dark	0.009	2.6
+legendary_monsters	legendary_monsters:item/withered_horn	recoloured	too dark	0.007	2.6
+lendersdelight	lendersdelight:item/ender_golem_meat	recoloured	too dark	0.033	2.6
+betterend	betterend:item/lumecorn_rod	recoloured	too bright	0.034	2.3
+cataclysm	cataclysm:obsidian_brick_slab	48 pixels per block	wrong pixel size	0.000	2.3
+create	create:block/gantry_shaft	recoloured	too dark	0.014	2.3
+create	create:block/gantry_shaft_flipped	recoloured	too dark	0.014	2.3
+create	create:item/powdered_obsidian	recoloured	too dark	0.022	2.3
+create_enchantment_industry	create_enchantment_industry:fluid/infused_dragon_breath_still	untouched	never recoloured	0.035	2.3
+farmersdelight	farmersdelight:block/crate_bottom	recoloured	too dark	0.010	2.3
+kaleidoscope_nether	kaleidoscope_nether:item/wither_rib	recoloured	too dark	0.007	2.3
+legendarysurvivaloverhaul	legendarysurvivaloverhaul:item/ice_fern_gold_leaf	untouched	too colourful	0.029	2.3
+legendarysurvivaloverhaul	legendarysurvivaloverhaul:item/sun_fern_gold_leaf	untouched	too colourful	0.029	2.3
+lendersdelight	lendersdelight:item/ender_blood	recoloured	too colourful; off palette	0.048	2.3
+lendersdelight	lendersdelight:item/void_custard	recoloured	off palette	0.054	2.3
+mynethersdelight	mynethersdelight:block/magma_cake	recoloured	too dark	0.012	2.3
+mynethersdelight	mynethersdelight:block/magma_cake_faces	recoloured	too dark	0.014	2.3
+mynethersdelight	mynethersdelight:block/magma_cake_inner	recoloured	too much contrast	0.020	2.3
+mynethersdelight	mynethersdelight:block/magma_cake_side	recoloured	too dark	0.012	2.3
+mynethersdelight	mynethersdelight:block/magma_cake_top	recoloured	too dark	0.012	2.3
+oceansdelight	oceansdelight:item/cut_tentacles	recoloured	too bright	0.034	2.3
+oceansdelight	oceansdelight:item/fugu_slice	recoloured	too bright	0.011	2.3
+thaumaturge	thaumaturge:item/void_pickaxe	recoloured	too dark	0.021	2.3
+aeronautics	aeronautics:block/envelope_block/envelope_black	recoloured	too dark	0.008	2.0
+aeronautics	aeronautics:block/envelope_block/envelope_blue	recoloured	off palette	0.045	2.0
+aeronautics	aeronautics:block/envelope_block/envelope_pink	recoloured	off palette	0.047	2.0
+aeronautics	aeronautics:fluid/levitite_blend_still	untouched	never recoloured	0.015	2.0
+ars_nouveau	ars_nouveau:block/potion_still	untouched	too bright; too many tones	0.008	2.0
+ars_nouveau	ars_nouveau:block/sourceberry_sack_side	recoloured	off palette	0.050	2.0
+ars_nouveau	ars_nouveau:block/sourceberry_sack_top	recoloured	off palette	0.046	2.0
+ars_nouveau	ars_nouveau:block/spell_prism_target	recoloured	background is vanilla quartz_block_side (26% of the picture, 0.028 off)	0.008	2.0
+ars_nouveau	ars_nouveau:item/experience_gem	recoloured	too colourful	0.043	2.0
+ars_nouveau	ars_nouveau:item/heavy_armor/battlemages_boots_tint	untouched	too dark	0.030	2.0
+betterend	betterend:block/umbralith_pillar_top	recoloured	too dark	0.012	2.0
+betterend	betterend:block/umbralith_polished	recoloured	too dark	0.013	2.0
+betterend	betterend:item/chorus_mushroom_raw	recoloured	off palette	0.047	2.0
+betterend	betterend:item/raw_amber	recoloured	too colourful	0.021	2.0
+cgs	cgs:item/charcoal_dust	recoloured	too dark	0.007	2.0
+create	create:block/post_box/post_box_black_open	recoloured	too dark	0.008	2.0
+create	create:item/honeyed_apple	recoloured	too colourful	0.015	2.0
+create_dragons_plus	create_dragons_plus:fluid/dragon_breath_flow	untouched	never recoloured	0.038	2.0
+create_dragons_plus	create_dragons_plus:fluid/dye_still	untouched	too bright	0.006	2.0
+createaddition	createaddition:fluid/seed_oil_still	untouched	never recoloured	0.029	2.0
+ec_ad	ec_ad:item/obsidiceratops_egg	recoloured	too dark	0.020	2.0
+ends_delight	ends_delight:item/enderman_gristle	recoloured	off palette	0.049	2.0
+ends_delight	ends_delight:item/fried_dragon_egg	recoloured	off palette	0.047	2.0
+ends_delight	ends_delight:item/raw_ender_mite_meat	recoloured	off palette	0.046	2.0
+ends_delight	ends_delight:item/shulker_omelette	recoloured	too colourful	0.024	2.0
+farmers_spell	farmers_spell:item/eden_apple_tart	recoloured	too colourful	0.021	2.0
+farmersdelight	farmersdelight:block/cooking_pot_bottom	recoloured	too dark	0.006	2.0
+farmersdelight	farmersdelight:block/cooking_pot_top	recoloured	too dark	0.008	2.0
+farmersdelight	farmersdelight:item/honey_glazed_ham	recoloured	too many tones	0.014	2.0
+farmersdelight	farmersdelight:item/honey_glazed_ham_block	recoloured	too many tones	0.017	2.0
+flavorbuffs	flavorbuffs:item/raw_sky_fillet	own pixels	off palette	0.050	2.0
+immersiveengineering	immersiveengineering:block/multiblocks/mixer	recoloured	too many tones	0.006	2.0
+immersiveengineering	immersiveengineering:block/wooden_device/turntable_top	recoloured	too many tones	0.007	2.0
+immersiveengineering	immersiveengineering:item/bullet_flare	recoloured	too colourful	0.016	2.0
+immersiveengineering	immersiveengineering:item/bullet_flare_layer	recoloured	too bright	0.008	2.0
+irons_spellbooks	irons_spellbooks:item/cultist_leggings	recoloured	too dark	0.014	2.0
+irons_spellbooks	irons_spellbooks:item/netherite_mage_boots_overlay	untouched	too dark	0.013	2.0
+irons_spellbooks	irons_spellbooks:item/plagued_boots	recoloured	too dark	0.009	2.0
+irons_spellbooks	irons_spellbooks:item/plagued_chestplate	recoloured	too dark	0.011	2.0
+irons_spellbooks	irons_spellbooks:item/plagued_leggings	recoloured	too dark	0.011	2.0
+irons_spellbooks	irons_spellbooks:item/pyromancer_helmet	recoloured	too dark	0.005	2.0
+irons_spellbooks	irons_spellbooks:item/pyromancer_leggings	recoloured	too dark	0.016	2.0
+legendaryshrines	legendaryshrines:block/runes	recoloured	too colourful	0.045	2.0
+legendarysurvivaloverhaul	legendarysurvivaloverhaul:item/water_purifier	untouched	too colourful	0.032	2.0
+lendersdelight	lendersdelight:item/cooked_ender_golem_meat	recoloured	too dark	0.025	2.0
+mynethersdelight	mynethersdelight:block/nether_stove_top_on	recoloured	too dark	0.007	2.0
+mynethersdelight	mynethersdelight:block/nether_stove_top_soul	recoloured	too dark	0.007	2.0
+occultism	occultism:item/otherrock_frame	recoloured	too dark	0.005	2.0
+oreganized	oreganized:block/black_crystal_glass	recoloured	too dark	0.014	2.0
+oreganized	oreganized:block/black_crystal_glass_rot	recoloured	too dark	0.013	2.0
+oreganized	oreganized:block/ginger_crystal_glass_in	recoloured	too colourful	0.025	2.0
+oreganized	oreganized:block/magenta_crystal_glass	recoloured	off palette	0.053	2.0
+oreganized	oreganized:block/magenta_crystal_glass_in	recoloured	off palette	0.052	2.0
+oreganized	oreganized:block/magenta_crystal_glass_out	recoloured	off palette	0.054	2.0
+oreganized	oreganized:block/magenta_crystal_glass_rot	recoloured	off palette	0.053	2.0
+oreganized	oreganized:block/orange_crystal_glass	recoloured	too colourful	0.023	2.0
+oreganized	oreganized:block/orange_crystal_glass_rot	recoloured	too colourful	0.023	2.0
+oreganized	oreganized:block/pink_crystal_glass	recoloured	off palette	0.050	2.0
+oreganized	oreganized:block/pink_crystal_glass_in	recoloured	off palette	0.050	2.0
+oreganized	oreganized:block/pink_crystal_glass_out	recoloured	off palette	0.053	2.0
+oreganized	oreganized:block/pink_crystal_glass_rot	recoloured	off palette	0.050	2.0
+subterrous	subterrous:block/chiseled_citrine	recoloured	too colourful	0.022	2.0
+thaumaturge	thaumaturge:block/candle	untouched	too many tones	0.010	2.0
+thaumaturge	thaumaturge:block/flux_goo	recoloured	off palette	0.064	2.0
+thaumaturge	thaumaturge:item/void_boots	recoloured	too dark	0.013	2.0
+thaumaturge	thaumaturge:item/void_chest	recoloured	too dark	0.011	2.0
+thaumaturge	thaumaturge:item/void_helm	recoloured	too dark	0.012	2.0
+thaumaturge	thaumaturge:item/void_legs	recoloured	too dark	0.012	2.0
+thaumaturge	thaumaturge:item/void_sword	recoloured	too dark	0.021	2.0
+thaumaturge	thaumaturge:item/wand_rod_obsidian	recoloured	too dark	0.018	2.0
+waystones	waystones:item/warp_dust	recoloured	too colourful; off palette	0.067	2.0
+advancednetherite	advancednetherite:block/netherite_diamond_block	recoloured	background is vanilla netherite_block (58% of the picture, 0.089 off)	0.012	1.6
+advancednetherite	advancednetherite:block/netherite_emerald_block	recoloured	background is vanilla netherite_block (58% of the picture, 0.089 off)	0.008	1.6
+advancednetherite	advancednetherite:block/netherite_gold_block	recoloured	too much contrast; background is vanilla netherite_block (58% of the picture, 0.089 off)	0.007	1.6
+advancednetherite	advancednetherite:block/netherite_iron_block	recoloured	background is vanilla netherite_block (58% of the picture, 0.089 off)	0.006	1.6
+aeronauticswinds	aeronauticswinds:andesite_mast	25 pixels per block	wrong pixel size	0.000	1.6
+aeronauticswinds	aeronauticswinds:brass_mast	25 pixels per block	wrong pixel size	0.000	1.6
+aeronauticswinds	aeronauticswinds:copper_mast	25 pixels per block	wrong pixel size	0.000	1.6
+aeronauticswinds	aeronauticswinds:thermometer	45 pixels per block	wrong pixel size	0.000	1.6
+alloygear	alloygear:item/netherite_emerald_sword_head	own pixels	too much contrast	0.019	1.6
+alloygear	alloygear:item/void_metal_axe_head	own pixels	too dark	0.025	1.6
+alloygear	alloygear:item/void_metal_hoe_head	own pixels	too dark	0.023	1.6
+alloygear	alloygear:item/void_metal_pickaxe_head	own pixels	too dark	0.020	1.6
+alloygear	alloygear:item/void_metal_shovel_head	own pixels	too dark	0.025	1.6
+alloygear	alloygear:item/void_metal_sword_head	own pixels	too dark	0.031	1.6
+ars_nouveau	ars_nouveau:block/void_prism	recoloured	too much contrast	0.008	1.6
+ars_nouveau	ars_nouveau:item/medium_armor/arcanists_hat_gold	recoloured	too bright	0.023	1.6
+betterend	betterend:block/aurora_crystal	untouched	too bright	0.034	1.6
+betterend	betterend:block/tenanea_ladder	recoloured	off palette	0.052	1.6
+betterend	betterend:item/dragon_tree_boat	recoloured	too dark	0.011	1.6
+betterend	betterend:item/end_lily_leaf_dried	untouched	too many tones	0.020	1.6
+betternether	betternether:block/blue_obsidian_rod_tiles	recoloured	too dark	0.020	1.6
+betternether	betternether:block/cincinnasite_pillar_bottom	recoloured	too colourful	0.018	1.6
+betternether	betternether:block/cincinnasite_pillar_top	recoloured	too colourful	0.017	1.6
+betternether	betternether:block/gloomwood_dark_molten_log_top	recoloured	too dark	0.012	1.6
+betternether	betternether:block/mushroom_fir_door_top	recoloured	off palette	0.050	1.6
+betternether	betternether:block/obsidian_rod_tiles	recoloured	too dark	0.011	1.6
+betternether	betternether:item/crimson_boat	recoloured	too dark	0.021	1.6
+betternether	betternether:item/glowstone_pile	untouched	too colourful	0.022	1.6
+betternether	betternether:item/mushroom_fir_boat	recoloured	too dark	0.029	1.6
+betternether	betternether:item/nether_mushroom_door	recoloured	too bright	0.009	1.6
+betternether	betternether:item/wart_boat	recoloured	too dark	0.012	1.6
+cataclysm	cataclysm:block/blackstone_pillar	recoloured	too dark	0.006	1.6
+cataclysm	cataclysm:block/chiseled_obsidian_bricks	recoloured	too dark	0.019	1.6
+cataclysm	cataclysm:block/ignitium_block	recoloured	too much contrast	0.021	1.6
+cataclysm	cataclysm:obsidian_brick_stairs	48 pixels per block	wrong pixel size	0.000	1.6
+comforts	comforts:block/rope_base	untouched	never recoloured	0.015	1.6
+create	create:block/palettes/birch_window	recoloured	background is vanilla birch_planks (26% of the picture, 0.034 off)	0.008	1.6
+create	create:block/seat/top_blue	recoloured	off palette	0.049	1.6
+create	create:block/seat/top_magenta	recoloured	off palette	0.052	1.6
+create	create:block/seat/top_pink	recoloured	off palette	0.052	1.6
+create	create:block/seat/top_purple	recoloured	off palette	0.058	1.6
+create_enchantment_industry	create_enchantment_industry:fluid/crystal_essence_still	untouched	never recoloured; off palette	0.047	1.6
+create_enchantment_industry	create_enchantment_industry:item/experience_cake_base	recoloured	off palette	0.047	1.6
+create_thaumaturgy	create_thaumaturgy:block/dense_storage	untouched	too much contrast	0.010	1.6
+create_thaumaturgy	create_thaumaturgy:block/machine/flux_drain	recoloured	too dark	0.008	1.6
+create_thaumaturgy	create_thaumaturgy:block/machine/infusion_trigger_infusing_glow	untouched	too colourful; off palette	0.091	1.6
+create_thaumaturgy	create_thaumaturgy:block/machine/infusion_trigger_ready_glow	untouched	too colourful	0.038	1.6
+create_thaumaturgy	create_thaumaturgy:block/mirror_gate/pane	recoloured	too dark	0.013	1.6
+create_thaumaturgy	create_thaumaturgy:block/void_door_side	recoloured	too dark	0.023	1.6
+createaddition	createaddition:block/biomass_pellet_block/top	recoloured	background is vanilla barrel_side (25% of the picture, 0.062 off)	0.017	1.6
+ec_ad	ec_ad:item/sculksaur_leggings	recoloured	too dark	0.017	1.6
+farmersdelight	farmersdelight:block/acacia_cabinet_front_open	recoloured	too dark	0.014	1.6
+farmersdelight	farmersdelight:block/crimson_cabinet_front_open	recoloured	too dark	0.010	1.6
+farmersdelight	farmersdelight:block/dark_oak_cabinet_front_open	recoloured	too dark	0.006	1.6
+farmersdelight	farmersdelight:block/spruce_cabinet_front_open	recoloured	too dark	0.010	1.6
+farmersdelight	farmersdelight:block/stuffed_pumpkin_bottom	recoloured	too colourful	0.021	1.6
+farmersdelight	farmersdelight:block/stuffed_pumpkin_side	recoloured	too colourful	0.024	1.6
+farmersdelight	farmersdelight:item/gleaming_salad_block	recoloured	too many tones	0.017	1.6
+framedblocks	framedblocks:block/framed_torch	recoloured	too much contrast	0.020	1.6
+framedblocks	framedblocks:item/framed_flower_pot	recoloured	too dark	0.022	1.6
+immersiveengineering	immersiveengineering:block/metal_device/fluid_pump_top	recoloured	too many tones	0.021	1.6
+immersiveengineering	immersiveengineering:block/metal_device/furnace_heater_active_overlay	recoloured	too colourful	0.022	1.6
+immersiveengineering	immersiveengineering:block/metal_device/furnace_heater_overlay	recoloured	too dark	0.013	1.6
+immersiveengineering	immersiveengineering:block/metal_device/furnace_heater_socket	recoloured	too many tones	0.006	1.6
+immersiveengineering	immersiveengineering:item/metal_plate_silver	recoloured	too bright	0.015	1.6
+immersiveengineering	immersiveengineering:item/wirecoil_redstone	recoloured	too many tones	0.011	1.6
+irons_artifice	irons_artifice:item/seeking_powder_modifier	recoloured	off palette	0.049	1.6
+irons_spellbooks	irons_spellbooks:block/nether_brick_pillar	recoloured	too dark	0.005	1.6
+irons_spellbooks	irons_spellbooks:block/nether_brick_pillar_top	recoloured	too dark	0.005	1.6
+irons_spellbooks	irons_spellbooks:item/lightning_rod	recoloured	too colourful	0.018	1.6
+irons_spellbooks	irons_spellbooks:item/pumpkin_boots	recoloured	too dark	0.008	1.6
+irons_spellbooks	irons_spellbooks:item/pumpkin_chestplate	recoloured	too dark	0.006	1.6
+irons_spellbooks	irons_spellbooks:item/pumpkin_leggings	recoloured	too dark	0.010	1.6
+legendary_monsters	legendary_monsters:item/withered_ribcage	recoloured	too dark	0.008	1.6
+legendarysurvivaloverhaul	legendarysurvivaloverhaul:item/armor/snow_leggings	recoloured	too dark	0.008	1.6
+lendersdelight	lendersdelight:item/scylla_snake	recoloured	off palette	0.047	1.6
+lendersdelight	lendersdelight:item/urchinkin	recoloured	too dark	0.037	1.6
+lendersdelight	lendersdelight:item/void_popsicle	recoloured	off palette	0.058	1.6
+occultism	occultism:item/chalk_void	recoloured	too dark	0.015	1.6
+occultism	occultism:item/cursed_honey	recoloured	too colourful	0.017	1.6
+simulated	simulated:auger_cog	1 pixels per block	wrong pixel size	0.000	1.6
+subterrous	subterrous:block/sparkgel_block_inner	recoloured	too dark	0.016	1.6
+thaumaturge	thaumaturge:block/metal_void	recoloured	too dark	0.014	1.6
+thaumaturge	thaumaturge:block/potion_sprayer_side	recoloured	too much contrast	0.010	1.6
+thaumaturge	thaumaturge:block/potion_sprayer_top	recoloured	too much contrast	0.011	1.6
+thaumaturge	thaumaturge:block/smelter_thaumium_front_on	recoloured	too much contrast	0.017	1.6
+thaumaturge	thaumaturge:item/void_robe_chest	recoloured	too dark	0.016	1.6
+thaumaturge	thaumaturge:item/void_robe_legs	recoloured	too dark	0.012	1.6
+thaumaturge	thaumaturge:item/wand_cap_void_inert	recoloured	too dark	0.014	1.6
+undead_revamp2	undead_revamp2:block/sakura_inducer	recoloured	too much contrast	0.026	1.6
+upfall	upfall:item/skyreach_door	recoloured	too bright	0.019	1.6
+wildorchard	wildorchard:block/cherry_pie_filling	own pixels	too colourful	0.029	1.6
+wildorchard	wildorchard:block/cherry_pie_inner	own pixels	too colourful	0.019	1.6
+wildorchard	wildorchard:block/lemon_pie_filling	own pixels	too colourful	0.041	1.6
+wildorchard	wildorchard:block/lemon_pie_inner	own pixels	too colourful	0.021	1.6
+wildorchard	wildorchard:block/orange_pie_filling	own pixels	too colourful	0.029	1.6
+wildorchard	wildorchard:block/orange_pie_inner	own pixels	too colourful	0.019	1.6
+wildorchard	wildorchard:block/pear_pie_filling	own pixels	too colourful	0.019	1.6
+wildorchard	wildorchard:block/plum_pie_filling	own pixels	off palette	0.045	1.6
+aeronautics	aeronautics:block/steam_vent/redstone_unpowered	recoloured	too dark	0.020	1.0
+aeronautics	aeronautics:block/steam_vent/steam_vent_head_brass	recoloured	too much contrast	0.019	1.0
+aeronauticswinds	aeronauticswinds:block/rigging/shipwright_wood	recoloured	too dark	0.007	1.0
+aeronauticswinds	aeronauticswinds:item/wind_rider_1	recoloured	too dark	0.009	1.0
+aeronauticswinds	aeronauticswinds:item/wind_rider_2	recoloured	too bright	0.008	1.0
+aeronauticswinds	aeronauticswinds:item/wind_rider_3	recoloured	too dark	0.008	1.0
+aeronauticswinds	aeronauticswinds:large_andesite_mast	39 pixels per block	wrong pixel size	0.000	1.0
+aeronauticswinds	aeronauticswinds:large_brass_mast	39 pixels per block	wrong pixel size	0.000	1.0
+aeronauticswinds	aeronauticswinds:large_copper_mast	39 pixels per block	wrong pixel size	0.000	1.0
+aeronauticswinds	aeronauticswinds:steam_flap_valve	11 pixels per block	wrong pixel size	0.000	1.0
+ars_n_spells	ars_n_spells:item/blank_glyph_plate	untouched	never recoloured	0.018	1.0
+ars_n_spells	ars_n_spells:item/blank_scroll	untouched	never recoloured	0.008	1.0
+ars_n_spells	ars_n_spells:item/mana_infusion	untouched	never recoloured	0.018	1.0
+ars_n_spells	ars_n_spells:item/spell_uninscription	untouched	never recoloured	0.017	1.0
+ars_n_spells	ars_n_spells:item/spellbook_binding	untouched	never recoloured	0.017	1.0
+ars_nouveau	ars_nouveau:block/blue_sbed	recoloured	off palette	0.045	1.0
+ars_nouveau	ars_nouveau:block/falseweave	recoloured	off palette	0.070	1.0
+ars_nouveau	ars_nouveau:block/ghostweave	recoloured	off palette	0.070	1.0
+ars_nouveau	ars_nouveau:block/mirrorweave	recoloured	off palette	0.070	1.0
+ars_nouveau	ars_nouveau:block/purple_sbed	recoloured	off palette	0.051	1.0
+ars_nouveau	ars_nouveau:block/sky_block	recoloured	off palette	0.071	1.0
+ars_nouveau	ars_nouveau:block/source_gem_lamp_off	recoloured	off palette	0.049	1.0
+betterend	betterend:block/azure_jadestone_furnace_glow	untouched	too colourful; off palette	0.077	1.0
+betterend	betterend:block/blue_vine_3	recoloured	too many tones	0.030	1.0
+betterend	betterend:block/bushy_grass_potted	untouched	too many tones; off palette	0.047	1.0
+betterend	betterend:block/cave_grass_potted	untouched	off palette	0.057	1.0
+betterend	betterend:block/chest/dragon_tree_chest	recoloured	too dark	0.011	1.0
+betterend	betterend:block/chorus_grass_potted	untouched	too many tones; off palette	0.048	1.0
+betterend	betterend:block/dragon_tree_barrel_top_open	recoloured	too dark	0.017	1.0
+betterend	betterend:block/dragon_tree_cabinet_front_open	recoloured	too dark	0.016	1.0
+betterend	betterend:block/dragon_tree_chiseled_bookshelf_empty	recoloured	too dark	0.011	1.0
+betterend	betterend:block/dragon_tree_crafting_table_bottom	recoloured	too dark	0.017	1.0
+betterend	betterend:block/dragon_tree_crafting_table_side	recoloured	too much contrast	0.015	1.0
+betterend	betterend:block/dragon_tree_crafting_table_top	recoloured	too much contrast; background is vanilla crafting_table_top (95% of the picture, 0.032 off)	0.008	1.0
+betterend	betterend:block/end_lotus_bookshelf	recoloured	background is vanilla bookshelf (50% of the picture, 0.047 off)	0.018	1.0
+betterend	betterend:block/end_lotus_crafting_table_top	recoloured	background is vanilla crafting_table_top (95% of the picture, 0.102 off)	0.012	1.0
+betterend	betterend:block/end_lotus_petal	recoloured	off palette	0.050	1.0
+betterend	betterend:block/end_stone_furnace_glow	untouched	too colourful; off palette	0.088	1.0
+betterend	betterend:block/flavolite_furnace_glow	untouched	too colourful; off palette	0.077	1.0
+betterend	betterend:block/helix_tree_bookshelf	recoloured	background is vanilla bookshelf (50% of the picture, 0.025 off)	0.016	1.0
+betterend	betterend:block/helix_tree_crafting_table_top	recoloured	background is vanilla crafting_table_top (95% of the picture, 0.057 off)	0.010	1.0
+betterend	betterend:block/hydralux_petal_block_colored	untouched	never recoloured	0.010	1.0
+betterend	betterend:block/jellyshroom_bookshelf	recoloured	background is vanilla bookshelf (50% of the picture, 0.032 off)	0.017	1.0
+betterend	betterend:block/jellyshroom_cap	untouched	too bright; never recoloured	0.007	1.0
+betterend	betterend:block/jellyshroom_crafting_table_top	recoloured	background is vanilla crafting_table_top (95% of the picture, 0.069 off)	0.011	1.0
+betterend	betterend:block/lacugrove_bookshelf	recoloured	background is vanilla bookshelf (66% of the picture, 0.075 off)	0.016	1.0
+betterend	betterend:block/lacugrove_chiseled_bookshelf_empty	recoloured	too much contrast	0.015	1.0
+betterend	betterend:block/lacugrove_crafting_table_bottom	recoloured	too much contrast	0.026	1.0
+betterend	betterend:block/lacugrove_crafting_table_top	recoloured	background is vanilla crafting_table_top (95% of the picture, 0.118 off)	0.009	1.0
+betterend	betterend:block/lucernia_bookshelf	recoloured	background is vanilla bookshelf (48% of the picture, 0.023 off)	0.014	1.0
+betterend	betterend:block/lucernia_crafting_table_top	recoloured	background is vanilla crafting_table_top (92% of the picture, 0.047 off)	0.010	1.0
+betterend	betterend:block/mossy_glowshroom_bookshelf	recoloured	background is vanilla bookshelf (50% of the picture, 0.029 off)	0.025	1.0
+betterend	betterend:block/mossy_glowshroom_crafting_table_top	recoloured	background is vanilla crafting_table_top (95% of the picture, 0.062 off)	0.017	1.0
+betterend	betterend:block/purpur_lantern_bottom	recoloured	off palette	0.053	1.0
+betterend	betterend:block/purpur_lantern_side	recoloured	off palette	0.054	1.0
+betterend	betterend:block/purpur_lantern_top	recoloured	off palette	0.054	1.0
+betterend	betterend:block/pythadendron_composter_top	recoloured	off palette	0.047	1.0
+betterend	betterend:block/pythadendron_crafting_table_top	recoloured	background is vanilla crafting_table_top (95% of the picture, 0.031 off)	0.016	1.0
+betterend	betterend:block/quartz_lantern_bottom	recoloured	too bright	0.006	1.0
+betterend	betterend:block/quartz_lantern_side	recoloured	too bright; background is vanilla quartz_block_side (26% of the picture, 0.030 off)	0.005	1.0
+betterend	betterend:block/quartz_lantern_top	recoloured	too bright	0.006	1.0
+betterend	betterend:block/sandy_jadestone_furnace_glow	untouched	too colourful; off palette	0.077	1.0
+betterend	betterend:block/sangnum_top	recoloured	too colourful	0.022	1.0
+betterend	betterend:block/sulphuric_rock_furnace_glow	untouched	too colourful; off palette	0.077	1.0
+betterend	betterend:block/tenanea_barrel_bottom	recoloured	off palette	0.047	1.0
+betterend	betterend:block/tenanea_barrel_top	recoloured	off palette	0.046	1.0
+betterend	betterend:block/tenanea_bookshelf	recoloured	background is vanilla bookshelf (50% of the picture, 0.024 off)	0.030	1.0
+betterend	betterend:block/tenanea_cabinet_front	recoloured	off palette	0.051	1.0
+betterend	betterend:block/tenanea_composter_side	recoloured	off palette	0.046	1.0
+betterend	betterend:block/tenanea_composter_top	recoloured	off palette	0.053	1.0
+betterend	betterend:block/tenanea_crafting_table_front	recoloured	off palette	0.046	1.0
+betterend	betterend:block/tenanea_crafting_table_top	recoloured	background is vanilla crafting_table_top (95% of the picture, 0.053 off)	0.019	1.0
+betterend	betterend:block/tenanea_leaves	recoloured	too colourful; off palette	0.050	1.0
+betterend	betterend:block/umbralith_furnace_glow	untouched	too colourful; off palette	0.077	1.0
+betterend	betterend:block/umbralith_lantern_bottom	recoloured	too dark	0.009	1.0
+betterend	betterend:block/umbrella_tree_crafting_table_top	recoloured	background is vanilla crafting_table_top (95% of the picture, 0.033 off)	0.010	1.0
+betterend	betterend:block/violecite_furnace_glow	untouched	too colourful; off palette	0.077	1.0
+betterend	betterend:block/virid_jadestone_furnace_glow	untouched	too colourful; off palette	0.077	1.0
+betterend	betterend:item/blue_vine_seed	recoloured	too colourful	0.042	1.0
+betterend	betterend:item/dragon_tree_chest_boat	recoloured	too dark	0.012	1.0
+betterend	betterend:item/dragon_tree_hanging_sign	recoloured	too dark	0.016	1.0
+betterend	betterend:item/respawn_obelisk	recoloured	too colourful	0.039	1.0
+betternether	betternether:block/anchor_tree_crafting_table_top	recoloured	background is vanilla crafting_table_top (95% of the picture, 0.039 off)	0.009	1.0
+betternether	betternether:block/bone_reed_door_top	recoloured	too much contrast	0.015	1.0
+betternether	betternether:block/brewing_stand_base	recoloured	too dark	0.014	1.0
+betternether	betternether:block/chest/gloomwood_dark_chest	recoloured	too dark	0.011	1.0
+betternether	betternether:block/chest/nether_mushroom_chest	recoloured	too much contrast	0.011	1.0
+betternether	betternether:block/chest/nether_reed_chest	recoloured	too dark	0.012	1.0
+betternether	betternether:block/chest/wart_chest	recoloured	too dark	0.016	1.0
+betternether	betternether:block/chest_of_drawers_top	recoloured	too colourful	0.019	1.0
+betternether	betternether:block/crimson_barrel_top_open	recoloured	too dark	0.011	1.0
+betternether	betternether:block/crimson_crafting_table_bottom	recoloured	background is vanilla crimson_planks (39% of the picture, 0.024 off)	0.015	1.0
+betternether	betternether:block/crimson_crafting_table_front	recoloured	background is vanilla crimson_planks (39% of the picture, 0.057 off)	0.012	1.0
+betternether	betternether:block/crimson_crafting_table_side	recoloured	too much contrast; background is vanilla crimson_planks (44% of the picture, 0.170 off)	0.010	1.0
+betternether	betternether:block/crimson_crafting_table_top	recoloured	too much contrast; background is vanilla crafting_table_top (95% of the picture, 0.028 off)	0.007	1.0
+betternether	betternether:block/gloomwood_dark_barrel_top_open	recoloured	too dark	0.011	1.0
+betternether	betternether:block/gloomwood_dark_cabinet_front_open	recoloured	too dark	0.012	1.0
+betternether	betternether:block/gloomwood_dark_composter_bottom	recoloured	too dark	0.012	1.0
+betternether	betternether:block/gloomwood_dark_composter_side	recoloured	too dark	0.011	1.0
+betternether	betternether:block/gloomwood_dark_crafting_table_top	recoloured	too much contrast	0.009	1.0
+betternether	betternether:block/mushroom_fir_crafting_table_top	recoloured	too much contrast; background is vanilla crafting_table_top (95% of the picture, 0.048 off)	0.019	1.0
+betternether	betternether:block/nether_mushroom_crafting_table_bottom	recoloured	too much contrast	0.014	1.0
+betternether	betternether:block/nether_mushroom_crafting_table_top	recoloured	background is vanilla crafting_table_top (95% of the picture, 0.134 off)	0.006	1.0
+betternether	betternether:block/nether_reed_barrel_top_open	recoloured	too dark	0.018	1.0
+betternether	betternether:block/nether_reed_composter_bottom	recoloured	too dark	0.019	1.0
+betternether	betternether:block/nether_reed_composter_side	recoloured	too dark	0.017	1.0
+betternether	betternether:block/nether_reed_crafting_table_top	recoloured	too much contrast; background is vanilla crafting_table_top (95% of the picture, 0.031 off)	0.013	1.0
+betternether	betternether:block/netherite_fire_bowl_top	recoloured	background is vanilla netherite_block (44% of the picture, 0.104 off)	0.009	1.0
+betternether	betternether:block/netherite_fire_bowl_top_soul	recoloured	background is vanilla netherite_block (44% of the picture, 0.104 off)	0.005	1.0
+betternether	betternether:block/rubeus_crafting_table_top	recoloured	background is vanilla crafting_table_top (95% of the picture, 0.033 off)	0.011	1.0
+betternether	betternether:block/stalagnate_crafting_table_top	recoloured	background is vanilla crafting_table_top (95% of the picture, 0.051 off)	0.010	1.0
+betternether	betternether:block/warped_barrel_top_open	recoloured	too dark	0.017	1.0
+betternether	betternether:block/warped_crafting_table_bottom	recoloured	background is vanilla warped_planks (39% of the picture, 0.027 off)	0.011	1.0
+betternether	betternether:block/warped_crafting_table_front	recoloured	background is vanilla warped_planks (39% of the picture, 0.062 off)	0.013	1.0
+betternether	betternether:block/warped_crafting_table_side	recoloured	background is vanilla warped_planks (44% of the picture, 0.167 off)	0.012	1.0
+betternether	betternether:block/warped_crafting_table_top	recoloured	too much contrast; background is vanilla crafting_table_top (95% of the picture, 0.023 off)	0.007	1.0
+betternether	betternether:block/wart_barrel_top_open	recoloured	too dark	0.021	1.0
+betternether	betternether:block/wart_cabinet_front_open	recoloured	too dark	0.017	1.0
+betternether	betternether:block/wart_chiseled_bookshelf_empty	recoloured	too dark	0.016	1.0
+betternether	betternether:block/wart_crafting_table_bottom	recoloured	too dark	0.015	1.0
+betternether	betternether:block/wart_crafting_table_side	recoloured	too much contrast	0.016	1.0
+betternether	betternether:block/wart_crafting_table_top	recoloured	too much contrast; background is vanilla crafting_table_top (95% of the picture, 0.032 off)	0.009	1.0
+betternether	betternether:block/willow_crafting_table_top	recoloured	background is vanilla crafting_table_top (95% of the picture, 0.026 off)	0.009	1.0
+betternether	betternether:item/cincinnasite_bars	recoloured	too colourful	0.018	1.0
+betternether	betternether:item/crimson_chest_boat	recoloured	too dark	0.020	1.0
+betternether	betternether:item/glowstone_stalactite	untouched	too many tones	0.019	1.0
+betternether	betternether:item/mushroom_fir_chest_boat	recoloured	too dark	0.029	1.0
+betternether	betternether:item/nether_mushroom_sign	recoloured	too bright	0.008	1.0
+betternether	betternether:item/nether_reed_chest_raft	recoloured	too dark	0.024	1.0
+betternether	betternether:item/nether_sakura_chest_boat	recoloured	too dark	0.010	1.0
+betternether	betternether:item/warped_chest_boat	recoloured	too dark	0.017	1.0
+betternether	betternether:item/wart_chest_boat	recoloured	too dark	0.014	1.0
+betternether	betternether:item/wart_hanging_sign	recoloured	too dark	0.013	1.0
+betternether	betternether:item/wart_sign	recoloured	too dark	0.015	1.0
+cataclysm	cataclysm:block/obsidian_explosion_trap_bricks_off	recoloured	too dark	0.016	1.0
+cataclysm	cataclysm:block/obsidian_pillar	recoloured	too dark	0.017	1.0
+cataclysm	cataclysm:block/obsidian_pillar_top	recoloured	too dark	0.011	1.0
+cataclysm	cataclysm:block/void_purpur_tiles	recoloured	off palette	0.052	1.0
+create	create:block/radial_chassis_side	recoloured	background is vanilla oak_planks (48% of the picture, 0.069 off)	0.013	1.0
+create	create:block/valve_handle/valve_handle_magenta	recoloured	off palette	0.050	1.0
+create	create:block/valve_handle/valve_handle_purple	recoloured	off palette	0.045	1.0
+create_dragons_plus	create_dragons_plus:item/dye_bucket_overlay	untouched	too bright	0.007	1.0
+create_thaumaturgy	create_thaumaturgy:block/aura_barometer_vis	recoloured	off palette	0.047	1.0
+create_thaumaturgy	create_thaumaturgy:block/machine/node_dynamo_aer_off	recoloured	too dark	0.009	1.0
+create_thaumaturgy	create_thaumaturgy:block/machine/node_dynamo_aer_on	recoloured	too dark	0.009	1.0
+create_thaumaturgy	create_thaumaturgy:block/machine/node_dynamo_aqua_off	recoloured	too dark	0.009	1.0
+create_thaumaturgy	create_thaumaturgy:block/machine/node_dynamo_aqua_on	recoloured	too dark	0.009	1.0
+create_thaumaturgy	create_thaumaturgy:block/machine/node_dynamo_crystal_ignis	recoloured	too colourful	0.029	1.0
+create_thaumaturgy	create_thaumaturgy:block/machine/node_dynamo_ignis_off	recoloured	too dark	0.009	1.0
+create_thaumaturgy	create_thaumaturgy:block/machine/node_dynamo_ignis_on	recoloured	too dark	0.009	1.0
+create_thaumaturgy	create_thaumaturgy:block/machine/node_dynamo_ordo_off	recoloured	too dark	0.009	1.0
+create_thaumaturgy	create_thaumaturgy:block/machine/node_dynamo_ordo_on	recoloured	too dark	0.009	1.0
+create_thaumaturgy	create_thaumaturgy:block/machine/node_dynamo_perditio_off	recoloured	too dark	0.009	1.0
+create_thaumaturgy	create_thaumaturgy:block/machine/node_dynamo_perditio_on	recoloured	too dark	0.009	1.0
+create_thaumaturgy	create_thaumaturgy:block/machine/node_dynamo_terra_off	recoloured	too dark	0.009	1.0
+create_thaumaturgy	create_thaumaturgy:block/machine/node_dynamo_terra_on	recoloured	too dark	0.009	1.0
+create_thaumaturgy	create_thaumaturgy:block/machine/node_overclocker_driving	recoloured	too much contrast	0.028	1.0
+create_thaumaturgy	create_thaumaturgy:block/machine/node_overclocker_idle	recoloured	too much contrast	0.028	1.0
+create_thaumaturgy	create_thaumaturgy:block/machine/node_overclocker_overclocking	recoloured	too much contrast	0.028	1.0
+create_thaumaturgy	create_thaumaturgy:block/mainspring/dark	recoloured	too dark	0.013	1.0
+create_thaumaturgy	create_thaumaturgy:block/mainspring/under	recoloured	too dark	0.007	1.0
+create_thaumaturgy	create_thaumaturgy:block/scaffold/void_scaffold_inside	recoloured	too dark	0.009	1.0
+create_thaumaturgy	create_thaumaturgy:block/scaffold/void_scaffold_top	recoloured	too dark	0.015	1.0
+create_thaumaturgy	create_thaumaturgy:block/silverwood_bracket	recoloured	too much contrast	0.012	1.0
+create_thaumaturgy	create_thaumaturgy:block/silverwood_folding_door_side	recoloured	too dark	0.019	1.0
+create_thaumaturgy	create_thaumaturgy:block/smart_tube	untouched	too much contrast	0.008	1.0
+create_thaumaturgy	create_thaumaturgy:block/void_bracket	recoloured	too dark	0.015	1.0
+create_thaumaturgy	create_thaumaturgy:block/void_bracket_plate	recoloured	too dark	0.016	1.0
+create_thaumaturgy	create_thaumaturgy:block/void_chain	recoloured	too dark	0.009	1.0
+create_thaumaturgy	create_thaumaturgy:block/void_drain	recoloured	too dark	0.020	1.0
+create_thaumaturgy	create_thaumaturgy:block/void_gearbox/inner	recoloured	too dark	0.012	1.0
+create_thaumaturgy	create_thaumaturgy:block/void_girder	recoloured	too dark	0.020	1.0
+create_thaumaturgy	create_thaumaturgy:block/void_girder_pole	recoloured	too dark	0.019	1.0
+create_thaumaturgy	create_thaumaturgy:block/void_girder_pole_side	recoloured	too dark	0.021	1.0
+create_thaumaturgy	create_thaumaturgy:item/void_chain	recoloured	too dark	0.011	1.0
+createaddition	createaddition:block/honey_cake/top	recoloured	too colourful	0.021	1.0
+createaddition	createaddition:fluid/bioethanol_still	untouched	never recoloured	0.015	1.0
+createaddition	createaddition:item/honey_cake	recoloured	too colourful	0.017	1.0
+ec_ad	ec_ad:block/amber_chain	recoloured	too dark	0.014	1.0
+ec_ad	ec_ad:item/amber_chain	recoloured	too dark	0.015	1.0
+ends_delight	ends_delight:block/dragon_bone	recoloured	off palette	0.052	1.0
+farmers_spell	farmers_spell:block/cinderous_stove_bottom	recoloured	too dark	0.008	1.0
+farmers_spell	farmers_spell:block/cinderous_stove_front	recoloured	too dark	0.007	1.0
+farmers_spell	farmers_spell:block/cinderous_stove_side	recoloured	too dark	0.006	1.0
+farmers_spell	farmers_spell:block/icebreaker_bread	recoloured	too much contrast	0.016	1.0
+farmers_spell	farmers_spell:item/amethyst_mooncake	recoloured	off palette	0.051	1.0
+farmers_spell	farmers_spell:item/ceric_cross_bun	recoloured	too colourful	0.021	1.0
+farmers_spell	farmers_spell:item/eden_baked_apple	recoloured	too colourful	0.021	1.0
+farmersdelight	farmersdelight:block/cabbages_stage7	recoloured	too much contrast	0.011	1.0
+farmersdelight	farmersdelight:block/platter	recoloured	too dark	0.016	1.0
+farmersdelight	farmersdelight:block/skillet_bottom	recoloured	too dark	0.008	1.0
+farmersdelight	farmersdelight:block/stove_bottom	recoloured	background is vanilla bricks (36% of the picture, 0.095 off)	0.007	1.0
+farmersdelight	farmersdelight:block/stove_front	recoloured	background is vanilla bricks (41% of the picture, 0.078 off)	0.006	1.0
+farmersdelight	farmersdelight:block/stove_front_on	recoloured	background is vanilla bricks (42% of the picture, 0.077 off)	0.007	1.0
+farmersdelight	farmersdelight:block/stove_side	recoloured	background is vanilla bricks (69% of the picture, 0.085 off)	0.005	1.0
+framedblocks	framedblocks:item/framed_blueprint	recoloured	off palette	0.067	1.0
+framedblocks	framedblocks:item/framed_chain	recoloured	too dark	0.012	1.0
+framedblocks	framedblocks:item/framed_reinforcement	recoloured	too dark	0.021	1.0
+ftbquests	ftbquests:block/loot_crate_opener	untouched	too many tones; never recoloured	0.017	1.0
+ftbquests	ftbquests:item/book	untouched	never recoloured	0.022	1.0
+ftbquests	ftbquests:item/task_screen_configurator	untouched	never recoloured	0.026	1.0
+immersiveengineering	immersiveengineering:block/connector/connector_bundled	recoloured	too many tones	0.017	1.0
+immersiveengineering	immersiveengineering:block/connector/connector_probe	recoloured	too many tones	0.013	1.0
+immersiveengineering	immersiveengineering:block/connector/relay_hv	recoloured	too many tones	0.027	1.0
+immersiveengineering	immersiveengineering:block/metal_device/charging_station	recoloured	too many tones	0.009	1.0
+immersiveengineering	immersiveengineering:block/metal_device/chem_turret	recoloured	too many tones	0.008	1.0
+immersiveengineering	immersiveengineering:block/metal_device/gun_turret	recoloured	too many tones	0.007	1.0
+immersiveengineering	immersiveengineering:block/stone_decoration/clinker_brick/quoin_overlay	untouched	too many tones	0.019	1.0
+immersiveengineering	immersiveengineering:block/stone_decoration/clinker_brick/quoin_overlay_reversed	untouched	too many tones	0.019	1.0
+immersiveengineering	immersiveengineering:block/stone_decoration/clinker_brick/quoin_overlay_top_tl	untouched	too many tones	0.020	1.0
+immersiveengineering	immersiveengineering:block/wooden_decoration/scaffolding	untouched	too many tones; never recoloured	0.014	1.0
+immersiveengineering	immersiveengineering:block/wooden_device/blueprint_roll	recoloured	off palette	0.046	1.0
+immersiveengineering	immersiveengineering:block/wooden_device/circuit_table	recoloured	too many tones	0.011	1.0
+immersiveengineering	immersiveengineering:block/wooden_device/logic_unit	recoloured	too many tones	0.008	1.0
+immersiveengineering	immersiveengineering:item/bullet_dragons_breath	recoloured	too colourful	0.019	1.0
+immersiveengineering	immersiveengineering:item/jerrycan	recoloured	too dark	0.035	1.0
+immersiveengineering	immersiveengineering:item/material_plate_hop_graphite	recoloured	too dark	0.009	1.0
+immersiveengineering	immersiveengineering:item/revolver_speedloader	recoloured	too dark	0.011	1.0
+kaleidoscope_chinesefood	kaleidoscope_chinesefood:block/horizontal_banner	recoloured	too colourful	0.022	1.0
+kaleidoscope_chinesefood	kaleidoscope_chinesefood:block/horizontal_banner_1	recoloured	too colourful	0.026	1.0
+kaleidoscope_chinesefood	kaleidoscope_chinesefood:block/teacup/lapsang	recoloured	too much contrast	0.009	1.0
+kaleidoscope_chinesefood	kaleidoscope_chinesefood:item/couplet	recoloured	too colourful	0.018	1.0
+kaleidoscope_chinesefood	kaleidoscope_chinesefood:item/horizontal_scroll	recoloured	too colourful	0.018	1.0
+kaleidoscope_chinesefood	kaleidoscope_chinesefood:item/kongming_lantern	recoloured	too colourful	0.016	1.0
+kaleidoscope_chinesefood	kaleidoscope_chinesefood:kongming_lantern	3 pixels per block	wrong pixel size	0.000	1.0
+kaleidoscope_cookery	kaleidoscope_cookery:block/teacup/sakura_fubuki	recoloured	too much contrast	0.013	1.0
+kaleidoscope_cookery	kaleidoscope_cookery:item/watermelon_platter	untouched	too colourful	0.025	1.0
+kaleidoscope_nether	kaleidoscope_nether:item/wither_bone_soup	recoloured	too dark	0.011	1.0
+legendarysurvivaloverhaul	legendarysurvivaloverhaul:item/armor/desert_leggings	recoloured	too dark	0.022	1.0
+livingwind	livingwind:item/confetti	recoloured	too bright	0.008	1.0
+mynethersdelight	mynethersdelight:block/blackstone_bricks_cabinet_front_open	recoloured	too dark	0.005	1.0
+mynethersdelight	mynethersdelight:block/nether_bricks_cabinet_front	hand made	too dark	0.006	1.0
+mynethersdelight	mynethersdelight:block/nether_bricks_cabinet_front_open	hand made	too dark	0.008	1.0
+mynethersdelight	mynethersdelight:block/nether_bricks_cabinet_side	hand made	too dark	0.006	1.0
+mynethersdelight	mynethersdelight:block/nether_bricks_cabinet_top	recoloured	too dark	0.006	1.0
+mynethersdelight	mynethersdelight:block/red_nether_bricks_cabinet_front	hand made	too dark	0.008	1.0
+mynethersdelight	mynethersdelight:block/red_nether_bricks_cabinet_front_open	hand made	too dark	0.011	1.0
+mynethersdelight	mynethersdelight:block/red_nether_bricks_cabinet_side	hand made	too dark	0.009	1.0
+mynethersdelight	mynethersdelight:block/red_nether_bricks_cabinet_top	recoloured	too dark	0.009	1.0
+naturalist	naturalist:block/verdant_froglass	recoloured	too colourful	0.027	1.0
+naturalist	naturalist:block/verdant_froglass_pane_top	recoloured	too colourful	0.027	1.0
+natures_spirit	natures_spirit:block/aspen_sign	hand made	too colourful	0.017	1.0
+natures_spirit	natures_spirit:block/palo_verde_sign	untouched	never recoloured	0.042	1.0
+ntgl	ntgl:block/workbench	recoloured	too many tones	0.016	1.0
+occultism	occultism:block/dimensional_mineshaft_portal	recoloured	too dark; too many tones	0.014	1.0
+occultism	occultism:item/burnt_otherrock	recoloured	too dark	0.008	1.0
+occultism	occultism:item/entity_wormhole_portal	recoloured	too many tones	0.024	1.0
+occultism	occultism:item/netherite_dust	recoloured	too dark	0.008	1.0
+occultism	occultism:stable_wormhole	512 pixels per block	wrong pixel size	0.000	1.0
+occultism	occultism:stable_wormhole_dark	512 pixels per block	wrong pixel size	0.000	1.0
+oreganized	oreganized:block/fluid/molten_lead	untouched	too many tones; never recoloured; off palette	0.048	1.0
+simulated	simulated:block/altitude_sensor/altitude_sensor_dial_linear	recoloured	too much contrast	0.011	1.0
+simulated	simulated:block/handle/blue_handle	recoloured	off palette	0.045	1.0
+simulated	simulated:block/handle/magenta_handle	recoloured	off palette	0.053	1.0
+simulated	simulated:block/handle/pink_handle	recoloured	off palette	0.045	1.0
+simulated	simulated:block/handle/purple_handle	recoloured	off palette	0.050	1.0
+subterrous	subterrous:block/calibrated_redstone_heart_back	recoloured	too dark	0.012	1.0
+subterrous	subterrous:block/calibrated_redstone_heart_back_powered	recoloured	too dark	0.012	1.0
+subterrous	subterrous:block/glass_bulb/lime_on	recoloured	off palette	0.068	1.0
+subterrous	subterrous:block/glass_bulb/magenta_on	recoloured	off palette	0.065	1.0
+subterrous	subterrous:block/glass_bulb/pink_on	recoloured	off palette	0.051	1.0
+subterrous	subterrous:block/glass_bulb/purple_on	recoloured	off palette	0.059	1.0
+subterrous	subterrous:block/quartz_torch	recoloured	too much contrast	0.008	1.0
+subterrous	subterrous:block/redstone_crystal_block_3	recoloured	too colourful	0.024	1.0
+subterrous	subterrous:block/redstone_crystal_block_top_3	recoloured	too colourful	0.025	1.0
+subterrous	subterrous:block/stochastor_gas_powered	recoloured	too colourful	0.020	1.0
+thaumaturge	thaumaturge:block/candle_holder_void	recoloured	too dark	0.015	1.0
+thaumaturge	thaumaturge:block/golem_fetter_side	recoloured	background is vanilla furnace_side (76% of the picture, 0.144 off)	0.006	1.0
+thaumaturge	thaumaturge:block/infernal_furnace	recoloured	too dark; too many tones	0.009	1.0
+thaumaturge	thaumaturge:block/inlay_connect0	untouched	too colourful; off palette	0.057	1.0
+thaumaturge	thaumaturge:block/inlay_rune0	untouched	too colourful	0.044	1.0
+thaumaturge	thaumaturge:block/smelter_void_front_on	recoloured	too much contrast	0.018	1.0
+thaumaturge	thaumaturge:block/smelter_void_side	recoloured	too much contrast	0.020	1.0
+thaumaturge	thaumaturge:block/spa_top	recoloured	too much contrast	0.003	1.0
+thaumaturge	thaumaturge:essentia_reservoir	64 pixels per block	wrong pixel size	0.000	1.0
+thaumaturge	thaumaturge:everfull_urn	3 pixels per block	wrong pixel size	0.000	1.0
+thaumaturge	thaumaturge:inlay	32 pixels wide	wrong pixel size	0.000	1.0
+thaumaturge	thaumaturge:item/bath_salts	recoloured	too bright	0.023	1.0
+thaumaturge	thaumaturge:item/nugget_void	recoloured	too dark	0.015	1.0
+thaumaturge	thaumaturge:item/primal_crusher_edge	recoloured	too dark	0.025	1.0
+thaumaturge	thaumaturge:item/sanity_soap	recoloured	off palette	0.050	1.0
+thaumaturge	thaumaturge:item/staff_rod_obsidian	recoloured	too dark	0.018	1.0
+thaumaturge	thaumaturge:item/staff_rod_primal	recoloured	too dark	0.015	1.0
+thaumaturge	thaumaturge:item/wand_cap_gold	recoloured	too colourful	0.019	1.0
+thaumaturge	thaumaturge:item/wand_cap_void	recoloured	too dark	0.014	1.0
+undead_revamp2	undead_revamp2:block/birch_inducer	recoloured	background is vanilla birch_log (75% of the picture, 0.118 off)	0.019	1.0
+undead_revamp2	undead_revamp2:block/jungle_inducer	recoloured	background is vanilla jungle_log (59% of the picture, 0.033 off)	0.023	1.0
+undead_revamp2	undead_revamp2:block/oak_log_inducer	recoloured	background is vanilla oak_log (63% of the picture, 0.041 off)	0.018	1.0
+undead_revamp2	undead_revamp2:block/savanna_inducer	recoloured	background is vanilla acacia_log (66% of the picture, 0.043 off)	0.017	1.0
+undead_revamp2	undead_revamp2:block/spurce_lantern	recoloured	background is vanilla spruce_log (70% of the picture, 0.054 off)	0.014	1.0
+undead_revamp2	undead_revamp2:item/primodialboots	recoloured	too dark	0.025	1.0
+upfall	upfall:block/lumen_moss	recoloured	off palette	0.049	1.0
+waystones	waystones:block/portstone_runes	untouched	too bright	0.004	1.0
+waystones	waystones:block/sharestone_runes	untouched	too bright	0.004	1.0
+waystones	waystones:block/warp_plate_runes	untouched	too many tones	0.009	1.0
+aces_spell_utils	aces_spell_utils:example_armor_boots	aces_spell_utils:item/example_armor_boots	missing model	0.000	0.0
+aces_spell_utils	aces_spell_utils:example_armor_chestplate	aces_spell_utils:item/example_armor_chestplate	missing model	0.000	0.0
+aces_spell_utils	aces_spell_utils:example_armor_helmet	aces_spell_utils:item/example_armor_helmet	missing model	0.000	0.0
+aces_spell_utils	aces_spell_utils:example_armor_leggings	aces_spell_utils:item/example_armor_leggings	missing model	0.000	0.0
+aces_spell_utils	aces_spell_utils:item/dragon_priest_stave	recoloured	too dark	0.011	0.0
+aces_spell_utils	aces_spell_utils:item/example_gun	recoloured	too dark	0.010	0.0
+aeronauticswinds	aeronauticswinds:anchor_weight	7 pixels per block	wrong pixel size	0.000	0.0
+aeronauticswinds	aeronauticswinds:block/puddle/puddle_1	untouched	too bright	0.009	0.0
+aeronauticswinds	aeronauticswinds:block/puddle/puddle_2	untouched	too bright	0.009	0.0
+aeronauticswinds	aeronauticswinds:mast	5 pixels per block	wrong pixel size	0.000	0.0
+aeronauticswinds	aeronauticswinds:mast_band	39 pixels per block	wrong pixel size	0.000	0.0
+aeronauticswinds	aeronauticswinds:mast_hoop	8 pixels per block	wrong pixel size	0.000	0.0
+aeronauticswinds	aeronauticswinds:yard	10 pixels per block	wrong pixel size	0.000	0.0
+ars_n_spells	ars_n_spells:item/iron_glyph/frame	untouched	never recoloured	0.015	0.0
+ars_n_spells	ars_n_spells:item/iron_glyph/level_1	untouched	never recoloured	0.009	0.0
+ars_n_spells	ars_n_spells:item/iron_glyph/level_10	untouched	never recoloured	0.009	0.0
+ars_n_spells	ars_n_spells:item/iron_glyph/level_2	untouched	never recoloured	0.009	0.0
+ars_n_spells	ars_n_spells:item/iron_glyph/level_3	untouched	never recoloured	0.010	0.0
+ars_n_spells	ars_n_spells:item/iron_glyph/level_4	untouched	never recoloured	0.010	0.0
+ars_n_spells	ars_n_spells:item/iron_glyph/level_5	untouched	never recoloured	0.009	0.0
+ars_n_spells	ars_n_spells:item/iron_glyph/level_6	untouched	never recoloured	0.010	0.0
+ars_n_spells	ars_n_spells:item/iron_glyph/level_7	untouched	never recoloured	0.010	0.0
+ars_n_spells	ars_n_spells:item/iron_glyph/level_8	untouched	never recoloured	0.010	0.0
+ars_n_spells	ars_n_spells:item/iron_glyph/level_9	untouched	never recoloured	0.009	0.0
+ars_nouveau	ars_nouveau:block/mage_block	untouched	too bright	0.006	0.0
+ars_nouveau	ars_nouveau:block/warp_portal	recoloured	too colourful; too many tones; off palette	0.074	0.0
+betterend	betterend:block/blue_vine_fur	recoloured	too many tones	0.033	0.0
+betterend	betterend:block/blue_vine_lantern	recoloured	too many tones	0.037	0.0
+betterend	betterend:block/bulb_vine_lantern_overlay	untouched	too bright	0.013	0.0
+betterend	betterend:block/chorus_plant_flower_center	recoloured	too much contrast	0.031	0.0
+betterend	betterend:block/chorus_plant_flower_top	recoloured	off palette	0.049	0.0
+betterend	betterend:block/chorus_plant_needles	recoloured	off palette	0.057	0.0
+betterend	betterend:block/chorus_plant_needles_2	recoloured	off palette	0.057	0.0
+betterend	betterend:block/end_portal	untouched	too colourful; too many tones; off palette	0.100	0.0
+betterend	betterend:block/glowing_pillar_leaves	untouched	too colourful; too many tones; off palette	0.046	0.0
+betterend	betterend:block/ivis_moss	recoloured	off palette	0.045	0.0
+betterend	betterend:block/ivis_vine	untouched	off palette	0.056	0.0
+betterend	betterend:block/ivis_vine_bottom	untouched	off palette	0.057	0.0
+betterend	betterend:block/ivis_vine_roots	untouched	too many tones; off palette	0.059	0.0
+betterend	betterend:block/lanceleaf_seed_0	recoloured	too colourful	0.023	0.0
+betterend	betterend:block/tenanea_outer_leaves	recoloured	off palette	0.054	0.0
+betterend	betterend:block/umbrella_tree_cluster	recoloured	off palette	0.056	0.0
+betterend	betterend:block/umbrella_tree_cluster_empty	recoloured	off palette	0.056	0.0
+betterend	betterend:block/umbrella_tree_membrane_0	recoloured	off palette	0.056	0.0
+betterend	betterend:block/umbrella_tree_membrane_1	recoloured	off palette	0.056	0.0
+betterend	betterend:block/umbrella_tree_membrane_2	recoloured	off palette	0.061	0.0
+betterend	betterend:item/bulb_vine_seed	untouched	too many tones	0.038	0.0
+betterend	betterend:item/glowing_pillar_seed	untouched	too colourful	0.033	0.0
+betterend	betterend:item/music_disc_ender_hollow	recoloured	off palette	0.062	0.0
+betterend	betterend:item/music_disc_grasping_at_stars	recoloured	too bright	0.021	0.0
+betterend	betterend:item/music_disc_moonlit_undercurrents	recoloured	off palette	0.065	0.0
+betternether	betternether:block/anchor_tree_leaves_2	untouched	too many tones	0.030	0.0
+betternether	betternether:block/anchor_tree_vine	untouched	too many tones	0.030	0.0
+betternether	betternether:block/anchor_tree_vine_end_1	untouched	too many tones	0.034	0.0
+betternether	betternether:block/anchor_tree_vine_end_2	untouched	too many tones	0.043	0.0
+betternether	betternether:block/blue_crying_obsidian	recoloured	too dark	0.016	0.0
+betternether	betternether:block/eye_seed_bottom	recoloured	too much contrast	0.017	0.0
+betternether	betternether:block/jungle_grass_side	recoloured	too many tones	0.020	0.0
+betternether	betternether:block/jungle_grass_top	untouched	too many tones	0.044	0.0
+betternether	betternether:block/mushroom_grass_side	recoloured	too many tones	0.025	0.0
+betternether	betternether:block/mushroom_grass_top	untouched	too many tones; off palette	0.046	0.0
+betternether	betternether:block/nether_sakura_flowers_1	recoloured	off palette	0.047	0.0
+betternether	betternether:block/nether_sakura_flowers_2	recoloured	off palette	0.048	0.0
+betternether	betternether:block/nether_sakura_flowers_3	recoloured	off palette	0.045	0.0
+betternether	betternether:block/nether_sakura_leaves_2	untouched	too many tones	0.039	0.0
+betternether	betternether:block/nether_sakura_leaves_side	untouched	too many tones	0.043	0.0
+betternether	betternether:block/rubeus_leaves	untouched	too colourful	0.040	0.0
+betternether	betternether:block/sepia_mushroom_grass_side	recoloured	too many tones	0.018	0.0
+betternether	betternether:block/sepia_mushroom_grass_top	untouched	too many tones	0.028	0.0
+betternether	betternether:block/swampland_grass	untouched	too many tones	0.033	0.0
+betternether	betternether:block/swampland_grass_side	recoloured	too many tones	0.017	0.0
+betternether	betternether:block/veined_gloomsculk_top	recoloured	too dark	0.010	0.0
+betternether	betternether:block/willow_leaves	untouched	too many tones	0.030	0.0
+betternether	betternether:block/willow_leaves_end	untouched	too many tones	0.035	0.0
+betternether	betternether:block/willow_leaves_full	untouched	too many tones	0.027	0.0
+betternether	betternether:block/willow_leaves_top	untouched	too many tones	0.028	0.0
+cataclysm	cataclysm:block/void_crystal	recoloured	too colourful; off palette	0.074	0.0
+cataclysm	cataclysm:block/void_lantern_block	recoloured	off palette	0.067	0.0
+cataclysm	cataclysm:item/chain_of_soul_binding	recoloured	too dark	0.019	0.0
+create	create:block/sail/canvas_blue	recoloured	off palette	0.047	0.0
+create	create:block/sail/canvas_magenta	recoloured	off palette	0.048	0.0
+create	create:block/sail/canvas_pink	recoloured	off palette	0.047	0.0
+create	create:block/sail/canvas_purple	recoloured	off palette	0.053	0.0
+create	create:item/refined_radiance	recoloured	too bright	0.012	0.0
+create_thaumaturgy	create_thaumaturgy:block/machine/derelict_ignis_burner_ports	recoloured	too dark	0.006	0.0
+create_thaumaturgy	create_thaumaturgy:block/machine/derelict_thaumic_turbine	untouched	too much contrast	0.019	0.0
+create_wizardry	create_wizardry:block/mana_bud	recoloured	off palette	0.050	0.0
+create_wizardry	create_wizardry:block/mana_cluster	recoloured	off palette	0.049	0.0
+create_wt	create_wt:block/fluid/diamond/still	recoloured	off palette	0.049	0.0
+create_wt	create_wt:block/fluid/gold/still	recoloured	too colourful	0.030	0.0
+delicate_dyes	delicate_dyes:block/blurple_inventory_node	untouched	never recoloured	0.020	0.0
+delicate_dyes	delicate_dyes:block/blurple_marlstone	untouched	never recoloured	0.021	0.0
+delicate_dyes	delicate_dyes:block/blurple_marlstone_bricks	untouched	never recoloured	0.020	0.0
+delicate_dyes	delicate_dyes:block/canary_inventory_node	untouched	never recoloured	0.015	0.0
+delicate_dyes	delicate_dyes:block/canary_marlstone	untouched	never recoloured	0.012	0.0
+delicate_dyes	delicate_dyes:block/canary_marlstone_bricks	untouched	never recoloured	0.013	0.0
+delicate_dyes	delicate_dyes:block/coral_inventory_node	untouched	never recoloured	0.015	0.0
+delicate_dyes	delicate_dyes:block/coral_marlstone	untouched	never recoloured	0.023	0.0
+delicate_dyes	delicate_dyes:block/coral_marlstone_bricks	untouched	never recoloured	0.023	0.0
+delicate_dyes	delicate_dyes:block/glass_bulb/blurple_off	untouched	never recoloured	0.025	0.0
+delicate_dyes	delicate_dyes:block/glass_bulb/blurple_on	untouched	too colourful; never recoloured; off palette	0.077	0.0
+delicate_dyes	delicate_dyes:block/glass_bulb/canary_off	untouched	never recoloured	0.017	0.0
+delicate_dyes	delicate_dyes:block/glass_bulb/canary_on	untouched	too bright; never recoloured	0.024	0.0
+delicate_dyes	delicate_dyes:block/glass_bulb/coral_off	untouched	never recoloured	0.035	0.0
+delicate_dyes	delicate_dyes:block/glass_bulb/coral_on	untouched	never recoloured; off palette	0.061	0.0
+delicate_dyes	delicate_dyes:block/glass_bulb/lavender_off	untouched	never recoloured	0.022	0.0
+delicate_dyes	delicate_dyes:block/glass_bulb/lavender_on	untouched	never recoloured; off palette	0.055	0.0
+delicate_dyes	delicate_dyes:block/glass_bulb/rose_off	untouched	never recoloured	0.029	0.0
+delicate_dyes	delicate_dyes:block/glass_bulb/rose_on	untouched	too colourful; never recoloured; off palette	0.072	0.0
+delicate_dyes	delicate_dyes:block/glass_bulb/sacramento_off	untouched	never recoloured	0.009	0.0
+delicate_dyes	delicate_dyes:block/glass_bulb/sacramento_on	untouched	never recoloured	0.037	0.0
+delicate_dyes	delicate_dyes:block/glass_bulb/sangria_off	untouched	never recoloured	0.028	0.0
+delicate_dyes	delicate_dyes:block/glass_bulb/sangria_on	untouched	never recoloured	0.043	0.0
+delicate_dyes	delicate_dyes:block/glass_bulb/sky_off	untouched	never recoloured	0.020	0.0
+delicate_dyes	delicate_dyes:block/glass_bulb/sky_on	untouched	too bright; never recoloured	0.024	0.0
+delicate_dyes	delicate_dyes:block/glass_bulb/umber_off	untouched	never recoloured	0.014	0.0
+delicate_dyes	delicate_dyes:block/glass_bulb/umber_on	untouched	never recoloured	0.033	0.0
+delicate_dyes	delicate_dyes:block/glass_bulb/wasabi_off	untouched	never recoloured	0.027	0.0
+delicate_dyes	delicate_dyes:block/glass_bulb/wasabi_on	untouched	too bright; never recoloured; off palette	0.052	0.0
+delicate_dyes	delicate_dyes:block/lavender_inventory_node	untouched	never recoloured	0.019	0.0
+delicate_dyes	delicate_dyes:block/lavender_marlstone	untouched	never recoloured	0.036	0.0
+delicate_dyes	delicate_dyes:block/lavender_marlstone_bricks	untouched	never recoloured	0.029	0.0
+delicate_dyes	delicate_dyes:block/rose_inventory_node	untouched	never recoloured	0.016	0.0
+delicate_dyes	delicate_dyes:block/rose_marlstone	untouched	never recoloured	0.035	0.0
+delicate_dyes	delicate_dyes:block/rose_marlstone_bricks	untouched	never recoloured	0.036	0.0
+delicate_dyes	delicate_dyes:block/sacramento_inventory_node	untouched	never recoloured	0.013	0.0
+delicate_dyes	delicate_dyes:block/sacramento_marlstone	untouched	never recoloured	0.017	0.0
+delicate_dyes	delicate_dyes:block/sacramento_marlstone_bricks	untouched	never recoloured	0.017	0.0
+delicate_dyes	delicate_dyes:block/sangria_inventory_node	untouched	never recoloured	0.015	0.0
+delicate_dyes	delicate_dyes:block/sangria_marlstone	untouched	never recoloured	0.035	0.0
+delicate_dyes	delicate_dyes:block/sangria_marlstone_bricks	untouched	never recoloured	0.034	0.0
+delicate_dyes	delicate_dyes:block/sky_inventory_node	untouched	never recoloured	0.014	0.0
+delicate_dyes	delicate_dyes:block/sky_marlstone	untouched	never recoloured	0.017	0.0
+delicate_dyes	delicate_dyes:block/sky_marlstone_bricks	untouched	never recoloured	0.015	0.0
+delicate_dyes	delicate_dyes:block/umber_inventory_node	untouched	never recoloured	0.012	0.0
+delicate_dyes	delicate_dyes:block/umber_marlstone	untouched	never recoloured	0.015	0.0
+delicate_dyes	delicate_dyes:block/umber_marlstone_bricks	untouched	never recoloured	0.014	0.0
+delicate_dyes	delicate_dyes:block/wasabi_inventory_node	untouched	never recoloured	0.014	0.0
+delicate_dyes	delicate_dyes:block/wasabi_marlstone	untouched	never recoloured	0.021	0.0
+delicate_dyes	delicate_dyes:block/wasabi_marlstone_bricks	untouched	never recoloured	0.022	0.0
+delicate_dyes	delicate_dyes:item/blurple_ledger	untouched	never recoloured	0.025	0.0
+delicate_dyes	delicate_dyes:item/canary_ledger	untouched	never recoloured	0.025	0.0
+delicate_dyes	delicate_dyes:item/coral_ledger	untouched	never recoloured	0.018	0.0
+delicate_dyes	delicate_dyes:item/lavender_ledger	untouched	never recoloured	0.025	0.0
+delicate_dyes	delicate_dyes:item/rose_ledger	untouched	never recoloured	0.024	0.0
+delicate_dyes	delicate_dyes:item/sacramento_ledger	untouched	never recoloured	0.020	0.0
+delicate_dyes	delicate_dyes:item/sangria_ledger	untouched	never recoloured	0.022	0.0
+delicate_dyes	delicate_dyes:item/sky_ledger	untouched	never recoloured	0.018	0.0
+delicate_dyes	delicate_dyes:item/umber_ledger	untouched	never recoloured	0.015	0.0
+delicate_dyes	delicate_dyes:item/wasabi_ledger	untouched	never recoloured	0.019	0.0
+farmersdelight	farmersdelight:block/rich_soil_farmland	recoloured	too dark	0.017	0.0
+farmersdelight	farmersdelight:block/rich_soil_farmland_moist	recoloured	too dark	0.008	0.0
+farmersdelight	farmersdelight:block/rich_soil_farmland_moist_side	recoloured	too dark	0.023	0.0
+ftbquests	ftbquests:block/barrier	untouched	too colourful; never recoloured	0.044	0.0
+ftbquests	ftbquests:block/detector	untouched	never recoloured	0.007	0.0
+ftbquests	ftbquests:block/detector_on	untouched	never recoloured	0.011	0.0
+ftbquests	ftbquests:item/lootcrate/front	untouched	too bright	0.009	0.0
+ftbquests	ftbquests:item/lootcrate/front_outline	untouched	never recoloured	0.007	0.0
+ftbquests	ftbquests:item/lootcrate/side	untouched	too bright	0.008	0.0
+ftbquests	ftbquests:item/lootcrate/side_outline	untouched	too dark; never recoloured	0.007	0.0
+ftbquests	ftbquests:item/lootcrate/top	untouched	too bright	0.008	0.0
+ftbquests	ftbquests:item/lootcrate/top_outline	untouched	too dark; never recoloured	0.007	0.0
+ftbquests	ftbquests:item/missing_item	untouched	too much contrast; never recoloured; off palette	0.057	0.0
+immersiveengineering	immersiveengineering:block/fluid/creosote_still	recoloured	too dark	0.012	0.0
+immersiveengineering	immersiveengineering:block/fluid/redstone_acid_still	recoloured	too colourful	0.019	0.0
+immersiveengineering	immersiveengineering:block/fluid/resin_still	recoloured	too many tones	0.014	0.0
+immersiveengineering	immersiveengineering:block/multiblocks/diesel_generator	recoloured	too many tones	0.005	0.0
+immersiveengineering	immersiveengineering:block/multiblocks/excavator	recoloured	too many tones	0.005	0.0
+immersiveengineering	immersiveengineering:block/multiblocks/lightningrod	recoloured	too many tones	0.008	0.0
+immersiveengineering	immersiveengineering:block/multiblocks/radio_tower	recoloured	too many tones	0.011	0.0
+immersiveengineering	immersiveengineering:block/multiblocks/shelf	recoloured	too many tones	0.009	0.0
+immersiveengineering	immersiveengineering:block/multiblocks/tank	recoloured	too many tones	0.011	0.0
+immersiveengineering	immersiveengineering:item/fake_icon_achtung	recoloured	too dark	0.011	0.0
+immersiveengineering	immersiveengineering:item/fake_icon_birthday	recoloured	too dark	0.008	0.0
+immersiveengineering	immersiveengineering:item/fake_icon_bttf	recoloured	too dark	0.010	0.0
+immersiveengineering	immersiveengineering:item/fake_icon_drillbreak	recoloured	too dark	0.010	0.0
+immersiveengineering	immersiveengineering:item/fake_icon_fried	recoloured	too dark	0.009	0.0
+immersiveengineering	immersiveengineering:item/fake_icon_lucky	recoloured	too dark	0.009	0.0
+immersiveengineering	immersiveengineering:item/fake_icon_ravenholm	recoloured	too dark	0.010	0.0
+immersiveengineering	immersiveengineering:item/fake_icon_snake	recoloured	too dark	0.010	0.0
+immersiveengineering	immersiveengineering:item/logic_circuit	recoloured	too many tones	0.017	0.0
+immersiveengineering	immersiveengineering:item/material_dust_hop_graphite	recoloured	too dark	0.007	0.0
+immersiveengineering	immersiveengineering:item/material_ingot_hop_graphite	recoloured	too dark	0.007	0.0
+irons_spellbooks	irons_spellbooks:block/blood	untouched	too dark; too many tones; never recoloured	0.017	0.0
+irons_spellbooks	irons_spellbooks:block/bone_vault_top_ejecting	recoloured	too much contrast	0.010	0.0
+irons_spellbooks	irons_spellbooks:item/music_disc_dead_king_lullaby	recoloured	too dark	0.010	0.0
+kaleidoscope_nether	kaleidoscope_nether:block/doll_11	recoloured	too much contrast	0.017	0.0
+kaleidoscope_nether	kaleidoscope_nether:block/doll_9	recoloured	too much contrast	0.009	0.0
+legendary_monsters	legendary_monsters:block/small_spike_trap_side	recoloured	too much contrast	0.009	0.0
+legendary_monsters	legendary_monsters:block/teleport_machine_top	recoloured	too much contrast	0.022	0.0
+legendary_monsters	legendary_monsters:falling_cloud_projectile	legendary_monsters:item/falling_cloud_projectile	missing texture	0.000	0.0
+legendary_monsters	legendary_monsters:falling_cloud_small_projectile	legendary_monsters:item/falling_cloud_projectile	missing texture	0.000	0.0
+legendarysurvivaloverhaul	legendarysurvivaloverhaul:block/ice_fern_gold	untouched	too colourful	0.041	0.0
+legendarysurvivaloverhaul	legendarysurvivaloverhaul:block/sun_fern_gold	untouched	too colourful; too many tones	0.033	0.0
+legendarysurvivaloverhaul	legendarysurvivaloverhaul:item/sponge	recoloured	too colourful	0.044	0.0
+lendersdelight	lendersdelight:item/ender_guardian_crystal	recoloured	too colourful; off palette	0.062	0.0
+livingwind	livingwind:item/balloon	untouched	too many tones	0.008	0.0
+livingwind	livingwind:item/kite	untouched	too bright	0.011	0.0
+lootr	lootr:trophy	32 pixels per block	wrong pixel size	0.000	0.0
+modonomicon	modonomicon:item/leaflet	untouched	too many tones	0.008	0.0
+moonlight	moonlight:block/spawn_box_block	untouched	never recoloured	0.017	0.0
+moonlight	moonlight:block/spawn_box_block_top	untouched	never recoloured	0.018	0.0
+mynethersdelight	mynethersdelight:block/blazefire	recoloured	too much contrast	0.027	0.0
+mynethersdelight	mynethersdelight:block/blazefire_off	recoloured	too dark	0.007	0.0
+mynethersdelight	mynethersdelight:block/blazefire_top	recoloured	too dark	0.007	0.0
+mynethersdelight	mynethersdelight:block/cooking_pot_top	recoloured	too dark	0.006	0.0
+mynethersdelight	mynethersdelight:block/nether_bowl	recoloured	too dark	0.006	0.0
+mynethersdelight	mynethersdelight:block/nether_stove_front	recoloured	too dark	0.010	0.0
+mynethersdelight	mynethersdelight:block/nether_stove_top	recoloured	too dark	0.007	0.0
+mynethersdelight	mynethersdelight:block/powdery_cane_base	untouched	never recoloured	0.014	0.0
+mynethersdelight	mynethersdelight:block/powdery_cannon_large_leaves_bloomed	untouched	too colourful	0.027	0.0
+mynethersdelight	mynethersdelight:block/powdery_cannon_stage0	untouched	never recoloured	0.017	0.0
+naturalist	naturalist:block/purple_starfish	recoloured	off palette	0.050	0.0
+naturalist	naturalist:item/ant	recoloured	too dark	0.007	0.0
+naturalist	naturalist:item/endermite	recoloured	too dark	0.011	0.0
+natures_spirit	natures_spirit:block/aging_milk	untouched	too bright; never recoloured	0.011	0.0
+natures_spirit	natures_spirit:block/cheese_block_top	untouched	too bright; never recoloured	0.026	0.0
+natures_spirit	natures_spirit:block/lotus_stem	untouched	never recoloured	0.015	0.0
+natures_spirit	natures_spirit:block/milk	untouched	too bright; never recoloured	0.027	0.0
+ntgl	ntgl:ammo_box	ntgl:item/ammo_box	missing model	0.000	0.0
+ntgl	ntgl:collimator_sight	ntgl:item/collimator_sight	missing model	0.000	0.0
+ntgl	ntgl:drum_magazine	ntgl:item/drum_magazine	missing model	0.000	0.0
+ntgl	ntgl:extended_magazine	ntgl:item/extended_magazine	missing model	0.000	0.0
+ntgl	ntgl:frame_item	ntgl:item/frame_item	missing model	0.000	0.0
+ntgl	ntgl:grenade_old	ntgl:item/grenade_old	missing model	0.000	0.0
+ntgl	ntgl:hammer_diamond	ntgl:item/hammer_diamond	missing model	0.000	0.0
+ntgl	ntgl:hammer_stone	ntgl:item/hammer_stone	missing model	0.000	0.0
+ntgl	ntgl:holographic_sight	ntgl:item/holographic_sight	missing model	0.000	0.0
+ntgl	ntgl:light_grip	ntgl:item/light_grip	missing model	0.000	0.0
+ntgl	ntgl:light_stock	ntgl:item/light_stock	missing model	0.000	0.0
+ntgl	ntgl:mini_nuke	ntgl:guns/fatman/mini_nuke	missing texture	0.000	0.0
+ntgl	ntgl:rpg	ntgl:item/rpg	missing model	0.000	0.0
+ntgl	ntgl:shotshell	ntgl:item/shotshell	missing texture	0.000	0.0
+ntgl	ntgl:silencer	ntgl:item/silencer	missing texture	0.000	0.0
+ntgl	ntgl:specialised_grip	ntgl:item/specialised_grip	missing model	0.000	0.0
+ntgl	ntgl:steel_ball	ntgl:item/steel_ball	missing model	0.000	0.0
+ntgl	ntgl:tactical_stock	ntgl:item/tactical_stock	missing model	0.000	0.0
+ntgl	ntgl:weighted_stock	ntgl:item/weighted_stock	missing model	0.000	0.0
+occultism	occultism:block/chalk_glyph/0	untouched	too bright; never recoloured	0.026	0.0
+occultism	occultism:block/chalk_glyph/1	untouched	too bright; never recoloured	0.027	0.0
+occultism	occultism:block/chalk_glyph/10	untouched	too bright; never recoloured	0.026	0.0
+occultism	occultism:block/chalk_glyph/11	untouched	too bright; never recoloured	0.026	0.0
+occultism	occultism:block/chalk_glyph/12	untouched	too bright; never recoloured	0.026	0.0
+occultism	occultism:block/chalk_glyph/13	untouched	too bright; never recoloured	0.025	0.0
+occultism	occultism:block/chalk_glyph/2	untouched	too bright; never recoloured	0.025	0.0
+occultism	occultism:block/chalk_glyph/3	untouched	too bright; never recoloured	0.026	0.0
+occultism	occultism:block/chalk_glyph/4	untouched	too bright; never recoloured	0.025	0.0
+occultism	occultism:block/chalk_glyph/5	untouched	too bright; never recoloured	0.025	0.0
+occultism	occultism:block/chalk_glyph/6	untouched	too bright; never recoloured	0.025	0.0
+occultism	occultism:block/chalk_glyph/7	untouched	too bright; never recoloured	0.025	0.0
+occultism	occultism:block/chalk_glyph/8	untouched	too bright; never recoloured	0.026	0.0
+occultism	occultism:block/chalk_glyph/9	untouched	too bright; never recoloured	0.025	0.0
+occultism	occultism:entity_wormhole_portal	320 pixels wide	wrong pixel size	0.000	0.0
+occultism	occultism:item/amethyst_dust	recoloured	off palette	0.049	0.0
+occultism	occultism:item/crushed_blackstone	recoloured	too dark	0.010	0.0
+occultism	occultism:item/crushed_calcite	recoloured	too bright	0.010	0.0
+occultism	occultism:item/crushed_ice	recoloured	too bright	0.020	0.0
+occultism	occultism:item/emerald_dust	recoloured	off palette	0.051	0.0
+occultism	occultism:item/obsidian_dust	recoloured	too dark	0.015	0.0
+occultism	occultism:jei_dummy/none	occultism:item/ritual_dummy_misc	missing model	0.000	0.0
+oreganized	oreganized:block/melting_lead_block	untouched	never recoloured	0.036	0.0
+simulated	simulated:block/portable_engine/white	recoloured	too much contrast	0.012	0.0
+simulated	simulated:block/symmetric_sail/side_black	recoloured	too much contrast	0.010	0.0
+subterrous	subterrous:block/miasmer_head_bottom	recoloured	too dark	0.020	0.0
+subterrous	subterrous:item/music_disc_chalcogen	recoloured	too dark	0.017	0.0
+thaumaturge	thaumaturge:block/mana_pod_bean	untouched	too many tones	0.004	0.0
+thaumaturge	thaumaturge:entity/obelisk_cap_altar	own pixels	too dark	0.009	0.0
+thaumaturge	thaumaturge:item/crimson_blade	recoloured	too dark	0.022	0.0
+thaumaturge	thaumaturge:item/crimson_boots	recoloured	too dark	0.010	0.0
+thaumaturge	thaumaturge:item/crimson_praetor_legs	recoloured	too dark	0.008	0.0
+thaumaturge	thaumaturge:item/cultist_portal_greater_spawn_egg	recoloured	too dark	0.026	0.0
+thaumaturge	thaumaturge:item/cultist_portal_lesser_spawn_egg	recoloured	too dark	0.025	0.0
+thaumaturge	thaumaturge:item/curio_arcane	recoloured	off palette	0.050	0.0
+thaumaturge	thaumaturge:item/curio_preserved	recoloured	too colourful	0.019	0.0
+thaumaturge	thaumaturge:item/eldritch_guardian_spawn_egg	recoloured	too dark	0.012	0.0
+thaumaturge	thaumaturge:item/eldritch_warden_spawn_egg	recoloured	too dark	0.012	0.0
+thaumaturge	thaumaturge:item/runed_tablet	recoloured	too many tones	0.017	0.0
+thaumaturge	thaumaturge:item/taint_crawler_spawn_egg	recoloured	off palette	0.050	0.0
+thaumaturge	thaumaturge:item/thaumic_slime_spawn_egg	recoloured	too colourful; off palette	0.064	0.0
+thaumaturge	thaumaturge:item/wisp_spawn_egg	recoloured	too bright	0.021	0.0
+undead_revamp2	undead_revamp2:block/moonflower_core	recoloured	too dark	0.008	0.0
+undead_revamp2	undead_revamp2:customicon	491 pixels wide	wrong pixel size	0.000	0.0
+undead_revamp2	undead_revamp2:customicontwo	18 pixels wide	wrong pixel size	0.000	0.0
+undead_revamp2	undead_revamp2:item/sugarcoat	recoloured	too many tones	0.015	0.0
+upfall	upfall:block/stillflow_still	untouched	never recoloured	0.037	0.0
+upfall	upfall:block/vault_glass	recoloured	off palette	0.048	0.0
+waystones	waystones:block/warp_portal	recoloured	off palette	0.046	0.0
+waystones	waystones:item/attuned_shard	recoloured	too dark; off palette	0.050	0.0
+waystones	waystones:item/crumbling_attuned_shard	recoloured	too dark	0.044	0.0
+wildorchard	wildorchard:block/apple	own pixels	too colourful	0.026	0.0
+wildorchard	wildorchard:block/lemon	own pixels	too colourful	0.033	0.0
+wildorchard	wildorchard:block/orange	own pixels	too colourful	0.028	0.0
+wildorchard	wildorchard:block/pear	own pixels	off palette	0.047	0.0
+wildorchard	wildorchard:hanging_apple	40 pixels per block	wrong pixel size	0.000	0.0
+wildorchard	wildorchard:hanging_cherries	32 pixels per block	wrong pixel size	0.000	0.0
+wildorchard	wildorchard:hanging_lemon	32 pixels per block	wrong pixel size	0.000	0.0
+wildorchard	wildorchard:hanging_orange	40 pixels per block	wrong pixel size	0.000	0.0
+wildorchard	wildorchard:hanging_pear	40 pixels per block	wrong pixel size	0.000	0.0
+wildorchard	wildorchard:hanging_plum	32 pixels per block	wrong pixel size	0.000	0.0
+yagm	yagm:block/cold_grave_tier_3	recoloured	too many tones	0.039	0.0
+yagm	yagm:block/end_grave_tier_4	recoloured	too many tones	0.025	0.0
+yagm	yagm:block/ocean_grave_tier_4	recoloured	too many tones	0.016	0.0
+yagm	yagm:block/tropics_grave_tier_3	recoloured	too many tones	0.007	0.0
+yagm	yagm:block/tropics_grave_tier_4	recoloured	too many tones	0.012	0.0

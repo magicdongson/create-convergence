@@ -1,0 +1,14 @@
+weapon	damage	speed
+steel_or_netherite,_about_10_a_hit	10	1.6
+levitite_sword_Sharpness_V	13	1.6
+soul_render_Sharpness_V	18	1.05
+incinerator_Sharpness_V	17	1.4
+incinerator_always_critical	24	1.4
+tesseract_Sharpness_V	19	1.25
+iesnium_butcher_knife	15	2
+cgs_gatling_piercing	12	4
+cgs_nailgun_steel_nails	8	10
+railgun_steel_rod_every_2_s	24	0.5
+firebolt_level_10	10.5	1
+fireball_level_5,_doubled_power	50	0.04
+two_players_with_incinerators	17	2.8

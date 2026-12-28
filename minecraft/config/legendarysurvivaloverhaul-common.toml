@@ -783,9 +783,9 @@
 			"Both Arms Part Effect Thresholds" = [0.2]
 
 		[body-damage.body-parts-effects.chest]
-			"Chest Part Effects" = ["legendarysurvivaloverhaul:vulnerability"]
-			"Chest Part Effect Amplifier" = [0]
-			"Chest Part Effect Thresholds" = [0.2]
+			"Chest Part Effects" = []
+			"Chest Part Effect Amplifier" = []
+			"Chest Part Effect Thresholds" = []
 
 		[body-damage.body-parts-effects.legs]
 			"Legs Part Effects" = ["legendarysurvivaloverhaul:hard_falling"]

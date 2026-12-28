@@ -41,5 +41,5 @@ chapter("guns", "&6Create: Gunsmithing", C + "gatling", "tech", "Steam-age guns,
       "With charcoal they make gunpowder.\n" + card("immersiveengineering:crafting/gunpowder_from_dusts", "Gunpowder"), ["cg.intro", "b.mixer"], -2, 2, opt=True, xp=60),
     Q("cg.nade", f"item:{C}frag_grenade", None, "Pull the pin, count, throw.", ["cg.intro", "ia.powder", "b.sheet"], -2, -2, opt=True),
     Q("cg.rocket", f"item:{C}rocket", None, "A pipe, a block of TNT and a steel nose.\n&cRockets break blocks.&r Mind your base.", ["cg.gatling", "b.deployer"], 12, -1, xp=80),
-    Q("cg.launcher", f"item:{C}launcher", None, "Four rockets, one at a time or all at once. The biggest gun there is.\n" + card("mechanical_crafting/launcher", "Rocket Launcher"), "cg.rocket", 14, 0, size=1.5, sh="gear", xp=300),
+    Q("cg.launcher", f"item:{C}launcher", None, "Four rockets, one at a time or all at once. The biggest gun there is. It takes two Precision Mechanisms.\n" + card("mechanical_crafting/launcher", "Rocket Launcher"), ["cg.rocket", "b.precision"], 14, 0, size=1.5, sh="gear", xp=300),
 ], xp=50, accent=(200, 165, 90), icons=[C + "gatling", C + "revolver"])

@@ -5,7 +5,7 @@
   "pattern": [
     "AIWCB",
     "SLGFV",
-    "TPKPO",
+    "TPKJO",
     "RMDEU",
     "HNYXZ"
   ],
@@ -45,6 +45,9 @@
     },
     "P": {
       "item": "create:precision_mechanism"
+    },
+    "J": {
+      "item": "upfall:kairite_gear"
     },
     "K": {
       "item": "create:blaze_cake"
@@ -120,6 +123,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "subterrous"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "upfall"
     }
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "name": "Hollow Marshal",
+  "base": "minecraft:wither_skeleton",
+  "min_tier": 2,
+  "chance": 0.03,
+  "biomes": [
+    "#minecraft:is_nether"
+  ],
+  "health": 100,
+  "hit": 13,
+  "scale": 1.15,
+  "notice": "minecraft:entity.wither_skeleton.ambient",
+  "equipment": {
+    "head": "minecraft:light_blue_banner",
+    "offhand": "minecraft:shield"
+  },
+  "guards": {
+    "entity": "minecraft:skeleton",
+    "count": 3
+  },
+  "moves": [
+    {
+      "id": "shield_line",
+      "within": 10
+    },
+    {
+      "id": "mark",
+      "windup": 30,
+      "ticks": 10,
+      "rest": 120,
+      "range": 20,
+      "arrow": 7
+    }
+  ],
+  "loot": "worldtiers:elites/hollow_marshal"
+}

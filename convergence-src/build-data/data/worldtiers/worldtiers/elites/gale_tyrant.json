@@ -1,0 +1,53 @@
+{
+  "name": "Gale Tyrant",
+  "base": "upfall:duskwing",
+  "min_tier": 4,
+  "chance": 0.03,
+  "biomes": [
+    "upfall:drifting_archipelago",
+    "upfall:rustworks",
+    "upfall:gilded_ridge",
+    "upfall:hanging_roots",
+    "upfall:mistsea",
+    "#minecraft:is_end"
+  ],
+  "health": 120,
+  "hit": 21,
+  "scale": 2.2,
+  "notice": "minecraft:entity.phantom.swoop",
+  "moves": [
+    {
+      "id": "hunt",
+      "range": 32,
+      "wing": [
+        2.2,
+        1.1,
+        0.2
+      ],
+      "folded": [
+        1.35,
+        1.45,
+        -0.25
+      ]
+    },
+    {
+      "id": "slipstream",
+      "windup": 30,
+      "ticks": 30,
+      "rest": 180,
+      "range": 20,
+      "speed": 0.9
+    },
+    {
+      "id": "plume_ring",
+      "windup": 30,
+      "ticks": 40,
+      "rest": 160,
+      "range": 20,
+      "inner": 2,
+      "outer": 6,
+      "damage": 8
+    }
+  ],
+  "loot": "worldtiers:elites/gale_tyrant"
+}

@@ -127,15 +127,17 @@ def build(g):
                 if t != s:
                     g.file(n, json.loads(t))
 
-    # ---- Advanced Netherite: each alloy is netherite plus four of the metal, in a superheated mixer or an arc furnace
+    # ---- Advanced Netherite: each alloy is netherite plus four parts, in a superheated mixer or an arc furnace.
+    # From gold on, one of the four is a metal of the age the gear belongs to: its armor and swords beat those of the age before
     if g.has("advancednetherite"):
         AN = "advancednetherite:"
-        for tier, add_mix, add_arc in (("iron", "#c:plates/iron", "#c:ingots/iron"), ("gold", "#c:plates/gold", "#c:ingots/gold"),
-                                       ("emerald", "#c:gems/emerald", "#c:gems/emerald"), ("diamond", "#c:gems/diamond", "#c:gems/diamond")):
+        for tier, add_mix, add_arc, late in (("iron", "#c:plates/iron", "#c:ingots/iron", None), ("gold", "#c:plates/gold", "#c:ingots/gold", "irons_spellbooks:mithril_ingot"),
+                                             ("emerald", "#c:gems/emerald", "#c:gems/emerald", "occultism:iesnium_ingot"), ("diamond", "#c:gems/diamond", "#c:gems/diamond", "upfall:nimbusite_ingot")):
             out, base = f"{AN}netherite_{tier}_ingot", f"#{AN}ingot/upgrade_to_netherite_{tier}"
-            g.need(out)
+            g.need(out, *([late] if late else []))
+            n, extra = (3, [g.I(late)]) if late else (4, [])
             g.disable(f"{AN}netherite_{tier}_ingot")
             g.write(f"convergence:mixing/netherite_{tier}_ingot", {"type": "create:mixing", "heat_requirement": "superheated",
-                    "ingredients": [g.I(base)] + [g.I(add_mix)] * 4, "results": [g.res(out)]})
+                    "ingredients": [g.I(base)] + [g.I(add_mix)] * n + extra, "results": [g.res(out)]})
             g.write(f"convergence:arc_furnace/netherite_{tier}_ingot", {"type": IE + "arc_furnace", "input": g.I(base),
-                    "additives": [{"basePredicate": g.I(add_arc), "count": 4}], "results": [{"id": out}], "time": 400, "energy": 409600})
+                    "additives": [{"basePredicate": g.I(add_arc), "count": n}] + extra, "results": [{"id": out}], "time": 400, "energy": 409600})

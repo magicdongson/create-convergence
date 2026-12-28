@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "#E"
+  ],
+  "key": {
+    "#": {
+      "item": "cataclysm:dying_ember"
+    },
+    "E": {
+      "item": "cataclysm:flame_eye"
+    }
+  },
+  "result": {
+    "id": "cataclysm:burning_ashes",
+    "count": 1
+  }
+}

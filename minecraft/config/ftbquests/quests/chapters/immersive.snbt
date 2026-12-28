@@ -1782,7 +1782,7 @@
 					id: "544E52751B2748AA"
 					item: {
 						count: 1
-						id: "immersiveengineering:plate_steel"
+						id: "immersiveengineering:ingot_steel"
 					}
 					type: "item"
 				}
@@ -1798,7 +1798,7 @@
 					id: "3D23DFBB0646C797"
 					item: {
 						count: 1
-						id: "immersiveengineering:armor_steel_chestplate"
+						id: "alloyed:steel_chestplate"
 					}
 					type: "item"
 				}

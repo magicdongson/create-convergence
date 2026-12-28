@@ -1,0 +1,11 @@
+{
+  "min_tier": 2,
+  "entity": "minecraft:blaze",
+  "weight": 6,
+  "min": 3,
+  "max": 5,
+  "biomes": [
+    "#minecraft:is_nether"
+  ],
+  "structure": "minecraft:fortress"
+}

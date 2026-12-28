@@ -20,6 +20,7 @@ KC, KN, FD, MND = "kaleidoscope_cookery:", "kaleidoscope_nether:", "farmersdelig
 CANON = {FD + "tomato": KC + "tomato", FD + "tomato_seeds": KC + "tomato_seed",
          FD + "cabbage": KC + "lettuce", FD + "cabbage_leaf": KC + "lettuce", FD + "cabbage_seeds": KC + "lettuce_seed",
          FD + "rice": KC + "rice", FD + "rice_panicle": KC + "rice_panicle", FD + "wild_rice": KC + "wild_rice",
+         FD + "rice_bale": KC + "straw_block",  # both are nine panicles
          FD + "cooked_rice": KC + "cooked_rice", FD + "fried_egg": KC + "fried_egg",
          FD + "wheat_dough": KC + "raw_dough", FD + "raw_pasta": KC + "raw_noodles",
          FD + "ham": KN + "ham", FD + "smoked_ham": KN + "roasted_ham", MND + "hoglin_hide": KN + "hoglin_hide",

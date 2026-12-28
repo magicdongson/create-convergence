@@ -230,6 +230,21 @@ def patchwork(a, b, c):
     return a[0], a[1], array("I", [r if r != q and r >> 24 else p for p, q, r in zip(x, y, z)]).tobytes()
 
 
+def onto(img, van, ash, *rule):
+    """A block painted on vanilla's rock: the rock's own pixels come from the bundle's rock, the rest is recoloured."""
+    w, h, rgba = img
+    base, out = van[2][:w * w * 4], bytearray(rgba)
+    at = [i for i in range(0, len(out), 4) if out[i + 3] > 127 and rgba[i:i + 3] == base[i % len(base):i % len(base) + 3]]
+    for i in at:
+        out[i:i + 4] = bytes(4)
+    if not rule:
+        return w, h, bytes(out)
+    out = bytearray(recolour((w, h, bytes(out)), *rule)[2])
+    for i in at:
+        out[i:i + 4] = ash[2][i % len(base):i % len(base) + 3] + rgba[i + 3:i + 4]
+    return w, h, bytes(out)
+
+
 def tidy(b):
     """Valid JSON from a file with junk behind it."""
     return json.dumps(json.JSONDecoder().raw_decode(b.decode("utf-8-sig", "replace").lstrip())[0], indent=1).encode()
@@ -386,7 +401,7 @@ class Patch:
         self.id = hashlib.sha1(raw).hexdigest()
         z = zipfile.ZipFile(io.BytesIO(raw))
         self.r, self.blob = json.loads(z.read("recipe.json").decode()), z.read("data.bin")
-        self.made = set(self.r["recolour"]) | set(self.r["slice"]) | set(self.r["cut"]) | set(self.r["patchwork"]) | set(self.r["bushy"])
+        self.made = set(self.r["recolour"]) | set(self.r["slice"]) | set(self.r["cut"]) | set(self.r["patchwork"]) | set(self.r["bushy"]) | set(self.r.get("onto", ()))
 
     def bytes(self, ref):
         return self.blob[ref[0]:ref[0] + ref[1]]
@@ -459,6 +474,9 @@ def build(patch, packs, pool):
     for n, (refs, crc) in r["patchwork"].items():
         b = [read(x) for x in refs]
         add(n, None if None in b else patchwork(*map(png_decode, b)), True, crc)
+    for n, (refs, frames, g, fix, spots, crc) in r.get("onto", {}).items():
+        b = [read(x) for x in refs]
+        add(n, None if None in b else onto(*map(png_decode, b), frames, r["grades"][g], patch.bytes(fix), patch.bytes(spots)), True, crc)
     for n, (ref, box, size, crc) in r["cut"].items():
         b = read(ref)
         add(n, b and cut(png_decode(b), box, *size), True, crc)

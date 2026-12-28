@@ -1,0 +1,621 @@
+id	type	slot	age	earliest_by_recipe	damage	attacks_per_second	damage_per_second	durability	armor	toughness	knockback_resistance	enchantability	effect	flag	ways	source
+advancednetherite:netherite_diamond_axe	axe	-	5	5	13	1	13	3092	-	-	-	15	-	-	advancednetherite:netherite_diamond_axe_smithing convergence:tool_assembly/advancednetherite/netherite_diamond_axe	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedAxeItem
+advancednetherite:netherite_diamond_boots	armor	boots	5	5	-	-	-	507	5	4	0.1	15	-	-	advancednetherite:netherite_diamond_boots_smithing	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedArmorItem
+advancednetherite:netherite_diamond_chestplate	armor	chestplate	5	5	-	-	-	624	9	4	0.1	15	-	-	advancednetherite:netherite_diamond_chestplate_smithing	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedArmorItem
+advancednetherite:netherite_diamond_helmet	armor	helmet	5	5	-	-	-	429	5	4	0.1	15	-	-	advancednetherite:netherite_diamond_helmet_smithing	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedArmorItem
+advancednetherite:netherite_diamond_hoe	hoe	-	5	5	1	4	2	3092	-	-	-	15	-	-	advancednetherite:netherite_diamond_hoe_smithing convergence:tool_assembly/advancednetherite/netherite_diamond_hoe	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedHoeItem
+advancednetherite:netherite_diamond_leggings	armor	leggings	5	5	-	-	-	585	7	4	0.1	15	-	-	advancednetherite:netherite_diamond_leggings_smithing	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedArmorItem
+advancednetherite:netherite_diamond_pickaxe	pickaxe	-	5	5	7	1.2	8.4	3092	-	-	-	15	-	-	advancednetherite:netherite_diamond_pickaxe_smithing convergence:tool_assembly/advancednetherite/netherite_diamond_pickaxe	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedPickaxeItem
+advancednetherite:netherite_diamond_shovel	shovel	-	5	5	7	1	7	3092	-	-	-	15	-	-	advancednetherite:netherite_diamond_shovel_smithing convergence:tool_assembly/advancednetherite/netherite_diamond_shovel	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedShovelItem
+advancednetherite:netherite_diamond_sword	sword	-	5	5	11	1.6	17.6	3092	-	-	-	15	-	-	advancednetherite:netherite_diamond_sword_smithing convergence:tool_assembly/advancednetherite/netherite_diamond_sword	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedSwordItem
+advancednetherite:netherite_emerald_axe	axe	-	4	0	12	1	12	2651	-	-	-	20	-	-	advancednetherite:netherite_emerald_axe_smithing convergence:tool_assembly/advancednetherite/netherite_emerald_axe	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedAxeItem
+advancednetherite:netherite_emerald_boots	armor	boots	4	0	-	-	-	507	4	3.5	0.1	20	-	-	advancednetherite:netherite_emerald_boots_smithing	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedArmorItem
+advancednetherite:netherite_emerald_chestplate	armor	chestplate	4	0	-	-	-	624	9	3.5	0.1	20	-	-	advancednetherite:netherite_emerald_chestplate_smithing	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedArmorItem
+advancednetherite:netherite_emerald_helmet	armor	helmet	4	0	-	-	-	429	4	3.5	0.1	20	-	-	advancednetherite:netherite_emerald_helmet_smithing	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedArmorItem
+advancednetherite:netherite_emerald_hoe	hoe	-	4	0	1	4	2	2651	-	-	-	20	-	-	advancednetherite:netherite_emerald_hoe_smithing convergence:tool_assembly/advancednetherite/netherite_emerald_hoe	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedHoeItem
+advancednetherite:netherite_emerald_leggings	armor	leggings	4	0	-	-	-	585	7	3.5	0.1	20	-	-	advancednetherite:netherite_emerald_leggings_smithing	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedArmorItem
+advancednetherite:netherite_emerald_pickaxe	pickaxe	-	4	0	7	1.2	8.4	2651	-	-	-	20	-	-	advancednetherite:netherite_emerald_pickaxe_smithing convergence:tool_assembly/advancednetherite/netherite_emerald_pickaxe	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedPickaxeItem
+advancednetherite:netherite_emerald_shovel	shovel	-	4	0	7	1	7	2651	-	-	-	20	-	-	advancednetherite:netherite_emerald_shovel_smithing convergence:tool_assembly/advancednetherite/netherite_emerald_shovel	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedShovelItem
+advancednetherite:netherite_emerald_sword	sword	-	4	0	10	1.6	16	2651	-	-	-	20	-	-	advancednetherite:netherite_emerald_sword_smithing convergence:tool_assembly/advancednetherite/netherite_emerald_sword	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedSwordItem
+advancednetherite:netherite_gold_axe	axe	-	4	0	11	1	11	2313	-	-	-	25	-	-	advancednetherite:netherite_gold_axe_smithing convergence:tool_assembly/advancednetherite/netherite_gold_axe	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedAxeItem
+advancednetherite:netherite_gold_boots	armor	boots	4	0	-	-	-	507	4	3.5	0.1	25	-	-	advancednetherite:netherite_gold_boots_smithing	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedArmorItem
+advancednetherite:netherite_gold_chestplate	armor	chestplate	4	0	-	-	-	624	9	3.5	0.1	25	-	-	advancednetherite:netherite_gold_chestplate_smithing	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedArmorItem
+advancednetherite:netherite_gold_helmet	armor	helmet	4	0	-	-	-	429	4	3.5	0.1	25	-	-	advancednetherite:netherite_gold_helmet_smithing	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedArmorItem
+advancednetherite:netherite_gold_hoe	hoe	-	4	0	1	4	2	2313	-	-	-	25	-	-	advancednetherite:netherite_gold_hoe_smithing convergence:tool_assembly/advancednetherite/netherite_gold_hoe	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedHoeItem
+advancednetherite:netherite_gold_leggings	armor	leggings	4	0	-	-	-	585	7	3.5	0.1	25	-	-	advancednetherite:netherite_gold_leggings_smithing	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedArmorItem
+advancednetherite:netherite_gold_pickaxe	pickaxe	-	4	0	6	1.2	7.2	2313	-	-	-	25	-	-	advancednetherite:netherite_gold_pickaxe_smithing convergence:tool_assembly/advancednetherite/netherite_gold_pickaxe	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedPickaxeItem
+advancednetherite:netherite_gold_shovel	shovel	-	4	0	6.5	1	6.5	2313	-	-	-	25	-	-	advancednetherite:netherite_gold_shovel_smithing convergence:tool_assembly/advancednetherite/netherite_gold_shovel	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedShovelItem
+advancednetherite:netherite_gold_sword	sword	-	4	0	9	1.6	14.4	2313	-	-	-	25	-	-	advancednetherite:netherite_gold_sword_smithing convergence:tool_assembly/advancednetherite/netherite_gold_sword	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedSwordItem
+advancednetherite:netherite_iron_axe	axe	-	3	0	10	1	10	2281	-	-	-	15	-	-	advancednetherite:netherite_iron_axe_smithing convergence:tool_assembly/advancednetherite/netherite_iron_axe	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedAxeItem
+advancednetherite:netherite_iron_boots	armor	boots	3	0	-	-	-	507	4	3.5	0.1	15	-	-	advancednetherite:netherite_iron_boots_smithing	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedArmorItem
+advancednetherite:netherite_iron_chestplate	armor	chestplate	3	0	-	-	-	624	8	3.5	0.1	15	-	-	advancednetherite:netherite_iron_chestplate_smithing	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedArmorItem
+advancednetherite:netherite_iron_helmet	armor	helmet	3	0	-	-	-	429	4	3.5	0.1	15	-	-	advancednetherite:netherite_iron_helmet_smithing	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedArmorItem
+advancednetherite:netherite_iron_hoe	hoe	-	3	0	1	4	2	2281	-	-	-	15	-	-	advancednetherite:netherite_iron_hoe_smithing convergence:tool_assembly/advancednetherite/netherite_iron_hoe	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedHoeItem
+advancednetherite:netherite_iron_leggings	armor	leggings	3	0	-	-	-	585	6	3.5	0.1	15	-	-	advancednetherite:netherite_iron_leggings_smithing	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedArmorItem
+advancednetherite:netherite_iron_pickaxe	pickaxe	-	3	0	6	1.2	7.2	2281	-	-	-	15	-	-	advancednetherite:netherite_iron_pickaxe_smithing convergence:tool_assembly/advancednetherite/netherite_iron_pickaxe	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedPickaxeItem
+advancednetherite:netherite_iron_shovel	shovel	-	3	0	6.5	1	6.5	2281	-	-	-	15	-	-	advancednetherite:netherite_iron_shovel_smithing convergence:tool_assembly/advancednetherite/netherite_iron_shovel	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedShovelItem
+advancednetherite:netherite_iron_sword	sword	-	3	0	8	1.6	12.8	2281	-	-	-	15	-	-	advancednetherite:netherite_iron_sword_smithing convergence:tool_assembly/advancednetherite/netherite_iron_sword	advancednetherite-neoforge-2.3.1-1.21.1.jar: AdvancedSwordItem
+alloyed:steel_axe	axe	-	2	0	9	1	9	1000	-	-	-	11	-	weak numbers for its age	alloyed:mechanical_crafting/steel_axe convergence:tool_assembly/alloyed/steel_axe	Create Alloyed jar: steel tier
+alloyed:steel_boots	armor	boots	2	0	-	-	-	390	3	1	0.1	10	4 pieces: damage above 8 a hit cut by 30% (alloygear)	-	alloyed:forging/steel_boots alloyed:mechanical_crafting/steel_boots	Create Alloyed jar: steel armor material
+alloyed:steel_chestplate	armor	chestplate	2	0	-	-	-	480	7	1	0.1	10	4 pieces: damage above 8 a hit cut by 30% (alloygear)	-	alloyed:forging/steel_chestplate alloyed:mechanical_crafting/steel_chestplate	Create Alloyed jar: steel armor material
+alloyed:steel_helmet	armor	helmet	2	0	-	-	-	330	3	1	0.1	10	4 pieces: damage above 8 a hit cut by 30% (alloygear)	-	alloyed:forging/steel_helmet alloyed:mechanical_crafting/steel_helmet	Create Alloyed jar: steel armor material
+alloyed:steel_hoe	hoe	-	2	0	1	4	2	1000	-	-	-	11	-	-	alloyed:mechanical_crafting/steel_hoe convergence:tool_assembly/alloyed/steel_hoe	alloyed-3.0.12+1.21.1-neoforge.jar: HoeItem
+alloyed:steel_leggings	armor	leggings	2	0	-	-	-	450	5	1	0.1	10	4 pieces: damage above 8 a hit cut by 30% (alloygear)	-	alloyed:forging/steel_leggings alloyed:mechanical_crafting/steel_leggings	Create Alloyed jar: steel armor material
+alloyed:steel_pickaxe	pickaxe	-	2	0	5	1.2	6	1000	-	-	-	11	-	-	alloyed:mechanical_crafting/steel_pickaxe convergence:tool_assembly/alloyed/steel_pickaxe	alloyed-3.0.12+1.21.1-neoforge.jar: PickaxeItem
+alloyed:steel_shovel	shovel	-	2	0	5.5	1	5.5	1000	-	-	-	11	-	-	alloyed:mechanical_crafting/steel_shovel convergence:tool_assembly/alloyed/steel_shovel	alloyed-3.0.12+1.21.1-neoforge.jar: ShovelItem
+alloyed:steel_sword	sword	-	2	0	7	1.6	11.2	1000	-	-	-	11	-	-	alloyed:mechanical_crafting/steel_sword convergence:tool_assembly/alloyed/steel_sword	Create Alloyed jar: steel tier
+alloygear:brass_boots	armor	boots	2	0	-	-	-	260	3	1	0	22	sprint speed, flywheel, crits ignore 25% armor	-	convergence:alloygear/brass_boots	convergence-src/alloygear/res: material json and alloygear_bonuses.json
+alloygear:brass_chestplate	armor	chestplate	2	0	-	-	-	320	6	1	0	22	sprint speed, flywheel, crits ignore 25% armor	-	convergence:alloygear/brass_chestplate	convergence-src/alloygear/res: material json and alloygear_bonuses.json
+alloygear:brass_helmet	armor	helmet	2	0	-	-	-	220	2	1	0	22	sprint speed, flywheel, crits ignore 25% armor	-	convergence:alloygear/brass_helmet	convergence-src/alloygear/res: material json and alloygear_bonuses.json
+alloygear:brass_leggings	armor	leggings	2	0	-	-	-	300	5	1	0	22	sprint speed, flywheel, crits ignore 25% armor	-	convergence:alloygear/brass_leggings	convergence-src/alloygear/res: material json and alloygear_bonuses.json
+alloygear:brass_sword	sword	-	2	0	6	1.6	9.6	420	-	-	-	-	-	-	convergence:tool_assembly/alloygear/brass_sword	convergence-src/alloygear/res: material json and alloygear_bonuses.json
+alloygear:bronze_boots	armor	boots	1	0	-	-	-	234	2	0.5	0	-	water, bell toll, work-hardened	-	convergence:alloygear/bronze_boots	convergence-src/alloygear/res: material json and alloygear_bonuses.json
+alloygear:bronze_chestplate	armor	chestplate	1	0	-	-	-	288	6	0.5	0	-	water, bell toll, work-hardened	-	convergence:alloygear/bronze_chestplate	convergence-src/alloygear/res: material json and alloygear_bonuses.json
+alloygear:bronze_helmet	armor	helmet	1	0	-	-	-	198	2	0.5	0	-	water, bell toll, work-hardened	-	convergence:alloygear/bronze_helmet	convergence-src/alloygear/res: material json and alloygear_bonuses.json
+alloygear:bronze_leggings	armor	leggings	1	0	-	-	-	270	5	0.5	0	-	water, bell toll, work-hardened	-	convergence:alloygear/bronze_leggings	convergence-src/alloygear/res: material json and alloygear_bonuses.json
+alloygear:bronze_sword	sword	-	1	0	6	1.6	9.6	350	-	-	-	-	-	-	convergence:tool_assembly/alloygear/bronze_sword	convergence-src/alloygear/res: material json and alloygear_bonuses.json
+alloygear:constantan_boots	armor	boots	1	0	-	-	-	325	2	0.5	0.1	-	thermal, thermocouple +4, hot cut +30%	-	convergence:alloygear/constantan_boots	convergence-src/alloygear/res: material json and alloygear_bonuses.json
+alloygear:constantan_chestplate	armor	chestplate	1	0	-	-	-	400	6	0.5	0.1	-	thermal, thermocouple +4, hot cut +30%	-	convergence:alloygear/constantan_chestplate	convergence-src/alloygear/res: material json and alloygear_bonuses.json
+alloygear:constantan_helmet	armor	helmet	1	0	-	-	-	275	2	0.5	0.1	-	thermal, thermocouple +4, hot cut +30%	-	convergence:alloygear/constantan_helmet	convergence-src/alloygear/res: material json and alloygear_bonuses.json
+alloygear:constantan_leggings	armor	leggings	1	0	-	-	-	375	6	0.5	0.1	-	thermal, thermocouple +4, hot cut +30%	-	convergence:alloygear/constantan_leggings	convergence-src/alloygear/res: material json and alloygear_bonuses.json
+alloygear:constantan_sword	sword	-	1	0	6.5	1.6	10.4	650	-	-	-	-	-	-	convergence:tool_assembly/alloygear/constantan_sword	convergence-src/alloygear/res: material json and alloygear_bonuses.json
+ars_nouveau:arcanist_boots	armor	boots	4	0	-	-	-	325	-	0	0	30	-	-	ars_nouveau:arcanist_boots	ars_nouveau-1.21.1-5.14.0.jar: AnimatedMagicArmor
+ars_nouveau:arcanist_hood	armor	helmet	4	0	-	-	-	275	-	0	0	30	-	-	ars_nouveau:arcanist_hood	ars_nouveau-1.21.1-5.14.0.jar: AnimatedMagicArmor
+ars_nouveau:arcanist_leggings	armor	leggings	4	0	-	-	-	375	-	0	0	30	-	-	ars_nouveau:arcanist_leggings	ars_nouveau-1.21.1-5.14.0.jar: AnimatedMagicArmor
+ars_nouveau:arcanist_robes	armor	chestplate	4	0	-	-	-	400	-	0	0	30	-	-	ars_nouveau:arcanist_robes	ars_nouveau-1.21.1-5.14.0.jar: AnimatedMagicArmor
+ars_nouveau:battlemage_boots	armor	boots	4	0	-	-	-	455	-	0	0	30	-	-	ars_nouveau:battlemage_boots	ars_nouveau-1.21.1-5.14.0.jar: AnimatedMagicArmor
+ars_nouveau:battlemage_hood	armor	helmet	4	0	-	-	-	385	-	0	0	30	-	-	ars_nouveau:battlemage_hood	ars_nouveau-1.21.1-5.14.0.jar: AnimatedMagicArmor
+ars_nouveau:battlemage_leggings	armor	leggings	4	0	-	-	-	525	-	0	0	30	-	-	ars_nouveau:battlemage_leggings	ars_nouveau-1.21.1-5.14.0.jar: AnimatedMagicArmor
+ars_nouveau:battlemage_robes	armor	chestplate	4	0	-	-	-	560	-	0	0	30	-	-	ars_nouveau:battlemage_robes	ars_nouveau-1.21.1-5.14.0.jar: AnimatedMagicArmor
+ars_nouveau:enchanters_sword	sword	-	4	0	8	1.6	12.8	2031	-	-	-	15	SPELL_DAMAGE_BONUS 4.0 ADD_VALUE MAINHAND	-	ars_nouveau:enchanters_sword	ars_nouveau-1.21.1-5.14.0.jar: EnchantersSword
+ars_nouveau:sorcerer_boots	armor	boots	4	0	-	-	-	260	-	0	0	30	-	-	ars_nouveau:sorcerer_boots	ars_nouveau-1.21.1-5.14.0.jar: AnimatedMagicArmor
+ars_nouveau:sorcerer_hood	armor	helmet	4	0	-	-	-	220	-	0	0	30	-	-	ars_nouveau:sorcerer_hood	ars_nouveau-1.21.1-5.14.0.jar: AnimatedMagicArmor
+ars_nouveau:sorcerer_leggings	armor	leggings	4	0	-	-	-	300	-	0	0	30	-	-	ars_nouveau:sorcerer_leggings	ars_nouveau-1.21.1-5.14.0.jar: AnimatedMagicArmor
+ars_nouveau:sorcerer_robes	armor	chestplate	4	0	-	-	-	320	-	0	0	30	-	-	ars_nouveau:sorcerer_robes	ars_nouveau-1.21.1-5.14.0.jar: AnimatedMagicArmor
+betterend:aeternium_axe	axe	-	5	0	10.5	1	10.5	2196	-	-	-	18	-	weak numbers for its age	betterend:aeternium_axe convergence:tool_assembly/betterend/aeternium_axe	BetterEnd-21.0.44.jar: BaseAxeItem
+betterend:aeternium_boots	armor	boots	5	5	-	-	-	-	4	3.5	0.2	40	levitation immune, void anchor, self repair (alloygear)	-	betterend:aeternium_boots	BetterEnd jar: EndArmorMaterial, EndToolMaterial
+betterend:aeternium_chestplate	armor	chestplate	5	5	-	-	-	-	9	3.5	0.2	40	levitation immune, void anchor, self repair (alloygear)	-	betterend:aeternium_chestplate	BetterEnd jar: EndArmorMaterial, EndToolMaterial
+betterend:aeternium_hammer	tool or weapon	-	5	0	11.5	1	11.5	2196	-	-	-	18	ATTACK_KNOCKBACK 0.3 ADD_VALUE MAINHAND	weak numbers for its age	betterend:aeternium_hammer convergence:tool_assembly/betterend/aeternium_hammer	BetterEnd-21.0.44.jar: EndHammerItem
+betterend:aeternium_helmet	armor	helmet	5	5	-	-	-	-	4	3.5	0.2	40	levitation immune, void anchor, self repair (alloygear)	-	betterend:aeternium_helmet	BetterEnd jar: EndArmorMaterial, EndToolMaterial
+betterend:aeternium_hoe	hoe	-	5	0	2.5	4	5	2196	-	-	-	18	-	-	betterend:aeternium_hoe convergence:tool_assembly/betterend/aeternium_hoe	BetterEnd-21.0.44.jar: BaseHoeItem
+betterend:aeternium_leggings	armor	leggings	5	5	-	-	-	-	7	3.5	0.2	40	levitation immune, void anchor, self repair (alloygear)	-	betterend:aeternium_leggings	BetterEnd jar: EndArmorMaterial, EndToolMaterial
+betterend:aeternium_pickaxe	pickaxe	-	5	0	6.5	1.2	7.8	2196	-	-	-	18	-	-	betterend:aeternium_pickaxe convergence:tool_assembly/betterend/aeternium_pickaxe	BetterEnd-21.0.44.jar: EndPickaxe
+betterend:aeternium_shovel	shovel	-	5	0	7	1	7	2196	-	-	-	18	-	-	betterend:aeternium_shovel convergence:tool_assembly/betterend/aeternium_shovel	BetterEnd-21.0.44.jar: BaseShovelItem
+betterend:aeternium_sword	sword	-	5	0	8.5	1.6	13.6	2196	-	-	-	18	-	-	betterend:aeternium_sword convergence:tool_assembly/betterend/aeternium_sword	BetterEnd-21.0.44.jar: BaseSwordItem
+betterend:crystalite_boots	armor	boots	5	5	-	-	-	-	3	1.2	0	-	-	-	betterend:crystalite_boots	BetterEnd jar: EndArmorMaterial, EndToolMaterial
+betterend:crystalite_chestplate	armor	chestplate	5	5	-	-	-	-	8	1.2	0	-	-	-	betterend:crystalite_chestplate	BetterEnd jar: EndArmorMaterial, EndToolMaterial
+betterend:crystalite_helmet	armor	helmet	5	5	-	-	-	-	3	1.2	0	-	-	-	betterend:crystalite_helmet	BetterEnd jar: EndArmorMaterial, EndToolMaterial
+betterend:crystalite_leggings	armor	leggings	5	5	-	-	-	-	6	1.2	0	-	-	-	betterend:crystalite_leggings	BetterEnd jar: EndArmorMaterial, EndToolMaterial
+betterend:diamond_hammer	tool or weapon	-	0	0	9.5	0.9	8.6	1561	-	-	-	10	ATTACK_KNOCKBACK 0.2 ADD_VALUE MAINHAND	-	betterend:diamond_hammer	BetterEnd-21.0.44.jar: EndHammerItem
+betterend:golden_hammer	tool or weapon	-	0	0	5.5	0.6	3.3	32	-	-	-	22	ATTACK_KNOCKBACK 0.3 ADD_VALUE MAINHAND	-	betterend:golden_hammer	BetterEnd-21.0.44.jar: EndHammerItem
+betterend:iron_hammer	tool or weapon	-	0	0	8	0.8	6.4	250	-	-	-	14	ATTACK_KNOCKBACK 0.2 ADD_VALUE MAINHAND	-	betterend:iron_hammer	BetterEnd-21.0.44.jar: EndHammerItem
+betterend:netherite_hammer	tool or weapon	-	5	5	10	1	10	2031	-	-	-	15	ATTACK_KNOCKBACK 0.2 ADD_VALUE MAINHAND	weak numbers for its age	betterend:netherite_hammer	BetterEnd-21.0.44.jar: EndHammerItem
+betterend:terminite_boots	armor	boots	5	5	-	-	-	-	3	1	0.05	-	dodge projectiles, +1 reach (alloygear)	-	betterend:terminite_boots	BetterEnd jar: EndArmorMaterial, EndToolMaterial
+betterend:terminite_chestplate	armor	chestplate	5	5	-	-	-	-	7	1	0.05	-	dodge projectiles, +1 reach (alloygear)	-	betterend:terminite_chestplate	BetterEnd jar: EndArmorMaterial, EndToolMaterial
+betterend:terminite_helmet	armor	helmet	5	5	-	-	-	-	3	1	0.05	-	dodge projectiles, +1 reach (alloygear)	-	betterend:terminite_helmet	BetterEnd jar: EndArmorMaterial, EndToolMaterial
+betterend:terminite_leggings	armor	leggings	5	5	-	-	-	-	6	1	0.05	-	dodge projectiles, +1 reach (alloygear)	-	betterend:terminite_leggings	BetterEnd jar: EndArmorMaterial, EndToolMaterial
+betterend:terminite_sword	sword	-	5	5	7	1.6	11.2	1230	-	-	-	-	-	weak numbers for its age	betterend:terminite_sword convergence:tool_assembly/betterend/terminite_sword	BetterEnd jar: EndArmorMaterial, EndToolMaterial
+betterend:thallasium_boots	armor	boots	5	5	-	-	-	-	2	0	0	-	-	-	betterend:thallasium_boots	BetterEnd jar: EndArmorMaterial, EndToolMaterial
+betterend:thallasium_chestplate	armor	chestplate	5	5	-	-	-	-	5	0	0	-	-	-	betterend:thallasium_chestplate	BetterEnd jar: EndArmorMaterial, EndToolMaterial
+betterend:thallasium_helmet	armor	helmet	5	5	-	-	-	-	1	0	0	-	-	-	betterend:thallasium_helmet	BetterEnd jar: EndArmorMaterial, EndToolMaterial
+betterend:thallasium_leggings	armor	leggings	5	5	-	-	-	-	4	0	0	-	-	-	betterend:thallasium_leggings	BetterEnd jar: EndArmorMaterial, EndToolMaterial
+betterend:thallasium_sword	sword	-	5	5	5.5	1.6	8.8	320	-	-	-	-	-	weak numbers for its age	betterend:thallasium_sword convergence:tool_assembly/betterend/thallasium_sword loot:betterend:chests/biome	BetterEnd jar: EndArmorMaterial, EndToolMaterial
+betternether:cincinnasite_boots	armor	boots	3	2	-	-	-	-	3	1	0	-	-	-	betternether:cincinnasite_boots loot:betternether:chests/wither_tower	BetterNether jar: NetherArmorMaterials, NetherToolMaterials; WorldWeaver ToolTiers
+betternether:cincinnasite_chestplate	armor	chestplate	3	2	-	-	-	-	6	1	0	-	-	-	betternether:cincinnasite_chestplate loot:betternether:chests/wither_tower	BetterNether jar: NetherArmorMaterials, NetherToolMaterials; WorldWeaver ToolTiers
+betternether:cincinnasite_helmet	armor	helmet	3	2	-	-	-	-	3	1	0	-	-	-	betternether:cincinnasite_helmet loot:betternether:chests/wither_tower	BetterNether jar: NetherArmorMaterials, NetherToolMaterials; WorldWeaver ToolTiers
+betternether:cincinnasite_leggings	armor	leggings	3	2	-	-	-	-	5	1	0	-	-	-	betternether:cincinnasite_leggings loot:betternether:chests/wither_tower	BetterNether jar: NetherArmorMaterials, NetherToolMaterials; WorldWeaver ToolTiers
+betternether:cincinnasite_sword	sword	-	3	2	6.5	1.8	11.7	512	-	-	-	-	-	-	betternether:cincinnasite_sword convergence:tool_assembly/betternether/cincinnasite_sword loot:betternether:chests/wither_tower	BetterNether jar: NetherArmorMaterials, NetherToolMaterials; WorldWeaver ToolTiers
+betternether:flaming_ruby_boots	armor	boots	3	2	-	-	-	-	3	2.6	0.3	-	order of chest and legs inferred	-	betternether:flaming_ruby_boots loot:betternether:chests/wither_tower_bonus	BetterNether jar: NetherArmorMaterials, NetherToolMaterials; WorldWeaver ToolTiers
+betternether:flaming_ruby_chestplate	armor	chestplate	3	2	-	-	-	-	8	2.6	0.3	-	order of chest and legs inferred	-	betternether:flaming_ruby_chestplate loot:betternether:chests/city_surprise loot:betternether:chests/wither_tower_bonus	BetterNether jar: NetherArmorMaterials, NetherToolMaterials; WorldWeaver ToolTiers
+betternether:flaming_ruby_helmet	armor	helmet	3	2	-	-	-	-	3	2.6	0.3	-	order of chest and legs inferred	-	betternether:flaming_ruby_helmet loot:betternether:chests/wither_tower_bonus	BetterNether jar: NetherArmorMaterials, NetherToolMaterials; WorldWeaver ToolTiers
+betternether:flaming_ruby_leggings	armor	leggings	3	2	-	-	-	-	6	2.6	0.3	-	order of chest and legs inferred	-	betternether:flaming_ruby_leggings loot:betternether:chests/wither_tower_bonus	BetterNether jar: NetherArmorMaterials, NetherToolMaterials; WorldWeaver ToolTiers
+betternether:flaming_ruby_sword	sword	-	3	2	10	2	20	2861	-	-	-	-	-	strong for its age	betternether:flaming_ruby_sword loot:betternether:chests/wither_tower_bonus	BetterNether jar: NetherArmorMaterials, NetherToolMaterials; WorldWeaver ToolTiers
+betternether:nether_ruby_boots	armor	boots	3	2	-	-	-	-	3	1.4	0.2	-	-	-	betternether:nether_ruby_boots loot:betternether:chests/wither_tower loot:betternether:chests/wither_tower_bonus	BetterNether jar: NetherArmorMaterials, NetherToolMaterials; WorldWeaver ToolTiers
+betternether:nether_ruby_chestplate	armor	chestplate	3	2	-	-	-	-	7	1.4	0.2	-	-	-	betternether:nether_ruby_chestplate loot:betternether:chests/wither_tower loot:betternether:chests/wither_tower_bonus	BetterNether jar: NetherArmorMaterials, NetherToolMaterials; WorldWeaver ToolTiers
+betternether:nether_ruby_helmet	armor	helmet	3	2	-	-	-	-	3	1.4	0.2	-	-	-	betternether:nether_ruby_helmet loot:betternether:chests/wither_tower loot:betternether:chests/wither_tower_bonus	BetterNether jar: NetherArmorMaterials, NetherToolMaterials; WorldWeaver ToolTiers
+betternether:nether_ruby_leggings	armor	leggings	3	2	-	-	-	-	5	1.4	0.2	-	-	-	betternether:nether_ruby_leggings loot:betternether:chests/wither_tower loot:betternether:chests/wither_tower_bonus	BetterNether jar: NetherArmorMaterials, NetherToolMaterials; WorldWeaver ToolTiers
+betternether:nether_ruby_sword	sword	-	3	2	7.1	1.8	12.8	2561	-	-	-	-	-	-	betternether:nether_ruby_sword loot:betternether:chests/wither_tower	BetterNether jar: NetherArmorMaterials, NetherToolMaterials; WorldWeaver ToolTiers
+cataclysm:ancient_spear	weapon	-	2	0	9.5	1.4	13.3	unbreakable	-	-	-	-	sandstorm 6	-	cataclysm:ancient_spear	cataclysm-common.toml [tool_config] and item class
+cataclysm:astrape	weapon	-	6	0	10.5	1.4	14.7	unbreakable	-	-	-	-	bolt 11, cooldown 60 ticks	weak numbers for its age	cataclysm:astrape	cataclysm-common.toml [tool_config] and item class
+cataclysm:athame	weapon	-	2	0	5	2.2	10	250	-	-	-	5	-	-	loot:cataclysm:entities/deepling_priest loot:cataclysm:entities/deepling_warlock	cataclysm-common.toml [tool_config] and item class
+cataclysm:black_steel_axe	axe	-	2	0	9	0.9	8.1	750	-	-	-	25	-	weak numbers for its age	cataclysm:black_steel_axe convergence:tool_assembly/cataclysm/black_steel_axe loot:cataclysm:chests/abandoned_treasure	L_Ender's Cataclysm 1.21.1-3.33.jar: AxeItem
+cataclysm:black_steel_hoe	hoe	-	2	0	1	3	2	750	-	-	-	25	-	-	cataclysm:black_steel_hoe convergence:tool_assembly/cataclysm/black_steel_hoe	L_Ender's Cataclysm 1.21.1-3.33.jar: HoeItem
+cataclysm:black_steel_pickaxe	pickaxe	-	2	0	4	1.2	4.8	750	-	-	-	25	-	-	cataclysm:black_steel_pickaxe convergence:tool_assembly/cataclysm/black_steel_pickaxe	L_Ender's Cataclysm 1.21.1-3.33.jar: PickaxeItem
+cataclysm:black_steel_shovel	shovel	-	2	0	4.5	1	4.5	750	-	-	-	25	-	-	cataclysm:black_steel_shovel convergence:tool_assembly/cataclysm/black_steel_shovel loot:cataclysm:chests/abandoned_treasure	L_Ender's Cataclysm 1.21.1-3.33.jar: ShovelItem
+cataclysm:black_steel_sword	weapon	-	2	0	6	1.6	9.6	750	-	-	-	25	-	-	cataclysm:black_steel_sword convergence:tool_assembly/cataclysm/black_steel_sword loot:cataclysm:chests/abandoned_treasure	cataclysm-common.toml [tool_config] and item class
+cataclysm:bloom_stone_pauldrons	armor	chestplate	2	0	-	-	-	480	9	2	0.1	25	-	-	cataclysm:bloom_stone_pauldrons	L_Ender's Cataclysm 1.21.1-3.33.jar: Bloom_Stone_Pauldrons
+cataclysm:bone_reptile_chestplate	armor	chestplate	2	0	-	-	-	560	11	2.5	0.25	15	-	-	cataclysm:bone_reptile_chestplate	L_Ender's Cataclysm 1.21.1-3.33.jar: Bone_Reptile_Armor
+cataclysm:bone_reptile_helmet	armor	helmet	2	0	-	-	-	385	6	2.5	0.25	15	-	-	cataclysm:bone_reptile_helmet	L_Ender's Cataclysm 1.21.1-3.33.jar: Bone_Reptile_Armor
+cataclysm:brontes	weapon	-	6	2	13	1	13	unbreakable	-	-	-	25	storm 10	weak numbers for its age	cataclysm:weapon_infusion/brontes	cataclysm-common.toml [tool_config] and item class
+cataclysm:ceraunus	weapon	-	6	0	16	0.7	11.2	unbreakable	-	-	-	-	wave 6	weak numbers for its age	cataclysm:ceraunus	cataclysm-common.toml [tool_config] and item class
+cataclysm:coral_bardiche	tool or weapon	-	-	-	10	0.8	8	160	-	-	-	-	ENTITY_INTERACTION_RANGE 1.5 ADD_VALUE MAINHAND	no source	-	L_Ender's Cataclysm 1.21.1-3.33.jar: Coral_Bardiche
+cataclysm:coral_spear	tool or weapon	-	-	-	6.5	1.1	7.2	110	-	-	-	-	-	no source	-	L_Ender's Cataclysm 1.21.1-3.33.jar: Coral_Spear
+cataclysm:cursed_bow	bow	-	6	0	8	-	-	-	-	-	-	-	per arrow, config value	-	cataclysm:cursed_bow	cataclysm-common.toml [tool_config] and item class
+cataclysm:cursium_boots	armor	boots	6	0	-	-	-	585	5	4	0.05	15	-	-	cataclysm:smithing/cursium_boots	L_Ender's Cataclysm 1.21.1-3.33.jar: Cursium_Armor
+cataclysm:cursium_chestplate	armor	chestplate	6	0	-	-	-	720	10	4	0.05	15	-	-	cataclysm:smithing/cursium_chestplate	L_Ender's Cataclysm 1.21.1-3.33.jar: Cursium_ChestPlate
+cataclysm:cursium_helmet	armor	helmet	6	0	-	-	-	495	5	4	0.05	15	-	-	cataclysm:smithing/cursium_helmet	L_Ender's Cataclysm 1.21.1-3.33.jar: Cursium_Armor
+cataclysm:cursium_leggings	armor	leggings	6	0	-	-	-	675	8	4	0.05	15	-	-	cataclysm:smithing/cursium_leggings	L_Ender's Cataclysm 1.21.1-3.33.jar: Cursium_Armor
+cataclysm:gauntlet_of_bulwark	weapon	-	6	5	11	1.6	17.6	unbreakable	-	-	-	-	charge	-	cataclysm:weapon_infusion/gauntlet_of_bulwark	cataclysm-common.toml [tool_config] and item class
+cataclysm:gauntlet_of_guard	weapon	-	6	5	11	1.6	17.6	unbreakable	-	-	-	-	pulls enemies	-	loot:cataclysm:entities/ender_guardian	cataclysm-common.toml [tool_config] and item class
+cataclysm:gauntlet_of_maelstrom	weapon	-	6	5	11	1.6	17.6	unbreakable	-	-	-	-	maelstrom	-	cataclysm:weapon_infusion/gauntlet_of_maelstrom	cataclysm-common.toml [tool_config] and item class
+cataclysm:ignitium_boots	armor	boots	6	2	-	-	-	585	6	4	0.15	15	-	-	cataclysm:smithing/ignitium_boots	L_Ender's Cataclysm 1.21.1-3.33.jar: Ignitium_Armor
+cataclysm:ignitium_chestplate	armor	chestplate	6	2	-	-	-	720	11	4	0.15	15	-	-	cataclysm:smithing/ignitium_chestplate	L_Ender's Cataclysm 1.21.1-3.33.jar: Ignitium_Armor
+cataclysm:ignitium_elytra_chestplate	armor	chestplate	6	5	-	-	-	720	11	4	0.15	15	-	-	cataclysm:weapon_infusion/ignitium_elytra_chestplate	L_Ender's Cataclysm 1.21.1-3.33.jar: Ignitium_Elytra_ChestPlate
+cataclysm:ignitium_helmet	armor	helmet	6	2	-	-	-	495	6	4	0.15	15	-	-	cataclysm:smithing/ignitium_helmet	L_Ender's Cataclysm 1.21.1-3.33.jar: Ignitium_Armor
+cataclysm:ignitium_leggings	armor	leggings	6	2	-	-	-	675	9	4	0.15	15	-	-	cataclysm:smithing/ignitium_leggings	L_Ender's Cataclysm 1.21.1-3.33.jar: Ignitium_Armor
+cataclysm:infernal_forge	weapon	-	6	2	13	1	13	unbreakable	-	-	-	25	ground slam; also pickaxe	weak numbers for its age	loot:cataclysm:entities/netherite_monstrosity	cataclysm-common.toml [tool_config] and item class
+cataclysm:khopesh	sword	-	-	-	6	1.6	9.6	750	-	-	-	25	-	no source	-	L_Ender's Cataclysm 1.21.1-3.33.jar: SwordItem
+cataclysm:meat_shredder	weapon	-	6	0	8.5	1.4	11.9	unbreakable	-	-	-	-	saw	weak numbers for its age	cataclysm:meat_shredder	cataclysm-common.toml [tool_config] and item class
+cataclysm:monstrous_helm	armor	helmet	6	2	-	-	-	495	-	3	0.1	15	-	-	cataclysm:smithing/monstrous_helm	L_Ender's Cataclysm 1.21.1-3.33.jar: Monstrous_Helm
+cataclysm:soul_render	weapon	-	6	0	15	1.05	15.8	unbreakable	-	-	-	-	phantom halberd 12, cooldown 100 ticks	weak numbers for its age	cataclysm:soul_render	cataclysm-common.toml [tool_config] and item class
+cataclysm:the_annihilator	weapon	-	6	0	8.5	1.6	13.6	unbreakable	-	-	-	-	-	weak numbers for its age	cataclysm:the_annihilator	cataclysm-common.toml [tool_config] and item class
+cataclysm:the_immolator	weapon	-	6	2	8.5	1.6	13.6	unbreakable	-	-	-	-	fire	weak numbers for its age	cataclysm:weapon_infusion/the_immolator	cataclysm-common.toml [tool_config] and item class
+cataclysm:the_incinerator	weapon	-	6	2	14	1.4	19.6	unbreakable	-	-	-	-	flame strike	-	cataclysm:the_incinerator	cataclysm-common.toml [tool_config] and item class
+cataclysm:tidal_claws	weapon	-	6	0	8	1.6	12.8	unbreakable	-	-	-	-	hook	weak numbers for its age	loot:cataclysm:entities/the_leviathan	cataclysm-common.toml [tool_config] and item class
+cataclysm:void_forge	weapon	-	6	5	13	1	13	unbreakable	-	-	-	25	void rune 7	weak numbers for its age	cataclysm:weapon_infusion/void_forge	cataclysm-common.toml [tool_config] and item class
+cataclysm_weaponery:ignitium_axe	axe	-	6	2	13.5	1	13.5	5077	-	-	-	15	-	weak numbers for its age	cataclysm_weaponery:ia_craft	cataclysm_weaponery-3.0.0-neoforge-1.21.1.jar: IgnitiumAxeItem
+cataclysm_weaponery:ignitium_hoe	hoe	-	6	2	6	2	12	5077	-	-	-	15	-	-	cataclysm_weaponery:ih_craft	cataclysm_weaponery-3.0.0-neoforge-1.21.1.jar: IgnitiumHoeItem
+cataclysm_weaponery:ignitium_pickaxe	pickaxe	-	6	2	10	1.3	13	5077	-	-	-	15	-	-	cataclysm_weaponery:ip_craft	cataclysm_weaponery-3.0.0-neoforge-1.21.1.jar: IgnitiumPickaxeItem
+cataclysm_weaponery:ignitium_shovel	shovel	-	6	2	9	1.7	15.3	5077	-	-	-	15	-	-	cataclysm_weaponery:i_sh_craft	cataclysm_weaponery-3.0.0-neoforge-1.21.1.jar: IgnitiumShovelItem
+cataclysm_weaponery:ignitium_sword	sword	-	6	2	13	1.5	19.5	5077	-	-	-	15	-	-	cataclysm_weaponery:is_craft	cataclysm_weaponery-3.0.0-neoforge-1.21.1.jar: IgnitiumSwordItem
+create:cardboard_boots	armor	boots	1	0	-	-	-	-	1	0	0	4	-	-	create:crafting/appliances/cardboard_boots	create-1.21.1-6.0.10.jar: CardboardArmorItem
+create:cardboard_chestplate	armor	chestplate	1	0	-	-	-	-	1	0	0	4	-	-	create:crafting/appliances/cardboard_chestplate	create-1.21.1-6.0.10.jar: CardboardArmorItem
+create:cardboard_helmet	armor	helmet	1	0	-	-	-	-	1	0	0	4	-	-	create:crafting/appliances/cardboard_helmet	create-1.21.1-6.0.10.jar: CardboardArmorItem
+create:cardboard_leggings	armor	leggings	1	0	-	-	-	-	1	0	0	4	-	-	create:crafting/appliances/cardboard_leggings	create-1.21.1-6.0.10.jar: CardboardArmorItem
+create:copper_backtank	armor	chestplate	1	0	-	-	-	-	4	0	0	7	-	-	create:crafting/appliances/copper_backtank	create-1.21.1-6.0.10.jar: BacktankItem
+create:copper_diving_boots	armor	boots	1	0	-	-	-	-	1	0	0	7	-	-	create:crafting/appliances/copper_diving_boots	create-1.21.1-6.0.10.jar: DivingBootsItem
+create:copper_diving_helmet	armor	helmet	0	0	-	-	-	-	2	0	0	7	-	-	create:crafting/appliances/copper_diving_helmet	create-1.21.1-6.0.10.jar: DivingHelmetItem
+create:netherite_backtank	armor	chestplate	3	0	-	-	-	-	8	3	0.1	15	-	-	create:crafting/appliances/netherite_backtank create:crafting/appliances/netherite_backtank_from_netherite	create-1.21.1-6.0.10.jar: BacktankItem$Layered
+create:netherite_diving_boots	armor	boots	3	0	-	-	-	-	3	3	0.1	15	-	-	create:crafting/appliances/netherite_diving_boots_from_netherite create:crafting/appliances/netherite_diving_boots	create-1.21.1-6.0.10.jar: DivingBootsItem
+create:netherite_diving_helmet	armor	helmet	3	0	-	-	-	-	3	3	0.1	15	-	-	create:crafting/appliances/netherite_diving_helmet_from_netherite create:crafting/appliances/netherite_diving_helmet	create-1.21.1-6.0.10.jar: DivingHelmetItem
+create_thaumaturgy:flux_syringe_blade	sword	-	4	0	6.5	1.6	10.4	500	-	-	-	22	-	weak numbers for its age	create_thaumaturgy:infusion/flux_syringe_blade	create_thaumaturgy-1.21.1-1.0.0.jar: FluxSyringeBladeItem
+create_wt:aquite_glaive	tool or weapon	-	-	-	6	0.5	3	270	-	-	-	20	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: GlaiveItem
+create_wt:aquite_hammer	tool or weapon	-	-	-	10	0.8	8	270	-	-	-	20	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: HammerItem
+create_wt:aquite_katana	tool or weapon	-	-	-	5	1.1	5.5	270	-	-	-	20	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: KatanaItem
+create_wt:aquite_mace	tool or weapon	-	-	-	4	0.6	2.4	270	-	-	-	20	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: MaceItem
+create_wt:brass_glaive	tool or weapon	-	2	0	7	0.5	3.5	450	-	-	-	12	-	weak numbers for its age	convergence:tool_assembly/create_wt/brass_glaive	create_wt-neoforge-1.21.1-1.0.12.jar: GlaiveItem
+create_wt:brass_hammer	tool or weapon	-	2	0	11	0.8	8.8	450	-	-	-	12	-	weak numbers for its age	convergence:tool_assembly/create_wt/brass_hammer	create_wt-neoforge-1.21.1-1.0.12.jar: HammerItem
+create_wt:brass_katana	tool or weapon	-	2	0	6	1.1	6.6	450	-	-	-	12	-	weak numbers for its age	convergence:tool_assembly/create_wt/brass_katana	create_wt-neoforge-1.21.1-1.0.12.jar: KatanaItem
+create_wt:brass_mace	tool or weapon	-	2	0	5	0.6	3	450	-	-	-	12	-	weak numbers for its age	convergence:tool_assembly/create_wt/brass_mace	create_wt-neoforge-1.21.1-1.0.12.jar: MaceItem
+create_wt:calorite_glaive	tool or weapon	-	-	-	12	0.5	6	2354	-	-	-	15	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: GlaiveItem
+create_wt:calorite_hammer	tool or weapon	-	-	-	16	0.8	12.8	2354	-	-	-	15	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: HammerItem
+create_wt:calorite_katana	tool or weapon	-	-	-	11	1.1	12.1	2354	-	-	-	15	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: KatanaItem
+create_wt:calorite_mace	tool or weapon	-	-	-	10	0.6	6	2354	-	-	-	15	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: MaceItem
+create_wt:charoite_glaive	tool or weapon	-	-	-	7	0.5	3.5	1561	-	-	-	10	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: GlaiveItem
+create_wt:charoite_hammer	tool or weapon	-	-	-	11	0.8	8.8	1561	-	-	-	10	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: HammerItem
+create_wt:charoite_katana	tool or weapon	-	-	-	6	1.1	6.6	1561	-	-	-	10	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: KatanaItem
+create_wt:charoite_mace	tool or weapon	-	-	-	5	0.6	3	1561	-	-	-	10	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: MaceItem
+create_wt:copper_glaive	tool or weapon	-	1	0	6	0.5	3	131	-	-	-	13	-	weak numbers for its age	convergence:tool_assembly/create_wt/copper_glaive	create_wt-neoforge-1.21.1-1.0.12.jar: GlaiveItem
+create_wt:copper_hammer	tool or weapon	-	1	0	10	0.8	8	131	-	-	-	13	-	weak numbers for its age	convergence:tool_assembly/create_wt/copper_hammer	create_wt-neoforge-1.21.1-1.0.12.jar: HammerItem
+create_wt:copper_katana	tool or weapon	-	1	0	5	1.1	5.5	131	-	-	-	13	-	weak numbers for its age	convergence:tool_assembly/create_wt/copper_katana	create_wt-neoforge-1.21.1-1.0.12.jar: KatanaItem
+create_wt:copper_mace	tool or weapon	-	1	0	4	0.6	2.4	131	-	-	-	13	-	weak numbers for its age	convergence:tool_assembly/create_wt/copper_mace	create_wt-neoforge-1.21.1-1.0.12.jar: MaceItem
+create_wt:desh_glaive	tool or weapon	-	-	-	11	0.5	5.5	2189	-	-	-	15	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: GlaiveItem
+create_wt:desh_hammer	tool or weapon	-	-	-	15	0.8	12	2189	-	-	-	15	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: HammerItem
+create_wt:desh_katana	tool or weapon	-	-	-	10	1.1	11	2189	-	-	-	15	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: KatanaItem
+create_wt:desh_mace	tool or weapon	-	-	-	9	0.6	5.4	2189	-	-	-	15	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: MaceItem
+create_wt:diamond_glaive	tool or weapon	-	1	0	7	0.7	4.9	1561	-	-	-	10	-	weak numbers for its age	convergence:tool_assembly/create_wt/diamond_glaive	create_wt-neoforge-1.21.1-1.0.12.jar: GlaiveItem
+create_wt:diamond_hammer	tool or weapon	-	1	0	11	0.8	8.8	1561	-	-	-	10	-	weak numbers for its age	convergence:tool_assembly/create_wt/diamond_hammer	create_wt-neoforge-1.21.1-1.0.12.jar: HammerItem
+create_wt:diamond_katana	tool or weapon	-	1	0	6	1.3	7.8	1561	-	-	-	10	-	weak numbers for its age	convergence:tool_assembly/create_wt/diamond_katana	create_wt-neoforge-1.21.1-1.0.12.jar: KatanaItem
+create_wt:diamond_mace	tool or weapon	-	1	0	5	0.8	4	1561	-	-	-	10	-	weak numbers for its age	convergence:tool_assembly/create_wt/diamond_mace	create_wt-neoforge-1.21.1-1.0.12.jar: MaceItem
+create_wt:diopside_glaive	tool or weapon	-	-	-	9	0.5	4.5	1661	-	-	-	12	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: GlaiveItem
+create_wt:diopside_hammer	tool or weapon	-	-	-	13	0.8	10.4	1661	-	-	-	12	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: HammerItem
+create_wt:diopside_katana	tool or weapon	-	-	-	8	1.1	8.8	1661	-	-	-	12	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: KatanaItem
+create_wt:diopside_mace	tool or weapon	-	-	-	7	0.6	4.2	1661	-	-	-	12	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: MaceItem
+create_wt:golden_glaive	tool or weapon	-	1	0	4	0.5	2	32	-	-	-	22	-	weak numbers for its age	convergence:tool_assembly/create_wt/golden_glaive	create_wt-neoforge-1.21.1-1.0.12.jar: GlaiveItem
+create_wt:golden_hammer	tool or weapon	-	1	0	8	0.7	5.6	32	-	-	-	22	-	weak numbers for its age	convergence:tool_assembly/create_wt/golden_hammer	create_wt-neoforge-1.21.1-1.0.12.jar: HammerItem
+create_wt:golden_katana	tool or weapon	-	1	0	3	1.1	3.3	32	-	-	-	22	-	weak numbers for its age	convergence:tool_assembly/create_wt/golden_katana	create_wt-neoforge-1.21.1-1.0.12.jar: KatanaItem
+create_wt:golden_mace	tool or weapon	-	1	0	2	0.6	1.2	32	-	-	-	22	-	weak numbers for its age	convergence:tool_assembly/create_wt/golden_mace	create_wt-neoforge-1.21.1-1.0.12.jar: MaceItem
+create_wt:horizonite_glaive	tool or weapon	-	-	-	6	0.5	3	250	-	-	-	15	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: GlaiveItem
+create_wt:horizonite_hammer	tool or weapon	-	-	-	10	0.6	6	250	-	-	-	15	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: HammerItem
+create_wt:horizonite_katana	tool or weapon	-	-	-	5	1.1	5.5	250	-	-	-	15	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: KatanaItem
+create_wt:horizonite_mace	tool or weapon	-	-	-	4	0.6	2.4	250	-	-	-	15	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: MaceItem
+create_wt:iron_glaive	tool or weapon	-	1	0	6	0.6	3.6	250	-	-	-	14	-	weak numbers for its age	convergence:tool_assembly/create_wt/iron_glaive	create_wt-neoforge-1.21.1-1.0.12.jar: GlaiveItem
+create_wt:iron_hammer	tool or weapon	-	1	0	10	0.6	6	250	-	-	-	14	-	weak numbers for its age	convergence:tool_assembly/create_wt/iron_hammer	create_wt-neoforge-1.21.1-1.0.12.jar: HammerItem
+create_wt:iron_katana	tool or weapon	-	1	0	5	1.2	6	250	-	-	-	14	-	weak numbers for its age	convergence:tool_assembly/create_wt/iron_katana	create_wt-neoforge-1.21.1-1.0.12.jar: KatanaItem
+create_wt:iron_mace	tool or weapon	-	1	0	4	0.7	2.8	250	-	-	-	14	-	weak numbers for its age	convergence:tool_assembly/create_wt/iron_mace	create_wt-neoforge-1.21.1-1.0.12.jar: MaceItem
+create_wt:netherite_glaive	tool or weapon	-	3	0	8	0.7	5.6	2031	-	-	-	15	-	weak numbers for its age	convergence:tool_assembly/create_wt/netherite_glaive	create_wt-neoforge-1.21.1-1.0.12.jar: GlaiveItem
+create_wt:netherite_hammer	tool or weapon	-	3	0	12	0.8	9.6	2031	-	-	-	15	-	-	convergence:tool_assembly/create_wt/netherite_hammer	create_wt-neoforge-1.21.1-1.0.12.jar: HammerItem
+create_wt:netherite_katana	tool or weapon	-	3	0	7	1.3	9.1	2031	-	-	-	15	-	weak numbers for its age	convergence:tool_assembly/create_wt/netherite_katana	create_wt-neoforge-1.21.1-1.0.12.jar: KatanaItem
+create_wt:netherite_mace	tool or weapon	-	3	0	6	0.8	4.8	2031	-	-	-	15	-	weak numbers for its age	convergence:tool_assembly/create_wt/netherite_mace	create_wt-neoforge-1.21.1-1.0.12.jar: MaceItem
+create_wt:pyrope_glaive	tool or weapon	-	-	-	5	0.5	2.5	200	-	-	-	22	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: GlaiveItem
+create_wt:pyrope_hammer	tool or weapon	-	-	-	9	0.7	6.3	200	-	-	-	22	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: HammerItem
+create_wt:pyrope_katana	tool or weapon	-	-	-	4	1.1	4.4	200	-	-	-	22	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: KatanaItem
+create_wt:pyrope_mace	tool or weapon	-	-	-	3	0.6	1.8	200	-	-	-	22	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: MaceItem
+create_wt:steel_glaive	tool or weapon	-	2	0	7	0.5	3.5	1000	-	-	-	14	-	weak numbers for its age	convergence:tool_assembly/create_wt/steel_glaive	create_wt-neoforge-1.21.1-1.0.12.jar: GlaiveItem
+create_wt:steel_hammer	tool or weapon	-	2	0	11	0.8	8.8	1000	-	-	-	14	-	weak numbers for its age	convergence:tool_assembly/create_wt/steel_hammer	create_wt-neoforge-1.21.1-1.0.12.jar: HammerItem
+create_wt:steel_katana	tool or weapon	-	2	0	6	1.1	6.6	1000	-	-	-	14	-	weak numbers for its age	convergence:tool_assembly/create_wt/steel_katana	create_wt-neoforge-1.21.1-1.0.12.jar: KatanaItem
+create_wt:steel_mace	tool or weapon	-	2	0	5	0.6	3	1000	-	-	-	14	-	weak numbers for its age	convergence:tool_assembly/create_wt/steel_mace	create_wt-neoforge-1.21.1-1.0.12.jar: MaceItem
+create_wt:stone_glaive	tool or weapon	-	0	0	5	0.5	2.5	131	-	-	-	5	-	-	create_wt:weapons/glaive/stone	create_wt-neoforge-1.21.1-1.0.12.jar: GlaiveItem
+create_wt:stone_hammer	tool or weapon	-	0	0	9	0.6	5.4	131	-	-	-	5	-	-	create_wt:weapons/hammer/stone	create_wt-neoforge-1.21.1-1.0.12.jar: HammerItem
+create_wt:stone_katana	tool or weapon	-	0	0	4	1.1	4.4	131	-	-	-	5	-	-	create_wt:weapons/katana/stone	create_wt-neoforge-1.21.1-1.0.12.jar: KatanaItem
+create_wt:stone_mace	tool or weapon	-	0	0	3	0.6	1.8	131	-	-	-	5	-	-	create_wt:weapons/mace/stone	create_wt-neoforge-1.21.1-1.0.12.jar: MaceItem
+create_wt:tiny_diamond_pickaxe	pickaxe	-	-	-	0.5	1.2	0.6	174	-	-	-	0	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: TinyDiamondPickaxeTooltip
+create_wt:tiny_iron_pickaxe	pickaxe	-	-	-	0.5	1.2	0.6	27	-	-	-	0	-	no source	-	create_wt-neoforge-1.21.1-1.0.12.jar: TinyIronPickaxeTooltip
+create_wt:wooden_glaive	tool or weapon	-	0	0	4	0.5	2	59	-	-	-	15	-	-	create_wt:weapons/glaive/wooden	create_wt-neoforge-1.21.1-1.0.12.jar: GlaiveItem
+create_wt:wooden_hammer	tool or weapon	-	0	0	8	0.6	4.8	59	-	-	-	15	-	-	create_wt:weapons/hammer/wooden	create_wt-neoforge-1.21.1-1.0.12.jar: HammerItem
+create_wt:wooden_katana	tool or weapon	-	0	0	3	1.1	3.3	59	-	-	-	15	-	-	create_wt:weapons/katana/wooden	create_wt-neoforge-1.21.1-1.0.12.jar: KatanaItem
+create_wt:wooden_mace	tool or weapon	-	0	0	2	0.6	1.2	59	-	-	-	15	-	-	create_wt:weapons/mace/wooden	create_wt-neoforge-1.21.1-1.0.12.jar: MaceItem
+create_wt:zinc_glaive	tool or weapon	-	1	0	6	0.5	3	250	-	-	-	14	-	weak numbers for its age	convergence:tool_assembly/create_wt/zinc_glaive	create_wt-neoforge-1.21.1-1.0.12.jar: GlaiveItem
+create_wt:zinc_hammer	tool or weapon	-	1	0	10	0.8	8	250	-	-	-	14	-	weak numbers for its age	convergence:tool_assembly/create_wt/zinc_hammer	create_wt-neoforge-1.21.1-1.0.12.jar: HammerItem
+create_wt:zinc_katana	tool or weapon	-	1	0	5	1.1	5.5	250	-	-	-	14	-	weak numbers for its age	convergence:tool_assembly/create_wt/zinc_katana	create_wt-neoforge-1.21.1-1.0.12.jar: KatanaItem
+create_wt:zinc_mace	tool or weapon	-	1	0	4	0.6	2.4	250	-	-	-	14	-	weak numbers for its age	convergence:tool_assembly/create_wt/zinc_mace	create_wt-neoforge-1.21.1-1.0.12.jar: MaceItem
+ec_ad:chorus_scythe	weapon	-	5	5	11	1.2	13.2	-	-	-	-	-	spin attack, 6 blocks	-	ec_ad:chorus_scythe	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:chorusoatl_boots	armor	boots	2	0	-	-	-	-	2	0	0	-	set: 45 block teleport, slow falling	-	ec_ad:chorusoatl_boots	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:chorusoatl_chestplate	armor	chestplate	2	0	-	-	-	-	6	0	0	-	set: 45 block teleport, slow falling	-	ec_ad:chorusoatl_chestplate	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:chorusoatl_helmet	armor	helmet	2	0	-	-	-	-	2	0	0	-	set: 45 block teleport, slow falling	-	ec_ad:chorusoatl_helmet	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:chorusoatl_leggings	armor	leggings	2	0	-	-	-	-	3	0	0	-	set: 45 block teleport, slow falling	-	ec_ad:chorusoatl_leggings	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:coralosaur_boots	armor	boots	2	0	-	-	-	-	1	0	0.1	-	set: ocean gear, guardians help	-	ec_ad:coralosaur_boots	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:coralosaur_chestplate	armor	chestplate	2	0	-	-	-	-	5	0	0.1	-	set: ocean gear, guardians help	-	ec_ad:coralosaur_chestplate	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:coralosaur_helmet	armor	helmet	2	0	-	-	-	-	2	0	0.1	-	set: ocean gear, guardians help	-	ec_ad:coralosaur_helmet	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:coralosaur_leggings	armor	leggings	2	0	-	-	-	-	2	0	0.1	-	set: ocean gear, guardians help	-	ec_ad:coralosaur_leggings	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:lush_mace	weapon	-	0	0	10	1	10	-	-	-	-	-	spin	-	ec_ad:lush_mace	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:lushsaur_boots	armor	boots	2	0	-	-	-	-	3	0	0.1	-	set: camouflage, Resistance	-	ec_ad:lushsaur_boots	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:lushsaur_chestplate	armor	chestplate	2	0	-	-	-	-	8	0	0.1	-	set: camouflage, Resistance	-	ec_ad:lushsaur_chestplate	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:lushsaur_helmet	armor	helmet	2	0	-	-	-	-	2	0	0.1	-	set: camouflage, Resistance	-	ec_ad:lushsaur_helmet	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:lushsaur_leggings	armor	leggings	2	0	-	-	-	-	5	0	0.1	-	set: camouflage, Resistance	-	ec_ad:lushsaur_leggings	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:obsidiceratops_boots	armor	boots	2	0	-	-	-	-	2	0	0	-	set: walks on lava, no fire damage	-	ec_ad:obsidiceratops_boots	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:obsidiceratops_chestplate	armor	chestplate	2	0	-	-	-	-	6	0	0	-	set: walks on lava, no fire damage	-	ec_ad:obsidiceratops_chestplate	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:obsidiceratops_helmet	armor	helmet	2	0	-	-	-	-	2	0	0	-	set: walks on lava, no fire damage	-	ec_ad:obsidiceratops_helmet	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:obsidiceratops_leggings	armor	leggings	2	0	-	-	-	-	3	0	0	-	set: walks on lava, no fire damage	-	ec_ad:obsidiceratops_leggings	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:sculksaur_boots	armor	boots	2	0	-	-	-	-	2	0	0	-	set: silent, sonic burst	-	ec_ad:sculksaur_boots	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:sculksaur_chestplate	armor	chestplate	2	0	-	-	-	-	6	0	0	-	set: silent, sonic burst	-	ec_ad:sculksaur_chestplate	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:sculksaur_helmet	armor	helmet	2	0	-	-	-	-	2	0	0	-	set: silent, sonic burst	-	ec_ad:sculksaur_helmet	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:sculksaur_leggings	armor	leggings	2	0	-	-	-	-	5	0	0	-	set: silent, sonic burst	-	ec_ad:sculksaur_leggings	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:therimoss_boots	armor	boots	2	0	-	-	-	-	1	0	0.1	-	set: less hunger, bursts of speed	-	ec_ad:therimoss_boots	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:therimoss_chestplate	armor	chestplate	2	0	-	-	-	-	6	0	0.1	-	set: less hunger, bursts of speed	-	ec_ad:therimoss_chestplate	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:therimoss_helmet	armor	helmet	2	0	-	-	-	-	2	0	0.1	-	set: less hunger, bursts of speed	-	ec_ad:therimoss_helmet	ec_ad jar: item class; armor numbers from the result of the live recipe
+ec_ad:therimoss_leggings	armor	leggings	2	0	-	-	-	-	2	0	0.1	-	set: less hunger, bursts of speed	-	ec_ad:therimoss_leggings	ec_ad jar: item class; armor numbers from the result of the live recipe
+ends_delight:dragon_egg_shell_knife	tool or weapon	-	5	5	4	2	8	1250	-	-	-	14	-	-	ends_delight:dragon_egg_shell_knife	ends_delight-2.6.1+neoforge.1.21.1.jar: KnifeItem
+ends_delight:dragon_tooth_knife	tool or weapon	-	5	5	5	2	10	1561	-	-	-	10	-	-	ends_delight:dragon_tooth_knife	ends_delight-2.6.1+neoforge.1.21.1.jar: KnifeItem
+ends_delight:end_stone_knife	tool or weapon	-	5	0	2.5	2	5	200	-	-	-	5	-	-	ends_delight:end_stone_knife	ends_delight-2.6.1+neoforge.1.21.1.jar: KnifeItem
+ends_delight:purpur_knife	tool or weapon	-	0	0	2.5	2	5	200	-	-	-	5	-	-	ends_delight:purpur_knife	ends_delight-2.6.1+neoforge.1.21.1.jar: KnifeItem
+farmers_spell:boreal_knife	sword	-	-	-	8	2	16	1561	-	-	-	16	-	no source	farmers_spell:boreal_knife	farmers-spell-n-spellbook-1.0.7.1-1.21.1.jar: BorealKnife
+farmers_spell:cherry_spoon	tool or weapon	-	1	0	4	1	4	-	-	-	-	-	ATTRIBUTE 0.1 ADD_MULTIPLIED_BASE MAINHAND; ATTRIBUTE 0.2 ADD_MULTIPLIED_BASE MAINHAND; ATTRIBUTE 0.1 ADD_MULTIPLIED_BASE MAINHAND	weak numbers for its age	farmers_spell:cherry_spoon	farmers-spell-n-spellbook-1.0.7.1-1.21.1.jar: CherrySpoon
+farmers_spell:echoing_knife	sword	-	-	-	8	2	16	1561	-	-	-	16	-	no source	farmers_spell:echoing_knife	farmers-spell-n-spellbook-1.0.7.1-1.21.1.jar: EchoingKnife
+farmers_spell:gluttony_chef_apron	armor	chestplate	0	0	-	-	-	592	8	0	0	20	-	-	farmers_spell:gluttony_chef_apron	farmers-spell-n-spellbook-1.0.7.1-1.21.1.jar: GluttonyChefArmorItem
+farmers_spell:gluttony_chef_boots	armor	boots	0	0	-	-	-	481	3	0	0	20	-	-	farmers_spell:gluttony_chef_boots	farmers-spell-n-spellbook-1.0.7.1-1.21.1.jar: GluttonyChefArmorItem
+farmers_spell:gluttony_chef_hat	armor	helmet	0	0	-	-	-	407	3	0	0	20	-	-	farmers_spell:gluttony_chef_hat	farmers-spell-n-spellbook-1.0.7.1-1.21.1.jar: GluttonyChefArmorItem
+farmers_spell:gluttony_chef_leggings	armor	leggings	0	0	-	-	-	555	6	0	0	20	-	-	farmers_spell:gluttony_chef_leggings	farmers-spell-n-spellbook-1.0.7.1-1.21.1.jar: GluttonyChefArmorItem
+farmers_spell:gospel	sword	-	0	0	4.5	2	9	1561	-	-	-	14	-	-	farmers_spell:gospel	farmers-spell-n-spellbook-1.0.7.1-1.21.1.jar: GospelButterKnife
+farmers_spell:grow_knife	sword	-	0	0	1	3	2	250	-	-	-	16	-	-	farmers_spell:grow_knife	farmers-spell-n-spellbook-1.0.7.1-1.21.1.jar: GrowKnife
+farmers_spell:hell_knife	sword	-	0	0	8	2	16	2031	-	-	-	16	-	strong for its age	loot:farmers_spell:chests/hell_knife_loot loot:irons_spellbooks:chests/citadel/citadel_vault	farmers-spell-n-spellbook-1.0.7.1-1.21.1.jar: HellKnife
+farmers_spell:iris_fork	tool or weapon	-	4	0	9	1	9	-	-	-	-	-	ATTRIBUTE 0.15 ADD_MULTIPLIED_BASE MAINHAND; ATTRIBUTE 0.15 ADD_MULTIPLIED_BASE MAINHAND; ATTRIBUTE 0.15 ADD_MULTIPLIED_BASE MAINHAND	weak numbers for its age	farmers_spell:iris_fork	farmers-spell-n-spellbook-1.0.7.1-1.21.1.jar: IrisFork
+farmers_spell:twilight_blade	sword	-	-	-	6	1.6	9.6	1561	-	-	-	16	-	no source	farmers_spell:twilight_blade	farmers-spell-n-spellbook-1.0.7.1-1.21.1.jar: TwilightBlade
+farmersdelight:diamond_knife	tool or weapon	-	-	-	4.5	2	9	1561	-	-	-	10	-	no source	-	FarmersDelight-1.21.1-1.3.4.jar: KnifeItem
+farmersdelight:flint_knife	tool or weapon	-	0	0	2.5	2	5	131	-	-	-	5	-	-	farmersdelight:flint_knife loot:minecraft:chests/village/village_butcher loot:farmersdelight:chests/fd_village_butcher	FarmersDelight-1.21.1-1.3.4.jar: KnifeItem
+farmersdelight:golden_knife	tool or weapon	-	-	-	1.5	2	3	32	-	-	-	22	-	no source	-	FarmersDelight-1.21.1-1.3.4.jar: KnifeItem
+farmersdelight:iron_knife	tool or weapon	-	-	-	3.5	2	7	250	-	-	-	14	-	no source	-	FarmersDelight-1.21.1-1.3.4.jar: KnifeItem
+farmersdelight:netherite_knife	tool or weapon	-	-	-	5.5	2	11	2031	-	-	-	15	-	no source	-	FarmersDelight-1.21.1-1.3.4.jar: KnifeItem
+immersiveengineering:armor_faraday_boots	armor	boots	1	0	-	-	-	-	1	0	0	-	guards against electricity	-	immersiveengineering:crafting/armor_faraday_boots loot:immersiveengineering:gameplay/hero_of_the_village/electrician	immersiveengineering jar: IEArmorMaterials
+immersiveengineering:armor_faraday_chestplate	armor	chestplate	1	0	-	-	-	-	3	0	0	-	guards against electricity	-	immersiveengineering:crafting/armor_faraday_chestplate loot:immersiveengineering:gameplay/hero_of_the_village/electrician	immersiveengineering jar: IEArmorMaterials
+immersiveengineering:armor_faraday_helmet	armor	helmet	1	0	-	-	-	-	1	0	0	-	guards against electricity	-	immersiveengineering:crafting/armor_faraday_helmet loot:immersiveengineering:gameplay/hero_of_the_village/electrician	immersiveengineering jar: IEArmorMaterials
+immersiveengineering:armor_faraday_leggings	armor	leggings	1	0	-	-	-	-	2	0	0	-	guards against electricity	-	immersiveengineering:crafting/armor_faraday_leggings loot:immersiveengineering:gameplay/hero_of_the_village/electrician	immersiveengineering jar: IEArmorMaterials
+irons_artifice:cowboy_hat	armor	helmet	2	0	-	-	-	407	3	0	0	15	-	-	irons_artifice:cowboy_hat	irons_artifice-1.21.1-1.2.0.jar: CowboyHatItem
+irons_artifice:tricorne	armor	helmet	0	0	-	-	-	407	3	0	0	15	-	-	irons_artifice:tricorne	irons_artifice-1.21.1-1.2.0.jar: TricorneItem
+irons_spellbooks:amethyst_rapier	sword	-	4	0	8	2.3	16	2031	-	-	-	16	-	-	irons_spellbooks:sequenced_assembly/amethyst_rapier irons_spellbooks:amethyst_rapier	irons_spellbooks-1.21.1-3.16.5.jar: MagicSwordItem
+irons_spellbooks:archevoker_boots	armor	boots	0	0	-	-	-	481	3	0	0	20	-	-	irons_spellbooks:deploying/archevoker_boots irons_spellbooks:archevoker_boots_crafting irons_spellbooks:archevoker_boots_smithing	irons_spellbooks-1.21.1-3.16.5.jar: ArchevokerArmorItem
+irons_spellbooks:archevoker_chestplate	armor	chestplate	0	0	-	-	-	592	8	0	0	20	-	-	irons_spellbooks:deploying/archevoker_chestplate irons_spellbooks:archevoker_chestplate_crafting irons_spellbooks:archevoker_chestplate_smithing	irons_spellbooks-1.21.1-3.16.5.jar: ArchevokerArmorItem
+irons_spellbooks:archevoker_helmet	armor	helmet	0	0	-	-	-	407	3	0	0	20	-	-	irons_spellbooks:deploying/archevoker_helmet irons_spellbooks:archevoker_helmet_crafting irons_spellbooks:archevoker_helmet_smithing	irons_spellbooks-1.21.1-3.16.5.jar: ArchevokerArmorItem
+irons_spellbooks:archevoker_leggings	armor	leggings	0	0	-	-	-	555	6	0	0	20	-	-	irons_spellbooks:deploying/archevoker_leggings irons_spellbooks:archevoker_leggings_crafting irons_spellbooks:archevoker_leggings_smithing	irons_spellbooks-1.21.1-3.16.5.jar: ArchevokerArmorItem
+irons_spellbooks:artificer_cane	tool or weapon	-	2	2	4	1	4	-	-	-	-	-	-	weak numbers for its age	irons_spellbooks:sequenced_assembly/artificer_cane irons_spellbooks:artificer_cane	irons_spellbooks-1.21.1-3.16.5.jar: StaffItem
+irons_spellbooks:blood_staff	tool or weapon	-	6	0	8	1	8	-	-	-	-	-	-	weak numbers for its age	loot:irons_spellbooks:entities/dead_king	irons_spellbooks-1.21.1-3.16.5.jar: StaffItem
+irons_spellbooks:boreal_blade	sword	-	4	0	16	0.9	14.4	2031	-	-	-	16	-	-	irons_spellbooks:sequenced_assembly/boreal_blade irons_spellbooks:boreal_blade convergence:irons_original/boreal_blade	irons_spellbooks-1.21.1-3.16.5.jar: MagicSwordItem
+irons_spellbooks:claymore	sword	-	-	-	10	1.3	13	1000	-	-	-	8	-	no source	-	irons_spellbooks-1.21.1-3.16.5.jar: ExtendedSwordItem
+irons_spellbooks:cryomancer_boots	armor	boots	0	0	-	-	-	481	3	0	0	20	-	-	irons_spellbooks:deploying/cryomancer_boots irons_spellbooks:cryomancer_boots_crafting irons_spellbooks:cryomancer_boots_smithing	irons_spellbooks-1.21.1-3.16.5.jar: CryomancerArmorItem
+irons_spellbooks:cryomancer_chestplate	armor	chestplate	0	0	-	-	-	592	8	0	0	20	-	-	irons_spellbooks:deploying/cryomancer_chestplate irons_spellbooks:cryomancer_chestplate_crafting irons_spellbooks:cryomancer_chestplate_smithing	irons_spellbooks-1.21.1-3.16.5.jar: CryomancerArmorItem
+irons_spellbooks:cryomancer_helmet	armor	helmet	0	0	-	-	-	407	3	0	0	20	-	-	irons_spellbooks:deploying/cryomancer_helmet irons_spellbooks:cryomancer_helmet_crafting irons_spellbooks:cryomancer_helmet_smithing	irons_spellbooks-1.21.1-3.16.5.jar: CryomancerArmorItem
+irons_spellbooks:cryomancer_leggings	armor	leggings	0	0	-	-	-	555	6	0	0	20	-	-	irons_spellbooks:deploying/cryomancer_leggings irons_spellbooks:cryomancer_leggings_crafting irons_spellbooks:cryomancer_leggings_smithing	irons_spellbooks-1.21.1-3.16.5.jar: CryomancerArmorItem
+irons_spellbooks:cultist_boots	armor	boots	0	0	-	-	-	481	3	0	0	20	-	-	irons_spellbooks:deploying/cultist_boots irons_spellbooks:cultist_boots_crafting irons_spellbooks:cultist_boots_smithing	irons_spellbooks-1.21.1-3.16.5.jar: CultistArmorItem
+irons_spellbooks:cultist_chestplate	armor	chestplate	0	0	-	-	-	592	8	0	0	20	-	-	irons_spellbooks:deploying/cultist_chestplate irons_spellbooks:cultist_chestplate_crafting irons_spellbooks:cultist_chestplate_smithing	irons_spellbooks-1.21.1-3.16.5.jar: CultistArmorItem
+irons_spellbooks:cultist_helmet	armor	helmet	0	0	-	-	-	407	3	0	0	20	-	-	irons_spellbooks:deploying/cultist_helmet irons_spellbooks:cultist_helmet_crafting irons_spellbooks:cultist_helmet_smithing	irons_spellbooks-1.21.1-3.16.5.jar: CultistArmorItem
+irons_spellbooks:cultist_leggings	armor	leggings	0	0	-	-	-	555	6	0	0	20	-	-	irons_spellbooks:deploying/cultist_leggings irons_spellbooks:cultist_leggings_crafting irons_spellbooks:cultist_leggings_smithing	irons_spellbooks-1.21.1-3.16.5.jar: CultistArmorItem
+irons_spellbooks:decrepit_scythe	sword	-	6	2	11	1.4	15.4	1000	-	-	-	4	-	weak numbers for its age	loot:irons_spellbooks:entities/fire_boss	irons_spellbooks-1.21.1-3.16.5.jar: ExtendedSwordItem
+irons_spellbooks:electromancer_boots	armor	boots	0	0	-	-	-	481	3	0	0	20	-	-	irons_spellbooks:deploying/electromancer_boots irons_spellbooks:electromancer_boots_crafting irons_spellbooks:electromancer_boots_smithing	irons_spellbooks-1.21.1-3.16.5.jar: ElectromancerArmorItem
+irons_spellbooks:electromancer_chestplate	armor	chestplate	0	0	-	-	-	592	8	0	0	20	-	-	irons_spellbooks:deploying/electromancer_chestplate irons_spellbooks:electromancer_chestplate_crafting irons_spellbooks:electromancer_chestplate_smithing	irons_spellbooks-1.21.1-3.16.5.jar: ElectromancerArmorItem
+irons_spellbooks:electromancer_helmet	armor	helmet	0	0	-	-	-	407	3	0	0	20	-	-	irons_spellbooks:deploying/electromancer_helmet irons_spellbooks:electromancer_helmet_crafting irons_spellbooks:electromancer_helmet_smithing	irons_spellbooks-1.21.1-3.16.5.jar: ElectromancerArmorItem
+irons_spellbooks:electromancer_leggings	armor	leggings	0	0	-	-	-	555	6	0	0	20	-	-	irons_spellbooks:deploying/electromancer_leggings irons_spellbooks:electromancer_leggings_crafting irons_spellbooks:electromancer_leggings_smithing	irons_spellbooks-1.21.1-3.16.5.jar: ElectromancerArmorItem
+irons_spellbooks:gold_crown	armor	helmet	-	-	-	-	-	-	20	20	20	20	-	no source	-	irons_spellbooks-1.21.1-3.16.5.jar: GoldCrownArmorItem
+irons_spellbooks:graybeard_staff	tool or weapon	-	0	0	3	1	3	-	-	-	-	-	-	-	irons_spellbooks:sequenced_assembly/graybeard_staff irons_spellbooks:graybeard_staff	irons_spellbooks-1.21.1-3.16.5.jar: StaffItem
+irons_spellbooks:hellrazor	sword	-	6	2	13	1.4	18.2	2031	-	-	-	16	-	-	irons_spellbooks:sequenced_assembly/hellrazor irons_spellbooks:decrepit_scythe_repair	irons_spellbooks-1.21.1-3.16.5.jar: MagicSwordItem
+irons_spellbooks:ice_staff	tool or weapon	-	4	0	5	1	5	-	-	-	-	-	-	weak numbers for its age	irons_spellbooks:deploying/ice_staff irons_spellbooks:ice_staff	irons_spellbooks-1.21.1-3.16.5.jar: StaffItem
+irons_spellbooks:infernal_sorcerer_chestplate	armor	chestplate	6	2	-	-	-	592	8	0	0	40	-	-	irons_spellbooks:sequenced_assembly/infernal_sorcerer_chestplate irons_spellbooks:infernal_sorcerer_chestplate convergence:irons_original/infernal_sorcerer_chestplate	irons_spellbooks-1.21.1-3.16.5.jar: InfernalSorcererArmorItem
+irons_spellbooks:keeper_flamberge	sword	-	4	0	11	1.3	14.3	1000	-	-	-	4	-	-	irons_spellbooks:sequenced_assembly/keeper_flamberge loot:irons_spellbooks:chests/citadel/rampart_chest	irons_spellbooks-1.21.1-3.16.5.jar: ExtendedSwordItem
+irons_spellbooks:legionnaire_flamberge	sword	-	4	2	11	1.5	16.5	2031	-	-	-	4	-	-	irons_spellbooks:sequenced_assembly/legionnaire_flamberge irons_spellbooks:legionnaire_flamberge_repair	irons_spellbooks-1.21.1-3.16.5.jar: ExtendedSwordItem
+irons_spellbooks:lightning_rod	tool or weapon	-	3	0	5	1	5	-	-	-	-	-	-	weak numbers for its age	irons_spellbooks:item_application/lightning_rod irons_spellbooks:deploying/lightning_rod	irons_spellbooks-1.21.1-3.16.5.jar: StaffItem
+irons_spellbooks:magehunter	sword	-	4	0	7	1.6	11.2	1561	-	-	-	12	-	-	irons_spellbooks:sequenced_assembly/magehunter	irons_spellbooks-1.21.1-3.16.5.jar: ExtendedSwordItem
+irons_spellbooks:misery	sword	-	-	-	8	1.9	15.2	1061	-	-	-	14	-	no source	-	irons_spellbooks-1.21.1-3.16.5.jar: MagicSwordItem
+irons_spellbooks:netherite_mage_boots	armor	boots	3	0	-	-	-	481	3	3	0	20	-	-	irons_spellbooks:deploying/netherite_mage_boots irons_spellbooks:netherite_mage_boots	irons_spellbooks-1.21.1-3.16.5.jar: NetheriteMageArmorItem
+irons_spellbooks:netherite_mage_chestplate	armor	chestplate	3	0	-	-	-	592	8	3	0	20	-	-	irons_spellbooks:deploying/netherite_mage_chestplate irons_spellbooks:netherite_mage_chestplate	irons_spellbooks-1.21.1-3.16.5.jar: NetheriteMageArmorItem
+irons_spellbooks:netherite_mage_helmet	armor	helmet	3	0	-	-	-	407	3	3	0	20	-	-	irons_spellbooks:deploying/netherite_mage_helmet irons_spellbooks:netherite_mage_helmet	irons_spellbooks-1.21.1-3.16.5.jar: NetheriteMageArmorItem
+irons_spellbooks:netherite_mage_leggings	armor	leggings	3	0	-	-	-	555	6	3	0	20	-	-	irons_spellbooks:deploying/netherite_mage_leggings irons_spellbooks:netherite_mage_leggings	irons_spellbooks-1.21.1-3.16.5.jar: NetheriteMageArmorItem
+irons_spellbooks:paladin_chestplate	armor	chestplate	6	2	-	-	-	592	8	4	0.4	40	-	-	irons_spellbooks:sequenced_assembly/paladin_chestplate irons_spellbooks:paladin_chestplate convergence:irons_original/paladin_chestplate	irons_spellbooks-1.21.1-3.16.5.jar: PaladinArmorItem
+irons_spellbooks:plagued_boots	armor	boots	0	0	-	-	-	481	3	0	0	20	-	-	irons_spellbooks:deploying/plagued_boots irons_spellbooks:plagued_boots_crafting irons_spellbooks:plagued_boots_smithing	irons_spellbooks-1.21.1-3.16.5.jar: PlaguedArmorItem
+irons_spellbooks:plagued_chestplate	armor	chestplate	0	0	-	-	-	592	8	0	0	20	-	-	irons_spellbooks:deploying/plagued_chestplate irons_spellbooks:plagued_chestplate_crafting irons_spellbooks:plagued_chestplate_smithing	irons_spellbooks-1.21.1-3.16.5.jar: PlaguedArmorItem
+irons_spellbooks:plagued_helmet	armor	helmet	0	0	-	-	-	407	3	0	0	20	-	-	irons_spellbooks:deploying/plagued_helmet irons_spellbooks:plagued_helmet_crafting irons_spellbooks:plagued_helmet_smithing	irons_spellbooks-1.21.1-3.16.5.jar: PlaguedArmorItem
+irons_spellbooks:plagued_leggings	armor	leggings	0	0	-	-	-	555	6	0	0	20	-	-	irons_spellbooks:deploying/plagued_leggings irons_spellbooks:plagued_leggings_crafting irons_spellbooks:plagued_leggings_smithing	irons_spellbooks-1.21.1-3.16.5.jar: PlaguedArmorItem
+irons_spellbooks:priest_boots	armor	boots	0	0	-	-	-	481	3	0	0	20	-	-	irons_spellbooks:deploying/priest_boots irons_spellbooks:priest_boots_crafting irons_spellbooks:priest_boots_smithing	irons_spellbooks-1.21.1-3.16.5.jar: PriestArmorItem
+irons_spellbooks:priest_chestplate	armor	chestplate	0	0	-	-	-	592	8	0	0	20	-	-	irons_spellbooks:deploying/priest_chestplate irons_spellbooks:priest_chestplate_crafting irons_spellbooks:priest_chestplate_smithing	irons_spellbooks-1.21.1-3.16.5.jar: PriestArmorItem
+irons_spellbooks:priest_helmet	armor	helmet	0	0	-	-	-	407	3	0	0	20	-	-	irons_spellbooks:deploying/priest_helmet irons_spellbooks:priest_helmet_crafting irons_spellbooks:priest_helmet_smithing	irons_spellbooks-1.21.1-3.16.5.jar: PriestArmorItem
+irons_spellbooks:priest_leggings	armor	leggings	0	0	-	-	-	555	6	0	0	20	-	-	irons_spellbooks:deploying/priest_leggings irons_spellbooks:priest_leggings_crafting irons_spellbooks:priest_leggings_smithing	irons_spellbooks-1.21.1-3.16.5.jar: PriestArmorItem
+irons_spellbooks:pumpkin_boots	armor	boots	0	0	-	-	-	338	3	0	0	15	-	-	irons_spellbooks:filling/pumpkin_boots irons_spellbooks:pumpkin_boots	irons_spellbooks-1.21.1-3.16.5.jar: PumpkinArmorItem
+irons_spellbooks:pumpkin_chestplate	armor	chestplate	0	0	-	-	-	416	8	0	0	15	-	-	irons_spellbooks:filling/pumpkin_chestplate irons_spellbooks:pumpkin_chestplate	irons_spellbooks-1.21.1-3.16.5.jar: PumpkinArmorItem
+irons_spellbooks:pumpkin_helmet	armor	helmet	-	-	-	-	-	286	3	0	0	15	-	no source	irons_spellbooks:filling/pumpkin_helmet irons_spellbooks:pumpkin_helmet	irons_spellbooks-1.21.1-3.16.5.jar: PumpkinArmorItem
+irons_spellbooks:pumpkin_leggings	armor	leggings	0	0	-	-	-	390	6	0	0	15	-	-	irons_spellbooks:filling/pumpkin_leggings irons_spellbooks:pumpkin_leggings	irons_spellbooks-1.21.1-3.16.5.jar: PumpkinArmorItem
+irons_spellbooks:pyrium_staff	tool or weapon	-	3	2	9	1.5	13.5	-	-	-	-	-	-	-	irons_spellbooks:sequenced_assembly/pyrium_staff irons_spellbooks:pyrium_staff convergence:irons_original/pyrium_staff	irons_spellbooks-1.21.1-3.16.5.jar: PyriumStaffItem
+irons_spellbooks:pyromancer_boots	armor	boots	0	0	-	-	-	481	3	0	0	20	-	-	irons_spellbooks:deploying/pyromancer_boots irons_spellbooks:pyromancer_boots_crafting irons_spellbooks:pyromancer_boots_smithing	irons_spellbooks-1.21.1-3.16.5.jar: PyromancerArmorItem
+irons_spellbooks:pyromancer_chestplate	armor	chestplate	0	0	-	-	-	592	8	0	0	20	-	-	irons_spellbooks:deploying/pyromancer_chestplate irons_spellbooks:pyromancer_chestplate_crafting irons_spellbooks:pyromancer_chestplate_smithing	irons_spellbooks-1.21.1-3.16.5.jar: PyromancerArmorItem
+irons_spellbooks:pyromancer_helmet	armor	helmet	0	0	-	-	-	407	3	0	0	20	-	-	irons_spellbooks:deploying/pyromancer_helmet irons_spellbooks:pyromancer_helmet_crafting irons_spellbooks:pyromancer_helmet_smithing	irons_spellbooks-1.21.1-3.16.5.jar: PyromancerArmorItem
+irons_spellbooks:pyromancer_leggings	armor	leggings	0	0	-	-	-	555	6	0	0	20	-	-	irons_spellbooks:deploying/pyromancer_leggings irons_spellbooks:pyromancer_leggings_crafting irons_spellbooks:pyromancer_leggings_smithing	irons_spellbooks-1.21.1-3.16.5.jar: PyromancerArmorItem
+irons_spellbooks:shadowwalker_boots	armor	boots	0	0	-	-	-	481	3	0	0	20	-	-	irons_spellbooks:deploying/shadowwalker_boots irons_spellbooks:shadowwalker_boots_crafting irons_spellbooks:shadowwalker_boots_smithing	irons_spellbooks-1.21.1-3.16.5.jar: ShadowwalkerArmorItem
+irons_spellbooks:shadowwalker_chestplate	armor	chestplate	0	0	-	-	-	592	8	0	0	20	-	-	irons_spellbooks:deploying/shadowwalker_chestplate irons_spellbooks:shadowwalker_chestplate_crafting irons_spellbooks:shadowwalker_chestplate_smithing	irons_spellbooks-1.21.1-3.16.5.jar: ShadowwalkerArmorItem
+irons_spellbooks:shadowwalker_helmet	armor	helmet	0	0	-	-	-	407	3	0	0	20	-	-	irons_spellbooks:deploying/shadowwalker_helmet irons_spellbooks:shadowwalker_helmet_crafting irons_spellbooks:shadowwalker_helmet_smithing	irons_spellbooks-1.21.1-3.16.5.jar: ShadowwalkerArmorItem
+irons_spellbooks:shadowwalker_leggings	armor	leggings	0	0	-	-	-	555	6	0	0	20	-	-	irons_spellbooks:deploying/shadowwalker_leggings irons_spellbooks:shadowwalker_leggings_crafting irons_spellbooks:shadowwalker_leggings_smithing	irons_spellbooks-1.21.1-3.16.5.jar: ShadowwalkerArmorItem
+irons_spellbooks:speed_boots	armor	boots	6	2	-	-	-	481	3	0	0	40	-	-	irons_spellbooks:sequenced_assembly/speed_boots irons_spellbooks:speed_boots convergence:irons_original/speed_boots	irons_spellbooks-1.21.1-3.16.5.jar: BootsOfSpeedArmorItem
+irons_spellbooks:spellbreaker	sword	-	4	0	10	1.8	18	2031	-	-	-	12	-	-	irons_spellbooks:sequenced_assembly/spellbreaker irons_spellbooks:spellbreaker convergence:irons_original/spellbreaker	irons_spellbooks-1.21.1-3.16.5.jar: MagicSwordItem
+irons_spellbooks:tarnished_helmet	armor	helmet	4	0	-	-	-	286	0	0	0	15	-	-	irons_spellbooks:sequenced_assembly/tarnished_helmet	irons_spellbooks-1.21.1-3.16.5.jar: TarnishedCrownArmorItem
+irons_spellbooks:twilight_gale	sword	-	4	0	13	1.4	18.2	2031	-	-	-	16	-	-	irons_spellbooks:sequenced_assembly/twilight_gale irons_spellbooks:twilight_gale convergence:irons_original/twilight_gale	irons_spellbooks-1.21.1-3.16.5.jar: TwilightGaleItem
+irons_spellbooks:wandering_magician_boots	armor	boots	0	0	-	-	-	286	2	0	0	15	-	-	irons_spellbooks:filling/wandering_magician_boots irons_spellbooks:wandering_magician_boots	irons_spellbooks-1.21.1-3.16.5.jar: WanderingMagicianArmorItem
+irons_spellbooks:wandering_magician_chestplate	armor	chestplate	0	0	-	-	-	352	6	0	0	15	-	-	irons_spellbooks:filling/wandering_magician_chestplate irons_spellbooks:wandering_magician_chestplate	irons_spellbooks-1.21.1-3.16.5.jar: WanderingMagicianArmorItem
+irons_spellbooks:wandering_magician_helmet	armor	helmet	0	0	-	-	-	242	2	0	0	15	-	-	irons_spellbooks:filling/wandering_magician_helmet irons_spellbooks:wandering_magician_helmet	irons_spellbooks-1.21.1-3.16.5.jar: WanderingMagicianArmorItem
+irons_spellbooks:wandering_magician_leggings	armor	leggings	0	0	-	-	-	330	5	0	0	15	-	-	irons_spellbooks:filling/wandering_magician_leggings irons_spellbooks:wandering_magician_leggings	irons_spellbooks-1.21.1-3.16.5.jar: WanderingMagicianArmorItem
+irons_spellbooks:wizard_boots	armor	boots	0	0	-	-	-	481	3	0	0	20	-	-	irons_spellbooks:wizard_boots	irons_spellbooks-1.21.1-3.16.5.jar: WizardArmorItem
+irons_spellbooks:wizard_chestplate	armor	chestplate	0	0	-	-	-	592	8	0	0	20	-	-	irons_spellbooks:wizard_chestplate	irons_spellbooks-1.21.1-3.16.5.jar: WizardArmorItem
+irons_spellbooks:wizard_hat	armor	helmet	0	0	-	-	-	407	3	0	0	20	-	-	irons_spellbooks:wizard_helmet_hat	irons_spellbooks-1.21.1-3.16.5.jar: WizardArmorItem
+irons_spellbooks:wizard_helmet	armor	helmet	0	0	-	-	-	407	3	0	0	20	-	-	irons_spellbooks:wizard_helmet_hood	irons_spellbooks-1.21.1-3.16.5.jar: WizardArmorItem
+irons_spellbooks:wizard_leggings	armor	leggings	0	0	-	-	-	555	6	0	0	20	-	-	irons_spellbooks:wizard_leggings	irons_spellbooks-1.21.1-3.16.5.jar: WizardArmorItem
+kaleidoscope_cookery:diamond_kitchen_knife	sword	-	0	0	7	1.6	11.2	1561	-	-	-	10	-	-	kaleidoscope_cookery:diamond_kitchen_knife loot:minecraft:chests/bastion_hoglin_stable loot:minecraft:chests/bastion_treasure	kaleidoscopecookery-1.7.0-neoforge+mc1.21.1.jar: KitchenKnifeItem
+kaleidoscope_cookery:farmer_boots	armor	boots	0	0	-	-	-	-	2	0	0	12	-	-	kaleidoscope_cookery:farmer_boots	kaleidoscopecookery-1.7.0-neoforge+mc1.21.1.jar: ArmorItem
+kaleidoscope_cookery:farmer_chest_plate	armor	chestplate	0	0	-	-	-	-	4	0	0	12	-	-	kaleidoscope_cookery:farmer_chest_plate	kaleidoscopecookery-1.7.0-neoforge+mc1.21.1.jar: ArmorItem
+kaleidoscope_cookery:farmer_leggings	armor	leggings	0	0	-	-	-	-	5	0	0	12	-	-	kaleidoscope_cookery:farmer_leggings	kaleidoscopecookery-1.7.0-neoforge+mc1.21.1.jar: ArmorItem
+kaleidoscope_cookery:gold_kitchen_knife	sword	-	0	0	4	1.6	6.4	32	-	-	-	22	-	-	kaleidoscope_cookery:gold_kitchen_knife loot:minecraft:chests/bastion_hoglin_stable loot:minecraft:chests/ruined_portal	kaleidoscopecookery-1.7.0-neoforge+mc1.21.1.jar: KitchenKnifeItem
+kaleidoscope_cookery:iron_kitchen_knife	sword	-	0	0	6	1.6	9.6	250	-	-	-	14	-	-	kaleidoscope_cookery:iron_kitchen_knife loot:minecraft:chests/end_city_treasure loot:minecraft:chests/village/village_butcher	kaleidoscopecookery-1.7.0-neoforge+mc1.21.1.jar: KitchenKnifeItem
+kaleidoscope_cookery:kitchen_shovel	shovel	-	0	0	2	2	4	250	-	-	-	14	-	-	kaleidoscope_cookery:kitchen_shovel	kaleidoscopecookery-1.7.0-neoforge+mc1.21.1.jar: KitchenShovelItem
+kaleidoscope_cookery:netherite_kitchen_knife	sword	-	3	0	8	1.6	12.8	2031	-	-	-	15	-	-	minecraft:netherite_kitchen_knife_smithing	kaleidoscopecookery-1.7.0-neoforge+mc1.21.1.jar: KitchenKnifeItem
+kaleidoscope_cookery:straw_hat	armor	helmet	0	0	-	-	-	-	3	0	0	12	-	-	kaleidoscope_cookery:straw_hat loot:kaleidoscope_cookery:chest/village_chest	kaleidoscopecookery-1.7.0-neoforge+mc1.21.1.jar: StrawHatItem
+kaleidoscope_cookery:straw_hat_flower	armor	helmet	0	0	-	-	-	-	3	0	0	12	-	-	kaleidoscope_cookery:straw_hat_flower	kaleidoscopecookery-1.7.0-neoforge+mc1.21.1.jar: StrawHatItem
+kaleidoscope_nether:ghast_pendant	armor	chestplate	-	-	-	-	-	-	-	0	0	15	-	no source	loot:minecraft:chests/bastion_treasure loot:kaleidoscope_nether:chests/bastion_treasure	kaleidoscope_nether-1.1.4-neoforge+mc1.21.1.jar: GhastPendantItem
+kaleidoscope_nether:primitive_machete	sword	-	3	2	12	1.6	19.2	2031	-	-	-	15	-	strong for its age	kaleidoscope_nether:primitive_machete	kaleidoscope_nether-1.1.4-neoforge+mc1.21.1.jar: KitchenKnifeItem
+legendary_monsters:anchor_handle	weapon	-	5	5	6	1	6	250	-	-	-	14	-	weak numbers for its age	loot:legendary_monsters:entities/ancient_guardian	legendary_monsters jar: ItemAttributesRegistry with its config multipliers
+legendary_monsters:annihilator_boots	armor	boots	6	5	-	-	-	-	5	4	0.2	35	-	-	legendary_monsters:annihilator_boots	legendary_monsters-2.2.4 MC 1.21.1.jar: AnnihilatorArmorItem
+legendary_monsters:annihilator_chestplate	armor	chestplate	6	5	-	-	-	-	12	4	0.2	35	-	-	legendary_monsters:annihilator_chestplate	legendary_monsters-2.2.4 MC 1.21.1.jar: AnnihilatorArmorItem
+legendary_monsters:annihilator_helmet	armor	helmet	6	5	-	-	-	-	6	4	0.2	35	-	-	legendary_monsters:annihilator_helmet	legendary_monsters-2.2.4 MC 1.21.1.jar: AnnihilatorArmorItem
+legendary_monsters:annihilator_leggings	armor	leggings	6	5	-	-	-	-	8	4	0.2	35	-	-	legendary_monsters:annihilator_leggings	legendary_monsters-2.2.4 MC 1.21.1.jar: AnnihilatorArmorItem
+legendary_monsters:atmospheric_boots	armor	boots	6	0	-	-	-	-	4	3	0.1	25	-	-	legendary_monsters:atmospheric_boots loot:legendary_monsters:entities/cloud_golem	legendary_monsters-2.2.4 MC 1.21.1.jar: AtmosphericBootsItem
+legendary_monsters:axe_of_lightning	weapon	-	6	0	13	1.2	15.6	3000	-	-	-	25	-	weak numbers for its age	legendary_monsters:axe_of_lightning	legendary_monsters jar: ItemAttributesRegistry with its config multipliers
+legendary_monsters:blastproof_helmet	armor	helmet	6	2	-	-	-	-	3	2	0.1	25	-	-	legendary_monsters:blastproof_helmet	legendary_monsters-2.2.4 MC 1.21.1.jar: BlastProofHelmet
+legendary_monsters:chorus_blade	weapon	-	5	5	8	1.6	12.8	-	-	-	-	-	-	-	legendary_monsters:chorus_blade	legendary_monsters jar: ItemAttributesRegistry with its config multipliers
+legendary_monsters:chorus_mask	armor	helmet	5	5	-	-	-	-	3	1	0	25	-	-	legendary_monsters:chorus_mask	legendary_monsters-2.2.4 MC 1.21.1.jar: ChorusHelmetItem
+legendary_monsters:dinosaur_bone_club	weapon	-	2	2	9	1	9	1650	-	-	-	25	-	weak numbers for its age	legendary_monsters:dinosaur_bone_club	legendary_monsters jar: ItemAttributesRegistry with its config multipliers
+legendary_monsters:enderitium_axe	axe	-	5	5	9.5	1	9.5	2450	-	-	-	15	-	weak numbers for its age	legendary_monsters:enderitium_axe	legendary_monsters-2.2.4 MC 1.21.1.jar: AxeItem
+legendary_monsters:enderitium_hoe	hoe	-	5	5	1.5	4	3	2450	-	-	-	15	-	-	legendary_monsters:enderitium_hoe	legendary_monsters-2.2.4 MC 1.21.1.jar: HoeItem
+legendary_monsters:enderitium_pickaxe	pickaxe	-	5	5	5.5	1.2	6.6	2450	-	-	-	15	-	-	legendary_monsters:enderitium_pickaxe	legendary_monsters-2.2.4 MC 1.21.1.jar: PickaxeItem
+legendary_monsters:enderitium_shovel	shovel	-	5	5	6	1	6	2450	-	-	-	15	-	-	legendary_monsters:enderitium_shovel	legendary_monsters-2.2.4 MC 1.21.1.jar: ShovelItem
+legendary_monsters:enderitium_sword	sword	-	5	5	7.5	1.6	12	2450	-	-	-	15	-	weak numbers for its age	legendary_monsters:enderitium_sword	legendary_monsters-2.2.4 MC 1.21.1.jar: SwordItem
+legendary_monsters:fiery_boots	armor	boots	2	2	-	-	-	-	4	2	0	25	-	-	legendary_monsters:fiery_boots	legendary_monsters-2.2.4 MC 1.21.1.jar: FieryBootsItem
+legendary_monsters:fiery_jaw	weapon	-	2	2	6	1	6	750	-	-	-	10	-	weak numbers for its age	legendary_monsters:fiery_jaw	legendary_monsters jar: ItemAttributesRegistry with its config multipliers
+legendary_monsters:golden_halbert	weapon	-	2	0	6	1	6	250	-	-	-	22	-	weak numbers for its age	legendary_monsters:golden_halbert	legendary_monsters jar: ItemAttributesRegistry with its config multipliers
+legendary_monsters:knights_sword	weapon	-	2	0	6	1.7	10.2	250	-	-	-	14	-	-	legendary_monsters:knights_sword	legendary_monsters jar: ItemAttributesRegistry with its config multipliers
+legendary_monsters:monstrous_anchor	weapon	-	5	5	14	0.65	9.1	1100	-	-	-	10	-	weak numbers for its age	legendary_monsters:monstrous_anchor	legendary_monsters jar: ItemAttributesRegistry with its config multipliers
+legendary_monsters:mossy_chestplate	armor	chestplate	6	0	-	-	-	-	8	2	0.5	25	-	-	legendary_monsters:mossy_chestplate	legendary_monsters-2.2.4 MC 1.21.1.jar: MossyChestplateItem
+legendary_monsters:mossy_hammer	weapon	-	6	0	9	0.8	7.2	900	-	-	-	15	-	weak numbers for its age	legendary_monsters:mossy_hammer	legendary_monsters jar: ItemAttributesRegistry with its config multipliers
+legendary_monsters:resurrected_javelin	weapon	-	2	0	10	1.3	13	1250	-	-	-	-	+1.35 reach	-	legendary_monsters:resurrected_javelin	legendary_monsters jar: ItemAttributesRegistry with its config multipliers
+legendary_monsters:shattered_greatsword	weapon	-	2	0	12	1	12	1500	-	-	-	15	+1 reach	-	legendary_monsters:shattered_greatsword	legendary_monsters jar: ItemAttributesRegistry with its config multipliers
+legendary_monsters:shulker_helmet	armor	helmet	5	5	-	-	-	-	3	2	0	25	-	-	legendary_monsters:shulker_helmet	legendary_monsters-2.2.4 MC 1.21.1.jar: ShulkerHelmetItem
+legendary_monsters:somber_key	weapon	-	2	2	7.5	1.5	11.2	350	-	-	-	15	-	-	legendary_monsters:somber_key	legendary_monsters jar: ItemAttributesRegistry with its config multipliers
+legendary_monsters:soul_great_sword	weapon	-	6	0	12.5	1.3	16.2	2350	-	-	-	15	+2 reach	weak numbers for its age	loot:legendary_monsters:entities/posessed_paladin	legendary_monsters jar: ItemAttributesRegistry with its config multipliers
+legendary_monsters:the_great_frost	weapon	-	6	0	7	1.6	11.2	750	-	-	-	15	-	weak numbers for its age	legendary_monsters:the_great_frost	legendary_monsters jar: ItemAttributesRegistry with its config multipliers
+legendary_monsters:the_tesseract	weapon	-	6	5	16	1.25	20	2100	-	-	-	15	+2 reach	-	legendary_monsters:the_tesseract	legendary_monsters jar: ItemAttributesRegistry with its config multipliers
+legendary_monsters:void_sword	weapon	-	6	5	10	1.2	12	-	-	-	-	-	-	weak numbers for its age	legendary_monsters:void_sword	legendary_monsters jar: ItemAttributesRegistry with its config multipliers
+legendary_monsters:wand_of_clouds	weapon	-	6	0	11	1.3	14.3	2000	-	-	-	-	-	weak numbers for its age	legendary_monsters:wand_of_clouds	legendary_monsters jar: ItemAttributesRegistry with its config multipliers
+legendary_monsters:withered_ribcage	armor	chestplate	6	2	-	-	-	-	7	2	0.1	25	-	-	legendary_monsters:withered_ripcage	legendary_monsters-2.2.4 MC 1.21.1.jar: WitheredRibcageItem
+legendary_monsters:withered_scythe	weapon	-	6	2	10	1.2	12	700	-	-	-	-	-	weak numbers for its age	legendary_monsters:withered_scythe	legendary_monsters jar: ItemAttributesRegistry with its config multipliers
+legendarysurvivaloverhaul:desert_boots	armor	boots	0	0	-	-	-	78	1	0	0	19	-	-	legendarysurvivaloverhaul:desert_boots	legendarysurvivaloverhaul-1.21.1-2.4.7.2.jar: ArmorItem
+legendarysurvivaloverhaul:desert_chestplate	armor	chestplate	0	0	-	-	-	96	1	0	0	19	-	-	legendarysurvivaloverhaul:desert_chestplate	legendarysurvivaloverhaul-1.21.1-2.4.7.2.jar: ArmorItem
+legendarysurvivaloverhaul:desert_helmet	armor	helmet	0	0	-	-	-	66	1	0	0	19	-	-	legendarysurvivaloverhaul:desert_helmet	legendarysurvivaloverhaul-1.21.1-2.4.7.2.jar: ArmorItem
+legendarysurvivaloverhaul:desert_leggings	armor	leggings	0	0	-	-	-	90	2	0	0	19	-	-	legendarysurvivaloverhaul:desert_leggings	legendarysurvivaloverhaul-1.21.1-2.4.7.2.jar: ArmorItem
+legendarysurvivaloverhaul:snow_boots	armor	boots	0	0	-	-	-	78	1	0	0	17	-	-	legendarysurvivaloverhaul:snow_boots convergence:snow_boots_from_fur	legendarysurvivaloverhaul-1.21.1-2.4.7.2.jar: ItemRegistry$3
+legendarysurvivaloverhaul:snow_chestplate	armor	chestplate	0	0	-	-	-	96	1	0	0	17	-	-	legendarysurvivaloverhaul:snow_chestplate convergence:snow_chestplate_from_fur	legendarysurvivaloverhaul-1.21.1-2.4.7.2.jar: ArmorItem
+legendarysurvivaloverhaul:snow_helmet	armor	helmet	0	0	-	-	-	66	1	0	0	17	-	-	legendarysurvivaloverhaul:snow_helmet convergence:snow_helmet_from_fur	legendarysurvivaloverhaul-1.21.1-2.4.7.2.jar: ArmorItem
+legendarysurvivaloverhaul:snow_leggings	armor	leggings	0	0	-	-	-	90	2	0	0	17	-	-	legendarysurvivaloverhaul:snow_leggings convergence:snow_leggings_from_fur	legendarysurvivaloverhaul-1.21.1-2.4.7.2.jar: ArmorItem
+minecraft:chainmail_helmet	armor	helmet	0	0	-	-	-	165	2	-	-	-	-	-	loot:minecraft:equipment/trial_chamber loot:minecraft:equipment/trial_chamber_melee loot:minecraft:equipment/trial_chamber_ranged	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:diamond_axe	axe	-	0	0	9	1	9	1561	-	-	-	10	-	-	minecraft:diamond_axe convergence:tool_assembly/minecraft/diamond_axe loot:minecraft:chests/trial_chambers/intersection	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:diamond_boots	armor	boots	0	0	-	-	-	429	3	2	0	10	-	-	minecraft:diamond_boots loot:minecraft:chests/bastion_treasure loot:minecraft:chests/end_city_treasure	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:diamond_chestplate	armor	chestplate	0	0	-	-	-	528	8	2	0	10	-	-	minecraft:diamond_chestplate loot:minecraft:chests/bastion_treasure loot:minecraft:chests/end_city_treasure	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:diamond_helmet	armor	helmet	0	0	-	-	-	363	3	2	0	10	-	-	minecraft:diamond_helmet loot:minecraft:chests/bastion_treasure loot:minecraft:chests/end_city_treasure	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:diamond_leggings	armor	leggings	0	0	-	-	-	495	6	2	0	10	-	-	minecraft:diamond_leggings loot:minecraft:chests/ancient_city loot:minecraft:chests/bastion_treasure	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:diamond_sword	sword	-	0	0	7	1.6	11.2	1561	-	-	-	10	-	-	minecraft:diamond_sword convergence:tool_assembly/minecraft/diamond_sword loot:minecraft:chests/bastion_treasure	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:golden_axe	axe	-	0	0	7	1	7	32	-	-	-	22	-	-	minecraft:golden_axe convergence:tool_assembly/minecraft/golden_axe loot:minecraft:chests/bastion_bridge	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:golden_boots	armor	boots	0	0	-	-	-	91	1	0	0	25	-	-	minecraft:golden_boots loot:minecraft:chests/bastion_bridge loot:minecraft:chests/bastion_other	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:golden_chestplate	armor	chestplate	0	0	-	-	-	112	5	0	0	25	-	-	minecraft:golden_chestplate loot:minecraft:chests/bastion_bridge loot:minecraft:chests/bastion_other	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:golden_helmet	armor	helmet	0	0	-	-	-	77	2	0	0	25	-	-	minecraft:golden_helmet loot:minecraft:chests/bastion_bridge loot:minecraft:chests/bastion_other	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:golden_leggings	armor	leggings	0	0	-	-	-	105	3	0	0	25	-	-	minecraft:golden_leggings loot:minecraft:chests/bastion_bridge loot:minecraft:chests/bastion_other	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:golden_sword	sword	-	0	0	4	1.6	6.4	32	-	-	-	22	-	-	minecraft:golden_sword convergence:tool_assembly/minecraft/golden_sword loot:minecraft:chests/bastion_bridge	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:iron_axe	axe	-	0	0	9	0.9	8.1	250	-	-	-	14	-	-	minecraft:iron_axe convergence:tool_assembly/minecraft/iron_axe loot:minecraft:archaeology/ocean_ruin_cold	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:iron_boots	armor	boots	0	0	-	-	-	195	2	0	0	9	-	-	minecraft:iron_boots loot:minecraft:chests/end_city_treasure loot:minecraft:chests/stronghold_corridor	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:iron_chestplate	armor	chestplate	0	0	-	-	-	240	6	0	0	9	-	-	minecraft:iron_chestplate loot:minecraft:chests/end_city_treasure loot:minecraft:chests/stronghold_corridor	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:iron_helmet	armor	helmet	0	0	-	-	-	165	2	0	0	9	-	-	minecraft:iron_helmet simulated:sequenced_assembly/engine_assembly loot:minecraft:chests/end_city_treasure	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:iron_leggings	armor	leggings	0	0	-	-	-	225	5	0	0	9	-	-	minecraft:iron_leggings loot:minecraft:chests/ancient_city loot:minecraft:chests/end_city_treasure	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:iron_sword	sword	-	0	0	6	1.6	9.6	250	-	-	-	14	-	-	minecraft:iron_sword convergence:tool_assembly/minecraft/iron_sword loot:minecraft:chests/bastion_other	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:leather_boots	armor	boots	0	0	-	-	-	65	1	0	0	15	-	-	minecraft:leather_boots loot:minecraft:chests/shipwreck_supply loot:minecraft:chests/village/village_tannery	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:leather_chestplate	armor	chestplate	0	0	-	-	-	80	3	0	0	15	-	-	minecraft:leather_chestplate loot:minecraft:chests/buried_treasure loot:minecraft:chests/shipwreck_supply	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:leather_helmet	armor	helmet	0	0	-	-	-	55	1	0	0	15	-	-	minecraft:leather_helmet loot:minecraft:chests/shipwreck_supply loot:minecraft:chests/village/village_tannery	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:leather_leggings	armor	leggings	0	0	-	-	-	75	2	0	0	15	-	-	minecraft:leather_leggings loot:minecraft:chests/shipwreck_supply loot:minecraft:chests/village/village_tannery	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:mace	mace	-	2	0	6	0.6	3.6	500	-	-	-	15	extra damage by fall height, no upper limit	weak numbers for its age	minecraft:mace	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:netherite_axe	axe	-	3	0	10	1	10	2031	-	-	-	15	-	-	minecraft:netherite_axe_smithing legendary_monsters:enderitium_netherite_axe subterrous:netherite_axe_smithing	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:netherite_boots	armor	boots	3	0	-	-	-	481	3	3	0.1	15	-	-	minecraft:netherite_boots_smithing subterrous:netherite_boots_smithing	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:netherite_chestplate	armor	chestplate	3	0	-	-	-	592	8	3	0.1	15	-	-	minecraft:netherite_chestplate_smithing subterrous:netherite_chestplate_smithing	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:netherite_helmet	armor	helmet	3	0	-	-	-	407	3	3	0.1	15	-	-	minecraft:netherite_helmet_smithing subterrous:netherite_helmet_smithing	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:netherite_leggings	armor	leggings	3	0	-	-	-	555	6	3	0.1	15	-	-	minecraft:netherite_leggings_smithing subterrous:netherite_leggings_smithing	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:netherite_sword	sword	-	3	0	8	1.6	12.8	2031	-	-	-	15	-	-	minecraft:netherite_sword_smithing irons_spellbooks:sequenced_assembly/keeper_flamberge legendary_monsters:enderitium_netherite_sword	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:shield	shield	-	0	0	-	-	-	-	-	-	-	-	-	-	minecraft:shield bclib:tag_shield betternether:shield	not checked
+minecraft:stone_axe	axe	-	0	0	9	0.8	7.2	131	-	-	-	5	-	-	minecraft:stone_axe loot:minecraft:chests/igloo_chest loot:minecraft:chests/spawn_bonus_chest	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:stone_sword	sword	-	0	0	5	1.6	8	131	-	-	-	5	-	-	minecraft:stone_sword loot:irons_spellbooks:chests/catacombs/armory_loot loot:subterrous:chests/rootwood_dwelling_chest	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:trident	spear	-	0	0	9	1.1	9.9	250	-	-	-	1	-	-	loot:minecraft:chests/trial_chambers/reward loot:minecraft:chests/trial_chambers/reward_unique loot:cataclysm:chests/acropolis_treasure	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:turtle_helmet	armor	helmet	0	0	-	-	-	275	2	-	-	-	water breathing	-	minecraft:turtle_helmet	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:wooden_axe	axe	-	0	0	7	0.8	5.6	59	-	-	-	15	-	-	minecraft:wooden_axe loot:minecraft:chests/spawn_bonus_chest loot:minecraft:chests/trial_chambers/entrance	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+minecraft:wooden_sword	sword	-	0	0	4	1.6	6.4	59	-	-	-	15	-	-	minecraft:wooden_sword loot:subterrous:chests/rootwood_dwelling_chest	minecraft 1.21.1 client jar: ArmorMaterials, Tiers, Items
+occultism:butcher_knife	sword	-	0	0	6	1.6	9.6	250	-	-	-	14	-	-	occultism:crafting/butcher_knife	occultism-1.21.1-neoforge-1.228.0.jar: SwordItem
+occultism:iesnium_butcher_knife	sword	-	4	0	15	2.2	30	1561	-	-	-	24	-	strong for its age	occultism:ritual/craft_iesnium_butcher_knife	occultism-1.21.1-neoforge-1.228.0.jar: SwordItem
+occultism:iesnium_pickaxe	pickaxe	-	4	0	6	1.2	7.2	1561	-	-	-	24	-	-	occultism:crafting/iesnium_pickaxe	occultism-1.21.1-neoforge-1.228.0.jar: OtherworldPickaxeItem
+occultism:infused_pickaxe	pickaxe	-	4	0	5	1.2	6	131	-	-	-	22	-	-	occultism:ritual/craft_infused_pickaxe	occultism-1.21.1-neoforge-1.228.0.jar: InfusedPickaxeItem
+occultism:otherworld_goggles	armor	helmet	0	0	-	-	-	-	-	0	0	9	-	-	occultism:crafting/goggles	occultism-1.21.1-neoforge-1.228.0.jar: OtherworldGogglesItem
+oreganized:electrum_axe	axe	-	3	0	10	0.9	9	1561	-	-	-	14	-	weak numbers for its age	oreganized:electrum_axe convergence:tool_assembly/oreganized/electrum_axe	Oreganized 5.7.0+mc1.21.1.jar!oreganized.Oreganized Electrum 5.7.0+mc1.21.1.jar: AxeItem
+oreganized:electrum_boots	armor	boots	3	0	-	-	-	-	3	2	0	20	lightning (alloygear)	-	oreganized:electrum_boots	oreganized jar: OArmorMaterials, tiers
+oreganized:electrum_chestplate	armor	chestplate	3	0	-	-	-	-	8	2	0	20	lightning (alloygear)	-	oreganized:electrum_chestplate	oreganized jar: OArmorMaterials, tiers
+oreganized:electrum_helmet	armor	helmet	3	0	-	-	-	-	3	2	0	20	lightning (alloygear)	-	oreganized:electrum_helmet	oreganized jar: OArmorMaterials, tiers
+oreganized:electrum_hoe	hoe	-	3	0	2	3	4	1561	-	-	-	14	-	-	oreganized:electrum_hoe convergence:tool_assembly/oreganized/electrum_hoe	Oreganized 5.7.0+mc1.21.1.jar!oreganized.Oreganized Electrum 5.7.0+mc1.21.1.jar: HoeItem
+oreganized:electrum_leggings	armor	leggings	3	0	-	-	-	-	6	2	0	20	lightning (alloygear)	-	oreganized:electrum_leggings	oreganized jar: OArmorMaterials, tiers
+oreganized:electrum_pickaxe	pickaxe	-	3	0	5	1.2	6	1561	-	-	-	14	-	-	oreganized:electrum_pickaxe convergence:tool_assembly/oreganized/electrum_pickaxe	Oreganized 5.7.0+mc1.21.1.jar!oreganized.Oreganized Electrum 5.7.0+mc1.21.1.jar: PickaxeItem
+oreganized:electrum_shovel	shovel	-	3	0	5.5	1	5.5	1561	-	-	-	14	-	-	oreganized:electrum_shovel convergence:tool_assembly/oreganized/electrum_shovel	Oreganized 5.7.0+mc1.21.1.jar!oreganized.Oreganized Electrum 5.7.0+mc1.21.1.jar: ShovelItem
+oreganized:electrum_sword	sword	-	3	0	7	1.6	11.2	1561	-	-	-	20	lightning (alloygear)	-	oreganized:electrum_sword convergence:tool_assembly/oreganized/electrum_sword	oreganized jar: OArmorMaterials, tiers
+oreganized:silver_axe	axe	-	1	0	9	0.9	8.1	191	-	-	-	13	-	weak numbers for its age	convergence:tool_assembly/oreganized/silver_axe loot:minecraft:chests/abandoned_mineshaft loot:minecraft:chests/ancient_city	Oreganized 5.7.0+mc1.21.1.jar!oreganized.Oreganized Argentum 5.7.0+mc1.21.1.jar: AxeItem
+oreganized:silver_boots	armor	boots	1	0	-	-	-	-	2	0	0	-	-	-	convergence:oreganized/silver_boots loot:minecraft:chests/abandoned_mineshaft loot:minecraft:chests/ancient_city	oreganized jar: OArmorMaterials, tiers
+oreganized:silver_chestplate	armor	chestplate	1	0	-	-	-	-	6	0	0	-	-	-	convergence:oreganized/silver_chestplate loot:minecraft:chests/abandoned_mineshaft loot:minecraft:chests/ancient_city	oreganized jar: OArmorMaterials, tiers
+oreganized:silver_helmet	armor	helmet	1	0	-	-	-	-	2	0	0	-	-	-	convergence:oreganized/silver_helmet loot:minecraft:chests/abandoned_mineshaft loot:minecraft:chests/ancient_city	oreganized jar: OArmorMaterials, tiers
+oreganized:silver_hoe	hoe	-	1	0	1	3	2	191	-	-	-	13	-	-	convergence:tool_assembly/oreganized/silver_hoe loot:minecraft:chests/abandoned_mineshaft loot:minecraft:chests/ancient_city	Oreganized 5.7.0+mc1.21.1.jar!oreganized.Oreganized Argentum 5.7.0+mc1.21.1.jar: HoeItem
+oreganized:silver_leggings	armor	leggings	1	0	-	-	-	-	5	0	0	-	-	-	convergence:oreganized/silver_leggings loot:minecraft:chests/abandoned_mineshaft loot:minecraft:chests/ancient_city	oreganized jar: OArmorMaterials, tiers
+oreganized:silver_pickaxe	pickaxe	-	1	0	4	1.2	4.8	191	-	-	-	13	-	-	convergence:tool_assembly/oreganized/silver_pickaxe loot:minecraft:chests/abandoned_mineshaft loot:minecraft:chests/ancient_city	Oreganized 5.7.0+mc1.21.1.jar!oreganized.Oreganized Argentum 5.7.0+mc1.21.1.jar: PickaxeItem
+oreganized:silver_shovel	shovel	-	1	0	4.5	1	4.5	191	-	-	-	13	-	-	convergence:tool_assembly/oreganized/silver_shovel loot:minecraft:chests/abandoned_mineshaft loot:minecraft:chests/ancient_city	Oreganized 5.7.0+mc1.21.1.jar!oreganized.Oreganized Argentum 5.7.0+mc1.21.1.jar: ShovelItem
+oreganized:silver_sword	sword	-	1	0	6	1.6	9.6	191	-	-	-	13	-	-	convergence:tool_assembly/oreganized/silver_sword loot:minecraft:chests/abandoned_mineshaft loot:minecraft:chests/ancient_city	oreganized jar: OArmorMaterials, tiers
+protection_pixel:anchorpoint_leggings	armor	leggings	2	0	-	-	-	525	1	0	0.5	9	-	-	protection_pixel:anchorpointloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: AnchorpointItem$Leggings
+protection_pixel:anchorpointas_leggings	armor	leggings	3	0	-	-	-	555	2	0	0.7	9	-	-	protection_pixel:anchorpointasloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: AnchorpointasItem$Leggings
+protection_pixel:bloodprisoner_helmet	armor	helmet	2	0	-	-	-	385	1	0	0	9	-	-	protection_pixel:bloodprisonerloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: BloodprisonerItem$Helmet
+protection_pixel:bloodprisoneras_helmet	armor	helmet	3	0	-	-	-	407	2	0	0.1	9	-	-	protection_pixel:bloodprisonerasloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: BloodprisonerasItem$Helmet
+protection_pixel:breaker_chestplate	armor	chestplate	2	0	-	-	-	560	1	0	0	9	-	-	protection_pixel:breakerloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: BreakerItem$Chestplate
+protection_pixel:breakeras_chestplate	armor	chestplate	3	0	-	-	-	592	2	0	0.1	9	-	-	protection_pixel:breakerasloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: BreakerasItem$Chestplate
+protection_pixel:buoyancy_leggings	armor	leggings	2	0	-	-	-	525	1	0	0	9	-	-	protection_pixel:buoyancyloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: BuoyancyItem$Leggings
+protection_pixel:buoyancyas_leggings	armor	leggings	3	0	-	-	-	555	2	0	0.1	9	-	-	protection_pixel:buoyancyasloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: BuoyancyasItem$Leggings
+protection_pixel:closed_helmet	armor	helmet	2	0	-	-	-	385	1	0	0	9	-	-	protection_pixel:closedloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: ClosedItem$Helmet
+protection_pixel:closedas_helmet	armor	helmet	3	0	-	-	-	407	2	0	0.1	9	-	-	protection_pixel:closedasloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: ClosedasItem$Helmet
+protection_pixel:falconnest_chestplate	armor	chestplate	2	0	-	-	-	560	1	0	0	9	-	-	protection_pixel:falconnestloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: FalconnestItem$Chestplate
+protection_pixel:falconnestas_chestplate	armor	chestplate	3	0	-	-	-	592	2	0	0.1	9	-	-	protection_pixel:falconnestasloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: FalconnestasItem$Chestplate
+protection_pixel:floatshield_chestplate	armor	chestplate	3	0	-	-	-	592	2	0	0.1	9	-	-	protection_pixel:floatshieldloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: FloatshieldItem$Chestplate
+protection_pixel:hammer_helmet	armor	helmet	2	0	-	-	-	385	2	1	0	9	-	-	protection_pixel:hammerloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: HammerItem$Helmet
+protection_pixel:hammeras_helmet	armor	helmet	3	0	-	-	-	407	3	1	0.1	9	-	-	protection_pixel:hammerasloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: HammerasItem$Helmet
+protection_pixel:hellsnake_chestplate	armor	chestplate	2	0	-	-	-	560	1	0	0	9	-	-	protection_pixel:hellsnakeloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: HellsnakeItem$Chestplate
+protection_pixel:hellsnakeas_chestplate	armor	chestplate	3	0	-	-	-	592	2	0	0.1	9	-	-	protection_pixel:hellsnakeasloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: Hellsnake2Item$Chestplate
+protection_pixel:hunter_helmet	armor	helmet	2	0	-	-	-	385	1	0	0	9	-	-	protection_pixel:hunterloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: HunterItem$Helmet
+protection_pixel:hunteras_helmet	armor	helmet	3	0	-	-	-	407	2	0	0.1	9	-	-	protection_pixel:hunterasloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: HunterasItem$Helmet
+protection_pixel:lancer_helmet	armor	helmet	2	0	-	-	-	385	1	0	0	9	-	-	protection_pixel:lancerloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: LancerItem$Helmet
+protection_pixel:lanceras_helmet	armor	helmet	3	0	-	-	-	407	2	0	0.1	9	-	-	protection_pixel:lancerasloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: LancerasItem$Helmet
+protection_pixel:linkplate_boots	armor	boots	2	0	-	-	-	260	2	1	0	9	toughness cut by brassterminal Balance.java	-	protection_pixel:linkplatebootloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: LinkplateItem$Boots
+protection_pixel:linkplate_chestplate	armor	chestplate	2	0	-	-	-	320	6	1	0	9	toughness cut by brassterminal Balance.java	-	protection_pixel:linkplatechestloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: LinkplateItem$Chestplate
+protection_pixel:linkplate_helmet	armor	helmet	2	0	-	-	-	220	2	1	0	9	toughness cut by brassterminal Balance.java	-	protection_pixel:linkplatehelmetloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: LinkplateItem$Helmet
+protection_pixel:linkplate_leggings	armor	leggings	2	0	-	-	-	300	5	1	0	9	toughness cut by brassterminal Balance.java	-	protection_pixel:linkplatelegloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: LinkplateItem$Leggings
+protection_pixel:magneticstorm_chestplate	armor	chestplate	3	0	-	-	-	560	1	0	0	9	-	-	protection_pixel:magneticloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: MagneticstormItem$Chestplate
+protection_pixel:magneticstormas_chestplate	armor	chestplate	3	0	-	-	-	592	2	0	0.1	9	-	-	protection_pixel:magneticasloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: MagneticstormasItem$Chestplate
+protection_pixel:nightdemon_helmet	armor	helmet	2	0	-	-	-	385	1	0	0	9	-	-	protection_pixel:nightdemonloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: NightdemonItem$Helmet
+protection_pixel:nightdemonas_helmet	armor	helmet	3	0	-	-	-	407	2	0	0.1	9	-	-	protection_pixel:nightdemonasloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: NightdemonasItem$Helmet
+protection_pixel:pioneer_chestplate	armor	chestplate	2	0	-	-	-	560	1	0	0	9	-	-	protection_pixel:pioneerloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: PioneerItem$Chestplate
+protection_pixel:pioneeras_chestplate	armor	chestplate	3	0	-	-	-	592	2	0	0.1	9	-	-	protection_pixel:pioneerasloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: PioneerasItem$Chestplate
+protection_pixel:plague_helmet	armor	helmet	2	0	-	-	-	385	1	0	0	9	-	-	protection_pixel:plagueloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: PlagueItem$Helmet
+protection_pixel:plagueas_helmet	armor	helmet	3	0	-	-	-	407	2	0	0.1	9	-	-	protection_pixel:plagueasloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: PlagueasItem$Helmet
+protection_pixel:slingshot_leggings	armor	leggings	2	0	-	-	-	525	1	0	0	9	-	-	protection_pixel:slingshotloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: SlingshotItem$Leggings
+protection_pixel:slingshotas_leggings	armor	leggings	3	0	-	-	-	555	2	0	0.1	9	-	-	protection_pixel:slingshotasloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: SlingshotasItem$Leggings
+protection_pixel:socks_boots	armor	boots	2	0	-	-	-	455	1	0	0	9	-	-	protection_pixel:sockloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: SocksItem$Boots
+protection_pixel:tosaki_chestplate	armor	chestplate	-	-	-	-	-	560	2	2	0.1	9	-	no source	protection_pixel:tosakichestloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: TosakiItem$Chestplate
+protection_pixel:tosaki_helmet	armor	helmet	-	-	-	-	-	385	2	2	0.1	9	-	no source	protection_pixel:tosakihelmetloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: TosakiItem$Helmet
+protection_pixel:tosaki_leggings	armor	leggings	-	-	-	-	-	525	2	2	0.1	9	-	no source	protection_pixel:tosakilegloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: TosakiItem$Leggings
+protection_pixel:typhoon_chestplate	armor	chestplate	2	0	-	-	-	560	1	0	0	9	-	-	protection_pixel:typhoonloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: TyphoonItem$Chestplate
+protection_pixel:typhoonas_chestplate	armor	chestplate	3	0	-	-	-	592	2	0	0.1	9	-	-	protection_pixel:typhoonasloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: TyphoonasItem$Chestplate
+protection_pixel:wingsofprism_chestplate	armor	chestplate	2	0	-	-	-	560	1	0	0	9	-	-	protection_pixel:prismloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: WingsofprismItem$Chestplate
+protection_pixel:wingsofprismas_chestplate	armor	chestplate	3	0	-	-	-	592	2	0	0.1	9	-	-	protection_pixel:prismasloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: WingsofprismasItem$Chestplate
+protection_pixel:workerhornet_chestplate	armor	chestplate	2	0	-	-	-	560	1	0	0	9	-	-	protection_pixel:workerloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: WorkerhornetItem$Chestplate
+protection_pixel:workerhornetas_chestplate	armor	chestplate	3	0	-	-	-	592	2	0	0.1	9	-	-	protection_pixel:workerasloot	protection_pixel-2.2.1-neoforge-1.21.1.jar: WorkerhornetasItem$Chestplate
+subterrous:wolfram_axe	axe	-	2	0	10	0.8	8	2031	-	-	-	5	GENERIC_HEALTH_NEGATION 0.05 ADD_VALUE MAINHAND; GENERIC_HARDNESS_NEGATION 0.2 ADD_VALUE MAINHAND; ATTACK_KNOCKBACK 1.0 ADD_VALUE MAINHAND	weak numbers for its age	subterrous:wolfram_axe convergence:tool_assembly/subterrous/wolfram_axe	subterrous-neoforge-1.21.1-1.0.0.jar: WolframAxeItem
+subterrous:wolfram_boots	armor	boots	2	0	-	-	-	481	3	3	0.25	-	GENERIC_BUOYANCY -1.4 ADD_VALUE FEET; GENERIC_SPRINT_SPEED -0.08 ADD_VALUE FEET	-	subterrous:wolfram_boots	subterrous-neoforge-1.21.1-1.0.0.jar: WolframArmorItem
+subterrous:wolfram_chestplate	armor	chestplate	2	0	-	-	-	592	8	3	0.25	-	GENERIC_BUOYANCY -1.8 ADD_VALUE CHEST; GENERIC_SPRINT_SPEED -0.08 ADD_VALUE CHEST	-	subterrous:wolfram_chestplate	subterrous-neoforge-1.21.1-1.0.0.jar: WolframArmorItem
+subterrous:wolfram_helmet	armor	helmet	2	0	-	-	-	407	3	3	0.25	-	GENERIC_BUOYANCY -1.4 ADD_VALUE HEAD; GENERIC_SPRINT_SPEED -0.08 ADD_VALUE HEAD	-	subterrous:wolfram_helmet	subterrous-neoforge-1.21.1-1.0.0.jar: WolframArmorItem
+subterrous:wolfram_hoe	hoe	-	2	0	1	1	1	2031	-	-	-	5	GENERIC_HARDNESS_NEGATION 0.5 ADD_VALUE MAINHAND; ATTACK_KNOCKBACK 1.0 ADD_VALUE MAINHAND	-	subterrous:wolfram_hoe convergence:tool_assembly/subterrous/wolfram_hoe	subterrous-neoforge-1.21.1-1.0.0.jar: WolframHoeItem
+subterrous:wolfram_leggings	armor	leggings	2	0	-	-	-	555	6	3	0.25	-	GENERIC_BUOYANCY -1.6 ADD_VALUE LEGS; GENERIC_SPRINT_SPEED -0.08 ADD_VALUE LEGS	-	subterrous:wolfram_leggings	subterrous-neoforge-1.21.1-1.0.0.jar: WolframArmorItem
+subterrous:wolfram_pickaxe	pickaxe	-	2	0	6	0.8	4.8	2031	-	-	-	5	GENERIC_HARDNESS_NEGATION 0.5 ADD_VALUE MAINHAND; ATTACK_KNOCKBACK 1.0 ADD_VALUE MAINHAND	-	subterrous:wolfram_pickaxe convergence:tool_assembly/subterrous/wolfram_pickaxe	subterrous-neoforge-1.21.1-1.0.0.jar: WolframPickaxeItem
+subterrous:wolfram_shovel	shovel	-	2	0	6.5	1	6.5	2031	-	-	-	5	GENERIC_HARDNESS_NEGATION 0.5 ADD_VALUE MAINHAND; ATTACK_KNOCKBACK 1.0 ADD_VALUE MAINHAND	-	subterrous:wolfram_shovel convergence:tool_assembly/subterrous/wolfram_shovel	subterrous-neoforge-1.21.1-1.0.0.jar: WolframShovelItem
+subterrous:wolfram_sword	sword	-	2	0	8	1.2	9.6	2031	-	-	-	5	GENERIC_HEALTH_NEGATION 0.04 ADD_VALUE MAINHAND; ATTACK_KNOCKBACK 0.5 ADD_VALUE MAINHAND	-	subterrous:wolfram_sword convergence:tool_assembly/subterrous/wolfram_sword	subterrous-neoforge-1.21.1-1.0.0.jar: SwordItem
+supergear:convergence_boots	armor	boots	7	5	-	-	-	780	8	5	0.25	45	-	-	convergence:apparatus/convergence_boots	supergear.jar: ConvergenceArmor
+supergear:convergence_chestplate	armor	chestplate	7	5	-	-	-	960	14	5	0.25	45	-	-	convergence:apparatus/convergence_chestplate	supergear.jar: ConvergenceArmor
+supergear:convergence_helmet	armor	helmet	7	5	-	-	-	660	8	5	0.25	45	-	-	convergence:apparatus/convergence_helmet	supergear.jar: ConvergenceArmor
+supergear:convergence_leggings	armor	leggings	7	5	-	-	-	900	11	5	0.25	45	-	-	convergence:apparatus/convergence_leggings	supergear.jar: ConvergenceArmor
+thaumaturge:cloth_boots	armor	boots	1	0	-	-	-	325	1	1	0	25	-	-	thaumaturge:arcane_workbench/cloth_boots trade:thaumaturge:thaumaturge/pech_trade/mage	thaumaturge-1.21.1-NeoForge-1.1.1.jar: RobeArmorItem
+thaumaturge:cloth_chest	armor	chestplate	1	0	-	-	-	400	3	1	0	25	-	-	thaumaturge:arcane_workbench/cloth_chest trade:thaumaturge:thaumaturge/pech_trade/mage	thaumaturge-1.21.1-NeoForge-1.1.1.jar: RobeArmorItem
+thaumaturge:cloth_legs	armor	leggings	1	0	-	-	-	375	2	1	0	25	-	-	thaumaturge:arcane_workbench/cloth_legs trade:thaumaturge:thaumaturge/pech_trade/mage	thaumaturge-1.21.1-NeoForge-1.1.1.jar: RobeArmorItem
+thaumaturge:crimson_blade	sword	-	0	0	7.5	1.6	12	200	-	-	-	20	-	-	loot:thaumaturge:equipment/cultist_leader	thaumaturge-1.21.1-NeoForge-1.1.1.jar: CrimsonBladeItem
+thaumaturge:crimson_boots	armor	boots	0	0	-	-	-	195	2	0	0	9	-	-	loot:thaumaturge:equipment/cultist_cleric loot:thaumaturge:equipment/cultist_knight loot:thaumaturge:equipment/cultist_leader	thaumaturge-1.21.1-NeoForge-1.1.1.jar: CultistRobeItem
+thaumaturge:crimson_captain_chest	armor	chestplate	0	0	-	-	-	288	6	0	0	13	-	-	loot:thaumaturge:equipment/cultist_ranger_captain	thaumaturge-1.21.1-NeoForge-1.1.1.jar: ArmorItem
+thaumaturge:crimson_captain_helm	armor	helmet	0	0	-	-	-	198	2	0	0	13	-	-	loot:thaumaturge:equipment/cultist_ranger_captain	thaumaturge-1.21.1-NeoForge-1.1.1.jar: ArmorItem
+thaumaturge:crimson_plate_chest	armor	chestplate	0	0	-	-	-	288	6	0	0	13	-	-	loot:thaumaturge:equipment/cultist_knight loot:thaumaturge:equipment/inhabited_zombie	thaumaturge-1.21.1-NeoForge-1.1.1.jar: CultistPlateItem
+thaumaturge:crimson_plate_helm	armor	helmet	0	0	-	-	-	198	2	0	0	13	-	-	loot:thaumaturge:equipment/cultist_knight loot:thaumaturge:equipment/inhabited_zombie	thaumaturge-1.21.1-NeoForge-1.1.1.jar: CultistPlateItem
+thaumaturge:crimson_plate_legs	armor	leggings	0	0	-	-	-	270	5	0	0	13	-	-	loot:thaumaturge:equipment/cultist_knight loot:thaumaturge:equipment/inhabited_zombie	thaumaturge-1.21.1-NeoForge-1.1.1.jar: CultistPlateItem
+thaumaturge:crimson_praetor_chest	armor	chestplate	0	0	-	-	-	480	7	1	0	20	-	-	loot:thaumaturge:equipment/cultist_leader	thaumaturge-1.21.1-NeoForge-1.1.1.jar: ArmorItem
+thaumaturge:crimson_praetor_helm	armor	helmet	0	0	-	-	-	330	3	1	0	20	-	-	loot:thaumaturge:equipment/cultist_leader	thaumaturge-1.21.1-NeoForge-1.1.1.jar: ArmorItem
+thaumaturge:crimson_praetor_legs	armor	leggings	0	0	-	-	-	450	6	1	0	20	-	-	loot:thaumaturge:equipment/cultist_leader	thaumaturge-1.21.1-NeoForge-1.1.1.jar: ArmorItem
+thaumaturge:crimson_ranger_chest	armor	chestplate	0	0	-	-	-	288	6	0	0	13	-	-	loot:thaumaturge:equipment/cultist_ranger	thaumaturge-1.21.1-NeoForge-1.1.1.jar: ArmorItem
+thaumaturge:crimson_ranger_helm	armor	helmet	0	0	-	-	-	198	2	0	0	13	-	-	loot:thaumaturge:equipment/cultist_ranger	thaumaturge-1.21.1-NeoForge-1.1.1.jar: ArmorItem
+thaumaturge:crimson_ranger_legs	armor	leggings	0	0	-	-	-	270	5	0	0	13	-	-	loot:thaumaturge:equipment/cultist_ranger loot:thaumaturge:equipment/cultist_ranger_captain	thaumaturge-1.21.1-NeoForge-1.1.1.jar: ArmorItem
+thaumaturge:crimson_robe_chest	armor	chestplate	0	0	-	-	-	272	5	0	0	13	-	-	loot:thaumaturge:equipment/cultist_cleric	thaumaturge-1.21.1-NeoForge-1.1.1.jar: CultistRobeItem
+thaumaturge:crimson_robe_helm	armor	helmet	0	0	-	-	-	187	2	0	0	13	-	-	loot:thaumaturge:equipment/cultist_cleric loot:thaumaturge:equipment/cultist_knight	thaumaturge-1.21.1-NeoForge-1.1.1.jar: CultistRobeItem
+thaumaturge:crimson_robe_legs	armor	leggings	0	0	-	-	-	255	4	0	0	13	-	-	loot:thaumaturge:equipment/cultist_cleric	thaumaturge-1.21.1-NeoForge-1.1.1.jar: CultistRobeItem
+thaumaturge:elemental_axe	axe	-	4	0	9	1	9	1500	-	-	-	18	-	weak numbers for its age	thaumaturge:infusion/elemental_axe	thaumaturge-1.21.1-NeoForge-1.1.1.jar: ElementalAxeItem
+thaumaturge:elemental_hoe	hoe	-	4	0	1	4	2	1500	-	-	-	18	-	-	thaumaturge:infusion/elemental_hoe	thaumaturge-1.21.1-NeoForge-1.1.1.jar: ElementalHoeItem
+thaumaturge:elemental_pickaxe	pickaxe	-	4	0	5	1.2	6	1500	-	-	-	18	-	-	thaumaturge:infusion/elemental_pickaxe	thaumaturge-1.21.1-NeoForge-1.1.1.jar: ElementalPickaxeItem
+thaumaturge:elemental_shovel	shovel	-	4	0	5.5	1	5.5	1500	-	-	-	18	-	-	thaumaturge:infusion/elemental_shovel	thaumaturge-1.21.1-NeoForge-1.1.1.jar: ElementalShovelItem
+thaumaturge:elemental_sword	sword	-	4	0	7	1.6	11.2	1500	-	-	-	18	-	-	thaumaturge:infusion/elemental_sword	thaumaturge-1.21.1-NeoForge-1.1.1.jar: ElementalSwordItem
+thaumaturge:fortress_chest	armor	chestplate	4	0	-	-	-	640	7	3	0	25	-	-	thaumaturge:infusion/fortress_chest	thaumaturge-1.21.1-NeoForge-1.1.1.jar: FortressArmorItem
+thaumaturge:fortress_helm	armor	helmet	4	0	-	-	-	440	3	3	0	25	-	-	thaumaturge:infusion/fortress_helm	thaumaturge-1.21.1-NeoForge-1.1.1.jar: FortressArmorItem
+thaumaturge:fortress_legs	armor	leggings	4	0	-	-	-	600	6	3	0	25	-	-	thaumaturge:infusion/fortress_legs	thaumaturge-1.21.1-NeoForge-1.1.1.jar: FortressArmorItem
+thaumaturge:goggles_revealing	armor	helmet	2	0	-	-	-	-	0	0	0	25	-	-	thaumaturge:arcane_workbench/goggles_revealing	thaumaturge-1.21.1-NeoForge-1.1.1.jar: GogglesItem
+thaumaturge:primal_crusher	tool or weapon	-	4	0	8.5	1.2	10.2	-	-	-	-	-	-	weak numbers for its age	thaumaturge:infusion/primal_crusher	thaumaturge-1.21.1-NeoForge-1.1.1.jar: PrimalCrusherItem
+thaumaturge:thaumium_axe	axe	-	2	0	8	1	8	500	-	-	-	22	-	weak numbers for its age	thaumaturge:thaumium_axe convergence:tool_assembly/thaumaturge/thaumium_axe loot:minecraft:chests/abandoned_mineshaft	thaumaturge-1.21.1-NeoForge-1.1.1.jar: AxeItem
+thaumaturge:thaumium_boots	armor	boots	2	0	-	-	-	325	2	1	0	25	-	-	thaumaturge:thaumium_boots	thaumaturge-1.21.1-NeoForge-1.1.1.jar: ArmorItem
+thaumaturge:thaumium_chest	armor	chestplate	2	0	-	-	-	400	6	1	0	25	-	-	thaumaturge:thaumium_chest	thaumaturge-1.21.1-NeoForge-1.1.1.jar: ArmorItem
+thaumaturge:thaumium_helm	armor	helmet	2	0	-	-	-	275	2	1	0	25	-	-	thaumaturge:thaumium_helm	thaumaturge-1.21.1-NeoForge-1.1.1.jar: ArmorItem
+thaumaturge:thaumium_hoe	hoe	-	2	0	0.5	4	1	500	-	-	-	22	-	-	thaumaturge:thaumium_hoe convergence:tool_assembly/thaumaturge/thaumium_hoe loot:minecraft:chests/abandoned_mineshaft	thaumaturge-1.21.1-NeoForge-1.1.1.jar: HoeItem
+thaumaturge:thaumium_legs	armor	leggings	2	0	-	-	-	375	5	1	0	25	-	-	thaumaturge:thaumium_legs	thaumaturge-1.21.1-NeoForge-1.1.1.jar: ArmorItem
+thaumaturge:thaumium_pickaxe	pickaxe	-	2	0	4.5	1.2	5.4	500	-	-	-	22	-	-	thaumaturge:thaumium_pickaxe convergence:tool_assembly/thaumaturge/thaumium_pickaxe loot:minecraft:chests/abandoned_mineshaft	thaumaturge-1.21.1-NeoForge-1.1.1.jar: PickaxeItem
+thaumaturge:thaumium_shovel	shovel	-	2	0	5	1	5	500	-	-	-	22	-	-	thaumaturge:thaumium_shovel convergence:tool_assembly/thaumaturge/thaumium_shovel	thaumaturge-1.21.1-NeoForge-1.1.1.jar: ShovelItem
+thaumaturge:thaumium_sword	sword	-	2	0	6.5	1.6	10.4	500	-	-	-	22	-	-	thaumaturge:thaumium_sword convergence:tool_assembly/thaumaturge/thaumium_sword loot:minecraft:chests/abandoned_mineshaft	thaumaturge-1.21.1-NeoForge-1.1.1.jar: SwordItem
+thaumaturge:thaumostatic_harness	armor	chestplate	4	0	-	-	-	-	3	0	0	25	-	-	thaumaturge:infusion/thaumostatic_harness	thaumaturge-1.21.1-NeoForge-1.1.1.jar: ThaumostaticHarnessItem
+thaumaturge:traveller_boots	armor	boots	4	0	-	-	-	350	1	1	0	25	-	-	thaumaturge:infusion/traveller_boots	thaumaturge-1.21.1-NeoForge-1.1.1.jar: TravellerBootsItem
+thaumaturge:void_axe	axe	-	4	0	8	1	8	150	-	-	-	10	-	weak numbers for its age	thaumaturge:void_axe convergence:tool_assembly/thaumaturge/void_axe	thaumaturge-1.21.1-NeoForge-1.1.1.jar: VoidAxeItem
+thaumaturge:void_boots	armor	boots	4	0	-	-	-	130	3	1	0	10	-	-	thaumaturge:void_boots	thaumaturge-1.21.1-NeoForge-1.1.1.jar: VoidGearItem
+thaumaturge:void_chest	armor	chestplate	4	0	-	-	-	160	8	1	0	10	-	-	thaumaturge:void_chest	thaumaturge-1.21.1-NeoForge-1.1.1.jar: VoidGearItem
+thaumaturge:void_helm	armor	helmet	4	0	-	-	-	110	3	1	0	10	-	-	thaumaturge:void_helm	thaumaturge-1.21.1-NeoForge-1.1.1.jar: VoidGearItem
+thaumaturge:void_hoe	hoe	-	4	0	1	4	2	150	-	-	-	10	-	-	thaumaturge:void_hoe convergence:tool_assembly/thaumaturge/void_hoe	thaumaturge-1.21.1-NeoForge-1.1.1.jar: VoidHoeItem
+thaumaturge:void_legs	armor	leggings	4	0	-	-	-	150	6	1	0	10	-	-	thaumaturge:void_legs	thaumaturge-1.21.1-NeoForge-1.1.1.jar: VoidGearItem
+thaumaturge:void_pickaxe	pickaxe	-	4	0	5	1.2	6	150	-	-	-	10	-	-	thaumaturge:void_pickaxe convergence:tool_assembly/thaumaturge/void_pickaxe	thaumaturge-1.21.1-NeoForge-1.1.1.jar: VoidPickaxeItem
+thaumaturge:void_robe_chest	armor	chestplate	4	0	-	-	-	288	9	2	0	10	-	-	thaumaturge:infusion/void_robe_chest	thaumaturge-1.21.1-NeoForge-1.1.1.jar: VoidRobeArmorItem
+thaumaturge:void_robe_helm	armor	helmet	4	0	-	-	-	198	4	2	0	10	-	-	thaumaturge:infusion/void_robe_helm	thaumaturge-1.21.1-NeoForge-1.1.1.jar: VoidRobeArmorItem
+thaumaturge:void_robe_legs	armor	leggings	4	0	-	-	-	270	7	2	0	10	-	-	thaumaturge:infusion/void_robe_legs	thaumaturge-1.21.1-NeoForge-1.1.1.jar: VoidRobeArmorItem
+thaumaturge:void_shovel	shovel	-	4	0	5.5	1	5.5	150	-	-	-	10	-	-	thaumaturge:void_shovel convergence:tool_assembly/thaumaturge/void_shovel	thaumaturge-1.21.1-NeoForge-1.1.1.jar: VoidShovelItem
+thaumaturge:void_sword	sword	-	4	0	7	1.6	11.2	150	-	-	-	10	-	-	thaumaturge:void_sword convergence:tool_assembly/thaumaturge/void_sword loot:thaumaturge:equipment/cultist_knight	thaumaturge-1.21.1-NeoForge-1.1.1.jar: VoidSwordItem
+undead_revamp2:bonedagger	sword	-	1	0	4	1	4	2000	-	-	-	2	-	weak numbers for its age	undead_revamp2:bonedaggerrep	theundeadrevamped-1.8f-1.21.1-neoforge.jar: BonedaggerItem
+undead_revamp2:bostroxset_boots	armor	boots	2	0	-	-	-	338	2	1	0	8	-	-	undead_revamp2:bostroxboots	theundeadrevamped-1.8f-1.21.1-neoforge.jar: BostroxsetItem$Boots
+undead_revamp2:bostroxset_chestplate	armor	chestplate	2	0	-	-	-	416	8	1	0	8	-	-	undead_revamp2:bostroxchest	theundeadrevamped-1.8f-1.21.1-neoforge.jar: BostroxsetItem$Chestplate
+undead_revamp2:bostroxset_helmet	armor	helmet	2	0	-	-	-	286	6	1	0	8	-	-	undead_revamp2:bostroxhel	theundeadrevamped-1.8f-1.21.1-neoforge.jar: BostroxsetItem$Helmet
+undead_revamp2:bostroxsword	sword	-	1	0	4	1.2	4.8	1500	-	-	-	2	-	weak numbers for its age	undead_revamp2:bostroxswordsb convergence:tool_assembly/undead_revamp2/bostroxsword	theundeadrevamped-1.8f-1.21.1-neoforge.jar: BostroxswordItem
+undead_revamp2:chainsword	sword	-	1	0	4	100	8	6500	-	-	-	10	-	weak numbers for its age	undead_revamp2:chainedswords	theundeadrevamped-1.8f-1.21.1-neoforge.jar: ChainswordItem
+undead_revamp2:cloggerarmor_boots	armor	boots	3	0	-	-	-	429	3	3.2	0	30	-	-	undead_revamp2:clogbootsupgrade	theundeadrevamped-1.8f-1.21.1-neoforge.jar: CloggerarmorItem$Boots
+undead_revamp2:cloggerarmor_chestplate	armor	chestplate	3	0	-	-	-	528	8	3.2	0	30	-	-	undead_revamp2:clogchestupgrade	theundeadrevamped-1.8f-1.21.1-neoforge.jar: CloggerarmorItem$Chestplate
+undead_revamp2:cloggerarmor_helmet	armor	helmet	3	0	-	-	-	363	3	3.2	0	30	-	-	undead_revamp2:cloghelupgrade	theundeadrevamped-1.8f-1.21.1-neoforge.jar: CloggerarmorItem$Helmet
+undead_revamp2:cloggerarmor_leggings	armor	leggings	3	0	-	-	-	495	6	3.2	0	30	-	-	undead_revamp2:cloglegupgrade	theundeadrevamped-1.8f-1.21.1-neoforge.jar: CloggerarmorItem$Leggings
+undead_revamp2:imbuemask_helmet	armor	helmet	-	-	-	-	-	330	2	0	0	9	-	no source	-	theundeadrevamped-1.8f-1.21.1-neoforge.jar: ImbuemaskItem$Helmet
+undead_revamp2:nullifymask_helmet	armor	helmet	1	0	-	-	-	330	2	0	0	9	-	-	loot:undead_revamp2:entities/thedungeon	theundeadrevamped-1.8f-1.21.1-neoforge.jar: NullifymaskItem$Helmet
+undead_revamp2:primodialarmour_boots	armor	boots	1	0	-	-	-	286	2	2.5	0	12	-	-	undead_revamp2:heavyupgradeboots	theundeadrevamped-1.8f-1.21.1-neoforge.jar: PrimodialarmourItem$Boots
+undead_revamp2:primodialarmour_chestplate	armor	chestplate	1	0	-	-	-	352	7	2.5	0	12	-	-	undead_revamp2:heavyupgradechest	theundeadrevamped-1.8f-1.21.1-neoforge.jar: PrimodialarmourItem$Chestplate
+undead_revamp2:primodialarmour_helmet	armor	helmet	1	0	-	-	-	242	3	2.5	0	12	-	-	undead_revamp2:heavyupgradehel	theundeadrevamped-1.8f-1.21.1-neoforge.jar: PrimodialarmourItem$Helmet
+undead_revamp2:shieldmask_helmet	armor	helmet	1	0	-	-	-	275	2	2	3	9	-	-	loot:undead_revamp2:entities/thedungeon	theundeadrevamped-1.8f-1.21.1-neoforge.jar: ShieldmaskItem$Helmet
+undead_revamp2:toothmace	sword	-	1	0	16	0.2	3.2	1800	-	-	-	2	-	weak numbers for its age	undead_revamp2:toothmacerep	theundeadrevamped-1.8f-1.21.1-neoforge.jar: ToothmaceItem
+undead_revamp2:wincallerfan	tool or weapon	-	1	0	4	1	4	3599	-	-	-	-	-	weak numbers for its age	undead_revamp2:windcaller loot:undead_revamp2:entities/slaveman	theundeadrevamped-1.8f-1.21.1-neoforge.jar: WincallerfanItem
+undead_revamp2:witherchargemask_helmet	armor	helmet	1	0	-	-	-	330	2	0	0	9	-	-	loot:undead_revamp2:entities/thedungeon	theundeadrevamped-1.8f-1.21.1-neoforge.jar: WitherchargemaskItem$Helmet
+upfall:levitite_boots	armor	boots	5	5	-	-	-	715	4	4	0.15	-	slot order inferred	-	upfall:levitite_boots_smithing	Upfall jar: ModTiers, ModGearStats
+upfall:levitite_chestplate	armor	chestplate	5	5	-	-	-	880	9	4	0.15	-	slot order inferred	-	upfall:levitite_chestplate_smithing	Upfall jar: ModTiers, ModGearStats
+upfall:levitite_helmet	armor	helmet	5	5	-	-	-	605	4	4	0.15	-	slot order inferred	-	upfall:levitite_helmet_smithing	Upfall jar: ModTiers, ModGearStats
+upfall:levitite_leggings	armor	leggings	5	5	-	-	-	825	7	4	0.15	-	slot order inferred	-	upfall:levitite_leggings_smithing	Upfall jar: ModTiers, ModGearStats
+upfall:levitite_sword	sword	-	5	5	10	1.6	16	3000	-	-	-	-	-	-	upfall:levitite_sword_smithing convergence:tool_assembly/upfall/levitite_sword	Upfall jar: ModTiers, ModGearStats
+upfall:nimbusite_boots	armor	boots	5	5	-	-	-	572	3	3.5	0.125	-	slot order inferred	-	upfall:nimbusite_boots_smithing	Upfall jar: ModTiers, ModGearStats
+upfall:nimbusite_chestplate	armor	chestplate	5	5	-	-	-	704	8	3.5	0.125	-	slot order inferred	-	upfall:nimbusite_chestplate_smithing	Upfall jar: ModTiers, ModGearStats
+upfall:nimbusite_helmet	armor	helmet	5	5	-	-	-	484	3	3.5	0.125	-	slot order inferred	-	upfall:nimbusite_helmet_smithing	Upfall jar: ModTiers, ModGearStats
+upfall:nimbusite_leggings	armor	leggings	5	5	-	-	-	660	7	3.5	0.125	-	slot order inferred	-	upfall:nimbusite_leggings_smithing	Upfall jar: ModTiers, ModGearStats
+upfall:nimbusite_sword	sword	-	5	5	9	1.6	14.4	2400	-	-	-	-	-	-	upfall:nimbusite_sword_smithing convergence:tool_assembly/upfall/nimbusite_sword	Upfall jar: ModTiers, ModGearStats
+upfall:veil_mask	armor	-	5	5	-	-	-	195	-	0	0	9	-	-	upfall:veil_mask_smithing	upfall-1.4.0+1.21.1.jar: ArmorItem
+wan_ancient_beasts:ancient_club	sword	-	2	0	7	1	7	250	-	-	-	14	-	weak numbers for its age	wan_ancient_beasts:ancient_club	wab-1.21.1-1.3.2.jar: AncientClub
+wan_ancient_beasts:surfer_armor	armor	-	0	0	-	-	-	300	-	0	0	9	-	-	wan_ancient_beasts:surfer_armor	wab-1.21.1-1.3.2.jar: ArmorItem

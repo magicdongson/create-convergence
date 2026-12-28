@@ -1,0 +1,15 @@
+{
+  "min_tier": 3,
+  "entity": "irons_spellbooks:cultist",
+  "weight": 4,
+  "min": 1,
+  "max": 1,
+  "biomes": [
+    "#minecraft:is_overworld"
+  ],
+  "sky": true,
+  "escort": {
+    "entity": "minecraft:skeleton",
+    "count": 2
+  }
+}

@@ -1,0 +1,427 @@
+# Decisions: World Designer
+
+Format and rules: `RULES.md`, "Decision log". Entries 001 to 022 were written afterwards, from `DIMENSIONS.md` and the lead's answers. "Lead" means LEAD-020 to LEAD-023 in `decisions/lead.md` and `DESIGN.md` section 11.
+
+| No. | Decision | By | Status |
+|---|---|---|---|
+| WORLD-001 | Five places count as worlds, three do not | this agent | Active |
+| WORLD-002 | Travel by a friend stays | this agent | Active |
+| WORLD-003 | Worldgen never changes with a tier | this agent | Active |
+| WORLD-004 | The guardian keeps its eye | lead | Active |
+| WORLD-005 | No new chert ores | this agent | Active |
+| WORLD-006 | W1: Pyromancer Tower loses its blaze rods | lead | Active |
+| WORLD-007 | W2: three Pech trades change | lead | Active |
+| WORLD-008 | W3: the endermite loses the ender eye | lead | Active |
+| WORLD-009 | W4: eldritch eye takes an arcane ingot | this agent | Replaced by LEAD-021 |
+| WORLD-010 | W5: two arenas in more biomes | lead | Active |
+| WORLD-011 | W6: no Nether Star in seven more tables | lead | Active |
+| WORLD-012 | W7: no pearl in eight more tables | lead | Active |
+| WORLD-013 | W8: one use for each loose material | this agent | Replaced by WORLD-037 |
+| WORLD-014 | W9: lair table in two Nether structures | lead | Active |
+| WORLD-015 | W10: quests ask for a beaten maze | lead | Active |
+| WORLD-016 | W11: tiers name the pack's biomes too | lead | Active |
+| WORLD-017 | W12: a walking Citadel Keeper drops no scrap | lead | Active |
+| WORLD-018 | W13: Burning Arena in more biomes, only if needed | lead | Proposed |
+| WORLD-019 | W14: no End or Nether metals in vanilla biomes | lead | Active |
+| WORLD-020 | W15: the dragon stays optional | lead | Active |
+| WORLD-021 | Late or hard side roads stay | this agent | Active |
+| WORLD-022 | Two false findings taken out | this agent | Active |
+| WORLD-023 | W5 built: biomes by name, not by tag | this agent | Replaced by WORLD-028 |
+| WORLD-024 | W5 built: the small sites come along | this agent | Active |
+| WORLD-025 | W5 built: terrain fit is left as it is | this agent | Active |
+| WORLD-026 | W9 built: the existing lair table, unchanged | this agent | Active |
+| WORLD-027 | The debris in the city chest stays for now | this agent | Replaced by WORLD-029 |
+| WORLD-028 | Drylands join the pyramid's biomes | lead | Active |
+| WORLD-029 | No finished flaming ruby chestplate in the city chest | lead | Active |
+| WORLD-030 | Finished gear in the tower and library chests goes too | this agent | Replaced by WORLD-032 |
+| WORLD-031 | Aeternium, thallasium and ruby gear in chests stay | this agent | Replaced by WORLD-033 |
+| WORLD-032 | Finished gear in tower and library becomes its materials | lead | Active |
+| WORLD-033 | Aeternium and cheaper gear in chests stay | lead | Active |
+| WORLD-034 | The arena test measures against the mod's own biome | this agent | Replaced by WORLD-041 |
+| WORLD-035 | No finished netherite sword in the battleground graves | this agent | Proposed |
+| WORLD-036 | Millstones instead of Crushing Wheels in the workshop | this agent | Proposed |
+| WORLD-037 | W8 goes to the Recipe Engineer and gets smaller | this agent | Active |
+| WORLD-038 | The Upfall should give a part of the Creative Blaze Cake | this agent | Replaced by LEAD-050 |
+| WORLD-039 | The Outer Lands stay a choice in Age IV | this agent | Replaced by LEAD-051 |
+| WORLD-040 | A maze boss also gives an Upgrade Orb and arcane material | this agent | Proposed |
+| WORLD-041 | The arena test counts hanging columns over all sites | lead | Active |
+| WORLD-042 | Pyramid and prison twice as dense | lead | Active |
+
+### WORLD-001: Five places count as worlds, three do not
+- Date, status: 2026-12-27, Active
+- Decided by: this agent
+- Choice: Overworld, Nether, End, Outer Lands and Upfall get a role. `irons_spellbooks:pocket_dimension`, `create_thaumaturgy:mirror_depth` and the Ars Nouveau planarium do not.
+- Why: The three are private rooms or a helper nobody enters.
+- Instead of: Giving each a goal or a boss; that needs new content.
+- Where: `DIMENSIONS.md` 2, 3.6
+- To change it: Text only; quests and guide would follow.
+
+### WORLD-002: Travel by a friend stays
+- Date, status: 2026-12-27, Active
+- Decided by: this agent
+- Choice: Waystones, Iron's Portal, the stable warp scroll and the Mirror Gate may cross dimensions.
+- Why: Each needs somebody who was there before. None opens a world first.
+- Instead of: Blocking travel between dimensions; it would punish groups.
+- Where: `DIMENSIONS.md` 2
+- To change it: `config/waystones-common.toml` for Waystones. The others were not looked into.
+
+### WORLD-003: Worldgen never changes with a tier
+- Date, status: 2026-12-27, Active
+- Decided by: this agent, following `COMBAT.md` 3
+- Choice: A tier changes spawns only. No ore, structure or biome depends on it.
+- Why: Old chunks would never get the change, so two parts of one world would differ.
+- Instead of: New ores or structures by tier.
+- Where: `DIMENSIONS.md` 4
+- To change it: Would need code and a way to change old chunks.
+
+### WORLD-004: The guardian keeps its eye
+- Date, status: 2026-12-27, Active
+- Decided by: lead (LEAD-021); recommended by the Progression Architect (B7) and this agent
+- Choice: `thaumaturge:entities/eldritch_guardian` still drops `thaumaturge:eldritch_eye`, 5%.
+- Why: It is a fight in the open.
+- Instead of: Removing the drop. Known cost: an obelisk with three eyes wakes a guardian every 200 ticks, so the fourth eye can be farmed, and the Outer Lands can be entered before Age IV.
+- Where: `DIMENSIONS.md` 5.3
+- To change it: One loot table.
+
+### WORLD-005: No new chert ores
+- Date, status: 2026-12-27, Active
+- Decided by: this agent
+- Choice: Modded metals stay absent from Nature's Spirit chert (13 biomes).
+- Why: It would take a new block and texture for each metal. The metals still lie below the chert.
+- Instead of: Chert forms of zinc, wolfram, silver and the rest.
+- Where: `DIMENSIONS.md` 6
+- To change it: New blocks in our mod, ore features, textures from the Visual Designer.
+
+### WORLD-006: W1: Pyromancer Tower loses its blaze rods
+- Date, status: 2026-12-27, Active, built by the Recipe Engineer
+- Decided by: lead (LEAD-020), on this agent's proposal
+- Choice: In `irons_spellbooks:chests/pyromancer_tower/pyromancer_supplies` the blaze rod (weight 8 of 28, 15 rolls) becomes `create:cinder_flour`.
+- Why: About four rods a chest in the Overworld opened the End without the Nether.
+- Instead of: Fewer rods; one is enough to skip the gate.
+- Where: `DIMENSIONS.md` 5.1
+- To change it: One loot table. Changes 13 and 14 depend on it.
+
+### WORLD-007: W2: three Pech trades change
+- Date, status: 2026-12-27, Active, built by the Recipe Engineer
+- Decided by: lead (LEAD-020, LEAD-021), on this agent's proposal
+- Choice: Forager: blaze rod becomes `create:cinder_flour`, dragon breath becomes `thaumaturge:quicksilver`. Stalker: eldritch eye becomes `minecraft:ender_pearl`.
+- Why: They opened the End, end stone and the Outer Lands early.
+- Instead of: Moving them to a higher trade tier; that is luck, not an age.
+- Where: `DIMENSIONS.md` 5.1 to 5.3
+- To change it: `thaumaturge:thaumaturge/pech_trade/forager` and `stalker`. Changes 8 to 10 depend on the breath.
+
+### WORLD-008: W3: the endermite loses the ender eye
+- Date, status: 2026-12-27, Active, built by the Recipe Engineer
+- Decided by: lead (LEAD-020), on this agent's proposal
+- Choice: `occultism:entities/possessed_endermite` drops no `minecraft:ender_eye` (about 5% a kill before).
+- Why: Its ritual costs dirt, stone and an egg, so it can be repeated until the End is open.
+- Instead of: A dearer ritual.
+- Where: `DIMENSIONS.md` 5.1
+- To change it: One loot table, the same as change 10.
+
+### WORLD-009: W4: eldritch eye takes an arcane ingot
+- Date, status: 2026-12-27, Replaced by LEAD-021
+- Decided by: this agent, as a proposal
+- Choice: `irons_spellbooks:arcane_ingot` in place of gold in `thaumaturge:infusion/eldritch_eye`.
+- Why: I took the arcane ingot for an Age IV part.
+- Instead of: Mithril or electrum. The lead found that arcane essence is made in Age I, so my choice was no gate. A mithril ingot is used.
+- Where: `DIMENSIONS.md` 5.3
+- To change it: See LEAD-021.
+
+### WORLD-010: W5: two arenas in more biomes
+- Date, status: 2026-12-27, Active; built, not seen in the game
+- Decided by: lead (LEAD-023), on this agent's proposal
+- Choice: Cursed Pyramid in four Nature's Spirit deserts, Frosted Prison in `natures_spirit:tundra` and `minecraft:ice_spikes`.
+- Why: Each had a single biome.
+- Instead of: A smaller spacing (80/50 now); it would crowd the one biome.
+- Where: `gen/modules/95c_cataclysm_biomes.py`; `DIMENSIONS.md` 9
+- To change it: Two biome tags. Old chunks keep what they have.
+
+### WORLD-011: W6: no Nether Star in seven more tables
+- Date, status: 2026-12-27, Active, built by the Recipe Engineer
+- Decided by: lead (LEAD-022), on this agent's proposal
+- Choice: The star leaves `thaumaturge:blocks/loot_crate_rare`, `thaumaturge:blocks/loot_urn_rare` and the five boss tables under `thaumaturge:labyrinth/reward/`.
+- Why: The first star is won from the Wither.
+- Instead of: Only the rare bag. `occultism:battlefield/minecraft/wither` keeps its star: it is late.
+- Where: `DIMENSIONS.md` 5.4
+- To change it: Seven loot tables.
+
+### WORLD-012: W7: no pearl in eight more tables
+- Date, status: 2026-12-27, Active, built by the Recipe Engineer
+- Decided by: lead (LEAD-022), on this agent's proposal
+- Choice: `thaumaturge:primordial_pearl` leaves the common and uncommon bag and all six crates and urns. The maze rewards keep it.
+- Why: The pearl ties the final armor to the Outer Lands.
+- Instead of: Leaving the small chances. The Greater Crimson Portal and the Giant Taintacle keep theirs: no natural spawn was found.
+- Where: `DIMENSIONS.md` 5.4
+- To change it: Eight loot tables.
+
+### WORLD-013: W8: one use for each loose material
+- Date, status: 2026-12-27, Replaced by WORLD-037; the lead put it off until changes 24 to 44
+- Decided by: this agent, as a proposal
+- Choice: Nimbusite, `upfall:kairite_gear`, `betterend:dragon_bone_block` and `upfall:fold_anchor` get one use each.
+- Why: None has a link to the rest of the pack.
+- Instead of: Leaving them as they are, or making the ores rarer.
+- Where: `DIMENSIONS.md` 3.5, 7
+- To change it: Nothing is built. No recipe is chosen yet.
+
+### WORLD-014: W9: lair table in two Nether structures
+- Date, status: 2026-12-27, Active; built, not seen in the game
+- Decided by: lead (`DESIGN.md` 11), on this agent's proposal
+- Choice: `convergence:chests/legendary_lair` joins `betternether:chests/city_surprise` and `betternether:chests/ghast_hive`.
+- Why: Their chests held nothing made for this pack.
+- Instead of: A new table, or all five city tables. My reason was too strong for the hive: it already holds diamonds, golden apples, ghast tears and, rarely, a wither skull.
+- Where: `gen/modules/84_end_nether.py`
+- To change it: Take a name out of the loop there.
+
+### WORLD-015: W10: quests ask for a beaten maze
+- Date, status: 2026-12-27, Active
+- Decided by: lead (`DESIGN.md` 11), on this agent's proposal
+- Choice: Any maze boss counts for quests. The Hierophant's weight stays 2 of 16.
+- Why: One maze in eight has the Hierophant, so a quest for him alone is luck.
+- Instead of: Raising his weight to 4.
+- Where: `DIMENSIONS.md` 3.3
+- To change it: The quest, or `data/thaumaturge/thaumaturge/labyrinth/eldritch.json`. The deed of tier 4 also names him, beside two others.
+
+### WORLD-016: W11: tiers name the pack's biomes too
+- Date, status: 2026-12-27, Active, built by Combat
+- Decided by: lead (`DESIGN.md` 11), on this agent's proposal
+- Choice: Tier 2 also covers `betternether:soul_plain` and `betternether:bone_reef`. Tier 5 uses `#c:is_desert` and `#c:is_snowy`.
+- Why: BetterNether and Nature's Spirit share the space with the vanilla biomes.
+- Instead of: Vanilla biomes only.
+- Where: `DIMENSIONS.md` 4
+- To change it: The `worldtiers` code.
+
+### WORLD-017: W12: a walking Citadel Keeper drops no scrap
+- Date, status: 2026-12-27, Active, built by Combat
+- Decided by: lead (`DESIGN.md` 11), on this agent's proposal
+- Choice: The Keeper as a tier 2 walker drops no decrepit scrap. In his citadel he does.
+- Why: The scrap leads to netherite (`farmers_spell:smelting/netherite_scrap`).
+- Instead of: Making the walker rarer.
+- Where: `DIMENSIONS.md` 4
+- To change it: The `worldtiers` code.
+
+### WORLD-018: W13: Burning Arena in more biomes, only if needed
+- Date, status: 2026-12-27, Proposed
+- Decided by: lead: only if Ignis proves too hard to find
+- Choice: Leave `cataclysm:has_structure/burning_arena_biomes` at 7 biomes for now.
+- Why: Rarity in play is not known.
+- Instead of: Adding the Nether woods at once.
+- Where: `gen/modules/84_end_nether.py`
+- To change it: Add `woods` to that tag line.
+
+### WORLD-019: W14: no End or Nether metals in vanilla biomes
+- Date, status: 2026-12-27, Active
+- Decided by: lead (`DESIGN.md` 11), on this agent's proposal
+- Choice: Thallasium stays out of the five vanilla End biomes, cincinnasite out of the vanilla Nether biomes.
+- Why: 27 of 32 and 21 of 28 biomes are enough.
+- Instead of: Adding the ores everywhere.
+- Where: `DIMENSIONS.md` 3.2, 3.4
+- To change it: Two biome modifiers; new chunks only.
+
+### WORLD-020: W15: the dragon stays optional
+- Date, status: 2026-12-27, Active
+- Decided by: lead (`DESIGN.md` 11), on this agent's proposal
+- Choice: Nothing for the Upfall needs the Ender Dragon.
+- Why: The Wither and the elytra are gate enough.
+- Instead of: Dragon breath or a dragon head in the Skyward Key.
+- Where: `DIMENSIONS.md` 3.4
+- To change it: `upfall:skyward_key` in `40_skyward.py`. Change 5 edits the same recipe.
+
+### WORLD-021: Late or hard side roads stay
+- Date, status: 2026-12-27, Active
+- Decided by: this agent
+- Choice: Mithril scrap in the citadel vault and debris from the master spirit miner stay. The lead's LEAD-017 says the same for the vault.
+- Why: One is behind a hard fight, the other needs late parts.
+- Instead of: Closing every second source.
+- Where: `DIMENSIONS.md` 5.5
+- To change it: `irons_spellbooks:chests/citadel/citadel_vault`, `occultism:miner/master/ancient_debris`.
+
+### WORLD-022: Two false findings taken out
+- Date, status: 2026-12-27, Active
+- Decided by: this agent
+- Choice: Iron's magic chests are not a way to blaze rods, and Pech do not spawn in the Outer Lands. No change is asked for either.
+- Why: My first model skipped the `remove` lists of tags. `irons_spellbooks:lootable_focus` and `thaumaturge:has_spawn/pech` remove exactly these.
+- Instead of: Changing the focus tag and the Pech spawn for nothing.
+- Where: `DIMENSIONS.md` 5.1, 8
+- To change it: Nothing to change. `tools/packdata.py` still has the fault for included tags.
+
+### WORLD-023: W5 built: biomes by name, not by tag
+- Date, status: 2026-12-27, Replaced by WORLD-028
+- Decided by: this agent
+- Choice: The pyramid gets `natures_spirit:blooming_dunes`, `natures_spirit:lively_dunes`, `natures_spirit:scorched_dunes`, `natures_spirit:stratified_desert`. The prison gets `natures_spirit:tundra` and `minecraft:ice_spikes`.
+- Why: `#c:is_desert` also holds three sandy rivers, `#c:is_snowy` also mountains, forests and beaches. The buildings are about 90 blocks wide and more.
+- Instead of: The tags, as `95b_legendary_biomes.py` does. `natures_spirit:drylands` is a fifth desert (`#c:is_desert` holds it, and `92c_legendary_gaps.py` counts it as dunes). I missed it in the audit because its file could not be read, so the approved list has four. It can be added if the pyramid is still too rare.
+- Where: `gen/modules/95c_cataclysm_biomes.py`
+- To change it: The lists in that file. A biome added by a later mod must be added by hand.
+
+### WORLD-024: W5 built: the small sites come along
+- Date, status: 2026-12-27, Active
+- Decided by: this agent
+- Choice: `cataclysm:desert_site`, `cataclysm:desert_temple`, `cataclysm:desert_occupied_village`, `cataclysm:abandoned_spire`, `cataclysm:abandoned_temple` and `cataclysm:abandoned_village` also generate in the new biomes.
+- Why: They read the same two tags. Their spacing (30/20) and distance to villages and arenas stay.
+- Instead of: Own tags for the two arenas, which means rewriting six structure files. More Koboletons in dunes also fit tier 5.
+- Where: `gen/modules/95c_cataclysm_biomes.py`
+- To change it: Give the two arenas new tags in their structure files.
+
+### WORLD-025: W5 built: terrain fit is left as it is
+- Date, status: 2026-12-27, Active; a guess until it is seen
+- Decided by: this agent
+- Choice: No change to how the two arenas sit on the ground.
+- Why: The game treats them the same way in the vanilla desert and snowy plains. Neither smooths the land around it.
+- Instead of: Adding `terrain_adaptation`. Whether the pyramid's own class honors it was not checked.
+- Where: `DIMENSIONS.md` 9 has the facts and the list for the test world
+- To change it: If a biome looks bad, take that biome out of the list in `95c_cataclysm_biomes.py`.
+
+### WORLD-026: W9 built: the existing lair table, unchanged
+- Date, status: 2026-12-27, Active
+- Decided by: this agent
+- Choice: Both chests get `convergence:chests/legendary_lair` as it is: 1 to 3 rolls of brass, electron tubes, source gems, arcane essence, otherworld essence or steel.
+- Why: Nothing in it is newer than Age II, and each item can already be had without the Nether and without this table (recipe model). It holds no wolfram, mithril or netherite.
+- Instead of: A Nether table of its own; one more thing to balance. Known cost: a player can find a few brass ingots in the Nether before making the first one, as in Overworld chests today.
+- Where: `gen/modules/84_end_nether.py`
+- To change it: The table is in `92c_legendary_gaps.py` and also feeds six Legendary Monsters chests.
+
+### WORLD-027: The debris in the city chest stays for now
+- Date, status: 2026-12-27, Replaced by WORLD-029
+- Decided by: this agent; the lead has not seen it yet
+- Choice: No change to the last pool of `betternether:chests/city_surprise`: per chest 2.9% `betternether:flaming_ruby_chestplate`, 2% ancient debris, 0.1% a netherite block.
+- Why: Outside W5 and W9. The chance is small, and debris lies in the same dimension.
+- Instead of: Taking the chestplate out. It is the one that skips something: the pack asks a netherite ingot for it.
+- Where: `DIMENSIONS.md` 3.6
+- To change it: Write that table anew in `84_end_nether.py`.
+
+### WORLD-028: Drylands join the pyramid's biomes
+- Date, status: 2026-12-27, Active; built, not seen in the game. Replaces WORLD-023
+- Decided by: lead (LEAD-033)
+- Choice: `cataclysm:has_structure/cursed_pyramid_biomes` gets five Nature's Spirit deserts: `natures_spirit:blooming_dunes`, `natures_spirit:drylands`, `natures_spirit:lively_dunes`, `natures_spirit:scorched_dunes`, `natures_spirit:stratified_desert`. The prison keeps `natures_spirit:tundra` and `minecraft:ice_spikes`. Biomes are still named one by one.
+- Why: It is a desert like the other four and was only missed.
+- Instead of: Waiting to see if the pyramid is still too rare; or the tag `#c:is_desert`, which also holds sandy rivers.
+- Where: `gen/modules/95c_cataclysm_biomes.py`
+- To change it: One name in the list. New chunks only.
+
+### WORLD-029: No finished flaming ruby chestplate in the city chest
+- Date, status: 2026-12-27, Active; built, not seen in the game. Replaces WORLD-027
+- Decided by: lead (LEAD-034)
+- Choice: `betternether:chests/city_surprise` loses `betternether:flaming_ruby_chestplate` (weight 29 of 1000). Ancient debris and the netherite block stay. Nothing takes its place, so the ruby block's share rises from 95.0% to 97.8%.
+- Why: The pack asks a netherite ingot for that armor.
+- Instead of: Leaving 2.9% a chest.
+- Where: `gen/modules/84_end_nether.py`. It reads the mod's own table and takes one entry out, so the rest follows mod updates.
+- To change it: Delete that block. Chests already opened keep their items.
+
+### WORLD-030: Finished gear in the tower and library chests goes too
+- Date, status: 2026-12-27, Replaced by WORLD-032. The lead asked for a report before any change
+- Decided by: this agent, as a proposal
+- Choice: Three edits. In `betternether:chests/wither_tower_bonus` the flaming ruby sword becomes `betternether:nether_ruby_sword`, and the pool with one flaming ruby armor piece goes. In `betternether:chests/library` the flaming ruby pickaxe and `minecraft:netherite_pickaxe` go. The templates, scrap, debris and netherite block stay.
+- Why: The bonus chest **always** holds a flaming ruby sword and one armor piece, and each costs a netherite ingot by recipe. That is far more than the 2.9% of WORLD-029. The library gives a flaming ruby pickaxe in 4.7% and a netherite pickaxe in 2.3% of chests.
+- Instead of: Leaving them as the city's prize: the four towers have a spawner each. Or lowering the chance.
+- Where: Would go into `gen/modules/84_end_nether.py`; details in `DIMENSIONS.md` 9
+- To change it: Nothing is built.
+
+### WORLD-031: Aeternium, thallasium and ruby gear in chests stay
+- Date, status: 2026-12-27, Replaced by WORLD-033. The lead has not seen it yet
+- Decided by: this agent
+- Choice: No change to nether ruby and cincinnasite gear, thallasium tools, terminite and aeternium ingots in the chests.
+- Why: Ruby, cincinnasite and thallasium gear costs only its own ingots or gems, found in the same dimension. Aeternium is a material and not gear, and those chests stand in the End.
+- Instead of: Taking aeternium ingots out. By recipe one costs a netherite ingot and super heat, and `upfall:halo_frame` needs it; a chest gives 0.4 on average, an End village's bonus chest about 2. So a player can build part of the Upfall frame from finds.
+- Where: `DIMENSIONS.md` 9
+- To change it: Eight BetterEnd chest tables.
+
+### WORLD-032: Finished gear in tower and library becomes its materials
+- Date, status: 2026-12-27, Active; built, not seen in the game. Replaces WORLD-030
+- Decided by: lead (LEAD-042) that the gear goes and something fitting takes its place; this agent chose what
+- Choice: Same pools, chances and weights, other content. `betternether:chests/wither_tower_bonus`: flaming ruby sword to 2 to 4 `irons_spellbooks:cinder_essence`; each flaming ruby armor piece to 1 `betternether:nether_ruby_block`. `betternether:chests/library`: flaming ruby pickaxe to 1 to 3 cinder essence; `minecraft:netherite_pickaxe` to 1 `minecraft:netherite_scrap`.
+- Why: The player finds what the gear is made of, without the netherite ingot. The ruby block is in the surprise chest already and scrap is in the tower. Cinder essence is a fire material of the same age (III, `MATERIALS.md`). No gate, ruling or loop check gives another result than before.
+- Instead of: `betternether:nether_ruby_sword` as proposed in WORLD-030: the lead asked for a material or part. Or more scrap in all four places: that would pay for the ingot again.
+- Correction: WORLD-030 says the bonus chest **always** holds the sword and an armor piece. That is wrong: I missed the chance on the pools. It is 30% for the sword and 40% for one armor piece, so 58% of these chests held at least one.
+- Where: `gen/modules/84_end_nether.py`, the list `swaps`. It reads the mod's own tables and stops the build if an entry is no longer there.
+- To change it: One line per item in `swaps`. Chests already opened keep their items.
+
+### WORLD-033: Aeternium and cheaper gear in chests stay
+- Date, status: 2026-12-27, Active. Replaces WORLD-031
+- Decided by: lead (LEAD-042)
+- Choice: As proposed in WORLD-031: no change to nether ruby and cincinnasite gear, thallasium tools, terminite and aeternium ingots.
+- Why: See WORLD-031.
+- Instead of: Taking aeternium ingots out.
+- Where: Nothing to build; `DIMENSIONS.md` 9
+- To change it: Eight BetterEnd chest tables.
+
+### WORLD-034: The arena test measures against the mod's own biome
+- Date, status: 2026-12-27, Replaced by WORLD-041; run once on the fourth build, 28 passed, 2 failed
+- Decided by: this agent; the lead asked for the test
+- Choice: Dunes tested: `natures_spirit:lively_dunes` and `natures_spirit:drylands`. The test looks for places where the game itself would build, and places one by command only if none grows. Ground more than 8 blocks off the level the building was set on is bad. More than 25% bad ground, and more than in desert or snowy plains, is a FAIL.
+- Why: The mod never fitted the land, so only "worse than before" says something about our change. 8 blocks and 25% are my guess of what looks wrong; the pictures decide.
+- Instead of: Only `/place`: it builds after the plants and shows no real site. Or a fixed limit alone, which the desert could fail as well.
+- Where: `nexustest/src/dev/convergence/nexustest/Arenas.java` (limits `OFF`, `BAD`; biomes in `ALL`), `nexustest/arenas.py`. The runner finds the class by its name since QA's commit `fcfc64b`; without it `arenas.py` refuses to start
+- To change it: Those constants, then build `nexustest` again.
+
+### WORLD-035: No finished netherite sword in the battleground graves
+- Date, status: 2026-12-27, Proposed; built, not seen in the game
+- Decided by: this agent, after the example of LEAD-042; the lead asked to fix chests
+- Choice: In `irons_spellbooks:chests/battleground/burial_loot` the enchanted `minecraft:netherite_sword` (4.8% a chest) becomes one `minecraft:netherite_scrap`, same weight.
+- Why: By recipe it costs a netherite ingot. The same chest holds scrap already. It was the only finished netherite gear left in a chest of the Overworld or the Nether.
+- Instead of: Leaving it as a rare prize. It opens no gate, it only skips the ingot.
+- Where: `gen/modules/95d_first_finds.py`
+- To change it: Delete the first block there.
+
+### WORLD-036: Millstones instead of Crushing Wheels in the workshop
+- Date, status: 2026-12-27, Proposed; built, not seen in the game
+- Decided by: this agent
+- Choice: The vault form of the Engineer's Workshop (one of six) places two `create:millstone` where the mod has two `create:crushing_wheel`. The Colossus Foundry keeps its two.
+- Why: The house stands in common Overworld biomes with nothing to fight for it, and the wheels are meant to need brass. Two of them are a whole ore doubler in Age I.
+- Instead of: Leaving them; or taking them out of the foundry as well. That place belongs to the Brass Colossus, who may already pay a Precision Mechanism (LEAD-028).
+- Where: `gen/modules/95d_first_finds.py`, a rule in the mod's processor list `create_thaumaturgy:engineers_workshop`. The wheel is named through the tag `convergence:too_early_in_workshops`, because `tools/packdata.py` takes every block named in a worldgen file for one that grows in the world.
+- To change it: Delete the second block there. New chunks only.
+
+### WORLD-037: W8 goes to the Recipe Engineer and gets smaller
+- Date, status: 2026-12-27, Active. Replaces WORLD-013
+- Decided by: this agent; the lead asked us to settle it. The Recipe Engineer had already started
+- Choice: The Recipe Engineer builds W8. Only two materials still need a use: `upfall:kairite_gear` and `betterend:dragon_bone_block`.
+- Why: Nimbusite now goes into `convergence:mixing/netherite_diamond_ingot` and `convergence:mixing/sky_levitite`, and both lead to the convergent alloy. `upfall:fold_anchor` is a working tool: it marks a spot and brings its owner back within 30 seconds. My table was wrong to call it a trophy without a use.
+- Instead of: Building it here as well.
+- Where: See the Recipe Engineer's log
+- To change it: -
+
+### WORLD-038: The Upfall should give a part of the Creative Blaze Cake
+- Date, status: 2026-12-27, Replaced by LEAD-050, which approves it; the Recipe Engineer builds it
+- Decided by: this agent, as a proposal
+- Choice: One `upfall:kairite_gear` in `convergence:mechanical_crafting/creative_blaze_cake`, in place of an early part.
+- Why: In the recipe model the cake can be made without ever entering the Upfall. `DESIGN.md` section 2 says the Upfall comes before the gauntlet. Kairite is mined, so no boss blocks the way.
+- Instead of: Leaving the order to the quest book.
+- Where: `DIMENSIONS.md` 10
+- To change it: Nothing is built. It would also need a line in `expected.py`.
+
+### WORLD-039: The Outer Lands stay a choice in Age IV
+- Date, status: 2026-12-27, Replaced by LEAD-051, which approves it
+- Decided by: this agent, as a proposal
+- Choice: No recipe of Age V asks for anything from the Outer Lands. The pearl is needed in Age VII.
+- Why: A pearl comes from a maze boss, and `DESIGN.md` section 3 rule 5 does not want a boss drop on the main path that early. The maze still gives a deed for tier 4; the Dead King and the Chimera give one too.
+- Instead of: One `thaumaturge:primordial_pearl` in `upfall:skyward_key`.
+- Where: `DIMENSIONS.md` 10
+- To change it: One recipe.
+
+### WORLD-040: A maze boss also gives an Upgrade Orb and arcane material
+- Date, status: 2026-12-27, Proposed; built, not seen in the game
+- Decided by: this agent; the lead asked to check that a maze is worth the trip (LEAD-051)
+- Choice: The five `thaumaturge:labyrinth/reward/` tables each give one `irons_spellbooks:upgrade_orb` and two draws of arcane ingots, ancient knowledge, mithril scrap or void seeds, on top of what they gave.
+- Why: Besides the pearl, which only extras use in Age IV, the reliquary held mostly gold nuggets and about one item of thaumium level. The tier 4 deed gives the player nothing by itself.
+- Instead of: Finished gear, which would skip the Arcane Age's crafting; a new item that only the maze gives, which would make it a must again.
+- Where: `gen/modules/99e_maze_rewards.py`; `DIMENSIONS.md` 10
+- To change it: Edit `DRAWS` there, or delete the module.
+
+### WORLD-041: The arena test counts hanging columns over all sites
+- Date, status: 2026-12-27, Active; compiled, never run. Replaces WORLD-034
+- Decided by: lead; how it is done by this agent
+- Choice: The game builds at up to 12 sites for each biome. The share of columns with air or water under the building is averaged over them. It fails above 25% and above the mod's own biome, the rule the slope already had. The drylands are out of the test. A new line gives the distance of the nearest site.
+- Why: The first run judged one building, and it stood over a canyon. Its slope numbers show how much sites differ: from 0% to 81%.
+- Instead of: A higher limit, which the lead ruled out; working it out from the building files without making land, which would test my model and not the game.
+- Where: `nexustest/src/dev/convergence/nexustest/Arenas.java`, `nexustest/arenas.py`; numbers in `DIMENSIONS.md` 9
+- To change it: `SITES`, `OFF` and `BAD` in `Arenas.java`, then build `nexustest` again.
+
+### WORLD-042: Pyramid and prison twice as dense
+- Date, status: 2026-12-27, Active; the rule is decided, the numbers are not measured yet
+- Decided by: lead, on this agent's proposal
+- Choice: Spacing and separation of `cataclysm:cursed_pyramid` and `cataclysm:frosted_prison` from 80/50 to 40/25, each only if the middle of its nearest distances in three seeds is above 6000 blocks. Otherwise it stays.
+- Why: In the one seed measured, the nearest pyramid found is about 15400 blocks from 0 0 and the nearest prison about 6400. Both hold a boss of Age VI. Four times as many tries should halve that.
+- Instead of: Leaving it to the eyes that point the way, and to airships. Building it at once: one seed is thin, and not all biomes were measured.
+- Where: `gen/modules/95e_arena_spacing.py`, a commit of its own that can be left out; measured with `nexustest/arenas.py find`; effects in `DIMENSIONS.md` 9
+- To change it: Take a building out of `DENSER` there, or delete the module. Only new chunks change.

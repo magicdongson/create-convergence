@@ -13,11 +13,14 @@
     },
     "L": {
       "item": "aeronautics:levitite"
+    },
+    "G": {
+      "item": "simulated:gyroscopic_mechanism"
     }
   },
   "pattern": [
     "FSF",
-    "FEF",
+    "GEG",
     " L "
   ],
   "result": {

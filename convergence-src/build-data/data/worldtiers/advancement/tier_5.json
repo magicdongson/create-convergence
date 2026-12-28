@@ -1,0 +1,17 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": "The Gauntlet",
+    "description": "Old soldiers leave their ruins: in snow, in sand, in deep water.",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "tier": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "worldtiers:tier_4"
+}

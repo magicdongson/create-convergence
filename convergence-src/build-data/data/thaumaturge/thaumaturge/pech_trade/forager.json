@@ -1,0 +1,144 @@
+{
+  "trades": [
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:cluster_iron"
+      },
+      "tier": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:cluster_gold"
+      },
+      "tier": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:cluster_cinnabar"
+      },
+      "tier": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:cluster_quartz"
+      },
+      "tier": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:cluster_copper"
+      },
+      "tier": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "create:cinder_flour"
+      },
+      "tier": 2
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:sapling_greatwood"
+      },
+      "tier": 2
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:quicksilver"
+      },
+      "tier": 2
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "minecraft:compass"
+      },
+      "tier": 2
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "minecraft:experience_bottle"
+      },
+      "tier": 3
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "minecraft:experience_bottle"
+      },
+      "tier": 3
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "minecraft:golden_apple"
+      },
+      "tier": 3
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:thaumium_pickaxe"
+      },
+      "tier": 4
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:thaumium_axe"
+      },
+      "tier": 4
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:thaumium_hoe"
+      },
+      "tier": 4
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "minecraft:spectral_arrow"
+      },
+      "tier": 4
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "minecraft:enchanted_golden_apple"
+      },
+      "tier": 5
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:sapling_silverwood"
+      },
+      "tier": 5
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "minecraft:totem_of_undying"
+      },
+      "tier": 5
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:curio_knowledge"
+      },
+      "tier": 5
+    }
+  ]
+}

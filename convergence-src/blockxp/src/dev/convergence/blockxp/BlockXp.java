@@ -24,6 +24,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.piston.PistonStructureResolver;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -37,6 +38,7 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.level.PistonEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -88,6 +90,8 @@ public final class BlockXp {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BlockXp::onBreak);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BlockXp::onPiston);
         NeoForge.EVENT_BUS.addListener(BlockXp::onCommands);
+        NeoForge.EVENT_BUS.addListener(BlockXp::onLoad);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.TagsUpdatedEvent e) -> config.forget()); // rules may name tags
     }
 
     // ------------------------------------------------------------------ events
@@ -109,6 +113,16 @@ public final class BlockXp {
         if (!e.getPlayer().hasCorrectToolForDrops(e.getState()) || e.getPlayer().isCreative()) {
             unmark(level, e.getPos());
         }
+    }
+
+    /** Explosions, fire, falling sand, commands and machines take a block without telling us. Its mark goes when the chunk is loaded the next time. */
+    private static void onLoad(ChunkEvent.Load e) {
+        if (!(e.getLevel() instanceof ServerLevel) || !(e.getChunk() instanceof LevelChunk chunk) || !chunk.hasData(PLACED)) return;
+        Set<Long> marks = chunk.getData(PLACED);
+        boolean gone = marks.removeIf(p -> { BlockState s = chunk.getBlockState(BlockPos.of(p)); return s.isAir() || s.getBlock() instanceof LiquidBlock; });
+        if (marks.isEmpty()) chunk.removeData(PLACED);
+        else if (!gone) return;
+        chunk.setUnsaved(true);
     }
 
     private static boolean isMarked(ServerLevel level, BlockPos pos) {
@@ -240,6 +254,8 @@ public final class BlockXp {
             return (exact.size() + tags.size() + namespaces.size()) + " rules, hardness fallback " + (hardness.enabled ? "on" : "off")
                     + (enabled ? "" : " (DISABLED)");
         }
+
+        synchronized void forget() { cache.clear(); cachedNone.clear(); }
 
         synchronized Rule ruleFor(BlockState st) {
             Block b = st.getBlock();

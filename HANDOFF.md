@@ -111,6 +111,11 @@ unless it's marked **PENDING**.
 - `gen_quests.py` prints "tangled lines". If it lists any, run `python quest_layout.py` (about 25 s); it moves quests and saves positions in `quest_layout.json`.
 
 ## Ashen on modded content
+- **Rules on top of the recolour (2026-12-27):** `convergence-src/tools/ashen_rules.py`, used by both build scripts: Ashen's rock behind ores, one orange copper, fewer tones, colour limits, furniture. Reasons: `docs/progression-rework/decisions/visuals.md`, 016 to 028.
+  - `convergence_hosts.json` in the bundle says which picture stands on which rock. `make_pack_patch.py` reads it and writes "onto" entries; players do not get the file. No pixels go into the patch.
+  - Full run: `build_ashen_bundle.py OUT` (20 s, needs the 12 source packs, `ASHEN_SOURCES`), copy OUT over the bundle, `extend_ashen.py` (35 s), `make_pack_patch.py "Ashen Bundle"` (2 min; it rebuilds the pack once to prove the patch), commit `ashen.patch`.
+  - In a git worktree set `PRISM_DATA` and `PACK_MODS`, and `AUDIT_PACKS` for `visual_audit.py`.
+  - `patch_shader_ids.py` keeps hand edits in `Eclipse Convergence.zip` and remakes only `block.properties`. `--all` starts from the original.
 - Ashen has to come after `mod_resources` in `options.txt` (above it in the menu). Before this, the mods' own textures covered every recoloured one.
 - `python convergence-src/extend_ashen.py` recolours what the bundle lacks: connected textures, items, mobs, armour, grey menus. It needs no source packs. Re-run it after adding mods, or after rebuilding with `build_ashen_bundle.py`, with the game closed.
 - Left alone on purpose: glow layers, biome-tinted textures, dyes, spell glyph icons, menus with their own coloured art.
@@ -331,6 +336,9 @@ Without the jar the generator skips the recipes, and the quest pictures have no 
   - `85d_weaponry`: Create Weaponry.
   - `85e_cookery`: Kaleidoscope Cookery.
   - `95b_legendary_biomes`: Legendary Monsters lairs in the pack's biomes.
+  - `95c_cataclysm_biomes`: the Cursed Pyramid and the Frosted Prison in Nature's Spirit biomes.
+  - `95d_first_finds`: no netherite sword in Iron's battleground graves, millstones instead of Crushing Wheels in the Engineer's Workshop.
+  - `99e_maze_rewards`: an Upgrade Orb and arcane material in the boss reliquary of the Outer Lands. Runs after `99a_gates`.
   - `96_spawns`: vanilla ×0.85, animals ×1.65, dinos ×1.5.
   - `97_dishes`: food drops for 23 animals and 11 new foods.
   - TrimsEffects config: `minecraft/config/trimseffects-config2.json`.
@@ -449,7 +457,7 @@ Curios, Backpacked storage with augments and options, crafting, Sorted's sorting
 
 ### Testing without opening the game
 A dedicated NeoForge server loads the pack with no window (about 100 s): install it from Prism's own `neoforge-21.1.268-installer.jar --installServer`, link in `minecraft/mods`, copy `minecraft/config`, bind it to 127.0.0.1.
-- Leave out: IrisExtension, blurperfected, dioramaframed, dynamicsurroundings, emi_enchanting, emiffect, entity_model_features, entity_texture_features, immersiveoverlays, iris, livinghorizons, packview, questitems, remi, shaderfixes, sodium, sorted, tetheredcam, thinoutline, voxy (not voxyworldgen), weatherglass, Toadlib.
+- Leave out: IrisExtension, blurperfected, dioramaframed, dynamicsurroundings, emi_enchanting, emiffect, entity_model_features, entity_texture_features, immersiveoverlays, iris, livinghorizons, packview, questitems, remi, shaderfixes, sodium, sorted, tetheredcam, thinoutline, voxy (not voxyworldgen), weatherglass, Toadlib. For `C:/mc-test-server` also hdr_mod, entityculling, titlescreen, Controlling, Searchables, cloudcache.
 - On Windows, if it dies with "Unable to establish loopback connection", add `-Djdk.net.unixdomain.tmpdir=C:/nonexistent` to the Java arguments.
 - Normal: 66 `Parsing error loading recipe` lines, all for mods that aren't installed.
 - It can't check menus, textures, shaders, sounds or keys.

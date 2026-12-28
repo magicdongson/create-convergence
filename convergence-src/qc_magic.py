@@ -24,9 +24,6 @@ chapter("ars", "&dArs Nouveau", "ars_nouveau:archmage_spell_book", "magic", "Sou
     Q("ar.book", "item:ars_nouveau:novice_spell_book", None, "Press &eC&r to open it and put spell parts in a row: a form first, such as Projectile, then an effect such as Break. Press &eC&r to change it and &eX&r for the next spell, then right-click to cast.", "ar.gem", 2, -1.5),
     Q("ar.table", "item:ars_nouveau:scribes_table", None, "Use your spell book on the table to see every glyph. Choose one, press select, and throw the items it asks for onto the table. Now your book knows it.", "ar.book", 4, -1.5),
     Q("ar.pedestal", "item:ars_nouveau:arcane_pedestal", None, "Place a few within three blocks of where your Enchanting Apparatus will stand. Each one holds one ingredient. Four are enough to begin.", "ar.table", 6, -2.5),
-    Q("ar.apparatus", "item:ars_nouveau:enchanting_apparatus", None, "Set it on an &dArcane Core&r, fill the pedestals and right-click with the middle item. Swirling lights mean it works. If nothing happens, check that a jar with Source is near.\n"
-      "@recipe:ars_nouveau:enchanting_apparatus",
-      ["ar.pedestal", "b.precision"], 6, -0.5, size=1.5, sh="gear", sub="Create-gated", xp=120),
     Q("ar.imbue", "item:ars_nouveau:imbuement_chamber", None, "Put an item in and wait. It gathers Source from the air, and much faster from a jar within two blocks. Start with amethyst shards for Source Gems.\n"
       "@recipe:ars_nouveau:imbuement_chamber",
       ["ar.jar", "b.brass"], 6, 2, size=1.25, xp=80),
@@ -38,11 +35,8 @@ chapter("ars", "&dArs Nouveau", "ars_nouveau:archmage_spell_book", "magic", "Sou
     Q("ar.archmage", "item:ars_nouveau:archmage_spell_book", None, "The last book opens the third tier. Bring your Apprentice book, three ender pearls, two emeralds, a Totem of Undying, a Nether Star and a &dWilden Tribute&r from the Chimera.", ["ar.apprentice", "ar.chimera", "ar.wither"], 12, -1.5, size=1.5, sh="hexagon", xp=150),
     Q("ar.chimera", "kill:ars_nouveau:wilden_boss", "Wilden Chimera", "Craft a &dSummon Wilden&r ritual and use it on a lit Ritual Brazier with a Wilden Spike, Horn and Wing added. The Chimera has 1000 health and shrugs off cold, so bring other spells.\n"
       "Its &dWilden Tribute&r goes into the Archmage book.",
-      ["ar.apprentice", "boss.mech.kill"], 3, -7.5, size=1.25, xp=300),
-    Q("ar.wither", "kill:minecraft:wither", "The Wither", "Collect three skulls from Wither Skeletons in Nether fortresses. Build a T from four soul sand and put the skulls on top, the last one in the middle.\n"
-      "Do it deep underground, then run: it starts with an explosion. The &bNether Star&r is for the Archmage book.",
-      "ar.apprentice", 7, -7.5, size=1.25, xp=200),
-    Q("ar.thread", "item:ars_nouveau:thread_spellpower", "Spell power thread", "A Thread gives your robes a bonus. This one makes spells stronger. Seven essences go around a Blank Thread in the apparatus, then the Alteration Table fits it.",
+      "ar.apprentice", 3, -7.5, size=1.25, xp=300),
+    Q("ar.thread", "item:ars_nouveau:thread_spellpower", "Spell power thread", "A Thread gives your robes a bonus. This one makes spells stronger. Seven essences and a Magebloom go around a Blank Thread in the apparatus, then the Alteration Table fits it.",
       "ar.imbue", 8, 2, opt=True),
     Q("ar.alter", "item:ars_nouveau:alteration_table", None, "Put your robes on the stand and click a slot on the table with a Thread. Bigger slots make the Thread stronger. Take the armor off again to finish.", ["ar.thread", "ar.table"], 10, 2, opt=True),
     Q("ar.starby", "item:ars_nouveau:starbuncle_charm", None, "In a forest, hold out a gold nugget and let a wild Starbuncle take it. It leaves a token, which you craft into this charm. Use the charm on the ground to get your own helper.\n"
@@ -66,7 +60,8 @@ chapter("ars", "&dArs Nouveau", "ars_nouveau:archmage_spell_book", "magic", "Sou
     Q("ar.loom", "item:ars_n_spells:spell_loom", None, "Puts an Ars spell on an Iron's scroll, so it fits in your other spell book.", "ar.press", 0, -4, opt=True),
     Q("ar.well", "item:ars_n_spells:mana_well", None, "Place it where you cast most. It gives back mana for both kinds of magic. You make it in the Enchanting Apparatus with 2000 Source.", "ar.press", 0, -5.5, opt=True),
     Q("ar.transcribe", "item:ars_n_spells:spell_transcription", None, "Writes an Ars spell into a scroll. You make it in the Enchanting Apparatus from both kinds of spell book.", "ar.loom", -2, -4, opt=True),
-], xp=30, accent=PUR, icons=["ars_nouveau:archmage_spell_book", "ars_nouveau:enchanting_apparatus"])
+], xp=30, accent=PUR, icons=["ars_nouveau:archmage_spell_book", "ars_nouveau:enchanting_apparatus"],
+   links=[("ar.apparatus", 9, -5.5, {"shape": "gear", "size": 1.5})])
 
 # ================================================================== THAUMATURGE
 art.strip("st_thaum", "Thaumaturge route", [
@@ -95,7 +90,7 @@ chapter("thaum", "&bThaumaturge", "thaumaturge:thaumonomicon", "magic", "Aspects
       "Too much of anything turns into flux, so go slowly.", "th.meter", 6, 1.5, size=1.25),
     Q("th.brass", "item:create:brass_ingot", "Alchemical Brass", "Copper in the &6Crucible&r with some Instrumentum turns into brass. It is the same brass that Create mixes from copper and zinc, so every machine takes it.", "th.crucible", 8, 3),
     Q("th.thaumium", "item:thaumaturge:ingot_thaumium", None, "Study &eMetallurgy&r in your book. Then boil the right aspects in the crucible and throw in an iron ingot. It is harder than iron and loves enchantments.", "th.crucible", 8, 1.5, size=1.25, sh="hexagon", xp=70),
-    Q("th.void", "item:thaumaturge:ingot_void", None, "Throw a Void Seed into the crucible with the right aspects. The metal mends itself, but it comes from a bad place and it &cwarps&r your mind.", "th.thaumium", 10, 1.5, sh="hexagon", opt=True),
+    Q("th.void", "item:thaumaturge:ingot_void", None, "Throw a Void Seed into the crucible with the right aspects. The metal mends itself, but it comes from a bad place and it &cwarps&r your mind. The &5Void Eye&r takes two ingots.", "th.thaumium", 10, 1.5, sh="hexagon"),
     Q("th.armor", "item:thaumaturge:thaumium_chest", "Thaumium armor", "Eight thaumium in the Mechanical Crafter. Better than iron, and it takes strong enchantments well.", "th.thaumium", 10, 3),
     Q("th.tube", "item:thaumaturge:tube", None, "Lay these between alembics and jars. They carry aspects as pipes carry water.", "th.crucible", 8, 0, opt=True),
     Q("th.jar", "item:thaumaturge:jar_normal", None, "Keeps one kind of aspect. Put a label on it so nothing else gets in.", "th.tube", 10, -0.5, opt=True),
@@ -109,10 +104,13 @@ chapter("thaum", "&bThaumaturge", "thaumaturge:thaumonomicon", "magic", "Aspects
     Q("th.focus", "item:thaumaturge:focus_pouch", None, "Keeps the foci for your wand in one place, and you can wear it on your belt. Foci you swap out go back in by themselves.", "th.workbench", 6, -3.5, opt=True),
     Q("th.eldritch", "kill:thaumaturge:eldritch_guardian", "Eldritch Guardian", "You may meet one near a dark obelisk. It attacks from far away, so use cover and strike when it comes close. It drops strange things from another place.", "th.matrix", 12, -1.5, size=1.25, opt=True),
     Q("th.praetor", "kill:thaumaturge:cultist_leader", None, "Leads the Crimson cultists at their camps. Alone it is weak. Clear its guards first and it falls quickly.", "th.eldritch", 16, 1, opt=True),
-    Q("th.ewarden", "kill:thaumaturge:eldritch_warden", None, "It guards the maze of the Outer Lands. Bring food and torches, and mark your way back.", "th.eldritch", 16, -1, size=1.25, xp=200),
-    Q("th.egolem", "kill:thaumaturge:eldritch_golem", None, "A big stone guard deeper in the maze. It is slow. Hit it, step back, and never let it corner you.", "th.ewarden", 18, -1, size=1.25, xp=200),
-    Q("th.hierophant", "kill:thaumaturge:eldritch_hierophant", None, "The master of the maze and Thaumaturge's last boss, with 480 health. Up close it swipes at you, and from far away it throws spells. At half health it wakes up with a big blast, and from then on its swipes come in pairs. Beat Scylla before you try.",
-      ["th.egolem", "boss.storm.kill"], 20, -1, size=1.5, sh="hexagon", xp=400),
+    Q("th.ewarden", "kill:thaumaturge:eldritch_warden", None, "It waits in the last hall of one maze in four. Keep food ready, and mark the way back to the portal.", "th.hierophant", 16, -1, size=1.25, xp=200, opt=True),
+    Q("th.egolem", "kill:thaumaturge:eldritch_golem", None, "A big stone guard, in the last hall of one maze in four. It is slow. Hit it, step back, and never let it corner you.", "th.hierophant", 18, -1, size=1.25, xp=200, opt=True),
+    Q("th.hierophant", "item:thaumaturge:primordial_pearl", "The Heart of the Maze", "Infuse four &5Eldritch Eyes&r: each takes a mithril ingot. Set them in the altar of a dark obelisk, open the way with a caster that holds 100 vis, and step through. Find the key room, then the last hall, and beat what waits there. Everyone who fought gets a &5Primordial Pearl&r from the reliquary. Keep it: the last armor of the pack asks for one. Nothing before that needs the maze, so take your time.\n"
+      "---\nEach maze has one master, and you never know which: a Warden, a Golem, a Crimson Portal, a nest of Taintacles or, in one maze of eight, the &5Eldritch Hierophant&r. "
+      "He has 480 health. Up close he swipes at you, and from far away he throws spells. At half health he wakes up with a big blast, and from then on his swipes come in pairs.\n"
+      "A beaten maze grows back after a while, with a new master.",
+      ["th.eldritch", "th.matrix", "m.mithril"], 20, -1, size=1.5, sh="hexagon", xp=400),
     Q("th.taint", "kill:thaumaturge:taint_crawler", None, "Too much flux tears a hole in the world, and purple taint creeps out. Kill the crawlers and clean the ground. Watch the dark bar on your Thaumometer so it does not come back.", "th.thaumium", 12, 3, opt=True),
     # ---- Create: Thaumaturgy
     Q("tc.plating", "item:create_thaumaturgy:thaumium_plating", None, "Cut a thaumium ingot in a Stonecutter. A strong, dark metal for factories that run on magic.\n"
@@ -155,18 +153,16 @@ qs = [
       "Better ones follow, in diamond and netherite, and some of the best are only found or won: the Necronomicon, Druidic, Blaze and Dragonskin books.", "m.book", 0, 0, size=1.5, sh="gear", xp=100),
     Q("s.scroll", "item:irons_spellbooks:scroll", None, "Put ink, paper and a focus into the Scroll Forge and choose a spell. Right-click casts it once. Put it in a book and you can cast it forever.", "s.book", 2, -2),
     Q("s.ink", "item:irons_spellbooks:rare_ink", None, "Better ink makes stronger scrolls. Mix uncommon ink with iron, arcane essence and an experience nugget, or take it from the mages who already have some.", "s.scroll", 4, -2),
-    Q("s.focus", "check", "A focus for every school", "The focus decides the school of a scroll. You never have to wait for a lucky drop, because every school has one you can make: a &4Blood Vial&r from pressed raw meat, a &fDivine Pearl&r from gold and amethyst, a &bFrozen Bone&r, a &eLightning Bottle&r.\n"
+    Q("s.focus", "check", "A focus for every school", "The focus decides the school of a scroll. You never have to wait for a lucky drop, because every school has one you can make: a &4Blood Vial&r from pressed raw meat, a &fDivine Pearl&r from gold and amethyst, a &bFrozen Bone&r, a &eLightning Bottle&r from the Tesla Coil.\n"
       "An Ars &dessence&r works as well: fire, water for ice, air for lightning, earth for nature, abjuration for holy, manipulation for ender and conjuration for evocation.\n"
       "@recipe:irons_spellbooks:divine_pearl", "s.scroll", 3, 2, icon="irons_spellbooks:blood_vial", opt=True),
     Q("s.unforged", "check", "Spells the forge can't write", "The Scroll Forge refuses three spells: &4Raise Hell&r, &6Fang Swirl&r and &aGoodberry&r. Write them at the &dEnchanting Apparatus&r with paper in the middle, or win the first from the Citadel's vault and the second from an ominous Dead King.\n"
       "&5Eldritch&r spells have to be learned first. Eight Ancient Knowledge Fragments and an echo shard make a manuscript, and each one teaches a spell. Fragments lie in old libraries, or Thaumaturge infuses them.", "s.focus", 1.5, 2, icon="irons_spellbooks:eldritch_manuscript", opt=True),
-    Q("s.salvage", "item:irons_spellbooks:arcane_ingot", None, "Ring an ingot base with arcane essence, or let a Spout fill an ingot with mana. Every good staff, ring and orb wants some.", "s.book", 2, 2),
-    Q("s.mana", "item:irons_spellbooks:mana_ring", "Mana ring", "Press &eG&r and put it on. If you always run out of mana, start here.", "s.book", 0, -2),
-    Q("s.cooldown", "item:irons_spellbooks:cooldown_ring", None, "Four copper ingots and a scrap of mithril. You can cast the same spell again sooner.", "s.mana", -2, -2),
+    Q("s.cooldown", "item:irons_spellbooks:cooldown_ring", None, "Four copper ingots and a scrap of mithril. You can cast the same spell again sooner.", "s.book", -2, -2),
     Q("s.staff", "item:irons_spellbooks:graybeard_staff", None, "Hold it and cast from the staff itself, with no book in your hand. Add nuggets to a stick and pour mana over it.", "s.book", -2, 0),
     Q("s.ice", "item:irons_spellbooks:ice_staff", None, "Search the captain's room of the Impaled Icebreaker, a ship stuck in the ice, for a Permafrost Shard. With a Frosted Helve it becomes a staff that makes ice spells stronger.", "s.staff", -4, 0, opt=True),
     Q("s.blood", "item:irons_spellbooks:blood_staff", None, "Dropped by the Dead King. It makes blood spells much stronger.", "s.staff", -4, -1.5, opt=True),
-    Q("s.elixir", "item:irons_spellbooks:oakskin_elixir", None, "Mix oak logs into a drink in a Basin. Take it just before a fight and you can take more hits.", "s.salvage", 4, 2, opt=True),
+    Q("s.elixir", "item:irons_spellbooks:oakskin_elixir", None, "Mix oak logs into a drink in a Basin. Take it just before a fight and you can take more hits.", "s.book", 4, 2, opt=True),
     Q("s.pyro", "item:irons_spellbooks:pyromancer_chestplate", "Pyromancer set", "Craft a wizard robe with a fire rune. Every school has its own set: pyromancer, cryomancer, electromancer, priest, cultist, shadowwalker, plagued and archevoker. Choose the one whose spells you cast most.",
       "s.book", 0, 2, opt=True),
     Q("s.netherite", "item:irons_spellbooks:netherite_mage_chestplate", None, "Let a Deployer put netherite on your wizard robe, or use a Smithing Table. It protects like netherite and still helps your spells.", "s.pyro", -2, 2, opt=True),
@@ -174,7 +170,7 @@ qs = [
     Q("s.orbs", "check", "School orbs", "Every school has an &dUpgrade Orb&r that makes its spells stronger. There are two ways: an Upgrade Orb with &eeight runes&r of that school, or fewer runes and one trophy from a boss or beast.\n"
       "With a trophy it takes seven runes by hand. &6A Mechanical Mixer needs only four&r.\n"
       "@img:st_orbs\n"
-      "@card:irons_spellbooks:fire_upgrade_orb\n---\nWithout a trophy:\n@card:convergence:irons_original/fire_upgrade_orb", ["m.orb", "g.intro"], 6, 0, size=1.5, sh="hexagon", icon="irons_spellbooks:upgrade_orb", xp=100),
+      "@card:irons_spellbooks:fire_upgrade_orb\n---\nWithout a trophy:\n@card:convergence:irons_original/fire_upgrade_orb", ["m.orb", "m.rune"], 6, 0, size=1.5, sh="hexagon", icon="irons_spellbooks:upgrade_orb", xp=100),
 ]
 for i, (sch, trophy, nm) in enumerate(SCH):
     qs.append(Q(f"s.orb.{sch}", f"item:irons_spellbooks:{sch}_upgrade_orb", f"{nm} orb".replace("&", "&"), f"Craft or mix an Upgrade Orb with {sch.title()} Runes and &6{trophy.split(':')[1].replace('_', ' ')}&r{', or a &6' + ALT[sch] + '&r from Legendary Monsters' if sch in ALT else ''}. By hand it takes seven runes, in a mixer four. Without the trophy, ring the orb with eight runes. Put the orb on your armor or book at the Arcane Anvil.\n"
@@ -185,20 +181,20 @@ qs += [
     Q("s.pyromancer", "kill:irons_spellbooks:pyromancer", None, "A mage who throws fire. Drink Fire Resistance first and it can hardly hurt you. It may drop its robes.", "s.pyro", -2, 5, opt=True),
 ]
 chapter("spells", "&5Spellcraft: Iron's Spells", "irons_spellbooks:upgrade_orb", "magic", "Books, schools, orbs, accessories", qs, xp=40, accent=PUR,
-        icons=["irons_spellbooks:iron_spell_book", "irons_spellbooks:upgrade_orb"])
+        icons=["irons_spellbooks:iron_spell_book", "irons_spellbooks:upgrade_orb"], links=[("m.arcaneingot", 3, -1), ("m.mana", -1, -3.7)])
 
 # ================================================================== CREATE: WIZARDRY
 chapter("wizardry", "&dCreate: Wizardry", "create_wizardry:arcane_casing", "magic", "Mana pipes, mithril, casters", [
-    Q("wz.casing", "item:create_wizardry:arcane_casing", "Wizardry Casing", "Use an Arcane Ingot on a block of lapis, or let a Deployer do it. This frame starts every machine in this chapter.", ["m.essence", "b.casing"], 0, 0, size=1.25, xp=50),
+    Q("wz.casing", "item:create_wizardry:arcane_casing", "Wizardry Casing", "Use an Arcane Ingot on a &6Brass Casing&r, or let a Deployer do it. This frame starts every machine in this chapter.", ["m.essence", "b.casing"], 0, 0, size=1.25, xp=50),
     Q("wz.pipe", "item:create_wizardry:arcane_pipe", None, "These carry liquid mana. Cover long lines with Arcane Sheets: bare pipes lose mana on the way, and a long leak can end badly.", "wz.casing", 2, -1.5),
     Q("wz.pump", "item:create_wizardry:arcane_pump", None, "Put it between two pipes and turn it. The arrow shows where the mana goes.", "wz.pipe", 4, -1.5),
     Q("wz.siphon", "item:create_wizardry:mana_siphon", None, "Stand right next to it and it draws mana out of you and into a tank, from everyone there at once. A wrench widens its reach to 3 blocks, and faster rotation draws faster, up to 160 RPM. If you run dry, it leaves you alone for 15 seconds. It pulls from spellcasting mobs too. Mana Crystals grow on it, and they give cheap arcane essence.", ["wz.pump", "wz.sheet"], 6, -1.5),
     Q("wz.bucket", "item:create_wizardry:mana_bucket", None, "Take it from your siphon's tank. Mana makes runes, staffs and arcane ingots under a Spout.", "wz.pipe", 4, 0, opt=True),
-    Q("wz.mithril", "item:create_wizardry:crushed_mithril", None, "Crush raw mithril for more metal. This also works in electrum in place of silver.", "wz.casing", 2, 1.5, sh="hexagon"),
+    Q("wz.mithril", "item:create_wizardry:crushed_mithril", None, "Crush raw mithril for more metal. Smelt it for scraps, or wash it into nuggets: the &dEnchanting Apparatus&r needs four.", "wz.casing", 2, 1.5, sh="hexagon"),
     Q("wz.nugget", "item:create_wizardry:mithril_nugget", None, "Wash Crushed Mithril with a fan. You get nuggets, and with luck a bit of arcane essence.", "wz.mithril", 4, 1.5, opt=True),
     Q("wz.sheet", "item:create_wizardry:arcane_sheet", None, "Press an Arcane Ingot flat. You need these for pipes, pumps and the siphon.", "wz.mithril", 4, 3),
     Q("wz.caster", "item:create_wizardry:blaze_caster", None, "A Blaze that has learned to cast. Give it a scroll and fill it with mana. It can stand guard by itself or wait for your signal.", "wz.sheet", 6, 3, size=1.25, xp=70),
-    Q("wz.channeler", "item:create_wizardry:channeler", None, "Lightning has to strike it, and it catches the bolt as a liquid. A charged creeper nearby works too. One bucket turns a copper block into an &eEnergized Core&r.", "wz.sheet", 6, 1.5),
+    Q("wz.channeler", "item:create_wizardry:channeler", None, "Lightning has to strike it, and it catches the bolt as a liquid. A charged creeper nearby works too. One bucket turns a copper block into an &eEnergized Core&r.\nA &eLightning Bottle&r goes into it.", ["wz.sheet", "e.bottle"], 6, 1.5),
     Q("wz.scone", "item:create_wizardry:casters_scone", None, "Food for wizards: it fills you and gives back mana.", "wz.bucket", 6, 0, opt=True),
     Q("wz.block", "item:create_wizardry:arcane_block", None, "Nine ingots in one block. Good for storage, and it looks grand in a tower.", "wz.casing", 0, 2, opt=True),
 ], xp=40, accent=PUR, icons=["create_wizardry:arcane_casing", "create_wizardry:blaze_caster"])

@@ -14,15 +14,43 @@
 			rotation: 0.0d
 			width: 9.625d
 			x: 7.0d
-			y: -6.452d
+			y: -6.827d
 		}
 	]
 	order_index: 8
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "5DDBE268D1C60325"
+			linked_quest: "465B3E2475AE68D0"
+			x: 5.0d
+			y: -4.0d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "180564E457AF199D"
+			linked_quest: "70323B9CAA67A395"
+			x: 1.0d
+			y: 2.5d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3A6DDCA421D1E773"
+			linked_quest: "645597D6E3522218"
+			x: 3.0d
+			y: 4.5d
+			shape: "gear"
+			size: 1.0d
+		}
+	]
 	quests: [
 		{
-			dependencies: ["4D2EAC1D6297D46A", "130446D8A60FC0D2"]
+			dependencies: ["4A97EDF9FD5E73B3", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			icon: {
 				id: "cataclysm:flame_eye"
@@ -56,7 +84,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["0FCDFD097B46F107", "24D92FA1527C4911", "130446D8A60FC0D2"]
+			dependencies: ["0FCDFD097B46F107", "24D92FA1527C4911", "4D2EAC1D6297D46A", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "6E48C250B09BD3C4"
 			rewards: [
@@ -98,7 +126,7 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["6E48C250B09BD3C4", "130446D8A60FC0D2"]
+			dependencies: ["6E48C250B09BD3C4", "1B45AB533D87EAE4", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "6D4B4CDA68228254"
 			rewards: [
@@ -362,7 +390,7 @@
 			y: -4.0d
 		}
 		{
-			dependencies: ["3881A7F23416C082", "36DACACB2E1C0B9D", "297DB299F9D89536", "748ACA9592E7927E", "130446D8A60FC0D2"]
+			dependencies: ["3881A7F23416C082", "36DACACB2E1C0B9D", "7B90B2FBE6D4B56A", "748ACA9592E7927E", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "3EF0E73EB3586821"
 			rewards: [
@@ -566,7 +594,7 @@
 			y: -2.0d
 		}
 		{
-			dependencies: ["53FCE9D4E524CFC2", "21D86CC9146A3995", "01C297EA10F39949", "1200283F20F961AE", "130446D8A60FC0D2"]
+			dependencies: ["53FCE9D4E524CFC2", "21D86CC9146A3995", "01C297EA10F39949", "2837CD6FF6BA2B79", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "7888A1DC6C90FB07"
 			rewards: [
@@ -668,7 +696,7 @@
 			y: 2.5d
 		}
 		{
-			dependencies: ["0BDEBAA10D9FF828", "4D2EAC1D6297D46A", "0CC3D5212C0C2D4F", "130446D8A60FC0D2"]
+			dependencies: ["0BDEBAA10D9FF828", "4D2EAC1D6297D46A", "0CC3D5212C0C2D4F", "2D4183B49C51EC3B", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "6B84A3B0FCC54719"
 			rewards: [
@@ -872,66 +900,6 @@
 			y: 2.5d
 		}
 		{
-			dependencies: ["6D5C5742C4D89DE7", "53FCE9D4E524CFC2", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "1A48625C5C436191"
-			rewards: [
-				{
-					count: 2
-					id: "28A82A655EFE1659"
-					item: {
-						count: 1
-						id: "minecraft:golden_apple"
-					}
-					type: "item"
-				}
-				{
-					count: 8
-					id: "17CC5102E9613226"
-					item: {
-						count: 1
-						id: "irons_spellbooks:arcane_essence"
-					}
-					type: "item"
-				}
-				{
-					count: 8
-					id: "1FD141311455C14E"
-					item: {
-						count: 1
-						id: "minecraft:emerald"
-					}
-					type: "item"
-				}
-				{
-					count: 1
-					id: "31C60398A11247E4"
-					item: {
-						count: 1
-						id: "farmers_spell:wine_beef_stew"
-					}
-					type: "item"
-				}
-				{
-					id: "74EF5138049A0A9D"
-					type: "xp"
-					xp: 450
-				}
-			]
-			shape: "octagon"
-			size: 1.25d
-			tasks: [
-				{
-					entity: "irons_spellbooks:dead_king"
-					id: "0CD2B6AD5A75FEB3"
-					type: "kill"
-					value: 1L
-				}
-			]
-			x: 15.0d
-			y: -4.0d
-		}
-		{
 			dependencies: ["6561233A630DDBD8", "53FCE9D4E524CFC2", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "50322B861B4D2A8D"
@@ -990,48 +958,6 @@
 			]
 			x: 15.0d
 			y: 0.0d
-		}
-		{
-			dependencies: ["1A48625C5C436191", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "7FF27CA14535F1DA"
-			optional: true
-			rewards: [
-				{
-					count: 3
-					id: "54B9D81B56B2DE98"
-					item: {
-						count: 1
-						id: "irons_spellbooks:arcane_essence"
-					}
-					type: "item"
-				}
-				{
-					count: 16
-					id: "0C731BB6C6C0A2EE"
-					item: {
-						count: 1
-						id: "minecraft:bone"
-					}
-					type: "item"
-				}
-				{
-					id: "145183D86290EB2A"
-					type: "xp"
-					xp: 150
-				}
-			]
-			shape: "pentagon"
-			tasks: [
-				{
-					entity: "irons_spellbooks:necromancer"
-					id: "360CB6D6FB352AA2"
-					type: "kill"
-					value: 1L
-				}
-			]
-			x: 17.0d
-			y: -4.0d
 		}
 		{
 			dependencies: ["50322B861B4D2A8D", "130446D8A60FC0D2"]

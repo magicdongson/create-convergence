@@ -1,0 +1,8 @@
+{
+  "entities": [
+    "irons_spellbooks:citadel_keeper"
+  ],
+  "min_tier": 2,
+  "max_block_light": 0,
+  "vanilla_rule": true
+}

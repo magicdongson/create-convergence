@@ -1,0 +1,248 @@
+# How one player can get through the ages, step by step. Read by tools/route_check.py (the kinds are explained there) and nexustest/walk.py.
+# Owner: QA Engineer. The milestones come from the Progression Architect's route.json, this table adds every step between them. Ages IV to VII are not written yet.
+# age	kind	id	count	note
+0	mine	minecraft:oak_log	60	by hand
+0	make	minecraft:oak_planks	40	
+0	make	minecraft:stick	12	
+0	quest	fs.wood		
+0	make	minecraft:crafting_table	1	
+0	quest	fs.table		
+0	make	minecraft:wooden_pickaxe	1	
+0	quest	fs.pick		
+0	mine	minecraft:stone@minecraft:wooden_pickaxe	40	
+0	make	minecraft:stone_pickaxe	1	
+0	quest	fs.stone		
+0	make	minecraft:stone_sword	1	
+0	quest	fs.sword		
+0	make	minecraft:stone_axe	1	
+0	make	minecraft:furnace	2	one goes into the Firebox later
+0	quest	fs.furnace		
+0	mine	minecraft:coal_ore@minecraft:wooden_pickaxe	24	
+0	make	minecraft:torch	4	
+0	quest	fs.torch		
+0	make	minecraft:campfire	1	
+0	quest	fs.fire		
+0	mine	minecraft:sand	12	beach
+0	make	minecraft:glass	12	
+0	make	minecraft:glass_bottle	1	
+0	fill	minecraft:glass_bottle	1	at any water
+0	make	legendarysurvivaloverhaul:purified_water_bottle_from_smelting_potion	1	
+0	quest	fs.water		
+0	find	minecraft:white_wool	12	sheep, sheared or killed
+0	make	minecraft:white_bed	1	
+0	sleep	minecraft:white_bed		
+0	quest	fs.bed		
+0	quest	fs.death		
+0	mine	minecraft:iron_ore@minecraft:stone_pickaxe	80	
+0	make	minecraft:iron_ingot_from_smelting_raw_iron	80	
+0	quest	fs.iron		
+0	make	minecraft:shield	1	
+0	quest	fs.shield		
+0	hunt	minecraft:cow	12	
+0	make	legendarysurvivaloverhaul:canteen	1	
+0	quest	fs.canteen		
+0	mine	minecraft:andesite@minecraft:stone_pickaxe	110	
+0	quest	fs.andesite		
+0	quest	fs.now		
+0	make	minecraft:iron_nugget	12	
+0	make	create:crafting/materials/andesite_alloy	50	
+0	quest	a.alloy		
+0	close	create:andesite_alloy		
+I	make	create:crafting/kinetics/shaft	8	
+I	make	create:crafting/kinetics/cogwheel	6	
+I	quest	a.cog		
+I	make	create:crafting/kinetics/hand_crank	1	
+I	quest	a.crank		
+I	strip	minecraft:oak_log@minecraft:stone_axe	12	
+I	make	create:item_application/andesite_casing_from_log	12	
+I	quest	a.casing		
+I	make	create:crafting/kinetics/water_wheel	1	
+I	quest	a.wheel		
+I	make	minecraft:oak_slab	1	
+I	make	create:crafting/kinetics/windmill_bearing	1	
+I	quest	a.windmill		
+I	make	minecraft:iron_block	1	
+I	make	create:crafting/kinetics/mechanical_press	1	
+I	quest	a.press		
+I	make	create:pressing/iron_ingot	36	
+I	quest	a.sheet		
+I	make	create:crafting/kinetics/basin	1	
+I	quest	b.basin		
+I	make	convergence:compacting/iron_pickaxe_head	1	press over the basin
+I	find	minecraft:string	3	spiders
+I	make	create_wt:handle/handle_from_string	1	
+I	make	create_wt:dependencies/minecraft/iron_pickaxe	1	at the crafting table; the anvil comes later
+I	quest	a.pick		
+I	mine	minecraft:gold_ore@minecraft:iron_pickaxe	8	
+I	make	minecraft:gold_ingot_from_smelting_raw_gold	8	
+I	make	create:pressing/gold_ingot	6	
+I	make	create:crafting/kinetics/wrench	1	
+I	quest	a.wrench		
+I	make	create:crafting/kinetics/goggles	1	
+I	quest	a.goggles		
+I	make	create:crafting/kinetics/millstone	1	
+I	quest	a.mill		
+I	make	create:crafting/kinetics/propeller	1	
+I	make	create:crafting/kinetics/encased_fan	1	
+I	quest	a.fan		
+I	make	create:crafting/kinetics/mechanical_drill	1	
+I	quest	a.drill		
+I	make	create:crafting/kinetics/mechanical_saw	1	
+I	quest	a.saw		
+I	make	create:crafting/kinetics/depot	1	
+I	quest	a.depot		
+I	find	minecraft:kelp	6	sea
+I	make	minecraft:dried_kelp_from_smelting	6	
+I	make	create:crafting/kinetics/belt_connector	1	
+I	quest	a.belt		
+I	make	create:crafting/kinetics/chute	1	
+I	quest	a.chute		
+I	mine	create:zinc_ore@minecraft:iron_pickaxe	8	
+I	make	create:smelting/zinc_ingot_from_raw_ore	8	
+I	quest	a.zinc		
+I	mine	minecraft:clay	6	river
+I	make	minecraft:brick	24	
+I	make	minecraft:bricks	5	
+I	make	minecraft:iron_bars	1	
+I	make	firebox:firebox	1	
+I	quest	b.firebox		
+I	make	create:crafting/kinetics/whisk	1	
+I	make	create:crafting/kinetics/mechanical_mixer	1	
+I	quest	b.mixer		
+I	make	minecraft:bucket	2	one for water, one for lava
+I	find	minecraft:flint	1	gravel
+I	make	minecraft:flint_and_steel	1	
+I	go	minecraft:the_nether		
+I	quest	b.portal		
+I	mine	minecraft:netherrack@minecraft:iron_pickaxe	4	
+I	make	create:crafting/kinetics/empty_blaze_burner	1	
+I	quest	b.empty		
+I	catch	minecraft:blaze@create:empty_blaze_burner	1	at a fortress
+I	quest	b.burner		
+I	go	minecraft:overworld		
+I	kill	undead_revamp2:thedungeon@1		the deed beside the main line
+I	quest	z.dungeon		
+I	close	create:blaze_burner		
+# Ages II and III are the Progression Architect's (edbb117)
+II	mine	minecraft:oak_log	40	by hand
+II	make	minecraft:oak_planks	36	
+II	mine	minecraft:copper_ore@minecraft:stone_pickaxe	6	
+II	make	minecraft:copper_ingot_from_smelting_raw_copper	8	
+II	make	create:mixing/brass_ingot	8	needs the burner
+II	quest	b.brass		
+II	make	create:pressing/brass_ingot	12	
+II	quest	b.sheet		
+II	strip	minecraft:oak_log@minecraft:stone_axe	1	
+II	make	create:item_application/brass_casing_from_log	1	
+II	quest	b.casing		
+II	mine	minecraft:redstone_ore@minecraft:iron_pickaxe	26	
+II	go	minecraft:the_nether		
+II	mine	minecraft:nether_quartz_ore@minecraft:iron_pickaxe	8	
+II	go	minecraft:overworld		
+II	mine	minecraft:sugar_cane	6	
+II	make	minecraft:paper	2	3 for the book of Age III
+II	mine	minecraft:sand	1	beach
+II	make	create:crafting/materials/sand_paper	1	
+II	make	create:crafting/materials/rose_quartz	3	
+II	make	create:sandpaper_polishing/rose_quartz	3	by hand
+II	make	create:crafting/materials/electron_tube	3	
+II	make	create:crafting/kinetics/brass_hand	3	
+II	make	create:crafting/kinetics/deployer	3	one each for cogwheel, large cogwheel and nugget
+II	quest	b.deployer		
+II	mine	subterrous:deepslate_wolfram_ore@minecraft:iron_pickaxe	2	deep down
+II	make	subterrous:wolfram_ingot_from_smelting_raw_wolfram	2	
+II	quest	a.wolfram		
+II	make	subterrous:wolfram_nugget	2	
+II	make	create:pressing/gold_ingot	1	
+II	make	create:crafting/kinetics/shaft	2	
+II	make	create:crafting/kinetics/cogwheel	15	
+II	make	create:crafting/kinetics/large_cogwheel	15	
+II	make	create:sequenced_assembly/precision_mechanism	3	3 tries for one; a found one does not count
+II	quest	b.precision		
+II	kill	legendary_monsters:posessed_paladin@2		the deed beside the main line
+II	close	create:precision_mechanism		
+III	mine	minecraft:iron_ore@minecraft:stone_pickaxe	17	
+III	make	minecraft:iron_ingot_from_smelting_raw_iron	17	
+III	mine	minecraft:andesite@minecraft:stone_pickaxe	32	
+III	make	minecraft:iron_nugget	5	
+III	make	create:crafting/materials/andesite_alloy	20	
+III	make	create:pressing/iron_ingot	10	
+III	make	createaddition:crafting/rolling_mill	1	
+III	quest	e.rolling		
+III	mine	subterrous:deepslate_wolfram_ore@minecraft:iron_pickaxe	4	deep down
+III	make	subterrous:wolfram_ingot_from_smelting_raw_wolfram	4	
+III	make	convergence:rolling/wolfram_rod	1	
+III	quest	e.rod		
+III	mine	minecraft:copper_ore@minecraft:stone_pickaxe	22	
+III	make	minecraft:copper_ingot_from_smelting_raw_copper	42	
+III	make	create:pressing/copper_ingot	23	
+III	make	createaddition:rolling/copper_plate	20	
+III	quest	e.wire		
+III	make	createaddition:rolling/iron_ingot	1	
+III	make	createaddition:crafting/spool	1	24 at once
+III	make	createaddition:crafting/copper_spool	10	4 for the alternator, 3 each for motor and coil
+III	quest	e.spool		
+III	mine	create:zinc_ore@minecraft:iron_pickaxe	10	
+III	make	create:smelting/zinc_ingot_from_raw_ore	10	
+III	make	create:mixing/brass_ingot	7	
+III	strip	minecraft:oak_log@minecraft:stone_axe	6	
+III	make	create:item_application/brass_casing_from_log	6	
+III	make	create:crafting/materials/rose_quartz	5	
+III	make	create:sandpaper_polishing/rose_quartz	5	by hand
+III	make	create:crafting/materials/electron_tube	5	
+III	make	minecraft:crafting_table	5	
+III	make	create:crafting/kinetics/mechanical_crafter	5	15 of them; the alternator fills 13
+III	quest	b.crafter		
+III	go	minecraft:the_nether		
+III	quest	bn.intro		
+III	mine	betternether:cincinnasite_ore@minecraft:iron_pickaxe	5	
+III	quest	bn.cinc		
+III	make	betternether:cincinnasite_ingot_from_shard_smelting	6	
+III	quest	bn.ingot		
+III	go	minecraft:overworld		
+III	make	createaddition:mechanical_crafting/alternator	1	
+III	quest	e.alt		
+III	hunt	minecraft:slime	2	swamp
+III	make	createaddition:rolling/copper_ingot	1	
+III	make	createaddition:crafting/connector	1	3 at once
+III	quest	e.connector		
+III	make	createaddition:pressing/zinc_ingot	3	
+III	make	minecraft:redstone_torch	3	
+III	make	createaddition:crafting/capacitor_1	3	1 for the motor, 2 for the coil
+III	quest	e.cap		
+III	make	create:pressing/brass_ingot	6	
+III	make	createaddition:mechanical_crafting/electric_motor	1	
+III	quest	e.motor		
+III	make	minecraft:lever	1	
+III	make	minecraft:book	1	
+III	make	immersiveengineering:crafting/manual	1	
+III	quest	ie.intro		
+III	mine	immersiveengineering:ore_aluminum@minecraft:stone_pickaxe	1	
+III	mine	immersiveengineering:ore_lead@minecraft:iron_pickaxe	1	
+III	mine	immersiveengineering:ore_nickel@minecraft:iron_pickaxe	1	
+III	mine	immersiveengineering:ore_silver@minecraft:iron_pickaxe	2	
+III	quest	ie.ores		
+III	make	immersiveengineering:smelting/ingot_silver3	1	
+III	mine	minecraft:gold_ore@minecraft:iron_pickaxe	6	
+III	make	minecraft:gold_ingot_from_smelting_raw_gold	6	
+III	make	createaddition:mixing/electrum	1	
+III	quest	e.electrum		
+III	make	createaddition:pressing/electrum_ingot	1	
+III	make	createaddition:rolling/electrum_plate	1	
+III	quest	e.electrumwire		
+III	find	irons_spellbooks:arcane_essence	1	any magic tower or its wizard
+III	quest	m.essence		
+III	hunt	subterrous:sparkslime	11	deep caves
+III	make	minecraft:copper_block	1	
+III	make	irons_spellbooks:energized_core	1	
+III	quest	m.core		
+III	make	subterrous:wolfram_nugget	3	
+III	make	create:pressing/gold_ingot	5	
+III	make	create:crafting/kinetics/shaft	4	
+III	make	create:crafting/kinetics/cogwheel	25	
+III	make	create:crafting/kinetics/large_cogwheel	25	
+III	make	create:sequenced_assembly/precision_mechanism	5	5 tries for two
+III	make	createaddition:mechanical_crafting/tesla_coil	1	
+III	quest	e.tesla		
+III	kill	legendary_monsters:withered_abomination@3		the deed beside the main line
+III	close	createaddition:tesla_coil		

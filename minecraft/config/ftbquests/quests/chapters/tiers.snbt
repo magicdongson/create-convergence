@@ -1,0 +1,438 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "tiers"
+	group: "75A280F0B5214E12"
+	icon: {
+		id: "minecraft:clock"
+	}
+	id: "0F95E63645796E59"
+	images: [
+		{
+			height: 1.805d
+			image: "convergence:textures/quests/bn_tiers.png"
+			rotation: 0.0d
+			width: 9.625d
+			x: 12.0d
+			y: -2.577d
+		}
+	]
+	order_index: 48
+	progression_mode: "flexible"
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "0C4F40C42C3FCCDD"
+			linked_quest: "1D6C7054657F37F2"
+			x: 3.375d
+			y: 2.5d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "5F9B2700EC97C89C"
+			linked_quest: "53DFCAE457FAA3AD"
+			x: 4.625d
+			y: 2.5d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "4FA363C8A25E4CD7"
+			linked_quest: "57FB569AB41F5194"
+			x: 7.375d
+			y: 2.5d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6F95AB53305BF27A"
+			linked_quest: "52293BB1F97A2C6E"
+			x: 8.625d
+			y: 2.5d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "53C00DD62D83AE46"
+			linked_quest: "24F64588B713CDCE"
+			x: 12.0d
+			y: 2.5d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "782B8C5620C8BCD5"
+			linked_quest: "06DA636815DA29B4"
+			x: 14.75d
+			y: 2.5d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3ED6CC275D733F12"
+			linked_quest: "2D5A232E635CAEB0"
+			x: 16.0d
+			y: 2.5d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "63AB0C9B4DB38EB0"
+			linked_quest: "1A48625C5C436191"
+			x: 17.25d
+			y: 2.5d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "57B762F83C61197C"
+			linked_quest: "234C964128AB7FC3"
+			x: 19.375d
+			y: 2.5d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3CD8640F759E1161"
+			linked_quest: "5AB81E181C9CC905"
+			x: 20.625d
+			y: 2.5d
+			shape: "octagon"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3E312A7D45240EE1"
+			linked_quest: "77619181B6CF1C65"
+			x: 24.0d
+			y: 2.5d
+			shape: "octagon"
+			size: 1.0d
+		}
+	]
+	quests: [
+		{
+			dependencies: ["4C8B593C2AC9F143", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:white_bed"
+			}
+			id: "1B8701E0BB0227C7"
+			rewards: [
+				{
+					count: 8
+					id: "22B685C4E0E2E2CA"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "2CE980DDF077D177"
+					item: {
+						count: 1
+						id: "minecraft:cookie"
+					}
+					type: "item"
+				}
+				{
+					id: "554A8F94B2CD3C5A"
+					type: "xp"
+					xp: 10
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "7A9694DBFEBBCD20"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1B8701E0BB0227C7", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:rotten_flesh"
+			}
+			id: "381F9138DBD6D69E"
+			rewards: [
+				{
+					count: 24
+					id: "2B658F882E2C5FC8"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "252912EEDF66A954"
+					item: {
+						count: 1
+						id: "farmersdelight:beef_stew"
+					}
+					type: "item"
+				}
+				{
+					id: "684C81D6A679B52C"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					advancement: "worldtiers:tier_1"
+					criterion: ""
+					id: "10150865C2E4E2D9"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["381F9138DBD6D69E", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:blaze_powder"
+			}
+			id: "738DAFB2ED0ABB03"
+			rewards: [
+				{
+					count: 24
+					id: "702FCDA75B067874"
+					item: {
+						count: 1
+						id: "minecraft:arrow"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "7128100CA59601B1"
+					item: {
+						count: 1
+						id: "mynethersdelight:hot_wings"
+					}
+					type: "item"
+				}
+				{
+					id: "599B4B248D5323C8"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					advancement: "worldtiers:tier_2"
+					criterion: ""
+					id: "2F39B0C44A491BEF"
+					type: "advancement"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["738DAFB2ED0ABB03", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:ender_eye"
+			}
+			id: "0BA9513AC5E2281B"
+			rewards: [
+				{
+					count: 4
+					id: "3A3D77AF01F4DCA8"
+					item: {
+						count: 1
+						id: "minecraft:golden_carrot"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "488C77B4CE485130"
+					item: {
+						count: 1
+						id: "minecraft:lantern"
+					}
+					type: "item"
+				}
+				{
+					id: "190FE3678053B2C2"
+					type: "xp"
+					xp: 90
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					advancement: "worldtiers:tier_3"
+					criterion: ""
+					id: "50CAEC62C4E662AC"
+					type: "advancement"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0BA9513AC5E2281B", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:chorus_fruit"
+			}
+			id: "344CC54F70CCB10E"
+			rewards: [
+				{
+					count: 1
+					id: "72C83600F8A0DC9F"
+					item: {
+						count: 1
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "1EAC36B084BE8ADA"
+					item: {
+						count: 1
+						id: "farmersdelight:steak_and_potatoes"
+					}
+					type: "item"
+				}
+				{
+					id: "46093F9D28CE95C0"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					advancement: "worldtiers:tier_4"
+					criterion: ""
+					id: "5F3030843CA981EE"
+					type: "advancement"
+				}
+			]
+			x: 16.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["344CC54F70CCB10E", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:iron_sword"
+			}
+			id: "6AA55B08F461EFF7"
+			rewards: [
+				{
+					count: 2
+					id: "31D67E2B4F150F3B"
+					item: {
+						count: 1
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "1418006CC66EB0F8"
+					item: {
+						count: 1
+						id: "farmersdelight:steak_and_potatoes"
+					}
+					type: "item"
+				}
+				{
+					id: "5CA40A2DC5F780FB"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					advancement: "worldtiers:tier_5"
+					criterion: ""
+					id: "75536AA411EBEC74"
+					type: "advancement"
+				}
+			]
+			x: 20.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6AA55B08F461EFF7", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:nether_star"
+			}
+			id: "645597D6E3522218"
+			rewards: [
+				{
+					count: 3
+					id: "78D6DD7AE64EC630"
+					item: {
+						count: 1
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "79A877C9AB4AAE01"
+					item: {
+						count: 1
+						id: "farmersdelight:honey_glazed_ham"
+					}
+					type: "item"
+				}
+				{
+					id: "350C14BCB012467C"
+					type: "xp"
+					xp: 180
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					advancement: "worldtiers:tier_6"
+					criterion: ""
+					id: "5321A2E1366C578D"
+					type: "advancement"
+				}
+			]
+			x: 24.0d
+			y: 0.0d
+		}
+	]
+}

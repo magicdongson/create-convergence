@@ -13,13 +13,41 @@
 			image: "convergence:textures/quests/bn_first.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: 7.0d
-			y: -4.327d
+			x: 8.25d
+			y: -6.827d
 		}
 	]
 	order_index: 2
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "26CBC604E12A2718"
+			linked_quest: "53D86D3344753DA7"
+			x: 16.5d
+			y: 0.0d
+			shape: "gear"
+			size: 1.5d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3897CC716F13ACCE"
+			linked_quest: "43AAB140AF110519"
+			x: 16.5d
+			y: -2.0d
+			shape: "rsquare"
+			size: 1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "596DBE83A3518998"
+			linked_quest: "1B8701E0BB0227C7"
+			x: 16.5d
+			y: -4.0d
+			shape: "gear"
+			size: 1.0d
+		}
+	]
 	quests: [
 		{
 			icon: {

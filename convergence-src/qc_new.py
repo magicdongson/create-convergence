@@ -4,15 +4,7 @@ U, E, A, F, N, S = "upfall:", "create_enchantment_industry:", "arsdelight:", "fa
 
 art.strip("st_upfall", "Above netherite", [(U + "nimbusite_ingot", "Nimbusite"), (U + "levitite_ingot", "Sky Levitite"), (U + "kairite_gear", "Kairite")], (130, 205, 250))
 chapter("upfall", "&bThe Upfall", U + "skyward_key", "world", "Where the sky falls upward", [
-    Q("uf.key", f"item:{U}skyward_key", None, "The way up. You need an elytra, a Nether Star, four feathers and a block of &bLevitite&r, the crystal that lifts your airships.\n"
-      "@card:upfall:skyward_key",
-      ["k.levitite", "be.intro"], 0, 0, size=1.25, sh="hexagon", xp=150),
-    Q("uf.frame", f"item:{U}halo_frame", None, "Glass and purpur around one &5Aeternium Ingot&r. Each craft gives you eight.\n"
-      "@card:upfall:halo_frame", ["uf.key", "be.aet"], 2, 0, xp=150),
-    Q("uf.enter", "dim:upfall:the_upfall", "Fall Upward", "Carry the frames up by airship, build the ring in the Overworld &6above Y 200&r and use the Skyward Key on it. Then step in and hold on.\n"
-      "@img:st_upfall",
-      "uf.frame", 4, 0, size=1.75, sh="gear", icon=U + "halo_frame", xp=250),
-    Q("uf.compass", f"item:{U}updraft_compass", None, "Follow it to the nearest updraft, a column of mist. Walk in and it carries you up.", "uf.nimb", 8, -3),
+    Q("uf.compass", f"item:{U}updraft_compass", None, "Follow it to the nearest updraft, a column of mist. Walk in and it carries you up. A &6Gimbal Sensor&r sits in the middle.", ["uf.nimb", "k.gimbal"], 8, -3),
     Q("uf.flask", f"item:{U}nimbus_flask", None, "Falling? Use it. A small cloud appears under your feet. Always keep one in your hotbar.", "uf.enter", 4, -2),
     Q("uf.berry", f"item:{U}cloudberry", None, "Pick them from the bushes on the islands. They work in any recipe that takes berries.", "uf.enter", 4, 2),
     Q("uf.tart", f"item:{U}cloudberry_tart", None, "Three cloudberries, sugar, an egg and wheat.", "uf.berry", 4, 4, opt=True),
@@ -22,7 +14,7 @@ chapter("upfall", "&bThe Upfall", U + "skyward_key", "world", "Where the sky fal
       "@card:convergence:crushing/upfall_nimbusite_ore", "uf.enter", 6.5, 0, size=1.25, sh="hexagon", xp=150),
     Q("uf.ntemp", f"item:{U}nimbusite_upgrade_smithing_template", None, "Search Drifting Ruins and Pearl Aeries, or buy it from a Loftkin. Copy it with seven diamonds and a Pearlstone.", "uf.hamlet", 0, 3, xp=100),
     Q("uf.narmor", f"item:{U}nimbusite_chestplate", "Nimbusite Armor", "A netherite chestplate, the template and a Nimbusite Ingot at a Smithing Table. Your first step above netherite.", ["uf.nimb", "uf.ntemp"], 6.5, 5.5, size=1.25, sh="gear", xp=250),
-    Q("uf.kairite", f"item:{U}kairite_gear", None, "Go to the Rustworks and watch the ore. Hit it &6at the moment it flares&r and it drops a whole gear. If you miss you get dust, and nine dust make a gear as well.", "uf.enter", 6, -5, xp=80),
+    Q("uf.kairite", f"item:{U}kairite_gear", None, "Go to the Rustworks and watch the ore. Hit it &6at the moment it flares&r and it drops a whole gear. If you miss you get dust, and nine dust make a gear as well. The &dCreative Blaze Cake&r takes one gear, so keep it.", "uf.enter", 6, -5, xp=80),
     Q("uf.mask", f"item:{U}veil_mask", None, "Find the blueprint in a Stalled Engine. Join it with an iron helmet and a Kairite Gear at a Smithing Table. Now you can breathe in Veil Gas.", "uf.kairite", 8, -5, xp=80),
     Q("uf.watch", f"item:{U}phase_watch", None, "The same again with a clock. It shows what hour it is for the Chronospire, a tower that turns with the day.", "uf.kairite", 6, -7),
     Q("uf.glass", f"item:{U}rewinding_hourglass", None, "Solve the puzzles in a Chronospire and open its vault at the top.", "uf.watch", 8, -7, xp=150),
@@ -39,7 +31,8 @@ chapter("upfall", "&bThe Upfall", U + "skyward_key", "world", "Where the sky fal
     Q("uf.heart", f"item:{U}fold_heart", None, "Take it from the Warden when it falls. It is still turning.", "uf.warden", 15.5, -2.5, xp=300),
     Q("uf.source", f"item:{U}lumen_shard", None, "Break the crystal clusters in a Crystal Grotto. An Imbuement Chamber turns one into a &dSource Gem&r with half the usual Source.\n"
       "@card:convergence:imbuement/source_gem_from_lumen_shard", "uf.enter", 2, -2),
-], xp=60, accent=(130, 205, 250), icons=[U + "skyward_key", U + "nimbusite_ingot"])
+], xp=60, accent=(130, 205, 250), icons=[U + "skyward_key", U + "nimbusite_ingot"],
+   links=[("uf.enter", 3.0, 1.5, {"shape": "gear", "size": 1.75})])
 
 art.strip("st_xp", "Liquid experience", [(E + "experience_bucket", "Experience"), (E + "enchanting_template", "Template"), (E + "experience_cake", "Enchanting Cake")], (150, 225, 70))
 chapter("xpworks", "&aEnchantment Industry", E + "blaze_enchanter", "tech", "Liquid experience and enchanting Blazes", [

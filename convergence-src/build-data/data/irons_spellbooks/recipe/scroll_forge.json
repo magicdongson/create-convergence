@@ -9,7 +9,7 @@
       "item": "minecraft:crying_obsidian"
     },
     "B": {
-      "item": "create:brass_casing"
+      "item": "create_wizardry:arcane_casing"
     }
   },
   "pattern": [

@@ -14,12 +14,27 @@
 			rotation: 0.0d
 			width: 9.625d
 			x: 5.0d
-			y: -6.327d
+			y: -6.527d
 		}
 	]
 	order_index: 12
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "6DEB358D28A6B484"
+			linked_quest: "7B90B2FBE6D4B56A"
+			x: 3.0d
+			y: -1.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "6289AEC359859B73"
+			linked_quest: "0709EC0744B6ACAF"
+			x: -1.0d
+			y: -3.7d
+		}
+	]
 	quests: [
 		{
 			dependencies: ["6D5C5742C4D89DE7", "130446D8A60FC0D2"]
@@ -229,72 +244,6 @@
 		{
 			dependencies: ["3E47C85057E5C8CD", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
-			id: "2E0EF5924DA96B18"
-			rewards: [
-				{
-					count: 3
-					id: "529108F8250859CC"
-					item: {
-						count: 1
-						id: "irons_spellbooks:arcane_essence"
-					}
-					type: "item"
-				}
-				{
-					id: "50B6391CF5E0E4E9"
-					type: "xp"
-					xp: 40
-				}
-			]
-			tasks: [
-				{
-					id: "79540669D6684534"
-					item: {
-						count: 1
-						id: "irons_spellbooks:arcane_ingot"
-					}
-					type: "item"
-				}
-			]
-			x: 3.0d
-			y: -1.0d
-		}
-		{
-			dependencies: ["3E47C85057E5C8CD", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "2F60660B45850A8A"
-			rewards: [
-				{
-					count: 1
-					id: "0E63A4935EBB719F"
-					item: {
-						count: 1
-						id: "minecraft:diamond"
-					}
-					type: "item"
-				}
-				{
-					id: "53821E8BE52876E3"
-					type: "xp"
-					xp: 40
-				}
-			]
-			tasks: [
-				{
-					id: "09770AD4FEECB203"
-					item: {
-						count: 1
-						id: "irons_spellbooks:mana_ring"
-					}
-					type: "item"
-				}
-			]
-			x: -1.0d
-			y: -2.0d
-		}
-		{
-			dependencies: ["2F60660B45850A8A", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
 			id: "754A5E771C61EFCF"
 			rewards: [
 				{
@@ -332,7 +281,7 @@
 				}
 			]
 			x: -1.0d
-			y: -4.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["3E47C85057E5C8CD", "130446D8A60FC0D2"]
@@ -456,7 +405,7 @@
 			y: -2.5d
 		}
 		{
-			dependencies: ["2E0EF5924DA96B18", "130446D8A60FC0D2"]
+			dependencies: ["3E47C85057E5C8CD", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "774E94A30B078565"
 			optional: true
@@ -614,7 +563,7 @@
 			y: 3.5d
 		}
 		{
-			dependencies: ["077905B592676E7F", "0FCDFD097B46F107", "130446D8A60FC0D2"]
+			dependencies: ["077905B592676E7F", "0FAFCB258157885B", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			icon: {
 				id: "irons_spellbooks:upgrade_orb"

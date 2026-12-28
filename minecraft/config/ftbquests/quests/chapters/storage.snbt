@@ -14,12 +14,20 @@
 			rotation: 0.0d
 			width: 9.625d
 			x: 5.0d
-			y: -5.527d
+			y: -6.027d
 		}
 	]
 	order_index: 24
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "6C83E3F1CA77FD2C"
+			linked_quest: "17BFC59148D34EB5"
+			x: 4.0d
+			y: -3.2d
+		}
+	]
 	quests: [
 		{
 			dependencies: ["17BFC59148D34EB5", "130446D8A60FC0D2"]
@@ -292,41 +300,6 @@
 				}
 			]
 			x: 2.0d
-			y: -3.2d
-		}
-		{
-			dependencies: ["5B344697FA1331D1", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "06CDD858194E7B44"
-			optional: true
-			rewards: [
-				{
-					count: 6
-					id: "3CA6CB97AE80BC9E"
-					item: {
-						count: 1
-						id: "minecraft:copper_ingot"
-					}
-					type: "item"
-				}
-				{
-					id: "440E7CBB2B591631"
-					type: "xp"
-					xp: 40
-				}
-			]
-			shape: "diamond"
-			tasks: [
-				{
-					id: "41954DD1A1610036"
-					item: {
-						count: 1
-						id: "create:item_vault"
-					}
-					type: "item"
-				}
-			]
-			x: 4.0d
 			y: -3.2d
 		}
 		{

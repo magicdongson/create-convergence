@@ -1,5 +1,5 @@
 {
- "_doc": "Modular tools: which head makes which tool, what repairs it, and the handles. Read by Modular.java, gen/modules/85i_modular_tools.py (recipes, tags) and alloygear/art/handles.py. types: ingots in a head of that shape, also what a full repair costs. tools: metal = what the Mechanical Press repairs with (#tag or item), head and tool with {} for the shape, heads = shapes whose head has another name, types = shapes other than the five usual ones, units = other ingot counts, handle = a fresh head only makes this tool with that handle, self_repair = the metal's own slow repair (1 point at a time) keeps working. handles: attribute + operation + amount while the tool is held in the main hand, spare = chance that a point of wear is skipped, xp = extra experience from mining and kills. The server's rules are in config/alloygear-server.toml (ModularConfig.java).",
+ "_doc": "Modular tools: which head makes which tool, what repairs it, and the handles. Read by Modular.java, gen/modules/85i_modular_tools.py (recipes, tags) and alloygear/art/handles.py. types: ingots in a head of that shape, also what a full repair costs. tools: metal = what the Mechanical Press repairs with (#tag or item), head and tool with {} for the shape, heads = shapes whose head has another name, types = shapes other than the five usual ones, units = other ingot counts, handle = a fresh head only makes this tool with that handle, old = no longer made, but pieces that exist keep their head, handle and repair, self_repair = the metal's own slow repair (1 point at a time) keeps working. handles: attribute + operation + amount while the tool is held in the main hand, spare = chance that a point of wear is skipped, xp = extra experience from mining and kills. The server's rules are in config/alloygear-server.toml (ModularConfig.java).",
  "types": {"sword": 2, "pickaxe": 3, "axe": 3, "shovel": 1, "hoe": 2, "glaive": 3, "katana": 3, "hammer": 3, "mace": 3},
  "usual": ["sword", "pickaxe", "axe", "shovel", "hoe"],
  "weapons": ["glaive", "katana", "hammer", "mace"],
@@ -21,7 +21,7 @@
   {"metal": "#c:gems/diamond", "head": "create_wt:diamond_{}_head", "tool": "minecraft:diamond_{}"},
   {"metal": "#c:ingots/netherite", "head": "create_wt:netherite_{}_head", "tool": "minecraft:netherite_{}"},
   {"metal": "#c:ingots/steel", "head": "create_wt:steel_{}_head", "tool": "alloyed:steel_{}"},
-  {"metal": "#c:ingots/steel", "head": "create_wt:steel_{}_head", "tool": "immersiveengineering:{}_steel", "handle": "alloygear:treated_handle"},
+  {"metal": "#c:ingots/steel", "head": "create_wt:steel_{}_head", "tool": "immersiveengineering:{}_steel", "old": true},
   {"metal": "#c:ingots/silver", "head": "alloygear:silver_{}_head", "tool": "oreganized:silver_{}"},
   {"metal": "#c:ingots/electrum", "head": "alloygear:electrum_{}_head", "tool": "oreganized:electrum_{}"},
   {"metal": "#c:ingots/tungsten", "head": "alloygear:wolfram_{}_head", "tool": "subterrous:wolfram_{}"},

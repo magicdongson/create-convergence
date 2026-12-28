@@ -27,7 +27,7 @@ SWAPS = [
     (IA + "frozen_jacket_modifier", MC + "blue_ice", "irons_spellbooks:frozen_bone"),
     (IA + "spiral_tip_modifier", "#c:ingots/iron", "#c:ingots/tungsten"),
     (IA + "steel_core_modifier", "#c:storage_blocks/iron", "#c:ingots/steel"),
-    (IA + "bayonet_attachment_modifier", MC + "iron_sword", IE + "sword_steel"),
+    (IA + "bayonet_attachment_modifier", MC + "iron_sword", "alloyed:steel_sword"),
     (IA + "buffer_spring_modifier", "#c:ingots/iron", "#c:rods/steel"),
     (IA + "gun_oil_modifier", MC + "honey_bottle", IE + "plantoil_bucket"),
     (IA + "gas_vent_modifier", MC + "hopper", CR + "fluid_valve"),
@@ -44,7 +44,8 @@ SWAPS = [
     (IE + "crafting/earmuffs", "#minecraft:wool", "naturalist:fur"),
     ("aeronauticswinds:thermometer", CR + "brass_sheet", "#c:plates/constantan"),
     ("cataclysm:mechanical_fusion_anvil", MC + "redstone_block", "#c:ingots/uranium"),
-    ("cataclysm:laser_gatling", MC + "redstone", "createaddition:capacitor"),
+    ("cataclysm:mechanical_fusion_anvil", MC + "anvil", "irons_spellbooks:arcane_anvil"),
+    ("cataclysm:laser_gatling", MC + "redstone", IE + "component_electronic_adv"),
     ("icys-better-horses:upgraded_saddle", MC + "copper_ingot", "#c:plates/steel"),
     ("backpacked:backpack_dock", MC + "hopper", CR + "andesite_funnel"),
     ("ec_ad:chorus_scythe", "#c:ingots/gold", "betterend:thallasium_ingot"),
@@ -95,10 +96,12 @@ def build(g):
         g.write(rid, r)
     for s in SWAPS:
         swap(*s)
-    # a lead battery: steel case, lead plates
+    # a lead battery: steel case, lead plates, and the circuits of the heavy industry
     r = g.written.pop("createaddition:crafting/modular_accumulator")
     r["pattern"] = ["SRS", "CBC", "LWL"]
     r["key"]["L"] = g.I("#c:plates/lead")
+    assert r["key"]["C"] == {"item": "createaddition:capacitor"}, r["key"]
+    r["key"]["C"] = g.I("immersiveengineering:component_electronic")
     g.write("createaddition:crafting/modular_accumulator", r)
 
     # ---- ways round the machines: sheets by hand, and Iron's tables without the parts we ask for

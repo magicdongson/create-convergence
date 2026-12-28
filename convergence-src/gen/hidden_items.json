@@ -53,6 +53,7 @@
 "ars_nouveau:debug": "creative/admin tool",
 "ars_nouveau:drygmy_stone": "placed only by using its charm on a block; item form has no source",
 "ars_nouveau:mage_block": "unused/technical, no source in data or code",
+"ars_nouveau:planarium_projector": "inner block of the Planarium, no name, no source",
 "ars_nouveau:portal": "unused/technical, no source in data or code",
 "ars_nouveau:whirlisprig_flower": "placed only by using its charm on a block; item form has no source",
 "ars_nouveau:wixie_cauldron": "placed only by using its charm on a block; item form has no source",

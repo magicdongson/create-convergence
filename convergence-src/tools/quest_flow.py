@@ -162,7 +162,7 @@ Q, item = {}, {}
 for c in E.CH:
     for q in c["quests"]:
         Q[q["key"]] = (c["key"], set(q["deps"]))
-        for t in q["task"].split("+") if q["task"].startswith("item") else []:
+        for t in q["task"].split("+") if q["task"].startswith("item") and q["sub"] != "Factory" else []:  # a factory asks for its input, it does not teach it
             item.setdefault(t.replace("item:", "", 1).split("*")[0], q["key"])
 
 

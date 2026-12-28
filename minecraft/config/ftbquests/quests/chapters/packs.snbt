@@ -19,7 +19,15 @@
 	]
 	order_index: 16
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "573674DC079C9696"
+			linked_quest: "17BFC59148D34EB5"
+			x: -2.0d
+			y: 0.0d
+		}
+	]
 	quests: [
 		{
 			dependencies: ["4946A7A58B3D0CF2", "130446D8A60FC0D2"]
@@ -359,41 +367,6 @@
 			]
 			x: 4.0d
 			y: 3.0d
-		}
-		{
-			dependencies: ["057D872EB7A79DD5", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "5D6B1CF5C2EF9273"
-			optional: true
-			rewards: [
-				{
-					count: 3
-					id: "3DF04819501253D8"
-					item: {
-						count: 1
-						id: "legendarysurvivaloverhaul:bandage"
-					}
-					type: "item"
-				}
-				{
-					id: "73301E5954C5B54A"
-					type: "xp"
-					xp: 30
-				}
-			]
-			shape: "diamond"
-			tasks: [
-				{
-					id: "01F86425E23C771A"
-					item: {
-						count: 1
-						id: "create:item_vault"
-					}
-					type: "item"
-				}
-			]
-			x: -2.0d
-			y: 0.0d
 		}
 		{
 			dependencies: ["057D872EB7A79DD5", "130446D8A60FC0D2"]

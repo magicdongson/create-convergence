@@ -62,14 +62,18 @@
 ]
 ],
 "advancednetherite irons_spellbooks": [
-1,
+3,
 [
+"advancednetherite:netherite_gold_ingot",
+"advancednetherite:netherite_gold_ingot",
 "supergear:convergent_alloy"
 ]
 ],
 "advancednetherite occultism": [
-1,
+3,
 [
+"advancednetherite:netherite_emerald_ingot",
+"advancednetherite:netherite_emerald_ingot",
 "supergear:convergent_alloy"
 ]
 ],
@@ -126,23 +130,17 @@
 ]
 ],
 "advancednetherite upfall": [
-5,
+7,
 [
-"supergear:convergence_boots_frame",
-"supergear:convergence_chestplate_frame",
-"supergear:convergent_alloy"
+"advancednetherite:netherite_diamond_ingot",
+"advancednetherite:netherite_diamond_ingot",
+"supergear:convergence_boots_frame"
 ]
 ],
 "aeronautics ars_nouveau": [
 1,
 [
 "ars_nouveau:belt_of_levitation"
-]
-],
-"aeronautics betterend": [
-1,
-[
-"cataclysm:void_eye"
 ]
 ],
 "aeronautics cataclysm": [
@@ -154,15 +152,22 @@
 "aeronautics create": [
 32,
 [
+"aeronautics:end_stone_powder",
 "aeronautics:levitite_blend",
-"cataclysm:void_eye",
-"aeronautics:levitite"
+"aeronautics:smart_propeller"
 ]
 ],
 "aeronautics create_dragons_plus": [
 1,
 [
 "create_dragons_plus:levitite_fragile_fluid_tank"
+]
+],
+"aeronautics create_wizardry": [
+2,
+[
+"aeronautics:gyroscopic_propeller_bearing",
+"aeronautics:smart_propeller"
 ]
 ],
 "aeronautics ec_ad": [
@@ -184,17 +189,25 @@
 ]
 ],
 "aeronautics legendary_monsters": [
-2,
+3,
 [
 "aeronautics:end_stone_powder",
+"legendary_monsters:annihilator_upgrade_smithing_template",
 "legendary_monsters:atmospheric_boots"
 ]
 ],
 "aeronautics simulated": [
-2,
+3,
 [
 "aeronautics:gyroscopic_propeller_bearing",
-"aeronautics:smart_propeller"
+"aeronautics:smart_propeller",
+"upfall:skyward_key"
+]
+],
+"aeronautics thaumaturge": [
+1,
+[
+"cataclysm:void_eye"
 ]
 ],
 "aeronautics upfall": [
@@ -243,11 +256,11 @@
 ]
 ],
 "alloyed create": [
-26,
+36,
 [
-"alloygear:molten_bronze",
-"alloygear:molten_bronze",
-"supergear:convergence_boots_frame"
+"alloyed:bronze_ingot",
+"alloyed:bronze_ingot",
+"alloygear:molten_bronze"
 ]
 ],
 "alloyed create_wt": [
@@ -256,6 +269,12 @@
 "alloygear:bronze_axe_head",
 "alloygear:bronze_hoe_head",
 "alloygear:bronze_pickaxe_head"
+]
+],
+"alloyed createaddition": [
+1,
+[
+"immersiveengineering:toolupgrade_revolver_bayonet"
 ]
 ],
 "alloyed ec_ad": [
@@ -267,11 +286,17 @@
 ]
 ],
 "alloyed immersiveengineering": [
-35,
+36,
 [
 "immersiveengineering:ingot_steel",
 "immersiveengineering:ingot_steel",
 "supergear:convergence_boots_frame"
+]
+],
+"alloyed irons_artifice": [
+1,
+[
+"irons_artifice:bayonet_attachment_modifier"
 ]
 ],
 "alloyed oreganized": [
@@ -283,7 +308,7 @@
 ]
 ],
 "alloyed protection_pixel": [
-4,
+14,
 [
 "supergear:convergence_boots_frame",
 "supergear:convergence_chestplate_frame",
@@ -313,7 +338,7 @@
 ]
 ],
 "alloyed undead_revamp2": [
-4,
+8,
 [
 "supergear:convergence_boots_frame",
 "supergear:convergence_chestplate_frame",
@@ -326,6 +351,12 @@
 "supergear:convergence_boots_frame",
 "supergear:convergence_chestplate_frame",
 "supergear:convergence_helmet_frame"
+]
+],
+"alloyed wan_ancient_beasts": [
+1,
+[
+"protection_pixel:hammer_helmet"
 ]
 ],
 "alloygear ars_nouveau": [
@@ -367,7 +398,7 @@
 ]
 ],
 "alloygear create_wt": [
-157,
+152,
 [
 "alloygear:bronze_axe_head",
 "alloygear:bronze_hoe_head",
@@ -389,7 +420,7 @@
 ]
 ],
 "alloygear immersiveengineering": [
-28,
+23,
 [
 "alloygear:constantan_axe_head",
 "alloygear:constantan_boots",
@@ -509,7 +540,7 @@
 ]
 ],
 "ars_nouveau create": [
-46,
+47,
 [
 "ars_nouveau:arcane_core",
 "ars_nouveau:enchanting_apparatus",
@@ -523,10 +554,23 @@
 "create_enchantment_industry:experience"
 ]
 ],
+"ars_nouveau create_wizardry": [
+2,
+[
+"ars_nouveau:enchanting_apparatus",
+"create_wizardry:mithril_nugget"
+]
+],
 "ars_nouveau create_wt": [
 1,
 [
 "alloygear:arcane_handle"
+]
+],
+"ars_nouveau createaddition": [
+1,
+[
+"ars_nouveau:enchanting_apparatus"
 ]
 ],
 "ars_nouveau farmers_spell": [
@@ -558,7 +602,7 @@
 ]
 ],
 "ars_nouveau irons_spellbooks": [
-21,
+22,
 [
 "ars_nouveau:amulet_of_mana_regen",
 "irons_spellbooks:fang_swirl",
@@ -688,18 +732,17 @@
 ]
 ],
 "betterend cataclysm": [
-2,
+1,
 [
-"cataclysm:void_eye",
 "supergear:convergent_alloy"
 ]
 ],
 "betterend create": [
 73,
 [
-"cataclysm:void_eye",
 "betterend:aeternium_axe_head",
-"betterend:aeternium_hoe_head"
+"betterend:aeternium_hoe_head",
+"betterend:aeternium_pickaxe_head"
 ]
 ],
 "betterend create_wt": [
@@ -711,11 +754,11 @@
 ]
 ],
 "betterend ec_ad": [
-7,
+6,
 [
-"cataclysm:void_eye",
 "supergear:convergence_boots_frame",
-"supergear:convergence_chestplate_frame"
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
 ]
 ],
 "betterend farmersdelight": [
@@ -747,11 +790,11 @@
 ]
 ],
 "betterend occultism": [
-4,
+5,
 [
 "supergear:convergent_alloy",
-"betterend:ender_dust",
-"betterend:amber_gem"
+"occultism:chalk_purple_impure",
+"betterend:ender_dust"
 ]
 ],
 "betterend oreganized": [
@@ -823,11 +866,17 @@
 ]
 ],
 "betternether create": [
-43,
+44,
 [
 "cataclysm:flame_eye",
 "alloygear:molten_cincinnasite",
 "betternether:cincinnasite"
+]
+],
+"betternether createaddition": [
+1,
+[
+"createaddition:alternator"
 ]
 ],
 "betternether ec_ad": [
@@ -905,7 +954,7 @@
 ]
 ],
 "betternether subterrous": [
-4,
+5,
 [
 "supergear:convergence_boots_frame",
 "supergear:convergence_chestplate_frame",
@@ -979,7 +1028,7 @@
 ]
 ],
 "cataclysm create": [
-50,
+51,
 [
 "cataclysm:abyss_eye",
 "cataclysm:ancient_spear",
@@ -993,10 +1042,16 @@
 "cataclysm:pointed_icicle"
 ]
 ],
+"cataclysm create_enchantment_industry": [
+1,
+[
+"create_enchantment_industry:super_enchanting_template"
+]
+],
 "cataclysm createaddition": [
 2,
 [
-"cataclysm:laser_gatling",
+"cataclysm:desert_eye",
 "cataclysm:mech_eye"
 ]
 ],
@@ -1017,19 +1072,19 @@
 ]
 ],
 "cataclysm immersiveengineering": [
-4,
+5,
 [
+"cataclysm:laser_gatling",
 "cataclysm:mechanical_fusion_anvil",
-"cataclysm:chorus_planks",
-"cataclysm:chorus_slab"
+"cataclysm:chorus_planks"
 ]
 ],
 "cataclysm irons_spellbooks": [
-20,
+21,
 [
 "cataclysm:cursed_eye",
 "cataclysm:flame_eye",
-"cataclysm:storm_eye"
+"cataclysm:mechanical_fusion_anvil"
 ]
 ],
 "cataclysm kaleidoscope_cookery": [
@@ -1093,11 +1148,11 @@
 ]
 ],
 "cataclysm thaumaturge": [
-3,
+4,
 [
+"cataclysm:void_eye",
 "ars_nouveau:enchanters_shield",
-"supergear:convergence_core",
-"supergear:convergent_alloy"
+"supergear:convergence_core"
 ]
 ],
 "cataclysm upfall": [
@@ -1156,9 +1211,9 @@
 "create create_enchantment_industry": [
 16,
 [
+"create_enchantment_industry:super_enchanting_template",
 "create_enchantment_industry:printer",
-"create_enchantment_industry:blaze_forger",
-"create_enchantment_industry:experience_cake_base"
+"create_enchantment_industry:blaze_forger"
 ]
 ],
 "create create_integrated_farming": [
@@ -1177,11 +1232,11 @@
 ]
 ],
 "create create_wizardry": [
-42,
+45,
 [
-"createaddition:electrum_ingot",
-"irons_spellbooks:expulsion_ring",
-"irons_spellbooks:fireward_ring"
+"aeronautics:smart_propeller",
+"ars_nouveau:enchanting_apparatus",
+"create_wizardry:mithril_nugget"
 ]
 ],
 "create create_wt": [
@@ -1195,9 +1250,9 @@
 "create createaddition": [
 76,
 [
-"cataclysm:laser_gatling",
-"cataclysm:mech_eye",
-"create:electron_tube"
+"ars_nouveau:enchanting_apparatus",
+"cataclysm:desert_eye",
+"cataclysm:mech_eye"
 ]
 ],
 "create ec_ad": [
@@ -1225,11 +1280,11 @@
 ]
 ],
 "create farmersdelight": [
-137,
+138,
 [
+"thaumaturge:amber",
 "farmersdelight:tree_bark",
-"farmersdelight:tree_bark",
-"farmersdelight:straw"
+"farmersdelight:tree_bark"
 ]
 ],
 "create firebox": [
@@ -1261,11 +1316,11 @@
 ]
 ],
 "create immersiveengineering": [
-242,
+233,
 [
 "aeronauticswinds:thermometer",
-"cataclysm:mechanical_fusion_anvil",
-"cgs:gatling"
+"cataclysm:laser_gatling",
+"cataclysm:mechanical_fusion_anvil"
 ]
 ],
 "create irons_artifice": [
@@ -1277,11 +1332,11 @@
 ]
 ],
 "create irons_spellbooks": [
-271,
+274,
 [
 "cataclysm:cursed_eye",
 "cataclysm:flame_eye",
-"cataclysm:storm_eye"
+"cataclysm:mechanical_fusion_anvil"
 ]
 ],
 "create kaleidoscope_chinesefood": [
@@ -1365,7 +1420,7 @@
 ]
 ],
 "create occultism": [
-26,
+27,
 [
 "create:experience_nugget",
 "occultism:iesnium_dust",
@@ -1387,7 +1442,7 @@
 ]
 ],
 "create oreganized": [
-60,
+61,
 [
 "alloygear:electrum_axe_head",
 "alloygear:electrum_hoe_head",
@@ -1403,11 +1458,11 @@
 ]
 ],
 "create simulated": [
-39,
+37,
 [
+"aeronautics:smart_propeller",
 "supergear:convergence_leggings_frame",
-"create:andesite_alloy",
-"simulated:velocity_sensor"
+"create:andesite_alloy"
 ]
 ],
 "create sliceanddice": [
@@ -1419,7 +1474,7 @@
 ]
 ],
 "create subterrous": [
-55,
+56,
 [
 "cataclysm:mech_eye",
 "create:precision_mechanism",
@@ -1435,11 +1490,11 @@
 ]
 ],
 "create thaumaturge": [
-190,
+193,
 [
+"cataclysm:void_eye",
 "alloygear:molten_thaumium",
-"alloygear:molten_void_metal",
-"create:brass_ingot"
+"alloygear:molten_void_metal"
 ]
 ],
 "create trading_floor": [
@@ -1457,7 +1512,7 @@
 ]
 ],
 "create upfall": [
-37,
+39,
 [
 "alloygear:molten_levitite",
 "alloygear:molten_nimbusite",
@@ -1552,7 +1607,7 @@
 "create_wizardry createaddition": [
 1,
 [
-"createaddition:electrum_ingot"
+"ars_nouveau:enchanting_apparatus"
 ]
 ],
 "create_wizardry immersiveengineering": [
@@ -1563,11 +1618,11 @@
 ]
 ],
 "create_wizardry irons_spellbooks": [
-35,
+37,
 [
 "create_wizardry:arcane_sheet",
-"irons_spellbooks:expulsion_ring",
-"irons_spellbooks:fireward_ring"
+"create_wizardry:mithril_nugget",
+"create_wizardry:arcane_casing"
 ]
 ],
 "create_wizardry legendary_monsters": [
@@ -1578,8 +1633,16 @@
 "irons_spellbooks:frostward_ring"
 ]
 ],
+"create_wizardry simulated": [
+3,
+[
+"aeronautics:gyroscopic_propeller_bearing",
+"aeronautics:smart_propeller",
+"simulated:gimbal_sensor"
+]
+],
 "create_wt immersiveengineering": [
-18,
+13,
 [
 "alloygear:constantan_axe_head",
 "alloygear:constantan_hoe_head",
@@ -1618,8 +1681,9 @@
 ]
 ],
 "createaddition irons_spellbooks": [
-1,
+2,
 [
+"irons_spellbooks:lightning_bottle",
 "createaddition:tesla_coil"
 ]
 ],
@@ -1746,8 +1810,9 @@
 ]
 ],
 "ec_ad thaumaturge": [
-1,
+2,
 [
+"cataclysm:void_eye",
 "betterend:amber_gem"
 ]
 ],
@@ -1832,7 +1897,7 @@
 ]
 ],
 "farmersdelight kaleidoscope_cookery": [
-84,
+83,
 [
 "arsdelight:frostaya_mutton",
 "arsdelight:source_berry_cupcake",
@@ -1914,9 +1979,9 @@
 ]
 ],
 "farmersdelight thaumaturge": [
-4,
+5,
 [
-"farmersdelight:tree_bark",
+"thaumaturge:amber",
 "farmersdelight:tree_bark",
 "farmersdelight:tree_bark"
 ]
@@ -2012,7 +2077,7 @@
 ]
 ],
 "immersiveengineering irons_artifice": [
-13,
+12,
 [
 "cgs:revolver",
 "cgs:shotgun",
@@ -2020,11 +2085,11 @@
 ]
 ],
 "immersiveengineering irons_spellbooks": [
-4,
+6,
 [
-"create_wizardry:arcane_sheet",
-"immersiveengineering:railgun",
-"occultism:soul_gem"
+"cataclysm:mechanical_fusion_anvil",
+"advancednetherite:netherite_gold_ingot",
+"create_wizardry:arcane_sheet"
 ]
 ],
 "immersiveengineering kaleidoscope_cookery": [
@@ -2066,23 +2131,23 @@
 ]
 ],
 "immersiveengineering occultism": [
-70,
+71,
 [
-"occultism:otherplanks",
+"advancednetherite:netherite_emerald_ingot",
 "occultism:otherplanks",
 "occultism:otherplanks"
 ]
 ],
 "immersiveengineering oreganized": [
-60,
+61,
 [
+"create:crushed_raw_lead",
 "immersiveengineering:nugget_netherite",
-"oreganized:silver_boots",
-"oreganized:silver_chestplate"
+"oreganized:silver_boots"
 ]
 ],
 "immersiveengineering protection_pixel": [
-21,
+11,
 [
 "supergear:convergence_boots_frame",
 "supergear:convergence_chestplate_frame",
@@ -2120,7 +2185,7 @@
 ]
 ],
 "immersiveengineering undead_revamp2": [
-10,
+6,
 [
 "undead_revamp2:bostroxingot",
 "supergear:convergence_boots_frame",
@@ -2128,17 +2193,11 @@
 ]
 ],
 "immersiveengineering upfall": [
-29,
+30,
 [
+"advancednetherite:netherite_diamond_ingot",
 "upfall:cobbled_duskslate",
-"upfall:cobbled_rustslate",
-"upfall:cobbled_duskslate"
-]
-],
-"immersiveengineering wan_ancient_beasts": [
-1,
-[
-"protection_pixel:hammer_helmet"
+"upfall:cobbled_rustslate"
 ]
 ],
 "immersiveengineering wildorchard": [
@@ -2217,7 +2276,7 @@
 ]
 ],
 "irons_spellbooks thaumaturge": [
-20,
+21,
 [
 "irons_spellbooks:arcane_essence",
 "irons_spellbooks:arcane_essence",
@@ -2552,9 +2611,11 @@
 ]
 ],
 "simulated upfall": [
-1,
+3,
 [
-"supergear:convergence_leggings_frame"
+"supergear:convergence_leggings_frame",
+"upfall:skyward_key",
+"upfall:updraft_compass"
 ]
 ],
 "subterrous supergear": [

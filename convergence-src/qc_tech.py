@@ -25,11 +25,10 @@ chapter("storage", "&bBrass Terminal Storage", BT + "storage_terminal", "tech", 
       "t.link", 2, 1.5, icon="minecraft:chest", xp=30),
     Q("t.tip2", "check", "Backpacks & the network", "Your backpack is not part of the network. When you come home, press Store All and it is empty.", "t.tip1", 4, 1.5, icon="backpacked:backpack", xp=10, opt=True),
     Q("t.chest", "item:minecraft:barrel", None, "Cheap and it opens anywhere. A row of barrels with links is a fine start.", "t.link", 2, -3.2, opt=True),
-    Q("t.vault", "item:create:item_vault", None, "Put a few side by side and they become one big store. One link is enough for all of it.", "t.link", 4, -3.2, opt=True),
     Q("t.pack", "item:create:packager", None, "Puts items into cardboard boxes and sends them along belts or through Frogports. Use it when your base grows too big for one room.", "t.terminal", 6, 0.5, opt=True),
     Q("t.frog", "item:create:package_frogport", None, "It catches packages with its tongue and sends them down the chain. You will want more than one, and not only for the packages.", "t.pack", 8, 0.5, opt=True),
     Q("t.ticker", "item:create:stock_ticker", None, "Click it to see what is in stock and order what you need. The boxes come to you.", "t.frog", 10, 0.5, opt=True),
-], xp=40, accent=(120, 180, 200), icons=[BT + "storage_terminal", BT + "crafting_terminal"])
+], xp=40, accent=(120, 180, 200), icons=[BT + "storage_terminal", BT + "crafting_terminal"], links=[("b.vault", 4, -3.2)])
 
 chapter("extras", "&3Create Extras", "create_connected:brass_gearbox", "tech", "Create: Connected, trains, packages, contraptions", [
     Q("v.intro", "check", "More ways to build", "Now make things move. Pick what you want to try: a digging machine, an elevator or a train.", "b.casing", 0, 0, size=1.25,

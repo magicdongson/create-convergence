@@ -16,7 +16,7 @@
       "item": "irons_spellbooks:energized_core"
     },
     "P": {
-      "tag": "c:plates/brass"
+      "item": "create:precision_mechanism"
     },
     "S": {
       "item": "createaddition:copper_spool"

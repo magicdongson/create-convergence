@@ -1,0 +1,45 @@
+{
+  "name": "Rift Stalker",
+  "base": "legendary_monsters:chorusling",
+  "min_tier": 4,
+  "chance": 0.03,
+  "biomes": [
+    "#convergence:legends/chorusling"
+  ],
+  "health": 140,
+  "hit": 21,
+  "scale": 1.15,
+  "notice": "minecraft:entity.enderman.scream",
+  "sign": {
+    "closed": "minecraft:chorus_flower",
+    "open": "minecraft:air",
+    "ring": 2,
+    "size": [
+      0.4,
+      0.4,
+      0.4
+    ],
+    "height": 3.8,
+    "behind": 0.6,
+    "shine": "closed"
+  },
+  "moves": [
+    {
+      "id": "anchors",
+      "away": 7,
+      "heal": 2,
+      "block": "minecraft:chorus_flower"
+    },
+    {
+      "id": "leap",
+      "windup": 25,
+      "ticks": 1,
+      "rest": 140
+    },
+    {
+      "id": "trade",
+      "rest": 160
+    }
+  ],
+  "loot": "worldtiers:elites/rift_stalker"
+}

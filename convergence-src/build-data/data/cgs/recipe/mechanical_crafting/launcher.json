@@ -20,12 +20,15 @@
     },
     "W": {
       "tag": "c:stripped_logs"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
     }
   },
   "pattern": [
     "APLLPA",
     "ICCCCI",
-    "WAWWA ",
+    "WMWWM ",
     " WW   "
   ],
   "result": {

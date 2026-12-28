@@ -19,7 +19,15 @@
 	]
 	order_index: 20
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "7C13CFA87F80E4D6"
+			linked_quest: "1CEE7CAF72CFB484"
+			x: 4.0d
+			y: -1.5d
+		}
+	]
 	quests: [
 		{
 			dependencies: ["22CAC358C7949E9E", "130446D8A60FC0D2"]
@@ -139,48 +147,6 @@
 			]
 			x: 2.0d
 			y: 1.5d
-		}
-		{
-			dependencies: ["29D4E9AF02693A44", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "1C4E79176CC86681"
-			rewards: [
-				{
-					count: 2
-					id: "5294174F1F08EC10"
-					item: {
-						count: 1
-						id: "subterrous:wolfram_nugget"
-					}
-					type: "item"
-				}
-				{
-					count: 16
-					id: "53B8AF2A8DBA0209"
-					item: {
-						count: 1
-						id: "minecraft:torch"
-					}
-					type: "item"
-				}
-				{
-					id: "6F98B2F3078385F1"
-					type: "xp"
-					xp: 25
-				}
-			]
-			tasks: [
-				{
-					id: "52E207EC6A80B895"
-					item: {
-						count: 1
-						id: "subterrous:wolfram_rod"
-					}
-					type: "item"
-				}
-			]
-			x: 4.0d
-			y: -1.5d
 		}
 		{
 			dependencies: ["24C6D6AA746D1250", "130446D8A60FC0D2"]

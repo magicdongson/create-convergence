@@ -9,8 +9,11 @@ build_ashen_bundle.py recolours mod *block* textures. This adds, for every insta
   items     Ashen's item grading, measured against vanilla (luma 0.80x+0.04, chroma x0.62)
   entities  mobs, block entities and armour (luma 0.89x+0.03, chroma x0.89)
   leaves    leaf blocks without a bushy model get one, in their own colours
+  particles those with more colour than any of Ashen's come down to its limit, a whole animation by the same share
   weather   rain and snow with vanilla's density, in Ashen's colours (replaces the bundle's)
+  folders   that mods invented for mobs, worn things, guns and food on the board (OTHER)
   menus     only screens drawn in vanilla's grey, remapped to the greys Ashen uses for vanilla menus
+Blocks and items then go through the rules in tools/ashen_rules.py: Ashen's rock behind ores, one copper, fewer tones, limits.
 Left alone: glow/emissive layers, biome-tinted masks, coloured GUI art, dyes, and anything a source pack provides.
 Files it adds are listed in ADDED inside the zip, so a re-run replaces them instead of stacking.
 Ashen must sit ABOVE mod_resources in options.txt, or the mods' own textures cover all of this.
@@ -24,7 +27,7 @@ sys.path.insert(0, HERE)
 from json import dumps, loads
 from pack_paths import INST, MODS, need_vanilla
 sys.path.insert(1, os.path.join(HERE, "tools"))
-import ie_style
+import ashen_rules, ie_style
 
 PACK = f"{INST}/minecraft/resourcepacks/Ashen Bundle (dino magic).zip"
 ADDED = "convergence_added.txt"
@@ -40,13 +43,27 @@ for _n in ast.parse(open(f"{HERE}/../build_ashen_bundle.py", encoding="utf-8").r
         exec(compile(ast.Module([_n], []), "build_ashen_bundle.py", "exec"), globals())
 
 EXCLUDE = {"minecraft", "convergence", "ftbquests", "delicate_dyes", "moonlight", "iris", "sodium", "ars_n_spells", "comforts",
-           "flavorbuffs", "brassterminal", "wildorchard", "nexus", "firebox"}  # drawn in Ashen's colours already: grading them again left them grey
+           "flavorbuffs", "brassterminal", "wildorchard", "nexus", "firebox", "alloygear", "supergear", "craftingtree"}  # drawn in Ashen's colours already: grading them again left them grey
 # build_ashen_bundle.py adds these, but the mod's own version is the finished one
 DROP = {"assets/brassterminal/textures/block/storage_link_port.png"}
 # food keeps at least this much colour (85th percentile of max - min), unless the original has less; one texture per line
 FOOD, FOOD_CHROMA = set(open(f"{HERE}/tools/food_textures.txt").read().split()), .22
-SKIP = re.compile(r"(leaves|leaf|grass|foliage|vine|moss_carpet|tint|glow|emissive|eyes|overlay|mask|lightmap|frame_data|_mcm|atlas|"
+SKIP = re.compile(r"(leaves|leaf|grass|foliage|vine|moss_carpet|tint|glow(?!shroom)|highlight|emissive|eyes|overlay|mask|lightmap|frame_data|_mcm|atlas|"
                   r"(^|[_/])water(?!_wheel)|water_(still|flow))", re.I)
+# folders with names of their own -> how to treat them
+OTHER = [(re.compile(r"assets/(undead_revamp2|protection_pixel)/textures/entities/"), "entity"),
+         (re.compile(r"assets/(cgs/textures/(weapons|projectile)|ntgl/textures/weapons)/"), "entity"),
+         (re.compile(r"assets/(backpacked|backpacked_shells|leans_extra_backpacks)/textures/backpack/"), "entity"),   # not backpackedwoc: dyes
+         (re.compile(r"assets/cataclysm/textures/(armor|curiositem)/"), "entity"),
+         (re.compile(r"assets/farmers_spell/textures/armor/"), "entity"),
+         (re.compile(r"assets/thaumaturge/textures/tainted/"), "entity"),
+         (re.compile(r"assets/ars_nouveau/textures/model/"), "entity"),
+         (re.compile(r"assets/lootr/textures/(old_)?(chest|shulker)[a-z_]*\.png$"), "entity"),
+         (re.compile(r"assets/windchimes/textures/[a-z]+_chime\.png$"), "entity"),
+         (re.compile(r"assets/legendary_monsters/textures/(lava_eater|skeletosaurus|large_shulker_shell)\.png$"), "entity"),
+         (re.compile(r"assets/kaleidoscope_\w+/textures/(chopping_board|stockpot|pressing_tub)/"), "food")]
+GLOSS = {"betterend", "betternether"}    # *_s is always a gloss map here, also where its picture is called *_bricks or *_shelf_side
+SHINES = re.compile(r"glow(?!shroom)|emissive|eyes|overlay|mask|_[ens]$", re.I)
 W = np.array([.299, .587, .114])
 
 
@@ -97,13 +114,16 @@ GREYS = {0: (0, 0, 0), 55: (60, 64, 58), 85: (79, 84, 76), 139: (93, 97, 89), 19
 LUT = np.stack([np.interp(np.arange(256), list(GREYS), [v[i] for v in GREYS.values()]) for i in range(3)], 1).astype(np.uint8)
 
 
-def menu(a):
+GREY_MENUS = re.compile(r"betterend/textures/gui/(jei_infusion|rei_infusion|smelter_gui)|backpacked/textures/gui/customise_backpack")   # nearly vanilla's grey
+
+
+def menu(a, sure=False):
     op = a[..., 3] > 200
     if op.sum() < 64:
         return None
     grey = np.ptp(a[..., :3].astype(int), axis=-1) < 6
     v = a[..., 0]
-    if ((v == 198) & grey & op).sum() < .08 * op.sum() or (np.isin(v, (198, 139, 55, 255, 85)) & grey & op).sum() < .5 * op.sum():
+    if not sure and (((v == 198) & grey & op).sum() < .08 * op.sum() or (np.isin(v, (198, 139, 55, 255, 85)) & grey & op).sum() < .5 * op.sum()):
         return None
     r = a.copy()
     m = grey & (a[..., 3] > 5) & (v > 0)
@@ -178,14 +198,22 @@ def main():
     jars = list(_jars())
     tint = _tinted_textures(jars)
     new, stat = {}, collections.Counter()
+    van = set(VAN_NAMES)
+    rules = ashen_rules.Rules(lambda n: VAN_JAR.read(n) if n in van else None, lambda n: src.read(n) if n in have else None)
+    hosts, look = loads(src.read(ashen_rules.HOSTS))["onto"] if ashen_rules.HOSTS in have else {}, {}
+    names = [n for n in names if n != ashen_rules.HOSTS]
     for _, z in jars:
         zn = set(z.namelist())
         for n in sorted(zn):
             m = re.match(r"assets/([^/]+)/textures/(blocks?|items?|entity|models/armor|gui)/(.+)\.png$", n)
+            other = None if m else next((k for rx, k in OTHER if rx.match(n)), None)
+            if other:
+                m = re.match(r"assets/([^/]+)/textures/()(.+)\.png$", n)
             industry = bool(m) and m[1] == "immersiveengineering" and not ie_style.KEEP.search(f"{m[2]}/{m[3]}") and not re.search(r"_[ens]$", m[3])
             if not m or (n in have and not industry) or n in new or m[1] in EXCLUDE:
                 continue
             ns, kind, rel = m.groups()
+            kind = other or kind
             tail = re.search(r"_[ens]$", rel)
             if industry and f"{ns}:{kind}/{rel}" not in tint:   # Create's materials instead of a plain grading
                 r = ie_style.restyle(load(z.read(n)), f"{kind}/{rel}")
@@ -195,14 +223,25 @@ def main():
                         new[n + ".mcmeta"] = z.read(n + ".mcmeta")
                     stat[kind, "in Create's materials"] += 1
                     continue
-            if kind != "gui" and (SKIP.search(rel) or f"{ns}:{kind}/{rel}" in tint or (tail and n[:-6] + ".png" in zn)):
+            if kind != "gui" and (SKIP.search(rel) or f"{ns}:{kind}/{rel}" in tint or (tail and (n[:-6] + ".png" in zn or tail[0] == "_s" and ns in GLOSS))):
+                if ashen_rules.NEON.match(ns) and kind in ("block", "item") and not SHINES.search(rel) and f"{ns}:{kind}/{rel}" not in tint:
+                    a = load(z.read(n))
+                    r = ashen_rules.calm(a, kind)     # leaves and vines keep their own look, but not louder than Ashen's
+                    if kind == "block" and rel.endswith("_side") and rules.host(a):      # earth under grass
+                        r, hosts[n] = rules.finish(a, a, ns, rel)
+                    if r is not a:
+                        new[n] = png(r)
+                        if n + ".mcmeta" in zn:
+                            new[n + ".mcmeta"] = z.read(n + ".mcmeta")
+                        stat[kind, "calmed"] += 1
+                        continue
                 stat[kind, "left alone"] += 1
                 continue
             try:
                 raw = z.read(n)
                 a, r = load(raw), None
                 if kind == "gui":
-                    r = menu(a)
+                    r = menu(a, bool(GREY_MENUS.search(n)))
                 elif kind.startswith("block"):
                     base = re.sub(r"(_connected|_ctm)(?=(_\w+)?\.png$)", "", n)
                     if base != n and base in zn:
@@ -210,16 +249,25 @@ def main():
                         r = from_base(a, load(z.read(base)), load(d)) if d else None
                     if r is None:
                         q = ashenify_png(raw, None)
-                        r = load(q) if q else grade(a, .77, .05, .62)
-                elif kind.startswith("item"):
+                        r, h = rules.finish(a, load(q) if q else grade(a, .77, .05, .62), ns, rel)
+                        if h:
+                            hosts[n] = h
+                elif kind.startswith("item") or kind == "food":
                     keep = .62
-                    if n in FOOD:
+                    if n in FOOD or kind == "food":
                         rgb = a[a[..., 3] > 100][:, :3].astype(int)
                         full = np.percentile(rgb.max(1) - rgb.min(1), 85) / 255 if len(rgb) else 0
                         keep = float(np.clip(FOOD_CHROMA / max(full * .8, .01), .62, 1))  # .8: the luma step takes some too
                     r = grade(a, .80, .04, keep)
+                    rules.copper(a, r, rel)
+                    r = ashen_rules.item(r, rel)
+                    if ashen_rules.NEON.match(ns):
+                        r = ashen_rules.calm(r, "item")
                 else:
                     r = grade(a, .89, .03, .89)
+                    rules.copper(a, r, rel)
+                    if ns == "undead_revamp2" and kind == "entity":
+                        r = ashen_rules.calm(r, "entity")
             except Exception as e:
                 print("  could not read", n, type(e).__name__)
                 continue
@@ -230,6 +278,23 @@ def main():
             if n + ".mcmeta" in zn:      # metadata is only looked up in the same pack or above
                 new[n + ".mcmeta"] = z.read(n + ".mcmeta")
             stat[kind, "recoloured"] += 1
+    for _, z in jars:
+        zn, sets = set(z.namelist()), {}
+        for n in sorted(zn):
+            m = re.match(r"assets/([^/]+)/textures/particles?/.+\.png$", n)
+            if m and n not in have and n not in new and m[1] not in EXCLUDE:
+                sets.setdefault((m[1], re.sub(r"[_/]?\d+\.png$", "", n)), []).append(n)
+        for (ns, _), group in sets.items():
+            try:
+                r = ashen_rules.particles({n: load(z.read(n)) for n in group}, "entity" if ns == "undead_revamp2" else "particle")   # that mod's mobs have the lower limit too
+            except Exception as e:
+                print("  could not read", group[0], type(e).__name__)
+                continue
+            for n, a in r.items():
+                new[n] = png(a)
+                if n + ".mcmeta" in zn:
+                    new[n + ".mcmeta"] = z.read(n + ".mcmeta")
+            stat["particle", "calmed" if r else "left alone"] += len(group)
     b = bushy_leaves(src, have, jars)
     new.update(b)
     print("bushy leaves:", ", ".join(sorted(n.split("/")[-1][:-10] for n in b if n.endswith("_bushy.png"))))
@@ -239,7 +304,18 @@ def main():
         pick = lambda n: want.search(n[:-7] if n.endswith(".mcmeta") else n)
         kept = {n: src.read(n) for n in old if n and n in src.namelist() and not pick(n)}
         new = kept | {n: d for n, d in new.items() if pick(n)}
+    # barrels, shelves and crafting tables of the End and Nether woods: Ashen's drawing in the colours of that wood
+    served = lambda n: new[n] if n in new else src.read(n) if n in have else None
+    mods = {n for _, z in jars for n in z.namelist() if re.match(r"assets/better(end|nether)/textures/block/", n)}
+    for n in sorted(mods):
+        m = re.match(r"(assets/\w+/textures/block/\w+?)_(" + "|".join(sorted(ashen_rules.FURNITURE, key=len, reverse=True)) + r")\.png$", n)
+        planks, own = m and (served(m[1] + "_planks.png") or served(re.sub(r"better(end|nether)", "minecraft", m[1]) + "_planks.png")), m and f"assets/minecraft/textures/block/{m[2]}.png"
+        if planks and own in have:
+            new[n] = png(rules.wood(load(src.read(own)), load(planks)))
+            look[n] = own
+            stat["block", "Ashen's furniture"] += 1
     names = [n for n in names if n not in new]
+    hosts = {"onto": {n: h for n, h in hosts.items() if n in new or n in have}, "look": look}
     tmp = PACK + ".tmp"
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as o:
         for n in names:
@@ -247,6 +323,7 @@ def main():
         for n in sorted(new):
             i = zipfile.ZipInfo(n, (2025, 1, 1, 0, 0, 0))
             o.writestr(i, new[n], compress_type=zipfile.ZIP_DEFLATED)
+        o.writestr(zipfile.ZipInfo(ashen_rules.HOSTS, (2025, 1, 1, 0, 0, 0)), dumps(hosts, indent=0, sort_keys=True))
         o.writestr(zipfile.ZipInfo(ADDED, (2025, 1, 1, 0, 0, 0)), "\n".join(sorted(new)))
     src.close()
     os.replace(tmp, PACK)

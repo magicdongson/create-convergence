@@ -67,9 +67,8 @@ chapter("packs", "&6Backpacks", "backpacked:backpack", "world", "Backpacked + Au
     Q("p.woc", "check", "World of Color", "Skins in every dye colour. The plain one called null is a white base.", "p.skins", 6, 1.5, icon="minecraft:red_dye", opt=True),
     Q("p.shells", "check", "Backpacked Shells", "Two more skins, a Nautilus and a Snail. You win them at sea and by exploring.", "p.skins", 6, 3, icon="minecraft:nautilus_shell", opt=True),
     Q("p.wet", "check", "Wet Backpacks", "Fisherman, Explorer and Pirate King. For the Explorer you must walk 300,000 blocks, so start today.", "p.skins", 4, 3, icon="minecraft:fishing_rod", opt=True),
-    Q("p.vault", "item:create:item_vault", None, "A backpack is for the road. At home, put your things in a vault and find them with a Brass Terminal.", "p.pack", -2, 0, opt=True),
     Q("p.tip", "check", "Pickpockets", "On a server, others can take things out of your pack while you wear it. Keep your back to the wall, and leave your best things at home.", "p.pack", -2, 2, icon="minecraft:emerald", opt=True),
-], xp=30, accent=(190, 130, 70), icons=["backpacked:backpack", "backpacked:oak_backpack_shelf"])
+], xp=30, accent=(190, 130, 70), icons=["backpacked:backpack", "backpacked:oak_backpack_shelf"], links=[("b.vault", -2, 0)])
 
 # ================================================================== FOSSILS & BEASTS
 art.strip("st_fossil", "Fossil drops", [
@@ -199,18 +198,16 @@ chapter("spoils", "&cCataclysm Spoils", "cataclysm:ignitium_ingot", "world", "Wh
     Q("x.crab", "kill:cataclysm:amethyst_crab", None, "It lives among amethyst deep below. Its meat protects you from the darkness and burns of the abyss, so eat some before you fight the Leviathan.", "x.intro", -2, 0, opt=True),
     Q("x.golem", "kill:cataclysm:ender_golem", None, "They guard the Ruined Citadel in the End. Bring one down for a &5Void Core&r.", "boss.void.kill", 8, 4, opt=True),
     Q("x.kobo", "kill:cataclysm:koboleton", None, "They come in groups in the desert ruins. Fight them with a wall behind you. Their bones are an Evocation focus.", "x.intro", -2, 2, opt=True),
-    Q("x.coral", "kill:cataclysm:coral_golem", None, "It lives in sunken ruins. Bring water breathing before you go down.", "x.intro", -2, -2, opt=True),
+    Q("x.coral", "kill:cataclysm:coral_golem", None, "It lives in sunken ruins. Beat the Leviathan first, then come back with the same water breathing.", "boss.abyss.kill", -2, -2, opt=True),
 ], xp=40, accent=(220, 80, 60), icons=["cataclysm:ignitium_ingot", "cataclysm:cursium_ingot"])
 
 # ================================================================== UNDERGROUND
 chapter("under", "&bThe Underground", "subterrous:wolfram_ingot", "world", "Subterrous: caves, wolfram, citrine", [
-    Q("u.raw", "item:subterrous:raw_wolfram", None, "Dig deep with an iron pickaxe. Then use Crushing Wheels: one raw wolfram gives &a12 to 18 nuggets&r, almost twice what a Furnace gives. Crushed ore blocks give more raw wolfram as well.\n"
+    Q("u.raw", "item:subterrous:raw_wolfram", None, "Dig deep with an iron pickaxe. Then use Crushing Wheels: one raw wolfram gives &a9 to 12 nuggets&r, and a Furnace never more than nine. Crushed ore blocks give more raw wolfram as well.\n"
       "@card:convergence:crushing/raw_wolfram",
       "a.wolfram", 0, 0, size=1.25, sh="hexagon", xp=30),
     Q("u.nugget", "item:subterrous:wolfram_nugget", None, "The small pins inside every Precision Mechanism. Keep a big supply.", "u.raw", 2, -1.5),
-    Q("u.tools", "item:subterrous:wolfram_pickaxe", "Wolfram Tools", "Three ingots and a &6Precision Mechanism&r in the Mechanical Crafter. As strong as netherite, and you never have to visit the Nether.", ["u.raw", "b.precision"], 2, 1.5),
-    Q("u.rod", "item:subterrous:wolfram_rod", None, "Send an ingot through the Rolling Mill. These rods are the heart of the Alternator and the Electric Motor.\n"
-      "@card:convergence:rolling/wolfram_rod", "u.nugget", 4, -1.5),
+    Q("u.tools", "item:subterrous:wolfram_pickaxe", "Wolfram Tools", "Three ingots and a &6Precision Mechanism&r in the Mechanical Crafter. It lasts as long as netherite, but it only mines what diamond mines. For &dmithril&r you still need a netherite pickaxe.", ["u.raw", "b.precision"], 2, 1.5),
     Q("u.spark", "item:subterrous:sparkgel", None, "Kill Sparkslimes in deep caves. The gel counts as a &elightning focus&r, so save it for Energized Cores and lightning runes.", "u.raw", 0, 3, sub="Sparkslime"),
     Q("u.sparkslime", "kill:subterrous:sparkslime", None, "It leaps at you and explodes. Hit it while it is in the air and it will not.", "u.spark", 0, 5, opt=True),
     Q("u.citrine", "item:subterrous:citrine_shard", None, "Mine the yellow crystals inside geodes. They glow by themselves.", "u.raw", 0, -3),
@@ -221,7 +218,7 @@ chapter("under", "&bThe Underground", "subterrous:wolfram_ingot", "world", "Subt
     Q("u.miasmer", "kill:subterrous:miasmer", None, "It breathes out a red mist that hurts. Hold your distance and shoot it.", "u.arkose", 6, 3, opt=True),
     Q("u.warden", "kill:minecraft:warden", None, "It hears every step. Sneak, throw something to lead it away, and leave. If you must fight, know that one hit costs 15 hearts.", "u.raw", -2, 1.5, opt=True, xp=150),
     Q("u.node", "item:subterrous:gray_inventory_node", None, "Place one against a chest and link it to a &6Ledger&r. Now you can read what is inside from the Ledger. The colours help you keep them apart.", "u.arkose", 4, 3, opt=True),
-], xp=25, accent=art.ANDES, icons=["subterrous:wolfram_ingot", "subterrous:sparkgel"])
+], xp=25, accent=art.ANDES, icons=["subterrous:wolfram_ingot", "subterrous:sparkgel"], links=[("e.rod", 4, -1.5)])
 
 # ================================================================== WILDS
 chapter("wilds", "&2The Wilds", "natures_spirit:coconut", "world", "Nature's Spirit, Tectonic terrain, horses, titles", [
@@ -314,6 +311,9 @@ chapter("undead", "&2The Undead", U + "bostroxingot", "world", "The Undead Revam
       "@card:convergence:crushing/raw_bostrox", "z.ore", -4, -1.5, size=1.25),
     Q("z.sword", "item:undead_revamp2:bostroxsword", None, "A Bostrox blade and a &6Handle&r. It hits hard, so it is a good answer to the Heavy.", "z.ingot", -6, -1.5),
     Q("z.set", "item:undead_revamp2:bostroxset_chestplate", "Bostrox armor", "Eight ingots and a &6Precision Mechanism&r in the Mechanical Crafter. It stops a lot of damage but wears out fast, so bring spare ingots.", ["z.ingot", "b.precision"], -6, -3),
+    Q("z.dungeon", "kill:undead_revamp2:thedungeon", None, "It guards a room of carved dripstone deep under the Overworld, below &eY -30&r. Such rooms are rare, so do not dig for one: look around when you mine that deep. "
+      "It has 50 health and good armor. Bring an iron sword and a shield, and break the spawners around it first.\n"
+      "Necroths are a sign: they only appear near such a room or its pillars.", "z.intro", 1, 4.5, opt=True),
     Q("z.clogger", "kill:undead_revamp2:clogger", None, "Look for a mound of flesh on the ground. They are rare, and one wakes up when you come near. It has 210 health, and arrows, falls and explosions do nothing to it: bring a strong sword. Your shield softens its rush. If you only run and hide, it digs itself away.\n"
       "Its body stays behind. Break that for ribs and the template for the armor below.", "z.intro", -2, 2.5, opt=True),
     Q("z.carmor", "item:undead_revamp2:cloggerarmor_chestplate", None, "Use a Clogger template and a diamond on netherite armor at a Smithing Table.", "z.clogger", -4, 2.5, opt=True),

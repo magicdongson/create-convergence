@@ -1,4 +1,4 @@
-"""The Big Picture: a flowchart of the whole pack, read from top to bottom in seven stages.
+"""The Big Picture: a flowchart of the whole pack, read from top to bottom: the first days and the seven ages.
 Pick milestones in NODES and place their sections in STAGES. The rest is worked out from the quests' real dependencies:
 lines join quests inside a section, and a quest that needs something from another section shows that quest's icon beside it.
 gen_quests.py calls build() after it has added the links between chapters."""
@@ -8,13 +8,14 @@ import quest_engine as E
 
 GOLD = (255, 220, 110)
 STAGES = [  # top to bottom: number, name, then the sections in the left, middle and right column
-    ('1', 'First days', [['Farm and kitchen'], ['Survival'], ['Wilds and bags', 'Animals']]),
-    ('2', 'Andesite Age', [['Fossils and caves'], ['Andesite Age'], ['The undead']]),
-    ('3', 'Brass Age', [['Thaumaturge'], ['Brass Age'], ['Ars Nouveau']]),
-    ('4', 'Machines and magic', [["Iron's Spells", 'Magic kitchen'], ['Electricity', 'Heavy industry'], ['Occultism', 'Create extras']]),
-    ('5', 'Take off', [['Spell machines and guns', 'Gunsmithing'], ['Flight and weather', 'Steam armor'], ['Enchanting']]),
-    ('6', 'New worlds and bosses', [['The new Nether'], ['Bosses'], ['The new End']]),
-    ('7', 'Finish, and beyond', [['?'], ['The end'], ['The Upfall']]),
+    ('', 'First days', [['Farm and kitchen'], ['Survival'], ['Wilds and bags', 'Animals']]),
+    ('I', 'Andesite Age', [['Fossils and caves'], ['Andesite Age'], ['The undead']]),
+    ('II', 'Brass Age', [['Create extras'], ['Brass Age'], ['Enchanting']]),
+    ('III', 'Electric Age', [['The new Nether', 'Gunsmithing'], ['Electric Age'], ['Heavy industry']]),
+    ('IV', 'Arcane Age', [['Thaumaturge', "Iron's Spells"], ['Arcane Age', 'Spell machines and guns', 'Magic kitchen'], ['Ars Nouveau', 'Occultism']]),
+    ('V', 'Skyward Age', [['The new End'], ['Flight and weather'], ['The Upfall', 'Steam armor']]),
+    ('VI', 'The Boss Gauntlet', [['Lairs'], ['Bosses'], ['Boss gear']]),
+    ('VII', 'Convergence', [['?'], ['The end'], ['World tiers']]),
 ]
 NODES = {  # section: colour, quests
     'Survival': ((120, 205, 110), 'w.start w.blockxp k.menu l.intro l.canteen l.purifier l.purified l.thermo l.snow l.desert l.sew l.coat l.heater l.cooler l.herbs l.medkit l.heart'),
@@ -22,13 +23,13 @@ NODES = {  # section: colour, quests
     'Wilds and bags': ((90, 200, 160), 'p.pack p.token p.skins p.augment n.intro n.coconut n.chert n.horse n.cart'),
     'Animals': ((205, 190, 95), 'an.intro an.net an.goop an.hide an.sack an.fur an.antler an.venison an.stew an.mammoth an.fat an.gland'),
     'Fossils and caves': ((225, 205, 130), 'f.amber f.claw f.core f.coral f.horn f.talon f.toxin f.chorus f.wolfarmor f.armor f.lushmace f.archie f.glider f.crusher u.raw u.tools u.citrine u.arkose u.bulwark'),
-    'Andesite Age': ((190, 195, 180), 'a.alloy a.pick a.cog a.casing a.wheel a.press a.sheet a.mill a.zinc a.fan a.belt a.drill a.wolfram d.cube d.saw d.copycat'),
+    'Andesite Age': ((190, 195, 180), 'a.alloy a.pick a.cog a.casing a.wheel a.press a.sheet a.mill a.zinc a.fan a.belt a.drill d.cube d.saw d.copycat b.basin b.firebox b.mixer b.portal b.empty b.burner'),
     'The undead': ((90, 190, 160), 'z.intro z.hunter z.heavy z.tooth z.dagger z.ore z.ingot z.set z.immortal z.somno z.horrors z.prim z.parts'),
-    'Thaumaturge': ((150, 130, 255), 'th.book th.scribe th.table th.workbench th.vis th.meter th.goggles th.ore th.quick th.crucible th.brass th.alembic th.thaumium th.void th.armor th.matrix th.golem th.eldritch tc.plating tc.casing tc.turbine tc.assembler tc.engine tc.drill tc.packager th.exchange th.arcana'),
-    'Brass Age': ((222, 166, 74), 'b.basin b.firebox b.mixer b.spout b.tool b.diamond b.portal b.empty b.burner b.brass b.sheet b.casing b.deployer b.tank b.precision b.arm b.vault b.crafter a.crush b.cake b.sturdy'),
-    'Ars Nouveau': ((235, 120, 215), 'ar.gem ar.book ar.jar ar.volcanic ar.table ar.imbue ar.thread ar.pedestal ar.apparatus ar.core ar.relay ar.apprentice ar.archmage ar.starby ar.drygmy ar.wixie ar.creo ar.ritual ar.flight ar.turret ar.press ar.loom'),
-    "Iron's Spells": ((200, 110, 240), 'm.essence m.table m.book s.book s.scroll s.staff s.pyro m.cauldron m.mithril m.anvil m.arcaneingot m.rune m.core m.orb s.orbs s.orb.fire s.orb.ice s.orb.lightning s.orb.ender s.orb.blood s.orb.nature'),
-    'Electricity': ((240, 125, 70), 'e.rolling e.wire e.spool e.rod e.cap e.alt e.connector e.motor e.electrum e.electrumwire e.accum e.tesla e.biomass'),
+    'Thaumaturge': ((150, 130, 255), 'th.book th.scribe th.table th.workbench th.vis th.meter th.goggles th.ore th.quick th.crucible th.brass th.alembic th.thaumium th.void th.armor th.matrix th.golem th.eldritch tc.plating tc.casing tc.turbine tc.assembler tc.engine tc.drill tc.packager th.exchange th.arcana th.hierophant'),
+    'Brass Age': ((222, 166, 74), 'b.spout b.tool b.diamond b.brass b.sheet b.casing b.deployer b.tank b.precision b.arm b.vault b.crafter a.crush b.cake b.sturdy a.wolfram'),
+    'Ars Nouveau': ((235, 120, 215), 'ar.gem ar.book ar.jar ar.volcanic ar.table ar.imbue ar.thread ar.pedestal ar.core ar.relay ar.apprentice ar.archmage ar.starby ar.drygmy ar.wixie ar.creo ar.ritual ar.flight ar.turret ar.press ar.loom ar.chimera'),
+    "Iron's Spells": ((200, 110, 240), 's.book s.scroll s.staff s.pyro s.orbs s.orb.fire s.orb.ice s.orb.lightning s.orb.ender s.orb.blood s.orb.nature'),
+    'Electric Age': ((240, 125, 70), 'e.rolling e.wire e.spool e.rod e.cap e.alt e.connector e.motor e.electrum e.electrumwire e.accum e.tesla e.biomass e.component m.core e.bottle e.netherite e.npick'),
     'Heavy industry': ((225, 140, 60), 'ie.intro ie.hammer ie.coke ie.treated ie.blast ie.steel ie.ores ie.bench ie.parts ie.light ie.heavy ie.wires ie.press ie.crusher ie.arc ie.refinery ie.diesel ie.sample ie.excavator ie.drill ie.railgun'),
     'Occultism': ((150, 95, 190), 'oc.intro oc.dream oc.fire oc.wood oc.chalk oc.bowl oc.foliot oc.crusher oc.gem oc.rod oc.goggles oc.pick oc.iesnium oc.djinni oc.storage oc.remote oc.mine oc.miner oc.soul oc.familiar oc.afrit oc.marid'),
     'Steam armor': ((205, 150, 110), 'pp.intro pp.reactor pp.flare pp.lining pp.link pp.plate pp.helm pp.chest pp.legs pp.alloy pp.overlock pp.tosaki pp.jet pp.hook pp.cannon'),
@@ -36,15 +37,19 @@ NODES = {  # section: colour, quests
     'Create extras': ((235, 195, 120), 'v.intro v.bearing v.steam v.track v.clutch v.schem v.freeze v.ending t.intro t.link t.terminal t.crafting t.ticker'),
     'Magic kitchen': ((255, 150, 170), 'ek.intro ek.bark ek.soup ek.jam ek.wilden ek.stew ek.chimera ek.honey ek.eknife ek.pot ek.season ek.cheese ek.mithril ek.mknife ek.rune ek.ring ek.orb'),
     'Spell machines and guns': ((165, 125, 235), 'wz.casing wz.pipe wz.mithril wz.sheet wz.siphon wz.channeler wz.caster ia.powder ia.parts ia.flint ia.musket ia.mech ia.six ia.rifle'),
-    'Flight and weather': ((100, 195, 230), 'k.assembler k.bearing k.prop k.gyro k.levitite k.envelope k.burner k.wheel k.steer k.sail v.sail v.anem v.green'),
+    'Flight and weather': ((100, 195, 230), 'k.assembler k.bearing k.prop k.gyro k.levitite k.envelope k.burner k.wheel k.steer k.sail v.sail v.anem v.green k.gimbal k.eyes be.dragon ar.wither uf.key uf.frame uf.enter'),
     'Enchanting': ((175, 235, 90), 'ei.grind ei.xp ei.hatch ei.lantern ei.printer ei.template ei.upgrade ei.enchanter ei.forger ei.cake'),
     'The new Nether': ((225, 100, 150), 'bn.intro bn.cinc bn.ingot bn.forge bn.armor bn.pick bn.knife bn.ruby bn.rubyarmor bn.city bn.template bn.flame bn.apple bn.herbal bn.naga'),
-    'Bosses': ((230, 75, 75), 'g.intro boss.desert.kill boss.abyss.kill boss.mech.kill boss.storm.kill boss.cursed.kill boss.flame.kill boss.monstrous.kill boss.void.kill boss.deadking boss.firelord ar.chimera ar.wither th.hierophant x.helm x.cursed x.forge x.gauntlet x.elytra x.annihilator x.lender x.leviathan'),
-    'The new End': ((170, 170, 245), 'be.dragon be.intro be.raw be.thal be.dust be.smelter be.term be.tarmor be.knife be.aet be.anvil be.aarmor be.sword be.amber be.crystal be.pedestal be.cryst be.elytra be.eternal be.portal be.slime be.walker be.village'),
+    'Bosses': ((230, 75, 75), 'g.intro boss.desert.kill boss.abyss.kill boss.mech.kill boss.storm.kill boss.cursed.kill boss.flame.kill boss.monstrous.kill boss.void.kill boss.firelord'),
+    'Arcane Age': ((190, 120, 245), 'm.essence m.table m.book m.cauldron m.mithril m.anvil m.arcaneingot m.rune m.orb boss.deadking ar.apparatus'),
+    'Boss gear': ((235, 130, 90), 'x.helm x.cursed x.forge x.gauntlet x.elytra x.annihilator x.lender x.leviathan'),
+    'Lairs': ((215, 120, 120), 'lm.intro lm.eyes lm.frost lm.moss lm.cloud lm.guardian lm.paladin lm.sentinel lm.nether lm.skeleto lm.fungus lm.lava lm.wither lm.end lm.chorusent lm.mimic lm.obliterator lm.annihilator'),
+    'World tiers': ((240, 200, 90), 'wt.intro z.dungeon wt.1 wt.2 wt.3 wt.4 wt.5 wt.6'),
+    'The new End': ((170, 170, 245), 'be.intro be.raw be.thal be.dust be.smelter be.term be.tarmor be.knife be.aet be.anvil be.aarmor be.sword be.amber be.crystal be.pedestal be.cryst be.elytra be.eternal be.portal be.slime be.walker be.village'),
     'The end': ((255, 220, 110), 'c.cake c.motor c.energy c.tank c.crate c.done'),
-    'The Upfall': ((150, 215, 255), 'uf.key uf.frame uf.enter uf.source uf.hamlet uf.kairite uf.mask uf.watch uf.glass uf.nimb uf.ntemp uf.narmor uf.compass uf.sceptre uf.shard uf.lev uf.larmor uf.quantum uf.fold uf.warden uf.heart'),
+    'The Upfall': ((150, 215, 255), 'uf.source uf.hamlet uf.kairite uf.mask uf.watch uf.glass uf.nimb uf.ntemp uf.narmor uf.compass uf.sceptre uf.shard uf.lev uf.larmor uf.quantum uf.fold uf.warden uf.heart'),
 }
-SIZE = {"w.start": 1.5, "b.brass": 1.5, "b.precision": 1.75, "g.intro": 1.75, "c.cake": 3.0, "c.done": 1.75, "m.essence": 1.25, "k.levitite": 1.25, "e.electrum": 1.25, "uf.enter": 1.75, "ie.steel": 1.5, "oc.iesnium": 1.25, "pp.reactor": 1.25, "uf.warden": 1.75, "ei.enchanter": 1.25}
+SIZE = {"w.start": 1.5, "b.burner": 1.75, "e.tesla": 1.75, "ar.apparatus": 1.75, "m.mithril": 1.25, "ar.wither": 1.25, "boss.monstrous.kill": 1.5, "b.brass": 1.5, "b.precision": 1.75, "g.intro": 1.75, "c.cake": 3.0, "c.done": 1.75, "m.essence": 1.25, "k.levitite": 1.25, "e.electrum": 1.25, "uf.enter": 1.75, "ie.steel": 1.5, "oc.iesnium": 1.25, "pp.reactor": 1.25, "uf.warden": 1.75, "ei.enchanter": 1.25}
 NAME = {"ie.steel": "Steel", "oc.dream": "Demon's Dream", "oc.afrit": "Afrit", "oc.marid": "Marid", "oc.fire": "Spiritfire", "oc.storage": "Spirit Storage", "oc.remote": "Storage Remote", "oc.gem": "Attuned Gem", "oc.chalk": "Ritual Chalk", "ie.intro": "Immersive Engineering", "oc.intro": "Occultism", "pp.intro": "Protection Pixel", "cg.intro": "Gunsmithing", "cg.engine": "Weapon Engine", "ek.intro": "Magic Food", "ek.orb": "Gluttony Orb", "ei.upgrade": "Blaze Upgrade", "ei.xp": "Liquid Experience", "uf.ntemp": "Nimbusite Template", "uf.shard": "Sky Levitite", "w.start": "Start here", "g.intro": "The Boss Gauntlet", "s.orbs": "School Orbs", "c.done": "Pack complete", "th.exchange": "Magic Exchange", "l.purified": "Clean Water",
         "x.lender": "Boss Cooking", "n.horse": "Better Horses", "z.intro": "Harder Nights", "n.intro": "New Biomes", "x.pot": "Stockpot", "v.sail": "Sails and Wind", "f.armor": "Fossil Armor", "z.ingot": "Bostrox",
         "th.thaumium": "Thaumium", "l.coat": "Warm Coat", "k.envelope": "Airships", "p.pack": "Backpack", "e.electrum": "Electrum", "d.saw": "Framed Blocks", "c.cake": "Creative Blaze Cake",
@@ -241,7 +246,7 @@ def build():
         d.polygon([(cx - 26, yb - 29), (cx + 26, yb - 29), (cx, yb - 5)], fill=shade(GOLD, 1.0))
     for num, name, by in bars:
         cx, cy = P(W / 2, by + BAR / 2 - 0.4)
-        t = f"{num}. {name}"
+        t = f"{num}. {name}" if num else name
         tw = art.text_w(t, 4)
         d.line((*P(0, by + BAR / 2 - 0.4), cx - tw / 2 - 40, cy), fill=shade(GOLD, 0.55), width=3)
         d.line((cx + tw / 2 + 40, cy, *P(W, by + BAR / 2 - 0.4)), fill=shade(GOLD, 0.55), width=3)
@@ -303,9 +308,10 @@ def build():
     bx, by, bw, _ = box["?"]
     tx, ty = P(bx + PAD, by + HEAD + 0.6)
     for t in ("Start at the top. The gold path down the middle takes you to the end of the pack.",
-              "Boxes beside it can be done in any order. They are worth starting around that stage.",
+              "The biggest quest of an age ends it. Boxes beside the path can be done in any order. They are worth starting around that age.",
               "Inside a box, a line means: do the upper quest first.",
               "A small icon beside a quest means it also needs something from another box. The frame has that box's colour.",
+              "The box World tiers runs beside all seven ages. It shows which boss makes the world more dangerous.",
               "Click any quest to open it."):
         for w in art.wrap(t, int((bw - 2 * PAD) * U / 12.5)):
             art.text(im, int(tx), int(ty), w, art.CREAM, 2)

@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "#": {
-      "item": "immersiveengineering:sword_steel"
+      "item": "alloyed:steel_sword"
     },
     "*": {
       "item": "irons_artifice:simple_mechanical_components"

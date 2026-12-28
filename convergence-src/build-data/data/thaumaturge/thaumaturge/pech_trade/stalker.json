@@ -1,0 +1,214 @@
+{
+  "trades": [
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:candle_orange"
+      },
+      "tier": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:candle_magenta"
+      },
+      "tier": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:candle_light_blue"
+      },
+      "tier": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:candle_yellow"
+      },
+      "tier": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:candle_lime"
+      },
+      "tier": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:candle_pink"
+      },
+      "tier": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:candle_gray"
+      },
+      "tier": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:candle_light_gray"
+      },
+      "tier": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:candle_cyan"
+      },
+      "tier": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:candle_purple"
+      },
+      "tier": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:candle_blue"
+      },
+      "tier": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:candle_brown"
+      },
+      "tier": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:candle_green"
+      },
+      "tier": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:candle_red"
+      },
+      "tier": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:candle_black"
+      },
+      "tier": 1
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "minecraft:ghast_tear"
+      },
+      "tier": 2
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "minecraft:compass"
+      },
+      "tier": 2
+    },
+    {
+      "result": {
+        "components": {
+          "minecraft:stored_enchantments": {
+            "levels": {
+              "minecraft:power": 1
+            }
+          }
+        },
+        "count": 1,
+        "id": "minecraft:enchanted_book"
+      },
+      "tier": 2
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "minecraft:experience_bottle"
+      },
+      "tier": 3
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "minecraft:experience_bottle"
+      },
+      "tier": 3
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "minecraft:golden_apple"
+      },
+      "tier": 3
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "minecraft:ender_pearl"
+      },
+      "tier": 4
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "minecraft:enchanted_golden_apple"
+      },
+      "tier": 4
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "minecraft:spectral_arrow"
+      },
+      "tier": 4
+    },
+    {
+      "result": {
+        "components": {
+          "minecraft:stored_enchantments": {
+            "levels": {
+              "minecraft:flame": 1
+            }
+          }
+        },
+        "count": 1,
+        "id": "minecraft:enchanted_book"
+      },
+      "tier": 5
+    },
+    {
+      "result": {
+        "components": {
+          "minecraft:stored_enchantments": {
+            "levels": {
+              "minecraft:infinity": 1
+            }
+          }
+        },
+        "count": 1,
+        "id": "minecraft:enchanted_book"
+      },
+      "tier": 5
+    },
+    {
+      "result": {
+        "count": 1,
+        "id": "thaumaturge:curio_knowledge"
+      },
+      "tier": 5
+    }
+  ]
+}

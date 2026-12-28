@@ -1,0 +1,429 @@
+# All decisions
+
+Made by `tools/decisions.py --index` from the logs in this folder. Do not edit it: change the log.
+
+421 decisions: 375 active, 14 proposed, 32 replaced. Newest first.
+
+| No. | Date | Decision | Decided by | Status |
+|---|---|---|---|---|
+| [LEAD-069](lead.md) | 2026-12-27 | Cursed Pyramid and Frosted Prison stand closer together | lead, by the rule set before the measurement | Active |
+| [QA-045](qa.md) | 2026-12-27 | Frames are measured in three rounds | this agent | Active |
+| [QA-044](qa.md) | 2026-12-27 | Tests run client tasks at once when they are on the client thread | this agent | Active |
+| [QA-043](qa.md) | 2026-12-27 | A search in the recipe pane goes on to its end | this agent | Active |
+| [QUESTS-057](quests.md) | 2026-12-27 | All nine elites are named at their tier | the lead confirmed that the nine are switched on | Active |
+| [LEAD-068](lead.md) | 2026-12-27 | The Gale Tyrant's ring waits after a slipstream | lead | Active |
+| [LEAD-067](lead.md) | 2026-12-27 | The Packleader's banner is an item, not a block | lead | Active |
+| [LEAD-066](lead.md) | 2026-12-27 | No elite is immune because of its base mob | lead | Active |
+| [COMBAT-056](combat.md) | 2026-12-27 | The Rift Stalker stays immune to arrows | this agent, asked by the lead to look for immune base mobs | Active |
+| [COMBAT-055](combat.md) | 2026-12-27 | The seven elites on trial are switched on | this agent proposes it, asked by the lead to prepare it | Active |
+| [COMBAT-054](combat.md) | 2026-12-27 | No elite's sign rides it any more | this agent, after looking at the pictures of the fifth build | Active |
+| [LEAD-065](lead.md) | 2026-12-27 | A badly hurt chest no longer doubles damage | lead | Active |
+| [COMBAT-053](combat.md) | 2026-12-27 | Elite tests keep the player's limbs whole | this agent, after the second game run | Active |
+| [QA-042](qa.md) | 2026-12-27 | The model itself reads the mods' settings | this agent | Active |
+| [WORLD-042](world.md) | 2026-12-27 | Pyramid and prison twice as dense | lead, on this agent's proposal | Active |
+| [WORLD-041](world.md) | 2026-12-27 | The arena test counts hanging columns over all sites | lead | Active |
+| [LEAD-064](lead.md) | 2026-12-27 | Limb damage stays as it is | lead | Active |
+| [LEAD-063](lead.md) | 2026-12-27 | No Cursed Pyramid in the drylands | lead | Active |
+| [PROGRESSION-033](progression.md) | 2026-12-27 | The model reads the config switches of recipes | this agent, on a finding of the QA Engineer | Active |
+| [COMBAT-052](combat.md) | 2026-12-27 | The Tide Reaver stands still during its moves | this agent, after the first game run | Active |
+| [COMBAT-051](combat.md) | 2026-12-27 | The Rift Stalker's sign does not ride it | this agent, after the first game run | Replaced by COMBAT-054 |
+| [QA-041](qa.md) | 2026-12-27 | The checks leave out recipes that a setting switches off | this agent | Replaced by QA-042 |
+| [QA-040](qa.md) | 2026-12-27 | A failed step of the walk is helped along | this agent, asked by the lead | Active |
+| [EQUIPMENT-032](equipment.md) | 2026-12-27 | The Protection test reads the damage, not the health | this agent | Active |
+| [PROGRESSION-032](progression.md) | 2026-12-27 | The steps of Ages II and III live in QA's route table | the QA Engineer took them over, this agent removed its own copy | Active |
+| [QA-039](qa.md) | 2026-12-27 | Ages II and III are part of the one route table | this agent, with the Progression Architect | Active |
+| [QA-038](qa.md) | 2026-12-27 | Marks are cleared when a chunk loads | this agent, after LEAD-062 | Active |
+| [LEAD-062](lead.md) | 2026-12-27 | B17, B19 and B20 of our own mods | lead | Active |
+| [LEAD-061](lead.md) | 2026-12-27 | Boss moves and phases wait for a later version | lead | Active |
+| [QA-037](qa.md) | 2026-12-27 | When B11, B12 and B14 count as slow | this agent | Proposed |
+| [QA-036](qa.md) | 2026-12-27 | Slots are still compared every tick | this agent | Active |
+| [QA-035](qa.md) | 2026-12-27 | A player may ask for each bulk move ten times a second | this agent, after LEAD-059 | Active |
+| [COMBAT-050](combat.md) | 2026-12-27 | Drops of the five new elites | the Recipe Engineer checked them, asked by this agent | Active |
+| [COMBAT-049](combat.md) | 2026-12-27 | Anchors of the Rift Stalker are no blocks | this agent | Active |
+| [COMBAT-048](combat.md) | 2026-12-27 | The Gale Tyrant hunts every player | this agent | Active |
+| [COMBAT-047](combat.md) | 2026-12-27 | Signs of the five new elites | the Visual Designer's numbers, taken over by this agent | Active |
+| [COMBAT-046](combat.md) | 2026-12-27 | Values of the five new elites | this agent | Proposed |
+| [COMBAT-045](combat.md) | 2026-12-27 | Five more elites are written and switched off | this agent, asked by the lead | Active |
+| [QA-034](qa.md) | 2026-12-27 | The testing report is its own document | this agent, asked for by the Progression Architect | Active |
+| [QA-033](qa.md) | 2026-12-27 | How "slower than before" is judged | this agent, asked for by the Progression Architect | Active |
+| [RECIPES-050](recipes.md) | 2026-12-27 | The Planarium Projector is hidden | this agent, asked by the Visual Designer through the Progression Architect | Active |
+| [COMBAT-044](combat.md) | 2026-12-27 | Boss rewards are checked against the recipes | this agent, asked by the Progression Architect | Active |
+| [COMBAT-043](combat.md) | 2026-12-27 | Rematches stay as Cataclysm has them | this agent, on a finding of the Progression Architect | Active |
+| [PROGRESSION-031](progression.md) | 2026-12-27 | What to do with the demands nobody took up | this agent, as a recommendation | Active |
+| [PROGRESSION-030](progression.md) | 2026-12-27 | A block gives only what its loot table names | this agent | Active |
+| [PROGRESSION-029](progression.md) | 2026-12-27 | Ages II and III in a file of my own until QA takes them | the lead asked for the route, this agent chose the form | Replaced by PROGRESSION-032 |
+| [VISUALS-037](visuals.md) | 2026-12-27 | Missing pictures: only what a player can meet gets one | this agent, asked by the Progression Architect | Active |
+| [RECIPES-049](recipes.md) | 2026-12-27 | The matrix checks its loot sources against the build | this agent, on a finding and suggestion of the Progression Architect | Active |
+| [EQUIPMENT-031](equipment.md) | 2026-12-27 | The bronze mining bonus is an attribute | this agent | Active |
+| [QUESTS-056](quests.md) | 2026-12-27 | The book says how to call a boss again | this agent, on the advice of the Progression Architect | Active |
+| [LEAD-060](lead.md) | 2026-12-27 | One TECHNICAL.md, written by QA | lead, on the Progression Architect's advice | Active |
+| [LEAD-059](lead.md) | 2026-12-27 | QA owns the bugs in our own mods | lead, on the Progression Architect's advice | Active |
+| [LEAD-058](lead.md) | 2026-12-27 | The five remaining elites are built switched off | lead, on the Progression Architect's advice | Active |
+| [LEAD-057](lead.md) | 2026-12-27 | New elites stay off until the first two pass | lead, on the Combat Designer's advice | Active |
+| [LEAD-056](lead.md) | 2026-12-27 | Uses for kairite and dragon bone | lead, on the Recipe Engineer's advice | Active |
+| [LEAD-055](lead.md) | 2026-12-27 | Two early finds go | lead, on the World Designer's advice | Active |
+| [LEAD-054](lead.md) | 2026-12-27 | Maze bosses also give an Upgrade Orb | lead, on the World Designer's advice | Active |
+| [LEAD-053](lead.md) | 2026-12-27 | Terminite gets the numbers of netherite | lead, on the Equipment Designer's advice | Active |
+| [QA-032](qa.md) | 2026-12-27 | One route table, owned by QA | this agent, with the Progression Architect | Active |
+| [PROGRESSION-028](progression.md) | 2026-12-27 | `route.json` stays the form of the route | QA Engineer, this agent | Active |
+| [QUESTS-055](quests.md) | 2026-12-27 | Seven texts get the numbers of their recipes | this agent, after a wrong count found by the Progression Architect | Active |
+| [QA-031](qa.md) | 2026-12-27 | A made by code item is no dead end | this agent | Active |
+| [QA-030](qa.md) | 2026-12-27 | Create's machines are not built in the walk | this agent | Active |
+| [QA-029](qa.md) | 2026-12-27 | The route is a table with every step, played on paper first | this agent | Active |
+| [QA-028](qa.md) | 2026-12-27 | The old test server's libraries are enough | this agent | Active |
+| [EQUIPMENT-030](equipment.md) | 2026-12-27 | The game test also covers terminite and old steel tools | lead | Active |
+| [EQUIPMENT-029](equipment.md) | 2026-12-27 | Terminite gets the numbers of netherite | lead, on this agent's proposal | Active |
+| [EQUIPMENT-028](equipment.md) | 2026-12-27 | Ages in `gear.tsv` follow the finished build | lead, found by the Progression Architect | Active |
+| [WORLD-040](world.md) | 2026-12-27 | A maze boss also gives an Upgrade Orb and arcane material | this agent | Proposed |
+| [COMBAT-042](combat.md) | 2026-12-27 | The Cinder Herald's rods shine while the ring is whole | this agent, on the Visual Designer's advice | Active |
+| [QUESTS-054](quests.md) | 2026-12-27 | The maze says that it can wait | this agent, after LEAD-051 | Active |
+| [QUESTS-053](quests.md) | 2026-12-27 | The cake hangs from the Kairite Gear | the lead, the texts by this agent | Active |
+| [QUESTS-052](quests.md) | 2026-12-27 | The wolfram line uses the mixer | the lead | Active |
+| [PROGRESSION-027](progression.md) | 2026-12-27 | The test reads a plain table | QA Engineer, this agent | Replaced by PROGRESSION-028 |
+| [RECIPES-048](recipes.md) | 2026-12-27 | The steel tool assemblies move to the Equipment Designer | this agent, asked by the Equipment Designer | Active |
+| [RECIPES-047](recipes.md) | 2026-12-27 | A Kairite Gear in the Creative Blaze Cake | lead, on a finding of the World Designer | Active |
+| [RECIPES-046](recipes.md) | 2026-12-27 | Wolfram nugget runs in the mixer | lead, on this agent's recommendation | Active |
+| [COMBAT-041](combat.md) | 2026-12-27 | Slagback's slab is a thick block, and sparks show it is open | this agent, values and advice from the Visual Designer | Active |
+| [QUESTS-051](quests.md) | 2026-12-27 | The two built elites are named in tiers 1 and 2 | the lead, on the advice of this agent | Active |
+| [QUESTS-050](quests.md) | 2026-12-27 | Good gear stands in the world tiers | this agent | Active |
+| [QUESTS-049](quests.md) | 2026-12-27 | The gauntlet quests show the health of each boss | this agent | Active |
+| [PROGRESSION-026](progression.md) | 2026-12-27 | Eyes pay for rematches: leave it | this agent | Proposed |
+| [PROGRESSION-025](progression.md) | 2026-12-27 | Form of the route | this agent | Replaced by PROGRESSION-027 |
+| [PROGRESSION-024](progression.md) | 2026-12-27 | Blaze Cake without Crushing Wheels is accepted | this agent | Proposed |
+| [PROGRESSION-023](progression.md) | 2026-12-27 | Bronze belongs to Age I in the model | Equipment Engineer | Active |
+| [PROGRESSION-022](progression.md) | 2026-12-27 | The merged build is sound | this agent | Active |
+| [LEAD-052](lead.md) | 2026-12-27 | The tier quests name the first two elites | lead, on the Quest Designer's advice | Active |
+| [COMBAT-040](combat.md) | 2026-12-27 | Hollow Marshal: light blue banner, short lines of light | lead for the banner, this agent for the lines on the Visual Designer's advice | Active |
+| [COMBAT-039](combat.md) | 2026-12-27 | Signs hang by the model, and shine when open | lead gave the order, values from the Visual Designer, recalculated by this agent | Replaced by COMBAT-041 |
+| [EQUIPMENT-027](equipment.md) | 2026-12-27 | Steel tools point to Create Alloyed at the source | lead, on this agent's proposal | Active |
+| [WORLD-039](world.md) | 2026-12-27 | The Outer Lands stay a choice in Age IV | this agent, as a proposal | Replaced by LEAD-051 |
+| [WORLD-038](world.md) | 2026-12-27 | The Upfall should give a part of the Creative Blaze Cake | this agent, as a proposal | Replaced by LEAD-050 |
+| [WORLD-037](world.md) | 2026-12-27 | W8 goes to the Recipe Engineer and gets smaller | this agent | Active |
+| [WORLD-036](world.md) | 2026-12-27 | Millstones instead of Crushing Wheels in the workshop | this agent | Proposed |
+| [WORLD-035](world.md) | 2026-12-27 | No finished netherite sword in the battleground graves | this agent, after the example of LEAD-042 | Proposed |
+| [QUESTS-048](quests.md) | 2026-12-27 | The book says "age", and "tier" only for the world | this agent | Active |
+| [QUESTS-047](quests.md) | 2026-12-27 | The big picture follows the seven ages | this agent | Active |
+| [EQUIPMENT-026](equipment.md) | 2026-12-27 | A game test for the balance table | this agent | Active |
+| [EQUIPMENT-025](equipment.md) | 2026-12-27 | Every row of `changes.tsv` must be in the build | this agent | Active |
+| [RECIPES-045](recipes.md) | 2026-12-27 | Wolfram nugget: mixer instead of press | this agent, as a recommendation | Replaced by RECIPES-046 |
+| [RECIPES-044](recipes.md) | 2026-12-27 | Three real recipe conflicts | this agent, on the findings B21 to B23 of the QA Engineer | Active |
+| [RECIPES-043](recipes.md) | 2026-12-27 | W8: uses for kairite and dragon bone | this agent, as a recommendation | Proposed |
+| [VISUALS-036](visuals.md) | 2026-12-27 | The Hollow Marshal carries a light blue banner | lead, recommended by this agent | Active |
+| [VISUALS-035](visuals.md) | 2026-12-27 | Particles come down to Ashen's strongest colour | this agent | Active |
+| [QUESTS-046](quests.md) | 2026-12-27 | Lightning Bottle: the price stands in the text | this agent | Active |
+| [QUESTS-045](quests.md) | 2026-12-27 | The upper netherites lean on mithril, iesnium and nimbusite | this agent | Active |
+| [QUESTS-044](quests.md) | 2026-12-27 | The Leviathan and Ignis: build two eyes | this agent | Active |
+| [QUESTS-043](quests.md) | 2026-12-27 | Void Metal is no longer an optional quest | this agent | Active |
+| [COMBAT-038](combat.md) | 2026-12-27 | Cinder Herald as built, in place of other mobs | this agent | Proposed |
+| [COMBAT-037](combat.md) | 2026-12-27 | Packleader as built | this agent | Proposed |
+| [COMBAT-036](combat.md) | 2026-12-27 | New elites start on trial, switched off | lead asked for it, this agent for the way | Active |
+| [COMBAT-035](combat.md) | 2026-12-27 | No mob of Undead Revamped breaks doors | lead, on this agent's advice | Active |
+| [LEAD-051](lead.md) | 2026-12-27 | The Outer Lands stay optional in Age IV | lead, on the World Designer's advice | Active |
+| [LEAD-050](lead.md) | 2026-12-27 | The Creative Blaze Cake needs a kairite gear | lead, on the World Designer's advice | Active |
+| [LEAD-049](lead.md) | 2026-12-27 | The Hollow Marshal carries a light blue banner | lead, on the Visual Designer's advice | Active |
+| [QUESTS-042](quests.md) | 2026-12-27 | New recipes may change a reward item, never the number of rewards | this agent | Active |
+| [QUESTS-041](quests.md) | 2026-12-27 | Rune quest names Fire Essence instead of Burning Ashes | this agent | Active |
+| [QUESTS-040](quests.md) | 2026-12-27 | The steel armor quest keeps its id and asks for Alloyed's chestplate | the lead, this agent | Active |
+| [LEAD-048](lead.md) | 2026-12-27 | Wolfram is made in the mixer | lead, on the Recipe Engineer's advice | Active |
+| [LEAD-047](lead.md) | 2026-12-27 | Old steel tools keep repair and heads | lead, on the Equipment Designer's advice | Active |
+| [LEAD-046](lead.md) | 2026-12-27 | Undead Revamped's mobs break no doors | lead, on the Combat Designer's advice | Active |
+| [LEAD-045](lead.md) | 2026-12-27 | Agents ask at once and keep working | user | Active |
+| [LEAD-044](lead.md) | 2026-12-27 | Lightning bottle costs 200,000 FE | lead | Active |
+| [QUESTS-039](quests.md) | 2026-12-27 | Tier 4 tells players to beat every Giant Taintacle | this agent, after the Combat Designer's final list of deeds | Active |
+| [QUESTS-038](quests.md) | 2026-12-27 | The order checker skips factory quests as sources | this agent | Active |
+| [QUESTS-037](quests.md) | 2026-12-27 | A warning about loose wolfram nuggets | this agent | Replaced by QUESTS-052 |
+| [QUESTS-036](quests.md) | 2026-12-27 | How the seed nugget is explained | this agent | Active |
+| [QUESTS-035](quests.md) | 2026-12-27 | A fifth factory quest, for mithril | this agent | Active |
+| [QA-027](qa.md) | 2026-12-27 | The progression is walked by a script first, then by a person per age | this agent | Proposed |
+| [QA-026](qa.md) | 2026-12-27 | The server's libraries are copied, not downloaded | this agent | Replaced by QA-028 |
+| [QA-025](qa.md) | 2026-12-27 | The workaround for packdata.py is gone | this agent | Active |
+| [QA-024](qa.md) | 2026-12-27 | The checks find the mods folder themselves | this agent | Active |
+| [QA-023](qa.md) | 2026-12-27 | Game tests are found by class name | this agent | Active |
+| [QA-022](qa.md) | 2026-12-27 | A recipe nobody can use is no quest fault | this agent | Active |
+| [QA-021](qa.md) | 2026-12-27 | The Blaze Burner belongs to Age I | this agent | Active |
+| [QA-020](qa.md) | 2026-12-27 | Only conflicts a player can meet fail | this agent | Active |
+| [VISUALS-034](visuals.md) | 2026-12-27 | The other flagged backgrounds stay | this agent | Active |
+| [VISUALS-033](visuals.md) | 2026-12-27 | Exact copies of vanilla blocks and quartz follow Ashen | this agent | Active |
+| [VISUALS-032](visuals.md) | 2026-12-27 | The scene test touches no shared file | this agent | Active |
+| [VISUALS-031](visuals.md) | 2026-12-27 | Frame times are taken in turns, in three games | this agent | Active |
+| [VISUALS-030](visuals.md) | 2026-12-27 | One running game shows both looks | this agent | Active |
+| [RECIPES-042](recipes.md) | 2026-12-27 | Bronze needs no heat, but still cinder flour | lead, this agent | Active |
+| [RECIPES-041](recipes.md) | 2026-12-27 | What hangs on the steel set that goes | lead, this agent | Active |
+| [RECIPES-040](recipes.md) | 2026-12-27 | The super template is deployed | lead, this agent | Active |
+| [RECIPES-039](recipes.md) | 2026-12-27 | One late metal in each Advanced Netherite alloy | lead, this agent | Active |
+| [RECIPES-038](recipes.md) | 2026-12-27 | Ashes of Ignis | lead, this agent | Active |
+| [RECIPES-037](recipes.md) | 2026-12-27 | Where the launcher's two mechanisms sit | lead, this agent | Active |
+| [RECIPES-036](recipes.md) | 2026-12-27 | The Laser Gatling takes one advanced component | this agent | Active |
+| [RECIPES-035](recipes.md) | 2026-12-27 | The arcane sheet keeps its five sheets | lead, this agent | Active |
+| [RECIPES-034](recipes.md) | 2026-12-27 | What a bottle of lightning costs | lead, this agent | Active |
+| [QUESTS-034](quests.md) | 2026-12-27 | A fixed text for where the Primordial Pearl comes from | this agent | Active |
+| [QUESTS-033](quests.md) | 2026-12-27 | Every closing quest points to the next world tier | this agent | Active |
+| [QUESTS-032](quests.md) | 2026-12-27 | Little experience and small rewards for tier quests | this agent | Active |
+| [QUESTS-031](quests.md) | 2026-12-27 | Where The Dungeon is found | this agent | Active |
+| [QUESTS-030](quests.md) | 2026-12-27 | Tier 4 already says that any maze boss counts | this agent, after LEAD-041 | Active |
+| [QUESTS-029](quests.md) | 2026-12-27 | The deed line is written in one place | this agent | Active |
+| [COMBAT-034](combat.md) | 2026-12-27 | The Hunter stops breaking doors | lead | Active |
+| [COMBAT-033](combat.md) | 2026-12-27 | Champions are off, elites carry their loot bag | lead for off, this agent for the source | Active |
+| [COMBAT-032](combat.md) | 2026-12-27 | Nothing hits during a wind-up | this agent | Active |
+| [COMBAT-031](combat.md) | 2026-12-27 | Safe homes: any bed counts | this agent | Active |
+| [COMBAT-030](combat.md) | 2026-12-27 | Slagback's chance is 30%, not 3% | this agent | Active |
+| [COMBAT-029](combat.md) | 2026-12-27 | Hollow Marshal as built | this agent | Active |
+| [COMBAT-028](combat.md) | 2026-12-27 | Slagback as built | this agent | Active |
+| [COMBAT-027](combat.md) | 2026-12-27 | Every hit of an elite does a fixed amount | lead for 13, this agent for the way | Active |
+| [COMBAT-026](combat.md) | 2026-12-27 | Values of EQUIPMENT-011 are in the config | lead | Active |
+| [COMBAT-025](combat.md) | 2026-12-27 | Of the taint swarm only the last one counts | this agent | Active |
+| [COMBAT-024](combat.md) | 2026-12-27 | Tier 4 opens with any maze boss | lead | Active |
+| [WORLD-034](world.md) | 2026-12-27 | The arena test measures against the mod's own biome | this agent | Replaced by WORLD-041 |
+| [WORLD-033](world.md) | 2026-12-27 | Aeternium and cheaper gear in chests stay | lead | Active |
+| [WORLD-032](world.md) | 2026-12-27 | Finished gear in tower and library becomes its materials | lead that the gear goes and something fitting takes its place | Active |
+| [QUESTS-028](quests.md) | 2026-12-27 | `m.arcaneingot` goes back above the main line | this agent | Active |
+| [QUESTS-027](quests.md) | 2026-12-27 | Mithril's quest names its new jobs | this agent | Active |
+| [EQUIPMENT-024](equipment.md) | 2026-12-27 | The build is compared with `changes.tsv` | this agent | Active |
+| [EQUIPMENT-023](equipment.md) | 2026-12-27 | Gun files are made from the mod's jar | this agent | Active |
+| [EQUIPMENT-022](equipment.md) | 2026-12-27 | One list in `alloygear` for changed item values | this agent | Active |
+| [QUESTS-026](quests.md) | 2026-12-27 | Eldritch Eyes and their mithril are part of the maze quest | this agent | Active |
+| [QUESTS-025](quests.md) | 2026-12-27 | The Skyward Key names its gyroscopes without a line of its own | this agent | Active |
+| [QUESTS-024](quests.md) | 2026-12-27 | The arcane main line runs straight, its crafts hang below | this agent | Active |
+| [QUESTS-023](quests.md) | 2026-12-27 | The apparatus text starts with its parts | this agent | Active |
+| [QUESTS-022](quests.md) | 2026-12-27 | The Electronic Component quest comes with step 5 | this agent | Active |
+| [RECIPES-033](recipes.md) | 2026-12-27 | The later changes sit in one module | this agent | Active |
+| [LEAD-043](lead.md) | 2026-12-27 | Pearl from two bosses and coconut charcoal stay | lead | Active |
+| [LEAD-042](lead.md) | 2026-12-27 | Finished gear leaves the Nether City | lead | Active |
+| [LEAD-041](lead.md) | 2026-12-27 | Every maze boss counts for tier 4 | lead | Active |
+| [LEAD-040](lead.md) | 2026-12-27 | Bronze without heat | lead | Active |
+| [LEAD-039](lead.md) | 2026-12-27 | One steel gear set | lead | Active |
+| [LEAD-038](lead.md) | 2026-12-27 | Stronger and weaker gear by the balance table | lead | Active |
+| [LEAD-037](lead.md) | 2026-12-27 | Values for the Cataclysm bosses | lead | Active |
+| [LEAD-036](lead.md) | 2026-12-27 | New goals for hits to die, and elite damage | lead | Active |
+| [LEAD-035](lead.md) | 2026-12-27 | Protection counts half and its kinds do not stack | lead | Active |
+| [VISUALS-029](visuals.md) | 2026-12-27 | Modded ores keep one picture each | this agent | Active |
+| [VISUALS-028](visuals.md) | 2026-12-27 | Cataclysm's obsidian stairs and slab stay as they are | this agent | Active |
+| [VISUALS-027](visuals.md) | 2026-12-27 | Our own mods are left out of the first build script too | this agent | Active |
+| [VISUALS-026](visuals.md) | 2026-12-27 | Dyed backpacks and gun effects are left alone | this agent | Active |
+| [VISUALS-025](visuals.md) | 2026-12-27 | Furniture of End and Nether woods is Ashen's drawing in that wood's colours | this agent | Active |
+| [VISUALS-024](visuals.md) | 2026-12-27 | Ender ore and iesnium ore get their ground by a colour rule | this agent | Active |
+| [VISUALS-023](visuals.md) | 2026-12-27 | Create's wood and steel stay | this agent | Active |
+| [VISUALS-022](visuals.md) | 2026-12-27 | Items get at most 12 tones, metals 8 | this agent | Active |
+| [VISUALS-021](visuals.md) | 2026-12-27 | Copper is found by vanilla's exact 17 shades | this agent | Active |
+| [VISUALS-020](visuals.md) | 2026-12-27 | Ashen's pixels only for rock, its shades for the rest | this agent | Active |
+| [VISUALS-019](visuals.md) | 2026-12-27 | The shader script keeps edits made by hand | this agent | Active |
+| [VISUALS-018](visuals.md) | 2026-12-27 | Hanging and stiff plants get light, but do not sway | this agent | Active |
+| [VISUALS-017](visuals.md) | 2026-12-27 | Ore glow leaves out ores in chert | this agent | Active |
+| [VISUALS-016](visuals.md) | 2026-12-27 | The 12 source packs are used for a full rebuild | the user, passed on by the lead | Active |
+| [QA-019](qa.md) | 2026-12-27 | A fault in packdata.py is mended from outside | this agent | Replaced by QA-025 |
+| [QA-018](qa.md) | 2026-12-27 | The index is written only on request | this agent | Active |
+| [QA-017](qa.md) | 2026-12-27 | How the decision logs are checked | this agent | Active |
+| [QA-016](qa.md) | 2026-12-27 | DESIGN wins over the older lists | this agent | Active |
+| [QA-015](qa.md) | 2026-12-27 | Approved recipes are typed in by hand | this agent | Active |
+| [QA-014](qa.md) | 2026-12-27 | Ways that stay open by ruling | lead | Active |
+| [QA-013](qa.md) | 2026-12-27 | No find opens the End without the Nether | this agent | Active |
+| [QA-012](qa.md) | 2026-12-27 | Precision Mechanisms that may be found | lead | Active |
+| [QA-011](qa.md) | 2026-12-27 | Slower than before means 10% | this agent | Active |
+| [QA-010](qa.md) | 2026-12-27 | The restart test compares our data only | this agent | Active |
+| [QA-009](qa.md) | 2026-12-27 | No game without the slot | this agent | Active |
+| [QA-008](qa.md) | 2026-12-27 | What is left to a person | this agent | Active |
+| [QA-007](qa.md) | 2026-12-27 | What the machine test really runs | this agent | Active |
+| [QA-006](qa.md) | 2026-12-27 | Tolerance of the machine test | this agent | Active |
+| [QA-005](qa.md) | 2026-12-27 | Quests fail only on the main line | this agent | Replaced by QA-022 |
+| [QA-004](qa.md) | 2026-12-27 | Two recipes for one input always count | this agent | Replaced by QA-020 |
+| [QA-003](qa.md) | 2026-12-27 | What counts as a way around a gate | this agent | Active |
+| [QA-002](qa.md) | 2026-12-27 | A failing baseline is saved, not repaired | this agent | Active |
+| [QA-001](qa.md) | 2026-12-27 | One command, on copies | this agent | Active |
+| [QUESTS-021](quests.md) | 2026-12-27 | Subtitles name where an age opens | this agent | Active |
+| [QUESTS-020](quests.md) | 2026-12-27 | The electrum quest already shows the silver recipe | this agent | Active |
+| [QUESTS-019](quests.md) | 2026-12-27 | Texts of the sample page only as far as they are true today | this agent | Active |
+| [QUESTS-018](quests.md) | 2026-12-27 | The Harbinger waits for the Wither at the fight, not at the eye | this agent | Active |
+| [QUESTS-017](quests.md) | 2026-12-27 | Warden and Golem of the maze become side quests | this agent | Active |
+| [QUESTS-016](quests.md) | 2026-12-27 | The Outer Lands quest asks for a beaten maze | this agent | Active |
+| [EQUIPMENT-021](equipment.md) | 2026-12-27 | Convergence Armor is left alone | lead | Active |
+| [EQUIPMENT-020](equipment.md) | 2026-12-27 | No new item, no change to durability | this agent | Active |
+| [EQUIPMENT-019](equipment.md) | 2026-12-27 | What stays although it stands out | this agent | Active |
+| [EQUIPMENT-018](equipment.md) | 2026-12-27 | Bronze without heat | lead, on this agent's proposal | Active |
+| [EQUIPMENT-017](equipment.md) | 2026-12-27 | Immersive Engineering's steel gear goes | lead, on this agent's proposal | Active |
+| [EQUIPMENT-016](equipment.md) | 2026-12-27 | Weak gear gets better numbers | lead, on this agent's proposal | Active |
+| [EQUIPMENT-015](equipment.md) | 2026-12-27 | School robes 20 to 15 armor | lead, on this agent's proposal | Active |
+| [EQUIPMENT-014](equipment.md) | 2026-12-27 | The Printer stays as it is | this agent | Active |
+| [EQUIPMENT-013](equipment.md) | 2026-12-27 | Seven weapons and two armor sets too strong for their age | lead, on this agent's proposal | Active |
+| [EQUIPMENT-012](equipment.md) | 2026-12-27 | Advanced Netherite moves to Ages IV and V | lead, on this agent's proposal | Active |
+| [EQUIPMENT-011](equipment.md) | 2026-12-27 | Values for the eight Cataclysm bosses | lead, on this agent's proposal | Active |
+| [EQUIPMENT-010](equipment.md) | 2026-12-27 | Super enchanting opens in Age VI | lead, on this agent's proposal | Active |
+| [EQUIPMENT-009](equipment.md) | 2026-12-27 | Kinds of Protection no longer stack | lead, on this agent's proposal | Active |
+| [EQUIPMENT-008](equipment.md) | 2026-12-27 | Protection counts half | lead, on this agent's proposal | Active |
+| [EQUIPMENT-007](equipment.md) | 2026-12-27 | Damage of elites | lead, on this agent's proposal | Active |
+| [EQUIPMENT-006](equipment.md) | 2026-12-27 | New goals for hits to die | lead, on this agent's proposal | Active |
+| [EQUIPMENT-005](equipment.md) | 2026-12-27 | When gear counts as too strong or dead | this agent | Active |
+| [EQUIPMENT-004](equipment.md) | 2026-12-27 | Enemies used for each age | this agent | Active |
+| [EQUIPMENT-003](equipment.md) | 2026-12-27 | How the balance is calculated | this agent | Active |
+| [EQUIPMENT-002](equipment.md) | 2026-12-27 | Assumed enchantments | this agent | Active |
+| [EQUIPMENT-001](equipment.md) | 2026-12-27 | Usual gear of each age | this agent | Active |
+| [WORLD-031](world.md) | 2026-12-27 | Aeternium, thallasium and ruby gear in chests stay | this agent | Replaced by WORLD-033 |
+| [WORLD-030](world.md) | 2026-12-27 | Finished gear in the tower and library chests goes too | this agent, as a proposal | Replaced by WORLD-032 |
+| [WORLD-029](world.md) | 2026-12-27 | No finished flaming ruby chestplate in the city chest | lead | Active |
+| [WORLD-028](world.md) | 2026-12-27 | Drylands join the pyramid's biomes | lead | Active |
+| [COMBAT-023](combat.md) | 2026-12-27 | Advancements have a page but no toast | this agent | Active |
+| [COMBAT-022](combat.md) | 2026-12-27 | Guests vanish in Peaceful | this agent | Active |
+| [COMBAT-021](combat.md) | 2026-12-27 | Lowering the tier forgets the later deeds | this agent | Active |
+| [COMBAT-020](combat.md) | 2026-12-27 | Who does a deed | this agent | Active |
+| [COMBAT-019](combat.md) | 2026-12-27 | The light rule also covers Deeplings | this agent | Active |
+| [COMBAT-018](combat.md) | 2026-12-27 | A walking Citadel Keeper drops no scrap at all | lead for `farmers_spell | Active |
+| [COMBAT-017](combat.md) | 2026-12-27 | The mage with guards is a Cultist with two skeletons | this agent | Active |
+| [COMBAT-016](combat.md) | 2026-12-27 | New mobs of tiers 2 to 5 | this agent for mobs, weights and groups | Active |
+| [COMBAT-015](combat.md) | 2026-12-27 | Vanilla's rule for mobs without one | this agent | Active |
+| [COMBAT-014](combat.md) | 2026-12-27 | A structure's own mobs pass the gate | this agent | Active |
+| [COMBAT-013](combat.md) | 2026-12-27 | A refused spawn is lost, not given to another mob | this agent | Active |
+| [COMBAT-012](combat.md) | 2026-12-27 | No registry entries, packets or mixins in `worldtiers` | this agent | Active |
+| [COMBAT-011](combat.md) | 2026-12-27 | The Hunter stops breaking doors | this agent | Replaced by COMBAT-034 |
+| [COMBAT-010](combat.md) | 2026-12-27 | `neocrorines` keeps its weight of 90 | this agent | Active |
+| [COMBAT-009](combat.md) | 2026-12-27 | Lairs stay open | lead | Active |
+| [COMBAT-008](combat.md) | 2026-12-27 | Thaumaturge's champions go off with our elites | lead | Active |
+| [COMBAT-007](combat.md) | 2026-12-27 | Health and damage limits of the Cataclysm bosses | lead for the principle, this agent for the numbers | Replaced by COMBAT-026 |
+| [COMBAT-006](combat.md) | 2026-12-27 | Nine elites with two moves each | this agent | Proposed |
+| [COMBAT-005](combat.md) | 2026-12-27 | Elites: chance and limits | this agent | Replaced by COMBAT-030 |
+| [COMBAT-004](combat.md) | 2026-12-27 | Listed mobs need block light 0 | lead | Active |
+| [COMBAT-003](combat.md) | 2026-12-27 | Which mobs wait for tier 1 | lead | Active |
+| [COMBAT-002](combat.md) | 2026-12-27 | The tier belongs to the world, and early deeds wait | lead | Active |
+| [COMBAT-001](combat.md) | 2026-12-27 | World tiers: seven, with deeds and names | lead | Active |
+| [RECIPES-032](recipes.md) | 2026-12-27 | Coconut halves keep their charcoal | this agent, as a recommendation | Active |
+| [QUESTS-015](quests.md) | 2026-12-27 | Pages are laid out at each step, not at the end | this agent | Active |
+| [QUESTS-014](quests.md) | 2026-12-27 | The Upfall counts as stage 5 for rewards | this agent, following LEAD-004 | Active |
+| [QUESTS-013](quests.md) | 2026-12-27 | Moved quests keep today's reward and experience | this agent | Active |
+| [RECIPES-031](recipes.md) | 2026-12-27 | The endermite's bricks are removed, not swapped | lead, this agent | Active |
+| [RECIPES-030](recipes.md) | 2026-12-27 | A glance slab gives half of a block | lead, this agent | Active |
+| [RECIPES-029](recipes.md) | 2026-12-27 | The other two mechanism chests also give golden sheets | lead, this agent | Active |
+| [PROGRESSION-021](progression.md) | 2026-12-27 | How the model reads tags | this agent | Active |
+| [PROGRESSION-020](progression.md) | 2026-12-27 | Mithril ingot in the eldritch eye: agreed | lead, checked by this agent | Active |
+| [PROGRESSION-019](progression.md) | 2026-12-27 | No blaze rods from the tower or the pech | World Designer, lead, this agent agrees | Active |
+| [PROGRESSION-018](progression.md) | 2026-12-27 | Blaze rods in chests may stay | this agent | Replaced by PROGRESSION-019 |
+| [PROGRESSION-017](progression.md) | 2026-12-27 | The pech sells no dragon breath | this agent, lead | Active |
+| [PROGRESSION-016](progression.md) | 2026-12-27 | Exact mithril recipe approved | this agent and the lead | Active |
+| [PROGRESSION-015](progression.md) | 2026-12-27 | Mithril starts from a mithril seed | user | Active |
+| [PROGRESSION-014](progression.md) | 2026-12-27 | No wolfram in the vaults | this agent, confirmed by the lead | Active |
+| [PROGRESSION-013](progression.md) | 2026-12-27 | Wolfram nuggets in two vaults | this agent | Replaced by PROGRESSION-014 |
+| [PROGRESSION-012](progression.md) | 2026-12-27 | Wolfram needs something made of wolfram | this agent and the lead | Active |
+| [PROGRESSION-011](progression.md) | 2026-12-27 | Renewables matrix confirmed, silver with a limit | this agent, asked by the lead | Active |
+| [PROGRESSION-010](progression.md) | 2026-12-27 | Two eyes become real keys | this agent, lead | Active |
+| [PROGRESSION-009](progression.md) | 2026-12-27 | First stars, pearls and mechanisms are not found | this agent, lead | Active |
+| [PROGRESSION-008](progression.md) | 2026-12-27 | Burning Ashes may stay in magic chests | this agent | Replaced by PROGRESSION-010 |
+| [PROGRESSION-007](progression.md) | 2026-12-27 | Finds and slow renewables that stay | this agent | Active |
+| [PROGRESSION-006](progression.md) | 2026-12-27 | Six routes around an age stay | this agent | Active |
+| [PROGRESSION-005](progression.md) | 2026-12-27 | End goods come from the End | this agent, lead | Active |
+| [PROGRESSION-004](progression.md) | 2026-12-27 | The Wither and the Upfall belong to Age V | this agent, lead | Active |
+| [PROGRESSION-003](progression.md) | 2026-12-27 | Gate the Tesla Coil, not the Energized Core | this agent, lead | Active |
+| [PROGRESSION-002](progression.md) | 2026-12-27 | Six recipes make the closers real | this agent, lead | Active |
+| [PROGRESSION-001](progression.md) | 2026-12-27 | One closing item per age | this agent, lead | Active |
+| [LEAD-034](lead.md) | 2026-12-27 | No finished flaming ruby armor in the Nether City | lead | Active |
+| [LEAD-033](lead.md) | 2026-12-27 | Drylands join the pyramid's biomes | lead | Active |
+| [LEAD-032](lead.md) | 2026-12-27 | The 12 source packs are copied from the old instance | user | Active |
+| [LEAD-031](lead.md) | 2026-12-27 | Create's copper becomes Ashen's orange, by the user | user, in the Visual Designer's chat | Active |
+| [QUESTS-012](quests.md) | 2026-12-27 | 18 new quests, no more | this agent, approved with the plan | Active |
+| [QUESTS-011](quests.md) | 2026-12-27 | Factory quests ask for the input | this agent, approved with the plan | Active |
+| [QUESTS-010](quests.md) | 2026-12-27 | The Upfall closes Age V, the cake stays on the last page | this agent, approved with the plan | Active |
+| [QUESTS-009](quests.md) | 2026-12-27 | Closing quests | this agent, approved with the plan | Active |
+| [QUESTS-008](quests.md) | 2026-12-27 | Lines are advice, nothing is locked | user, for the old book | Active |
+| [QUESTS-007](quests.md) | 2026-12-27 | A page is an age | this agent, approved by the lead | Active |
+| [QUESTS-006](quests.md) | 2026-12-27 | The cake in the last armor quest stays | this agent, as in QUESTS-001 | Active |
+| [QUESTS-005](quests.md) | 2026-12-27 | Names of the tier advancements | this agent, as in QUESTS-001 | Active |
+| [QUESTS-004](quests.md) | 2026-12-27 | Five duplicate quests go | this agent, as in QUESTS-001 | Active |
+| [QUESTS-003](quests.md) | 2026-12-27 | No Nether Star by luck in Thaumaturge | this agent, as in QUESTS-001 | Active |
+| [QUESTS-002](quests.md) | 2026-12-27 | Mithril opens Age IV, the Enchanting Apparatus closes it | this agent, as in QUESTS-001 | Active |
+| [QUESTS-001](quests.md) | 2026-12-27 | Purple chalk takes ender dust | this agent | Active |
+| [RECIPES-028](recipes.md) | 2026-12-27 | Glance slabs still pay lead twice | this agent | Replaced by RECIPES-030 |
+| [RECIPES-027](recipes.md) | 2026-12-27 | The Pyromancer Tower gives cinder flour | lead | Active |
+| [RECIPES-026](recipes.md) | 2026-12-27 | The eldritch eye takes a mithril ingot | lead | Active |
+| [RECIPES-025](recipes.md) | 2026-12-27 | The apparatus takes electrum and mithril | lead, Quest Designer | Active |
+| [RECIPES-024](recipes.md) | 2026-12-27 | Purple chalk takes ender dust | Quest Designer, confirmed by the lead | Active |
+| [RECIPES-023](recipes.md) | 2026-12-27 | The Possessed Endermite gives pearls and nothing of the End | lead, this agent | Active |
+| [RECIPES-022](recipes.md) | 2026-12-27 | Bosses keep their pearl | this agent | Active |
+| [RECIPES-021](recipes.md) | 2026-12-27 | Stars and pearls by luck | lead | Active |
+| [RECIPES-020](recipes.md) | 2026-12-27 | A Pech sells no key | lead | Active |
+| [RECIPES-019](recipes.md) | 2026-12-27 | Maze rewards keep star and pearl | this agent | Replaced by RECIPES-021 |
+| [RECIPES-018](recipes.md) | 2026-12-27 | Dragon breath leaves the forager Pech without a replacement | this agent | Replaced by RECIPES-020 |
+| [RECIPES-017](recipes.md) | 2026-12-27 | Mithril runs in the mixer | this agent | Active |
+| [RECIPES-016](recipes.md) | 2026-12-27 | Mithril: the seed recipe | user, lead, this agent | Active |
+| [RECIPES-015](recipes.md) | 2026-12-27 | A hundred resources get no renewable | this agent, approved by the lead and the Progression Architect | Active |
+| [RECIPES-014](recipes.md) | 2026-12-27 | Nautilus shells and Heart of the Sea stay at 1% | this agent, approved by the lead | Active |
+| [RECIPES-013](recipes.md) | 2026-12-27 | Our terracotta washing goes | this agent, approved by the lead | Active |
+| [RECIPES-012](recipes.md) | 2026-12-27 | Amber from bark and honey | this agent, approved by the lead and the Progression Architect | Active |
+| [RECIPES-011](recipes.md) | 2026-12-27 | Wolfram takes a nugget in | this agent, approved by the Progression Architect and the lead | Active |
+| [RECIPES-010](recipes.md) | 2026-12-27 | Silver from glance | this agent, Progression Architect | Active |
+| [RECIPES-009](recipes.md) | 2026-12-27 | Soul sand takes 250 ticks | this agent, approved by the lead | Active |
+| [RECIPES-008](recipes.md) | 2026-12-27 | Wither roses at 1% | this agent, approved by the lead | Active |
+| [RECIPES-007](recipes.md) | 2026-12-27 | Amethyst from crying obsidian at 10% | this agent, approved by the lead and the Progression Architect | Active |
+| [RECIPES-006](recipes.md) | 2026-12-27 | End stone does not multiply, apples make no chorus | this agent, approved by the lead | Active |
+| [RECIPES-005](recipes.md) | 2026-12-27 | One recipe for crushed end stone | this agent, approved by the lead and the Progression Architect | Active |
+| [RECIPES-004](recipes.md) | 2026-12-27 | Cinder flour keeps the old numbers | lead, this agent | Active |
+| [RECIPES-003](recipes.md) | 2026-12-27 | Golden sheets in the two vaults | Progression Architect, this agent | Active |
+| [RECIPES-002](recipes.md) | 2026-12-27 | Iron still makes terminite in BetterEnd's smelter | this agent | Active |
+| [RECIPES-001](recipes.md) | 2026-12-27 | Where the changes live | this agent | Active |
+| [WORLD-027](world.md) | 2026-12-27 | The debris in the city chest stays for now | this agent | Replaced by WORLD-029 |
+| [WORLD-026](world.md) | 2026-12-27 | W9 built: the existing lair table, unchanged | this agent | Active |
+| [WORLD-025](world.md) | 2026-12-27 | W5 built: terrain fit is left as it is | this agent | Active |
+| [WORLD-024](world.md) | 2026-12-27 | W5 built: the small sites come along | this agent | Active |
+| [WORLD-023](world.md) | 2026-12-27 | W5 built: biomes by name, not by tag | this agent | Replaced by WORLD-028 |
+| [WORLD-022](world.md) | 2026-12-27 | Two false findings taken out | this agent | Active |
+| [WORLD-021](world.md) | 2026-12-27 | Late or hard side roads stay | this agent | Active |
+| [WORLD-020](world.md) | 2026-12-27 | W15: the dragon stays optional | lead, on this agent's proposal | Active |
+| [WORLD-019](world.md) | 2026-12-27 | W14: no End or Nether metals in vanilla biomes | lead, on this agent's proposal | Active |
+| [WORLD-018](world.md) | 2026-12-27 | W13: Burning Arena in more biomes, only if needed | lead | Proposed |
+| [WORLD-017](world.md) | 2026-12-27 | W12: a walking Citadel Keeper drops no scrap | lead, on this agent's proposal | Active |
+| [WORLD-016](world.md) | 2026-12-27 | W11: tiers name the pack's biomes too | lead, on this agent's proposal | Active |
+| [WORLD-015](world.md) | 2026-12-27 | W10: quests ask for a beaten maze | lead, on this agent's proposal | Active |
+| [WORLD-014](world.md) | 2026-12-27 | W9: lair table in two Nether structures | lead, on this agent's proposal | Active |
+| [WORLD-013](world.md) | 2026-12-27 | W8: one use for each loose material | this agent, as a proposal | Replaced by WORLD-037 |
+| [WORLD-012](world.md) | 2026-12-27 | W7: no pearl in eight more tables | lead, on this agent's proposal | Active |
+| [WORLD-011](world.md) | 2026-12-27 | W6: no Nether Star in seven more tables | lead, on this agent's proposal | Active |
+| [WORLD-010](world.md) | 2026-12-27 | W5: two arenas in more biomes | lead, on this agent's proposal | Active |
+| [WORLD-009](world.md) | 2026-12-27 | W4: eldritch eye takes an arcane ingot | this agent, as a proposal | Replaced by LEAD-021 |
+| [WORLD-008](world.md) | 2026-12-27 | W3: the endermite loses the ender eye | lead, on this agent's proposal | Active |
+| [WORLD-007](world.md) | 2026-12-27 | W2: three Pech trades change | lead, on this agent's proposal | Active |
+| [WORLD-006](world.md) | 2026-12-27 | W1: Pyromancer Tower loses its blaze rods | lead, on this agent's proposal | Active |
+| [WORLD-005](world.md) | 2026-12-27 | No new chert ores | this agent | Active |
+| [WORLD-004](world.md) | 2026-12-27 | The guardian keeps its eye | lead | Active |
+| [WORLD-003](world.md) | 2026-12-27 | Worldgen never changes with a tier | this agent, following `COMBAT.md` 3 | Active |
+| [WORLD-002](world.md) | 2026-12-27 | Travel by a friend stays | this agent | Active |
+| [WORLD-001](world.md) | 2026-12-27 | Five places count as worlds, three do not | this agent | Active |
+| [VISUALS-015](visuals.md) | 2026-12-27 | Modded stones in Ashen's blending come last | this agent's recommendation, unanswered | Proposed |
+| [VISUALS-014](visuals.md) | 2026-12-27 | Full rebuild from the 12 source packs | nobody yet | Replaced by VISUALS-016 |
+| [VISUALS-013](visuals.md) | 2026-12-27 | Order of the build | this agent | Active |
+| [VISUALS-012](visuals.md) | 2026-12-27 | What is left alone | this agent | Active |
+| [VISUALS-011](visuals.md) | 2026-12-27 | Scattering by shader id, not by texture maps | this agent | Active |
+| [VISUALS-010](visuals.md) | 2026-12-27 | Items are cut to 12 tones | this agent | Active |
+| [VISUALS-009](visuals.md) | 2026-12-27 | Fixes are build rules, not redrawn textures | this agent, inside the limits of `BRIEF.md` and `DESIGN.md` section 7 | Active |
+| [VISUALS-008](visuals.md) | 2026-12-27 | Ores in chert and the Upfall's stones stay as they are | this agent, from the World Designer's table | Active |
+| [VISUALS-007](visuals.md) | 2026-12-27 | Copied vanilla rock is replaced pixel by pixel | this agent | Active |
+| [VISUALS-006](visuals.md) | 2026-12-27 | All modded ores glow | lead, on my advice | Active |
+| [VISUALS-005](visuals.md) | 2026-12-27 | End and Nether plants muted to the limit | lead, on my advice | Active |
+| [VISUALS-004](visuals.md) | 2026-12-27 | Create's copper becomes Ashen's orange | user, in this chat | Active |
+| [VISUALS-003](visuals.md) | 2026-12-27 | "How often seen" is a point estimate | this agent | Active |
+| [VISUALS-002](visuals.md) | 2026-12-27 | Colour is judged by Oklab distance to one master palette | this agent | Active |
+| [VISUALS-001](visuals.md) | 2026-12-27 | Limits are the range of 95% of Ashen's own textures | this agent | Active |
+| [LEAD-030](lead.md) | 2026-12-27 | Glance slabs no longer pay twice | lead | Active |
+| [LEAD-029](lead.md) | 2026-12-27 | The endermite drops nothing of the End | lead | Active |
+| [LEAD-028](lead.md) | 2026-12-27 | Two more chests lose finished Precision Mechanisms | lead | Active |
+| [LEAD-027](lead.md) | 2026-12-27 | Exact mithril recipe | lead | Active |
+| [LEAD-026](lead.md) | 2026-12-27 | Structure of the new quest book | lead | Active |
+| [LEAD-025](lead.md) | 2026-12-27 | Mithril opens Age IV, the apparatus closes it | Quest Designer, whom the user asked to decide | Active |
+| [LEAD-024](lead.md) | 2026-12-27 | Purple chalk takes ender dust | Quest Designer, whom the user asked to decide | Active |
+| [LEAD-023](lead.md) | 2026-12-27 | Two boss arenas in more biomes | lead | Active |
+| [LEAD-022](lead.md) | 2026-12-27 | No Nether Star or pearl by luck, wider | lead | Active |
+| [LEAD-021](lead.md) | 2026-12-27 | The eldritch eye takes a mithril ingot | lead | Active |
+| [LEAD-020](lead.md) | 2026-12-27 | Three more ways to the End closed | lead | Active |
+| [LEAD-019](lead.md) | 2026-12-27 | A decision log for every agent | user | Active |
+| [LEAD-018](lead.md) | 2026-12-27 | Primordial Pearl leaves the loot bags | lead | Active |
+| [LEAD-017](lead.md) | 2026-12-27 | Vein and vault stay ways to a first mithril | lead, told to the user, no answer yet | Active |
+| [LEAD-016](lead.md) | 2026-12-27 | Mithril is renewable, slowly | user | Active |
+| [LEAD-015](lead.md) | 2026-12-27 | Wolfram needs a nugget to start | lead, Recipe Engineer, Progression Architect | Active |
+| [LEAD-014](lead.md) | 2026-12-27 | Renewables matrix approved | lead, confirmed row by row by the Progression Architect | Active |
+| [LEAD-013](lead.md) | 2026-12-27 | End and Nether plants muted, all modded ores glow | lead, on Visual's advice | Active |
+| [LEAD-012](lead.md) | 2026-12-27 | Create's copper becomes Ashen's orange | lead, on Visual's advice | Replaced by LEAD-031 |
+| [LEAD-011](lead.md) | 2026-12-27 | Thaumaturge champions go off when our elites arrive | lead, on Combat's advice | Active |
+| [LEAD-010](lead.md) | 2026-12-27 | Higher limits for Cataclysm bosses | lead, on Combat's advice | Active |
+| [LEAD-009](lead.md) | 2026-12-27 | World tiers: deeds and names | lead, on Combat's advice | Active |
+| [LEAD-008](lead.md) | 2026-12-27 | Lairs stay open | lead, on Combat's advice | Active |
+| [LEAD-007](lead.md) | 2026-12-27 | Two eyes become keys | lead | Active |
+| [LEAD-006](lead.md) | 2026-12-27 | The crucible keeps making brass | lead | Active |
+| [LEAD-005](lead.md) | 2026-12-27 | The Nether comes before the End | lead | Active |
+| [LEAD-004](lead.md) | 2026-12-27 | Ages follow the recipes; the Upfall comes before the gauntlet | lead | Active |
+| [LEAD-003](lead.md) | 2026-12-27 | Agents start in two waves | lead | Active |
+| [LEAD-002](lead.md) | 2026-12-27 | Frontdoor is not used | user | Active |
+| [LEAD-001](lead.md) | 2026-12-27 | Separate instance and branch | user | Active |

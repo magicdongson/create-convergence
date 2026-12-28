@@ -64,6 +64,7 @@ final class AlloyBonuses {
     private static final ResourceLocation SET_ID = AlloyGear.rl("set_bonus");
     private static final ResourceLocation STORM_ID = AlloyGear.rl("set_storm");
     private static final ResourceLocation THAUM4_ID = AlloyGear.rl("set_bonus_4");
+    private static final ResourceLocation HARDENED_ID = AlloyGear.rl("work_hardened");
     private static final ResourceLocation LSO_THERMAL = ResourceLocation.parse("legendarysurvivaloverhaul:thermal_resistance");
     private static final ResourceLocation IRONS_MANA = ResourceLocation.parse("irons_spellbooks:max_mana");
     private static final ResourceLocation IRONS_REGEN = ResourceLocation.parse("irons_spellbooks:mana_regen");
@@ -128,6 +129,9 @@ final class AlloyBonuses {
         if (p.isSprinting()) data(p).putInt("ag_sprint", data(p).getInt("ag_sprint") + 1);
         else if (data(p).getInt("ag_sprint") > 0 && (now + p.getId()) % 4 == 0) data(p).putInt("ag_sprint", Math.max(0, data(p).getInt("ag_sprint") - 4));
         flywheel(p);
+        // work-hardened: the client works out mining speed too, and the game tells it about attributes
+        boolean mining = tool(p, "bronze") && now - data(p).getLong("ag_mine_time") <= 60;
+        set(p, Attributes.BLOCK_BREAK_SPEED, HARDENED_ID, mining ? 0.08 * data(p).getInt("ag_mine") : 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         if ((now + p.getId()) % 10 != 0) return;
 
         set(p, Attributes.MOVEMENT_SPEED, SET_ID, pieces(p, "brass") >= 2 ? 0.05 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
@@ -147,8 +151,10 @@ final class AlloyBonuses {
     private static void set(Player p, net.minecraft.core.Holder<Attribute> attr, ResourceLocation id, double amount, AttributeModifier.Operation op) {
         AttributeInstance a = p.getAttribute(attr);
         if (a == null) return;
+        AttributeModifier old = a.getModifier(id);
         if (amount == 0) a.removeModifier(id);
-        else a.addOrUpdateTransientModifier(new AttributeModifier(id, amount, op));
+        else if (old == null || old.amount() != amount) // an equal but new modifier would be sent to the client again
+            a.addOrUpdateTransientModifier(new AttributeModifier(id, amount, op));
     }
 
     // ---------------------------------------------------------------- damage in and out
@@ -266,15 +272,13 @@ final class AlloyBonuses {
     private static void breakSpeed(PlayerEvent.BreakSpeed e) {
         Player p = e.getEntity();
         String fam = family(p.getMainHandItem().getItem());
-        if (fam.equals("bronze")) {
-            long now = p.level().getGameTime();
-            if (now - data(p).getLong("ag_mine_time") <= 60) e.setNewSpeed(e.getNewSpeed() * (1 + 0.08f * data(p).getInt("ag_mine")));
-        } else if (fam.equals("steel") && p.getMainHandItem().getItem() instanceof PickaxeItem) {
+        if (fam.equals("steel") && p.getMainHandItem().getItem() instanceof PickaxeItem) {
             BlockPos pos = e.getPosition().orElse(p.blockPosition());
             if (e.getState().getDestroySpeed(p.level(), pos) >= 5) e.setNewSpeed(e.getNewSpeed() * 1.5f);
         }
     }
 
+    /** Counts blocks mined in a row, on the server only; tick() makes the speed of it. */
     private static void broke(BlockEvent.BreakEvent e) {
         Player p = e.getPlayer();
         if (!tool(p, "bronze")) return;

@@ -1,0 +1,17 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:blaze_powder"
+    },
+    "title": "Embers",
+    "description": "The Nether gathers its soldiers.",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "tier": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "worldtiers:tier_1"
+}

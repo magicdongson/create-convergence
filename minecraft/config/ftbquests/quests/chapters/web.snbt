@@ -553,8 +553,8 @@
 		}
 		{
 			hide_dependency_lines: true
-			id: "4C88BB56A624D436"
-			linked_quest: "1C4E79176CC86681"
+			id: "1D72EA4BF03CC18C"
+			linked_quest: "1CEE7CAF72CFB484"
 			x: 11.0d
 			y: 11.25d
 		}

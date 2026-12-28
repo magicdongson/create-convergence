@@ -1,0 +1,29 @@
+{
+  "tier": 4,
+  "name": "Thin Sky",
+  "line": "The End and the Upfall are no longer empty.",
+  "deeds": [
+    {
+      "kill": "thaumaturge:eldritch_hierophant"
+    },
+    {
+      "kill": "thaumaturge:eldritch_warden"
+    },
+    {
+      "kill": "thaumaturge:eldritch_golem"
+    },
+    {
+      "kill": "thaumaturge:cultist_portal_greater"
+    },
+    {
+      "kill": "thaumaturge:taintacle_giant",
+      "last": true
+    },
+    {
+      "kill": "ars_nouveau:wilden_boss"
+    },
+    {
+      "kill": "irons_spellbooks:dead_king"
+    }
+  ]
+}

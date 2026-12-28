@@ -1,0 +1,10 @@
+{
+  "min_tier": 3,
+  "entity": "thaumaturge:eldritch_guardian",
+  "weight": 1,
+  "min": 1,
+  "max": 2,
+  "biomes": [
+    "thaumaturge:eldritch"
+  ]
+}

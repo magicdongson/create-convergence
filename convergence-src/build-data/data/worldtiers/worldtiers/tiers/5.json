@@ -1,0 +1,13 @@
+{
+  "tier": 5,
+  "name": "The Gauntlet",
+  "line": "Old soldiers leave their ruins: in snow, in sand, in deep water.",
+  "deeds": [
+    {
+      "kill": "legendary_monsters:the_obliterator"
+    },
+    {
+      "kill": "upfall:fold_warden"
+    }
+  ]
+}

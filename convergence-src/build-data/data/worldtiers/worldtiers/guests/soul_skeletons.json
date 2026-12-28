@@ -1,0 +1,12 @@
+{
+  "min_tier": 2,
+  "entity": "minecraft:skeleton",
+  "weight": 25,
+  "min": 4,
+  "max": 6,
+  "biomes": [
+    "minecraft:soul_sand_valley",
+    "betternether:soul_plain",
+    "betternether:bone_reef"
+  ]
+}

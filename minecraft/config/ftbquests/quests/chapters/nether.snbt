@@ -22,7 +22,7 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["172F9B1FCC60B647", "130446D8A60FC0D2"]
+			dependencies: ["67D8665B4B363A73", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			icon: {
 				id: "minecraft:netherrack"

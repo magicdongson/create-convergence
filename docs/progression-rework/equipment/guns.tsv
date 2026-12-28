@@ -1,0 +1,19 @@
+id	age	damage_per_shot	magazine	ticks_between_shots	reload_ticks	burst_damage_per_second	sustained_damage_per_second	note	source
+cgs:flintlock	2	12	1	13	70	-	3.4	shot 20 split over 12 pellets; cartridge 10	cgs jar data/cgs/weapons and projectile json
+cgs:revolver	2	12	6	10	60	24	13.1	piercing round; plain 8	cgs jar data/cgs/weapons and projectile json
+cgs:gatling	3	12	100	5	50	48	44	piercing round; plain 8	cgs jar data/cgs/weapons and projectile json
+cgs:shotgun	2	30	2	2	80	300	14.6	steel flechette, whole shell; buck 20; falls with range	cgs jar data/cgs/weapons and projectile json
+cgs:nailgun	2	8	40	2	95	80	37	steel nail; plain nail 5	cgs jar data/cgs/weapons and projectile json
+cgs:blazegun	3	2	-	3	-	-	-	fire	cgs jar data/cgs/weapons and projectile json
+cgs:launcher	3	25	4	4	70	125	24.4	rocket 5 + explosion 20, radius 4, breaks blocks	cgs jar data/cgs/weapons and projectile json
+irons_artifice:flintlock	2	20	1	1	40	-	10	template values, no modifiers	irons_artifice jar Guns.class
+irons_artifice:musket	2	18	1	1	60	-	6	template values, no modifiers	irons_artifice jar Guns.class
+irons_artifice:blackpowder_revolver	2	10	6	10	40	20	13.3	template values, no modifiers	irons_artifice jar Guns.class
+irons_artifice:six_shooter	2	8	6	3	20	53.3	27.4	template values, no modifiers	irons_artifice jar Guns.class
+irons_artifice:blunderbuss	2	22	2	1	30	440	28.4	template values, no modifiers	irons_artifice jar Guns.class
+irons_artifice:arquebus	2	12	4	20	50	12	8.7	template values, no modifiers	irons_artifice jar Guns.class
+irons_artifice:clockwork_rifle	3	7	10	4	30	35	21.2	template values, no modifiers	irons_artifice jar Guns.class
+immersiveengineering:railgun	3	30	1	20	-	-	-	rod: aluminium 10, iron 16, steel 24, netherite 30; ignores armor	immersiveengineering-server.toml, item class
+cataclysm:laser_gatling	6	7	-	-	-	-	-	config value per laser; rate not checked	cataclysm-common.toml
+cataclysm:wither_assault_shoulder_weapon	6	16	-	40	-	-	-	missile; rate from its cooldown	cataclysm-common.toml
+immersiveengineering:revolver	-	10	-	15	-	-	-	no recipe today	immersiveengineering-server.toml

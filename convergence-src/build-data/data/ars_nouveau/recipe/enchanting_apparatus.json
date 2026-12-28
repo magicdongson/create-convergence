@@ -6,10 +6,10 @@
       "item": "create:precision_mechanism"
     },
     "g": {
-      "tag": "c:ingots/gold"
+      "tag": "c:ingots/electrum"
     },
     "n": {
-      "tag": "c:nuggets/gold"
+      "item": "create_wizardry:mithril_nugget"
     },
     "s": {
       "item": "ars_nouveau:sourcestone"

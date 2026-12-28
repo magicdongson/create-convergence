@@ -886,6 +886,10 @@
       "required": false
     },
     {
+      "id": "ars_nouveau:planarium_projector",
+      "required": false
+    },
+    {
       "id": "ars_nouveau:portal",
       "required": false
     },
@@ -2342,6 +2346,10 @@
       "required": false
     },
     {
+      "id": "farmersdelight:rice_bale",
+      "required": false
+    },
+    {
       "id": "farmersdelight:rice_panicle",
       "required": false
     },
@@ -2399,6 +2407,42 @@
     },
     {
       "id": "mynethersdelight:nether_bricks_stove",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_boots",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_chestplate",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_helmet",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:armor_steel_leggings",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:axe_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:hoe_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:pickaxe_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:shovel_steel",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:sword_steel",
       "required": false
     }
   ]

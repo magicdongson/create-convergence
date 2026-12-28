@@ -44,14 +44,14 @@ final class RecipeBook {
 
     private static List<Entry> all = List.of();
     private static RecipeManager builtFrom;
-    private static int builtCount = -1;
+    private static int builtCount = -1, builds;
     private static String query = "";
     private static boolean onlyReady = true;
 
     private final NexusMenu menu;
     private EditBox box;
     private List<Entry> shown = List.of();
-    private int x, y, h, scroll, at = -1, signature;
+    private int x, y, h, scroll, at = -1, signature, built;
     private boolean large, scanned;
     private RecipeHolder<CraftingRecipe> ghost;
 
@@ -100,6 +100,9 @@ final class RecipeBook {
 
     // ---- contents ----
 
+    /** The server sent its recipes: after /reload they are in the same manager, and often there are just as many. */
+    static void reloaded() { builtFrom = null; }
+
     private static void build() {
         Minecraft mc = Minecraft.getInstance();
         RecipeManager m = mc.level.getRecipeManager();
@@ -123,6 +126,7 @@ final class RecipeBook {
         List<Entry> l = new ArrayList<>(by.values());
         l.sort((a, b) -> ItemOrder.BY_TYPE.compare(a.out, b.out));
         all = l;
+        builds++;
     }
 
     /** One step of the search for what can be made. */
@@ -130,6 +134,7 @@ final class RecipeBook {
         build();
         RecipeFill.Pool pool = pool(true);
         int sig = pool.signature() * 2 + (large() ? 1 : 0);
+        if (built != builds) { built = builds; scanned = false; at = -1; } // other entries, so none of them was looked at
         if (sig != signature || at < 0 && !scanned) { signature = sig; at = 0; }
         if (at < 0) return;
         large = large();

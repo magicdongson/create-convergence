@@ -1,5 +1,5 @@
 """The Upfall, Enchantment Industry, Ars Nouveau's Flavors & Delight, Farmer's Spell and Naturalist, joined to the rest."""
-REQUIRES = ["create", "upfall", "create_enchantment_industry", "arsdelight", "farmers_spell", "naturalist", "aeronautics", "betterend", "irons_spellbooks", "ars_nouveau"]
+REQUIRES = ["create", "upfall", "create_enchantment_industry", "arsdelight", "farmers_spell", "naturalist", "aeronautics", "betterend", "irons_spellbooks", "ars_nouveau", "simulated"]
 U, E, A, F, N = "upfall:", "create_enchantment_industry:", "arsdelight:", "farmers_spell:", "naturalist:"
 
 
@@ -8,11 +8,14 @@ def build(g):
         g.need(*[i for i in inp if not i.startswith("#")], *[o[0] for o in out])
         g.write(f"convergence:{kind}/{name}", {"type": f"create:{kind}", **more, "ingredients": [g.I(i) for i in inp], "results": [g.res(*o) for o in out]})
 
-    # ---- The Upfall: Levitite and Aeternium open the way, Create works its ores
+    # ---- The Upfall: Levitite, Gyroscopic Mechanisms and Aeternium open the way, Create works its ores
     r = g.orig(U + "skyward_key")
     assert r["pattern"][2].strip() == "F", r["pattern"]
     r["pattern"][2] = " L "
     r["key"]["L"] = g.I("aeronautics:levitite")
+    assert r["pattern"][1] == "FEF", r["pattern"]
+    r["pattern"][1] = "GEG"
+    r["key"]["G"] = g.I("simulated:gyroscopic_mechanism")
     g.write(U + "skyward_key", r)
     g.replace_key(U + "halo_frame", "N", "betterend:aeternium_ingot")
     xp = ("create:experience_nugget", 1, 0.75)

@@ -39,8 +39,19 @@ public final class SupergearCompat {
 
     private static final class Impl {
         static boolean hidden(MobEffectInstance e) { return Buffs.hidden(e); }
+        private static List<Buffs.Buff> from;
+        private static String language;
+        private static List<Buff> sorted;
+
+        /** Sorted again only when Supergear hands out another list, or the names are in another language. */
         static List<Buff> buffs() {
-            return Buffs.here().stream().map(b -> new Buff(b.effect(), b.amplifier(), b.on())).sorted(Comparator.comparing(b -> b.effect.value().getDisplayName().getString())).toList();
+            List<Buffs.Buff> now = Buffs.here();
+            String lang = net.minecraft.client.Minecraft.getInstance().getLanguageManager().getSelected();
+            if (now != from || !lang.equals(language)) { sorted = sort(now); from = now; language = lang; }
+            return sorted;
+        }
+        private static List<Buff> sort(List<Buffs.Buff> l) {
+            return l.stream().map(b -> new Buff(b.effect(), b.amplifier(), b.on())).sorted(Comparator.comparing(b -> b.effect.value().getDisplayName().getString())).toList();
         }
         static void toggle(Buff b) { Buffs.toggle(b.effect); }
     }

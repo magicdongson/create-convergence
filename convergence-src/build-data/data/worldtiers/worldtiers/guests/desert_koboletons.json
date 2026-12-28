@@ -1,0 +1,11 @@
+{
+  "min_tier": 5,
+  "entity": "cataclysm:koboleton",
+  "weight": 30,
+  "min": 2,
+  "max": 4,
+  "biomes": [
+    "#c:is_desert"
+  ],
+  "sky": true
+}

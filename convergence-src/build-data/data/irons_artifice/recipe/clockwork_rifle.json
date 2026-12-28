@@ -21,7 +21,7 @@
       "item": "irons_artifice:clockwork_components"
     },
     "R": {
-      "item": "minecraft:repeater"
+      "item": "create:electron_tube"
     },
     "S": {
       "tag": "c:ingots/steel"

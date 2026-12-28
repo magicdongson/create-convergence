@@ -14,14 +14,14 @@ def load(name):
 
 
 def tools(spec, g):
-    """(shape, head, tool, handle or None) of every tool whose mods are here."""
+    """(head, tool, handle or None, still made?) of every tool whose mods are here."""
     for t in spec["tools"]:
         shapes = t.get("types", spec["usual"])
         for s in spec[shapes] if isinstance(shapes, str) else shapes:
             head, tool = t.get("heads", {}).get(s, t["head"].format(s)), t["tool"].format(s)
             if g.has(*[x.split(":")[0] for x in (head, tool) if not x.startswith("minecraft:")]):
                 g.need(head, tool)
-                yield s, head, tool, t.get("handle")
+                yield head, tool, t.get("handle"), not t.get("old")
 
 
 def drop(g, rid):
@@ -39,12 +39,14 @@ def build(g):
 
     # ---- head + handle
     all_tools = list(tools(spec, g))
-    special = {(head, h) for _, head, _, h in all_tools if h}
-    for _, head, tool, only in all_tools:
+    special = {(head, h) for head, _, h, _ in all_tools if h}
+    for head, tool, only, made in all_tools:
+        if not made:
+            continue
         fits = [only] if only else [h for h in handles if (head, h) not in special]
         g.write(f"convergence:tool_assembly/{tool.replace(':', '/')}", {"type": A + "tool_assembly", "head": g.I(head),
                 "handle": {"tag": A + "handles"} if fits == handles else [g.I(h) for h in fits], "result": g.res(tool)})
-    names = sorted({t for _, _, t, _ in all_tools})
+    names = sorted({t for _, t, _, _ in all_tools})
     g.tag("item", A + "modular_tools", names)
 
     # ---- the crafting table no longer joins them
@@ -66,7 +68,7 @@ def build(g):
     casting = load("alloygear_casting.json")
     moved = 0
     for m in casting["metals"]:
-        extra = [x for x in m.get("extra", []) if x != "#c:rods/treated_wood"]  # steel's is the treated handle now
+        extra = m.get("extra", [])
         for t in m.get("only", casting["tools"]) if extra else []:
             rid = f"convergence:casting/filling/{m['id']}_{t}_head"
             if rid not in g.written:
@@ -97,4 +99,4 @@ def build(g):
         r = g.orig(ritual)
         r["activation_item"] = {"type": "neoforge:difference", "base": r["activation_item"], "subtracted": g.I(f"#{A}modular_tools")}
         g.write(ritual, r)
-    print(f"  modular tools: {len(all_tools)} at the anvil, {len(ours) + len(theirs) - 1} crafting recipes gone, {moved} heads pressed")
+    print(f"  modular tools: {sum(made for *_, made in all_tools)} at the anvil, {len(ours) + len(theirs) - 1} crafting recipes gone, {moved} heads pressed")

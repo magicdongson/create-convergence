@@ -19,7 +19,17 @@
 	]
 	order_index: 10
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "081885CDE2888AAD"
+			linked_quest: "53FF22A7950A8E13"
+			x: 9.0d
+			y: -5.5d
+			shape: "gear"
+			size: 1.5d
+		}
+	]
 	quests: [
 		{
 			dependencies: ["724CA22E0FCD7929", "130446D8A60FC0D2"]
@@ -467,59 +477,6 @@
 			y: -3.0d
 		}
 		{
-			dependencies: ["3610177CE80DE3DB", "6D2CB4BD44D77D43", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "53FF22A7950A8E13"
-			rewards: [
-				{
-					count: 16
-					id: "7E9DFC07D53FA064"
-					item: {
-						count: 1
-						id: "ars_nouveau:sourcestone"
-					}
-					type: "item"
-				}
-				{
-					count: 4
-					id: "62FC3AD1635F5787"
-					item: {
-						count: 1
-						id: "ars_nouveau:source_gem"
-					}
-					type: "item"
-				}
-				{
-					count: 1
-					id: "3CFE96FADD5219B9"
-					item: {
-						count: 1
-						id: "ars_nouveau:source_berry_pie"
-					}
-					type: "item"
-				}
-				{
-					id: "5E722103AA3115F0"
-					type: "xp"
-					xp: 120
-				}
-			]
-			shape: "gear"
-			size: 1.5d
-			tasks: [
-				{
-					id: "3BD4310560DE7D9A"
-					item: {
-						count: 1
-						id: "ars_nouveau:enchanting_apparatus"
-					}
-					type: "item"
-				}
-			]
-			x: 9.0d
-			y: -5.5d
-		}
-		{
 			dependencies: ["0FD9AC5970AF9B72", "6D577AB12CA5F25B", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "59DD2996A19ADBBC"
@@ -768,7 +725,7 @@
 			y: -11.0d
 		}
 		{
-			dependencies: ["094793F48DBB5B72", "6D4B4CDA68228254", "130446D8A60FC0D2"]
+			dependencies: ["094793F48DBB5B72", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "2D5A232E635CAEB0"
 			rewards: [
@@ -817,66 +774,6 @@
 			]
 			x: 4.0d
 			y: -11.0d
-		}
-		{
-			dependencies: ["094793F48DBB5B72", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "1B45AB533D87EAE4"
-			rewards: [
-				{
-					count: 2
-					id: "198C297CB1F032D3"
-					item: {
-						count: 1
-						id: "minecraft:golden_apple"
-					}
-					type: "item"
-				}
-				{
-					count: 3
-					id: "3C4AA09876E9B258"
-					item: {
-						count: 1
-						id: "minecraft:diamond"
-					}
-					type: "item"
-				}
-				{
-					count: 16
-					id: "5CEBE55433E92A36"
-					item: {
-						count: 1
-						id: "minecraft:soul_sand"
-					}
-					type: "item"
-				}
-				{
-					count: 2
-					id: "6798779C6A03FE32"
-					item: {
-						count: 1
-						id: "farmersdelight:steak_and_potatoes"
-					}
-					type: "item"
-				}
-				{
-					id: "04CF32E17F225E74"
-					type: "xp"
-					xp: 200
-				}
-			]
-			shape: "octagon"
-			size: 1.25d
-			tasks: [
-				{
-					entity: "minecraft:wither"
-					id: "23ED2E571981564B"
-					type: "kill"
-					value: 1L
-				}
-			]
-			x: 6.0d
-			y: -8.5d
 		}
 		{
 			dependencies: ["59DD2996A19ADBBC", "214332398D092753", "130446D8A60FC0D2"]

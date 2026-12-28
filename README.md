@@ -18,7 +18,21 @@ You can also [read it on GitHub](https://github.com/magicdongson/create-converge
 - Keys that stay yours through updates: [the list](KEYBINDS.md).
 - One look for all of it: the Ashen textures, extended to the mods, and a tuned Eclipse shader.
 
-## Install
+## Install the Progression Rework (this branch)
+Install [Prism Launcher](https://prismlauncher.org) first, open it once and sign in. Then run one command. It makes its own instance,
+**Create Convergence Progression Rework**, next to the normal pack. Run the same command again to update.
+
+**Windows** (PowerShell):
+```powershell
+irm https://raw.githubusercontent.com/magicdongson/create-convergence/convergence-progression-rework/install.ps1 | iex
+```
+**Linux and Mac** (needs Git and Python 3.11 or newer):
+```bash
+curl -fsSL https://raw.githubusercontent.com/magicdongson/create-convergence/convergence-progression-rework/install.sh | bash
+```
+Start a new world: worlds of the normal pack do not fit.
+
+## Install the normal pack by hand
 You need [Prism Launcher](https://prismlauncher.org), [Python 3.11 or newer](https://www.python.org/downloads/), Git, and memory to give the game 10 GB.
 
 1. Clone this repo **into Prism's instances folder** (in Prism: Folders > Instances):

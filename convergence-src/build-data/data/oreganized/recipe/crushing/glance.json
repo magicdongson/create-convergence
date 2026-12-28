@@ -24,6 +24,10 @@
     {
       "chance": 0.8,
       "id": "immersiveengineering:nugget_lead"
+    },
+    {
+      "id": "immersiveengineering:nugget_silver",
+      "chance": 0.3
     }
   ]
 }

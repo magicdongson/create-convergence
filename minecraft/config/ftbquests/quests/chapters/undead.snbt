@@ -707,6 +707,48 @@
 		{
 			dependencies: ["43AAB140AF110519", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
+			id: "53DFCAE457FAA3AD"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "2D6BFC4EFD63E277"
+					item: {
+						count: 1
+						id: "minecraft:cooked_beef"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "5BF025BEE37D011B"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:bandage"
+					}
+					type: "item"
+				}
+				{
+					id: "0101B3AF20F0CFF6"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "pentagon"
+			tasks: [
+				{
+					entity: "undead_revamp2:thedungeon"
+					id: "138165CEA6EEDEB2"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 1.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["43AAB140AF110519", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "1D6C7054657F37F2"
 			optional: true
 			rewards: [

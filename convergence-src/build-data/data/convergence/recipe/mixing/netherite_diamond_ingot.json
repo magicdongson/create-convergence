@@ -15,7 +15,7 @@
       "tag": "c:gems/diamond"
     },
     {
-      "tag": "c:gems/diamond"
+      "item": "upfall:nimbusite_ingot"
     }
   ],
   "results": [
@@ -31,6 +31,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "upfall"
     }
   ]
 }

@@ -1,0 +1,1562 @@
+{
+ "note": "Made by tools/route.py. Nothing here was tested in the game.",
+ "ages": [
+  {
+   "age": 0,
+   "name": "Survival",
+   "dimension": "Overworld",
+   "steps": [
+    {
+     "item": "minecraft:iron_ingot",
+     "count": 1,
+     "how": "minecraft:iron_ingot_from_smelting_raw_iron",
+     "needs": [
+      "minecraft:raw_iron"
+     ],
+     "note": "any iron ore"
+    },
+    {
+     "item": "create:andesite_alloy",
+     "count": 1,
+     "how": "create:crafting/materials/andesite_alloy",
+     "needs": [
+      "minecraft:andesite",
+      "minecraft:iron_nugget"
+     ],
+     "note": "2 andesite and 2 iron nuggets, by hand"
+    }
+   ],
+   "proof": {
+    "item": "create:andesite_alloy",
+    "recipe": "create:crafting/materials/andesite_alloy",
+    "gate": [],
+    "gate_if_crafted": []
+   },
+   "deed": null,
+   "bottleneck": {
+    "item": "minecraft:iron_ingot",
+    "amount": "1 iron ingot for 4 alloy",
+    "why": "Nothing is scarce here. Iron is the first thing the next age eats",
+    "basis": "guess"
+   }
+  },
+  {
+   "age": 1,
+   "name": "Andesite",
+   "dimension": "Overworld, one trip to the Nether",
+   "steps": [
+    {
+     "item": "create:andesite_casing",
+     "count": 1,
+     "how": "create:item_application/andesite_casing_from_log",
+     "needs": [
+      "create:andesite_alloy",
+      "minecraft:stripped_oak_log"
+     ],
+     "note": ""
+    },
+    {
+     "item": "create:water_wheel",
+     "count": 1,
+     "how": "create:crafting/kinetics/water_wheel",
+     "needs": [
+      "create:shaft",
+      "minecraft:oak_planks"
+     ],
+     "note": "first power"
+    },
+    {
+     "item": "create:mechanical_press",
+     "count": 1,
+     "how": "create:crafting/kinetics/mechanical_press",
+     "needs": [
+      "create:andesite_casing",
+      "create:shaft",
+      "minecraft:iron_block"
+     ],
+     "note": ""
+    },
+    {
+     "item": "create:iron_sheet",
+     "count": 4,
+     "how": "create:pressing/iron_ingot",
+     "needs": [
+      "create:mechanical_press",
+      "minecraft:iron_ingot"
+     ],
+     "note": ""
+    },
+    {
+     "item": "create:mechanical_mixer",
+     "count": 1,
+     "how": "create:crafting/kinetics/mechanical_mixer",
+     "needs": [
+      "create:andesite_casing",
+      "create:cogwheel",
+      "create:whisk"
+     ],
+     "note": ""
+    },
+    {
+     "item": "dim:nether",
+     "count": 1,
+     "how": "access:dim:nether",
+     "needs": [
+      "minecraft:bucket",
+      "minecraft:flint_and_steel"
+     ],
+     "note": "obsidian portal"
+    },
+    {
+     "item": "create:empty_blaze_burner",
+     "count": 1,
+     "how": "create:crafting/kinetics/empty_blaze_burner",
+     "needs": [
+      "create:iron_sheet",
+      "minecraft:netherrack"
+     ],
+     "note": "4 iron sheets around netherrack"
+    },
+    {
+     "item": "create:blaze_burner",
+     "count": 1,
+     "how": "code:create:blaze_burner",
+     "needs": [
+      "create:empty_blaze_burner",
+      "mob:blaze"
+     ],
+     "note": "use the empty burner on a blaze"
+    }
+   ],
+   "proof": {
+    "item": "create:blaze_burner",
+    "recipe": "code:create:blaze_burner",
+    "gate": [
+     "dim:nether"
+    ],
+    "gate_if_crafted": []
+   },
+   "deed": {
+    "entities": [
+     "undead_revamp2:thedungeon",
+     "undead_revamp2:clogger"
+    ],
+    "tier": 1
+   },
+   "bottleneck": {
+    "item": "create:blaze_burner",
+    "amount": "1 blaze",
+    "why": "The first Nether fortress: finding it and living through it",
+    "basis": "guess"
+   }
+  },
+  {
+   "age": 2,
+   "name": "Brass",
+   "dimension": "Overworld, Nether",
+   "steps": [
+    {
+     "item": "create:brass_ingot",
+     "count": 2,
+     "how": "create:mixing/brass_ingot",
+     "needs": [
+      "create:basin",
+      "create:blaze_burner",
+      "create:mechanical_mixer",
+      "create:zinc_ingot",
+      "minecraft:copper_ingot"
+     ],
+     "note": "copper and zinc over the burner"
+    },
+    {
+     "item": "create:brass_casing",
+     "count": 1,
+     "how": "create:item_application/brass_casing_from_log",
+     "needs": [
+      "create:brass_ingot",
+      "minecraft:stripped_oak_log"
+     ],
+     "note": ""
+    },
+    {
+     "item": "create:electron_tube",
+     "count": 1,
+     "how": "create:crafting/materials/electron_tube",
+     "needs": [
+      "create:iron_sheet",
+      "create:polished_rose_quartz"
+     ],
+     "note": ""
+    },
+    {
+     "item": "create:deployer",
+     "count": 1,
+     "how": "create:crafting/kinetics/deployer",
+     "needs": [
+      "create:andesite_casing",
+      "create:brass_hand",
+      "create:electron_tube"
+     ],
+     "note": ""
+    },
+    {
+     "item": "create:golden_sheet",
+     "count": 1,
+     "how": "create:pressing/gold_ingot",
+     "needs": [
+      "create:mechanical_press",
+      "minecraft:gold_ingot"
+     ],
+     "note": ""
+    },
+    {
+     "item": "subterrous:raw_wolfram",
+     "count": 1,
+     "how": "world:subterrous:deepslate_wolfram_ore",
+     "needs": [
+      "tier:iron"
+     ],
+     "note": "deep down"
+    },
+    {
+     "item": "subterrous:wolfram_ingot",
+     "count": 1,
+     "how": "subterrous:wolfram_ingot_from_smelting_raw_wolfram",
+     "needs": [
+      "subterrous:raw_wolfram"
+     ],
+     "note": ""
+    },
+    {
+     "item": "subterrous:wolfram_nugget",
+     "count": 5,
+     "how": "subterrous:wolfram_nugget",
+     "needs": [
+      "subterrous:wolfram_ingot"
+     ],
+     "note": "9 from one ingot"
+    },
+    {
+     "item": "create:precision_mechanism",
+     "count": 1,
+     "how": "create:sequenced_assembly/precision_mechanism",
+     "needs": [
+      "create:cogwheel",
+      "create:deployer",
+      "create:golden_sheet",
+      "create:large_cogwheel",
+      "subterrous:wolfram_nugget"
+     ],
+     "note": "5 rounds, works 4 times in 5"
+    }
+   ],
+   "proof": {
+    "item": "create:precision_mechanism",
+    "recipe": "create:sequenced_assembly/precision_mechanism",
+    "gate": [],
+    "gate_if_crafted": [
+     "create:andesite_alloy",
+     "subterrous:wolfram_nugget"
+    ]
+   },
+   "deed": {
+    "entities": [
+     "legendary_monsters:posessed_paladin",
+     "legendary_monsters:cloud_golem"
+    ],
+    "tier": 2
+   },
+   "bottleneck": {
+    "item": "subterrous:wolfram_nugget",
+    "amount": "5 a try, 6.25 on average for one mechanism",
+    "why": "The first wolfram ore. All four last pieces, their cakes, the coil and the apparatus take about 37 mechanisms: some 231 nuggets or 26 ingots",
+    "basis": "counted"
+   }
+  },
+  {
+   "age": 3,
+   "name": "Electric",
+   "dimension": "Overworld, Nether",
+   "steps": [
+    {
+     "item": "create:mechanical_crafter",
+     "count": 13,
+     "how": "create:crafting/kinetics/mechanical_crafter",
+     "needs": [
+      "create:brass_casing",
+      "create:electron_tube",
+      "minecraft:crafting_table"
+     ],
+     "note": "the alternator fills 13 at once; 3 from one craft"
+    },
+    {
+     "item": "createaddition:rolling_mill",
+     "count": 1,
+     "how": "createaddition:crafting/rolling_mill",
+     "needs": [
+      "create:andesite_alloy",
+      "create:andesite_casing",
+      "create:iron_sheet",
+      "create:shaft"
+     ],
+     "note": ""
+    },
+    {
+     "item": "subterrous:wolfram_rod",
+     "count": 1,
+     "how": "convergence:rolling/wolfram_rod",
+     "needs": [
+      "createaddition:rolling_mill",
+      "subterrous:wolfram_ingot"
+     ],
+     "note": "4 from one ingot"
+    },
+    {
+     "item": "createaddition:capacitor",
+     "count": 2,
+     "how": "createaddition:crafting/capacitor_1",
+     "needs": [
+      "create:copper_sheet",
+      "createaddition:zinc_sheet",
+      "minecraft:redstone_torch"
+     ],
+     "note": ""
+    },
+    {
+     "item": "createaddition:copper_spool",
+     "count": 3,
+     "how": "createaddition:crafting/copper_spool",
+     "needs": [
+      "createaddition:copper_wire",
+      "createaddition:spool"
+     ],
+     "note": ""
+    },
+    {
+     "item": "createaddition:electrum_ingot",
+     "count": 2,
+     "how": "createaddition:mixing/electrum",
+     "needs": [
+      "create:basin",
+      "create:blaze_burner",
+      "create:mechanical_mixer",
+      "immersiveengineering:ingot_silver",
+      "minecraft:gold_ingot"
+     ],
+     "note": "gold and silver over the burner"
+    },
+    {
+     "item": "betternether:cincinnasite",
+     "count": 6,
+     "how": "world:betternether:cincinnasite_ore",
+     "needs": [
+      "dim:nether",
+      "tier:iron"
+     ],
+     "note": "Nether"
+    },
+    {
+     "item": "betternether:cincinnasite_ingot",
+     "count": 6,
+     "how": "betternether:cincinnasite_ingot_from_shard_smelting",
+     "needs": [
+      "betternether:cincinnasite"
+     ],
+     "note": ""
+    },
+    {
+     "item": "createaddition:alternator",
+     "count": 1,
+     "how": "createaddition:mechanical_crafting/alternator",
+     "needs": [
+      "betternether:cincinnasite_ingot",
+      "create:andesite_alloy",
+      "create:mechanical_crafter",
+      "createaddition:copper_spool",
+      "subterrous:wolfram_rod"
+     ],
+     "note": "first electricity"
+    },
+    {
+     "item": "subterrous:sparkgel",
+     "count": 8,
+     "how": "loot:subterrous:entities/sparkslime",
+     "needs": [],
+     "note": "deep caves; any lightning focus will do"
+    },
+    {
+     "item": "irons_spellbooks:energized_core",
+     "count": 1,
+     "how": "irons_spellbooks:energized_core",
+     "needs": [
+      "minecraft:copper_block",
+      "subterrous:sparkgel"
+     ],
+     "note": "8 lightning focuses around a copper block"
+    },
+    {
+     "item": "create:precision_mechanism",
+     "count": 2,
+     "how": "create:sequenced_assembly/precision_mechanism",
+     "needs": [
+      "create:cogwheel",
+      "create:deployer",
+      "create:golden_sheet",
+      "create:large_cogwheel",
+      "subterrous:wolfram_nugget"
+     ],
+     "note": "beyond the first one"
+    },
+    {
+     "item": "createaddition:tesla_coil",
+     "count": 1,
+     "how": "createaddition:mechanical_crafting/tesla_coil",
+     "needs": [
+      "create:andesite_alloy",
+      "create:brass_casing",
+      "create:mechanical_crafter",
+      "create:precision_mechanism",
+      "createaddition:capacitor",
+      "createaddition:copper_spool",
+      "irons_spellbooks:energized_core"
+     ],
+     "note": ""
+    }
+   ],
+   "proof": {
+    "item": "createaddition:tesla_coil",
+    "recipe": "createaddition:mechanical_crafting/tesla_coil",
+    "gate": [
+     "create:andesite_alloy",
+     "create:brass_casing",
+     "create:precision_mechanism"
+    ],
+    "gate_if_crafted": []
+   },
+   "deed": {
+    "entities": [
+     "legendary_monsters:withered_abomination"
+    ],
+    "tier": 3
+   },
+   "bottleneck": {
+    "item": "irons_spellbooks:lightning_focus",
+    "amount": "8 for one core",
+    "why": "Sparkgel from Sparkslimes is the plain way. Air essence and a cloud rod count too. An Aer crystal breaks into an essentia crystal, which does not",
+    "basis": "counted"
+   }
+  },
+  {
+   "age": 4,
+   "name": "Arcane",
+   "dimension": "Nether, Overworld below y -38, Outer Lands",
+   "steps": [
+    {
+     "item": "minecraft:ancient_debris",
+     "count": 4,
+     "how": "world:minecraft:ancient_debris",
+     "needs": [
+      "dim:nether",
+      "tier:diamond"
+     ],
+     "note": "Nether"
+    },
+    {
+     "item": "minecraft:netherite_scrap",
+     "count": 4,
+     "how": "minecraft:netherite_scrap",
+     "needs": [
+      "minecraft:ancient_debris"
+     ],
+     "note": ""
+    },
+    {
+     "item": "minecraft:netherite_ingot",
+     "count": 1,
+     "how": "minecraft:netherite_ingot",
+     "needs": [
+      "minecraft:gold_ingot",
+      "minecraft:netherite_scrap"
+     ],
+     "note": "4 scrap and 4 gold"
+    },
+    {
+     "item": "minecraft:netherite_upgrade_smithing_template",
+     "count": 1,
+     "how": "loot:minecraft:chests/bastion_treasure",
+     "needs": [
+      "dim:nether"
+     ],
+     "note": "bastion"
+    },
+    {
+     "item": "minecraft:netherite_pickaxe",
+     "count": 1,
+     "how": "minecraft:netherite_pickaxe_smithing",
+     "needs": [
+      "minecraft:diamond_pickaxe",
+      "minecraft:netherite_ingot",
+      "minecraft:netherite_upgrade_smithing_template",
+      "minecraft:smithing_table"
+     ],
+     "note": "opens mithril"
+    },
+    {
+     "item": "irons_spellbooks:raw_mithril",
+     "count": 1,
+     "how": "world:irons_spellbooks:deepslate_mithril_ore",
+     "needs": [
+      "tier:netherite"
+     ],
+     "note": "y -63 to -38, veins of up to 3"
+    },
+    {
+     "item": "create:mechanical_crafter",
+     "count": 21,
+     "how": "create:crafting/kinetics/mechanical_crafter",
+     "needs": [
+      "create:brass_casing",
+      "create:electron_tube",
+      "minecraft:crafting_table"
+     ],
+     "note": "the wheels fill 21 at once"
+    },
+    {
+     "item": "create:crushing_wheel",
+     "count": 2,
+     "how": "create:mechanical_crafting/crushing_wheel",
+     "needs": [
+      "create:andesite_alloy",
+      "create:mechanical_crafter",
+      "minecraft:oak_planks",
+      "minecraft:tuff"
+     ],
+     "note": "one craft gives the pair"
+    },
+    {
+     "item": "create_wizardry:crushed_mithril",
+     "count": 1,
+     "how": "irons_spellbooks:crushing/raw_mithril",
+     "needs": [
+      "create:crushing_wheel",
+      "irons_spellbooks:raw_mithril"
+     ],
+     "note": ""
+    },
+    {
+     "item": "create_wizardry:mithril_nugget",
+     "count": 4,
+     "how": "create_wizardry:splashing/crushed_mithril",
+     "needs": [
+      "create:encased_fan",
+      "create_wizardry:crushed_mithril"
+     ],
+     "note": "9 from one ore"
+    },
+    {
+     "item": "ars_nouveau:source_gem",
+     "count": 1,
+     "how": "ars_nouveau:imbuement_amethyst",
+     "needs": [
+      "ars_nouveau:imbuement_chamber",
+      "minecraft:amethyst_shard"
+     ],
+     "note": ""
+    },
+    {
+     "item": "ars_nouveau:sourcestone",
+     "count": 2,
+     "how": "ars_nouveau:sourcestone",
+     "needs": [
+      "ars_nouveau:source_gem",
+      "minecraft:tuff"
+     ],
+     "note": ""
+    },
+    {
+     "item": "createaddition:electrum_ingot",
+     "count": 2,
+     "how": "createaddition:mixing/electrum",
+     "needs": [
+      "create:basin",
+      "create:blaze_burner",
+      "create:mechanical_mixer",
+      "immersiveengineering:ingot_silver",
+      "minecraft:gold_ingot"
+     ],
+     "note": ""
+    },
+    {
+     "item": "ars_nouveau:enchanting_apparatus",
+     "count": 1,
+     "how": "ars_nouveau:enchanting_apparatus",
+     "needs": [
+      "ars_nouveau:sourcestone",
+      "create:precision_mechanism",
+      "create_wizardry:mithril_nugget",
+      "createaddition:electrum_ingot"
+     ],
+     "note": ""
+    }
+   ],
+   "proof": {
+    "item": "ars_nouveau:enchanting_apparatus",
+    "recipe": "ars_nouveau:enchanting_apparatus",
+    "gate": [
+     "create:andesite_alloy",
+     "create:precision_mechanism",
+     "createaddition:electrum_ingot",
+     "create_wizardry:mithril_nugget"
+    ],
+    "gate_if_crafted": []
+   },
+   "deed": {
+    "entities": [
+     "thaumaturge:eldritch_hierophant",
+     "thaumaturge:eldritch_warden",
+     "thaumaturge:eldritch_golem",
+     "thaumaturge:cultist_portal_greater",
+     "thaumaturge:taintacle_giant",
+     "ars_nouveau:wilden_boss",
+     "irons_spellbooks:dead_king"
+    ],
+    "tier": 4
+   },
+   "bottleneck": {
+    "item": "irons_spellbooks:raw_mithril",
+    "amount": "1 for the apparatus, 8 for the two gyros of the key",
+    "why": "Rare and deep: 7 tries a chunk, veins of up to 3, thrown away wherever they touch air. One raw ore is 9 nuggets, a quarter of an ingot",
+    "basis": "counted"
+   }
+  },
+  {
+   "age": 5,
+   "name": "Skyward",
+   "dimension": "End, Nether, Overworld above y 200, the Upfall",
+   "steps": [
+    {
+     "item": "minecraft:ender_eye",
+     "count": 12,
+     "how": "minecraft:ender_eye",
+     "needs": [
+      "minecraft:blaze_powder",
+      "minecraft:ender_pearl"
+     ],
+     "note": "ender pearl and blaze powder; the portal takes up to 12"
+    },
+    {
+     "item": "dim:end",
+     "count": 1,
+     "how": "access:dim:end",
+     "needs": [
+      "minecraft:ender_eye"
+     ],
+     "note": "stronghold, then the dragon"
+    },
+    {
+     "item": "aeronautics:end_stone_powder",
+     "count": 8,
+     "how": "aeronautics:crushing/end_stone_powder",
+     "needs": [
+      "create:crushing_wheel",
+      "minecraft:end_stone"
+     ],
+     "note": ""
+    },
+    {
+     "item": "thaumaturge:amber",
+     "count": 2,
+     "how": "thaumaturge:amber_from_ore",
+     "needs": [
+      "thaumaturge:ore_amber"
+     ],
+     "note": "any amber will do"
+    },
+    {
+     "item": "aeronautics:levitite",
+     "count": 1,
+     "how": "convergence:compacting/levitite",
+     "needs": [
+      "create:basin",
+      "create:blaze_burner",
+      "create:mechanical_press",
+      "fluid:aeronautics:levitite_blend"
+     ],
+     "note": "1000 mB of blend, two mixes"
+    },
+    {
+     "item": "minecraft:elytra",
+     "count": 1,
+     "how": "loot:lootr:chests/elytra",
+     "needs": [
+      "dim:end"
+     ],
+     "note": "End ship"
+    },
+    {
+     "item": "irons_spellbooks:mithril_scrap",
+     "count": 8,
+     "how": "irons_spellbooks:mithril_scrap",
+     "needs": [
+      "create_wizardry:mithril_nugget"
+     ],
+     "note": "9 nuggets each"
+    },
+    {
+     "item": "irons_spellbooks:mithril_ingot",
+     "count": 2,
+     "how": "irons_spellbooks:mithril_ingot_from_scrap",
+     "needs": [
+      "irons_spellbooks:mithril_scrap"
+     ],
+     "note": "4 scrap each"
+    },
+    {
+     "item": "simulated:gyroscopic_mechanism",
+     "count": 2,
+     "how": "simulated:sequenced_assembly/gyroscopic_mechanism",
+     "needs": [
+      "create:cogwheel",
+      "create:deployer",
+      "create:shaft",
+      "irons_spellbooks:arcane_essence",
+      "irons_spellbooks:mithril_ingot"
+     ],
+     "note": "5 rounds, works 9 times in 10"
+    },
+    {
+     "item": "minecraft:wither_skeleton_skull",
+     "count": 3,
+     "how": "loot:minecraft:entities/wither_skeleton",
+     "needs": [
+      "dim:nether"
+     ],
+     "note": "Nether fortress"
+    },
+    {
+     "item": "minecraft:nether_star",
+     "count": 1,
+     "how": "code:minecraft:nether_star",
+     "needs": [
+      "boss:wither"
+     ],
+     "note": "the Wither"
+    },
+    {
+     "item": "upfall:skyward_key",
+     "count": 1,
+     "how": "upfall:skyward_key",
+     "needs": [
+      "aeronautics:levitite",
+      "minecraft:elytra",
+      "minecraft:feather",
+      "minecraft:nether_star",
+      "simulated:gyroscopic_mechanism"
+     ],
+     "note": ""
+    },
+    {
+     "item": "betterend:thallasium_ingot",
+     "count": 1,
+     "how": "betterend:thallasium_ingot_furnace_raw_smelting",
+     "needs": [
+      "betterend:thallasium_raw"
+     ],
+     "note": "End"
+    },
+    {
+     "item": "betterend:terminite_ingot",
+     "count": 1,
+     "how": "convergence:mixing/terminite_from_thallasium",
+     "needs": [
+      "betterend:ender_dust",
+      "betterend:thallasium_ingot",
+      "create:basin",
+      "create:blaze_burner",
+      "create:mechanical_mixer"
+     ],
+     "note": ""
+    },
+    {
+     "item": "create:blaze_cake",
+     "count": 1,
+     "how": "create:filling/blaze_cake",
+     "needs": [
+      "create:blaze_cake_base",
+      "create:spout",
+      "fluid:minecraft:lava"
+     ],
+     "note": "for the superheat"
+    },
+    {
+     "item": "betterend:aeternium_ingot",
+     "count": 1,
+     "how": "convergence:mixing/aeternium",
+     "needs": [
+      "betterend:terminite_ingot",
+      "create:basin",
+      "create:blaze_burner",
+      "create:blaze_cake",
+      "create:mechanical_mixer",
+      "minecraft:netherite_ingot"
+     ],
+     "note": "terminite and netherite, superheated"
+    },
+    {
+     "item": "upfall:halo_frame",
+     "count": 8,
+     "how": "upfall:halo_frame",
+     "needs": [
+      "betterend:aeternium_ingot",
+      "minecraft:light_blue_stained_glass",
+      "minecraft:purpur_block"
+     ],
+     "note": "one craft; how many the smallest ring takes: not checked"
+    },
+    {
+     "item": "dim:upfall",
+     "count": 1,
+     "how": "access:dim:upfall",
+     "needs": [
+      "upfall:halo_frame",
+      "upfall:skyward_key"
+     ],
+     "note": "ring above y 200 in the Overworld, key on the ring"
+    }
+   ],
+   "proof": {
+    "item": "dim:upfall",
+    "recipe": "access:dim:upfall",
+    "gate": [
+     "create:andesite_alloy",
+     "dim:nether",
+     "dim:end",
+     "irons_spellbooks:mithril_ingot",
+     "simulated:gyroscopic_mechanism",
+     "minecraft:nether_star",
+     "upfall:skyward_key"
+    ],
+    "gate_if_crafted": []
+   },
+   "deed": {
+    "entities": [
+     "legendary_monsters:the_obliterator",
+     "upfall:fold_warden"
+    ],
+    "tier": 5
+   },
+   "bottleneck": {
+    "item": "irons_spellbooks:mithril_ingot",
+    "amount": "2 ingots, 8 raw ore",
+    "why": "Two gyros. The Wither and the elytra are one fight and one search; mithril is the only part that has to be dug in numbers",
+    "basis": "counted"
+   }
+  },
+  {
+   "age": 6,
+   "name": "Boss Gauntlet",
+   "dimension": "every dimension",
+   "steps": [
+    {
+     "item": "minecraft:nether_star",
+     "count": 1,
+     "how": "code:minecraft:nether_star",
+     "needs": [
+      "boss:wither"
+     ],
+     "note": "a second Wither"
+    },
+    {
+     "item": "boss:the_harbinger",
+     "count": 1,
+     "how": "access:boss:the_harbinger",
+     "needs": [
+      "minecraft:nether_star"
+     ],
+     "note": "the star wakes it"
+    },
+    {
+     "item": "cataclysm:witherite_ingot",
+     "count": 1,
+     "how": "cataclysm:witherite_ingot",
+     "needs": [
+      "cataclysm:witherite_block"
+     ],
+     "note": "one kill gives a block, 9 ingots"
+    },
+    {
+     "item": "cataclysm:abyss_eye",
+     "count": 1,
+     "how": "cataclysm:abyss_eye",
+     "needs": [
+      "cataclysm:lacrima",
+      "create:mechanical_crafter",
+      "ec_ad:coral_rib",
+      "minecraft:crying_obsidian",
+      "minecraft:ender_eye"
+     ],
+     "note": ""
+    },
+    {
+     "item": "cataclysm:abyssal_sacrifice",
+     "count": 1,
+     "how": "cataclysm:abyssal_sacrifice",
+     "needs": [
+      "cataclysm:abyss_eye",
+      "cataclysm:athame",
+      "cataclysm:crystallized_coral",
+      "minecraft:amethyst_block",
+      "minecraft:diamond_block",
+      "minecraft:emerald_block",
+      "minecraft:gold_block",
+      "minecraft:heart_of_the_sea",
+      "minecraft:nautilus_shell"
+     ],
+     "note": "takes the Abyss Eye"
+    },
+    {
+     "item": "cataclysm:abyssal_egg",
+     "count": 1,
+     "how": "loot:cataclysm:entities/the_leviathan",
+     "needs": [
+      "boss:the_leviathan"
+     ],
+     "note": "1 a kill"
+    },
+    {
+     "item": "cataclysm:flame_eye",
+     "count": 1,
+     "how": "cataclysm:flame_eye",
+     "needs": [
+      "betternether:nether_ruby",
+      "create:mechanical_crafter",
+      "ec_ad:obsidian_horn",
+      "irons_spellbooks:fire_rune",
+      "minecraft:blaze_powder",
+      "minecraft:ender_eye",
+      "minecraft:netherite_scrap"
+     ],
+     "note": ""
+    },
+    {
+     "item": "cataclysm:dying_ember",
+     "count": 3,
+     "how": "loot:cataclysm:entities/ignited_revenant",
+     "needs": [
+      "dim:nether"
+     ],
+     "note": ""
+    },
+    {
+     "item": "cataclysm:burning_ashes",
+     "count": 1,
+     "how": "cataclysm:burning_ashes",
+     "needs": [
+      "cataclysm:dying_ember",
+      "cataclysm:flame_eye"
+     ],
+     "note": "takes the Flame Eye"
+    },
+    {
+     "item": "cataclysm:ignitium_ingot",
+     "count": 1,
+     "how": "loot:cataclysm:entities/ignis",
+     "needs": [
+      "boss:ignis",
+      "dim:nether"
+     ],
+     "note": "3 a kill"
+    },
+    {
+     "item": "cataclysm:cursium_ingot",
+     "count": 1,
+     "how": "loot:cataclysm:entities/maledictus",
+     "needs": [],
+     "note": "3 or 4 a kill"
+    },
+    {
+     "item": "cataclysm:essence_of_the_storm",
+     "count": 1,
+     "how": "loot:cataclysm:entities/scylla",
+     "needs": [],
+     "note": "3 or 4 a kill"
+    },
+    {
+     "item": "cataclysm:gauntlet_of_guard",
+     "count": 1,
+     "how": "loot:cataclysm:entities/ender_guardian",
+     "needs": [
+      "dim:end"
+     ],
+     "note": "1 a kill"
+    },
+    {
+     "item": "cataclysm:void_core",
+     "count": 1,
+     "how": "loot:cataclysm:entities/ender_golem",
+     "needs": [
+      "dim:end"
+     ],
+     "note": "1 a kill"
+    },
+    {
+     "item": "cataclysm:ancient_metal_ingot",
+     "count": 1,
+     "how": "loot:cataclysm:entities/koboleton",
+     "needs": [],
+     "note": "or the Ancient Remnant's block"
+    },
+    {
+     "item": "cataclysm:monstrous_horn",
+     "count": 1,
+     "how": "loot:cataclysm:entities/netherite_monstrosity",
+     "needs": [
+      "dim:nether"
+     ],
+     "note": "1 a kill"
+    },
+    {
+     "item": "irons_spellbooks:divine_soulshard",
+     "count": 1,
+     "how": "loot:irons_spellbooks:entities/fire_boss",
+     "needs": [
+      "dim:nether"
+     ],
+     "note": "1 a kill"
+    },
+    {
+     "item": "upfall:kairite_gear",
+     "count": 1,
+     "how": "upfall:kairite_gear_from_dust",
+     "needs": [
+      "upfall:kairite_dust"
+     ],
+     "note": "one in every cake; ore or dust from the Upfall"
+    },
+    {
+     "item": "create:mechanical_crafter",
+     "count": 25,
+     "how": "create:crafting/kinetics/mechanical_crafter",
+     "needs": [
+      "create:brass_casing",
+      "create:electron_tube",
+      "minecraft:crafting_table"
+     ],
+     "note": "five by five"
+    },
+    {
+     "item": "create:creative_blaze_cake",
+     "count": 1,
+     "how": "convergence:mechanical_crafting/creative_blaze_cake",
+     "needs": [
+      "aeronautics:levitite",
+      "cataclysm:abyssal_egg",
+      "cataclysm:ancient_metal_ingot",
+      "cataclysm:black_steel_ingot",
+      "cataclysm:cursium_ingot",
+      "cataclysm:essence_of_the_storm",
+      "cataclysm:gauntlet_of_guard",
+      "cataclysm:ignitium_ingot",
+      "cataclysm:monstrous_horn",
+      "cataclysm:void_core",
+      "cataclysm:witherite_ingot",
+      "create:blaze_cake",
+      "create:mechanical_crafter",
+      "create:precision_mechanism",
+      "createaddition:electrum_ingot",
+      "ec_ad:chorus_fossil",
+      "ec_ad:coral_rib",
+      "ec_ad:lush_core",
+      "ec_ad:obsidian_horn",
+      "ec_ad:raptor_talon",
+      "irons_spellbooks:divine_soulshard",
+      "irons_spellbooks:energized_core",
+      "irons_spellbooks:upgrade_orb",
+      "simulated:gyroscopic_mechanism",
+      "subterrous:wolfram_block",
+      "upfall:kairite_gear"
+     ],
+     "note": ""
+    }
+   ],
+   "proof": {
+    "item": "create:creative_blaze_cake",
+    "recipe": "convergence:mechanical_crafting/creative_blaze_cake",
+    "gate": [
+     "create:andesite_alloy",
+     "dim:nether",
+     "create:brass_casing",
+     "create:precision_mechanism",
+     "createaddition:electrum_ingot",
+     "irons_spellbooks:mithril_ingot",
+     "dim:end",
+     "upfall:skyward_key",
+     "dim:upfall",
+     "upfall:kairite_gear",
+     "simulated:gyroscopic_mechanism",
+     "minecraft:nether_star"
+    ],
+    "gate_if_crafted": []
+   },
+   "deed": {
+    "entities": [
+     "cataclysm:netherite_monstrosity"
+    ],
+    "tier": 6
+   },
+   "bottleneck": {
+    "item": "cataclysm:abyssal_egg",
+    "amount": "nine fights for one cake",
+    "why": "Harbinger, Leviathan, Ignis, Maledictus, Scylla, Ender Guardian, Ender Golem, Netherite Monstrosity and the Fire Boss, one kill each",
+    "basis": "counted"
+   }
+  },
+  {
+   "age": 7,
+   "name": "Convergence",
+   "dimension": "every dimension",
+   "steps": [
+    {
+     "item": "create:creative_blaze_cake",
+     "count": 4,
+     "how": "convergence:mechanical_crafting/creative_blaze_cake",
+     "needs": [
+      "aeronautics:levitite",
+      "cataclysm:abyssal_egg",
+      "cataclysm:ancient_metal_ingot",
+      "cataclysm:black_steel_ingot",
+      "cataclysm:cursium_ingot",
+      "cataclysm:essence_of_the_storm",
+      "cataclysm:gauntlet_of_guard",
+      "cataclysm:ignitium_ingot",
+      "cataclysm:monstrous_horn",
+      "cataclysm:void_core",
+      "cataclysm:witherite_ingot",
+      "create:blaze_cake",
+      "create:mechanical_crafter",
+      "create:precision_mechanism",
+      "createaddition:electrum_ingot",
+      "ec_ad:chorus_fossil",
+      "ec_ad:coral_rib",
+      "ec_ad:lush_core",
+      "ec_ad:obsidian_horn",
+      "ec_ad:raptor_talon",
+      "irons_spellbooks:divine_soulshard",
+      "irons_spellbooks:energized_core",
+      "irons_spellbooks:upgrade_orb",
+      "simulated:gyroscopic_mechanism",
+      "subterrous:wolfram_block",
+      "upfall:kairite_gear"
+     ],
+     "note": "one a core, used up; the one from Age VI counts"
+    },
+    {
+     "item": "advancednetherite:netherite_diamond_ingot",
+     "count": 4,
+     "how": "convergence:mixing/netherite_diamond_ingot",
+     "needs": [
+      "advancednetherite:netherite_emerald_ingot",
+      "create:basin",
+      "create:blaze_burner",
+      "create:blaze_cake",
+      "create:mechanical_mixer",
+      "minecraft:diamond",
+      "upfall:nimbusite_ingot"
+     ],
+     "note": "4 for the alloy only; the netherite diamond armor takes its own"
+    },
+    {
+     "item": "supergear:convergent_alloy",
+     "count": 32,
+     "how": "convergence:supergear/convergent_alloy",
+     "needs": [
+      "advancednetherite:netherite_diamond_ingot",
+      "betterend:aeternium_ingot",
+      "cataclysm:cursium_ingot",
+      "cataclysm:ignitium_ingot",
+      "cataclysm:witherite_ingot",
+      "create:basin",
+      "create:blaze_burner",
+      "create:blaze_cake",
+      "create:mechanical_mixer",
+      "irons_spellbooks:arcane_ingot",
+      "occultism:iesnium_ingot",
+      "thaumaturge:ingot_void",
+      "upfall:levitite_ingot"
+     ],
+     "note": "nine metals give 8, one batch a piece"
+    },
+    {
+     "item": "supergear:convergence_core",
+     "count": 4,
+     "how": "convergence:ritual/convergence_core",
+     "needs": [
+      "ars_nouveau:wilden_tribute",
+      "cataclysm:sandstorm_in_a_bottle",
+      "create:creative_blaze_cake",
+      "irons_spellbooks:dragonskin",
+      "legendary_monsters:corrupted_soul",
+      "legendary_monsters:portal_shard",
+      "legendary_monsters:withered_bone",
+      "minecraft:nether_star",
+      "occultism:chalk_white",
+      "occultism:golden_sacrificial_bowl",
+      "occultism:marid_essence",
+      "supergear:convergent_alloy",
+      "thaumaturge:primordial_pearl",
+      "upfall:fold_heart"
+     ],
+     "note": "ten trophies and a cake each"
+    },
+    {
+     "item": "supergear:convergence_helmet_frame",
+     "count": 1,
+     "how": "convergence:supergear/helmet_frame",
+     "needs": [
+      "advancednetherite:netherite_diamond_helmet",
+      "alloyed:steel_helmet",
+      "alloygear:brass_helmet",
+      "betterend:aeternium_helmet",
+      "betternether:flaming_ruby_helmet",
+      "create:mechanical_crafter",
+      "create:netherite_diving_helmet",
+      "create:precision_mechanism",
+      "ec_ad:lushsaur_helmet",
+      "immersiveengineering:armor_faraday_helmet",
+      "oreganized:electrum_helmet",
+      "protection_pixel:alloyarmorplate",
+      "protection_pixel:heatoverlockingmechanism",
+      "subterrous:wolfram_helmet",
+      "supergear:convergent_alloy",
+      "undead_revamp2:cloggerarmor_helmet",
+      "upfall:levitite_helmet"
+     ],
+     "note": ""
+    },
+    {
+     "item": "supergear:convergence_chestplate_frame",
+     "count": 1,
+     "how": "convergence:supergear/chestplate_frame",
+     "needs": [
+      "advancednetherite:netherite_diamond_chestplate",
+      "alloyed:steel_chestplate",
+      "alloygear:brass_chestplate",
+      "betterend:aeternium_chestplate",
+      "betternether:flaming_ruby_chestplate",
+      "create:mechanical_crafter",
+      "create:netherite_backtank",
+      "create:precision_mechanism",
+      "ec_ad:lushsaur_chestplate",
+      "immersiveengineering:armor_faraday_chestplate",
+      "oreganized:electrum_chestplate",
+      "protection_pixel:alloyarmorplate",
+      "protection_pixel:heatoverlockingmechanism",
+      "subterrous:wolfram_chestplate",
+      "supergear:convergent_alloy",
+      "undead_revamp2:cloggerarmor_chestplate",
+      "upfall:levitite_chestplate"
+     ],
+     "note": ""
+    },
+    {
+     "item": "supergear:convergence_leggings_frame",
+     "count": 1,
+     "how": "convergence:supergear/leggings_frame",
+     "needs": [
+      "advancednetherite:netherite_diamond_leggings",
+      "alloyed:steel_leggings",
+      "alloygear:brass_leggings",
+      "betterend:aeternium_leggings",
+      "betternether:flaming_ruby_leggings",
+      "create:mechanical_crafter",
+      "create:precision_mechanism",
+      "ec_ad:lushsaur_leggings",
+      "immersiveengineering:armor_faraday_leggings",
+      "oreganized:electrum_leggings",
+      "protection_pixel:alloyarmorplate",
+      "protection_pixel:heatoverlockingmechanism",
+      "simulated:gyroscopic_mechanism",
+      "subterrous:wolfram_leggings",
+      "supergear:convergent_alloy",
+      "undead_revamp2:cloggerarmor_leggings",
+      "upfall:levitite_leggings"
+     ],
+     "note": "takes a gyro"
+    },
+    {
+     "item": "supergear:convergence_boots_frame",
+     "count": 1,
+     "how": "convergence:supergear/boots_frame",
+     "needs": [
+      "advancednetherite:netherite_diamond_boots",
+      "alloyed:steel_boots",
+      "alloygear:brass_boots",
+      "betterend:aeternium_boots",
+      "betternether:flaming_ruby_boots",
+      "create:mechanical_crafter",
+      "create:netherite_diving_boots",
+      "create:precision_mechanism",
+      "ec_ad:lushsaur_boots",
+      "immersiveengineering:armor_faraday_boots",
+      "oreganized:electrum_boots",
+      "protection_pixel:alloyarmorplate",
+      "protection_pixel:heatoverlockingmechanism",
+      "subterrous:wolfram_boots",
+      "supergear:convergent_alloy",
+      "undead_revamp2:cloggerarmor_boots",
+      "upfall:levitite_boots"
+     ],
+     "note": ""
+    },
+    {
+     "item": "supergear:convergence_helmet",
+     "count": 1,
+     "how": "convergence:apparatus/convergence_helmet",
+     "needs": [
+      "ars_nouveau:arcane_core",
+      "ars_nouveau:battlemage_hood",
+      "ars_nouveau:enchanting_apparatus",
+      "ars_nouveau:source_gem_block",
+      "cataclysm:cursium_helmet",
+      "cataclysm:ignitium_helmet",
+      "legendary_monsters:annihilator_helmet",
+      "protection_pixel:closedas_helmet",
+      "supergear:convergence_core",
+      "supergear:convergence_helmet_frame",
+      "supergear:convergent_alloy"
+     ],
+     "note": "10,000 source"
+    },
+    {
+     "item": "supergear:convergence_chestplate",
+     "count": 1,
+     "how": "convergence:apparatus/convergence_chestplate",
+     "needs": [
+      "ars_nouveau:arcane_core",
+      "ars_nouveau:battlemage_robes",
+      "ars_nouveau:enchanting_apparatus",
+      "ars_nouveau:source_gem_block",
+      "cataclysm:cursium_chestplate",
+      "cataclysm:ignitium_elytra_chestplate",
+      "legendary_monsters:annihilator_chestplate",
+      "protection_pixel:breakeras_chestplate",
+      "supergear:convergence_chestplate_frame",
+      "supergear:convergence_core",
+      "supergear:convergent_alloy"
+     ],
+     "note": "10,000 source"
+    },
+    {
+     "item": "supergear:convergence_leggings",
+     "count": 1,
+     "how": "convergence:apparatus/convergence_leggings",
+     "needs": [
+      "ars_nouveau:arcane_core",
+      "ars_nouveau:battlemage_leggings",
+      "ars_nouveau:enchanting_apparatus",
+      "ars_nouveau:source_gem_block",
+      "cataclysm:cursium_leggings",
+      "cataclysm:ignitium_leggings",
+      "legendary_monsters:annihilator_leggings",
+      "protection_pixel:buoyancyas_leggings",
+      "supergear:convergence_core",
+      "supergear:convergence_leggings_frame",
+      "supergear:convergent_alloy"
+     ],
+     "note": "10,000 source"
+    },
+    {
+     "item": "supergear:convergence_boots",
+     "count": 1,
+     "how": "convergence:apparatus/convergence_boots",
+     "needs": [
+      "ars_nouveau:arcane_core",
+      "ars_nouveau:battlemage_boots",
+      "ars_nouveau:enchanting_apparatus",
+      "ars_nouveau:source_gem_block",
+      "cataclysm:cursium_boots",
+      "cataclysm:ignitium_boots",
+      "legendary_monsters:annihilator_boots",
+      "protection_pixel:socks_boots",
+      "supergear:convergence_boots_frame",
+      "supergear:convergence_core",
+      "supergear:convergent_alloy"
+     ],
+     "note": "10,000 source"
+    }
+   ],
+   "proof": {
+    "item": "supergear:convergence_chestplate",
+    "recipe": "convergence:apparatus/convergence_chestplate",
+    "gate": [
+     "ars_nouveau:enchanting_apparatus",
+     "upfall:skyward_key",
+     "create:creative_blaze_cake",
+     "create_wizardry:mithril_nugget"
+    ],
+    "gate_if_crafted": []
+   },
+   "deed": null,
+   "bottleneck": {
+    "item": "create:creative_blaze_cake",
+    "amount": "4 cakes",
+    "why": "Every trophy that drops once a kill is needed four times: see the table of kills",
+    "basis": "counted"
+   }
+  }
+ ],
+ "kills": [
+  {
+   "boss": "Ignis",
+   "drop": "cataclysm:ignitium_ingot",
+   "per_kill": 3,
+   "needed": 12,
+   "kills": 4,
+   "again": "`cataclysm:burning_ashes` with a Flame Eye"
+  },
+  {
+   "boss": "Maledictus",
+   "drop": "cataclysm:cursium_ingot",
+   "per_kill": 3,
+   "needed": 12,
+   "kills": 4,
+   "again": "nothing: the Cursed Tombstone has a cooldown"
+  },
+  {
+   "boss": "The Leviathan",
+   "drop": "cataclysm:abyssal_egg",
+   "per_kill": 1,
+   "needed": 4,
+   "kills": 4,
+   "again": "`cataclysm:abyssal_sacrifice` with an Abyss Eye"
+  },
+  {
+   "boss": "Ender Guardian",
+   "drop": "cataclysm:gauntlet_of_guard",
+   "per_kill": 1,
+   "needed": 4,
+   "kills": 4,
+   "again": "`cataclysm:void_eye`"
+  },
+  {
+   "boss": "Netherite Monstrosity",
+   "drop": "cataclysm:monstrous_horn",
+   "per_kill": 1,
+   "needed": 4,
+   "kills": 4,
+   "again": "`cataclysm:monstrous_eye`"
+  },
+  {
+   "boss": "Ancient Remnant",
+   "drop": "cataclysm:sandstorm_in_a_bottle",
+   "per_kill": 1,
+   "needed": 4,
+   "kills": 4,
+   "again": "`cataclysm:desert_eye`"
+  },
+  {
+   "boss": "Scylla",
+   "drop": "cataclysm:essence_of_the_storm",
+   "per_kill": 3,
+   "needed": 4,
+   "kills": 2,
+   "again": "`cataclysm:storm_eye`"
+  },
+  {
+   "boss": "The Harbinger",
+   "drop": "cataclysm:witherite_ingot",
+   "per_kill": 9,
+   "needed": 8,
+   "kills": 1,
+   "again": "`cataclysm:mech_eye`"
+  },
+  {
+   "boss": "Ender Golem",
+   "drop": "cataclysm:void_core",
+   "per_kill": 1,
+   "needed": 4,
+   "kills": 4,
+   "again": "not checked"
+  },
+  {
+   "boss": "Fire Boss",
+   "drop": "irons_spellbooks:divine_soulshard",
+   "per_kill": 1,
+   "needed": 4,
+   "kills": 4,
+   "again": "not checked"
+  },
+  {
+   "boss": "The Obliterator",
+   "drop": "legendary_monsters:portal_shard",
+   "per_kill": 2,
+   "needed": 8,
+   "kills": 4,
+   "again": "another Eye Crystal; four of the shards go into the Annihilator Armor"
+  },
+  {
+   "boss": "Possessed Paladin",
+   "drop": "legendary_monsters:corrupted_soul",
+   "per_kill": 1,
+   "needed": 4,
+   "kills": 4,
+   "again": "one stands in each Collapsed Kingdom, so four of them"
+  },
+  {
+   "boss": "Withered Abomination",
+   "drop": "legendary_monsters:withered_bone",
+   "per_kill": 2,
+   "needed": 4,
+   "kills": 2,
+   "again": "one stands in each Soul Fortress Remains, so two of them"
+  },
+  {
+   "boss": "Fold Warden",
+   "drop": "upfall:fold_heart",
+   "per_kill": 1,
+   "needed": 4,
+   "kills": 4,
+   "again": "four Fold Shards; he drops 1 to 3 himself"
+  },
+  {
+   "boss": "Ender Dragon",
+   "drop": "irons_spellbooks:dragonskin",
+   "per_kill": 6,
+   "needed": 4,
+   "kills": 1,
+   "again": "four end crystals, as in the plain game"
+  },
+  {
+   "boss": "The boss of a maze",
+   "drop": "thaumaturge:primordial_pearl",
+   "per_kill": 1,
+   "needed": 4,
+   "kills": 4,
+   "again": "not checked"
+  },
+  {
+   "boss": "Unbound Marid",
+   "drop": "occultism:marid_essence",
+   "per_kill": 1,
+   "needed": 4,
+   "kills": 4,
+   "again": "the ritual that summons it"
+  },
+  {
+   "boss": "Wilden Chimera",
+   "drop": "ars_nouveau:wilden_tribute",
+   "per_kill": 1,
+   "needed": 4,
+   "kills": 4,
+   "again": "not checked"
+  },
+  {
+   "boss": "The Wither",
+   "drop": "minecraft:nether_star",
+   "per_kill": 1,
+   "needed": 6,
+   "kills": 6,
+   "again": "three skulls; one star is for the key, one for the Harbinger"
+  }
+ ]
+}

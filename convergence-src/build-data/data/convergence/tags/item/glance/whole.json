@@ -1,0 +1,45 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "oreganized:glance",
+      "required": false
+    },
+    {
+      "id": "oreganized:polished_glance",
+      "required": false
+    },
+    {
+      "id": "oreganized:glance_bricks",
+      "required": false
+    },
+    {
+      "id": "oreganized:chiseled_glance",
+      "required": false
+    },
+    {
+      "id": "oreganized:glance_stairs",
+      "required": false
+    },
+    {
+      "id": "oreganized:polished_glance_stairs",
+      "required": false
+    },
+    {
+      "id": "oreganized:glance_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "oreganized:glance_wall",
+      "required": false
+    },
+    {
+      "id": "oreganized:polished_glance_wall",
+      "required": false
+    },
+    {
+      "id": "oreganized:glance_brick_wall",
+      "required": false
+    }
+  ]
+}

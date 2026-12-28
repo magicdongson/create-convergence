@@ -1,0 +1,56 @@
+rank	group	target	what	old	new	where	why
+1	enchanting	minecraft:enchantment/protection	base and per level	1.0 / 1.0	0.5 / 0.5	new data file from gen/modules/89b_protection.py	full Protection IV takes 32% instead of 64%; all ages come closer to the goals
+2	enchanting	config:create_enchantment_industry-server.toml	ignoreEnchantmentCompatibility	true	false	minecraft/config	otherwise all four Protection kinds on one piece bring back the 80%
+3	enchanting	convergence:deploying/super_enchanting_template	recipe	pressing super_experience_block	deploying cataclysm:witherite_ingot onto super_experience_block	gen/modules/85_new_mods.py	super enchanting opens in Age VI and not in Age II
+4	boss limits	config:cataclysm-common.toml mobs.harbinger	health_multiplier / damage_cap / dps_cap	1.0 / 22 / 14	1.8 / 24 / 24	minecraft/config	see boss-times.tsv; try one boss in the game first
+4	boss limits	config:cataclysm-common.toml mobs.leviathan	health_multiplier / damage_cap / dps_cap	1.0 / 20 / 15	2.0 / 24 / 24	minecraft/config	see boss-times.tsv; try one boss in the game first
+4	boss limits	config:cataclysm-common.toml mobs.ignis	health_multiplier / damage_cap / dps_cap	1.0 / 20 / 14	1.8 / 24 / 24	minecraft/config	see boss-times.tsv; try one boss in the game first
+4	boss limits	config:cataclysm-common.toml mobs.maledictus	health_multiplier / damage_cap / dps_cap	1.0 / 20 / 13	2.0 / 26 / 26	minecraft/config	see boss-times.tsv; try one boss in the game first
+4	boss limits	config:cataclysm-common.toml mobs.scylla	health_multiplier / damage_cap / dps_cap	1.0 / 21 / 13	2.0 / 28 / 26	minecraft/config	see boss-times.tsv; try one boss in the game first
+4	boss limits	config:cataclysm-common.toml mobs.ender_guardian	health_multiplier / damage_cap / dps_cap	1.0 / 22 / 13	1.4 / 32 / 26	minecraft/config	see boss-times.tsv; try one boss in the game first
+4	boss limits	config:cataclysm-common.toml mobs.ancient_remnant	health_multiplier / damage_cap / dps_cap	1.0 / 21 / 14	1.8 / 30 / 28	minecraft/config	see boss-times.tsv; try one boss in the game first
+4	boss limits	config:cataclysm-common.toml mobs.netherite_monstrosity	health_multiplier / damage_cap / dps_cap	1.0 / 25 / 20	1.6 / 32 / 30	minecraft/config	see boss-times.tsv; try one boss in the game first
+5	outlier	occultism:iesnium_butcher_knife	damage at 2.2 attacks a second	15	8	convergence-src/alloygear, ItemAttributeModifierEvent	30 damage a second in Age IV, more than any boss weapon
+6	skips an age	convergence:mixing/netherite_gold_ingot	one of the four added parts	gold	irons_spellbooks:mithril_ingot	gen/modules/85b_metals.py	the set is as strong as Age V armor and is had in Age III; moves to Age IV
+6	skips an age	convergence:arc_furnace/netherite_gold_ingot	one of the four added parts	gold	irons_spellbooks:mithril_ingot as a further additive	gen/modules/85b_metals.py	the set is as strong as Age V armor and is had in Age III; moves to Age IV
+6	skips an age	convergence:mixing/netherite_emerald_ingot	one of the four added parts	emerald	occultism:iesnium_ingot	gen/modules/85b_metals.py	the set is as strong as Age V armor and is had in Age III; moves to Age IV
+6	skips an age	convergence:arc_furnace/netherite_emerald_ingot	one of the four added parts	emerald	occultism:iesnium_ingot as a further additive	gen/modules/85b_metals.py	the set is as strong as Age V armor and is had in Age III; moves to Age IV
+6	skips an age	convergence:mixing/netherite_diamond_ingot	one of the four added parts	diamond	upfall:nimbusite_ingot	gen/modules/85b_metals.py	the set is as strong as Age V armor and is had in Age III; moves to Age V
+6	skips an age	convergence:arc_furnace/netherite_diamond_ingot	one of the four added parts	diamond	upfall:nimbusite_ingot as a further additive	gen/modules/85b_metals.py	the set is as strong as Age V armor and is had in Age III; moves to Age V
+7	outlier	betternether:flaming_ruby_sword	damage / speed	10 / 2.0	8.5 / 1.8	convergence-src/alloygear event	20 a second against 12.8 of netherite, same age
+7	outlier	kaleidoscope_nether:primitive_machete	damage	12	9	convergence-src/alloygear event	one netherite ingot in a crafting table beats levitite
+8	outlier	file:cgs weapons/gatling.json	piercing / plain damage	12 / 8	8 / 6	gen/modules/89c_gun_balance.py	48 a second in Age III, no hit pause of the target, no enchanting needed
+8	outlier	file:cgs weapons/nailgun.json	steel / plain damage; rate	8 / 5; 2	5 / 3; 3	gen/modules/89c_gun_balance.py	80 a second in Age II
+8	outlier	config:irons_artifice-server.toml irons_artifice:six_shooter	irons_artifice:damage	8 (template)	6	minecraft/config	27 a second sustained in Age II
+8	outlier	config:irons_artifice-server.toml irons_artifice:blunderbuss	irons_artifice:damage	22 (template)	16	minecraft/config	28 a second sustained in Age II
+9	outlier	undead_revamp2:bostroxset_helmet	armor	6	3	convergence-src/alloygear event	Age II helmet, twice the value of a netherite helmet
+9	outlier	config:cataclysm-common.toml tools_and_abilities.bone_reptile_armor.armor_config	armor_multiplier	1.0	0.73	minecraft/config	Age II chestplate with 11 armor, as much as ignitium; becomes 8, the helmet 4
+10	skips an age	irons_spellbooks:*_chestplate of the nine school sets	armor	8	6	convergence-src/alloygear event	diamond armor from wool and essence in Age 0; the sets keep mana and spell power
+10	skips an age	irons_spellbooks:*_leggings of the nine school sets	armor	6	5	convergence-src/alloygear event	diamond armor from wool and essence in Age 0; the sets keep mana and spell power
+10	skips an age	irons_spellbooks:*_boots of the nine school sets	armor	3	2	convergence-src/alloygear event	diamond armor from wool and essence in Age 0; the sets keep mana and spell power
+10	skips an age	irons_spellbooks:*_helmet of the nine school sets	armor	3	2	convergence-src/alloygear event	diamond armor from wool and essence in Age 0; the sets keep mana and spell power
+11	dead	config:cataclysm-common.toml tools_and_abilities.immolator.tool_config	attack_damage	8.5	12	minecraft/config	Age VI trophies below a levitite sword (10)
+11	dead	config:cataclysm-common.toml tools_and_abilities.annihilator.tool_config	attack_damage	8.5	11	minecraft/config	Age VI trophies below a levitite sword (10)
+11	dead	config:cataclysm-common.toml tools_and_abilities.meat_shredder.tool_config	attack_damage	8.5	12	minecraft/config	Age VI trophies below a levitite sword (10)
+11	dead	config:cataclysm-common.toml tools_and_abilities.tidal_claws.tool_config	attack_damage	8	11	minecraft/config	Age VI trophies below a levitite sword (10)
+12	dead	legendary_monsters:enderitium_sword	damage	7.5	10	convergence-src/alloygear event	Age V, weaker than netherite
+12	dead	legendary_monsters:enderitium_axe	damage	9.5	12	convergence-src/alloygear event	same
+12	dead	undead_revamp2:bostroxsword	damage / speed	4 / 1.2	6.5 / 1.6	convergence-src/alloygear event	Age I, weaker than stone
+12	dead	undead_revamp2:bonedagger	speed	1.0	2.4	convergence-src/alloygear event	Age I, weaker than stone; becomes a quick dagger
+12	dead	legendary_monsters:fiery_jaw	damage	6	9	convergence-src/alloygear event	Age II, half an iron sword a second
+12	dead	legendary_monsters:golden_halbert	damage	6	9	convergence-src/alloygear event	same
+13	duplicate	immersiveengineering:crafting/armor_steel_helmet	recipe	exists	removed	gen/modules/98_dedupe.py	alloyed:steel_* is the same metal and slightly better
+13	duplicate	immersiveengineering:crafting/armor_steel_chestplate	recipe	exists	removed	gen/modules/98_dedupe.py	alloyed:steel_* is the same metal and slightly better
+13	duplicate	immersiveengineering:crafting/armor_steel_leggings	recipe	exists	removed	gen/modules/98_dedupe.py	alloyed:steel_* is the same metal and slightly better
+13	duplicate	immersiveengineering:crafting/armor_steel_boots	recipe	exists	removed	gen/modules/98_dedupe.py	alloyed:steel_* is the same metal and slightly better
+13	duplicate	immersiveengineering:crafting/sword_steel	recipe	exists	removed, with convergence:tool_assembly/immersiveengineering/sword_steel	gen/modules/98_dedupe.py	alloyed:steel_sword exists
+13	duplicate	immersiveengineering:crafting/axe_steel	recipe	exists	removed, with convergence:tool_assembly/immersiveengineering/axe_steel	gen/modules/98_dedupe.py	alloyed:steel_axe exists
+13	duplicate	immersiveengineering:crafting/pickaxe_steel	recipe	exists	removed, with convergence:tool_assembly/immersiveengineering/pickaxe_steel	gen/modules/98_dedupe.py	alloyed:steel_pickaxe exists
+13	duplicate	immersiveengineering:crafting/shovel_steel	recipe	exists	removed, with convergence:tool_assembly/immersiveengineering/shovel_steel	gen/modules/98_dedupe.py	alloyed:steel_shovel exists
+13	duplicate	immersiveengineering:crafting/hoe_steel	recipe	exists	removed, with convergence:tool_assembly/immersiveengineering/hoe_steel	gen/modules/98_dedupe.py	alloyed:steel_hoe exists
+14	order	alloyed:mixing/bronze_ingot	heat_requirement	heated	none	gen/modules/85c_alloy_gear.py	bronze gear is Age II and dead beside steel; without heat it opens in Age I. Also alloyed:mixing/bronze_ingot_x3
+15	late metal	betterend:terminite_sword	damage	7	8	convergence-src/alloygear event	terminite is Age V now; as strong as netherite, plus one block of reach
+15	late metal	betterend:terminite_helmet	toughness	1	3	convergence-src/alloygear event	full set as strong as netherite, 20/12, plus the dodge
+15	late metal	betterend:terminite_chestplate	armor / toughness	7 / 1	8 / 3	convergence-src/alloygear event	same
+15	late metal	betterend:terminite_leggings	toughness	1	3	convergence-src/alloygear event	same
+15	late metal	betterend:terminite_boots	toughness	1	3	convergence-src/alloygear event	same

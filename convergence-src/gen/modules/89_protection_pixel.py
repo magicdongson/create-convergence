@@ -1,6 +1,7 @@
-"""Protection Pixel: steam armor that sits on top of both tech mods. Create shapes it, Immersive Engineering's steel holds it."""
+"""Protection Pixel: steam armor that sits on top of both tech mods. Create shapes it, Create Alloyed's steel armor is its lining,
+Immersive Engineering's parts drive the best tier."""
 import json
-REQUIRES = ["create", "protection_pixel", "immersiveengineering"]
+REQUIRES = ["create", "protection_pixel", "immersiveengineering", "alloyed"]
 P, IE = "protection_pixel:", "immersiveengineering:"
 
 
@@ -28,10 +29,10 @@ def build(g):
     swap("bloodprisonerloot", "forge:ingots/brass", "#c:ingots/brass")
     # every suit starts from steel armor
     for h in ("bloodprisoner", "closed", "hammer", "hunter", "lancer", "nightdemon", "plague"):
-        swap(h + "loot", "minecraft:iron_helmet", IE + "armor_steel_helmet")
-    swap("tosakihelmetloot", "minecraft:iron_helmet", IE + "armor_steel_helmet")
-    swap("chestplatelingingloot", "minecraft:iron_chestplate", IE + "armor_steel_chestplate")
-    swap("leggingsliningloot", "minecraft:iron_leggings", IE + "armor_steel_leggings")
+        swap(h + "loot", "minecraft:iron_helmet", "alloyed:steel_helmet")
+    swap("tosakihelmetloot", "minecraft:iron_helmet", "alloyed:steel_helmet")
+    swap("chestplatelingingloot", "minecraft:iron_chestplate", "alloyed:steel_chestplate")
+    swap("leggingsliningloot", "minecraft:iron_leggings", "alloyed:steel_leggings")
     # the alloy tier needs Immersive Engineering's best parts
     swap("alloyplate", "create:iron_sheet", "#c:plates/steel")
     swap("heatoverlockmechanismloot", "minecraft:diamond", IE + "component_electronic_adv")

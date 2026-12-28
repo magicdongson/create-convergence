@@ -63,7 +63,7 @@ quests = [
       "@card:convergence:supergear/convergent_alloy\nYou get eight. That is exactly enough for one piece: one for the core, four for the frame, two for the infusion and one for the apparatus.",
       "s2.goal", 0, 10.5, size=1.25, sub="One batch per piece", xp=1000),
     Q("s2.core", f"item:{R.CORE}", None, "The heart of every piece, made in an Occultism ritual. Draw the &5Uphyxes Inverted Tower&r, which is the Marid infusion circle. Put the ten trophies and one Convergent Alloy in sacrificial bowls within 8 blocks of the middle. "
-      "Then right-click the golden bowl in the middle with a &6Creative Blaze Cake&r.\n@img:st_sg_core\n"
+      "Then right-click the golden bowl in the middle with a &6Creative Blaze Cake&r. The ritual uses it up, so the full set takes four cakes. The Boss Gauntlet tells you how to call a boss again.\n@img:st_sg_core\n"
       "---\nWho has what:\n"
       "Nether Star: the Wither. Dragonskin: the Ender Dragon. Sandstorm in a Bottle: the Ancient Remnant.\n"
       "Portal Shard: The Obliterator. Corrupted Soul: the Possessed Paladin. Withered Bone: the Withered Abomination.\n"

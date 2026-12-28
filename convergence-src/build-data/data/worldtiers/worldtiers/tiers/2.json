@@ -1,0 +1,13 @@
+{
+  "tier": 2,
+  "name": "Embers",
+  "line": "The Nether gathers its soldiers.",
+  "deeds": [
+    {
+      "kill": "legendary_monsters:posessed_paladin"
+    },
+    {
+      "kill": "legendary_monsters:cloud_golem"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "entities": [
+    "cataclysm:deepling",
+    "cataclysm:deepling_brute",
+    "cataclysm:deepling_angler",
+    "cataclysm:deepling_priest",
+    "cataclysm:deepling_warlock"
+  ],
+  "min_tier": 0,
+  "max_block_light": 0,
+  "vanilla_rule": false
+}

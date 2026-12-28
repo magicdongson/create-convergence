@@ -678,7 +678,7 @@
 			y: -4.0d
 		}
 		{
-			dependencies: ["308AB6474AEA6EA6", "6D577AB12CA5F25B", "130446D8A60FC0D2"]
+			dependencies: ["308AB6474AEA6EA6", "6D577AB12CA5F25B", "6E8F3E07CE1FAA1B", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "7BB3E02A290B6863"
 			optional: true

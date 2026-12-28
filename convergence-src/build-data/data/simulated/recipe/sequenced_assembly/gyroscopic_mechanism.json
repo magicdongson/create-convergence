@@ -1,7 +1,7 @@
 {
   "type": "create:sequenced_assembly",
   "ingredient": {
-    "tag": "c:plates/iron"
+    "item": "irons_spellbooks:mithril_ingot"
   },
   "loops": 5,
   "results": [

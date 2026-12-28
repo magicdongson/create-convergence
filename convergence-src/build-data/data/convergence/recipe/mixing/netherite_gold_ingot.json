@@ -15,7 +15,7 @@
       "tag": "c:plates/gold"
     },
     {
-      "tag": "c:plates/gold"
+      "item": "irons_spellbooks:mithril_ingot"
     }
   ],
   "results": [
@@ -31,6 +31,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
     }
   ]
 }

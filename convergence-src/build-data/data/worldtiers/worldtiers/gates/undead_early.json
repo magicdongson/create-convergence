@@ -1,0 +1,21 @@
+{
+  "entities": [
+    "undead_revamp2:thespitter",
+    "undead_revamp2:thesmoker",
+    "undead_revamp2:thegliter",
+    "undead_revamp2:theordure",
+    "undead_revamp2:thesomnolence",
+    "undead_revamp2:theskeeper",
+    "undead_revamp2:sucker",
+    "undead_revamp2:therod",
+    "undead_revamp2:the_moonflower",
+    "undead_revamp2:thespectre",
+    "undead_revamp2:theswarmer",
+    "undead_revamp2:thebidy",
+    "undead_revamp2:invisiblebidy",
+    "undead_revamp2:neocrorines"
+  ],
+  "min_tier": 0,
+  "max_block_light": 0,
+  "vanilla_rule": false
+}

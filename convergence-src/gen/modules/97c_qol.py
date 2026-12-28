@@ -50,10 +50,10 @@ def build(g):
                 "elements": [{"from": [s, 0, s], "to": [16 - s, 0.5, 16 - s],
                               "faces": {"up": face, "down": face, "north": edge, "south": edge, "east": edge, "west": edge}}]})
 
-    # ---- washing out dye: slowly on a wet bamboo tray, in bulk with a fan (Create washes wool and glass already)
+    # ---- washing out dye: slowly on a wet bamboo tray, in bulk with a fan (Create washes wool and glass already, Ultimate Factory terracotta)
     for name, item, plain, tray, fan in (
             ("wool", "{}_wool", "white_wool", True, False), ("carpet", "{}_carpet", "white_carpet", True, True),
-            ("terracotta", "{}_terracotta", "terracotta", True, True), ("glass", "{}_stained_glass", "glass", True, False),
+            ("terracotta", "{}_terracotta", "terracotta", True, False), ("glass", "{}_stained_glass", "glass", True, False),
             ("glass_pane", "{}_stained_glass_pane", "glass_pane", True, False),
             ("bed", "{}_bed", "white_bed", False, True), ("candle", "{}_candle", "candle", False, True)):
         ids = [MC + item.format(c) for c in COLOURS]
@@ -82,7 +82,8 @@ def build(g):
     for name, plant in (("podzol", "spruce_sapling"), ("mycelium", "brown_mushroom"), ("mycelium_from_red", "red_mushroom")):
         shapeless(name, [MC + "dirt"] * 3 + [MC + plant], MC + name.split("_")[0], 3)
     add("crafting", "cobweb", g.shaped([" S ", "SBS", " S "], {"S": "#c:strings", "B": "#c:slime_balls"}, MC + "cobweb"))
-    shapeless("flint", [MC + "gravel"] * 3, MC + "flint")  # a millstone gets one from every gravel
+    # a millstone gets one from every gravel. In an L: three in a row are gravel slabs, and a square of four would be pressed in a basin
+    add("crafting", "flint", g.shaped(["GG", "G "], {"G": MC + "gravel"}, MC + "flint"))
     add("crafting", "saddle", g.shaped(["LLL", "LSL", "P P"], {"L": MC + "leather", "S": "#c:strings", "P": "#c:plates/iron"}, MC + "saddle"))
     add("crafting", "sticky_piston_from_honeycomb", g.shaped(["H", "P"], {"H": MC + "honeycomb", "P": MC + "piston"}, MC + "sticky_piston"))
     add("stonecutting", "pointed_dripstone", {"type": "minecraft:stonecutting", "ingredient": I(MC + "dripstone_block"),

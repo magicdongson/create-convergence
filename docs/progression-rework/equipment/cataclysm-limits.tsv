@@ -1,0 +1,9 @@
+boss	health_now	hit_now	dps_now	health_combat	hit_combat	dps_combat	health_equipment	hit_equipment	dps_equipment
+the_harbinger	390	22	14	390	22	16	702.0	24	24
+the_leviathan	400	20	15	440	22	18	800.0	24	24
+ignis	450	20	14	495	24	20	810.0	24	24
+maledictus	420	20	13	504	24	20	840.0	26	26
+scylla	390	21	13	546	26	22	780.0	28	26
+ender_guardian	333	22	13	533	28	24	466.2	32	26
+ancient_remnant	450	21	14	675	28	26	810.0	30	28
+netherite_monstrosity	600	25	20	840	32	30	960.0	32	30

@@ -1,0 +1,49 @@
+{
+  "name": "Packleader",
+  "base": "undead_revamp2:thebeartamer",
+  "min_tier": 1,
+  "chance": 0.3,
+  "biomes": [
+    "#minecraft:is_forest",
+    "#minecraft:is_taiga"
+  ],
+  "health": 90,
+  "hit": 13,
+  "notice": "minecraft:entity.wolf.growl",
+  "sign": {
+    "closed": "minecraft:red_banner",
+    "open": "minecraft:red_banner",
+    "size": [
+      0.9,
+      0.9,
+      0.9
+    ],
+    "height": 1.2,
+    "behind": 0.6
+  },
+  "equipment": {
+    "mainhand": "minecraft:goat_horn"
+  },
+  "guards": {
+    "entity": "undead_revamp2:thewolf",
+    "count": 2
+  },
+  "moves": [
+    {
+      "id": "horn",
+      "windup": 30,
+      "ticks": 15,
+      "rest": 160,
+      "range": 16,
+      "damage": 7
+    },
+    {
+      "id": "grief",
+      "windup": 25,
+      "ticks": 25,
+      "rest": 0,
+      "speed": 0.6
+    }
+  ],
+  "loot": "worldtiers:elites/packleader"
+}

@@ -1,0 +1,11 @@
+{
+  "min_tier": 5,
+  "entity": "cataclysm:draugr",
+  "weight": 30,
+  "min": 2,
+  "max": 3,
+  "biomes": [
+    "#c:is_snowy"
+  ],
+  "sky": true
+}

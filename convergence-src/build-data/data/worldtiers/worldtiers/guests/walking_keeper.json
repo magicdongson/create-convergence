@@ -1,0 +1,16 @@
+{
+  "min_tier": 2,
+  "entity": "irons_spellbooks:citadel_keeper",
+  "weight": 1,
+  "min": 1,
+  "max": 1,
+  "biomes": [
+    "minecraft:soul_sand_valley",
+    "betternether:soul_plain",
+    "betternether:bone_reef"
+  ],
+  "no_drops": [
+    "farmers_spell:decrepit_scrap",
+    "minecraft:netherite_scrap"
+  ]
+}

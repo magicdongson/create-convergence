@@ -1,0 +1,10 @@
+{
+  "min_tier": 4,
+  "entity": "legendary_monsters:chorusling",
+  "weight": 5,
+  "min": 2,
+  "max": 3,
+  "biomes": [
+    "#convergence:legends/chorusling"
+  ]
+}

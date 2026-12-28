@@ -29,10 +29,12 @@
 		item = "irons_artifice:musket"
 	[[guns.overrides]]
 		item = "irons_artifice:blunderbuss"
+		"irons_artifice:damage" = 16.0
 	[[guns.overrides]]
 		item = "irons_artifice:blackpowder_revolver"
 	[[guns.overrides]]
 		item = "irons_artifice:six_shooter"
+		"irons_artifice:damage" = 6.0
 	[[guns.overrides]]
 		item = "irons_artifice:arquebus"
 	[[guns.overrides]]

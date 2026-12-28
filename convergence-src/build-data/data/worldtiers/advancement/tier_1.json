@@ -1,0 +1,17 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:rotten_flesh"
+    },
+    "title": "The Dead Wake",
+    "description": "Heavier steps in the dark. Keep your home lit.",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "background": "minecraft:textures/block/deepslate_tiles.png"
+  },
+  "criteria": {
+    "tier": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

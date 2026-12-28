@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "create_thaumaturgy:feature",
+      "feature": "plant_milling"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "thaumaturge:cinderpearl"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "create:cinder_flour"
+    },
+    {
+      "id": "create:cinder_flour",
+      "chance": 0.25
+    }
+  ]
+}

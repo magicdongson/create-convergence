@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="worldtiers"
+version="1.0.0"
+displayName="World Tiers"
+authors="Generated for this instance"
+description='''The world grows more dangerous when its players beat certain foes. The tier belongs to the world, not to a player. Which deeds count and what appears comes from data files.'''
+
+[[dependencies.worldtiers]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.worldtiers]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

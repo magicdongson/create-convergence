@@ -1,0 +1,86 @@
+system	name	school	max_level	cooldown_seconds	cast_ticks	mana_base	mana_per_level	base_power	power_per_level	damage_rule	source
+irons spell	AcupunctureSpell	blood	10	20.0	0	25	5	1	0	getDamage = +(1.0, .getSpellPower(this, p0, p1))	io/redspace/ironsspellbooks/spells/blood/AcupunctureSpell
+irons spell	ArrowVolleySpell	evocation	6	15.0	30	40	10	8	0	getDamage = *(.getSpellPower(this, p0, p1), 0.25); getDamageSource = .setIFrames(.getDamageSource(this, p0, p1), 0)	io/redspace/ironsspellbooks/spells/evocation/ArrowVolleySpell
+irons spell	AscensionSpell	lightning	10	15.0	0	50	1	5	1	getDamage = .getSpellPower(this, p0, p1)	io/redspace/ironsspellbooks/spells/lightning/AscensionSpell
+irons spell	BallLightningSpell	lightning	10	1.0	0	20	4	10	1	getDamage = *(.getSpellPower(this, p0, p1), 0.5)	io/redspace/ironsspellbooks/spells/lightning/BallLightningSpell
+irons spell	BlackHoleSpell	ender	6	120.0	100	300	100	1	0	getDamage = *(.getSpellPower(this, p0, p1), 2.0)	io/redspace/ironsspellbooks/spells/ender/BlackHoleSpell
+irons spell	BlazeStormSpell	fire	10	20.0	55	5	1	5	1	getDamage = *(.getSpellPower(this, p0, p1), 0.4); getDamageSource = .setIFrames(.setFireTicks(.getDamageSource(this, p0, p1), 40), 0)	io/redspace/ironsspellbooks/spells/fire/BlazeStormSpell
+irons spell	BloodNeedlesSpell	blood	10	10.0	0	25	5	8	1	getDamageSource = .setIFrames(.setLifestealPercent(.getDamageSource(this, p0, p1), 0.25), 0); getDamage = *(.getSpellPower(this, p0, p1), 0.25)	io/redspace/ironsspellbooks/spells/blood/BloodNeedlesSpell
+irons spell	BloodSlashSpell	blood	5	10.0	0	25	5	10	1	getDamageSource = .setLifestealPercent(.getDamageSource(this, p0, p1), 0.15)	io/redspace/ironsspellbooks/spells/blood/BloodSlashSpell
+irons spell	BurningDashSpell	fire	10	10.0	0	20	2	1	1	getDamageSource = .setFireTicks(.getDamageSource(this, p0, p1), 80); getDamage = +(5.0, .getSpellPower(this, p0, p1))	io/redspace/ironsspellbooks/spells/fire/BurningDashSpell
+irons spell	ChainCreeperSpell	evocation	6	15.0	30	40	10	5	0	getDamage = .getSpellPower(this, p0, p1)	io/redspace/ironsspellbooks/spells/evocation/ChainCreeperSpell
+irons spell	ChainLightningSpell	lightning	10	20.0	0	25	7	6	1	getDamage = .getSpellPower(this, p0, p1)	io/redspace/ironsspellbooks/spells/lightning/ChainLightningSpell
+irons spell	ChaosSlashSpell	gluttony	5	1.0	0	18	2	5	1	getDamage = .getSpellPower(this, p0, p1)	com/chenjdy/farmers_spell/spells/ChaosSlashSpell
+irons spell	ChargeSpell	lightning	3	40.0	0	50	25	30	8	getPercentAttackDamage = *(*(p0, 0.05), 100.0)	io/redspace/ironsspellbooks/spells/lightning/ChargeSpell
+irons spell	ConeOfColdSpell	ice	10	12.0	100	5	1	0	1	getDamageSource = .setFreezeTicks(.getDamageSource(this, p0, p1), 80); getDamage = +(1.0, *(.getSpellPower(this, p0, p1), 0.75))	io/redspace/ironsspellbooks/spells/ice/ConeOfColdSpell
+irons spell	DevourSpell	blood	10	20.0	0	25	4	6	1	getDamageSource = .setLifestealPercent(.getDamageSource(this, p0, p1), 0.15); getDamage = .getSpellPower(this, p0, p1)	io/redspace/ironsspellbooks/spells/blood/DevourSpell
+irons spell	DivineSmiteSpell	holy	5	15.0	16	30	15	8	3	getDamage = +(.getSpellPower(this, p0, p1), .getAdditionalDamage(this, p1)); getAdditionalDamage = 0.0; getAdditionalDamage = +(Utils.getWeaponDamage(p0), Utils.processEnchantment(p0.level, Enchantments.SMITE, EnchantmentEffectComponents.DAMAGE, .get(.getWeaponItem(p0), DataComponents.ENCHANTMENTS))	io/redspace/ironsspellbooks/spells/holy/DivineSmiteSpell
+irons spell	DragonBreathSpell	ender	10	12.0	100	5	1	0	1	getDamage = +(1.0, *(.getSpellPower(this, p0, p1), 0.75))	io/redspace/ironsspellbooks/spells/ender/DragonBreathSpell
+irons spell	EarthquakeSpell	nature	10	16.0	40	50	10	8	1	getDamage = *(.getSpellPower(this, p0, p1), 0.25)	io/redspace/ironsspellbooks/spells/nature/EarthquakeSpell
+irons spell	EchoingStrikesSpell	ender	5	60.0	0	50	10	20	5	getDamageSource = .setIFrames(.getDamageSource(this, p0, p1), 0)	io/redspace/ironsspellbooks/spells/ender/EchoingStrikesSpell
+irons spell	EldritchBlastSpell	eldritch	5	15.0	0	90	15	15	0	getDamage = .getSpellPower(this, p0, p1); getDamageSource = .indirect(.setIFrames(.getDamageSource(this, p0, p1), 0))	io/redspace/ironsspellbooks/spells/eldritch/EldritchBlastSpell
+irons spell	ElectrocuteSpell	lightning	10	12.0	100	3	1	1	1	getDamage = +(1.0, *(.getSpellPower(this, p0, p1), 0.75))	io/redspace/ironsspellbooks/spells/lightning/ElectrocuteSpell
+irons spell	FangStrikeSpell	evocation	10	5.0	15	30	3	6	1	getDamage = .getSpellPower(this, p0, p1)	io/redspace/ironsspellbooks/spells/evocation/FangStrikeSpell
+irons spell	FangSwirlSpell	evocation	8	28.0	20	55	8	6	1	getDamage = *(.getSpellPower(this, p0, p1), 0.75)	io/redspace/ironsspellbooks/spells/evocation/FangSwirlSpell
+irons spell	FangWardSpell	evocation	8	15.0	15	45	5	8	1	getDamage = .getSpellPower(this, p0, p1)	io/redspace/ironsspellbooks/spells/evocation/FangWardSpell
+irons spell	FireArrowSpell	fire	10	8.0	20	40	5	11	1	getDamage = .getSpellPower(this, p0, p1)	io/redspace/ironsspellbooks/spells/fire/FireArrowSpell
+irons spell	FireBreathSpell	fire	10	12.0	100	5	1	0	1	getDamage = +(1.0, *(.getSpellPower(this, p0, p1), 0.75)); getDamageSource = .setFireTicks(.getDamageSource(this, p0, p1), 80)	io/redspace/ironsspellbooks/spells/fire/FireBreathSpell
+irons spell	FireballSpell	fire	5	25.0	40	60	15	1	1	getDamage = +(5.0, *(5.0, .getSpellPower(this, p0, p1)))	io/redspace/ironsspellbooks/spells/fire/FireballSpell
+irons spell	FireboltSpell	fire	10	1.0	0	10	2	12	1	getDamageSource = .setFireTicks(.getDamageSource(this, p0, p1), 60); getDamage = *(.getSpellPower(this, p0, p1), 0.5)	io/redspace/ironsspellbooks/spells/fire/FireboltSpell
+irons spell	FirecrackerSpell	evocation	10	1.5	0	20	2	4	1	getDamage = .getSpellPower(this, p0, p1)	io/redspace/ironsspellbooks/spells/evocation/FirecrackerSpell
+irons spell	FireflySwarmSpell	nature	10	20.0	30	40	10	6	1	getDamage = /(.getSpellPower(this, p0, p1), 3.0)	io/redspace/ironsspellbooks/spells/nature/FireflySwarmSpell
+irons spell	FlamingBarrageSpell	fire	5	15.0	0	80	5	3	2	getDamage = .getSpellPower(this, p0, p1)	io/redspace/ironsspellbooks/spells/fire/FlamingBarrageSpell
+irons spell	FlamingStrikeSpell	fire	5	15.0	10	30	15	5	2	getDamageSource = .setFireTicks(.getDamageSource(this, p0, p1), 60); getDamage = +(.getSpellPower(this, p0, p1), .getAdditionalDamage(this, p1)); getAdditionalDamage = 0.0; getAdditionalDamage = +(Utils.getWeaponDamage(p0), Utils.getEnchantmentLevel(p0.level, Enchantments.FIRE_ASPECT, .get(.getWeapo	io/redspace/ironsspellbooks/spells/fire/FlamingStrikeSpell
+irons spell	FrostStepSpell	ice	8	12.0	0	15	5	4	1	getDamage = .getSpellPower(this, p0, p1)	io/redspace/ironsspellbooks/spells/ice/FrostStepSpell
+irons spell	FrostbiteSpell	ice	5	60.0	0	80	10	30	0	getDamage = FrostbiteEffect.getDamageForAmplifier(.getAmplifierForLevel(this, p0), p1)	io/redspace/ironsspellbooks/spells/ice/FrostbiteSpell
+irons spell	GuidingBoltSpell	holy	10	8.0	0	20	5	6	1	getDamage = *(.getSpellPower(this, p0, p1), 0.5)	io/redspace/ironsspellbooks/spells/holy/GuidingBoltSpell
+irons spell	GustSpell	evocation	10	12.0	15	30	5	10	1	getDamage = .getSpellPower(this, p0, p1)	io/redspace/ironsspellbooks/spells/evocation/GustSpell
+irons spell	IceBlockSpell	ice	6	15.0	25	40	10	14	2	getDamageSource = .setIFrames(.setFreezeTicks(.getDamageSource(this, p0, p1), 100), 0); getDamage = .getSpellPower(this, p0, p1)	io/redspace/ironsspellbooks/spells/ice/IceBlockSpell
+irons spell	IceSpikesSpell	ice	10	15.0	0	30	10	12	1	getDamage = .getSpellPower(this, p0, p1)	io/redspace/ironsspellbooks/spells/ice/IceSpikesSpell
+irons spell	IcicleSpell	ice	10	1.0	0	10	2	12	1	getDamage = *(.getSpellPower(this, p0, p1), 0.5); getDamageSource = .setFreezeTicks(.getDamageSource(this, p0, p1), 80)	io/redspace/ironsspellbooks/spells/ice/IcicleSpell
+irons spell	LobCreeperSpell	evocation	10	2.0	0	20	2	12	1	getDamage = *(.getSpellPower(this, p0, p1), 0.5); getDamageSource = .setIFrames(.getDamageSource(this, p0, p1), 0)	io/redspace/ironsspellbooks/spells/evocation/LobCreeperSpell
+irons spell	MagicMissileSpell	ender	10	1.0	0	10	2	12	1	getDamage = *(.getSpellPower(this, p0, p1), 0.5)	io/redspace/ironsspellbooks/spells/ender/MagicMissileSpell
+irons spell	MagmaBombSpell	fire	8	12.0	20	30	5	8	3	getDamage = *(this.baseSpellPower, .getEntityPowerMultiplier(this, p1)); getAoeDamage = +(1.0, *(.getSpellPower(this, p0, p1), 0.1))	io/redspace/ironsspellbooks/spells/fire/MagmaBombSpell
+irons spell	OakskinSpell	nature	8	90.0	0	25	10	20	3	getPercentDamage = *(OakskinEffect.getReductionAmount(.getAmplifier(this, p0, p1), p1), 100.0)	io/redspace/ironsspellbooks/spells/nature/OakskinSpell
+irons spell	PanSpell	gluttony	5	5.0	0	30	2	0	0	getDamage = +(8.0, p0)	com/chenjdy/farmers_spell/spells/PanSpell
+irons spell	PoisonArrowSpell	nature	10	15.0	20	40	5	5	1	getArrowDamage = .getSpellPower(this, p0, p1); getAOEDamage = *(.getSpellPower(this, p0, p1), 0.185)	io/redspace/ironsspellbooks/spells/nature/PoisonArrowSpell
+irons spell	PoisonBreathSpell	nature	10	12.0	100	5	1	0	1	getDamage = +(1.0, *(.getSpellPower(this, p0, p1), 0.75))	io/redspace/ironsspellbooks/spells/nature/PoisonBreathSpell
+irons spell	PoisonSplashSpell	nature	10	20.0	15	40	10	8	1	getDamage = .getSpellPower(this, p0, p1)	io/redspace/ironsspellbooks/spells/nature/PoisonSplashSpell
+irons spell	RaiseHellSpell	fire	5	25.0	16	90	45	15	0	getDamage = +(.getSpellPower(this, p0, p1), Utils.getWeaponDamage(p1)); getDamageText = λstr:[Utils.stringTruncation(.getDamage(this, p0, p1), 1), String.format(' (+%s)', arr(Utils.stringTruncation(Utils.getWeaponDamage(p1), 1)))]; getDamageText = λstr:[.getSpellPower(this, p0, p1)]	io/redspace/ironsspellbooks/spells/fire/RaiseHellSpell
+irons spell	RayOfFrostSpell	ice	5	15.0	0	25	15	6	1	getDamage = +(3.0, *(.getSpellPower(this, p0, p1), 1.5))	io/redspace/ironsspellbooks/spells/ice/RayOfFrostSpell
+irons spell	RayOfSiphoningSpell	blood	10	15.0	100	8	1	4	1	getDamageSource = .indirect(.setLifestealPercent(.getDamageSource(this, p0, p1), 1.0)); getTickDamage = *(.getSpellPower(this, p0, p1), 0.25)	io/redspace/ironsspellbooks/spells/blood/RayOfSiphoningSpell
+irons spell	SacrificeSpell	blood	5	1.0	0	25	5	2	1	getDamage = *(1.0, .getAttributeValue(p1, AttributeRegistry.SUMMON_DAMAGE))	io/redspace/ironsspellbooks/spells/blood/SacrificeSpell
+irons spell	ScorchSpell	fire	10	12.0	20	50	5	8	1	getDamageSource = .setFireTicks(.getDamageSource(this, p0, p1), 60); getDamage = .getSpellPower(this, p0, p1)	io/redspace/ironsspellbooks/spells/fire/ScorchSpell
+irons spell	SculkTentaclesSpell	eldritch	4	30.0	20	150	50	8	3	getDamage = *(this.baseSpellPower, .getEntityPowerMultiplier(this, p1))	io/redspace/ironsspellbooks/spells/eldritch/SculkTentaclesSpell
+irons spell	ShadowSlashSpell	ender	5	15.0	0	30	15	5	1	getDamage = +(.getSpellPower(this, p0, p1), Utils.getWeaponDamage(p1)); getDamageText = λstr:[Utils.stringTruncation(.getDamage(this, p0, p1), 1), String.format(' (+%s)', arr(Utils.stringTruncation(Utils.getWeaponDamage(p1), 1)))]; getDamageText = λstr:[.getSpellPower(this, p0, p1)]	io/redspace/ironsspellbooks/spells/ender/ShadowSlashSpell
+irons spell	ShockwaveSpell	lightning	8	30.0	16	70	5	8	1	getDamage = +(4.0, *(.getSpellPower(this, p0, p1), 0.75))	io/redspace/ironsspellbooks/spells/lightning/ShockwaveSpell
+irons spell	SonicBoomSpell	eldritch	3	25.0	30	110	50	20	8	getDamage = .getSpellPower(this, p0, p1)	io/redspace/ironsspellbooks/spells/eldritch/SonicBoomSpell
+irons spell	SoulfireRaySpell	fire	5	15.0	5	50	15	6	1	getDamage = +(3.0, *(.getSpellPower(this, p0, p1), 1.5))	io/redspace/ironsspellbooks/spells/fire/SoulfireRaySpell
+irons spell	SpiderAspectSpell	nature	8	90.0	0	35	5	20	5	getPercentDamage = *(*(p0, 0.05), 100.0)	io/redspace/ironsspellbooks/spells/nature/SpiderAspectSpell
+irons spell	StarfallSpell	ender	10	16.0	160	5	1	8	1	getDamage = *(.getSpellPower(this, p0, p1), 0.5)	io/redspace/ironsspellbooks/spells/ender/StarfallSpell
+irons spell	StompSpell	nature	5	16.0	10	50	10	8	2	getDamage = .getSpellPower(this, p0, p1)	io/redspace/ironsspellbooks/spells/nature/StompSpell
+irons spell	SummonPolarBearSpell	ice	10	180.0	20	50	10	4	1	getBearDamage = .getSpellPower(this, p0, p1)	io/redspace/ironsspellbooks/spells/ice/SummonPolarBearSpell
+irons spell	SummonSwordsSpell	ender	5	150.0	20	80	15	1	2	getDamageBonus = *(-(.getSpellPower(this, p0, p1), 1.0), 0.05)	io/redspace/ironsspellbooks/spells/ender/SummonSwordsSpell
+irons spell	SunbeamSpell	holy	10	20.0	0	40	10	24	3	getDamage = *(.getSpellPower(this, p0, p1), 0.5)	io/redspace/ironsspellbooks/spells/holy/SunbeamSpell
+irons spell	ThrowSpell	evocation	5	8.0	5	10	5	1	1	getDamage = +(.getSpellPower(this, p0, p1), Utils.getWeaponDamage(p1)); getDamageText = λstr:[Utils.stringTruncation(.getDamage(this, p0, p1), 1), String.format(' (+%s)', arr(Utils.stringTruncation(Utils.getWeaponDamage(p1), 1)))]; getDamageText = λstr:[.getSpellPower(this, p0, p1)]	io/redspace/ironsspellbooks/spells/evocation/ThrowSpell
+irons spell	ThunderStepSpell	lightning	5	8.0	0	75	15	10	2	getDamage = .getSpellPower(this, p0, p1)	io/redspace/ironsspellbooks/spells/lightning/ThunderStepSpell
+irons spell	VoltStrikeSpell	lightning	10	10.0	0	30	5	1	1	getDamage = +(5.0, .getSpellPower(this, p0, p1))	io/redspace/ironsspellbooks/spells/lightning/VoltStrikeSpell
+irons spell	WallOfFireSpell	fire	5	30.0	0	30	5	4	1	getDamageSource = .setFireTicks(.getDamageSource(this, p0, p1), 80); getDamage = .getSpellPower(this, p0, p1)	io/redspace/ironsspellbooks/spells/fire/WallOfFireSpell
+irons spell	WitherSkullSpell	blood	10	1.0	0	20	2	12	1	getDamage = *(.getSpellPower(this, p0, p1), 0.5)	io/redspace/ironsspellbooks/spells/blood/WitherSkullSpell
+ars glyph	glyph_harm	-	2 amplify	-	-	15	-	5	2	damage + amplify x (up to 2)	config/ars_nouveau/glyph_harm.toml
+ars glyph	glyph_cold_snap	-	2 amplify	-	-	-	-	6	2.5	damage + amplify x (up to 2)	config/ars_nouveau/glyph_cold_snap.toml
+ars glyph	glyph_flare	-	2 amplify	-	-	40	-	7	3	damage + amplify x (up to 2)	config/ars_nouveau/glyph_flare.toml
+ars glyph	glyph_lightning	-	2 amplify	-	-	100	-	5	3	damage + amplify x (up to 2)	config/ars_nouveau/glyph_lightning.toml
+ars glyph	glyph_crush	-	2 amplify	-	-	-	-	3	1	damage + amplify x (up to 2)	config/ars_nouveau/glyph_crush.toml
+ars glyph	glyph_wind_shear	-	2 amplify	-	-	-	-	5	2.5	damage + amplify x (up to 2)	config/ars_nouveau/glyph_wind_shear.toml
+ars glyph	glyph_fangs	-	2 amplify	-	-	-	-	6	3	damage + amplify x (up to 2)	config/ars_nouveau/glyph_fangs.toml
+ars glyph	glyph_explosion	-	2 amplify	-	-	200	-	6	2.5	damage + amplify x (up to 2)	config/ars_nouveau/glyph_explosion.toml
+thaumaturge focus	gelum	-	-	-	-	-	-	3	1	(base / power + per_power) x context power	data/thaumaturge/thaumaturge/spell_affinity/gelum.json, DamageAction.class
+thaumaturge focus	ignis	-	-	-	-	-	-	3	1	(base / power + per_power) x context power	data/thaumaturge/thaumaturge/spell_affinity/ignis.json, DamageAction.class
+thaumaturge focus	lux	-	-	-	-	-	-	0	0.5	(base / power + per_power) x context power; undead x4	data/thaumaturge/thaumaturge/spell_affinity/lux.json, DamageAction.class
+thaumaturge focus	mortuus	-	-	-	-	-	-	0.5	0.5	(base / power + per_power) x context power	data/thaumaturge/thaumaturge/spell_affinity/mortuus.json, DamageAction.class
+thaumaturge focus	perditio	-	-	-	-	-	-	1	1.2	(base / power + per_power) x context power	data/thaumaturge/thaumaturge/spell_affinity/perditio.json, DamageAction.class
+thaumaturge focus	potentia	-	-	-	-	-	-	4	1.8	(base / power + per_power) x context power	data/thaumaturge/thaumaturge/spell_affinity/potentia.json, DamageAction.class
+thaumaturge focus	terra	-	-	-	-	-	-	0	2	(base / power + per_power) x context power	data/thaumaturge/thaumaturge/spell_affinity/terra.json, DamageAction.class
+thaumaturge focus	vitium	-	-	-	-	-	-	3	1	(base / power + per_power) x context power	data/thaumaturge/thaumaturge/spell_affinity/vitium.json, DamageAction.class
+thaumaturge focus	aqua	-	-	-	-	-	-	2	1.5	(base / power + per_power) x context power; only mobs hurt by water	data/thaumaturge/thaumaturge/spell_affinity/aqua.json, DamageAction.class

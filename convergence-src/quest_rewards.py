@@ -63,16 +63,16 @@ THEME = {k: [[t for t in things(part)] for part in v.split("|")] for k, v in {
 }.items()}
 # chapter -> theme, stage: 0 first days, 1 andesite, 2 brass and the Nether, 3 electricity and magic, 4 the sky, 5 bosses and the End, 6 the Upfall and the cake
 CHAPTER = {k: (v.split()[0], int(v.split()[1])) for k, v in {
-    "welcome": "start 0", "first": "start 0", "nexus": "start 0", "web": "start 0", "goals": "start 0", "flow": "start 0", "skills": "start 0", "handy": "start 0", "gearx": "start 0",
+    "welcome": "start 0", "first": "start 0", "nexus": "start 0", "web": "start 0", "goals": "start 0", "flow": "start 0", "skills": "start 0", "tiers": "start 0", "handy": "start 0", "gearx": "start 0",
     "andesite": "shop 1", "storage": "shop 2", "extras": "shop 2", "home": "shop 1", "castforge": "shop 2", "metals": "shop 2", "collect": "start 1",
     "brass": "heat 2", "electric": "heat 3", "immersive": "heat 3", "xpworks": "heat 3", "pixel": "heat 3", "guns": "fight 3",
     "arcane": "spell 3", "spells": "spell 3", "wizardry": "spell 3", "mcook": "spell 3", "artifice": "fight 3", "ars": "source 2", "thaum": "arcana 2", "occult": "ritual 3",
     "lso": "wild 1", "packs": "wild 1", "wilds": "wild 0", "animals": "wild 0", "under": "wild 1", "fossils": "wild 2", "beasts": "wild 2",
     "kitchen": "cook 0", "kaleido": "cook 0", "brew": "cook 1", "undead": "fight 1", "gauntlet": "fight 5", "spoils": "fight 5", "legends": "fight 4",
-    "nether": "nether 3", "theend": "end 5", "upfall": "cloud 6", "sky": "sail 4", "convergence": "cook 6"}.items()}
+    "nether": "nether 3", "theend": "end 5", "upfall": "cloud 5", "sky": "sail 4", "convergence": "cook 6"}.items()}
 
 # quests that belong to another stage than their chapter
-AT = {"co.metal2": 2, "co.metal3": 5, "co.power": 3, "co.orbs": 3, "co.eyes": 5, "co.worlds": 5, "co.fly": 5, "co.books": 3, "gx.waystone": 2, "gx.shrine": 1,
+AT = {f"wt.{n}": min(n, 5) for n in range(1, 7)} | {"b.portal": 2, "b.empty": 2, "b.burner": 2, "b.firebox": 2, "m.core": 3, "co.metal2": 2, "co.metal3": 5, "co.power": 3, "co.orbs": 3, "co.eyes": 5, "co.worlds": 5, "co.fly": 5, "co.books": 3, "gx.waystone": 2, "gx.shrine": 1,
       "hd.blast": 1} | {k: 2 for k in ("kn.intro", "kn.parts", "kn.pepper", "kn.fruit", "kn.caterpillar", "kn.rice", "kn.star", "kn.pendant")}
 
 # the Mod Map shows every mod: the snack of the quest is from that mod's corner of the kitchen
@@ -82,8 +82,7 @@ MAP = {"web." + k: t for t, ks in {"shop": "create addons storage castforge meta
 
 # Materials a quest gives back when its own recipe uses them, the most special first: (how many, from which stage)
 REFUND = {i: (n, int(s)) for s, row in {
-    6: "uf:dense_cloud*8 uf:mist_gel*2",
-    5: "be:terminite_ingot be:thallasium_nugget*6 be:ender_dust*4 be:blossom_berry*4 be:azure_jadestone*16 be:dragon_tree_stripped_log*8",
+    5: "uf:dense_cloud*8 uf:mist_gel*2 be:terminite_ingot be:thallasium_nugget*6 be:ender_dust*4 be:blossom_berry*4 be:azure_jadestone*16 be:dragon_tree_stripped_log*8",
     3: "iss:arcane_essence*3 iss:cinder_essence iss:mithril_scrap ia:blackpowder*6 bn:cincinnasite_ingot*3 ie:component_steel ie:ingot_steel*2 ie:plate_steel*2 ie:component_iron "
        "ca:copper_spool ca:copper_wire*4 ie:coal_coke*4 oc:otherstone_slab*8",
     2: "diamond an:source_gem*3 an:magebloom_fiber*2 tm:nugget_thaumium*3 c:brass_ingot*2 c:brass_sheet*2 c:brass_casing*2 c:electron_tube*2 c:fluid_tank*2 c:copper_casing*2 ender_pearl*2 "
@@ -98,12 +97,12 @@ REFUND = {i: (n, int(s)) for s, row in {
 BULK = {i for i, n in things("stone cobblestone oak_log oak_planks oak_slab stick clay brick")}  # no reward for somebody who has machines
 
 # never a reward: what the tiers are about, boss drops, trophies, templates, creative items
-GATED = re.compile(r"cataclysm:|cataclysm_weaponery:|legendary_monsters:|ec_ad:|creative|_eye$|smithing_template|spawn_egg|netherite|nether_star|elytra|totem|upgrade_orb|"
+GATED = re.compile(r"kairite_gear|cataclysm:|cataclysm_weaponery:|legendary_monsters:|ec_ad:|creative|_eye$|smithing_template|spawn_egg|netherite|nether_star|elytra|totem|upgrade_orb|"
                    r"create:(precision_mechanism|blaze_burner|mechanical_crafter)$|createaddition:electrum|irons_spellbooks:(mithril_ingot|energized_core|arcane_anvil|divine|.*_rune$)|"
                    r"levitite|gyroscopic|aeternium|nimbusite|enchanted_golden|fold_|(ingot|nugget)_void|wolfram_ingot|dragon_egg|beacon|shulker_shell")
 # hand picks that must not come early either; REFUND and THEME goods carry their own stage
 STAGE = {i: s for i, (n, s) in REFUND.items()} | {"subterrous:wolfram_nugget": 1, "minecraft:golden_apple": 1, "minecraft:experience_bottle": 2, "minecraft:emerald": 1,
-         "minecraft:nether_wart": 2, "minecraft:magma_cream": 2, "minecraft:chorus_fruit": 5, "minecraft:end_stone": 5, "upfall:cloudberry_seeds": 6}
+         "minecraft:nether_wart": 2, "minecraft:magma_cream": 2, "minecraft:chorus_fruit": 5, "minecraft:end_stone": 5, "upfall:cloudberry_seeds": 5}
 FOOD = {i for snacks, feasts, goods in THEME.values() for i, n in snacks + feasts}
 
 HAND = {}
@@ -200,6 +199,16 @@ e.motor | ca:copper_spool*2 c:bar_of_chocolate*3
 e.connector | ca:copper_wire*8
 e.electrum | gold_ingot*4 ie:ingot_silver*4 c:builders_tea*2
 e.electrumwire | gold_nugget*18
+e.bottle | glass_bottle*8 fs:thunder_cotton_candy*2
+k.gimbal | compass c:brass_sheet*4
+e.component | c:electron_tube*2 redstone*8
+b.fac.wolfram | c:brass_sheet*2 c:builders_tea*2
+e.fac.silver | ie:ingot_lead*3 c:builders_tea*2
+e.fac.scrap | gold_nugget*18 kn:crimson_fruit*6
+m.fac.mithril | an:source_gem*4 an:source_berry_pie
+k.fac.amber | honeycomb*8 wo:iced_coffee*2
+e.netherite | gold_ingot*4 mnd:nether_burger*2
+e.npick | diamond mnd:hot_wings*2
 e.tesla | ca:copper_spool*2 redstone*16 lightning_rod
 e.biomass | ca:cake_base_baked bone_meal*16
 e.lbb | c:builders_tea*2
@@ -342,6 +351,7 @@ wz.scone | sugar*8 wheat*12
 wz.mithril | iss:mithril_scrap
 ia.bullet | ia:blackpowder*6
 ia.gunslinger | ia:blackpowder*6 cooked_beef*4
+ia.rifle | ie:ingot_steel*2 fd:honey_glazed_ham
 ia.illificer | golden_apple ia:blackpowder*12 fd:steak_and_potatoes
 l.intro | lso:purified_water_bottle
 l.canteen | lso:purified_water_bottle*2 leather*2
@@ -447,6 +457,14 @@ x.lender | kc:oil*4 fd:onion*8 bowl*8
 x.leviathan | wo:lemon*8 golden_carrot*8
 x.maled | sweet_berries*24 golden_carrot*8
 z.intro | torch*8 cooked_beef*2
+z.dungeon | cooked_beef*4 lso:bandage*4
+wt.intro | torch*8 cookie*8
+wt.1 | torch*24 fd:beef_stew
+wt.2 | arrow*24 mnd:hot_wings*2
+wt.3 | golden_carrot*4 lantern*2
+wt.4 | golden_apple fd:steak_and_potatoes
+wt.5 | golden_apple*2 fd:steak_and_potatoes*2
+wt.6 | golden_apple*3 fd:honey_glazed_ham
 z.eye | arrow*24
 z.acid | glass_bottle*6
 z.tooth | bone_meal*16
@@ -505,6 +523,8 @@ be.silk | string*16
 be.slime | slime_ball*6 ed:chorus_cookie*6
 be.walker | bone*12 ed:bubble_tea*2
 be.fish | wo:lemon*4 kc:rice*8
+k.eyes | blaze_powder*4 fd:steak_and_potatoes*2
+uf.frame | glowstone_dust*12
 uf.key | glass*16 uf:cloudberry*4
 uf.enter | golden_apple*2 firework_rocket*32 uf:cloudberry_tart*3
 uf.berry | uf:cloudberry_seeds*4 sugar*8
@@ -724,7 +744,6 @@ x.ignitium | blaze_rod*4 kn:golden_kabob*2
 x.bulwark | blaze_rod*3 golden_carrot*4
 x.annihilator | iron_ingot*8 kc:braised_beef
 x.incinerator | blaze_rod*3 cooked_beef*4
-u.rod | sub:wolfram_nugget*2 torch*16
 u.torch | glow_berries*6 torch*16
 u.bulwark | sub:wolfram_nugget*2 cooked_beef*3
 n.lantern | glow_berries*6 paper*6

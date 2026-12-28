@@ -49,6 +49,7 @@ minecraft/options.txt.player
 minecraft/config/nexus-keys.txt*
 !minecraft/mods/packview.jar
 !minecraft/mods/worldrules.jar
+!minecraft/mods/worldtiers.jar
 !minecraft/mods/tetheredcam.jar
 !minecraft/mods/firebox.jar
 !minecraft/mods/wildorchard.jar
@@ -62,3 +63,4 @@ minecraft/resourcepacks/Effect Icons Recrafted.zip
 minecraft/shaderpacks/Eclipse Convergence.zip
 minecraft/shaderpacks/Eclipse Original.zip
 tools/packs/cache/
+convergence-src/build-data/packdata.pickle

@@ -1,0 +1,9 @@
+{
+  "entities": [
+    "irons_spellbooks:necromancer",
+    "cataclysm:amethyst_crab"
+  ],
+  "min_tier": 1,
+  "max_block_light": 0,
+  "vanilla_rule": false
+}

@@ -1,0 +1,17 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_eye"
+    },
+    "title": "The Watched Hour",
+    "description": "Someone walks the night with guards, and the Outer Lands look back.",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "tier": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "worldtiers:tier_2"
+}

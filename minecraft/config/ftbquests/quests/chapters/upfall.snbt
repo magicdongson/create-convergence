@@ -13,146 +13,26 @@
 			image: "convergence:textures/quests/bn_upfall.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: 7.0d
+			x: 8.5d
 			y: -9.827d
 		}
 	]
 	order_index: 30
 	progression_mode: "flexible"
-	quest_links: [ ]
-	quests: [
+	quest_links: [
 		{
-			dependencies: ["21D86CC9146A3995", "696545133FDB8076", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "6C94015CA18F6178"
-			rewards: [
-				{
-					count: 16
-					id: "34642E7C22BBB684"
-					item: {
-						count: 1
-						id: "minecraft:glass"
-					}
-					type: "item"
-				}
-				{
-					count: 4
-					id: "6E9B4A20E56C80D6"
-					item: {
-						count: 1
-						id: "upfall:cloudberry"
-					}
-					type: "item"
-				}
-				{
-					id: "78B20D62FD1D3FF4"
-					type: "xp"
-					xp: 150
-				}
-			]
-			shape: "hexagon"
-			size: 1.25d
-			tasks: [
-				{
-					id: "201A00C06A014E78"
-					item: {
-						count: 1
-						id: "upfall:skyward_key"
-					}
-					type: "item"
-				}
-			]
-			x: -1.0d
-			y: 0.5d
-		}
-		{
-			dependencies: ["6C94015CA18F6178", "444E9242293C2940", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "21D893A7F541CEC7"
-			rewards: [
-				{
-					count: 12
-					id: "4D01C6E9DD0F5BB7"
-					item: {
-						count: 1
-						id: "minecraft:glowstone_dust"
-					}
-					type: "item"
-				}
-				{
-					id: "1E54E72B819BCF18"
-					type: "xp"
-					xp: 150
-				}
-			]
-			tasks: [
-				{
-					id: "2E464C99132C496B"
-					item: {
-						count: 1
-						id: "upfall:halo_frame"
-					}
-					type: "item"
-				}
-			]
-			x: 1.0d
-			y: 0.5d
-		}
-		{
-			dependencies: ["21D893A7F541CEC7", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			icon: {
-				id: "upfall:halo_frame"
-			}
-			id: "4A97EDF9FD5E73B3"
-			rewards: [
-				{
-					count: 2
-					id: "78EEBD2D06F2ED6B"
-					item: {
-						count: 1
-						id: "minecraft:golden_apple"
-					}
-					type: "item"
-				}
-				{
-					count: 32
-					id: "4C3FC939006F3C5D"
-					item: {
-						count: 1
-						id: "minecraft:firework_rocket"
-					}
-					type: "item"
-				}
-				{
-					count: 3
-					id: "570A9FE6E780CFB5"
-					item: {
-						count: 1
-						id: "upfall:cloudberry_tart"
-					}
-					type: "item"
-				}
-				{
-					id: "4E9BDCB1F62B1F6F"
-					type: "xp"
-					xp: 250
-				}
-			]
-			shape: "gear"
-			size: 1.75d
-			tasks: [
-				{
-					dimension: "upfall:the_upfall"
-					id: "77E0B6B21A15B406"
-					type: "dimension"
-				}
-			]
+			hide_dependency_lines: true
+			id: "1BF7D73795E81A98"
+			linked_quest: "4A97EDF9FD5E73B3"
 			x: 3.0d
 			y: 1.5d
+			shape: "gear"
+			size: 1.75d
 		}
+	]
+	quests: [
 		{
-			dependencies: ["16DF6D2CA092380A", "130446D8A60FC0D2"]
+			dependencies: ["16DF6D2CA092380A", "172BA8AC50F549E1", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "5DD30C7EC4A30F63"
 			rewards: [

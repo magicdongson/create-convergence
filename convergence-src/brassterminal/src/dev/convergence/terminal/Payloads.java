@@ -138,8 +138,12 @@ public final class Payloads {
         return m != null && m.containerId == id && m.stillValid(p) ? m : null;
     }
 
+    /** Each kind by itself, so that storing in haste never holds back a RESYNC: the client asks for that only once. */
+    private static final List<Pace> PACE = java.util.stream.Stream.generate(() -> new Pace(10, 20)).limit(RESYNC + 1).toList();
+
     static void handleBulk(Bulk p, IPayloadContext ctx) {
         ctx.enqueueWork(() -> {
+            if (p.kind < 0 || p.kind > RESYNC || !PACE.get(p.kind).allows(ctx.player(), ctx.player().level().getGameTime())) return;
             TerminalMenu m = open(ctx, p.containerId);
             if (m != null) { m.bulk(p.kind, p.slots); return; }
             if (p.containerId != -1 || !(ctx.player() instanceof ServerPlayer sp) || sp.isSpectator()) return;

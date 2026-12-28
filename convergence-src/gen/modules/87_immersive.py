@@ -101,6 +101,8 @@ def build(g):
     r = g.orig("irons_artifice:clockwork_rifle")
     r["pattern"] = ["IS ", "SHR", " LM"]
     r["key"]["S"] = g.I("#c:ingots/steel")
+    assert r["key"]["R"] == {"item": "minecraft:repeater"}, r["key"]
+    r["key"]["R"] = g.I("create:electron_tube")
     g.write("irons_artifice:clockwork_rifle", g.mechify(r))
 
     # ---- one ore line: the big Crusher gives Create's crushed ore, which can be washed or smelted anywhere
@@ -146,6 +148,17 @@ def build(g):
         r = g.orig(f"{IE}crusher/ore_{ore}")
         r["result"]["count"] = n
         g.write(f"{IE}crusher/ore_{ore}", r)
+
+    # these ores have a crusher recipe of their own, so the general one leaves them out
+    for ore, own in (("gold", ["minecraft:nether_gold_ore"]), ("quartz", ["thaumaturge:ore_quartz", "thaumaturge:deepslate_ore_quartz"])):
+        own = [i for i in own if i.startswith("minecraft:") or i in g.items]
+        if not own:
+            continue
+        rid = f"{IE}crusher/ore_{ore}"
+        r = g.written.pop(rid, None) or g.orig(rid)
+        assert r["input"] == {"tag": "c:ores/" + ore}, r["input"]
+        r["input"] = {"type": "neoforge:difference", "base": r["input"], "subtracted": [g.I(i) for i in own]}
+        g.write(rid, r)
 
     # ---- fuels: either mod's bio fuel works in the other's machines
     g.tag("fluid", "c:ethanol", [CA + "bioethanol", CA + "flowing_bioethanol"])

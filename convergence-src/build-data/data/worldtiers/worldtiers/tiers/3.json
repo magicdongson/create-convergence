@@ -1,0 +1,10 @@
+{
+  "tier": 3,
+  "name": "The Watched Hour",
+  "line": "Someone walks the night with guards, and the Outer Lands look back.",
+  "deeds": [
+    {
+      "kill": "legendary_monsters:withered_abomination"
+    }
+  ]
+}

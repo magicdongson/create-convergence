@@ -836,6 +836,6 @@ if __name__ == "__main__":
     banner("t_banner", "Brass Age", "Heat, brass and automation", ["create:brass_ingot", "create:precision_mechanism"])
     card_recipe("create:sequenced_assembly/precision_mechanism")
     card_recipe("cataclysm:desert_eye")
-    card_recipe("convergence:mixing/electrum_from_mithril")
+    card_recipe("createaddition:mixing/electrum")
     strip("t_strip", "Tiers", [("create:andesite_alloy", "Andesite"), ("create:brass_ingot", "Brass"), ("createaddition:electric_motor", "Electric")])
     print(MADE, UNRESOLVED)

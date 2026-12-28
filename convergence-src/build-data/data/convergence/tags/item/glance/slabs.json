@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "oreganized:glance_slab",
+      "required": false
+    },
+    {
+      "id": "oreganized:polished_glance_slab",
+      "required": false
+    },
+    {
+      "id": "oreganized:glance_brick_slab",
+      "required": false
+    }
+  ]
+}

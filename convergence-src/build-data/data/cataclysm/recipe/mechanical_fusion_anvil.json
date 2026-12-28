@@ -15,7 +15,7 @@
       "tag": "c:ingots/uranium"
     },
     "A": {
-      "item": "minecraft:anvil"
+      "item": "irons_spellbooks:arcane_anvil"
     }
   },
   "result": {

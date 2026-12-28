@@ -1,0 +1,30 @@
+{
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "create_enchantment_industry:super_experience_block"
+    },
+    {
+      "item": "cataclysm:witherite_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "create_enchantment_industry:super_enchanting_template"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cataclysm"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_enchantment_industry"
+    }
+  ]
+}

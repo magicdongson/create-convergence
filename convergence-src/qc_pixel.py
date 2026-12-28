@@ -32,7 +32,7 @@ chapter("pixel", "&6Protection Pixel", P + "powerengine", "tech", "Steam-powered
       "pp.plate", 10, 0, size=1.25, sh="hexagon", xp=120),
     Q("pp.kit", f"item:{P}armorplatekit+item:{P}equipmentkit", "Repair Kits", "The Armor Plate Kit mends worn plates. The Equipment Kit mends gear such as wings and hooks. Fix brass suits with brass ingots on an anvil.",
       ["pp.plate", "b.sturdy"], 7.5, 2, opt=True, xp=60),
-    Q("pp.lining", f"item:{P}chestplatelining+item:{P}leggingslining", "Linings", "Steel armor from Immersive Engineering, a Precision Mechanism and blaze powder. Every suit chestplate and pair of leggings starts from one.\n" + card("chestplatelingingloot", "Chestplate Lining"),
+    Q("pp.lining", f"item:{P}chestplatelining+item:{P}leggingslining", "Linings", "Steel armor from Create: Alloyed, a Precision Mechanism and blaze powder. Every suit chestplate and pair of leggings starts from one.\n" + card("chestplatelingingloot", "Chestplate Lining"),
       ["pp.intro", "b.precision"], 2.5, 2, xp=80),
     Q("pp.helm", f"item:{P}closed_helmet", "Suit Helmets", "Any helmet starts from a &6Steel Helmet&r. Closed can shrug off fire and helps you breathe while you swim. Night Demon sees in the dark, Plague clears bad effects, and Hunter marks what your arrows hit. Those three take &cparts of the undead&r: a Heavy Tooth, an Acid Sack and Hunter Eyes. "
       "Hammer, Lancer and Blood Prisoner are made for fighting.\n" + card("closedloot", "Closed Helmet"), ["pp.intro", "b.crafter"], 0, 2, xp=80),
@@ -40,7 +40,7 @@ chapter("pixel", "&6Protection Pixel", P + "powerengine", "tech", "Steam-powered
       "Hellsnake, Magnetic Storm, Wings of Prism and Float Shield are there to try too.\n" + card("breakerloot", "Breaker Chestplate"), ["pp.lining", "b.crafter"], 5, 2, xp=80),
     Q("pp.legs", f"item:{P}slingshot_leggings+item:{P}socks_boots", "Suit Leggings", "Slingshot runs faster and jumps higher. Anchor Point softens falls, and Buoyancy walks on liquids.\n"
       "&cWear Protective Lining Socks with them&r, or you can hardly walk.\n" + card("slingshotloot", "Slingshot Leggings"), ["pp.lining", "b.crafter"], 5, 4, xp=80),
-    Q("pp.overlock", f"item:{P}heatoverlockingmechanism", "Heat Overlock Mechanism", "Seven rounds on a sturdy sheet, each with a Precision Mechanism, an &6Advanced Electronic Component&r and a copper sheet. About one in six fails.\n"
+    Q("pp.overlock", f"item:{P}heatoverlockingmechanism", "Heat Overlock Mechanism", "Three rounds on a sturdy sheet, each with a Precision Mechanism, an &6Advanced Electronic Component&r and a copper sheet. About one in six fails.\n"
       "Gear has three slots for these. Each one makes it work better.\n" + card("heatoverlockmechanismloot", "Heat Overlock Mechanism"), ["pp.helm", "b.sturdy"], 0, 4, size=1.25, sh="hexagon", xp=200),
     Q("pp.alloy", f"item:{P}closedas_helmet", "The Alloy Tier", "Any brass piece can become its &6-AS&r version, with more armor and stronger powers. Helmets take one round of assembly, chestplates and leggings take two. Each round uses an Overlock Mechanism.\n"
       + card("closedasloot", "Closed-AS Helmet"), "pp.overlock", 0, 6, size=1.5, sh="gear", xp=300),

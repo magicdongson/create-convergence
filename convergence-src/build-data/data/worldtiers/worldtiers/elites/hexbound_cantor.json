@@ -1,0 +1,45 @@
+{
+  "name": "Hexbound Cantor",
+  "base": "irons_spellbooks:necromancer",
+  "min_tier": 3,
+  "chance": 0.03,
+  "biomes": [
+    "#minecraft:is_overworld"
+  ],
+  "health": 90,
+  "hit": 14,
+  "scale": 1.15,
+  "notice": "minecraft:entity.evoker.ambient",
+  "guards": {
+    "entity": "minecraft:zombie",
+    "count": 2
+  },
+  "sign": {
+    "closed": "minecraft:bone_block",
+    "open": "minecraft:air",
+    "ring": 3,
+    "size": [
+      0.25,
+      0.7,
+      0.25
+    ],
+    "height": 1.2,
+    "behind": 1.25,
+    "shine": "closed"
+  },
+  "moves": [
+    {
+      "id": "wards",
+      "count": 3,
+      "back": 160
+    },
+    {
+      "id": "exchange",
+      "windup": 30,
+      "ticks": 1,
+      "rest": 140,
+      "range": 24
+    }
+  ],
+  "loot": "worldtiers:elites/hexbound_cantor"
+}

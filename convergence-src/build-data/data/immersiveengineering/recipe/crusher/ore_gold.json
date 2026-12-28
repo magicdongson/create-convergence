@@ -2,7 +2,15 @@
   "type": "immersiveengineering:crusher",
   "energy": 6000,
   "input": {
-    "tag": "c:ores/gold"
+    "type": "neoforge:difference",
+    "base": {
+      "tag": "c:ores/gold"
+    },
+    "subtracted": [
+      {
+        "item": "minecraft:nether_gold_ore"
+      }
+    ]
   },
   "result": {
     "count": 3,

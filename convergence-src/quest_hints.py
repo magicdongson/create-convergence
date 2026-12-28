@@ -9,6 +9,7 @@ HINTS = {
     "ar.wixie": "The charm needs a &eWixie Token&r: use Dispel on a Witch that is below half health.",
     "ar.bookwyrm": "Perform a &eRitual of Awakening&r augmented with Book and Quills to get the charm.",
     "ar.archmage": "Needs a &eWilden Tribute&r, dropped by the Wilden Chimera. Summon it with the Ritual of Summon Wilden.",
+    "th.hierophant": "From the &5Eldritch Reliquary&r in the last hall. The Greater Crimson Portal and the Giant Taintacle drop one as well.",
     "th.workbench": "Not crafted: use &eSalis Mundus&r on a crafting table.",
     "th.golem": "Not crafted: build the golem press shown in the Thaumonomicon (Mind Clockwork), then use &eSalis Mundus&r on it.",
     "th.void": "Made from &eVoid Seeds&r, which come from destroying rifts, or from a Void Siphon later on.",
@@ -36,8 +37,6 @@ HINTS = {
 }
 NEEDS = {
     "tc.assembler": "Needs an &eArcane Workbench&r, from its own quest in this chapter.",
-    "e.alt": "Needs a &erod&r, from its own quest in this chapter.",
-    "e.tesla": "Needs a &eSpool&r, from its own quest in this chapter.",
     "tc.ignis": "Needs an &eEssentia Tube&r, from its own quest in this chapter.",
 }
 # needed quests in the same chapter whose line would run through other quests; the text above names them instead

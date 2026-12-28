@@ -25,6 +25,7 @@ import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -46,9 +47,25 @@ final class LostGraves {
                         .then(Commands.argument("grave", UuidArgument.uuid()).executes(c -> map(c, UuidArgument.getUuid(c, "grave"))))));
     }
 
-    private static List<Grave> find(ServerPlayer p) {
-        Map<UUID, Long> times = new HashMap<>(); // the records have no time, the backups do
+    private record Times(long read, int deaths, Map<UUID, Long> of) {}
+    private static final Map<UUID, Times> TIMES = new HashMap<>();
+    private static final long KEEP = 10_000_000_000L; // nanoseconds
+
+    /** When each grave of this player was made. The records have no time, the backups do; YAGM copies every one of them with all its items for this, so they are read at most every ten seconds, and again after a death. */
+    private static Map<UUID, Long> times(ServerPlayer p) {
+        long now = System.nanoTime();
+        int deaths = p.getStats().getValue(Stats.CUSTOM.get(Stats.DEATHS));
+        TIMES.values().removeIf(t -> now - t.read >= KEEP);
+        Times t = TIMES.get(p.getUUID());
+        if (t != null && t.deaths == deaths) return t.of;
+        Map<UUID, Long> times = new HashMap<>();
         for (CompoundTag s : GraveSaveManager.listSaves(p.serverLevel(), p.getUUID())) if (s.hasUUID("Id")) times.put(s.getUUID("Id"), s.getLong("DeathTime"));
+        TIMES.put(p.getUUID(), new Times(now, deaths, times));
+        return times;
+    }
+
+    private static List<Grave> find(ServerPlayer p) {
+        Map<UUID, Long> times = times(p);
         List<Grave> out = new ArrayList<>();
         for (ServerLevel level : p.server.getAllLevels()) {
             var manager = GraveDataManager.get(level);

@@ -1,8 +1,8 @@
 """Iron's Spells: stations need Create parts; other mods' drops count as rune focus."""
-REQUIRES = ["irons_spellbooks", "create"]
+REQUIRES = ["irons_spellbooks", "create", "create_wizardry"]
 
 FOCUS = {
-    "fire_focus": ["cataclysm:dying_ember", "cataclysm:burning_ashes", "thaumaturge:crystal_ignis", "ars_nouveau:fire_essence"],
+    "fire_focus": ["cataclysm:dying_ember", "thaumaturge:crystal_ignis", "ars_nouveau:fire_essence"],
     "ice_focus": ["cataclysm:pointed_icicle", "thaumaturge:crystal_aqua", "ars_nouveau:water_essence"],
     "lightning_focus": ["subterrous:sparkgel", "thaumaturge:crystal_aer", "ars_nouveau:air_essence"],
     "nature_focus": ["ec_ad:lush_core", "ec_ad:mossy_claw", "thaumaturge:crystal_terra", "ars_nouveau:earth_essence", "undead_revamp2:acidsack"],
@@ -24,7 +24,7 @@ def build(g):
     r = g.orig("irons_spellbooks:scroll_forge")
     assert r["pattern"] == ["DDD", " O ", "OOO"], r["pattern"]
     r["pattern"] = ["DDD", " B ", "OOO"]
-    r["key"]["B"] = g.I("create:brass_casing")
+    r["key"]["B"] = g.I("create_wizardry:arcane_casing")
     g.write("irons_spellbooks:scroll_forge", r)
     for t, vals in FOCUS.items():
         g.tag("item", f"irons_spellbooks:{t}", vals)

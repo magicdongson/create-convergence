@@ -7,7 +7,7 @@
 
 Put the originals into tools/packs/cache first (python3 tools/build_packs.py --check lists them). For each finished file
 the patch holds one of: take it from original X; an edit of a file in X; X's picture with new colours (colour numbers
-only, no picture); a shrunk sprite; a map icon (where to cut it from a mob's texture, see convergence-src/tools/map_icons.py); a bushy leaf; or our own new bytes. New bytes are only accepted for paths that match
+only, no picture), also "onto" the bundle's own rock where the mod copied vanilla's; a shrunk sprite; a map icon (where to cut it from a mob's texture, see convergence-src/tools/map_icons.py); a bushy leaf; or our own new bytes. New bytes are only accepted for paths that match
 "own" in packs.json or --own: anything else would be somebody's work that we cannot name a source for, so the maker stops
 and lists it. Only for our side; players never run this. (Needs numpy for bushy leaves and Pillow for map icons.)
 """
@@ -106,21 +106,26 @@ def make_recolour(src, dst, limit=.10):
     return frames, n, fix, spots, colours, solid
 
 
+HOSTS = "convergence_hosts.json"        # written by extend_ashen.py, not shipped: {"onto": {picture: rock}, "look": {picture: drawn after}}
 ICONS = "assets/xaerominimap/entity/icon/(definition|sprite)/"
 
 
 class Maker:
     def __init__(self, final, packs, pool, own, o):
         self.z, self.packs, self.pool, self.own, self.root = final, packs, pool, own, o.get("root", "")
-        self.look, self.mix = o.get("look", {}), o.get("patchwork", {})
+        self.look, self.mix, self.onto = dict(o.get("look", {})), o.get("patchwork", {}), {}
+        if HOSTS in final.NameToInfo:
+            hosts = json.loads(final.read(HOSTS))
+            self.look.update(hosts["look"])
+            self.onto = hosts["onto"]
         self.icons = bool(o.get("map_icons"))
         self.paint = o.get("paint", {})
-        skip = [o.get("drop"), "^" + ICONS if self.icons else None] + ["^" + re.escape(n) + "$" for n in self.paint]
+        skip = [o.get("drop"), "^" + re.escape(HOSTS) + "$", "^" + ICONS if self.icons else None] + ["^" + re.escape(n) + "$" for n in self.paint]
         drop = re.compile("|".join(x for x in skip if x) or r"(?!)")
         self.files = [i for i in final.infolist() if not drop.search(i.filename)]
         self.names = {i.filename for i in self.files}
         self.r = {"root": self.root, "sources": [], "grades": GRADES, "same": {}, "copy": {}, "delta": {}, "new": {}, "recolour": {},
-                  "slice": {}, "tidy": {}, "cut": {}, "patchwork": {}, "bushy": {}, "noise": [0, 0], "total": ""}
+                  "slice": {}, "tidy": {}, "cut": {}, "patchwork": {}, "onto": {}, "bushy": {}, "noise": [0, 0], "total": ""}
         self.blob, self.size, self.longest, self.shapes, self.extra = [], 0, 0, None, {}
         self.count, self.fresh = collections.Counter(), collections.Counter()
         self.unknown, self.dense, self.spots, self.used = [], [], [], set()
@@ -201,6 +206,8 @@ class Maker:
     def picture(self, name, data, srcs):
         dst = bp.png_decode(data)
         crc = zlib.crc32(dst[2])
+        if name in self.onto and self.rock(name, dst, srcs, crc):
+            return
         for ref, b in srcs:
             try:
                 src = bp.png_decode(b)
@@ -238,6 +245,33 @@ class Maker:
                 return
         if not (name.endswith("_bushy.png") and self.leaf(name, dst, crc)):
             self.unknown.append(name)
+
+    def rock(self, name, dst, srcs, crc):
+        """Only what is not rock needs colour numbers."""
+        path = "assets/minecraft/textures/block/%s.png" % self.onto[name]
+        z, i = self.pool.at[path][0]        # the first one is the game's
+        van, ash = bp.png_decode(z.read(i)), bp.png_decode(self.z.read(path))
+        for ref, b in srcs:
+            src = bp.png_decode(b)
+            if src[:2] != dst[:2]:
+                continue
+            hole = bp.onto(src, van, ash)
+            bare = bytearray(dst[2])
+            for k in range(0, len(bare), 4):
+                if not hole[2][k + 3] and src[2][k + 3]:
+                    bare[k:k + 4] = bytes(4)
+            m = make_recolour(hole, (dst[0], dst[1], bytes(bare)))
+            if not m:
+                continue
+            frames, g, fix, spots, _, _ = m
+            if bp.onto(src, van, ash, frames, GRADES[g], fix, spots) != dst:
+                continue
+            self.r["onto"][name] = [[ref, ["mods", path, i.CRC], ["out", path]], frames, g, self.put(fix), self.put(spots), crc]
+            self.used.update({ref[0], "mods"})
+            self.count["on the bundle's own rock"] += 1
+            self.fresh["colour numbers"] += len(fix)
+            return True
+        return False
 
     def leaf(self, name, dst, crc):
         """A leaf made by bushy() in extend_ashen.py: find the picture that gave the shape and the one that gave the colours."""
@@ -325,7 +359,7 @@ class Maker:
         self.r["sources"] = sorted(self.used)
         for v in self.r["same"].values():
             v.sort()
-        made = set(self.r["recolour"]) | set(self.r["slice"]) | set(self.r["patchwork"]) | set(order)
+        made = set(self.r["recolour"]) | set(self.r["slice"]) | set(self.r["patchwork"]) | set(self.r["onto"]) | set(order)
         self.r["total"] = bp.total_sum({n: bp.content_sum(n in made, self.z.read(n)) for n in self.names - set(self.extra)} | self.extra)
 
 

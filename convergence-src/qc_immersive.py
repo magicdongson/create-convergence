@@ -54,7 +54,7 @@ chapter("immersive", "&7Immersive Engineering", I + "hammer", "tech", "Heavy ind
     Q("ie.treated", f"item:{I}treated_wood_horizontal*8", "Treated Wood", "Eight planks around a bucket of creosote. A Create &6Spout&r does it too, one plank at a time.",
       "ie.coke", 4, 3),
     Q("ie.kiln", f"item:{I}alloybrick*8", "Alloy Kiln", "Eight &6Kiln Bricks&r in a 2x2x2 cube, then hit one with the hammer. It melts two things into one with nothing but coal.\n"
-      "It makes brass and electrum without a Blaze Burner, and more &6Andesite Alloy&r than a mixer does.\n@img:fl_ie_andesite\n" + card("alloybrick", "Kiln Brick"), "ie.hammer", 1, 3, xp=60),
+      "It makes electrum without a Blaze Burner, and more &6Andesite Alloy&r than a mixer does. Brass is too much for it: that takes a mixer over real heat.\n@img:fl_ie_andesite\n" + card("alloybrick", "Kiln Brick"), "ie.hammer", 1, 3, xp=60),
     Q("ie.hemp", f"item:{I}hemp_fabric*4", "Hemp Fabric", "Hemp seeds hide in tall grass. The stalks give fibre, and nine fibres make fabric. It is good for sails, balloons and belts.\n"
       + ours("industry/envelope", "Hot Air Envelopes"), "ie.intro", -3, -2.5, opt=True),
     Q("ie.blast", f"item:{I}blastbrick*27", "Blast Furnace", "27 &6Blast Bricks&r in a 3x3x3 cube. Hit the middle of one side with the hammer. The bricks need brick, nether brick and magma blocks.\n"
@@ -63,7 +63,7 @@ chapter("immersive", "&7Immersive Engineering", I + "hammer", "tech", "Heavy ind
       "Steel goes back into Create: the &6Steam Engine&r, the &6Modular Accumulator&r, the &6Clockwork Rifle&r and &6Protection Pixel&r armor all need it.",
       "ie.blast", 7, 0, size=1.75, sh="gear", sub="The metal both sides need", xp=150),
     Q("ie.ores", f"item:{I}raw_aluminum+item:{I}raw_lead+item:{I}raw_nickel+item:{I}raw_silver", "Four New Ores", "Bauxite, lead, nickel and silver. Bauxite takes a stone pickaxe, the others an &6iron pickaxe&r. Bauxite smelts into aluminium.\n---\n"
-      "Silver and gold make electrum in a heated mixer. Gold and &dCrushed Mithril&r still work too.\n@card:createaddition:mixing/electrum", "ie.intro", -1, -4, sh="hexagon", xp=60),
+      "Silver and gold make electrum in a heated mixer.\n@card:createaddition:mixing/electrum", "ie.intro", -1, -4, sh="hexagon", xp=60),
     Q("ie.bench", f"item:{I}workbench", None, "Put an &6Engineer's Blueprint&r in the left slot and the parts in the middle. It makes molds, parts and bullets. You also change your drill and guns here.\n---\n"
       "The first blueprint to draw is for components. It saves half the plates.\n" + card("blueprint_components", "Components Blueprint"), "ie.treated", 6, 4, xp=60),
     Q("ie.create", "check", "Create Parts Blueprint", "Your workbench can make Create's parts too, with no belts, no Deployers and no failed tries. Put this in an &6Automated Workbench&r and it works alone.\n"
@@ -127,5 +127,5 @@ chapter("immersive", "&7Immersive Engineering", I + "hammer", "tech", "Heavy ind
       "ie.casull", 11.9, 1.2, opt=True, xp=100),
     Q("ie.railgun", f"item:{I}railgun", None, "Fires metal rods at great speed. Its heart is an &dEnergized Core&r from Iron's Spells. It also needs a high voltage accumulator, which takes a graphite plate from the Bottling Machine.",
       ["ie.graphite", "m.core", "e.electrumwire"], 20, 2.5, size=1.5, sh="gear", xp=300),
-    Q("ie.armor", f"item:{I}armor_steel_chestplate", "Steel Armor", "Made from steel plates, not ingots. Every &6Protection Pixel&r suit starts from it.", "ie.steel", 7, 2, opt=True, xp=60),
+    Q("ie.armor", "item:alloyed:steel_chestplate", "Steel Armor", "Eight steel ingots in the &6Alloy Forge&r or the Mechanical Crafter. The steel armor of Immersive Engineering is gone, so this is the only one. Every &6Protection Pixel&r suit starts from it.", "ie.steel", 7, 2, opt=True, xp=60),
 ], xp=50, accent=STEEL, icons=[I + "hammer", I + "ingot_steel"])

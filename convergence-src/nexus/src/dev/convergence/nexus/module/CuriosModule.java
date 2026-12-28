@@ -19,8 +19,26 @@ import top.theillusivec4.curios.common.inventory.CurioSlot;
 public final class CuriosModule implements SlotModule {
     @Override public String id() { return "curios"; }
 
+    private final Kept kept = new Kept();
+
     @Override
     public CompoundTag describe(ServerPlayer p) {
+        ICuriosItemHandler inv = CuriosApi.getCuriosInventory(p).orElse(null);
+        List<Object> from = new ArrayList<>();
+        if (inv != null) for (Map.Entry<String, ICurioStacksHandler> e : inv.getCurios().entrySet()) {
+            ICurioStacksHandler h = e.getValue();
+            from.add(e.getKey());
+            from.add(h); // other handlers after a reload: the slots must sit on the new ones
+            from.add(h.isVisible());
+            from.add(h.getStacks().getSlots());
+            from.add(h.hasCosmetic() ? h.getCosmeticStacks().getSlots() : -1);
+        }
+        return kept.get(p, from, () -> describeNow(p));
+    }
+
+    @Override public void closed(ServerPlayer p) { kept.forget(p); }
+
+    private static CompoundTag describeNow(ServerPlayer p) {
         ListTag types = new ListTag();
         ICuriosItemHandler inv = CuriosApi.getCuriosInventory(p).orElse(null);
         if (inv != null) {

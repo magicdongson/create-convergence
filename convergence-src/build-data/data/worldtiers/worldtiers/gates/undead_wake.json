@@ -1,0 +1,18 @@
+{
+  "entities": [
+    "undead_revamp2:theheavy",
+    "undead_revamp2:thehunter",
+    "undead_revamp2:bomber",
+    "undead_revamp2:thebeartamer",
+    "undead_revamp2:thewolf",
+    "undead_revamp2:thehorrors",
+    "undead_revamp2:thehorrorsdecoys",
+    "undead_revamp2:thepregnant",
+    "undead_revamp2:bigsucker",
+    "undead_revamp2:invisiimmortal",
+    "undead_revamp2:slaveman"
+  ],
+  "min_tier": 1,
+  "max_block_light": 0,
+  "vanilla_rule": false
+}

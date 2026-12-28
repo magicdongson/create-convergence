@@ -27,11 +27,11 @@
 			id: "0044B8AD65BAA68C"
 			rewards: [
 				{
-					count: 4
+					count: 2
 					id: "68650BD59285B657"
 					item: {
 						count: 1
-						id: "minecraft:amethyst_shard"
+						id: "create:brass_casing"
 					}
 					type: "item"
 				}
@@ -353,7 +353,7 @@
 			y: 4.0d
 		}
 		{
-			dependencies: ["12BC2BB9912EB58F", "2DA03CC23B2D2120", "130446D8A60FC0D2"]
+			dependencies: ["12BC2BB9912EB58F", "0C991733B0DC8EA6", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "4341C0151607CB12"
 			rewards: [

@@ -71,6 +71,8 @@ public final class NexusTest {
                 sleep(1500);
                 switch (WHAT) {
                     case "lanhost" -> Lan.host();
+                    case "build" -> Build.main();
+                    case "restart" -> Restart.main();
                     case "lanjoin" -> Lan.join();
                     case "dedicated" -> Lan.dedicated();
                     case "without" -> Lan.without();
@@ -111,7 +113,8 @@ public final class NexusTest {
                     case "big" -> Big.main();
                     case "looks" -> Looks.main();
                     case "storages2" -> Storages.storages(true);
-                    default -> main();
+                    case "main" -> main();
+                    default -> area(WHAT);
                 }
             } catch (Throwable x) {
                 failed++;
@@ -127,12 +130,31 @@ public final class NexusTest {
         t.start();
     }
 
+    /** A test that is its own class needs no line above: "run.py NAME Tiers ..." runs Tiers.main(). See README.md of this folder. */
+    private static void area(String name) throws Throwable {
+        java.lang.reflect.Method m;
+        try { m = Class.forName("dev.convergence.nexustest." + name).getDeclaredMethod("main"); }
+        catch (ClassNotFoundException | NoClassDefFoundError | NoSuchMethodException x) { check("there is a test called " + name + " with a static main()", false); return; }
+        m.setAccessible(true);
+        try { m.invoke(null); } catch (java.lang.reflect.InvocationTargetException x) { throw x.getCause(); }
+        check(name + " checked something", passed + failed > 0);
+    }
+
     // ---- helpers ----
     static void log(String s) { System.out.println("NXT " + s); org.slf4j.LoggerFactory.getLogger("nexustest").info("NXT " + s); }
     static void check(String name, boolean ok) { if (ok) passed++; else failed++; log((ok ? "PASS " : "FAIL ") + name); }
     static void sleep(long ms) { try { Thread.sleep(ms); } catch (InterruptedException e) { throw new RuntimeException(e); } }
-    static <T> T client(Supplier<T> s) { return mc.submit(s).join(); }
-    static void run(Runnable r) { mc.submit(r).join(); }
+    /** On the game's own thread. Called there already, inside {@link #until} for example, it runs at once: a task that waits for another task would stop the game for ever. */
+    static <T> T client(Supplier<T> s) { return mc.isSameThread() ? s.get() : await(mc.submit(s)); }
+    static void run(Runnable r) { if (mc.isSameThread()) r.run(); else await(mc.submit(r)); }
+    /** Says once what the game is doing when it does not answer for two minutes, and goes on waiting. */
+    private static <T> T await(java.util.concurrent.CompletableFuture<T> f) {
+        try { return f.get(2, java.util.concurrent.TimeUnit.MINUTES); }
+        catch (java.util.concurrent.TimeoutException e) {
+            Thread.getAllStackTraces().forEach((t, s) -> { if (t.getName().equals("Render thread") || t.getName().equals("Server thread")) log("NO ANSWER for 2 minutes. " + t.getName() + " " + t.getState() + ": " + java.util.Arrays.stream(s).limit(25).map(String::valueOf).collect(java.util.stream.Collectors.joining(" < "))); });
+        } catch (java.util.concurrent.ExecutionException | InterruptedException e) { /* join tells it the way the tests know */ }
+        return f.join();
+    }
     static <T> T server(java.util.function.Function<ServerPlayer, T> f) {
         var s = mc.getSingleplayerServer();
         return s.submit(() -> f.apply(s.getPlayerList().getPlayer(mc.player.getUUID()))).join();

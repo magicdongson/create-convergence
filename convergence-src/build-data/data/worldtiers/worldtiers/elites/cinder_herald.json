@@ -1,0 +1,46 @@
+{
+  "name": "Cinder Herald",
+  "base": "minecraft:blaze",
+  "min_tier": 2,
+  "chance": 0.03,
+  "instead_of": {
+    "minecraft:zombified_piglin": 0.01,
+    "minecraft:magma_cube": 0.01
+  },
+  "biomes": [
+    "#minecraft:is_nether"
+  ],
+  "health": 80,
+  "hit": 13,
+  "scale": 1.5,
+  "notice": "minecraft:entity.blaze.ambient",
+  "sign": {
+    "closed": "minecraft:polished_basalt",
+    "open": "minecraft:air",
+    "ring": 4,
+    "size": [
+      0.25,
+      1.2,
+      0.25
+    ],
+    "height": 1.3,
+    "behind": 1.3,
+    "shine": "closed"
+  },
+  "moves": [
+    {
+      "id": "rod_ring",
+      "open": 120
+    },
+    {
+      "id": "fall",
+      "windup": 30,
+      "ticks": 80,
+      "rest": 160,
+      "range": 16,
+      "height": 6,
+      "wide": 2.5
+    }
+  ],
+  "loot": "worldtiers:elites/cinder_herald"
+}

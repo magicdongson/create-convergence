@@ -66,8 +66,27 @@ public final class BackpackedModule implements SlotModule {
         if (s == null || s.getMaxSlots() == -1) t.putBoolean("all", true); else t.put("open", write(s));
     }
 
+    private final Kept kept = new Kept();
+
     @Override
     public CompoundTag describe(ServerPlayer p) {
+        int max = ManagementInventory.getMaxEquipable();
+        List<Object> from = new ArrayList<>();
+        from.add(BackpackHelper.getBackpackUnlockableSlots(p)); // Backpacked makes a new one for every change
+        for (int i = 0; i < max; i++) {
+            BackpackInventory inv = inventory(p, i);
+            from.add(inv);
+            if (inv == null) continue;
+            var item = inv.getBackpackStack().getItem();
+            from.add(item);
+            if (item instanceof BackpackItem b) { from.add(b.getColumnCount()); from.add(b.getRowCount()); from.add(b.getUnlockableSlots(inv.getBackpackStack())); }
+        }
+        return kept.get(p, from, () -> describeNow(p));
+    }
+
+    @Override public void closed(ServerPlayer p) { kept.forget(p); }
+
+    private static CompoundTag describeNow(ServerPlayer p) {
         CompoundTag d = new CompoundTag();
         int max = ManagementInventory.getMaxEquipable();
         d.putInt("max", max);

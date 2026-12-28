@@ -2,7 +2,7 @@
 """Immersive Engineering in the materials of Create, as Ashen draws them.
 
 restyle()  every pixel is sorted by what it is made of (steel, treated wood, copper, brass) and takes the nearest shade of
-           Create's own material. Shapes and shading stay the mod's. extend_ashen.py calls it, so the result is in the bundle.
+           Create's own material (its copper in Ashen's orange). Shapes and shading stay the mod's. extend_ashen.py calls it, so the result is in the bundle.
 draw()     the engineering blocks and crates are drawn new, as casings with a frame. They are our own pixels.
            python3 tools/ie_style.py     writes them into the "Convergence Fixes" pack.
 """
@@ -13,7 +13,7 @@ from PIL import Image
 RAMPS = {  # dark to light
     "steel": "17171a 212024 29282c 313033 3b3a3d 444343 4d4d4d 575555 625f5f 6f6d6d 7c7f7c 8b918c 9aa49d a8b3ab bcc6be d3dad3",
     "wood": "1c140d 281d13 322218 3e2d1f 473724 544027 614b2e 70522e 7a5a34 886539 9a774a b08d5f",
-    "copper": "3a221c 4b2c25 5d382e 6f4236 7a4c40 8c594c 986252 a97060 b5776e c68e80 d9ab9b",
+    "copper": "2f140d 4a1d12 682a19 793621 8e4929 a25c36 ae6a3d bc7f4c ca965b d8b27a e6cf9f",
     "belt": "17160f 1d1c1a 232220 2d2b28 312f2b 3d3931 49453d 545149 666259 7a766b",
     "brass": "3e2a1e 543a2e 6a4e38 795945 8f7050 a3895e b69d69 c7b379 d7ca92 e6dcb0",
 }
@@ -80,7 +80,7 @@ IRON = hexes("242327 313033 3b3a3d 444343 525252 5e5a5a 6f6d6d 82807f")
 BRASS = hexes("3e2a1e 5e4337 82624f a3895e c9b780")
 DARKWOOD = hexes("281d13 322218 38291c 3e2d1f 473724")
 OCHRE = hexes("46321c 553a1f 614b2e 70522e 7a5a34 886539")
-COPPER = hexes("5d382e 7a4c40 915e51 ad7365 c68e80")
+COPPER = hexes("682a19 793621 a25c36 ae6a3d ca965b")
 PIT = hexes("0e0d0f 17161a 201f22")
 RED = hexes("4a1216 7a1a1f a8252a d8473f")
 
@@ -283,8 +283,11 @@ DRAWN = {"metal_decoration/light_engineering": light_engineering, "metal_decorat
 
 
 def draw(into):
+    into = os.path.abspath(into)
+    if os.name == "nt":
+        into = "\\\\?\\" + into          # paths longer than 260 characters
     for name, f in DRAWN.items():
-        p = f"{into}/assets/immersiveengineering/textures/block/{name}.png"
+        p = os.path.join(into, "assets", "immersiveengineering", "textures", "block", *f"{name}.png".split("/"))
         os.makedirs(os.path.dirname(p), exist_ok=True)
         Image.fromarray(f().p, "RGBA").save(p, optimize=True)
 

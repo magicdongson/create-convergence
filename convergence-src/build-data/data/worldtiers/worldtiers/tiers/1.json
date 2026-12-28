@@ -1,0 +1,13 @@
+{
+  "tier": 1,
+  "name": "The Dead Wake",
+  "line": "Heavier steps in the dark. Keep your home lit.",
+  "deeds": [
+    {
+      "kill": "undead_revamp2:thedungeon"
+    },
+    {
+      "kill": "undead_revamp2:clogger"
+    }
+  ]
+}

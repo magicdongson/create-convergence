@@ -2,7 +2,7 @@
 
 ## Installed
 - mods/convergence-1.0.0.jar: data-only progression (more than 3,000 recipes, plus tags, aspects and temperatures). It loads after every mod it changes.
-- config/ftbquests/quests/: quest book, 48 chapters and 1,013 quests (open it with the FTB Quests book or the inventory button).
+- config/ftbquests/quests/: quest book, 50 chapters and 1,105 quests (open it with the FTB Quests book or the inventory button).
 - mods/blockxp.jar: XP for breaking blocks. Edit config/blockxp.json, then run /blockxp reload. /blockxp check shows the block you're looking at.
 - mods/flavorbuffs.jar: foods give effects that fit what they are. Edit config/flavorbuffs.json, then run /flavorbuffs reload. The effects show in food tooltips.
 - mods/wildorchard.jar: trees rarely carry fruit. Chop it on the chopping board for slices and a seed, and grow that fruit's own tree. Slices make jams, juices, pies and dried fruit. A picked wild fruit may grow back after some days. Olives are pitted; coconuts, carrots, black apples, gildfruit, root fruit and golden, enchanted and honeyed apples are sliced and keep what is special about them. Edit config/wildorchard-common.toml.
@@ -15,15 +15,15 @@
 
 ## Progression gates
 - Precision Mechanism needs a wolfram nugget.
-- C&A motors and alternators need wolfram rods. The Tesla Coil needs an Energized Core.
-- Electrum = 2 gold + crushed mithril, mixed with heat.
+- C&A motors and alternators need wolfram rods. The Tesla Coil needs an Energized Core and two Precision Mechanisms.
+- Electrum = 1 gold + 1 silver, mixed with heat, makes 2.
 - Iron's Spells: every crafting recipe the pack changed also works the original way. Arcane Anvil, Scroll Forge, Alchemist Cauldron, rings, staffs and orbs can be made with Create or with Iron's own recipe.
-- Gyroscopic Mechanism needs arcane essence. Levitite needs amber.
+- Gyroscopic Mechanism starts from a mithril ingot and needs arcane essence. Levitite needs amber.
 - Fossil armor is crafted from wolfram armor. Wolfram and Bostrox gear need Precision Mechanisms.
 - Clogger armor upgrades netherite armor; flaming ruby gear takes a netherite ingot.
 - The 8 Cataclysm eyes are made in a Mechanical Crafter. The quest book orders the bosses from easiest to hardest: Harbinger, Leviathan, Ignis and Maledictus, Scylla, Ender Guardian, Ancient Remnant, Netherite Monstrosity.
 - A school orb takes eight runes. With a boss or beast trophy it takes seven by hand, or four in a mixer.
-- Creative Blaze Cake (5x5 mechanical craft) leads to the creative motor, energy, tank and crate.
+- Creative Blaze Cake (5x5 mechanical craft) needs every boss trophy and a Kairite Gear from the Upfall, and leads to the creative motor, energy, tank and crate.
 - Convergence Armor needs the best armor set of every big mod, plus a Creative Blaze Cake and boss trophies for each piece.
 
 ## How the mods connect

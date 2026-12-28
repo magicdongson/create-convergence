@@ -153,8 +153,12 @@ public final class SortedCompat {
         }
     }
 
-    /** Name of the button's own sprite, such as sort_container. */
-    private static String kind(AbstractWidget w) {
+    private static final java.util.Map<AbstractWidget, String> KINDS = new java.util.WeakHashMap<>();
+
+    /** Name of the button's own sprite, such as sort_container. A button never changes it, so it is looked up once. */
+    private static String kind(AbstractWidget w) { return KINDS.computeIfAbsent(w, SortedCompat::readKind); }
+
+    private static String readKind(AbstractWidget w) {
         try {
             var f = SortButtonWidget.class.getDeclaredField("icon");
             f.setAccessible(true);

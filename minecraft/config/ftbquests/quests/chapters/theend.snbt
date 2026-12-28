@@ -19,7 +19,16 @@
 	]
 	order_index: 29
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "6F4A514C98DFCBC7"
+			linked_quest: "302381D31118380A"
+			x: -2.0d
+			y: -4.0d
+			size: 1.25d
+		}
+	]
 	quests: [
 		{
 			dependencies: ["40B8ECEFB9323869", "302381D31118380A", "130446D8A60FC0D2"]
@@ -54,75 +63,6 @@
 			]
 			x: 0.0d
 			y: 0.0d
-		}
-		{
-			dependencies: ["4336E19ADA7883F8", "130446D8A60FC0D2"]
-			dependency_requirement: "one_completed"
-			id: "302381D31118380A"
-			rewards: [
-				{
-					count: 4
-					id: "5CB4A3C617D8C9B6"
-					item: {
-						count: 1
-						id: "minecraft:golden_apple"
-					}
-					type: "item"
-				}
-				{
-					count: 4
-					id: "62E879BA542F6E04"
-					item: {
-						count: 1
-						id: "minecraft:diamond"
-					}
-					type: "item"
-				}
-				{
-					count: 16
-					id: "36BCD883CF714C98"
-					item: {
-						count: 1
-						id: "minecraft:firework_rocket"
-					}
-					type: "item"
-				}
-				{
-					count: 4
-					id: "3E189665F39CA138"
-					item: {
-						count: 1
-						id: "minecraft:dragon_breath"
-					}
-					type: "item"
-				}
-				{
-					count: 1
-					id: "0B260A6D15EED076"
-					item: {
-						count: 1
-						id: "ends_delight:dragon_meat_stew"
-					}
-					type: "item"
-				}
-				{
-					id: "220C9902CF31D7FF"
-					type: "xp"
-					xp: 200
-				}
-			]
-			shape: "octagon"
-			size: 1.25d
-			tasks: [
-				{
-					entity: "minecraft:ender_dragon"
-					id: "565628AFD8AB86A6"
-					type: "kill"
-					value: 1L
-				}
-			]
-			x: -2.0d
-			y: -4.0d
 		}
 		{
 			dependencies: ["696545133FDB8076", "130446D8A60FC0D2"]

@@ -1,0 +1,9 @@
+{
+  "parent": "undead_revamp2:custom/sarcophagusboardeaten2",
+  "textures": {
+    "particle": "undead_revamp2:block/sarcophagusboardblock_main",
+    "0": "undead_revamp2:block/sarcophagusboardblock_main",
+    "1": "undead_revamp2:block/sarcophagusboardblocktop"
+  },
+  "render_type": "solid"
+}
