@@ -2,10 +2,11 @@
 
 Made by `tools/decisions.py --index` from the logs in this folder. Do not edit it: change the log.
 
-468 decisions: 422 active, 14 proposed, 32 replaced. Newest first.
+469 decisions: 423 active, 14 proposed, 32 replaced. Newest first.
 
 | No. | Date | Decision | Decided by | Status |
 |---|---|---|---|---|
+| [UI-007](ui.md) | 2026-12-28 | A straw hat hides the helmet, and a backtank carries the items outside | lead | Active |
 | [VISUALS-078](visuals.md) | 2026-12-28 | Food on the chopping board keeps its size and is really cut | this agent | Active |
 | [VISUALS-077](visuals.md) | 2026-12-28 | Crystalite is only calmed | this agent | Active |
 | [VISUALS-076](visuals.md) | 2026-12-28 | A cast head has the outline of Create Weaponry's heads | this agent | Active |

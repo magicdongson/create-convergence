@@ -64,3 +64,12 @@ Format and rules: `RULES.md`, "Decision log". Inventory, HUD, skill screen and w
 - Instead of: Turning Weapon Master's back slots off; a fixed distance, which is wrong for the deep basket or the flat shell.
 - Where: `nexus`: `client/OnTheBack.java`, `WeaponsOnBackMixin`, `OthersWeaponsMixin`, `BackpackUnderTankMixin`, `CuriosityBandMixin`; `z_position23` in `config/weaponmaster_ydm-common.toml`; test `Worn`
 - To change it: `OnTheBack.ITEMS`, or take a mixin out of `nexus.mixins.json`.
+
+### UI-007: A straw hat hides the helmet, and a backtank carries the items outside
+- Date, status: 2026-12-28, Active
+- Decided by: lead; the wish is the user's (fix the straw hat and backtank clipping)
+- Choice: While a visible straw hat is in a Curios slot, no helmet is drawn; it still protects. The hat follows the head by the same distance as the head moves. Weapon Master's back items lie 0.03 blocks behind the cogs of a worn backtank.
+- Why: The hat has the width of a helmet, so any two would cut each other, and modded helmets have horns and masks. The hat's model is drawn 1.275 times as big and moved 1.275 times as far, so hair came out when sneaking. The tank reaches 13.5 pixels behind the body.
+- Instead of: A bigger hat, which still fails for horned helmets; hiding the items on the back.
+- Where: `nexus`: `client/OnTheBack.java` (`hat`, `TANK`), `HelmetUnderHatMixin`, `StrawHatMixin`; test `Hats`
+- To change it: Take the mixin out of `nexus.mixins.json`, or change `OnTheBack.TANK`.

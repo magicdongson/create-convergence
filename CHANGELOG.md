@@ -1,0 +1,131 @@
+# Changelog
+
+## 28 December 2026: Combinations, new item art and a tidier quest book
+
+**Before you join the server, close the game and run the install command again.** This update adds three mods that the server needs too: Convergence Combinations, Pair Doors and Steady Connection.
+
+### New: combination weapons and accessories
+
+22 weapons and 10 accessories, made by joining the pack's unique gear in Create's Mechanical Crafters. The recipe viewer shows every recipe, and the quest book has a new chapter, **Combinations**.
+
+- There are three steps. Step 1 joins unique weapons, step 2 joins the results with boss gear in Age VI, and step 3 is the end of the line in Age VII.
+- 97 existing weapons are used in the recipes. Where weapons are alike, any of them fits the same place.
+- The parts are used up, but their enchantments, name, spells and spell upgrades carry over. For each enchantment, the highest level wins.
+- Step 1 weapons wear out like netherite. Step 2 and 3 weapons never break.
+- Effects only hit monsters, whatever is hunting you, and what you struck last. Allies, your team, your pets and villagers are safe, and no effect breaks blocks. Players are only hit where PvP is allowed.
+- A combined accessory does everything its parts did, so you can't wear it together with them.
+- The server can change damage, effects, waiting times, life steal, PvP and teleports in `config/combine-server.toml`.
+
+#### Weapons
+
+| Step | Age | Weapon | Kind | Damage | What it does | Ability |
+|--:|---|---|---|---|---|---|
+| 1 | II | **Gravewarden** | sword | 11 at 1.2 a second, reach +0.75 | Every third hit sends two ghostly javelins after your foes. | Oath of the Dead: six blades circle you for 5 seconds and take 30% off every hit. Waits 16 s. |
+| 1 | II | **Marrowmaw** | axe | 9 at 1.5 a second, reach +0 | Five hits tear open a wound. The slain burst into bone shards. | Grind: the teeth run for 2 seconds and chew through all in front of you. Waits 10 s. |
+| 1 | III | **Fusillade** | gun | 5 a shot, 4.0 shots a second | Fires without ammunition. Every eighth shot is a scatter blast. | Hold to fire. After 22 shots without a pause it must cool. |
+| 1 | IV | **Cinderjaw** | sword | 11 at 1.6 a second, reach +0.25 | Sets foes alight; the fourth ember explodes. Every third swing throws a wave of fire. | Fissure: the ground splits and burns ten blocks ahead. Waits 9 s. |
+| 1 | IV | **Rimefang** | sword | 15 at 1.15 a second, reach +0.5 | Each hit chills. The fourth freezes the target and shatters the ice over all around it. | Black Ice: spikes of frost break out of the ground around you. Waits 12 s. |
+| 1 | IV | **Bloodrite** | sword | 9 at 2.2 a second, reach +0 | Heals you for a part of the damage and collects blood, up to 12 drops. | Rite: every drop becomes a lance that hunts your foes and heals you. Waits 6 s. |
+| 1 | IV | **Spellrender** | sword | 9 at 2.1 a second, reach +0.25 | Every third hit arcs to three more foes and strips a good effect off the target. | Lunge: dash eight blocks and cut everything on the way. Waits 6 s. |
+| 1 | IV | **Galepiercer** | spear | 11 at 1.5 a second, reach +1.5 | Every third hit jumps on as lightning. | Dust Devil: a whirlwind drags foes together, then bursts. Waits 14 s. |
+| 1 | IV | **Worldroot** | hammer | 15 at 1 a second, reach +0.25 | Every third hit makes roots burst up and hold foes. Kills heal you. | Uproot: leap and come down with a shock wave. Waits 10 s. |
+| 1 | IV | **Echostring** | bow | 9 an arrow, 2 echoes of 3.5, ray 10 | A full draw looses two echoes that find their own target. | Every fourth full shot is a sonic boom through all in its way. |
+| 1 | V | **Riftreaper** | scythe | 12 at 1.5 a second, reach +0.75 | Every third swing cuts a rift through the air. A kill readies the next step. | Rift Step: appear behind the foe you look at and cut in a circle. Waits 9 s. |
+| 1 | V | **Undertow** | anchor | 17 at 0.85 a second, reach +0.5 | Hits pull foes in. Every third hit breaks like a wave. | Cast Anchor: throw it, and all near the impact are dragged to you. Waits 8 s. |
+| 2 | VI | **Pyre Sovereign** | sword | 16 at 1.5 a second, reach +0.75 | Every second swing throws a tall wave of fire. The fourth ember explodes. | Falling Suns: six burning stones rain on the place you look at. Waits 14 s. |
+| 2 | VI | **Tempest Crown** | spear | 14 at 1.6 a second, reach +1.75 | Every second hit jumps to five more foes. Every fourth calls down a bolt. | Crown of Storms: for 6 seconds lightning strikes whatever comes near you. Waits 18 s. |
+| 2 | VI | **Leviathan's Due** | anchor | 21 at 0.95 a second, reach +0.75 | Hits pull foes in. Every second swing rolls out a wave. | Maelstrom: a whirlpool swallows the place you look at and breaks at the end. Waits 16 s. |
+| 2 | VI | **Soulwinter** | sword | 18 at 1.2 a second, reach +1.25 | The fourth hit freezes and shatters. Every third sends three ghost blades. | Procession: five rows of frozen souls rise in front of you. Waits 13 s. |
+| 2 | VI | **Nightfall** | scythe | 14 at 1.9 a second, reach +0.75 | Drains life, withers, and cuts a rift every third swing. | Eclipse: step through the dark to six foes in turn and cut each one. Waits 15 s. |
+| 2 | VI | **Worldbreaker** | hammer | 22 at 0.95 a second, reach +0.5 | Every second hit breaks the ground. Five hits tear open a wound. | Aftershock: leap and land with three shock waves, each wider than the last. Waits 13 s. |
+| 2 | VI | **Last Light** | bow | 16.8 an arrow, 4 echoes of 4.5, ray 22 | A full draw looses four motes of light that hunt. | Every third full shot is a ray of light forty blocks long. It strips good effects. |
+| 2 | VI | **Doomspeaker** | gun | 6.5 a shot, 5.0 shots a second | Fires without ammunition. Every tenth shot is a rocket that seeks its target. | Hold to fire. After 40 shots it vents its heat as a burst around you. |
+| 3 | VII | **Confluence** | sword | 22 at 1.8 a second, reach +1.5 | Every swing calls the blades it was made of. Every fourth hit strikes with fire, frost, storm or void in turn. | All as One: every blade rises around the place you look at and falls inward. Waits 18 s. |
+| 3 | VII | **Horizon** | gun | 8 a shot, 5.0 shots a second | Looses arrows of light that hunt, without ammunition. Every fifteenth is a ray through everything. | Hold to fire. After 60 shots it vents its light as a burst around you. |
+
+#### Accessories
+
+| Step | Age | Accessory | Slot | What it does |
+|--:|---|---|---|---|
+| 1 | IV | **Warden's Band** | ring | No fire damage, freezing or poison. A hit answers with a gust, and once in 15 seconds with 2 extra hearts. |
+| 1 | IV | **Archmage's Seal** | ring | More mana, faster casts, shorter cooldowns and cheaper Ars spells. A kill gives back 40 mana. |
+| 1 | IV | **Resonant Torc** | necklace | Nothing breaks your long casts, and mana returns faster. Swallows one magic hit whole, once in 30 seconds. |
+| 1 | IV | **Skystride Charms** | feet | Worn at the feet, under any boots. Jump again in the air. Faster steps, a full block at a time. No fall damage. |
+| 1 | VI | **Reaver's Grips** | hands | Hits may brand foes with fire. Nobody steals from you. Every hit in a row makes you attack 4% faster, up to 20%. |
+| 1 | IV | **All-Seeing Visor** | head | Shows stress, aura and otherworld blocks, all at once. Whatever you wound glows for 6 seconds. |
+| 1 | V | **Phoenix Heart** | charm | Cures poison and wither within a second. Saves you from death once in 10 minutes and burns all around you. |
+| 2 | VI | **Signet of Accord** | ring | Everything its rings did, on one finger. Below 30% health it gives Resistance II for 6 seconds, once a minute. |
+| 2 | VI | **Reliquary of Echoes** | necklace | Everything its amulets did, on one chain. A teleport leaves an echo that bursts where you stood. |
+| 2 | VI | **Worldwalkers** | feet | Everything the Skystride Charms did. Walk on water and lava; sneak to sink. Heat and cold bother you less, and sneaking in the air lets you rise. |
+
+All parts and materials are in [COMBINATIONS.md](docs/progression-rework/COMBINATIONS.md).
+
+### Inventory and menus
+
+- **Sorting** now happens on the server in one step, so it can't stop halfway or be upset by items arriving while it runs. If something changes in the meantime, it plans again.
+- Sorting no longer confuses crates and cabinets with the Nexus inventory.
+- **Clear Items:** a wide, labelled button under the crafting grid in Nexus and in the Crafting Terminal. The normal inventory and the crafting table get a small one beside the recipe book.
+- **Skills ask first.** Buying or refunding a skill shows the level, values, cost and points before and after. Enter confirms and Escape cancels. You can turn this off in the Nexus settings.
+- The **body damage display** and the temperature move aside for the tool slot, and the roll arrows sit above it.
+
+### Worn gear
+
+- Swords, bows and shields shown on your back now hang on the outside of a backpack instead of inside it.
+- A backpack no longer sticks out of a worn backtank.
+- With a backtank on, those items hang on the outside of the tank instead of going through it.
+- A straw hat worn over a helmet hides the helmet, so horns and visors no longer poke through it. The helmet still protects you.
+- When you sneak, the straw hat stays on your head instead of sinking into it.
+- Thaumaturge's band sits in front of the forehead instead of inside it.
+
+### Food, farming and the world
+
+- **Sickles** pick sweet berry, coffee, sourceberry and wild cotton bushes and leave them standing. Ripe root fruit drops and grows again. Young plants are left alone.
+- **More seeds:** slicing apples, pears, plums, oranges, lemons, cherries, olives, black apples or gildfruit has a 25% chance of one more seed. This works by hand, on moving contraptions and in Create's saw.
+- **Fruit trees** grow with leaning trunks, uneven branches and crowns, and each fruit has its own shape. Trees that already stand stay as they are.
+- **Chopping boards** show food at its full size and really cut it. Pies and cakes take 2 cuts instead of 3.
+- **Double doors** open and close together, including copper and modded doors. Sneak to move only one.
+- **Rain** driven by the wind no longer blows into buildings.
+
+### Item art
+
+- **Sliced food:** new pictures for the slices of our own mods and 19 more from other mods. Each shows a large cut face instead of a shrunken copy of the food.
+- **Knives:** 39 knives and cleavers are drawn as two matching families.
+- **Immersive Engineering** is redone in the Ashen style: warm steel, its own red-brown treated wood, and one drawing for each kind of ingot, plate, wire and coil. Machines, scaffolding and windmills match.
+- **Alloy Gear, BetterEnd and BetterNether** armor and tools are one collection, on the item, on you and as loose tool heads. Better materials look more elaborate.
+- Fruit, jars and slices from Wild Orchard have calmer colours that fit the rest.
+
+### Sky, light and water
+
+- **Puddles** flow into each other with soft edges, and Eclipse Convergence draws them as real water with reflections and rain rings.
+- **Clouds** no longer pop in and out with shaders off.
+- **Chest labels** no longer glow in the dark.
+- **Terrain slabs** look the same as their full blocks with shaders on, including sand, red sand and snowy grass.
+- **Far terrain** drawn by Voxy has the same grass and leaf colours as the land near you.
+
+### Quests
+
+- **No reward finishes another quest any more.** 574 rewards in 497 quests were swapped for something of about the same worth.
+- **21 duplicate quests are merged** into the ones that stay. The kept quest has the information of both. Gone are:
+  - Alchemical Brass, Arms at the Apparatus, Handle plus Head, Hunter's Stew, Kitchens on Contraptions, Mithril Nugget, Wolfram Nugget
+  - Press It Back Into Shape, Saw and Deployer Cutting, Straight to the Point, Table for One, Tracks by the Dozen
+  - Biome Titles, Cosmetic Armor, Death Is Not the End, Points Well Spent, Recipes, Loot and Groups (EMI), Seasonal Calendar, Statistics, The Skill Menu, TreeChop
+- **The World Is Changing:** every world tier page now says what changes, why, and which elites to expect, with their health, damage and drops. Tier 2 explains the crimson patrols.
+- **Taming:** the quest of each creature says what it eats, your odds and what you get. A new quest, **Best Friends**, covers the basics and the vanilla animals.
+- The book now has 52 chapters and 1,101 quests.
+
+### Connection and performance
+
+- **Tabbing out:** a freeze no longer throws you off the server after 30 seconds. The game keeps answering the server while its window hangs.
+- A freeze of 8 seconds or more is written to the log with its cause.
+- In the background the game draws at most 30 frames a second, and 10 when minimized. The game itself keeps running at full speed.
+
+### Default settings
+
+- New defaults from a player's own setup: which containers count as storage when sorting, less grass and leaf clutter from Living Horizons, and two more tooltips in Jade.
+
+### Known problems
+
+- The game can still freeze while you're tabbed out. The cause isn't known yet; the log will show it.
+- With shaders off, there is a hard line across deep ocean where Voxy's far terrain begins.
+- A trident on your back can poke through your head when you sneak.
+- Not tested yet: frame rate, puddles in real rain, taming, damage between players with the new weapons, building combinations with powered crafters, and how finished quests from older worlds carry over.
