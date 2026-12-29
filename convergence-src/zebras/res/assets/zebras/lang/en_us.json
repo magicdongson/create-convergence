@@ -1,0 +1,11 @@
+{
+  "item.zebras.zebra_horse_spawn_egg": "Zebra Spawn Egg",
+  "entity.icys-better-horses.zebra_horse": "Zebra",
+  "breed.icys-better-horses.zebra": "Zebra",
+  "coat.zebras.zebra.plains": "Plains",
+  "coat.zebras.zebra.mountain": "Mountain",
+  "coat.zebras.zebra.grevy": "Grevy's",
+  "handbook.icys-better-horses.breed.zebra": "Zebra",
+  "handbook.icys-better-horses.breed.zebra.desc": "A savanna grazer that trusts no one at first. Once it knows you, the stripes confuse attackers: from bond 40, one blow in five misses the two of you.",
+  "handbook.icys-better-horses.breed.zebra.build": "Small"
+}

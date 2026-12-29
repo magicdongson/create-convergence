@@ -7,7 +7,8 @@ import hashlib, io, json, os, sys, urllib.parse, urllib.request, zipfile
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 mods = os.path.join(root, "minecraft", "mods")
 # mods that left the pack, with their SHA-1: taken out of the player's folder too
-REMOVED = {"the_ravenous-3.0-neoforge-1.21.1.jar": "3435c7341f2b774940bada6cd50ff2a566358efe"}
+REMOVED = {"icys-better-horses-2.1.8-neo-1.21.1.jar": "5f99273b490a8e7f1626780819d72fcff5fef60e",
+           "the_ravenous-3.0-neoforge-1.21.1.jar": "3435c7341f2b774940bada6cd50ff2a566358efe"}
 
 
 def sha1(data):

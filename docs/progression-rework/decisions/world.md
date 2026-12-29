@@ -455,3 +455,21 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 022 were written af
 - Instead of: Following every change of a door, which would also react to redstone, villagers and machines. Fence gates and trapdoors: people use rows of them on purpose one by one. Create's sliding doors already do it themselves.
 - Where: new mod `pairdoors`; test `Play`, part `doors`, with all 97 doors of the pack
 - To change it: `doubleDoors` in `config/pairdoors-common.toml`.
+
+### WORLD-046: The zebra is a real breed of Better Horses
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), lead (how)
+- Choice: Every zebra of Naturalist turns into `icys-better-horses:zebra_horse` a tick after it appears, with owner, name, saddle and chest. It is in the wild class: hard to tame, slow to bond, may buck. Quick, light, a poor jumper. From bond 40 one close attack in five misses it and its rider. Three coats.
+- Why: Zebras were plain chested horses without gear, bond or breeding with horses.
+- Instead of: Only a zebra coat for horses, which would leave two kinds of zebra. Its shape is that of the Przewalski's horse, taken from the mod while the game runs; the licence of Better Horses forbids copying its textures and models, so the coats are drawn by our own script. The breed carries the namespaces of Better Horses because its breed files, names and handbook preview only look there.
+- Where: new mod `zebras`; test `Zebra` (or `horses` together with the other animals)
+- To change it: Numbers in `zebras/res/data/icys-better-horses/better_horses/breed/zebra.json`, coats in `zebras/art.py`, the chance in `Zebras.MISS`. Removing the mod removes the zebras of a world.
+
+### WORLD-047: Fewer bandits than Better Horses wants
+- Date, status: 2026-12-28, Active
+- Decided by: lead
+- Choice: One pillager patrol in five is a gang of mounted bandits instead of one in two, and one bandit joins each raid wave instead of two.
+- Why: Patrols come from day 5 on, and riders are much harder to escape than pillagers on foot. The user already found early patrols too much (WORLD tiers patrol rule).
+- Instead of: Turning them off, which would also take away their hats.
+- Where: `gen/modules/93_animals.py`
+- To change it: `patrol_chance` and `raid_bandits_per_wave` there, then `gen/run.py` and `package.py`.

@@ -151,9 +151,15 @@ final class Lan {
         console("clear Guest", "kill @e[type=item]");
     }
 
+    private static int seen(String type) { int n = 0; for (var e : mc.level.entitiesForRendering()) if (Zebra.id(e).equals(type)) n++; return n; }
+
     static void dedicated() {
         hear("hosting");
         connect("joined the dedicated server");
+        console("execute at Guest run summon naturalist:zebra ~3 ~1 ~", "execute at Guest run summon minecraft:donkey ~-3 ~1 ~");
+        check("a zebra on a server is the breed", until(() -> seen("icys-better-horses:zebra_horse") == 1 && seen("naturalist:zebra") == 0, 6000));
+        log("donkeys: " + client(() -> { var l = new java.util.TreeSet<String>(); for (var e : mc.level.entitiesForRendering()) if (e instanceof net.minecraft.world.entity.animal.horse.AbstractHorse) l.add(Zebra.id(e)); return l; }));
+        console("kill @e[type=icys-better-horses:zebra_horse]");
         console("clear Guest");
         if (net.neoforged.fml.ModList.get().isLoaded("brassterminal")) terminal();
         console("clear Guest", "give Guest minecraft:diamond_helmet", "give Guest minecraft:cobblestone 64", "give Guest backpacked:backpack", "give Guest ars_nouveau:ring_of_lesser_discount",

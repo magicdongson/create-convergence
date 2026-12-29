@@ -889,12 +889,12 @@
   "version": "2.5.2-1.21.1+neoforge"
  },
  {
-  "file": "icys-better-horses-2.1.8-neo-1.21.1.jar",
-  "sha1": "5f99273b490a8e7f1626780819d72fcff5fef60e",
-  "size": 4090700,
-  "url": "https://cdn.modrinth.com/data/XlUm5I57/versions/hIDmOrOO/icys-better-horses-2.1.8-neo-1.21.1.jar",
+  "file": "icys-better-horses-2.5.1-neo-1.21.1.jar",
+  "sha1": "1c131865a6203ccd2e514cf37668c2f57638957f",
+  "size": 8101055,
+  "url": "https://cdn.modrinth.com/data/XlUm5I57/versions/nxkGoCEz/icys-better-horses-2.5.1-neo-1.21.1.jar",
   "project": "XlUm5I57",
-  "version": "2.1.8"
+  "version": "2.5.1"
  },
  {
   "file": "immersiveoverlays-1.8.9+1.21.1-neoforge.jar",

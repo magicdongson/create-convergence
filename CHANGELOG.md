@@ -1,5 +1,28 @@
 # Changelog
 
+## 28 December 2026, second update: Better Horses 2.5 and zebras
+
+**Before you join the server, close the game and run the install command again.** This update replaces Icy's Better Horses and adds Zebra Breed. The server needs both too.
+
+### Icy's Better Horses, 2.1.8 to 2.5.1
+
+- **More breeds:** the Tarpan, Przewalski's Horse and the huge Giganteus are new, and so are seven breeds of donkey, their mules, and undead horses.
+- Plain horses, donkeys, mules, skeleton horses and zombie horses that are already in your world become one of the breeds. This can't be undone.
+- **New things to find and make:** stagecoaches for two horses, saddle racks, and hats, ponchos, chaps and boots sold by wranglers.
+- **Bandits** on horseback replace some pillager patrols and join raids. We turned them down: one patrol in five instead of one in two, and one bandit per raid wave instead of two.
+- The **Stable Handbook** is a new book with a page for every breed. It still has its own slot in Nexus. A handbook you made before the update has to be made again, from a book and any piece of horse gear.
+- The banner slot on the horse page in Nexus is marked now. A horse has to wear armor before it takes a banner.
+- Hats, ponchos, chaps and cowboy boots help a little against heat or cold.
+
+### Zebras are a horse breed
+
+- Every zebra now belongs to Better Horses. You can tame it, ride it, breed it, and give it a saddle, armor, a chest, horseshoes and a cart.
+- Zebras live where they did before, in savannas. They come in three coats, Plains, Mountain and Grevy's, and their foals are striped too.
+- They are wild at heart: hard to tame, slow to bond, and they may throw you off at first.
+- **Stripes:** from bond 40 on, one close attack in five misses the zebra and its rider.
+- A zebra you had already tamed keeps its owner, name, saddle and chest. If something no longer fits in the chest, it drops beside the zebra.
+- Zebras have their own page in the Stable Handbook.
+
 ## 28 December 2026: Combinations, new item art and a tidier quest book
 
 **Before you join the server, close the game and run the install command again.** This update adds three mods that the server needs too: Convergence Combinations, Pair Doors and Steady Connection.

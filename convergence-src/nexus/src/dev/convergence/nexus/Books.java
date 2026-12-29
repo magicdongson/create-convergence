@@ -43,7 +43,7 @@ public final class Books {
             of("ars", "ars_nouveau:worn_notebook"),
             held("irons", "patchouli:guide_book", "patchouli:book", "irons_spellbooks:iss_guide_book"),
             of("occultism", "occultism:dictionary_of_spirits"),
-            held("horses", "modonomicon:modonomicon", "modonomicon:book_id", "icys-better-horses:stable_handbook"),
+            of("horses", "icys-better-horses:stable_handbook"),
             of("dinosaurs", "ec_ad:guidebook"),
             of("weather", "aeronauticswinds:event_journal"),
             of("upfall", "upfall:sky_almanac"),

@@ -6,6 +6,7 @@
 - mods/blockxp.jar: XP for breaking blocks. Edit config/blockxp.json, then run /blockxp reload. /blockxp check shows the block you're looking at.
 - mods/flavorbuffs.jar: foods give effects that fit what they are. Edit config/flavorbuffs.json, then run /flavorbuffs reload. The effects show in food tooltips.
 - mods/wildorchard.jar: trees rarely carry fruit. Chop it on the chopping board for slices and a seed, and grow that fruit's own tree. Slices make jams, juices, pies and dried fruit. A picked wild fruit may grow back after some days. Olives are pitted; coconuts, carrots, black apples, gildfruit, root fruit and golden, enchanted and honeyed apples are sliced and keep what is special about them. Edit config/wildorchard-common.toml.
+- mods/zebras.jar: Naturalist's zebra as a breed of Icy's Better Horses. Needs both mods. `convergence-src/zebras/art.py` draws the coats.
 - mods/supergear.jar: Convergence Armor, the last armor. Alt + C over a piece in the inventory opens its colors: plates, trim and glow. A dye in the crafting grid colors the plates, a water cauldron washes it. Edit supergear-server.toml.
 - mods/tetheredcam.jar: freecam. F6 flies the camera up to 32 blocks away while your body stays put. The mouse wheel changes the speed. Settings: Mods > Freecam > Config.
 - Death markers on the map stand on your gravestone, not where you died. `/graves` lists every grave you have not emptied yet and marks it on the map.

@@ -1,0 +1,23 @@
+{
+  "class": "wild",
+  "sort": 53,
+  "icon": {
+    "texture": "portraits/zebra"
+  },
+  "portrait_item": "zebras:zebra_horse_spawn_egg",
+  "build": 2,
+  "biomes": [
+    {
+      "item": "minecraft:acacia_sapling",
+      "name": "handbook.icys-better-horses.biome.savanna"
+    },
+    {
+      "item": "minecraft:acacia_log",
+      "name": "handbook.icys-better-horses.biome.savanna_plateau"
+    },
+    {
+      "item": "minecraft:coarse_dirt",
+      "name": "handbook.icys-better-horses.biome.windswept_savanna"
+    }
+  ]
+}

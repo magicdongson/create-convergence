@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.convergence.zebras.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "WildTraitsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

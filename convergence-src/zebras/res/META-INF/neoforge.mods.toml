@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="zebras"
+version="1.0.0"
+displayName="Zebra Breed"
+authors="Generated for this instance"
+description='''The zebra of Naturalist becomes a breed of Icy's Better Horses: tame it, ride it, give it tack and a cart, breed it.'''
+
+[[mixins]]
+config="zebras.mixins.json"
+
+[[dependencies.zebras]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.zebras]]
+modId="icys_better_horses"
+type="required"
+versionRange="[2.5.1,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.zebras]]
+modId="naturalist"
+type="required"
+versionRange="[2,)"
+ordering="AFTER"
+side="BOTH"

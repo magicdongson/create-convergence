@@ -52,6 +52,8 @@ SINGLE = {  # piece: (heat resistance, cold resistance)
           "betterend:elytra_armored": (3.0, 0.0), "betterend:elytra_crystalite": (2.0, 0.0),
           "create:copper_backtank": (0.5, 0.5), "create:netherite_backtank": (0.5, 2.0),
           "kaleidoscope_cookery:straw_hat": (1.0, 0.0), "kaleidoscope_cookery:straw_hat_flower": (1.0, 0.0),
+          "icys-better-horses:cowboy_hat": (0.5, 0.0), "icys-better-horses:sombrero": (1.0, 0.0), "icys-better-horses:poncho": (0.5, 0.5),
+          "icys-better-horses:chaps": (0.0, 0.5), "icys-better-horses:cowboy_boots": (0.25, 0.25),
           "irons_artifice:cowboy_hat": (0.5, 0.0), "irons_artifice:tricorne": (0.0, 0.5), "irons_spellbooks:speed_boots": (0.0, 0.5),
           "minecraft:turtle_helmet": (0.5, 0.0), "thaumaturge:traveller_boots": (0.0, 0.5), "protection_pixel:socks_boots": (0.0, 0.5),
           "upfall:veil_mask": (0.25, 0.25),
@@ -125,7 +127,7 @@ def build(g):
             wear(ns, f"{path}_{p}", heat * PIECES[p], cold * PIECES[p])
     for piece, (heat, cold) in SINGLE.items():
         ns, path = piece.split(":")
-        if g.has(ns) or ns == "minecraft":
+        if g.has(ns.replace("-", "_")) or ns == "minecraft":
             g.need(piece)
             wear(ns, path, heat, cold)
     for ns, table in BIOMES.items():

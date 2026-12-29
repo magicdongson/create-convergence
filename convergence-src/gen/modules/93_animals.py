@@ -37,6 +37,9 @@ OTHER = {"thaumaturge:magical_forest": "hedgehog turkey", "ars_nouveau:archwood_
 HORSES = {"oak_savanna": "mustang quarter arabian", "wooded_drylands": "mustang quarter", "cypress_fields": "andalusian arabian",
           "golden_wilds": "morgan thoroughbred", "chaparral": "mustang appaloosa", "xeric_plains": "mustang arabian"}
 
+BANDITS = {"armor_chance": 0.4, "leather_weight": 40, "iron_weight": 20, "gold_weight": 12, "diamond_weight": 3, "ring_radius": 3.5,
+           "hat_drop_chance": 0.05, "charge_cooldown": 160, "raid_first_wave": 2, "raid_leader_chance": 0.3}  # the mod's own numbers
+
 
 def build(g):
     for biomes, animals in HOMES.items():
@@ -49,3 +52,6 @@ def build(g):
         for biome, breeds in HORSES.items():
             for t in ["spawns_horses_modded"] + ["spawns_modded/" + b for b in breeds.split()]:
                 g.tag("worldgen/biome", "icys-better-horses:" + t, [NS + biome])
+        # its bandits ride down half of all pillager patrols from day 5 on: one in five is enough, and one of them per raid wave
+        n = "data/icys-better-horses/better_horses/ability/bandits.json"
+        g.file(n, {**BANDITS, "patrol_chance": 0.2, "raid_bandits_per_wave": 1})

@@ -108,7 +108,7 @@ public final class NexusTest {
                     case "armor" -> Wear.main();
                     case "spells" -> Wear.spells();
                     case "irons" -> IronsRecipes.main();
-                    case "mounts" -> Mounts.main();
+                    case "mounts" -> Mounts.main(); case "horses" -> { Zebra.main(); Mounts.main(); }
                     case "storages" -> Storages.storages(false);
                     case "big" -> Big.main();
                     case "looks" -> Looks.main();

@@ -260,6 +260,7 @@ final class Mounts {
         srv(ServerPlayer::stopRiding);
         sleep(500);
         open();
+        log("on foot: " + shown() + ", page " + client(() -> nexus() == null ? "-" : nexus().currentPage().id) + ", animal page " + client(() -> menu() != null && menu().group(NexusMenu.G_MOUNT) != null) + ", riding " + client(() -> Zebra.id(mc.player.getVehicle())) + " / " + server(p -> Zebra.id(p.getVehicle())));
         check("E on foot opens the last page, not the animal", nexus() != null && client(() -> menu().group(NexusMenu.G_MOUNT) == null && nexus().currentPage().id.equals("equipment")));
         close();
 

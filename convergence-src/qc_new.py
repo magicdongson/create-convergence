@@ -107,7 +107,7 @@ chapter("animals", "&2Naturalist", N + "antler", "world", "47 animals: what they
     Q("an.tooth", f"item:{N}tooth", None, "Lions, sharks and alligators have plenty. Getting one is the hard part.", "an.gland", 2, -2, opt=True),
     Q("an.pets", "adv:minecraft:husbandry/tame_an_animal", "Best Friends", "Hold out the right food and right-click. Smoke means no, hearts mean yes, so bring a stack. What you tamed never despawns and follows you; right-click it with an empty hand to make it sit.\n"
       "&eWolf&r: bones, 1 in 3. It fights beside you.\n&eCat&r: raw cod or salmon, 1 in 3. Stand still. It keeps creepers and phantoms away.\n&eParrot&r: seeds, 1 in 10. It rides on your shoulder. Never give it a cookie.\n"
-      "---\n&eHorse, donkey, mule, llama, zebra&r: climb on with an empty hand until it stops throwing you off. Food makes that quicker. Better Horses in The Wilds tells you more.\n"
+      "---\n&eHorse, donkey, mule, llama, zebra&r: climb on with an empty hand until it stops throwing you off. Food makes that quicker. A zebra is wild at heart and takes the longest. Better Horses in The Wilds tells you more.\n"
       "&eFox&r: breed two wild ones with sweet berries. The kit trusts you and bites what hurts you.\n&eOcelot&r: raw fish makes it trust you, but it does not follow.\n"
       "&eAllay&r: give it an item, and it brings you more of the same.\n---\nOther creatures are explained where you meet them: dinosaurs in Fossils & Beasts, the great beasts in Ancient Beasts, pets of the bosses with their bosses, spirits in Occultism, helpers in Ars Nouveau. "
       "A &cGhost&r of a cemetery is yours after three glowstone dust.\nNothing from Undead Revamped, Nature's Spirit or the Upfall can be tamed.",

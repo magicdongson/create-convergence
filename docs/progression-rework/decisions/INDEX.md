@@ -2,10 +2,12 @@
 
 Made by `tools/decisions.py --index` from the logs in this folder. Do not edit it: change the log.
 
-469 decisions: 423 active, 14 proposed, 32 replaced. Newest first.
+471 decisions: 425 active, 14 proposed, 32 replaced. Newest first.
 
 | No. | Date | Decision | Decided by | Status |
 |---|---|---|---|---|
+| [WORLD-047](world.md) | 2026-12-28 | Fewer bandits than Better Horses wants | lead | Active |
+| [WORLD-046](world.md) | 2026-12-28 | The zebra is a real breed of Better Horses | user, lead | Active |
 | [UI-007](ui.md) | 2026-12-28 | A straw hat hides the helmet, and a backtank carries the items outside | lead | Active |
 | [VISUALS-078](visuals.md) | 2026-12-28 | Food on the chopping board keeps its size and is really cut | this agent | Active |
 | [VISUALS-077](visuals.md) | 2026-12-28 | Crystalite is only calmed | this agent | Active |

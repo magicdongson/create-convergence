@@ -153,7 +153,7 @@ public final class MountModule implements SlotModule {
                 t.putInt("max", s.getMaxStackSize());
                 boolean storage = s.getMaxStackSize() > 1 && s.mayPlace(new ItemStack(Items.DIRT));
                 if (!storage) {
-                    Item hint = hint(h.menu, i, s);
+                    Item hint = dev.convergence.nexus.compat.HorseCompat.banner(h.entity, s.container) ? Items.WHITE_BANNER : hint(h.menu, i, s);
                     if (hint != null) t.putString("hint", BuiltInRegistries.ITEM.getKey(hint).toString());
                 }
                 (storage ? bag : gear).add(t);
