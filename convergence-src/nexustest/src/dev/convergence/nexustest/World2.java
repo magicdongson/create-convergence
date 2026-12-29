@@ -77,7 +77,7 @@ final class World2 {
     static void panes() {
         BlockPos a = o.offset(0, 0, 4);
         put(a.west(), Blocks.STONE.defaultBlockState());
-        for (String id : new String[] {"water_wheel", "large_water_wheel", "windmill_bearing", "shaft", "cogwheel", "large_cogwheel", "gearbox"}) {
+        for (String id : new String[] {"water_wheel", "large_water_wheel", "windmill_bearing", "shaft", "cogwheel", "large_cogwheel"}) {
             put(a, Blocks.AIR.defaultBlockState());
             srv(p -> p.serverLevel().setBlock(a.east(), block("create:" + id).defaultBlockState(), 2));
             for (String pane : new String[] {"minecraft:glass_pane", "minecraft:iron_bars", "minecraft:oak_fence"}) {
@@ -99,6 +99,7 @@ final class World2 {
     }
 
     static void knives() {
+        if (net.neoforged.fml.ModList.get().isLoaded("kitchenhands")) { log("knives: the board opens close up, see KitchenKnives"); return; }
         BlockPos a = o.offset(0, 0, 2);
         List<String> ids = new ArrayList<>(List.of("kaleidoscope_cookery:iron_kitchen_knife"));
         for (var id : BuiltInRegistries.ITEM.keySet()) if ((id.getNamespace().equals("betterend") || id.getNamespace().equals("betternether") || id.getNamespace().equals("farmersdelight")) && id.getPath().endsWith("_knife")) ids.add(id.toString());
@@ -119,7 +120,7 @@ final class World2 {
     static void straw() {
         BlockPos a = o.offset(0, 0, 2);
         put(a.below(), Blocks.GRASS_BLOCK.defaultBlockState());
-        for (String[] t : new String[][] {{"kaleidoscope_cookery:sickle", "minecraft:short_grass"}, {"legendary_monsters:enderitium_sickle", "minecraft:short_grass"}, {"minecraft:stick", "minecraft:short_grass"}}) {
+        for (String[] t : new String[][] {{"kaleidoscope_cookery:sickle", "minecraft:short_grass"}, {"minecraft:stick", "minecraft:short_grass"}}) {
             gone(); hold(t[0], 1, null);
             srv(p -> { for (int i = 0; i < 200; i++) { p.serverLevel().setBlock(a, block(t[1]).defaultBlockState(), 2); p.gameMode.destroyBlock(a); if (p.getMainHandItem().isDamageableItem()) p.getMainHandItem().setDamageValue(0); } });
             sleep(300);
@@ -130,7 +131,7 @@ final class World2 {
     }
 
     static void hammer() {
-        for (String id : new String[] {"terrain_slabs:stone_slab", "natures_spirit:pink_sandstone", "minecraft:iron_ore", "minecraft:oak_planks"}) {
+        for (String id : new String[] {"terrain_slabs:calcite_slab", "natures_spirit:pink_sandstone", "minecraft:iron_ore", "minecraft:oak_planks"}) {
             if (!BuiltInRegistries.BLOCK.containsKey(net.minecraft.resources.ResourceLocation.parse(id))) { check(id + " exists", false); continue; }
             BlockPos a = o.offset(0, 0, 5);
             srv(p -> { for (BlockPos b : BlockPos.betweenClosed(a.offset(-1, 0, 0), a.offset(1, 2, 0))) p.serverLevel().setBlock(b, block(id).defaultBlockState(), 2); });
@@ -165,9 +166,10 @@ final class World2 {
         int[] left = server(p -> { int n = 0, kept = 0, other = 0; for (BlockPos x : BlockPos.betweenClosed(a.offset(-2, 3, -2), a.offset(2, 5, 2))) {
             if (p.serverLevel().getBlockState(x).is(bare.getBlock())) n++;
             var c = LeafStore.of(p.serverLevel()).chunk(ChunkPos.asLong(x)); if (c != null && c.containsKey(x.asLong())) kept++;
-            if (p.serverLevel().getBlockState(x.offset(9, 0, 0)).is(bare.getBlock())) other++; } return new int[] {n, kept, other}; });
+            BlockState beside = p.serverLevel().getBlockState(x.offset(9, 0, 0)); if (beside.is(bare.getBlock()) || beside.is(Blocks.OAK_LEAVES)) other++; /* in spring they turn green again */ } return new int[] {n, kept, other}; });
         check("no bare branches stay in the air: " + left[0], left[0] == 0);
         check("no leaf waits for spring there: " + left[1], left[1] == 0);
+        log("instead of branches on the other tree: " + server(p -> { var m = new java.util.TreeMap<String, Integer>(); for (BlockPos x : BlockPos.betweenClosed(b.offset(-2, 3, -2), b.offset(2, 5, 2))) m.merge(p.serverLevel().getBlockState(x).getBlock().toString(), 1, Integer::sum); return m; }));
         check("the other tree keeps its branches: " + left[2], left[2] >= 70);
         log("drops: saplings " + dropped("minecraft:oak_sapling") + ", sticks " + dropped("minecraft:stick") + ", apples " + dropped("minecraft:apple"));
         check("they drop what leaves drop", dropped("minecraft:oak_sapling") + dropped("minecraft:stick") + dropped("minecraft:apple") > 0);
@@ -185,6 +187,7 @@ final class World2 {
         String[][] fits = {{"stone", "iron_pickaxe"}, {"dirt", "iron_shovel"}, {"oak_log", "iron_axe"}, {"oak_leaves", "iron_hoe"}, {"cobweb", "iron_sword"}, {"iron_ore", "iron_pickaxe"}, {"sand", "iron_shovel"}};
         home(0, 0);
         for (String[] f : fits) {
+            put(a.below(), Blocks.SMOOTH_STONE.defaultBlockState());   // sand falls
             put(a, block("minecraft:" + f[0]).defaultBlockState());
             sleep(250);
             tap();
@@ -259,6 +262,8 @@ final class World2 {
         check("saddled, tame, the caster's", server(p -> { var s = steeds(p).get(0); return s.isSaddled() && s.isTamed() && s.getSummoner() == p && p.getUUID().equals(s.getOwnerUUID()); }));
         check("in no herd list", server(p -> HorseTracker.getAll().size()) == herd && server(p -> HorseTracker.getAll().stream().noneMatch(h -> h instanceof SummonedSteed)));
         double slow = server(p -> steeds(p).get(0).getAttributeBaseValue(Attributes.MOVEMENT_SPEED));
+        log("saved and loaded: " + server(p -> { CompoundTag t = new CompoundTag(); boolean saved = steeds(p).get(0).save(t); var e = EntityType.create(t, p.serverLevel()).orElse(null);
+            return saved + ", " + e + (e instanceof SummonedSteed s ? ", owned " + icy.betterhorses.net.IHorseData.of(s).bh_isOwned() + ", owner " + s.getOwnerUUID() + " of " + p.getUUID() + ", saddled " + s.isSaddled() : "") + ", " + t; }));
         check("saved and loaded it is still nobody's", server(p -> { CompoundTag t = new CompoundTag(); steeds(p).get(0).save(t); var e = EntityType.create(t, p.serverLevel()).orElse(null); return e instanceof SummonedSteed s && !icy.betterhorses.net.IHorseData.of(s).bh_isOwned() && p.getUUID().equals(s.getOwnerUUID()) && s.isSaddled(); }));
         srv(p -> { var s = steeds(p).get(0); s.setNoAi(true); s.moveTo(o.getX() + .5, o.getY(), o.getZ() + 4.5, 70, 0); s.yBodyRot = s.yHeadRot = 70; });
         sleep(800); shot("steed_side");

@@ -19,6 +19,8 @@ import net.fabricmc.fabric.api.renderer.v1.model.FabricBakedModel;
 import net.fabricmc.fabric.api.renderer.v1.render.RenderContext;
 import net.fabricmc.fabric.impl.renderer.VanillaModelEncoder;
 import net.irisshaders.iris.api.v0.IrisApi;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.SpriteContents;
@@ -46,22 +48,24 @@ import net.neoforged.neoforge.client.event.RegisterSpriteSourceTypesEvent;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import net.neoforged.neoforge.client.model.QuadTransformers;
 import net.neoforged.neoforge.client.model.data.ModelData;
+import net.neoforged.neoforge.client.model.data.ModelProperty;
 import org.slf4j.LoggerFactory;
 
 /**
  * Ores that show a little in the dark. A shader pack reads our masks (*_s.png) itself. Without one, this cuts the ore out of the
- * loaded texture, whoever drew it, and lays it over the block as if a weak light fell on it. In brighter light nothing changes.
+ * loaded texture, whoever drew it, and lays it darkened over each side that gets less light than that. A weak light of the game would
+ * be warm and turn a diamond brown, so ours is white. In brighter light there is no second layer and nothing changes.
  */
 public final class OreGlow {
-    /** Light level per ore texture, and the blocks that use them. Written by tools/ore_glow.py. */
-    private static final Map<ResourceLocation, Integer> LEVELS = new HashMap<>();
+    /** How much of its brightness an ore texture shows in the dark, and the blocks that use them. Written by tools/ore_glow.py. */
+    private static final Map<ResourceLocation, Float> SHOWN = new HashMap<>();
     private static final Set<ResourceLocation> BLOCKS = new HashSet<>();
     private static final SpriteSourceType type = new SpriteSourceType(Cut.CODEC);
 
     static void init(IEventBus bus) {
         try (InputStream in = OreGlow.class.getResourceAsStream("/assets/packpolish/ore_glow.json")) {
             JsonObject o = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
-            o.getAsJsonObject("textures").entrySet().forEach(e -> LEVELS.put(ResourceLocation.parse(e.getKey()), e.getValue().getAsInt()));
+            o.getAsJsonObject("textures").entrySet().forEach(e -> SHOWN.put(ResourceLocation.parse(e.getKey()), e.getValue().getAsFloat()));
             o.getAsJsonArray("blocks").forEach(b -> BLOCKS.add(ResourceLocation.parse(b.getAsString())));
         } catch (IOException e) {
             throw new IllegalStateException(e);
@@ -70,7 +74,7 @@ public final class OreGlow {
         // last, so that the model of every other mod is inside ours
         bus.addListener(EventPriority.LOWEST, (ModelEvent.ModifyBakingResult e) -> {
             Map<TextureAtlasSprite, TextureAtlasSprite> glow = new HashMap<>();
-            LEVELS.keySet().forEach(t -> {
+            SHOWN.keySet().forEach(t -> {
                 TextureAtlasSprite s = e.getTextureGetter().apply(new net.minecraft.client.resources.model.Material(TextureAtlas.LOCATION_BLOCKS, t));
                 TextureAtlasSprite g = e.getTextureGetter().apply(new net.minecraft.client.resources.model.Material(TextureAtlas.LOCATION_BLOCKS, name(t)));
                 if (g.contents().name().equals(name(t))) glow.put(s, g);
@@ -89,27 +93,30 @@ public final class OreGlow {
 
     private static boolean shaders() { return PackPolish.loaded("iris") && IrisApi.getInstance().isShaderPackInUse(); }
 
-    /** Adds the glow pictures to the block atlas: the loaded texture where our mask says ore, nothing elsewhere. */
+    /** Adds the glow pictures to the block atlas: the loaded texture, darkened, where our mask says ore, nothing elsewhere. */
     private record Cut() implements SpriteSource {
         static final MapCodec<Cut> CODEC = MapCodec.unit(new Cut());
 
         @Override public SpriteSourceType type() { return type; }
 
         @Override public void run(ResourceManager files, Output out) {
-            for (ResourceLocation t : LEVELS.keySet()) {
+            for (ResourceLocation t : SHOWN.keySet()) {
                 var picture = files.getResource(TEXTURE_ID_CONVERTER.idToFile(t));
                 var mask = files.getResource(TEXTURE_ID_CONVERTER.idToFile(t.withSuffix("_s")));
-                if (picture.isPresent() && mask.isPresent()) out.add(name(t), loader -> cut(name(t), picture.get(), mask.get()));
+                if (picture.isPresent() && mask.isPresent()) out.add(name(t), loader -> cut(name(t), picture.get(), mask.get(), SHOWN.get(t)));
             }
         }
 
-        private static SpriteContents cut(ResourceLocation id, Resource picture, Resource mask) {
+        private static SpriteContents cut(ResourceLocation id, Resource picture, Resource mask, float shown) {
             try (InputStream a = picture.open(); InputStream b = mask.open(); NativeImage m = NativeImage.read(b)) {
                 NativeImage p = NativeImage.read(a);
                 ResourceMetadata meta = picture.metadata();
                 // a resource pack may bring a larger picture than the one the mask was made for
-                for (int y = 0; y < p.getHeight(); y++) for (int x = 0; x < p.getWidth(); x++)
-                    if (m.getLuminanceOrAlpha(x * m.getWidth() / p.getWidth(), y * m.getHeight() / p.getHeight()) == 0) p.setPixelRGBA(x, y, 0);
+                for (int y = 0; y < p.getHeight(); y++) for (int x = 0; x < p.getWidth(); x++) {
+                    int c = p.getPixelRGBA(x, y), dark = c & 0xFF000000;
+                    for (int k = 0; k < 24; k += 8) dark |= Math.round((c >> k & 255) * shown) << k;
+                    p.setPixelRGBA(x, y, m.getLuminanceOrAlpha(x * m.getWidth() / p.getWidth(), y * m.getHeight() / p.getHeight()) == 0 ? 0 : dark);
+                }
                 FrameSize size = meta.getSection(AnimationMetadataSection.SERIALIZER).map(s -> s.calculateFrameSize(p.getWidth(), p.getHeight())).orElse(new FrameSize(p.getWidth(), p.getHeight()));
                 return new SpriteContents(id, size, p, meta);
             } catch (IOException e) {
@@ -124,7 +131,24 @@ public final class OreGlow {
         private static final RenderType LAYER = RenderType.cutoutMipped();
         private final Map<TextureAtlasSprite, TextureAtlasSprite> glow;
 
+        /** The light on each side of the block, 4 bits each, in the order of Direction. */
+        private static final ModelProperty<Integer> LIGHT = new ModelProperty<>();
+
         Model(BakedModel model, Map<TextureAtlasSprite, TextureAtlasSprite> glow) { super(model); this.glow = glow; }
+
+        @Override public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData data) {
+            ModelData d = originalModel.getModelData(level, pos, state, data);
+            if (shaders()) return d;
+            int all = 0;
+            for (Direction side : Direction.values()) {
+                int l = LevelRenderer.getLightColor(level, pos.relative(side));
+                all |= Math.min(15, Math.max(LightTexture.block(l), LightTexture.sky(l))) << 4 * side.ordinal();
+            }
+            return d.derive().with(LIGHT, all).build();
+        }
+
+        /** The game's own brightness of a light level, at normal brightness. */
+        private static float bright(int light) { float f = light / 15F, b = f / (4 - 3 * f); return (b + 1 - (float) Math.pow(1 - b, 4)) / 2; }
 
         private ChunkRenderTypeSet own(BlockState state, ModelData data) { return originalModel.getRenderTypes(state, RandomSource.create(42), data); }
 
@@ -140,28 +164,30 @@ public final class OreGlow {
             List<BakedQuad> under = both ? originalModel.getQuads(state, side, rand, data, layer) : List.of();
             if (shaders()) return under;
             List<BakedQuad> out = new ArrayList<>(under);
-            glow(both ? under : originalModel.getQuads(state, side, rand, data, null), out);
+            glow(both ? under : originalModel.getQuads(state, side, rand, data, null), data, out);
             return out;
         }
 
         List<BakedQuad> only(BlockState state, Direction side, RandomSource rand, ModelData data) {
             List<BakedQuad> out = new ArrayList<>();
-            glow(originalModel.getQuads(state, side, rand, data, own(state, data).contains(LAYER) ? LAYER : null), out);
+            glow(originalModel.getQuads(state, side, rand, data, own(state, data).contains(LAYER) ? LAYER : null), data, out);
             return out;
         }
 
-        private void glow(List<BakedQuad> ore, List<BakedQuad> out) {
+        private void glow(List<BakedQuad> ore, ModelData data, List<BakedQuad> out) {
+            Integer light = data.get(LIGHT);
             for (BakedQuad q : ore) {
                 TextureAtlasSprite from = q.getSprite(), to = glow.get(from);
                 if (to == null) continue;
+                float shown = SHOWN.getOrDefault(from.contents().name(), .15F);
+                if (light != null && bright(light >> 4 * q.getDirection().ordinal() & 15) >= shown) continue;
                 int[] v = q.getVertices().clone();
                 for (int i = 0; i < 4; i++) {
                     v[i * 8 + 4] = Float.floatToRawIntBits(to.getU(from.getUOffset(Float.intBitsToFloat(v[i * 8 + 4]))));
                     v[i * 8 + 5] = Float.floatToRawIntBits(to.getV(from.getVOffset(Float.intBitsToFloat(v[i * 8 + 5]))));
                 }
-                ResourceLocation t = from.contents().name();
                 BakedQuad lit = new BakedQuad(v, q.getTintIndex(), q.getDirection(), to, q.isShade(), q.hasAmbientOcclusion());
-                out.add(QuadTransformers.applyingLightmap(LEVELS.getOrDefault(t, 6), 0).process(lit));
+                out.add(QuadTransformers.applyingLightmap(15, 0).process(lit));
             }
         }
 

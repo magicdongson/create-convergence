@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="handfit"
+version="1.0.0"
+displayName="Hand Fit"
+authors="Generated for this instance"
+description='''Punchy steps aside for every item that another mod draws in the hand by itself: guns, wands, the thaumometer, Create's cannons, spears and shields with moves of their own.'''
+
+[[dependencies.handfit]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.handfit]]
+modId="punchy"
+type="optional"
+versionRange="[3.2,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.handfit]]
+modId="cosmeticarmorreworked"
+type="optional"
+versionRange="[0,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[mixins]]
+config="handfit.mixins.json"

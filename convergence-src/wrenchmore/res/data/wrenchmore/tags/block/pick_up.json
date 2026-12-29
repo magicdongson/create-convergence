@@ -1,0 +1,356 @@
+{
+ "values": [
+  {
+   "id": "aeronauticswinds:grow_light",
+   "required": false
+  },
+  {
+   "id": "aeronauticswinds:infrared_grow_light",
+   "required": false
+  },
+  {
+   "id": "aeronauticswinds:sail_loft",
+   "required": false
+  },
+  {
+   "id": "alloyed:bronze_bell",
+   "required": false
+  },
+  {
+   "id": "alloyed:bronze_block",
+   "required": false
+  },
+  {
+   "id": "alloyed:bronze_pillar",
+   "required": false
+  },
+  {
+   "id": "alloyed:cut_bronze",
+   "required": false
+  },
+  {
+   "id": "alloyed:cut_bronze_slab",
+   "required": false
+  },
+  {
+   "id": "alloyed:cut_bronze_stairs",
+   "required": false
+  },
+  {
+   "id": "alloyed:cut_exposed_bronze",
+   "required": false
+  },
+  {
+   "id": "alloyed:cut_exposed_bronze_slab",
+   "required": false
+  },
+  {
+   "id": "alloyed:cut_exposed_bronze_stairs",
+   "required": false
+  },
+  {
+   "id": "alloyed:cut_oxidized_bronze",
+   "required": false
+  },
+  {
+   "id": "alloyed:cut_oxidized_bronze_slab",
+   "required": false
+  },
+  {
+   "id": "alloyed:cut_oxidized_bronze_stairs",
+   "required": false
+  },
+  {
+   "id": "alloyed:cut_weathered_bronze",
+   "required": false
+  },
+  {
+   "id": "alloyed:cut_weathered_bronze_slab",
+   "required": false
+  },
+  {
+   "id": "alloyed:cut_weathered_bronze_stairs",
+   "required": false
+  },
+  {
+   "id": "alloyed:exposed_bronze_block",
+   "required": false
+  },
+  {
+   "id": "alloyed:exposed_bronze_pillar",
+   "required": false
+  },
+  {
+   "id": "alloyed:forge",
+   "required": false
+  },
+  {
+   "id": "alloyed:oxidized_bronze_block",
+   "required": false
+  },
+  {
+   "id": "alloyed:oxidized_bronze_pillar",
+   "required": false
+  },
+  {
+   "id": "alloyed:steel_bars",
+   "required": false
+  },
+  {
+   "id": "alloyed:steel_block",
+   "required": false
+  },
+  {
+   "id": "alloyed:steel_door",
+   "required": false
+  },
+  {
+   "id": "alloyed:steel_mesh_fence",
+   "required": false
+  },
+  {
+   "id": "alloyed:steel_sheet_metal",
+   "required": false
+  },
+  {
+   "id": "alloyed:steel_sheet_slab",
+   "required": false
+  },
+  {
+   "id": "alloyed:steel_sheet_stairs",
+   "required": false
+  },
+  {
+   "id": "alloyed:steel_trapdoor",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_bronze_block",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_bronze_pillar",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_cut_bronze",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_cut_bronze_slab",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_cut_bronze_stairs",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_cut_exposed_bronze",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_cut_exposed_bronze_slab",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_cut_exposed_bronze_stairs",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_cut_oxidized_bronze",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_cut_oxidized_bronze_slab",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_cut_oxidized_bronze_stairs",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_cut_weathered_bronze",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_cut_weathered_bronze_slab",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_cut_weathered_bronze_stairs",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_exposed_bronze_block",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_exposed_bronze_pillar",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_oxidized_bronze_block",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_oxidized_bronze_pillar",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_weathered_bronze_block",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_weathered_bronze_pillar",
+   "required": false
+  },
+  {
+   "id": "alloyed:weathered_bronze_block",
+   "required": false
+  },
+  {
+   "id": "alloyed:weathered_bronze_pillar",
+   "required": false
+  },
+  {
+   "id": "brassterminal:crafting_terminal",
+   "required": false
+  },
+  {
+   "id": "brassterminal:storage_link",
+   "required": false
+  },
+  {
+   "id": "brassterminal:storage_terminal",
+   "required": false
+  },
+  {
+   "id": "cgs:lead_block",
+   "required": false
+  },
+  {
+   "id": "cgs:steel_block",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:arcane_lantern",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:brass_gutter_plate",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:carriage_ward",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:cracked_arcane_casing",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:drafting_table",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:thaumium_bars",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:thaumium_chain",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:thaumium_grate",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:thaumium_sconce",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:thaumium_shingle_slab",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:thaumium_shingle_stairs",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:thaumium_shingles",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:thaumium_siphon_plate",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:thaumium_support",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:thaumium_tile_slab",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:thaumium_tile_stairs",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:thaumium_tiles",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:thaumium_vis_lamp",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:thaumium_wall_sconce",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:void_bars",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:void_chain",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:void_grate",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:void_sconce",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:void_siphon_plate",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:void_support",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:void_vis_lamp",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:void_wall_sconce",
+   "required": false
+  },
+  {
+   "id": "create_wizardry:arcane_block",
+   "required": false
+  },
+  {
+   "id": "createaddition:electrum_block",
+   "required": false
+  },
+  {
+   "id": "firebox:firebox",
+   "required": false
+  }
+ ]
+}

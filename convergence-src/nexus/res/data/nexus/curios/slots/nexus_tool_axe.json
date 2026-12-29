@@ -2,7 +2,7 @@
   "order": 923,
   "size": 1,
   "icon": "nexus:slot/tool_axe",
-  "render_toggle": false,
+  "render_toggle": true,
   "validators": [
     "nexus:belt"
   ]

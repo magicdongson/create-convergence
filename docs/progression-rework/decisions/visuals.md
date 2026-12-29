@@ -554,3 +554,48 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 015 were written af
 - Instead of: Turning the fog on windows off, or drawing the world at full size, which costs frames.
 - Where: `shaderfixes`, WeatherGlassFogMixin, LateDepth; test `Frost`
 - To change it: Take the mixin out of `shaderfixes.mixins.json`.
+
+### VISUALS-081: No ground snow from the shader
+- Date, status: 2026-12-29, Active
+- Decided by: user (the wish), this agent (how)
+- Choice: `ShaderSnow` is 0 by default, in the settings file and in every quality profile of the shader pack. Whoever wants it finds it in the shader's menu under Weather Effects.
+- Why: The profiles High and up set it to 1, so picking a profile would have brought it back.
+- Instead of: Only a line in the settings file.
+- Where: `tools/packs/eclipse.patch` (settings.glsl, shaders.properties), `Eclipse Convergence.zip.txt`
+- To change it: Set `ShaderSnow` to 1, 2 or 3.
+
+### VISUALS-082: A steady depth for what is drawn after the shader
+- Date, status: 2026-12-29, Active
+- Decided by: this agent
+- Choice: The depth that fogged windows and sun beams use is calculated at full size, without the small movement that the shader gives every frame, and the film on a pane is moved a little towards the viewer. This changes how VISUALS-080 is done.
+- Why: The enlarged depth repeated every fourth row and moved with each frame, so panes hid their own frost in stripes that switched on and off.
+- Instead of: Drawing the world at full size, which costs frames; no depth test, which shows windows through roofs again.
+- Where: `shaderfixes`, LateDepth, WeatherGlassFogMixin; tests `Flicker` and `Frost`
+- To change it: `polygonOffset` in WeatherGlassFogMixin; a smaller number brings the stripes back.
+
+### VISUALS-083: Coloured light passes small blocks by their shape
+- Date, status: 2026-12-29, Active
+- Decided by: this agent
+- Choice: Every block that the shader does not know and that is no full cube lets its lamp light pass, more or less by how much of the block is filled; panels and slabs stop it only on their closed side.
+- Why: The shader treats an unknown block as a solid cube, so shelves, chopping boards and cutting boards stood in a black cloud beside a lantern.
+- Instead of: A list of block names, which misses the next mod.
+- Where: `shaderfixes`, LightShapes, IrisLightShapesMixin; test `Shelves`
+- To change it: List a block in the shader's `block.properties`; listed blocks are left alone.
+
+### VISUALS-084: No flickering line at the top of the window
+- Date, status: 2026-12-29, Active
+- Decided by: user (the report), this agent (how)
+- Choice: Every step of the shader that looks at neighbouring pixels stays inside the part of the buffer that is drawn in every frame: the drawn size minus 0.94 pixels.
+- Why: The world fills three quarters of the buffer, and the picture shifts by up to 0.44 pixels from frame to frame. The last row is therefore drawn in some frames only, depending on the window's height. The sky beside it counted as the edge of a block and showed the raw noise of the clouds.
+- Instead of: Drawing the world at full size, which costs frames.
+- Where: `tools/packs/eclipse.patch` (composite1, composite4, composite5, composite6, composite11); test `EdgeLine`, with Voxy, in window sizes for all four remainders
+- To change it: The lines with 0.94 in those files.
+
+### VISUALS-085: What glows faintly keeps its own colour in the dark
+- Date, status: 2026-12-29, Active
+- Decided by: user (the wish), World Designer (how), this agent (checked)
+- Choice: The shader's night vision, which turns dim things blue-grey, leaves out blocks that glow a little by themselves, such as ores.
+- Why: The user wants the ores fainter and not blue; fainter masks alone turned blue.
+- Instead of: No night vision at all, which changes every dark place.
+- Where: `tools/packs/eclipse.patch` (composite, composite4, composite11); test `OreStill`
+- To change it: The line with `purkinje *=` in composite11.

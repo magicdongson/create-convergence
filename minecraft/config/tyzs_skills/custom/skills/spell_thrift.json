@@ -1,0 +1,42 @@
+{
+  "active": true,
+  "id": "spell_thrift",
+  "type": "CUSTOM",
+  "category": "abilities",
+  "icon": "irons_spellbooks:textures/item/upgrade_orb_cooldown.png",
+  "displayName": "Thrifty Caster",
+  "description": "For every level your mana returns 2% faster, and Thaumaturge's wands and crafting need 1% less vis.",
+  "prices": [
+    6,
+    9,
+    13,
+    18,
+    24
+  ],
+  "modifiers": [
+    {
+      "attribute": "irons_spellbooks:mana_regen",
+      "operation": "ADD_MULTIPLIED_BASE",
+      "values": [
+        2.0,
+        4.0,
+        6.0,
+        8.0,
+        10.0
+      ],
+      "unit": "skill.tyzs_skills.unit.percentage"
+    },
+    {
+      "attribute": "thaumaturge:vis_discount",
+      "operation": "ADD_VALUE",
+      "values": [
+        0.01,
+        0.02,
+        0.03,
+        0.04,
+        0.05
+      ],
+      "unit": ""
+    }
+  ]
+}

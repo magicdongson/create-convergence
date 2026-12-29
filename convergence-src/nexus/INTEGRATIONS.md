@@ -120,6 +120,8 @@ works inside the Nexus screen. "Panel" means Nexus shows the mod's own synced da
 
 ## Worn on the back
 - `OnTheBack.java` measures the backpack's model and hangs Weapon Master's items outside it. Test: `Worn` (pictures of before and after).
+- `BodyTools.java` gives Weapon Master the tools of the tool slots for the places its nine hotbar items leave empty. `BodyToolsMixin` puts that in front of the hotbar for the own body,
+  `BodyToolsServerMixin` in what the server tells the others, so there is no packet of our own. The eye on a tool slot is Curios' render switch. Test: `ToolBody`.
 
 ## Panes
 - `NexusScreen.open` holds the open panes, `land()` the ones to start with (`landingPanels`, default the character), `columns()` how many fit (`panelsAtOnce`).

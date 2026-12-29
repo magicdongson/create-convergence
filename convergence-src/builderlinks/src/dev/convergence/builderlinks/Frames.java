@@ -32,6 +32,7 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -42,8 +43,10 @@ import xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
 import xfacthd.framedblocks.api.block.blockentity.IFramedDoubleBlockEntity;
 import xfacthd.framedblocks.api.camo.CamoContainer;
 import xfacthd.framedblocks.api.camo.CamoContainerHelper;
+import xfacthd.framedblocks.api.camo.empty.EmptyCamoContainer;
 import xfacthd.framedblocks.api.util.CamoList;
 import xfacthd.framedblocks.api.util.Utils;
+import xfacthd.framedblocks.common.block.IFramedDoubleBlock;
 
 /** Framed blocks as the look of a Copycat Casing: the shaft runs through the framed shape, camo and all. */
 public final class Frames {
@@ -60,12 +63,15 @@ public final class Frames {
     /** A click on a casing. @return null to let the casing mod go on */
     public static ItemInteractionResult use(ItemStack stack, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         CopycatMaterial m = ICopycatEncasedBlock.copycatAt(level, pos);
-        if (m == null || !(stack.getItem() instanceof BlockItem item) || !player.mayBuild()) return null;
+        if (m == null || !player.mayBuild()) return null;
+        if (takeOff(stack, level, pos, player, hit, m)) return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        if (!(stack.getItem() instanceof BlockItem item)) return null;
         Block block = item.getBlock();
         if (block instanceof IFramedBlock framed) {
             if (!block.defaultBlockState().is(SHAPES)) return null;
             if (m.get().is(block)) { // the same one again turns it, as the casing does with logs
                 BlockState turned = framed.rotate(m.get(), hit, Rotation.CLOCKWISE_90);
+                if (turned == m.get()) turned = framed.rotate(m.get(), Direction.UP, Rotation.CLOCKWISE_90); // many shapes turn only by some of their faces
                 if (turned == m.get()) return null;
                 if (!level.isClientSide) {
                     m.set(turned);
@@ -86,23 +92,57 @@ public final class Frames {
         }
         FramedBlockEntity be = ((Framed) m).links$frame();
         if (be == null || !block.defaultBlockState().isCollisionShapeFullBlock(level, pos) && PaneCamo.glassOf(stack) == null) return null;
-        // a frame with no camo yet takes one, just as it would standing by itself
-        boolean second = !be.getCamo().isEmpty();
-        if (second && !(be instanceof IFramedDoubleBlockEntity two && two.getCamoTwo().isEmpty())) return null;
+        // a frame with no camo yet takes one, just as it would standing by itself: on the half that was clicked
+        boolean second = second(be, pos, hit);
+        if (!camo(be, second).isEmpty()) return null; // the other half stays as it is, so a held button fills one half only
         var factory = CamoContainerHelper.findCamoFactory(stack);
         if (factory == null) return null;
         CamoContainer<?, ?> camo = factory.applyCamo(level, pos, player, stack);
         if (camo == null) return null;
         if (!level.isClientSide) {
-            CompoundTag t = be.saveCustomOnly(level.registryAccess());
-            t.put(second ? IFramedDoubleBlockEntity.CAMO_TWO_NBT_KEY : FramedBlockEntity.CAMO_NBT_KEY, CamoContainerHelper.writeToDisk(camo));
-            ItemStack item2 = m.getConsumedItem().isEmpty() ? new ItemStack(m.get().getBlock()) : m.getConsumedItem().copy();
-            item2.set(Utils.DC_TYPE_CAMO_LIST.value(), second ? CamoList.of(be.getCamo(), camo) : be instanceof IFramedDoubleBlockEntity two ? CamoList.of(camo, two.getCamoTwo()) : CamoList.of(camo));
-            ((Framed) m).links$setFrame(t);
-            m.set(m.get(), item2);
+            setCamo(level, pos, m, be, second, camo);
             level.playSound(null, pos, camo.getContent().getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1, 0.75F);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    private static CamoContainer<?, ?> camo(FramedBlockEntity be, boolean second) { return second && be instanceof IFramedDoubleBlockEntity two ? two.getCamoTwo() : be.getCamo(); }
+
+    private static void setCamo(Level level, BlockPos pos, CopycatMaterial m, FramedBlockEntity be, boolean second, CamoContainer<?, ?> camo) {
+        CompoundTag t = be.saveCustomOnly(level.registryAccess());
+        t.put(second ? IFramedDoubleBlockEntity.CAMO_TWO_NBT_KEY : FramedBlockEntity.CAMO_NBT_KEY, CamoContainerHelper.writeToDisk(camo));
+        ItemStack item = m.getConsumedItem().isEmpty() ? new ItemStack(m.get().getBlock()) : m.getConsumedItem().copy();
+        CamoList all = !(be instanceof IFramedDoubleBlockEntity two) ? CamoList.of(camo) : second ? CamoList.of(be.getCamo(), camo) : CamoList.of(camo, two.getCamoTwo());
+        if (all.isEmptyOrContentsEmpty()) item.remove(Utils.DC_TYPE_CAMO_LIST.value()); else item.set(Utils.DC_TYPE_CAMO_LIST.value(), all);
+        ((Framed) m).links$setFrame(t);
+        m.set(m.get(), item);
+        Thin.poke(level, pos);
+    }
+
+    /** Whether the second half of a framed block was clicked: the half that is nearest to a point just under the face. */
+    private static boolean second(FramedBlockEntity be, BlockPos pos, BlockHitResult hit) {
+        if (!(be instanceof IFramedDoubleBlockEntity) || !(be.getBlockState().getBlock() instanceof IFramedDoubleBlock two)) return false;
+        var pair = two.getCache(be.getBlockState()).getBlockPair();
+        Direction d = hit.getDirection();
+        Vec3 at = hit.getLocation().subtract(pos.getX() + d.getStepX() * 0.03, pos.getY() + d.getStepY() * 0.03, pos.getZ() + d.getStepZ() * 0.03);
+        return far(pair.getB(), at) < far(pair.getA(), at);
+    }
+
+    private static double far(BlockState part, Vec3 at) {
+        double best = 9;
+        for (var b : Thin.full(part).toAabbs()) best = Math.min(best, b.distanceToSqr(at));
+        return best;
+    }
+
+    /** The Framed Hammer takes the camo off the half that was clicked, as it does from a framed block. */
+    private static boolean takeOff(ItemStack stack, Level level, BlockPos pos, Player player, BlockHitResult hit, CopycatMaterial m) {
+        FramedBlockEntity be = ((Framed) m).links$frame();
+        if (be == null || stack.isEmpty()) return false;
+        boolean second = second(be, pos, hit);
+        CamoContainer<?, ?> camo = camo(be, second);
+        if (camo.isEmpty() || !CamoContainerHelper.isValidRemovalTool(camo, stack) || !CamoContainerHelper.removeCamo(camo, level, pos, player, stack)) return false;
+        if (!level.isClientSide) setCamo(level, pos, m, be, second, EmptyCamoContainer.EMPTY);
+        return true;
     }
 
     private static BlockState dry(BlockState s) { return s.hasProperty(BlockStateProperties.WATERLOGGED) ? s.setValue(BlockStateProperties.WATERLOGGED, false) : s; }
@@ -146,6 +186,7 @@ public final class Frames {
         if (m == null) return;
         ((Framed) m).links$setFrame(tag);
         m.set(dry(old), kept);
+        Thin.poke(level, pos);
         if (!p.isCreative()) stack.shrink(1);
         level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1, 0.75F);
     }
@@ -157,7 +198,9 @@ public final class Frames {
     public static VoxelShape shape(BlockState state, BlockGetter level, BlockPos pos) {
         BlockState look = ICopycatEncasedBlock.getMaterial(level, pos);
         if (!framed(look)) return null;
+        VoxelShape thin = Thin.shape(level, pos, frame(level, pos));
         Direction.Axis axis = state.hasProperty(BlockStateProperties.AXIS) ? state.getValue(BlockStateProperties.AXIS) : null;
+        if (thin != null) return axis == null ? thin : Shapes.or(thin, AllShapes.SIX_VOXEL_POLE.get(axis));
         return OUTLINES.computeIfAbsent(new Key(look, axis), k -> {
             VoxelShape s = look.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO, CollisionContext.empty());
             return axis == null ? s : Shapes.join(s, AllShapes.SIX_VOXEL_POLE.get(axis), BooleanOp.OR).optimize();

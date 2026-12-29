@@ -15,8 +15,9 @@ abstract class WeatherGlassFogMixin {
     @Inject(method = "fog", at = @At("HEAD"))
     private static void shaderfixes$realDepth(CallbackInfo ci) {
         if (!LateDepth.ready()) return;
-        // the enlarged depth is coarser than the screen: without this the pane itself would hide its film in stripes
-        RenderSystem.polygonOffset(-3, -3);
+        // the film lies 3 to 5 thousandths of a block before its pane, less than the enlarged depth can tell apart: move it forward,
+        // or the pane hides its own film in stripes that change every frame
+        RenderSystem.polygonOffset(-3, -500);
         RenderSystem.enablePolygonOffset();
     }
 

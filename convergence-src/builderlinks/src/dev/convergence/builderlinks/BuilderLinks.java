@@ -15,6 +15,7 @@ public class BuilderLinks {
         PaneCamo.init(bus);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, Panes::onClick);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, Frames::onClick);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent e) -> { if (e.getLevel() instanceof net.minecraft.server.level.ServerLevel l && Thin.parts(Thin.at(l, e.getPos())) != null) Thin.poke(l, e.getPos()); });
         if (dist.isClient()) ClientLinks.init(bus);
     }
 }

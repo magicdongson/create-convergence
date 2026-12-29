@@ -21,6 +21,8 @@ final public class ClientLinks {
     /** Sides that a neighbour with the same look covers, a bit for each. */
     public static final ModelProperty<Integer> COVERED = new ModelProperty<>();
 
+    static net.minecraft.world.level.Level level() { return Minecraft.getInstance().level; }
+
     static void init(IEventBus bus) {
         bus.addListener(EventPriority.LOWEST, ClientLinks::colors);
         bus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> FramedBlocksClientAPI.INSTANCE.addConTexProperty(BuilderLinks.ID, CreateGlassAccessor.links$property())));

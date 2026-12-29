@@ -21,7 +21,7 @@ import java.util.Map;
 
 /**
  * Armor of one magic mod helps the others too, from alloygear_magic.json: Thaumaturge's robes give mana and spell power, the robes of
- * Iron's Spells and Ars Nouveau make vis cheaper. Added where the game asks an item for its attributes, so existing items follow.
+ * Iron's Spells and Ars Nouveau make vis cheaper. The Boots of the Traveller, which had nothing for any of them, give all three. Added where the game asks an item for its attributes, so existing items follow.
  */
 final class MagicArmor {
     private record Gift(Holder<Attribute> attribute, double amount, Operation operation) {}

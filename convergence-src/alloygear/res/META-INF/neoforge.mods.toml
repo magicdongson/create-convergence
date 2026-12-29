@@ -29,3 +29,7 @@ config="alloygear.mixins.json"
 [[mixins]]
 config="alloygear.create.mixins.json"
 requiredMods=["create"]
+
+[[mixins]]
+config="alloygear.thaumaturge.mixins.json"
+requiredMods=["thaumaturge"]

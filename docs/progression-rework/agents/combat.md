@@ -69,5 +69,17 @@ Read in the installed jars on 2026-12-27; of these only the Slagback was tried i
 
 Resistance from other mobs: in The Undead Revamped only `TheheavyOnEntityTickUpdateProcedure` gives more than Resistance II. Iron's Spells gives Resistance II for good to a Necromancer that rides a catacombs horse; Thaumaturge gives Resistance I to a blaze from its infernal furnace. Neither is immune. Effects from other mods' spells on a mob were not looked at.
 
+## Night of 2026-12-29
+All in private test games on one computer; no separate server, no real second player.
+
+| Item | Result |
+|---|---|
+| Horses leave players alone: `Horses` | 25 of 25. Old settings: 13 to 84 health lost to a kick, a charge or a wild horse; as shipped 0, for horse, mustang, both zebras and donkey. They no longer fight for their owner. A ridden charge may still hit monsters |
+| Better Combat crash: `Weapons`, whole pack | all 381 weapons, each alone and in both hands, no crash. Cause: the 17 combined weapons had no list of trails; now they have it, and a weapon without one no longer stops the game |
+| Better Combat, what comes between: `Swings` | small game 151 of 151, whole pack `--part between` 175 of 175. The second player is a figure fed with the server's packets |
+| Punchy with `handfit`: `Hands` | whole pack with shaders 64 of 64; Nexus tool slots, roll and Cut Through 11 of 11 in a small game. 409 held items photographed (`--part looks`) and looked at before the last list of big weapons; of that list 9 were looked at again |
+
+A full run ends after 20 minutes: `Weapons --part 313` starts at that weapon. Not tried: Punchy together with Immersive Eating and Hands-On Delight, modular weapons of `alloygear` in Punchy's hand, two real players.
+
 ## Open points
 See COMBAT.md section 8. Also: spawn weights of the new mobs are guesses; an older copy of the pack joining a server with `worldtiers` is not tested.

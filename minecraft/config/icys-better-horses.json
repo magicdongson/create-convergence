@@ -17,9 +17,9 @@
   "horse_revival": "yes",
   "horse_charge": "yes",
   "horse_kick": "yes",
-  "horse_defend": "yes",
+  "horse_defend": "no",
   "horse_spook": "yes",
-  "horse_pvp": "yes",
+  "horse_pvp": "no",
   "abilities": {
     "class_abilities": "yes",
     "breed_abilities": "yes",

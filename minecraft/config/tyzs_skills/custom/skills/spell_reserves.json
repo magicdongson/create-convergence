@@ -1,0 +1,30 @@
+{
+  "active": true,
+  "id": "spell_reserves",
+  "type": "CUSTOM",
+  "category": "abilities",
+  "icon": "irons_spellbooks:textures/item/upgrade_orb_mana.png",
+  "displayName": "Deep Reserves",
+  "description": "Raises your maximum mana by 20 for every level.\n\nIron's Spells and Ars Nouveau share this mana.",
+  "prices": [
+    6,
+    9,
+    13,
+    18,
+    24
+  ],
+  "modifiers": [
+    {
+      "attribute": "irons_spellbooks:max_mana",
+      "operation": "ADD_VALUE",
+      "values": [
+        20.0,
+        40.0,
+        60.0,
+        80.0,
+        100.0
+      ],
+      "unit": ""
+    }
+  ]
+}

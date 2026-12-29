@@ -1,0 +1,9 @@
+{
+  "mealtime.option": "Eating Animations",
+  "mealtime.option.tip": "Shows both hands and the food while you eat or drink, in first person. Eating takes as long as before.",
+  "mealtime.now": "Eating animations: %s",
+  "key.mealtime.toggle": "Eating Animations On/Off",
+  "mealtime.configuration.title": "Mealtime",
+  "mealtime.configuration.enabled": "Eating Animations",
+  "mealtime.configuration.enabled.tooltip": "Shows both hands and the food while you eat or drink, in first person."
+}

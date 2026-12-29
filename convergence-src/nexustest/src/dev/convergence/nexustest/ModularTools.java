@@ -227,10 +227,10 @@ final class ModularTools {
             deployer(p.serverLevel(), d.above(2), new ItemStack(ingot("bronze"), 8));
             clear(p); hand(p, t); click(p, d);
         });
-        boolean three = waitFor(p -> laid(p, onDepot(p, d)).equals("3"), 20000);
+        boolean two = waitFor(p -> laid(p, onDepot(p, d)).equals("2"), 20000);
         sleep(1500);
-        srv(p -> check("a deployer lays three bronze ingots on a bronze pickaxe and stops: " + data(p, onDepot(p, d)) + ", left " + ((DeployerBlockEntity) p.level().getBlockEntity(d.above(2))).getPlayer().getMainHandItem(),
-                three && laid(p, onDepot(p, d)).equals("3") && ench(onDepot(p, d)).size() == 1 && ((DeployerBlockEntity) p.level().getBlockEntity(d.above(2))).getPlayer().getMainHandItem().getCount() == 5));
+        srv(p -> check("a deployer lays two bronze ingots on a bronze pickaxe, half of its three rounded up, and stops: " + data(p, onDepot(p, d)) + ", left " + ((DeployerBlockEntity) p.level().getBlockEntity(d.above(2))).getPlayer().getMainHandItem(),
+                two && laid(p, onDepot(p, d)).equals("2") && ench(onDepot(p, d)).size() == 1 && ((DeployerBlockEntity) p.level().getBlockEntity(d.above(2))).getPlayer().getMainHandItem().getCount() == 6));
         srv(p -> { ServerLevel l = p.serverLevel(); l.removeBlock(d.above(2).north(), false); l.removeBlock(d.above(2), false); l.removeBlock(d, false); clear(p); });
     }
 
@@ -279,7 +279,7 @@ final class ModularTools {
             clear(p); if (!onDepot(p, d).is(it("alloygear:bronze_pickaxe"))) { click(p, d); clear(p); hand(p, keep[0].copy()); click(p, d); }
             hand(p, new ItemStack(ingot("bronze"), 5));
             for (int i = 0; i < 4; i++) click(p, d);
-            check("half worn takes two of the three ingots, and no more: " + laid(p, onDepot(p, d)), laid(p, onDepot(p, d)).equals("2") && p.getMainHandItem().getCount() == 3);
+            check("half worn takes one ingot, and no more: " + laid(p, onDepot(p, d)), laid(p, onDepot(p, d)).equals("1") && p.getMainHandItem().getCount() == 4);
             p.serverLevel().setBlockAndUpdate(d.above(2), AllBlocks.MECHANICAL_PRESS.getDefaultState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
             motor(p.serverLevel(), d.above(2).north(), Direction.SOUTH);
         });
@@ -302,16 +302,14 @@ final class ModularTools {
         boolean part = waitFor(p -> repaired(onDepot(p, d)), 15000);
         srv(p -> {
             ItemStack r = onDepot(p, d).copy();
-            check("one ingot makes a broken head usable, a third repaired: " + data(p, r), part);
+            check("one ingot makes a broken head usable, two thirds repaired: " + data(p, r), part);
             Joined j = anvil(p, r, st("alloygear:steel_handle"));
             int max = new ItemStack(it("alloygear:bronze_pickaxe")).getMaxDamage();
-            check("the head goes on a new handle with everything it had: " + data(p, j.out), j.out.is(it("alloygear:bronze_pickaxe")) && ench(j.out).equals(ench(keep[0])) && j.out.getHoverName().getString().equals("Old Faithful") && rl("alloygear:steel_handle").equals(handle(j.out)) && Math.abs(max - j.out.getDamageValue() - max / 3) <= 1);
+            check("the head goes on a new handle with everything it had: " + data(p, j.out), j.out.is(it("alloygear:bronze_pickaxe")) && ench(j.out).equals(ench(keep[0])) && j.out.getHoverName().getString().equals("Old Faithful") && rl("alloygear:steel_handle").equals(handle(j.out)) && Math.abs(max - j.out.getDamageValue() - max * 2 / 3) <= 1);
             clear(p);
         });
-        srv(p -> { hand(p, new ItemStack(ingot("bronze"), 9)); for (int i = 0; i < 1; i++) click(p, d); });
-        sleep(2500);
         srv(p -> { hand(p, new ItemStack(ingot("bronze"), 9)); click(p, d); });
-        check("two more ingots finish the head", waitFor(p -> !data(p, onDepot(p, d)).contains("minecraft:damage\":"), 15000));
+        check("one more ingot finishes the head", waitFor(p -> !data(p, onDepot(p, d)).contains("minecraft:damage\":"), 15000));
         srv(p -> { ServerLevel l = p.serverLevel(); l.removeBlock(d.above(2).north(), false); l.removeBlock(d.above(2), false); l.removeBlock(d, false); clear(p); });
     }
 
@@ -418,13 +416,13 @@ final class ModularTools {
                 n[i++] = 9 - p.getMainHandItem().getCount();
                 clear(p); hand(p, ItemStack.EMPTY); click(p, d);
             }
-            check("Mending saves an ingot in the press: " + n[0] + " and " + n[1], n[0] == 3 && n[1] == 2);
+            check("Mending saves an ingot in the press: " + n[0] + " and " + n[1], n[0] == 2 && n[1] == 1);
 
             // diamonds laid on, then the tool becomes netherite
             clear(p);
             hand(p, worn("minecraft:diamond_pickaxe", 100)); click(p, d);
             hand(p, new ItemStack(Items.DIAMOND, 9)); for (int k = 0; k < 3; k++) click(p, d);
-            check("diamonds lie on the diamond pickaxe", laid(p, onDepot(p, d)).equals("3"));
+            check("diamonds lie on the diamond pickaxe", laid(p, onDepot(p, d)).equals("2"));
             ItemStack dia = onDepot(p, d).copy(); dia.set(handleType(), BRASS); ench(p, dia, Enchantments.SILK_TOUCH, 1);
             SmithingMenu sm = new SmithingMenu(0, p.getInventory(), ContainerLevelAccess.create(p.level(), at.above(8)));
             sm.getSlot(0).set(st("minecraft:netherite_upgrade_smithing_template")); sm.getSlot(1).set(dia); sm.getSlot(2).set(st("minecraft:netherite_ingot"));
@@ -552,7 +550,8 @@ final class ModularTools {
                     need(!metal.isEmpty(), "no metal repairs it");
                     hand(p, metal.copyWithCount(64)); for (int i = 0; i < 9; i++) click(p, d);
                     int used = 64 - p.getMainHandItem().getCount() + 1;
-                    need(used >= 1 && used <= 4, "took " + used);
+                    int cast = name.endsWith("shovel") ? 1 : name.endsWith("sword") || name.endsWith("hoe") || name.contains("bostrox") ? 2 : 3;
+                    need(used == (cast + 1) / 2, "took " + used + " of " + cast);
                     ItemStack fixed = press(onDepot(p, d));
                     p.serverLevel().removeBlock(d, false);
                     need(repaired(fixed), "press gave " + fixed);
@@ -565,7 +564,9 @@ final class ModularTools {
             }
             clear(p);
             var tagged = List.of(Ingredient.of(TagKey.create(Registries.ITEM, rl("alloygear:modular_tools"))).getItems());
-            check(done.size() + " tools joined (" + joins + " head and handle pairs), broken, repaired and joined again; failed: " + bad, bad.isEmpty() && done.size() == tagged.size() && done.size() >= 60);
+            var only = new java.util.TreeSet<String>(); // repaired but no longer made: the old steel tools of Immersive Engineering
+            for (ItemStack t : tagged) if (!done.contains(BuiltInRegistries.ITEM.getKey(t.getItem()).toString())) only.add(BuiltInRegistries.ITEM.getKey(t.getItem()).toString());
+            check(done.size() + " tools joined (" + joins + " head and handle pairs), broken, repaired and joined again; failed: " + bad + ", repaired only: " + only, bad.isEmpty() && only.stream().allMatch(s -> s.startsWith("immersiveengineering:")) && done.size() >= 60);
         });
     }
 

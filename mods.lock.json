@@ -49,6 +49,14 @@
   "version": "2.13.59"
  },
  {
+  "file": "CutThrough-v21.1.0-1.21.1-NeoForge.jar",
+  "sha1": "550f272c140566f0961c1bb3fdfb1a6272be30dd",
+  "size": 51371,
+  "url": "https://cdn.modrinth.com/data/Dk6su9JN/versions/5P5tLHSh/CutThrough-v21.1.0-1.21.1-NeoForge.jar",
+  "project": "Dk6su9JN",
+  "version": "v21.1.0-1.21.1-NeoForge"
+ },
+ {
   "file": "FarmersDelight-1.21.1-1.3.4.jar",
   "sha1": "27675ddfcb8cc37e6ea1ab6c15051c7949d94657",
   "size": 3160490,
@@ -409,6 +417,14 @@
   "version": "21.0.35"
  },
  {
+  "file": "bettercombat-neoforge-2.4.0+1.21.1.jar",
+  "sha1": "bacbc8c86671663e9998b141c5732250c1f4d4fb",
+  "size": 1045389,
+  "url": "https://cdn.modrinth.com/data/5sy6g3kz/versions/VhIOvcXP/bettercombat-neoforge-2.4.0%2B1.21.1.jar",
+  "project": "5sy6g3kz",
+  "version": "2.4.0+1.21.1-neoforge"
+ },
+ {
   "file": "betterdays-1.21.1-3.3.6.3-NEOFORGE.jar",
   "sha1": "0beeb796055f8abdebb9304fe26b655068a52a9c",
   "size": 585998,
@@ -637,6 +653,14 @@
   "version": "1.0.1"
  },
  {
+  "file": "createcopycatcasing-0.7.1+mc1.21.1.jar",
+  "sha1": "bba58549023e494b5ecba45434c94ac41818557c",
+  "size": 267868,
+  "url": "https://cdn.modrinth.com/data/3sbnHYvu/versions/bxdJ3dHX/createcopycatcasing-0.7.1%2Bmc1.21.1.jar",
+  "project": "3sbnHYvu",
+  "version": "0.7.1+mc1.21.1"
+ },
+ {
   "file": "curios-neoforge-9.6.1+1.21.1.jar",
   "sha1": "0655348ff267e114dff016332ea7ed4527b43284",
   "size": 411934,
@@ -651,6 +675,14 @@
   "url": "https://cdn.modrinth.com/data/OZhUIuou/versions/sJV60roi/deployer-1.3.0.jar",
   "project": "OZhUIuou",
   "version": "1.3.0"
+ },
+ {
+  "file": "diegesis-neoforge-1.21.1-1.0.0-beta.37.jar",
+  "sha1": "bc048379abfe2fe7257039ec7c0cc8e36457d3ac",
+  "size": 2373121,
+  "url": "https://cdn.modrinth.com/data/pyljrXOa/versions/LY5OwG7m/diegesis-neoforge-1.21.1-1.0.0-beta.37.jar",
+  "project": "pyljrXOa",
+  "version": "1.0.0-beta.37+1.21.1-neoforge"
  },
  {
   "file": "diorama-0.15.1+neoforge-1.21.1.jar",
@@ -879,6 +911,14 @@
   "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/k7D9pAsm/geckolib-neoforge-1.21.1-4.9.6.jar",
   "project": "8BmcQJ2H",
   "version": "4.9.6"
+ },
+ {
+  "file": "handson_delight-neoforge-1.21.1-1.11.1.jar",
+  "sha1": "bb2ee9debf8db938f2f67ddca49af6e480e17369",
+  "size": 2295433,
+  "url": "https://cdn.modrinth.com/data/akw8BJFr/versions/Var6OTce/handson_delight-neoforge-1.21.1-1.11.1.jar",
+  "project": "akw8BJFr",
+  "version": "1.11.1+1.21.1-neoforge"
  },
  {
   "file": "hdr_mod-neoforge-2.5.2-1.21.1.jar",
@@ -1212,6 +1252,22 @@
   "text": "steampunk armor"
  },
  {
+  "file": "punchy-3.2c-neoforge-1.21.1.jar",
+  "sha1": "531ec97da41bab8212ba3dbae4525bfea9e908be",
+  "size": 4196618,
+  "url": "https://cdn.modrinth.com/data/8aoMKplv/versions/UdhuOSin/punchy-3.2c-neoforge-1.21.1.jar",
+  "project": "8aoMKplv",
+  "version": "3.2c"
+ },
+ {
+  "file": "puzzleslib-v21.1.66-mc1.21.1+neoforge.jar",
+  "sha1": "fd584167f1277aef5411a98a22390c65cabe6e07",
+  "size": 1451120,
+  "url": "https://cdn.modrinth.com/data/QAGBst4M/versions/kmN5PWk9/puzzleslib-v21.1.66-mc1.21.1%2Bneoforge.jar",
+  "project": "QAGBst4M",
+  "version": "21.1.66"
+ },
+ {
   "file": "remi-neoforge-1.21.1-4.10.0.jar",
   "sha1": "c3f48c4cf44c78413356228a15cf1582608a0a76",
   "size": 326714,
@@ -1428,37 +1484,5 @@
   "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/7TVdVtxF/yet_another_config_lib_v3-3.8.2%2B1.21.1-neoforge.jar",
   "project": "1eAoo2KR",
   "version": "3.8.2+1.21.1-neoforge"
- },
- {
-  "file": "createcopycatcasing-0.7.1+mc1.21.1.jar",
-  "sha1": "bba58549023e494b5ecba45434c94ac41818557c",
-  "size": 267868,
-  "url": "https://cdn.modrinth.com/data/3sbnHYvu/versions/bxdJ3dHX/createcopycatcasing-0.7.1%2Bmc1.21.1.jar",
-  "project": "3sbnHYvu",
-  "version": "0.7.1+mc1.21.1"
- },
- {
-  "file": "CutThrough-v21.1.0-1.21.1-NeoForge.jar",
-  "sha1": "550f272c140566f0961c1bb3fdfb1a6272be30dd",
-  "size": 51371,
-  "url": "https://cdn.modrinth.com/data/Dk6su9JN/versions/5P5tLHSh/CutThrough-v21.1.0-1.21.1-NeoForge.jar",
-  "project": "Dk6su9JN",
-  "version": "v21.1.0-1.21.1-NeoForge"
- },
- {
-  "file": "bettercombat-neoforge-2.4.0+1.21.1.jar",
-  "sha1": "bacbc8c86671663e9998b141c5732250c1f4d4fb",
-  "size": 1045389,
-  "url": "https://cdn.modrinth.com/data/5sy6g3kz/versions/VhIOvcXP/bettercombat-neoforge-2.4.0%2B1.21.1.jar",
-  "project": "5sy6g3kz",
-  "version": "2.4.0+1.21.1-neoforge"
- },
- {
-  "file": "puzzleslib-v21.1.66-mc1.21.1+neoforge.jar",
-  "sha1": "fd584167f1277aef5411a98a22390c65cabe6e07",
-  "size": 1451120,
-  "url": "https://cdn.modrinth.com/data/QAGBst4M/versions/kmN5PWk9/puzzleslib-v21.1.66-mc1.21.1%2Bneoforge.jar",
-  "project": "QAGBst4M",
-  "version": "21.1.66"
  }
 ]

@@ -1,0 +1,72 @@
+{
+  "$comment": "The teapot.",
+  "work_plane": 9,
+  "idle_visible": false,
+  "camera": {
+    "position": [
+      8,
+      39.5,
+      -21
+    ],
+    "target": [
+      8,
+      6,
+      8
+    ],
+    "fov": 30,
+    "keep_width": 1.6
+  },
+  "interface": {
+    "hide_player": true,
+    "inventory_panel": false,
+    "outline_color": "#00000000"
+  },
+  "inventory_drawer": {
+    "layout": "hotbar"
+  },
+  "nodes": [
+    {
+      "id": "work",
+      "takes_items": true,
+      "collider": {
+        "from": [
+          3,
+          0,
+          3
+        ],
+        "to": [
+          13,
+          8,
+          13
+        ]
+      }
+    },
+    {
+      "pos": [
+        16.3,
+        19.72,
+        -4
+      ],
+      "rotation": [
+        -50,
+        0,
+        0
+      ],
+      "scale": 0.69,
+      "id": "book_open",
+      "hidden": true,
+      "collider": {
+        "from": [
+          -5.3,
+          -0.4,
+          -3.9
+        ],
+        "to": [
+          5.3,
+          1.4,
+          3.9
+        ]
+      }
+    }
+  ]
+}

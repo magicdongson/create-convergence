@@ -76,6 +76,9 @@ public final class Belt {
     /** The tool itself, not a copy. */
     public static ItemStack get(Player p, int n) { return CURIOS && n >= 0 && n < Kind.values().length ? Slots.get(p, Kind.values()[n]) : ItemStack.EMPTY; }
 
+    /** Whether the player wants to see it on the body: the eye on the slot. */
+    public static boolean visible(Player p, Kind k) { return CURIOS && Slots.visible(p, k); }
+
     public static ItemStack held(Player p) { return get(p, selected(p)); }
 
     /** Changes the held item. What does not belong in the slot, such as something a command puts in the hand, goes to the inventory. */
@@ -136,6 +139,11 @@ public final class Belt {
         static ItemStack get(Player p, Kind k) {
             var h = of(p, k);
             return h == null ? ItemStack.EMPTY : h.getStackInSlot(0);
+        }
+
+        static boolean visible(Player p, Kind k) {
+            var h = top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(p).flatMap(i -> i.getStacksHandler(k.slot)).orElse(null);
+            return h != null && (h.getRenders().isEmpty() || h.getRenders().get(0));
         }
 
         static boolean set(Player p, Kind k, ItemStack s) {

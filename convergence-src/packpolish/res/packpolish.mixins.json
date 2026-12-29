@@ -8,11 +8,16 @@
     "augmented.CookingEventMixin",
     "augmented.StealEventMixin",
     "backpacked.AugmentHandlerMixin",
-    "backpacked.AugmentTypeMixin"
+    "backpacked.AugmentTypeMixin",
+    "minecraft.FilePackResourcesMixin"
   ],
   "client": [
     "backpacked.AugmentSettingsFactoriesMixin",
     "ftblibrary.ScreenWrapperMixin",
+    "minecraft.PackEntryMixin",
+    "minecraft.PackSelectionModelAccessor",
+    "minecraft.PackSelectionModelMixin",
+    "minecraft.PackSelectionScreenMixin",
     "obscure_tooltips.AbstractHeaderLayoutMixin",
     "obscure_tooltips.RemovedGuiUtilsMixin",
     "obscure_tooltips.TooltipRendererMixin",

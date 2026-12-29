@@ -82,6 +82,7 @@ final class Polished {
             List<String> l = new ArrayList<>();
             for (String id : all) {
                 BlockState s = Hidden.block(id).defaultBlockState();
+                for (var q : s.getProperties()) if (q.getName().equals("uncovered")) s = s.setValue((net.minecraft.world.level.block.state.properties.BooleanProperty) q, true);   // covered it is meant to look like netherrack
                 var model = mc.getBlockRenderer().getBlockModel(s);
                 boolean lit = false;
                 for (int side = 0; side < 7; side++) for (var q : model.getQuads(s, side == 6 ? null : Direction.from3DDataValue(side), RandomSource.create(42), ModelData.EMPTY, RenderType.cutoutMipped()))
@@ -142,7 +143,10 @@ final class Polished {
         check("Restock: the last one placed, the next stack is in the hand: " + Hidden.held(), Hidden.held() == 12 && in(1).isEmpty() && in(0).getCount() == 5);
         Hidden.hold("minecraft:dirt", 1, null);
         srv(p -> ((BackpackedInventoryAccess) p).backpacked$GetBackpackInventory(0).setItem(1, item("minecraft:dirt", 9)));
-        run(() -> mc.player.drop(true)); sleep(400);
+        // ItemPhysic takes the key over and throws when it is let go
+        run(() -> { net.minecraft.client.KeyMapping.set(mc.options.keyDrop.getKey(), true); net.minecraft.client.KeyMapping.click(mc.options.keyDrop.getKey()); }); sleep(250);
+        run(() -> net.minecraft.client.KeyMapping.set(mc.options.keyDrop.getKey(), false)); sleep(700);
+        log("after the drop: held " + server(p -> p.getMainHandItem().toString()) + ", in the backpack " + in(0) + " / " + in(1));
         check("a dropped stack is not refilled", Hidden.held() == 0 && in(1).getCount() == 9);
         Hidden.gone();
 
@@ -189,7 +193,9 @@ final class Polished {
 
         // Walkthrough
         wear(List.of(ModAugments.RECOVERY_AUGMENT.get()));
-        srv(p -> { p.setLastDeathLocation(Optional.of(GlobalPos.of(p.level().dimension(), p.blockPosition().offset(60, 0, 0)))); p.resetStat(Stats.CUSTOM.get(Stats.TIME_SINCE_DEATH)); p.addTag("died"); });
+        srv(p -> BackpackHelper.setBackpackStack(p, ItemStack.EMPTY, 0));   // after a death it lies in the grave; who wears it has arrived
+        sleep(300);
+        srv(p -> { p.setLastDeathLocation(Optional.of(GlobalPos.of(p.level().dimension(), p.blockPosition().offset(60, 0, 0)))); p.resetStat(Stats.CUSTOM.get(Stats.TIME_SINCE_DEATH)); p.removeTag("recover"); p.addTag("died"); });
         sleep(1300);
         check("Walkthrough: faster on the way back", server(p -> p.hasEffect(MobEffects.MOVEMENT_SPEED)));
         srv(p -> { p.removeTag("died"); p.removeAllEffects(); });
@@ -258,13 +264,15 @@ final class Polished {
     static java.util.function.Supplier<ItemStack> slot(int i) { return () -> mc.player.getInventory().getItem(9 + i); }
 
     /** Moves the mouse over the quest screen until something has a tooltip: an item, or for the map the first quest. */
+    static final java.util.Set<String> seen = new java.util.HashSet<>();
     static boolean quest(boolean item) {
         int w = client(() -> mc.getWindow().getGuiScaledWidth()), h = client(() -> mc.getWindow().getGuiScaledHeight());
         for (int y = h / 4; y < h * 3 / 4; y += 14) for (int x = w / 4; x < w * 3 / 4; x += 14) {
             hover(x, y);
-            if (client(() -> Quests.book() != null && (item ? Quests.book().getIngredientUnderMouse().map(i -> i.ingredient() instanceof ItemStack s && !s.isEmpty()).orElse(false)
+            if (client(() -> Quests.book() != null && (item ? Quests.open().getIngredientUnderMouse().map(i -> { if (seen.add(i.ingredient().getClass().getName())) log("under the mouse: " + i.ingredient().getClass().getName()); return i.ingredient() instanceof ItemStack s && !s.isEmpty(); }).orElse(false)
                 : tooltip()))) { sleep(500); return true; }
         }
+        log("nothing found; book " + client(() -> String.valueOf(Quests.book())) + ", screen " + client(() -> String.valueOf(mc.screen)));
         return false;
     }
     static boolean tooltip() {

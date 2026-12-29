@@ -1,5 +1,7 @@
 # Report: Progression Architect
-Status: Awaiting integration. Branch `claude/rework-progression-345c48`. Documents and model only: I changed no recipe, config or quest.
+Status: Awaiting integration. Branch `claude/rework-progression-345c48`. Until the night of 2026-12-29 documents and model only; the night work below changes Nexus, adds the mod `wrenchmore` and three skill files.
+
+**Night work, 2026-12-29:** the scroll wheel (034), three magic skills (035), the wrench on addon blocks (036, `WRENCH.md`). Tests `Wheel`, `SpellSkills`, `WrenchAll`; `NightProgression` runs all three in one game.
 
 **Looked at:** the fourth merged build (`a5c6716`): recipes, loot tables, worldgen, structures, pech trades, wake items of the bosses.
 
@@ -8,7 +10,7 @@ Status: Awaiting integration. Branch `claude/rework-progression-345c48`. Documen
 - `ROUTE.md` and `route.json`: the way through every age, its proof and its bottleneck, checked by `tools/route.py`.
 - The small steps of Ages II and III, every part counted. They now stand in the QA Engineer's `route.tsv`.
 - `DELIVERABLES.md`: the 16 deliverables against the files, gaps with owners.
-- `decisions/progression.md`: my decision log, 33 entries.
+- `decisions/progression.md`: my decision log, 36 entries.
 - `MATERIALS.md`, `MOD-AUDIT.md`, `dependency-graph.json`.
 - `tools/`: `packdata.py`, `ages.py` and `ways.py` read the pack; `gate_check.py`, `chain.py`, `uses.py`, `materials.py`, `dependency_graph.py` and `what_if.py` answer questions. Each takes the folder that `gen/run.py` writes.
 
@@ -16,7 +18,7 @@ Status: Awaiting integration. Branch `claude/rework-progression-345c48`. Documen
 - Every id in my documents was looked up in the build's data.
 - The merged build in the model: sound. Every age takes a part of an earlier one (the burner before brass is the one loose link, by ruling), nothing is impossible or circular, no new shortcut. With LEAD-050 the cake needs the Upfall.
 - `static_check.py` on the fourth build: all nine checks pass. Ages 0 to III work on paper with the QA Engineer's `route_check.py` (`5a866b4`).
-- **Not tested:** anything in game.
+- **Not tested:** ages, gates and route in game.
 
 **Limits of the model**
 - It knows what can be had, not how long it takes.

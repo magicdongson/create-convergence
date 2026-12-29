@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="kitchenhands"
+version="1.0.0"
+displayName="Kitchen Hands"
+authors="Generated for this instance"
+description='''The stations of Kaleidoscope Cookery worked by hand from close up, as Hands-On Delight does it for Farmer's Delight. Made with the station library Diegesis by Pocky (MIT).'''
+
+[[dependencies.kitchenhands]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.253,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.kitchenhands]]
+modId="diegesis"
+type="required"
+versionRange="[1.0.0-beta.33,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.kitchenhands]]
+modId="kaleidoscope_cookery"
+type="required"
+versionRange="[1.7,)"
+ordering="AFTER"
+side="BOTH"

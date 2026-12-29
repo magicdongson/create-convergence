@@ -43,7 +43,9 @@ abstract class EncasedBlockMixin extends Block {
     @Inject(method = "getAppearance", at = @At("HEAD"), cancellable = true)
     private void links$appearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side, BlockState asking, BlockPos from, CallbackInfoReturnable<BlockState> cir) {
         var f = Frames.frame(level, pos);
-        if (f != null) cir.setReturnValue(Frames.appearance(f, state, side));
+        if (f == null) return;
+        BlockState pane = from == null ? null : dev.convergence.builderlinks.Thin.appearance(f, pos, from);
+        cir.setReturnValue(pane != null ? pane : Frames.appearance(f, state, side));
     }
 
     @Inject(method = "hidesNeighborFace", at = @At("HEAD"), cancellable = true)

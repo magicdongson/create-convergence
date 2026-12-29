@@ -20,7 +20,14 @@ public final class Plugin implements IMixinConfigPlugin {
         if (mixin.endsWith("ExmiUpgradeOrbMixin")) return LoadingModList.get().getModFileById("extra_mod_integrations_irons_spellbooks") != null;
         boolean glass = LoadingModList.get().getModFileById("weatherglass") != null;
         boolean iris = LoadingModList.get().getModFileById("iris") != null;
-        if (!iris && (mixin.endsWith("LateDrawsMixin") || mixin.endsWith("IrisEclipseUniformMixin") || mixin.endsWith("AtmosphericsEclipseMixin") || mixin.endsWith("AtmosphericsPackTypeMixin") || mixin.endsWith("AtmosphericsMistMixin") || mixin.endsWith("AtmosphericsRealShadersMixin"))) return false;
+        if (!iris && (mixin.endsWith("IrisLightShapesMixin") || mixin.endsWith("LateDrawsMixin") || mixin.endsWith("IrisEclipseUniformMixin") || mixin.endsWith("AtmosphericsEclipseMixin") || mixin.endsWith("AtmosphericsPackTypeMixin") || mixin.endsWith("AtmosphericsMistMixin") || mixin.endsWith("AtmosphericsRealShadersMixin"))) return false;
+        if (mixin.contains(".Irons")) return LoadingModList.get().getModFileById("irons_spellbooks") != null;
+        if (mixin.contains(".Ntgl")) return LoadingModList.get().getModFileById("ntgl") != null;
+        if (mixin.endsWith("CopyIrisDepthMixin")) return iris;
+        if (mixin.contains(".CopyWeatherGlass")) return glass;
+        if (mixin.contains(".NexusLib")) return LoadingModList.get().getModFileById("nexuslib") != null;
+        if (mixin.endsWith("CopyVeilDepthMixin")) return LoadingModList.get().getModFileById("veil") != null;
+        if (mixin.endsWith("CopySproutDepthMixin")) return iris && LoadingModList.get().getModFileById("sorted") != null;
         if (mixin.contains(".WeatherGlass")) return iris && glass;
         if (mixin.contains(".Atmospherics") || mixin.contains(".IrisEclipse")) return LoadingModList.get().getModFileById("aeronauticswinds") != null;
         return true;

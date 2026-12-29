@@ -8,15 +8,22 @@
     "BlockConnectionMixin",
     "CopycatMaterialMixin",
     "EncasedBlockMixin",
-    "IronBarsBlockMixin"
+    "FramedDoubleEntityMixin",
+    "FramedEntityMixin",
+    "FramedShapeMixin",
+    "IronBarsBlockMixin",
+    "ThinAppearanceMixin",
+    "ThinCullingMixin"
   ],
   "client": [
     "CopycatEncasedModelMixin",
     "CreateGlassAccessor",
     "CreateGlassDataMixin",
     "FramedBlockModelMixin",
+    "FramedDoubleModelMixin",
     "JoinedCasingModelMixin",
-    "JoinedFramedModelMixin"
+    "JoinedFramedModelMixin",
+    "ThinModelMixin"
   ],
   "injectors": {
     "defaultRequire": 1

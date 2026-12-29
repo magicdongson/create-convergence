@@ -12,7 +12,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class SlotToggles {
     public record Toggle(Slot slot, boolean on, Component tip, Runnable click) {}
 
-    private static final boolean CURIOS = ModList.get().isLoaded("curios"), COSMETIC = ModList.get().isLoaded("cosmeticarmorreworked");
+    private static final boolean CURIOS = ModList.get().isLoaded("curios"), COSMETIC = ModList.get().isLoaded("cosmeticarmorreworked"),
+            ON_BODY = ModList.get().isLoaded("weaponmaster_ydm");
 
     private SlotToggles() {}
 
@@ -20,6 +21,8 @@ public final class SlotToggles {
         List<Toggle> l = new ArrayList<>();
         NexusMenu.Group c = menu.group(NexusMenu.G_CURIOS), a = menu.group(NexusMenu.G_COSMETIC);
         if (CURIOS && c != null) for (int i = c.start(); i < c.end(); i++) if (menu.slots.get(i).x > -1000) Curios.add(l, menu.slots.get(i));
+        NexusMenu.Group b = menu.group(NexusMenu.G_BELT);
+        if (CURIOS && ON_BODY && b != null) for (int i = b.start(); i < b.end(); i++) if (menu.slots.get(i).x > -1000) Curios.add(l, menu.slots.get(i));
         NexusMenu.Group t = menu.group(NexusMenu.G_TOOLS);
         if (t != null) for (int i = t.start(); i < Math.min(t.end(), t.start() + dev.convergence.nexus.Tools.Tool.values().length); i++) {
             var tool = dev.convergence.nexus.Tools.Tool.values()[i - t.start()];

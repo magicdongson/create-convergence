@@ -58,7 +58,8 @@ for w in DATA:
                         "trail_particles": [{"particle_type": trail, "x_addition": 0, "y_addition": -.15 if trail == "stab" else -.1, "z_addition": 0,
                                              "local_yaw": yaw, "pitch_addition": pitch, "roll_set": roll}]})
     a = {"two_handed": True, "pose": "bettercombat:pose_two_handed_" + POSES[w["kind"]], "category": w["kind"], "attacks": attacks,
-         "trail_appearance": {"default_appearance": {"primary": {"color_rgba": rgba(bright, 235), "glows": True}, "secondary": {"color_rgba": rgba(colour, 200), "glows": True}}}}
+         "trail_appearance": {"default_appearance": {"primary": {"color_rgba": rgba(bright, 235), "glows": True}, "secondary": {"color_rgba": rgba(colour, 200), "glows": True}},
+                              "conditional": {}}}  # Better Combat 2.4.0 crashes at the first blow if this list is missing
     with open(os.path.join(out, w["id"] + ".json"), "w", encoding="utf8", newline="\n") as f: json.dump({"attributes": a}, f, indent=1)
 assert len(ROWS) == len(os.listdir(out)), "a weapon has no row"
 

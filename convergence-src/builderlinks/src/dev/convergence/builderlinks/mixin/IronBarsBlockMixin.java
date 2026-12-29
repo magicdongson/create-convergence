@@ -1,8 +1,10 @@
 package dev.convergence.builderlinks.mixin;
 
 import dev.convergence.builderlinks.Panes;
+import dev.convergence.builderlinks.Thin;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
@@ -24,7 +26,17 @@ abstract class IronBarsBlockMixin extends Block {
         if (!side.getAxis().isHorizontal() || !(level instanceof Level l)) return;
         BlockState s = cir.getReturnValue();
         var p = PipeBlock.PROPERTY_BY_DIRECTION.get(side);
-        if (s.is(this) && s.getValue(p) && Panes.isCut(l, pos, side)) cir.setReturnValue(s.setValue(p, false));
+        if (!s.is(this)) return;
+        boolean on = (s.getValue(p) || Thin.meetsPane(l, npos, side.getOpposite())) && !Panes.isCut(l, pos, side);
+        if (on != s.getValue(p)) cir.setReturnValue(s.setValue(p, on));
+    }
+
+    @Inject(method = "getStateForPlacement", at = @At("RETURN"), cancellable = true)
+    private void links$toFrames(BlockPlaceContext ctx, CallbackInfoReturnable<BlockState> cir) {
+        BlockState s = cir.getReturnValue();
+        if (s == null || !s.is(this)) return;
+        for (Direction d : Direction.Plane.HORIZONTAL) if (!s.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d)) && Thin.meetsPane(ctx.getLevel(), ctx.getClickedPos().relative(d), d.getOpposite())) s = s.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d), true);
+        cir.setReturnValue(s);
     }
 
     @Override

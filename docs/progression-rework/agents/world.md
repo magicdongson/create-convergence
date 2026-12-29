@@ -42,3 +42,11 @@ Status: Awaiting integration. Branch `claude/rework-world-f1c674`. The audit is 
 **Open points for the lead**
 - WORLD-042 waits for the three seeds. The change is a commit of its own.
 - WORLD-035, WORLD-036 and WORLD-040 are built as Proposed.
+
+## Night work, 2026-12-29
+- Ores (WORLD-061): `tools/ore_glow.py`, `packpolish` OreGlow. Needs the shader edit sent to **visuals**; without it iron, silver and lead look blue-grey.
+- Pack list and loading time (WORLD-058, WORLD-059): `packpolish` PackList, ZipIndex. 26 rows became 7, a reload went from about 65 to about 20 seconds in the test game.
+- Climbing (WORLD-060): `worldrules` LongClimbMixin. 60 blocks: 11 s up and 9 s down, about 25 and 19 before.
+- Tests: `WorldOres`, `WorldPacks`, `WorldClimb`. Start them with `agent.sh`; WorldOres needs `--shaders` and compares with and without.
+- Not tested: flicker of the ore glow while moving, climbing on a server with lag, vines and other mods' ladders.
+- Summoned horse: `worldrules` SummonedSteed saves itself as its own type; Better Horses had turned it into a normal horse at a relog. Test: `WorldSteed`.

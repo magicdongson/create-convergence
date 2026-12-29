@@ -54,6 +54,10 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 022 were written af
 | WORLD-053 | Panes leave moving Create parts alone | lead | Active |
 | WORLD-054 | Bare branches count as leaves | lead | Active |
 | WORLD-055 | Two augments get a new effect under their old id | lead | Active |
+| WORLD-058 | The pack list leaves out what mods bring themselves | user (the wish), this agent (how) | Active |
+| WORLD-059 | Zip packs get an index of their files | user (the wish), this agent (how) | Active |
+| WORLD-060 | Climbing gets faster after a second and a half | user (the wish), this agent (how) | Active |
+| WORLD-061 | Ores glow fainter and in their own colour | user (the wish), this agent (how) | Active |
 
 ### WORLD-001: Five places count as worlds, three do not
 - Date, status: 2026-12-27, Active
@@ -550,3 +554,57 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 022 were written af
 - Instead of: Turning them off, which leaves dead bays in old backpacks.
 - Where: `packpolish`, Augments, Waterskin
 - To change it: Remove those parts and their texts.
+
+### WORLD-056: A pane in a frame is a pane
+- Date, status: 2026-12-29, Active
+- Decided by: user (the wish), lead (how)
+- Choice: The part with the pane is the upright pane that would stand in that block, cut to the framed shape. It reaches for its neighbours by a pane's rules, and alone it is a post. Shapes that are as thin as a pane keep their form.
+- Why: Whole glass is still there with the glass block, and a pane has to line up with the panes beside it.
+- Instead of: A thin sheet along the face of each shape, which would not meet a normal pane.
+- Where: `builderlinks`, Thin, ThinQuads
+- To change it: `Thin.chunky` says which shapes get thin.
+
+### WORLD-057: The clicked half of a casing gets the block
+- Date, status: 2026-12-29, Active
+- Decided by: user (the wish), lead (how)
+- Choice: A double framed block in a Copycat Casing takes a block on the half that is clicked, and the Framed Hammer takes it off there.
+- Why: The first block went to the first half and the next to the other, so a held button filled both with the same one.
+- Instead of: A longer wait between clicks.
+- Where: `builderlinks`, Frames
+- To change it: `Frames.second`
+
+### WORLD-058: The pack list leaves out what mods bring themselves
+- Date, status: 2026-12-29, Active
+- Decided by: user (the wish), this agent (how)
+- Choice: The screen shows the game's three packs, everything in the resource pack folder, and packs of mods that are on and can be switched off: 7 rows instead of 26. A button "Show all" brings the others back.
+- Why: The rest is always on and cannot be switched off, or changes the look of a single block. They keep their place and keep working.
+- Instead of: Removing them, which breaks mods that need theirs; a fixed list of names, which a new mod would make wrong.
+- Where: `packpolish`, PackList and the mixins in `minecraft`
+- To change it: `PackList.shown`
+
+### WORLD-059: Zip packs get an index of their files
+- Date, status: 2026-12-29, Active
+- Decided by: user (the wish), this agent (how)
+- Choice: `FilePackResources.listResources` gets the files of one folder from a sorted list instead of reading all names of the zip.
+- Why: 95% of the loading work was that loop. Ashen Bundle has 34000 files, and dozens of mods ask for each of its folders. Loading went from about 65 to about 20 seconds in the test game.
+- Instead of: Unpacking Ashen Bundle into a folder, which players would have to download as single files; ModernFix's dynamic resources, which change how other mods load models.
+- Where: `packpolish`, ZipIndex and FilePackResourcesMixin
+- To change it: Take the mixin out of `packpolish.mixins.json`.
+
+### WORLD-060: Climbing gets faster after a second and a half
+- Date, status: 2026-12-29, Active
+- Decided by: user (the wish), this agent (how)
+- Choice: Ladders, scaffolding and everything else that can be climbed: the usual speed for 1.5 seconds, then faster, up to three times after 5 seconds. The last two blocks up go at the usual speed.
+- Why: Short ladders feel as before, and long shafts take less than half the time. Without the slow end a player would be thrown over the edge.
+- Instead of: One higher speed for all ladders.
+- Where: `worldrules`, LongClimbMixin
+- To change it: `WARM`, `FULL` and `MOST` there.
+
+### WORLD-061: Ores glow fainter and in their own colour
+- Date, status: 2026-12-29, Active
+- Decided by: user (the wish), this agent (how)
+- Choice: About a tenth of the light seen before with the shader, less than half without it. Coal and other black ores stay darker than iron; the darkest, lead, hardly shows. The shader's night vision leaves glowing pixels alone, and without the shader the glow is the ore's own picture, darkened.
+- Why: The shader paints very dim light blue and brightens it, so a fainter glow alone would be bluer. Without the shader the game's weak light is warm and turned diamond brown.
+- Instead of: Switching the night vision off, which changes every dark place.
+- Where: `tools/ore_glow.py`, `packpolish` OreGlow; in the shader `composite`, `composite4` and `composite11` (**visuals**). This changes the numbers of VISUALS-079, not its idea.
+- To change it: `PLAIN`, `MAGIC`, `STRONGEST` and `SEEN` in the script, then run it again.

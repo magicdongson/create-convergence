@@ -51,6 +51,10 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 011 and 016 were wr
 | QA-045 | Frames are measured in three rounds | this agent |
 | QA-046 | The server asks often and waits long | user (the wish), this agent (how) |
 | QA-047 | 30 frames in the background, 10 minimized | user (the wish), this agent (how) |
+| QA-048 | Texture copies that a driver refuses go through a framebuffer | this agent |
+| QA-049 | The kinds of recipes without a book are named, not filtered | this agent |
+| QA-050 | Three libraries repaired from outside | this agent |
+| QA-051 | What stays in the log | this agent |
 
 ### QA-001: One command, on copies
 - Date, status: 2026-12-27, Active
@@ -474,3 +478,57 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 011 and 016 were wr
 - Instead of: Changing `pauseOnLostFocus`, which has no effect on a server. Blaming a mod without proof.
 - Where: `steadyconnection/.../Client.java`
 - To change it: `config/steadyconnection-client.toml`, or Mods > Steady Connection. 0 switches a limit off.
+
+### QA-048: Texture copies that a driver refuses go through a framebuffer
+- Date, status: 2026-12-29, Active
+- Decided by: this agent
+- Choice: Weather Glass makes its texture in the format of the block atlas. Every direct copy between textures that the pack makes (Iris, Weather Glass, Veil) is checked once; what the driver refuses is copied through a framebuffer from then on. Two different kinds of depth never go the direct way. Voxel Sprout's copy of the depth takes the stencil along, and is left out when the shader pack draws smaller than the screen, because `LateDepth` has already put the depth there.
+- Why: The formats were read in the game. Block atlas: plain RGBA (0x1908). Weather Glass: RGBA8 (0x8058); AMD calls that "internalFormat mismatch", NVIDIA accepts it. The flood in the log was Voxel Sprout: it attached only the depth of a texture that also has a stencil, so nothing was ever copied (0 of 921600 depths before, all of them now) and each frame with an outline wrote an error, 3333 lines in one session. NVIDIA copies 24 bit depth to 32 bit without an error, but the values are wrong (48 of 64 pixels). Not tried on an AMD card.
+- Instead of: Hiding the message in the log: the copy would still not arrive.
+- Where: `shaderfixes`: `GlCopies`, `Copy*Mixin`; test `Copies`
+- To change it: The mixins are listed one by one in `shaderfixes.mixins.json`.
+
+### QA-049: The kinds of recipes without a book are named, not filtered
+- Date, status: 2026-12-29, Active
+- Decided by: this agent
+- Choice: Every kind of recipe a mod adds is given the category "unknown", which is what Minecraft uses for it anyway. A mod's own category wins.
+- Why: 78 warnings at each join, now none. The recipe book shows the same as before.
+- Instead of: A log filter.
+- Where: `shaderfixes`: `RecipeKinds`
+- To change it: Remove the listener in `ShaderFixes`.
+
+### QA-050: Three libraries repaired from outside
+- Date, status: 2026-12-29, Active
+- Decided by: this agent
+- Choice: Nexus Lib keeps an item once it has found it. ntgl lists a folder once for each load, not once for each gun, and takes the server's projectiles on a player's side too. Iron's Spells' question whether the ring of invisibility is worn is answered once a tick while drawing.
+- Why: Measured in the full pack, before and after: memory made with the inventory open 357 to 202 MB/s, while joining 805 to 485 MB/s. ntgl's list lost the server's projectiles with an error at each join. The ring was asked for each creature drawn and for each dot on the map, 5.4% of the drawing thread near animals.
+- Instead of: Changing their settings: there are none for this. Removing the mods.
+- Where: `shaderfixes`: `NexusLibNamesMixin`, `NtglListOnceMixin`, `NtglProjectilesMixin`, `IronsCurioOnceMixin`; tests `Copies`, `Hot`
+- To change it: The mixins are listed one by one in `shaderfixes.mixins.json`.
+
+### QA-051: What stays in the log
+- Date, status: 2026-12-29, Active
+- Decided by: this agent
+- Choice: These lines stay: Ars Nouveau's "Overwriting non-null config" at a join (it takes the server's settings), Flywheel "fell back to off" (a shader pack is on), missing models, sprites and sounds inside other authors' jars, five animations GeckoLib cannot read, file names it finds improper.
+- Why: They come once at a start or a join, not while playing, and name faults in files we may not ship changed. None of them stops anything we could find.
+- Instead of: A log filter, or changed copies of their files.
+- Where: -
+- To change it: -
+
+### QA-052: What the open test areas ask for, and the Momentum enchantment
+- Date, status: 2026-12-29, Active
+- Decided by: this agent
+- Choice: A gearbox counts as a full block like a casing, so panes do not have to join it. The two sickles of Legendary Monsters are not asked for. The Momentum enchantment of Better Horses says what it does: the horse builds up its charge 25% faster per level.
+- Why: The gearbox is missing from `builderlinks:panes_ignore`, and it looks like a casing. The installed Legendary Monsters has names and models for its sickles, but no such items. Momentum was the only one of 26701 tooltips that failed; the number is read from `HorseCombat` in the installed jar.
+- Instead of: Changing the pack so that a wrong test passes.
+- Where: `nexustest`: `World2`; `nexus/res/assets/nexus/lang/en_us.json`
+- To change it: The line `nexus.describe.enchantment.icys-better-horses.momentum`.
+
+### QA-053: After an AMD player's log: the copy of the frost stays the fast one, Wayland is not asked to move the pointer
+- Date, status: 2026-12-29, Active
+- Decided by: this agent
+- Choice: Weather Glass keeps its copy on the graphics card, with its texture in the atlas's own format (QA-048). `gpuCopies` stays on. On Wayland Minecraft no longer asks for the pointer to be moved. Nothing is done for AstemirLib's `blitDepth` line or for Sable's UDP line.
+- Why: The log (Radeon RX 7900 XT, Mesa) has 308634 lines of the frost's copy and 3126 of Voxel Sprout's, 98% of it. Mesa's source compares the formats the program asked for: the same one passes, RGBA8 against plain RGBA does not. QA-048 blamed Voxel Sprout for the AMD flood; there it was the frost, on NVIDIA it was Voxel Sprout. Wayland never moves the pointer for a program, so the call only wrote three lines each time. AstemirLib reads an error another copy left behind: the driver names each failing call and no blit is among them. Sable goes on over TCP by itself.
+- Instead of: `gpuCopies` off, which also works. A log filter.
+- Where: `shaderfixes`: `CopyWeatherGlassStagingMixin`, `WaylandCursorMixin`; test `Frost`
+- To change it: The mixins are listed one by one in `shaderfixes.mixins.json`.

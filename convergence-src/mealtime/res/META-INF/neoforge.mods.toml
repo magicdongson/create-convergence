@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="GPL-3.0-only (code), CC BY-NC-ND 4.0 (assets/food)"
+
+[[mods]]
+modId="mealtime"
+version="1.0.0"
+displayName="Mealtime"
+authors="Create: Convergence, after ImmersiveEating by XianYue"
+credits="Kaleidoscope: ImmersiveEating by XianYue; dishes by the Immersive_Eating Team"
+description='''Eating animations in first person for every food and drink. Off by default: Options > Accessibility > Eating Animations.'''
+
+[[dependencies.mealtime]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.mealtime]]
+modId="geckolib"
+type="optional"
+versionRange="[4.8,5)"
+ordering="AFTER"
+side="CLIENT"

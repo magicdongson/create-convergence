@@ -25,6 +25,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import xfacthd.framedblocks.api.model.data.FramedBlockData;
@@ -37,7 +38,7 @@ import xfacthd.framedblocks.common.block.IFramedDoubleBlock;
  */
 public final class Glass {
     /** One framed shape with one camo: a framed block is one of these, a double one two. */
-    private record Part(BlockState shape, BlockState camo, ModelData data) {}
+    private record Part(BlockState shape, BlockState camo, ModelData data, boolean glass) {}
 
     private static void parts(BlockState shape, ModelData data, List<Part> out) {
         if (data == null) return;
@@ -48,7 +49,11 @@ public final class Glass {
             return;
         }
         FramedBlockData d = data.get(FramedBlockData.PROPERTY);
-        out.add(new Part(shape, d == null || d.getCamoContent().isEmpty() ? null : d.getCamoContent().getAppearanceState(), data));
+        ThinQuads.Look look = data.get(ThinQuads.LOOK);
+        var pane = data.get(Thin.PANE);
+        BlockState camo = look != null ? look.pane() : pane != null && shape.getBlock() instanceof IronBarsBlock ? pane.defaultBlockState()
+                : d == null || d.getCamoContent().isEmpty() ? null : d.getCamoContent().getAppearanceState();
+        out.add(new Part(shape, camo, data, camo != null && (camo.getBlock() instanceof IronBarsBlock || PaneCamo.glass(camo))));
     }
 
     /** @param look the framed block that is seen, data what its model gets */
@@ -56,7 +61,7 @@ public final class Glass {
         List<Part> parts = new ArrayList<>(2);
         if (ContinuityConfig.INSTANCE.connectedTextures.get() && ContinuityFeatureStates.get().getConnectedTexturesState().isEnabled()) parts(look, data, parts);
         Part first = null;
-        for (Part p : parts) if (first == null && p.camo != null && PaneCamo.glass(p.camo)) first = p;
+        for (Part p : parts) if (first == null && p.glass) first = p;
         Join join = JOIN.get();
         if (first == null || join.level != null) {
             VanillaModelEncoder.emitBlockQuads(model, state, rand, ctx);
@@ -120,7 +125,7 @@ public final class Glass {
         void part(Part p) {
             if (p == part) return;
             part = p;
-            rules = p.camo != null && PaneCamo.glass(p.camo) ? QuadProcessors.getCache(p.camo) : null;
+            rules = p.glass ? QuadProcessors.getCache(p.camo) : null;
         }
 
         @Override

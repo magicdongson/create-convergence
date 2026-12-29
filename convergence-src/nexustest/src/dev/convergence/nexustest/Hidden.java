@@ -61,7 +61,7 @@ final class Hidden {
             p.teleportTo(p.serverLevel(), o.getX() + .5, o.getY(), o.getZ() + .5, 0, 10);
         });
         sleep(600);
-        shaft(); standing(); panes(); paneCamo(); every(); pictures(); glass();
+        shaft(); standing(); halves(); panes(); paneCamo(); thin(); every(); pictures(); glass(); thinPictures();
     }
 
     static void shaft() {
@@ -78,7 +78,7 @@ final class Hidden {
         check("nothing was placed beside it", st(a.north()).isAir());
         var before = server(p -> ICopycatEncasedBlock.getMaterial(p.serverLevel(), a));
         front(a);
-        check("the same block again turns it and costs nothing", server(p -> ICopycatEncasedBlock.getMaterial(p.serverLevel(), a)) != before && held() == 2);
+        check("the same block again turns it and costs nothing: " + before + " to " + server(p -> ICopycatEncasedBlock.getMaterial(p.serverLevel(), a)) + ", left " + held(), server(p -> ICopycatEncasedBlock.getMaterial(p.serverLevel(), a)) != before && held() == 2);
         hold("minecraft:grass_block", 4, null);
         front(a);
         check("the frame takes a camo: " + slook(a) + ", left " + held(), slook(a).equals("framed_slope/grass_block") && held() == 3);
@@ -104,10 +104,11 @@ final class Hidden {
         front(a);
         check("put back it still has the camo: " + slook(a), slook(a).equals("framed_slope/grass_block"));
         gone();
+        hold("minecraft:iron_pickaxe", 1, null);
         srv(p -> p.gameMode.destroyBlock(a));
         sleep(300);
         String drops = server(p -> { var l = new java.util.TreeMap<String, Integer>(); for (var e : p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, p.getBoundingBox().inflate(20))) l.merge(e.getItem().getHoverName().getString(), e.getItem().getCount(), Integer::sum); for (ItemStack s : p.getInventory().items) if (!s.isEmpty()) l.merge(s.getHoverName().getString(), s.getCount(), Integer::sum); return l.toString(); });
-        check("broken it drops the shaft and the slope once: " + drops, drops.equals("{Framed Slope=1, Shaft=1}"));
+        check("broken it drops the shaft and the slope once: " + drops, drops.replace("Iron Pickaxe=1, ", "").equals("{Framed Slope=1, Shaft=1}"));
         gone();
         // the casing mod's own way still works
         put(a, sh); hold("createcopycatcasing:copycat_casing", 1, null); front(a);
@@ -148,6 +149,156 @@ final class Hidden {
         check("a pipe in its casing too: " + slook(a), slook(a).equals("framed_slab/air"));
         put(a, Blocks.AIR.defaultBlockState());
         gone();
+    }
+
+    /** A double framed block in a casing takes another block on each half, by where it is clicked. */
+    static void halves() {
+        BlockPos a = o.offset(0, 1, 3);
+        String[][] all = {{"framed_double_slab", "UP", "DOWN"}, {"framed_double_slope", "UP", "DOWN"}, {"framed_double_panel", "NORTH", "SOUTH"}, {"framed_double_stairs", "UP", "DOWN"}};
+        for (String[] t : all) for (int turn = 0; turn < 2; turn++) {
+            Direction one = Direction.valueOf(t[1 + turn]), two = one.getOpposite();
+            srv(p -> { for (BlockPos b : BlockPos.betweenClosed(a.offset(-1, -1, -1), a.offset(1, 1, 1))) p.serverLevel().setBlock(b, Blocks.AIR.defaultBlockState(), 2); });
+            look(a, "copycat_encased_shaft", Direction.Axis.X, one(t[0]));
+            sleep(250);
+            hold("minecraft:stone_bricks", 4, null);
+            use(a, one, .5 + one.getStepX() * .5, .5 + one.getStepY() * .5, (t[1].equals("UP") ? .75 : .5) + one.getStepZ() * .5);
+            use(a, one, .5 + one.getStepX() * .5, .5 + one.getStepY() * .5, (t[1].equals("UP") ? .75 : .5) + one.getStepZ() * .5);
+            check(t[0] + " " + one + " takes one block on that half, and the next goes beside it: " + slook(a) + ", left " + held(), held() == 2 && slook(a).contains("stone_bricks") && slook(a).contains("air"));
+            hold("minecraft:oak_planks", 4, null);
+            use(a, two, .5 + two.getStepX() * .5, .5 + two.getStepY() * .5, (t[1].equals("UP") ? .75 : .5) + two.getStepZ() * .5);
+            check("  and another on the other: " + slook(a) + " " + clook(a) + ", left " + held(), held() == 3 && slook(a).contains("stone_bricks") && slook(a).contains("oak_planks") && slook(a).equals(clook(a)));
+            String drawn = client(() -> {
+                BlockState s = mc.level.getBlockState(a);
+                var model = mc.getBlockRenderer().getBlockModel(s);
+                var data = model.getModelData(mc.level, a, s, mc.level.getBlockEntity(a).getModelData());
+                var rnd = net.minecraft.util.RandomSource.create(1);
+                var names = new java.util.TreeSet<String>();
+                for (var l : model.getRenderTypes(s, rnd, data)) for (int d = -1; d < 6; d++) for (var q : model.getQuads(s, d < 0 ? null : Direction.values()[d], rnd, data, l)) names.add(q.getSprite().contents().name().getPath());
+                return names.toString();
+            });
+            check("  both are drawn: " + drawn, drawn.contains("stone_bricks") && drawn.contains("oak_planks"));
+            hold("framedblocks:framed_hammer", 1, null);
+            run(() -> mc.player.setShiftKeyDown(false));
+            use(a, one, .5 + one.getStepX() * .5, .5 + one.getStepY() * .5, (t[1].equals("UP") ? .75 : .5) + one.getStepZ() * .5);
+            check("  the hammer takes that one off again: " + slook(a), !slook(a).contains("stone_bricks") && slook(a).contains("oak_planks"));
+            srv(p -> { for (BlockPos b : BlockPos.betweenClosed(a.offset(-1, -1, -1), a.offset(1, 1, 1))) p.serverLevel().setBlock(b, Blocks.AIR.defaultBlockState(), 2); });
+            gone();
+        }
+    }
+
+    static net.minecraft.world.phys.shapes.VoxelShape touch(BlockPos at) { return server(p -> p.serverLevel().getBlockState(at).getCollisionShape(p.serverLevel(), at, net.minecraft.world.phys.shapes.CollisionContext.empty())); }
+    static double volume(net.minecraft.world.phys.shapes.VoxelShape s) { double v = 0; for (var b : s.toAabbs()) v += b.getXsize() * b.getYsize() * b.getZsize(); return v; }
+    static void real(BlockPos at, String id) { srv(p -> p.serverLevel().setBlock(at, Block.updateFromNeighbourShapes(block(id).defaultBlockState(), p.serverLevel(), at), 3)); }
+    static BlockState one(String id) { return block("framedblocks:" + id).defaultBlockState(); }
+
+    /** A pane in a frame is as thin as a pane, and the two kinds hold on to each other. */
+    static void thin() {
+        BlockPos a = o.offset(0, 1, 3);
+        String gp = "minecraft:glass_pane";
+        srv(p -> { for (BlockPos b : BlockPos.betweenClosed(a.offset(-3, -1, -2), a.offset(3, 3, 3))) p.serverLevel().setBlock(b, Blocks.AIR.defaultBlockState(), 2); });
+        for (String id : new String[] {"framed_cube", "framed_slab", "framed_double_slab", "framed_slope", "framed_double_slope"}) {
+            real(a.west(), gp); real(a.east(), gp);
+            BlockState s = one(id);
+            framed(a, s, id.contains("double") ? new String[] {gp, gp} : new String[] {gp});
+            sleep(250);
+            check(id + ": the panes on both sides reach for it: " + side(st(a.west()), Direction.EAST) + side(st(a.east()), Direction.WEST), side(st(a.west()), Direction.EAST) && side(st(a.east()), Direction.WEST) && side(cst(a.west()), Direction.EAST));
+            var t = touch(a);
+            check("  it is thin and goes from side to side: " + t.bounds() + " " + volume(t), t.max(Direction.Axis.Z) - t.min(Direction.Axis.Z) < .13 && t.min(Direction.Axis.X) == 0 && t.max(Direction.Axis.X) == 1 && volume(t) < .126);
+            check("  the player's game agrees", client(() -> mc.level.getBlockState(a).getShape(mc.level, a).bounds()).equals(t.bounds()));
+            String d = drawn(a);
+            check("  it is drawn thin: " + d, !d.startsWith("0") && d.contains("glass"));
+            if (id.equals("framed_cube")) {
+                hold("create:wrench", 1, null);
+                use(a, Direction.NORTH, .9, .5, .4375);
+                check("  the wrench parts them: " + touch(a).bounds(), touch(a).max(Direction.Axis.X) < .6 && !side(st(a.east()), Direction.WEST));
+                use(a, Direction.EAST, .5625, .5, .5);
+                check("  and joins them again", touch(a).max(Direction.Axis.X) == 1 && side(st(a.east()), Direction.WEST));
+                put(a.east(), Blocks.AIR.defaultBlockState());
+                hold(gp, 1, null);
+                use(a.east().below().below(), Direction.UP, .5, 1, .5);
+                real(a.east(), gp);
+            }
+            hold("framedblocks:framed_hammer", 1, null);
+            srv(p -> ((FramedBlockEntity) p.serverLevel().getBlockEntity(a)).setCamo(xfacthd.framedblocks.api.camo.empty.EmptyCamoContainer.EMPTY, false));
+            put(a, Blocks.AIR.defaultBlockState());
+            check("  broken, they let go", !side(st(a.west()), Direction.EAST) && !side(st(a.east()), Direction.WEST));
+        }
+        framed(a, one("framed_double_slab"), "minecraft:stone_bricks", gp);
+        var t = touch(a);
+        check("only the half with the pane is thin: " + t.toAabbs(), volume(t) > .5 && volume(t) < .57);
+        put(a, Blocks.AIR.defaultBlockState());
+        framed(a, one("framed_slab"), "minecraft:glass");
+        check("whole glass stays thick", Math.abs(volume(touch(a)) - .5) < 1e-6);
+        put(a, Blocks.AIR.defaultBlockState()); put(a.west(), Blocks.AIR.defaultBlockState()); put(a.east(), Blocks.AIR.defaultBlockState());
+        put(a.east().below().below().above(), Blocks.AIR.defaultBlockState());
+        gone();
+        // every shape in the list, with panes on both parts between two blocks
+        var bad = new java.util.TreeSet<String>();
+        put(a.west(), Blocks.STONE.defaultBlockState()); put(a.east(), Blocks.STONE.defaultBlockState());
+        int n = 0;
+        for (Block b : BuiltInRegistries.BLOCK) {
+            if (!b.defaultBlockState().is(Frames.SHAPES)) continue;
+            framed(a, b.defaultBlockState(), server(p -> { p.serverLevel().setBlock(a, b.defaultBlockState(), 2); return p.serverLevel().getBlockEntity(a) instanceof IFramedDoubleBlockEntity; }) ? new String[] {gp, gp} : new String[] {gp});
+            sleep(60); n++;
+            String id = BuiltInRegistries.BLOCK.getKey(b).getPath(), d = drawn(a);
+            boolean chunky = dev.convergence.builderlinks.Thin.anyThin(server(p -> dev.convergence.builderlinks.Thin.parts((FramedBlockEntity) p.serverLevel().getBlockEntity(a))));
+            if (d.startsWith("0")) bad.add(id + ": " + d); else if (!chunky) log("not thinned: " + id); else if (touch(a).isEmpty()) bad.add(id + ": no shape");
+        }
+        check("all " + n + " shapes are drawn with panes " + bad, bad.isEmpty());
+        put(a, Blocks.AIR.defaultBlockState()); put(a.west(), Blocks.AIR.defaultBlockState()); put(a.east(), Blocks.AIR.defaultBlockState());
+        gone();
+    }
+
+    /** How many faces, and which pictures are on them. */
+    static String drawn(BlockPos a) {
+        return client(() -> {
+            try {
+                BlockState s = mc.level.getBlockState(a);
+                var model = mc.getBlockRenderer().getBlockModel(s);
+                var data = model.getModelData(mc.level, a, s, mc.level.getBlockEntity(a).getModelData());
+                var rnd = net.minecraft.util.RandomSource.create(1);
+                var names = new java.util.TreeSet<String>();
+                int n = 0;
+                for (var l : model.getRenderTypes(s, rnd, data)) for (int d = -1; d < 6; d++) for (var q : model.getQuads(s, d < 0 ? null : Direction.values()[d], rnd, data, l)) { n++; names.add(q.getSprite().contents().name().getPath()); }
+                return n + " " + names;
+            } catch (Throwable x) { x.printStackTrace(); return "0 " + x; }
+        });
+    }
+
+    /** Normal panes on the left of each row, framed ones on the right. */
+    static void thinPictures() {
+        srv(p -> { for (var e : p.serverLevel().getEntities(p, p.getBoundingBox().inflate(60))) e.discard(); });
+        srv(p -> { p.setGameMode(GameType.CREATIVE); p.getInventory().clearContent(); p.getAbilities().flying = true; p.onUpdateAbilities(); for (BlockPos b : BlockPos.betweenClosed(o.offset(-12, 0, 1), o.offset(12, 8, 12))) p.serverLevel().setBlock(b, Blocks.AIR.defaultBlockState(), 2); });
+        run(() -> mc.options.hideGui = true);
+        String[] kinds = {"minecraft:glass_pane", "create:framed_glass_pane", "minecraft:red_stained_glass_pane"};
+        for (int k = 0; k < 3; k++) for (int y = 0; y < 3; y++) {
+            int x = 7 - k * 5;
+            for (int i = 0; i < 2; i++) real(o.offset(x - i, y, 5), kinds[k]);
+            for (int i = 2; i < 4; i++) framed(o.offset(x - i, y, 5), one("framed_cube"), kinds[k]);
+        }
+        look(.5, .6, -1.5, 0, 4, "thin_walls");
+        look(4.5, 2.2, 1.5, 0, 28, "thin_near");
+        srv(p -> { for (BlockPos b : BlockPos.betweenClosed(o.offset(-12, 0, 1), o.offset(12, 8, 12))) p.serverLevel().setBlock(b, Blocks.AIR.defaultBlockState(), 2); });
+        // a gable: stone below, pane above, and shapes between panes
+        String gp = "minecraft:glass_pane";
+        BlockState slope = one("framed_double_slope");
+        framed(o.offset(6, 1, 5), slope.rotate(net.minecraft.world.level.block.Rotation.CLOCKWISE_90), "minecraft:stone_bricks", gp);
+        real(o.offset(5, 1, 5), gp); real(o.offset(4, 1, 5), gp);
+        framed(o.offset(3, 1, 5), slope.rotate(net.minecraft.world.level.block.Rotation.COUNTERCLOCKWISE_90), "minecraft:stone_bricks", gp);
+        String[] ids = {"framed_double_slab", "framed_double_stairs", "framed_double_panel"};
+        for (int i = 0; i < ids.length; i++) {
+            BlockPos at = o.offset(0 - i * 3, 1, 5);
+            real(at.east(), gp); framed(at, one(ids[i]), "minecraft:stone_bricks", gp); real(at.west(), gp);
+        }
+        String[] single = {"framed_slope", "framed_stairs", "framed_slab", "framed_panel", "framed_pane"};
+        for (int i = 0; i < single.length; i++) { BlockPos at = o.offset(6 - i * 3, 3, 5); real(at.east(), gp); framed(at, one(single[i]), gp); real(at.west(), gp); }
+        for (int x = 0; x < 3; x++) look(o.offset(1 - x, 5, 5), "copycat_encased_shaft", Direction.Axis.X, one("framed_cube"), gp);
+        real(o.offset(2, 5, 5), gp); real(o.offset(-2, 5, 5), gp);
+        look(.5, 1.6, -2.5, 0, 0, "thin_shapes");
+        look(3.5, 3.4, 1.5, 0, 35, "thin_shapes_near");
+        look(-3.5, 3.4, 1.5, 0, 35, "thin_shapes_near2");
+        run(() -> mc.options.hideGui = false);
+        srv(p -> p.setGameMode(GameType.SURVIVAL));
     }
 
     static boolean side(BlockState s, Direction d) { return s.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d)); }

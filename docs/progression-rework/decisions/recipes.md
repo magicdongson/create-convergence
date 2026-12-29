@@ -514,3 +514,21 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 019 and 028 were wr
 - Instead of: Melon and pumpkin, whose slices can be put together again: a free seed each time round. Coconuts plant themselves. Golden and honeyed apples, carrots and root fruit have no seed of their own.
 - Where: data map `wildorchard:bonus_seed`, `BonusSeed.java`, `ChoppingBoardMixin`, `create/` recipes from `wildorchard/data.py`; test `Play`, part `seeds`
 - To change it: `BONUS_SEED` in `data.py`, or the data map in a data pack for the board.
+
+### RECIPES-052: Kaleidoscope's stations up close: an own mod, and every click stays Kaleidoscope's own use
+- Date, status: 2026-12-29, Active
+- Decided by: user (the wish: Hands-On Delight for Kaleidoscope Cookery), this agent (how)
+- Choice: A new mod, Kitchen Hands, on the station library Diegesis that Hands-On Delight uses too. A click at a station is the same use of the block as before, only with the stack on the cursor instead of the one in the hand. Wok, stockpot, chopping board, millstone, steamer, shawarma spit, bamboo tray and teapot open; the recipe book beside them reads the game's own recipes.
+- Why: Hands-On Delight knows only Farmer's Delight and its addons. Because Kaleidoscope's own code does the work, recipes, pack rules, wear of tools, advancements and claims need no second version, and deployers, pipes and contraptions never see a difference.
+- Instead of: A copy of each station's rules in slots of its own, as Hands-On Delight has for Farmer's Delight: twice the rules, and each update of Kaleidoscope could break them.
+- Where: `convergence-src/kitchenhands`; tests `Kitchen` (machines) and `KitchenByHand`
+- To change it: `config/kitchenhands-client.toml` turns off any station for one player
+
+### RECIPES-053: What does not open up close
+- Date, status: 2026-12-29, Active
+- Decided by: this agent
+- Choice: Stove, oil pot, grease crock, kitchenware racks, kitchen shelf, fruit basket and placed dishes stay one click. Nothing opens while sneaking or eating, with a steamer, tray or recipe sheet in the hand that belongs on the block, or at a teapot whose tea is ready.
+- Why: Those are one click today; a camera flight would only make them slower. Eating belongs to Immersive Eating.
+- Instead of: A station for every block of the mod.
+- Where: `KitchenHands.opens`, item tag `kitchenhands:own_use`
+- To change it: The tag for items, `opens` for the rest

@@ -1,5 +1,59 @@
 # Changelog
 
+## 29 December 2026: Cook up close, livelier hands, calmer glass and thin panes
+
+**Before you join the server, close the game and run the install command again.** This update adds Punchy, Hands-On Delight and its library Diegesis, and four small mods of our own. The server needs all of them except Punchy, Hand Fit and Mealtime.
+
+### Fighting and tools
+
+- **Fixed a crash when swinging one of the 17 combined weapons**, such as the Gravewarden.
+- **Horses, donkeys and zebras no longer hurt players**, and they no longer fight for their owner. A ridden charge can still hit monsters.
+- **Press the tool slot key while looking at a mob to pull out your sword.** Without a sword you get your axe, then your knife. It ignores your own pets and your mount.
+- **Tools in your tool slots now show on your body.** Click the eye on a slot to hide one. Big weapons such as The Incinerator now show on your back too.
+- **Repairing a tool head in the press takes half the metal**, rounded up. That goes for broken and worn ones.
+- **Punchy** is new: livelier hands in first person. F8 opens its menu, and Alt+Y inspects the item you hold.
+
+### Cooking and eating
+
+- **Cook up close with Hands-On Delight.** The stations of Kaleidoscope Cookery and Farmer's Delight now open right in the world. In Kaleidoscope's kitchen you hold and move the shovel to stir, or the knife to cut. A recipe book beside each Kaleidoscope station puts the ingredients in with a click.
+- Sneak to use a block the old way. Deployers and other machines work as before.
+- **Eating animations for every food and drink.** They are off by default: turn them on in Options > Accessibility > Eating Animations. Eating takes as long as before. Based on Kaleidoscope: ImmersiveEating by XianYue and the Immersive_Eating Team, whose own animations are used for 23 dishes.
+
+### Magic
+
+- **Three new magic skills:** Deep Reserves for more mana, Spell Focus for a little more spell power, and Thrifty Caster for faster mana and cheaper vis.
+- The horse of the Summon Horse spell no longer turns into an ordinary horse when you leave the game and come back.
+- **The Boots of the Traveller now help all three magic mods.** They give 100 mana and 4% spell power for Iron's Spells and Ars Nouveau, and make Thaumaturge's vis costs 3% lower. They go well with the void robe, crimson robe and fortress armor, which have no boots. Boots you already have change too.
+- **Vis discounts are no longer cut short.** Some mixes of magic armor lost 1% to a rounding mistake. A full Thaumaturge's robe now gives its full 8%, not 7%.
+
+### Building and getting around
+
+- **A glass pane in a framed block is now as thin as a pane.** Only the part you put it on gets thin. The other half of a double block stays as it is. To get whole glass, use the glass block. This also changes panes you already put in framed blocks.
+- **Framed panes and normal panes now connect to each other.** Like a normal pane, a framed one shows only a post until there is something beside it to connect to. The Create wrench disconnects them side by side too.
+- **Double framed blocks in a Copycat Casing take a different block on each half.** The half you click gets the block. Holding the button no longer fills both halves with the same one.
+- Right-clicking a casing with the same framed block again now turns more shapes.
+- The Framed Hammer takes the block off the half you click, also in a casing.
+- **The Create wrench turns or picks up 100 more blocks from Create addons**, such as storage terminals, grow lights, steel and bronze blocks and thaumium fittings.
+- **Ladders and scaffolding get faster when you climb for a while**, up to three times as fast after five seconds.
+- **One step of the scroll wheel now moves one item**, never two or three.
+
+### Looks
+
+- **Frosted windows no longer flicker** when a shader pack is on.
+- **The flickering line at the top edge of the window is gone.**
+- **Ores glow much more faintly in the dark, and in their own colour** instead of blue.
+- Shelves, chopping boards, trapdoors and other small blocks no longer cast black shadows beside a lantern.
+- The shader no longer paints snow on the ground. You can turn it back on in the shader settings.
+
+### Faster and quieter
+
+- **Resource packs load about three times as fast.**
+- **The resource pack list shows only the packs that matter.** The button "Show all" brings the others back.
+- The log no longer fills up with graphics errors. On AMD cards, frost on windows should now show as well; nobody has tried that on an AMD card yet.
+- The game uses less memory while joining, with the inventory open and near animals.
+- Joining a server no longer causes an error from the gun mod. On Linux with Wayland, closing a screen should no longer write errors to the log.
+- The Momentum enchantment for horseshoes now says what it does.
+
 ## 28 December 2026, third update: Better Combat, new weapon sounds, hidden shafts and glass
 
 **Before you join the server, close the game and run the install command again.** This update adds Better Combat, Cut Through, Puzzles Lib, Create: Copycat Casing, Builder Links and Pack Polish. The server needs the new mods too, except Cut Through and Puzzles Lib.
@@ -58,7 +112,7 @@
 ### Glass in framed blocks connects
 
 - **Framed blocks with a glass camo now connect** to each other and to real glass beside them, like the glass itself does. This works for plain and stained glass and for Create's glass and windows, and also for slabs, panels, stairs and double shapes.
-- **Glass panes work on framed blocks.** Right-click a framed block with a pane to give it that pane's glass. Taking the camo off gives the pane back.
+- **Glass panes work on framed blocks.** Right-click a framed block with a pane to use it. Taking the camo off gives the pane back.
 
 ## 28 December 2026, second update: Better Horses 2.5 and zebras
 

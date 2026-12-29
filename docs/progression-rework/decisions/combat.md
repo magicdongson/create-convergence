@@ -62,6 +62,11 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 011 were written af
 | COMBAT-056 | The Rift Stalker stays immune to arrows | Active |
 | COMBAT-058 | Better Combat with data of our own for every weapon | lead | Active |
 | COMBAT-059 | Wide swings do less to each foe | lead | Active |
+| COMBAT-060 | Horses leave players alone | Active |
+| COMBAT-061 | A blow without a list of trails no longer stops the game | Active |
+| COMBAT-062 | Punchy keeps Better Combat's own blows | Active |
+| COMBAT-063 | Punchy leaves hands that another mod draws | Active |
+| COMBAT-064 | Keys of Punchy | Active |
 
 ### COMBAT-001: World tiers: seven, with deeds and names
 - Date, status: 2026-12-27, Active
@@ -595,3 +600,48 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 011 were written af
 - Instead of: The values of Better Combat: 50% at five foes, 20% faster, 100%.
 - Where: `config/bettercombat/server.json5`
 - To change it: The same file.
+
+### COMBAT-060: Horses leave players alone
+- Date, status: 2026-12-29, Active
+- Decided by: user (the rule), combat (how)
+- Choice: Horses never hurt a player and never fight for their owner. A ridden charge still hurts monsters.
+- Why: The user asked for it. Both switches exist in the mod, and all its horses go through them, also our zebra.
+- Instead of: A mixin of our own.
+- Where: `config/icys-better-horses.json`: `horse_pvp`, `horse_defend`
+- To change it: Set either to "yes".
+
+### COMBAT-061: A blow without a list of trails no longer stops the game
+- Date, status: 2026-12-29, Active
+- Decided by: combat
+- Choice: Our 17 combined weapons get the missing list, and Better Combat also accepts a weapon that has none.
+- Why: The game stopped at the first blow of these weapons, because Better Combat expects the list. The second part covers weapons of mods added later.
+- Instead of: Only one of the two.
+- Where: `combine/tools/attacks.py`, `combine/.../TrailMixin.java`
+- To change it: Take the mixin out once Better Combat fixes it.
+
+### COMBAT-062: Punchy keeps Better Combat's own blows
+- Date, status: 2026-12-29, Active
+- Decided by: combat
+- Choice: The switch "Better Combat" in Punchy stays off, as it is in a new game. During a blow the hand moves as Better Combat says, before and after it as Punchy says.
+- Why: Switched on, all weapons get the same few blows, also our combined ones.
+- Instead of: Punchy's blows; its extra resource pack, which is another download.
+- Where: default of Punchy, no file in the pack
+- To change it: Punchy's own menu.
+
+### COMBAT-063: Punchy leaves hands that another mod draws
+- Date, status: 2026-12-29, Active
+- Decided by: combat
+- Choice: A small mod for players only, `handfit`: Punchy steps aside for guns, wands, the thaumometer, cannons, spears and shields with moves of their own. Also for big models that sat in the player's face: most weapons of Cataclysm and Legendary Monsters, the machine tools of Immersive Engineering, a few of Ars Nouveau. Its sleeves show the armor that Cosmetic Armor shows.
+- Why: Punchy draws its hand even when another mod already drew one, so there would be two.
+- Instead of: A list of items by hand; leaving these items broken.
+- Where: `convergence-src/handfit`
+- To change it: A name in `OwnLook.java`, or take the mod out.
+
+### COMBAT-064: Keys of Punchy
+- Date, status: 2026-12-29, Active
+- Decided by: combat
+- Choice: Menu on F8, looking at the item on Alt+Y.
+- Why: F8 is its own key. Its other one, I, already opens the skills.
+- Instead of: Its defaults.
+- Where: `config/nexus-default-keys.txt`
+- To change it: The same file, or Controls.

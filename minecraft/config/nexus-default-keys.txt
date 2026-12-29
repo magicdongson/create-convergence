@@ -261,6 +261,8 @@ key.ponder.ponder:key.keyboard.w
 key.protection_pixel.armortabletrigger:key.keyboard.right.shift
 key.protection_pixel.flyfoward:key.keyboard.w
 key.protection_pixel.wingfly:key.keyboard.space
+key.punchy.inspect:key.keyboard.y:ALT
+key.punchy.open_main_menu:key.keyboard.f8
 key.right:key.keyboard.d
 key.saveToolbarActivator:key.keyboard.c
 key.screenshot:key.keyboard.f2

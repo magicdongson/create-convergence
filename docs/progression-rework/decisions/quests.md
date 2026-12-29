@@ -559,3 +559,43 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 012 were written af
 - Instead of: a taming chapter, which would tell again what the other chapters tell
 - Where: `qc_new.py`, `qc_main.py`, `qc_guides.py`, `qc_world.py`, `qc_magic.py`, `qc_occult.py`, `quest_rewards.py`, `quest_layout.json`
 - To change it: edit the text; after an update of one of these mods the odds must be read again
+### QUESTS-063: Eating animations are a mod of our own, for the player's side only
+- Date, status: 2026-12-29, Active
+- Decided by: this agent; the wish is the user's (Immersive Eating for every food, with a switch that is off by default)
+- Choice: `mealtime`, GPL-3.0-only, built on ideas and two classes of Immersive Eating by XianYue and the Immersive_Eating Team. It only draws the hands while the game itself counts the meal. No packets, no items, nothing on the server
+- Why: the original knows about 25 Kaleidoscope dishes, needs the server, changes the held food and has a timing of its own. Here a meal takes exactly as long as before, and a player with the switch off sees and does the same as without the mod
+- Instead of: the original's own NeoForge 1.21.1 version (it exists on GitHub, branch `neoforge1.21.1`), which would leave some 500 foods without an animation
+- Where: `convergence-src/mealtime`, test `QuestsMeals.java`
+- To change it: remove `mealtime.jar`; nothing in a world depends on it
+### QUESTS-064: How a food is eaten is told by rules, not by a list
+- Date, status: 2026-12-29, Active
+- Decided by: this agent
+- Choice: eight kinds (bite, nibble, skewer, spoon, fork, chopsticks, sip, gulp), chosen from the use animation, what is left over, words in the id, how full the picture is and how quickly it is eaten. Bites are taken out of the item's own picture
+- Why: a food of a new mod works by itself
+- Instead of: a list per item, which is out of date with every update
+- Where: `Kind.java`, `Food.java`, the poses in `Meal.java`
+- To change it: add a word to one of the sets in `Kind.java`
+### QUESTS-065: The authors' own animations stay, unchanged, for their dishes only
+- Date, status: 2026-12-29, Active
+- Decided by: this agent
+- Choice: 25 Kaleidoscope dishes keep the models, textures and animations of the original. They are played faster or slower to fit the game's eating time
+- Why: they are better than anything made by rule. Their licence (CC BY-NC-ND 4.0) allows passing them on unchanged, with the names, and not for money
+- Instead of: using them for other foods or recolouring them, which that licence forbids
+- Where: `res/assets/food`, `res/NOTICE`, `res/LICENSE-ASSETS`, `DishRenderer.java`
+- To change it: delete `res/assets/food`; these dishes then get an animation by rule. This is needed if the pack ever earns money
+### QUESTS-066: Off by default, with the switch under Accessibility
+- Date, status: 2026-12-29, Active
+- Decided by: this agent; "off by default" is the user's
+- Choice: Options > Accessibility > Eating Animations, also in the mod's config screen and on a key without a default
+- Why: the game keeps its other switches for movement on screen there
+- Instead of: a key or a file only, which nobody finds
+- Where: `Mealtime.java`; kept in `config/mealtime-client.toml`
+- To change it: `define("enabled", false)` in `Mealtime.java`
+### QUESTS-067: The meal has the hands while it is on screen
+- Date, status: 2026-12-29, Active
+- Decided by: this agent, agreed with the Combat and Recipes agents
+- Choice: with the switch on, a meal wins over Punchy, through Punchy's own API. An open Hands-On Delight station wins over the meal. With the switch off, both do what they do without this mod. Dishes placed as blocks and eaten bite by bite have no animation
+- Why: two mods must not move the same hands. A placed dish has no eating time to follow
+- Instead of: a mixin into Punchy, which breaks with its next version
+- Where: `Mealtime.java` (`punchy`), `Station.java`
+- To change it: remove the call in `Mealtime.java`; Punchy then moves the hands as well

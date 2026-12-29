@@ -1,0 +1,72 @@
+{
+  "$comment": "Three by three blocks: the station lives in the middle one.",
+  "work_plane": 16,
+  "idle_visible": false,
+  "camera": {
+    "position": [
+      8,
+      74,
+      -52
+    ],
+    "target": [
+      8,
+      8,
+      6
+    ],
+    "fov": 38,
+    "keep_width": 1.6
+  },
+  "interface": {
+    "hide_player": true,
+    "inventory_panel": false,
+    "outline_color": "#00000000"
+  },
+  "inventory_drawer": {
+    "layout": "hotbar"
+  },
+  "nodes": [
+    {
+      "id": "work",
+      "takes_items": true,
+      "collider": {
+        "from": [
+          -14,
+          0,
+          -14
+        ],
+        "to": [
+          30,
+          15,
+          30
+        ]
+      }
+    },
+    {
+      "pos": [
+        27,
+        32,
+        -19
+      ],
+      "rotation": [
+        -45,
+        0,
+        0
+      ],
+      "scale": 1.5,
+      "id": "book_open",
+      "hidden": true,
+      "collider": {
+        "from": [
+          -5.3,
+          -0.4,
+          -3.9
+        ],
+        "to": [
+          5.3,
+          1.4,
+          3.9
+        ]
+      }
+    }
+  ]
+}

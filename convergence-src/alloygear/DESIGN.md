@@ -169,7 +169,7 @@ strength(material) = Σ over worn pieces trimmed with it of `slot weight × tier
 ## 7. Heads and handles
 
 A tool is its head: wear, enchantments and all other data belong to it, and the handle is one id next to them. The press
-is the only repair, and a worn-out tool leaves a broken head that costs metal before it works again. So a good head is
+is the only repair, and a worn-out tool leaves a broken head that costs metal before it works again: half of what the head was cast from, rounded up (`repairMetal`). So a good head is
 worth its enchantments, metal stays in demand, and nothing is repaired for free. Handles give one small bonus each, none
 better than the others. Data in `res/alloygear_modular.json`, server rules in `config/alloygear-server.toml`; the whole
 system is described in `ALLOY_GEAR_HANDOFF.md`.

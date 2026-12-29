@@ -1,0 +1,18 @@
+filename = 'diegesis-neoforge-1.21.1-1.0.0-beta.37.jar'
+name = 'Diegesis'
+side = 'both'
+x-prismlauncher-loaders = [ 'neoforge' ]
+x-prismlauncher-lock-update = false
+x-prismlauncher-mc-versions = [ '1.21.1' ]
+x-prismlauncher-release-type = 'Beta'
+x-prismlauncher-version-number = '1.0.0-beta.37+1.21.1-neoforge'
+
+[download]
+hash = 'cf7f822e393570de61bef44c0e4b02bc93fd78af343e7366cfc107d8638d7fc7fae46e4191ef7f6e5b8fb6ea2d685b5644ee0f17792e789d8b640cc6982d8dcf'
+hash-format = 'sha512'
+mode = 'url'
+url = 'https://cdn.modrinth.com/data/pyljrXOa/versions/LY5OwG7m/diegesis-neoforge-1.21.1-1.0.0-beta.37.jar'
+
+[update.modrinth]
+mod-id = 'pyljrXOa'
+version = 'LY5OwG7m'

@@ -4,7 +4,7 @@
  "alloygear.configuration.handleBonus": "Handle Bonus",
  "alloygear.configuration.mendingBonus": "Mending Bonus",
  "alloygear.configuration.onlyPressRepairs": "Only The Press Repairs",
- "alloygear.configuration.repairCost": "Repair Cost",
+ "alloygear.configuration.repairMetal": "Repair Metal",
  "alloygear.configuration.returnOldHandle": "Return Old Handle",
  "alloygear.effect.arc": "Arc",
  "alloygear.effect.arcana": "Arcana",

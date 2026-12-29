@@ -1,6 +1,6 @@
 # Report: QA Engineer
 
-**Status:** Implementing. `walk.py` passes 342 of 342. `load.py` and `Marks` stopped by a fault of the tests, repaired, not run again. B12 is repaired in Nexus, not run. `perf.py` and the restart test with a client wait for a test slot.
+**Status:** Done with the night list of 2026-12-29: graphics errors, log, memory, open test areas. Results: `TESTING-REPORT.md`, "Night of 29 December". `load.py`, `Marks` to its end, `perf.py` and the restart test with a client are still not run.
 **Branch:** `claude/rework-qa-6e560c`
 
 ## What I looked at
@@ -28,6 +28,8 @@ The design, the audits, all checking tools, `nexustest`, and the code of our own
 - `convergence-src/nexustest/`: `rework.py`, `expect.py`, `Build.java`, `Restart.java`, `Walk.java`, `walk.py`, `Marks.java`, `Load.java`, `load.py`, `Perf.java`, `perf.py`, `--config` and `--world` in `run.py`, two lines in `NexusTest.java`
 
 `expected.py` holds the target of `DESIGN.md` sections 2, 10 and 11. Change it when the design changes.
+
+Night of 2026-12-29: `convergence-src/shaderfixes/` (`GlCopies`, `RecipeKinds`, ten new mixins), one line in `nexus` `en_us.json`, tests `Copies`, `Hot`, `Melee`, `Polished`, `World2`.
 
 ## Tests
 - `static_check.py` on the fifth merged build: all nine pass. All results: `TESTING-REPORT.md`.

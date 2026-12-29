@@ -144,7 +144,7 @@ final class Gear {
             ModularTools.hand(p, new ItemStack(ModularTools.ingot("steel"), 5));
             for (int i = 0; i < 4; i++) ModularTools.click(p, d);
             String laid = ModularTools.laid(p, ModularTools.onDepot(p, d));
-            check("an old steel pickaxe takes three steel ingots on a depot: " + laid, laid.equals("3"));
+            check("an old steel pickaxe takes two steel ingots on a depot, half of its three rounded up: " + laid, laid.equals("2"));
             l.setBlockAndUpdate(d.above(2), AllBlocks.MECHANICAL_PRESS.getDefaultState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
             ModularTools.motor(l, d.above(2).north(), Direction.SOUTH);
         });

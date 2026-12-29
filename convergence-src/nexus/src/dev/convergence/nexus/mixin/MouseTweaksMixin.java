@@ -1,5 +1,6 @@
 package dev.convergence.nexus.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import dev.convergence.nexus.NexusMenu;
 import java.util.List;
 import net.minecraft.client.Minecraft;
@@ -24,6 +25,10 @@ abstract class MouseTweaksMixin {
         if (player == null || Minecraft.getInstance().screen instanceof CreativeModeInventoryScreen) return slots;
         return slots.stream().filter(s -> nexus$storage(player.containerMenu, s)).toList();
     }
+
+    /** Mouse Tweaks moves as many items as the step is large, and a mouse may report two or three notches as one step. One step moves one item at most; the small steps of a smooth wheel still add up to one. */
+    @ModifyExpressionValue(method = "onMouseScrolled", at = @At(value = "INVOKE", target = "Lyalter/mousetweaks/ScrollItemScaling;scale(D)D"), require = 0, remap = false)
+    private static double nexus$oneItem(double step) { return Math.clamp(step, -1, 1); }
 
     @Unique
     private static boolean nexus$storage(AbstractContainerMenu menu, Slot s) {

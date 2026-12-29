@@ -37,6 +37,10 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 021 were written af
 | EQUIPMENT-031 | The bronze mining bonus is an attribute | this agent | Active |
 | EQUIPMENT-032 | The Protection test reads the damage, not the health | this agent | Active |
 | EQUIPMENT-033 | Magic armor helps all three magic mods | user, lead | Active |
+| EQUIPMENT-034 | The Boots of the Traveller help all three magic mods | user, lead | Active |
+| EQUIPMENT-035 | Press repair costs half the metal | user, this agent | Active |
+| EQUIPMENT-036 | The tool slot key takes a weapon for a mob | user, this agent | Active |
+| EQUIPMENT-037 | Tool slots show on the body in the places the hotbar leaves empty | user, this agent | Active |
 
 ### EQUIPMENT-001: Usual gear of each age
 - Date, status: 2026-12-27, Active
@@ -349,3 +353,40 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 021 were written af
 - Where: `alloygear/res/alloygear_magic.json`, `MagicArmor.java`; test `Magic`
 - To change it: The numbers in that file.
 - Extends: EQUIPMENT-021. Convergence Armor gains the discount it had lost.
+
+### EQUIPMENT-034: The Boots of the Traveller help all three magic mods
+- Date, status: 2026-12-29, Active
+- Decided by: user (the request), lead (the numbers)
+- Choice: 100 mana, 4% spell power and 3% off vis costs.
+- Why: The void robe, crimson robe and fortress have no boots, so these are the fourth piece. Wizard boots give 125 mana, 5% and 3%; these are a little lower because they also give speed and jump. They had no vis discount of their own, so they get all three.
+- Instead of: 50 mana like the cloth boots, which is low for an Age IV item.
+- Where: `alloygear/res/alloygear_magic.json`, `GogglesAccessMixin.java` (Thaumaturge cut 7.999% to 7%, now 8%); test `Magic`
+- To change it: The numbers in that file.
+- Extends: EQUIPMENT-033.
+
+### EQUIPMENT-035: Press repair costs half the metal
+- Date, status: 2026-12-29, Active
+- Decided by: user ("it should take half the materials (rounded up) to repair broken tool heads"); that it also holds for worn tools: this agent
+- Choice: A full repair takes half of what the head was cast from, rounded up: pickaxe and axe 2 instead of 3, sword and hoe 1 instead of 2, shovel 1. The same rate holds for a tool that is only worn. Mending still makes each ingot restore half as much again.
+- Why: At the old price for worn tools, letting a pickaxe break would have been cheaper than repairing it in time.
+- Instead of: Half price for broken heads only. A new default under the old name `repairCost`: worlds that exist have 1.0 in their file and would have kept it.
+- Where: `alloygear`: `ModularConfig.java`, option `repairMetal`; tests `ModularTools`, `Gear`
+- To change it: `repairMetal` in `alloygear-server.toml` of the server.
+
+### EQUIPMENT-036: The tool slot key takes a weapon for a mob
+- Date, status: 2026-12-29, Active
+- Decided by: user (sword, axe, knife in that order); distance and exceptions: this agent
+- Choice: A tap takes the first weapon there is when a mob is under the crosshair, up to 24 blocks away. Grass does not hide a mob, walls do. Without a weapon the key works as before. The player's own pets, the own mount, armor stands and invisible mobs do not count.
+- Why: The hand reaches three blocks, and by then the fight has begun. Next to the own dog the key should still find the tool for the block.
+- Instead of: Only mobs within reach.
+- Where: `nexus`: `BeltClient.mobInView`, `weapon`; client option `toolForBlock` switches both off; test `ToolBody`
+- To change it: `SIGHT` and `WEAPONS` in `BeltClient`.
+
+### EQUIPMENT-037: Tool slots show on the body in the places the hotbar leaves empty
+- Date, status: 2026-12-29, Active
+- Decided by: user (the request), this agent (the places)
+- Choice: Weapon Master has nine places, one for each hotbar place. A tool slot gets a place whose hotbar item is not drawn (empty, torches, blocks). The same item in hotbar and tool slot is shown once. The tool in the hand is not on the body. Each tool slot has an eye that hides its tool. Everything that fits a tool slot is drawn, also the 17 weapons that Weapon Master skipped, such as The Incinerator.
+- Why: Two things then never hang in the same spot, and the player's own settings for the nine places keep working.
+- Instead of: Six more places, which would cross the nine and need a screen for their settings.
+- Where: `nexus`: `BodyTools.java`, `BodyToolsMixin`, `BodyToolsServerMixin`; test `ToolBody`
+- To change it: `ORDER` and `BEST` in `BodyTools`.

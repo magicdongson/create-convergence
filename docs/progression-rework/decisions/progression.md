@@ -37,6 +37,9 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 018 were written af
 | 031 | What to do with the demands nobody took up | Active |
 | 032 | The steps of Ages II and III live in QA's route table | Active |
 | 033 | The model reads the config switches of recipes | Active |
+| 034 | One step of the scroll wheel moves one item | Active |
+| 035 | Three magic skills, each about as strong as one piece of armor | Active |
+| 036 | The wrench works on 100 more addon blocks, by list | Active |
 
 ### PROGRESSION-001: One closing item per age
 - Date, status: 2026-12-27, Active
@@ -334,3 +337,30 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 018 were written af
 - Instead of: Only the rule for `"value": false`: it would have missed the Blaze Enchanter.
 - Where: `tools/packdata.py`, `_switch`
 - To change it: `_cond` in the same file. Limits: it reads only `<mod>-common.toml`; switches with another kind of condition still count as on.
+
+### PROGRESSION-034: One step of the scroll wheel moves one item
+- Date, status: 2026-12-29, Active
+- Decided by: this agent; the user asked to find out why the wheel sometimes takes more than one item
+- Choice: Nexus limits what Mouse Tweaks gets from one wheel event to one item. The small steps of a smooth wheel still add up to one.
+- Why: Mouse Tweaks moves as many items as the step is large. In the test game a step of 2 moved 2 items and a step of 3 moved 3, in a chest and in a backpack page of Nexus. A mouse or Windows can report fast notches as one large step, which explains the "sometimes".
+- Instead of: Mouse Tweaks' own setting `ScrollItemScaling=1` ("always one"): it counts every event as one item, so a smooth wheel would move several items per notch.
+- Where: `convergence-src/nexus/.../mixin/MouseTweaksMixin.java`, test `Wheel`
+- To change it: Remove `nexus$oneItem`.
+
+### PROGRESSION-035: Three magic skills, each about as strong as one piece of armor
+- Date, status: 2026-12-29, Active
+- Decided by: this agent; the user asked for a couple of spell skills that are not too strong
+- Choice: Deep Reserves (+20 maximum mana per level), Spell Focus (+1% spell power per level), Thrifty Caster (mana returns 2% faster and vis costs 1% less per level). Five levels each, prices 6, 9, 13, 18, 24 points.
+- Why: All three together give +100 mana, +5% spell power, +10% mana return and 5% cheaper vis. The convergence set gives +1600 mana, +60% power and 20% cheaper vis, the void robe with the traveller boots +550, +28% and 18%. Mana and spell power count for Iron's and Ars, vis for Thaumaturge.
+- Instead of: Cooldown or cast time: they multiply with everything else and get strong quickly.
+- Where: `minecraft/config/tyzs_skills/custom/skills/spell_{reserves,focus,thrift}.json`, test `SpellSkills`
+- To change it: The numbers under `values`; the text names the amount per level, so change it too.
+
+### PROGRESSION-036: The wrench works on 100 more addon blocks, by list
+- Date, status: 2026-12-29, Active
+- Decided by: this agent; the user asked for the wrench on all Create addons
+- Choice: A small mod `wrenchmore` with two block tags: 88 blocks are picked up with sneak, 41 are turned with a click. Liquids, ores, stone, glass, plants and inner parts of machines stay as they are.
+- Why: I used the wrench on all 1,311 blocks of Create and its addons. Most machines knew it already. A list is safe: a rule for everything would also take ores without the right pickaxe and break large machines apart.
+- Instead of: Create's own tag `create:wrench_pickup`: it can only pick up, not turn.
+- Where: `convergence-src/wrenchmore`, every block with its reason in `WRENCH.md`, test `WrenchAll`
+- To change it: Add or remove a block in `wrenchmore/res/data/wrenchmore/tags/block/`.

@@ -1,0 +1,238 @@
+package dev.convergence.builderlinks;
+
+import com.kruf.createcopycatcasing.copycat.ICopycatEncasedBlock;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.TickTask;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.IronBarsBlock;
+import net.minecraft.world.level.block.PipeBlock;
+import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.BooleanOp;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.client.model.data.ModelProperty;
+import xfacthd.framedblocks.api.block.blockentity.FramedBlockEntity;
+import xfacthd.framedblocks.api.block.blockentity.IFramedDoubleBlockEntity;
+import xfacthd.framedblocks.api.camo.CamoContainer;
+import xfacthd.framedblocks.common.block.IFramedDoubleBlock;
+
+/**
+ * A framed part with a glass pane on it is as thin as the pane: the pane that would stand in this block, cut to the shape of the part.
+ * It reaches for the blocks around it as a pane does, and panes reach for it.
+ */
+public final class Thin {
+    /** The pane a part was given, in the model data of that part. */
+    public static final ModelProperty<Block> PANE = new ModelProperty<>();
+
+    /** One shape of a framed block. @param pane the pane on it, or null */
+    public record Part(BlockState shape, Block pane) {
+        /** A shape that is no thicker than a pane anyway keeps it as it is. */
+        public boolean thin() { return pane != null && chunky(shape); }
+    }
+
+    private static final double EPS = 1 / 64D;
+    private static final Map<BlockState, VoxelShape> FULL = new ConcurrentHashMap<>();
+    private record Side(BlockState shape, Direction side) {}
+    private static final Map<Side, Boolean> REACH = new ConcurrentHashMap<>();
+    private record Cut(BlockState shape, int mask) {}
+    private static final Map<Cut, VoxelShape> CUT = new ConcurrentHashMap<>();
+    private record Meet(BlockState mine, BlockState theirs, Direction side) {}
+    private static final Map<Meet, Boolean> MEET = new ConcurrentHashMap<>();
+
+    public static Block paneOf(CamoContainer<?, ?> camo) {
+        if (camo.isEmpty() || !(camo.getFactory() instanceof PaneCamo)) return null;
+        Block b = BuiltInRegistries.BLOCK.get(BuiltInRegistries.BLOCK.getKey(camo.getContent().getAsBlockState().getBlock()).withSuffix("_pane"));
+        return b instanceof IronBarsBlock ? b : null;
+    }
+
+    public static boolean chunky(BlockState shape) {
+        if (!shape.is(Frames.SHAPES) || shape.getBlock() instanceof IronBarsBlock || shape.getBlock() instanceof WallBlock) return false;
+        VoxelShape s = full(shape);
+        if (s.isEmpty()) return false;
+        var b = s.bounds();
+        return b.getXsize() > 0.49 && b.getYsize() > 0.24 && b.getZsize() > 0.49;
+    }
+
+    /** The framed block here, or the one that a casing here looks like. */
+    public static FramedBlockEntity at(BlockGetter level, BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof FramedBlockEntity f) return f;
+        return level.getBlockState(pos).getBlock() instanceof ICopycatEncasedBlock ? Frames.frame(level, pos) : null;
+    }
+
+    /** @return the shapes this framed block is made of, or null when there is no pane on any of them */
+    public static List<Part> parts(FramedBlockEntity be) {
+        if (be == null) return null;
+        Block one = paneOf(be.getCamo());
+        if (!(be instanceof IFramedDoubleBlockEntity two) || !(be.getBlockState().getBlock() instanceof IFramedDoubleBlock block))
+            return one == null ? null : List.of(new Part(be.getBlockState(), one));
+        Block other = paneOf(two.getCamoTwo());
+        if (one == null && other == null) return null;
+        var pair = block.getCache(be.getBlockState()).getBlockPair();
+        return List.of(new Part(pair.getA(), one), new Part(pair.getB(), other));
+    }
+
+    public static boolean anyThin(List<Part> parts) {
+        if (parts != null) for (Part p : parts) if (p.thin()) return true;
+        return false;
+    }
+
+    public static VoxelShape full(BlockState shape) { return FULL.computeIfAbsent(shape, s -> s.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO)); }
+
+    /** A pane stands in the middle of the block, unless the part ends there: then it moves until it is inside. */
+    public static double shift(BlockState shape, Direction.Axis axis) {
+        VoxelShape s = full(shape);
+        double lo = s.min(axis), hi = s.max(axis);
+        return lo > 7 / 16D ? lo - 7 / 16D : hi < 9 / 16D ? hi - 9 / 16D : 0;
+    }
+
+    /** The end of an arm, a sliver at the face it goes to. */
+    private static VoxelShape end(BlockState shape, Direction d) {
+        double x = shift(shape, Direction.Axis.X), z = shift(shape, Direction.Axis.Z), a = 7 / 16D, b = 9 / 16D;
+        return switch (d) {
+            case NORTH -> Shapes.box(a + x, 0, 0, b + x, 1, EPS);
+            case SOUTH -> Shapes.box(a + x, 0, 1 - EPS, b + x, 1, 1);
+            case WEST -> Shapes.box(0, 0, a + z, EPS, 1, b + z);
+            default -> Shapes.box(1 - EPS, 0, a + z, 1, 1, b + z);
+        };
+    }
+
+    /** Whether a pane in this part would come out at that side. */
+    public static boolean reaches(BlockState shape, Direction d) {
+        return d.getAxis().isHorizontal() && REACH.computeIfAbsent(new Side(shape, d), k -> {
+            VoxelShape s = Shapes.join(full(k.shape), end(k.shape, k.side), BooleanOp.AND);
+            return !s.isEmpty() && s.max(Direction.Axis.Y) - s.min(Direction.Axis.Y) > 0.1;
+        });
+    }
+
+    /** Whether the other shape, in the block next door, covers the end of the arm. */
+    private static boolean covers(BlockState mine, BlockState theirs, Direction d) {
+        return MEET.computeIfAbsent(new Meet(mine, theirs, d), k -> {
+            Direction s = k.side;
+            VoxelShape arm = Shapes.join(full(k.mine), end(k.mine, s), BooleanOp.AND);
+            if (arm.isEmpty()) return false;
+            // the same strip, as the block next door sees it
+            VoxelShape there = arm.move(-s.getStepX() * (1 - EPS), 0, -s.getStepZ() * (1 - EPS));
+            return !Shapes.joinIsNotEmpty(there.optimize(), full(k.theirs), BooleanOp.ONLY_FIRST);
+        });
+    }
+
+    /** What comes out of a framed block toward a pane on that side. */
+    public static boolean meetsPane(BlockGetter level, BlockPos pos, Direction side) {
+        List<Part> parts = parts(at(level, pos));
+        if (parts != null) for (Part p : parts) if (p.thin() && reaches(p.shape, side)) return true;
+        return false;
+    }
+
+    private static boolean isCut(BlockGetter level, BlockPos pos, Direction d) {
+        Level l = level instanceof Level w ? w : net.neoforged.fml.loading.FMLEnvironment.dist.isClient() ? ClientLinks.level() : null;
+        return l != null && (Panes.isCut(l, pos, d) || Panes.isCut(l, pos.relative(d), d.getOpposite()));
+    }
+
+    /** @param parts all of the block, @param p the thin one that is asked about. @return a bit for each side that its pane goes to */
+    public static int mask(BlockGetter level, BlockPos pos, List<Part> parts, Part p) {
+        int m = 0;
+        for (Direction d : Direction.Plane.HORIZONTAL) if (attaches(level, pos, parts, p, d)) m |= 1 << d.get2DDataValue();
+        return m;
+    }
+
+    private static boolean attaches(BlockGetter level, BlockPos pos, List<Part> parts, Part p, Direction d) {
+        if (!reaches(p.shape, d)) { // it ends inside the block: at the other half, when that is what stands there
+            for (Part o : parts) if (o != p && !o.thin() && reaches(o.shape, d)) return true;
+            return false;
+        }
+        if (isCut(level, pos, d)) return false;
+        BlockPos n = pos.relative(d);
+        if (level instanceof Level l && !l.isLoaded(n)) return false;
+        BlockState s = level.getBlockState(n);
+        FramedBlockEntity be = at(level, n);
+        if (be == null) return ((IronBarsBlock) p.pane).attachsTo(s, !s.is(BlockTags.LEAVES) && s.isFaceSturdy(level, n, d.getOpposite()));
+        if (s.getBlock() instanceof IronBarsBlock) return true;
+        List<Part> theirs = parts(be);
+        if (theirs == null) return covers(p.shape, be.getBlockState(), d);
+        for (Part o : theirs) if (o.thin() ? reaches(o.shape, d.getOpposite()) : covers(p.shape, o.shape, d)) return true;
+        return false;
+    }
+
+    private static VoxelShape arms(BlockState shape, int mask) {
+        double a = 7 / 16D, b = 9 / 16D;
+        VoxelShape s = Shapes.box(a, 0, a, b, 1, b);
+        if ((mask & 1 << Direction.NORTH.get2DDataValue()) != 0) s = Shapes.or(s, Shapes.box(a, 0, 0, b, 1, a));
+        if ((mask & 1 << Direction.SOUTH.get2DDataValue()) != 0) s = Shapes.or(s, Shapes.box(a, 0, b, b, 1, 1));
+        if ((mask & 1 << Direction.WEST.get2DDataValue()) != 0) s = Shapes.or(s, Shapes.box(0, 0, a, a, 1, b));
+        if ((mask & 1 << Direction.EAST.get2DDataValue()) != 0) s = Shapes.or(s, Shapes.box(b, 0, a, 1, 1, b));
+        return s.move(shift(shape, Direction.Axis.X), 0, shift(shape, Direction.Axis.Z));
+    }
+
+    /** The pane in this part, not cut to it yet. */
+    public static VoxelShape uncut(BlockState shape, int mask) { return arms(shape, mask).optimize(); }
+
+    /** @return what can be touched of a framed block with a pane on it, or null when there is none */
+    public static VoxelShape shape(BlockGetter level, BlockPos pos, FramedBlockEntity be) {
+        List<Part> parts = parts(be);
+        if (!anyThin(parts)) return null;
+        VoxelShape all = Shapes.empty();
+        for (Part p : parts) {
+            VoxelShape s = !p.thin() ? full(p.shape) : CUT.computeIfAbsent(new Cut(p.shape, mask(level, pos, parts, p)), k -> Shapes.join(uncut(k.shape, k.mask), full(k.shape), BooleanOp.AND).optimize());
+            all = all.isEmpty() ? s : Shapes.or(all, s);
+        }
+        return all;
+    }
+
+    public static BlockState state(Block pane, int mask) {
+        BlockState s = pane.defaultBlockState();
+        for (Direction d : Direction.Plane.HORIZONTAL) s = s.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d), (mask & 1 << d.get2DDataValue()) != 0);
+        return s;
+    }
+
+    /** What connected textures see. @return null to let the framed block answer */
+    public static BlockState appearance(FramedBlockEntity be, BlockPos pos, BlockPos from) {
+        List<Part> parts = parts(be);
+        if (parts == null) return null;
+        int x = from.getX() - pos.getX(), y = from.getY() - pos.getY(), z = from.getZ() - pos.getZ();
+        for (Part p : parts) {
+            if (p.pane == null || !p.thin() && !(p.shape.getBlock() instanceof IronBarsBlock)) continue;
+            VoxelShape s = full(p.shape);
+            if (y > 0 && s.max(Direction.Axis.Y) < 1 || y < 0 && s.min(Direction.Axis.Y) > 0) continue;
+            Direction d = x == 0 && z == 0 ? null : x != 0 && z != 0 ? null : Direction.getNearest(x, 0, z);
+            if (d == null || !p.thin() || reaches(p.shape, d)) return p.pane.defaultBlockState();
+        }
+        return null;
+    }
+
+    /** Lets the panes around look again. They are asked only when a block changes, and a camo is no change of block. */
+    public static void poke(Level level, BlockPos pos) {
+        if (!(level instanceof ServerLevel)) return;
+        BlockState here = level.getBlockState(pos);
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            BlockPos n = pos.relative(d);
+            if (!level.isLoaded(n)) continue;
+            BlockState s = level.getBlockState(n);
+            if (!(s.getBlock() instanceof IronBarsBlock)) continue;
+            BlockState now = s.updateShape(d.getOpposite(), here, level, n, pos);
+            if (now != s) level.setBlock(n, now, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        }
+    }
+
+    public static void pokeSoon(Level level, BlockPos pos) {
+        if (level instanceof ServerLevel s) s.getServer().tell(new TickTask(s.getServer().getTickCount() + 1, () -> { if (s.isLoaded(pos)) poke(s, pos); }));
+    }
+
+    /** The side of a thin part that was clicked, for the wrench. */
+    static boolean joined(Level level, BlockPos pos, Direction d) {
+        List<Part> parts = parts(at(level, pos));
+        if (parts != null) for (Part p : parts) if (p.thin() && reaches(p.shape, d) && attaches(level, pos, parts, p, d)) return true;
+        return false;
+    }
+}

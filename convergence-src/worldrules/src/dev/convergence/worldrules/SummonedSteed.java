@@ -8,6 +8,9 @@ import io.redspace.ironsspellbooks.entity.mobs.IMagicSummon;
 import io.redspace.ironsspellbooks.entity.mobs.goals.GenericFollowOwnerGoal;
 import java.util.UUID;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
@@ -45,6 +48,21 @@ public class SummonedSteed extends AndalusianHorse implements IMagicSummon {
     /** The handbook notes every breed a player sees. */
     public HorseBreed bh_getBreed() { return HorseBreed.UNKNOWN_SPECIES; }
     public boolean bh_mayPullCart() { return false; }
+
+    /**
+     * Better Horses saves each of its horses as a plain one with a copy of its own data, so that a world survives without the mod, and turns
+     * only its own breeds back. A summon would come back as a tame horse that stays, so it is saved as what it is.
+     */
+    @Override
+    public boolean saveAsPassenger(CompoundTag t) {
+        if (!super.saveAsPassenger(t)) return false;
+        t.putString("id", EntityType.getKey(getType()).toString());
+        t.remove("BH_EntityId");
+        ListTag tags = t.getList("Tags", Tag.TAG_STRING);
+        tags.removeIf(x -> x.getAsString().startsWith("icys-better-horses:backup="));
+        if (tags.isEmpty()) t.remove("Tags");
+        return true;
+    }
 
     // ---- riding ----
 

@@ -1,6 +1,6 @@
 # Testing report
 
-Deliverable 15 of the brief. Owner: QA Engineer. State of 2026-12-27, fifth merged build (`54cd9ad`).
+Deliverable 15 of the brief. Owner: QA Engineer. State of 2026-12-27, fifth merged build (`54cd9ad`), with the night of 2026-12-29 added.
 
 **In short**
 - **On paper the pack holds together.** All nine static checks pass on this build.
@@ -23,6 +23,59 @@ Deliverable 15 of the brief. Owner: QA Engineer. State of 2026-12-27, fifth merg
 | Third | `a027099` | all nine checks pass, run by the lead, the Progression Architect and QA | **never started** |
 | Fourth | `a5c6716` | **all nine checks pass**, run by QA | nine tests ran on 2026-12-27, see "Runs of the fourth build"; 192 mods, without Voxy and HDR |
 | Fifth | `54cd9ad` | **all nine checks pass**, run by the lead and by QA; world tier data too, run by the lead | see "Runs of the fifth build" |
+
+## The merged build of 29 December
+All eight branches together (`6e6482b6`), whole pack of 209 mods, one game at a time.
+
+| Area | Result | Remark |
+|---|---|---|
+| `Frost`, shaders | 16 of 16 | |
+| `Flicker`, shaders | 22 of 23 | a layer of snow settled outside while it measured |
+| `KitchenByHand` | 42 of 42 | |
+| `QuestsMeals`, shaders | 174 of 174 | |
+| `Hands`, shaders | 71 of 71 | |
+| `EquipFull` | 105 of 105 | |
+| `NightProgression` | 52 of 52 | |
+| `World2` | 82 of 82 | with the summoned horse; the knives moved to `KitchenKnives`, because the board opens close up now |
+| `KitchenKnives` | 16 of 16 | all 13 kitchen knives, close up; needs the whole pack, the data mod makes the BetterEnd and BetterNether ones count |
+| `WorldPacks` | 9 of 9 | |
+| `Copies`, shaders | 24 of 24 | |
+| `Shelves`, shaders | 6 of 6 | |
+| `EdgeLine`, shaders | 176 of 177, twice | another scene at dusk each time: 1.0% of the right edge, then 1.6% of the top edge flickers; up to 36% before the repair |
+| `Weapons` | all 381 | in two runs, no crash |
+| `Joined` | 24 of 24 | a player on a separate server with the pack's server mods; needs `--without voxy-0`, not `voxy` |
+
+## Night of 29 December
+Full pack, one game at a time, on this PC (NVIDIA). `shaderfixes`, `nexus` and the tests from QA's branch, `combine` from Combat's (`bb665739`).
+
+| Area | Result | Remark |
+|---|---|---|
+| `Copies` | 20 of 20, small game with Iron's Spells 24 of 24 | before: 0 of 921600 depths arrive and an error each frame; now all arrive |
+| `Hot` | 25 of 25 | numbers below |
+| `Frost`, shaders | 16 of 16 | pictures looked at; the frost arrives pixel for pixel the same as a direct copy, through a framebuffer and with `gpuCopies` off |
+| `belt` | 50 of 50 | pictures looked at |
+| `Combos` | 278 of 278 | one picture in three looked at |
+| `tips` | 9 of 9 | 26701 tooltips |
+| `Melee` | 152 of 152 | with the installed `combine.jar` the game **crashes** at the first swing of the Gravewarden; Combat's jar repairs it |
+| `Polished` | 33 of 33 | |
+| `Polished`, shaders | 30 of 33 | the three are faults of the test, repaired; run again only without shaders |
+| `World2` | 95 of 96 | the horse of the Summon Horse spell came back as an ordinary horse after saving. World repaired it (`a928ee79`); not run here with that jar |
+
+Faults of the tests, repaired: tall grass on stone, mining while the window has no mouse, throwing without letting the key go (ItemPhysic), a tag left from the test before, the quest page asked instead of the open quest, branches that turn green in spring.
+
+| Measured in the full pack | Before | After |
+|---|---|---|
+| Warnings about kinds of recipes at a join | 78 | 0 |
+| Memory made with the inventory open | 357 MB/s | 202, later 167 |
+| Memory made while joining | 805 MB/s | 485, later 470 |
+| Memory made near animals | 254 MB/s | 181 |
+| Drawing thread asking for the ring of invisibility | 5.4% | 0% |
+
+Memory made while standing still did not change clearly (195, 201, 172 MB/s). Frames per second and the time to join went up and down with what else the PC did: **no gain proven**.
+
+**The log of the AMD player** (Mesa, 144 minutes of play): 2200 lines a minute. Without the lines whose cause is repaired, about 21 a minute are left. That is counted from this log, **not measured on an AMD card**.
+
+**Not tested:** an AMD card (the report came from one), a dedicated server, a session of hours. Still not run: `Marks` to its end, `load.py`, `perf.py`, the restart test with a client.
 
 ## Runs of the fifth build
 Started by the lead on 2026-12-27.

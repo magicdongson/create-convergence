@@ -21,7 +21,7 @@ import xfacthd.framedblocks.api.camo.block.SimpleBlockCamoContainer;
 import xfacthd.framedblocks.api.camo.block.SimpleBlockCamoContainerFactory;
 import xfacthd.framedblocks.api.util.FramedConstants;
 
-/** A glass pane on a framed block: it looks like the glass the pane is cut from, and the pane is what comes back. */
+/** A glass pane on a framed block. It is kept as the glass the pane is cut from, which shapes thinner than a pane are drawn with; {@link Thin} makes a pane of the rest. The pane is what comes back. */
 public final class PaneCamo extends SimpleBlockCamoContainerFactory {
     private static final DeferredRegister<CamoContainerFactory<?>> TYPES = DeferredRegister.create(FramedConstants.CAMO_CONTAINER_FACTORY_REGISTRY_KEY, BuilderLinks.ID);
     public static final DeferredHolder<CamoContainerFactory<?>, PaneCamo> PANE = TYPES.register("pane", PaneCamo::new);

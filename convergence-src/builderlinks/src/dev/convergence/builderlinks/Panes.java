@@ -63,8 +63,13 @@ public final class Panes {
     private static boolean wouldAttach(Level level, BlockPos pos, BlockState s, Direction d) {
         BlockPos n = pos.relative(d);
         BlockState ns = level.getBlockState(n);
-        return ((IronBarsBlock) s.getBlock()).attachsTo(ns, ns.isFaceSturdy(level, n, d.getOpposite()));
+        return ((IronBarsBlock) s.getBlock()).attachsTo(ns, ns.isFaceSturdy(level, n, d.getOpposite())) || Thin.meetsPane(level, n, d.getOpposite());
     }
+
+    /** A pane, or a pane in a frame. */
+    private static boolean canCut(Level level, BlockPos pos, BlockState s) { return isPane(s) || Thin.anyThin(Thin.parts(Thin.at(level, pos))); }
+
+    private static boolean joined(Level level, BlockPos pos, BlockState s, Direction d) { return isPane(s) ? s.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d)) : Thin.joined(level, pos, d); }
 
     /** The side that was meant: the arm under the crosshair, or for the post in the middle the face that was clicked. */
     static Direction side(Level level, BlockPos pos, BlockState s, BlockHitResult hit) {
@@ -73,20 +78,20 @@ public final class Panes {
         boolean post = Math.max(Math.abs(x), Math.abs(z)) < 0.07;
         Direction first = post && face.getAxis().isHorizontal() ? face : Math.abs(x) >= Math.abs(z) ? ew : ns;
         for (Direction d : new Direction[] {first, Math.abs(x) >= Math.abs(z) ? ew : ns, Math.abs(x) >= Math.abs(z) ? ns : ew, first.getOpposite()})
-            if (s.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d)) || isCut(level, pos, d)) return d;
+            if (joined(level, pos, s, d) || isCut(level, pos, d)) return d;
         return null;
     }
 
     /** @return whether there was something to cut or to join there */
     public static boolean toggle(Level level, BlockPos pos, Direction d) {
         BlockState s = level.getBlockState(pos);
-        if (!isPane(s)) return false;
-        boolean cut = s.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d));
+        if (!canCut(level, pos, s)) return false;
+        boolean cut = joined(level, pos, s, d);
         if (!cut && !isCut(level, pos, d)) return false;
         if (level.isClientSide) return true;
         set(level, pos, d, cut);
         BlockPos n = pos.relative(d);
-        if (isPane(level.getBlockState(n))) set(level, n, d.getOpposite(), cut); // two panes let go of each other
+        if (canCut(level, n, level.getBlockState(n))) set(level, n, d.getOpposite(), cut); // two panes let go of each other
         AllSoundEvents.WRENCH_ROTATE.playOnServer(level, pos, 1, level.random.nextFloat() + 0.5F);
         return true;
     }
@@ -95,7 +100,16 @@ public final class Panes {
         BlockState s = level.getBlockState(pos);
         int m = mask(level, pos);
         setMask(level, pos, cut ? m | bit(d) : m & ~bit(d));
+        if (!isPane(s)) { level.sendBlockUpdated(pos, s, s, Block.UPDATE_CLIENTS); return; }
         level.setBlock(pos, s.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d), !cut && wouldAttach(level, pos, s, d)), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+    }
+
+    /** On a framed block of two parts only the pane is cut; the other half keeps what the wrench does to it. */
+    private static boolean onPane(Level level, BlockPos pos, BlockHitResult hit) {
+        var parts = Thin.parts(Thin.at(level, pos));
+        double x = hit.getLocation().x - pos.getX() - hit.getDirection().getStepX() * 0.01, y = hit.getLocation().y - pos.getY() - hit.getDirection().getStepY() * 0.01, z = hit.getLocation().z - pos.getZ() - hit.getDirection().getStepZ() * 0.01;
+        for (var p : parts) if (p.thin()) for (var b : Thin.full(p.shape()).toAabbs()) if (b.contains(x, y, z)) return true;
+        return false;
     }
 
     static void onClick(PlayerInteractEvent.RightClickBlock e) {
@@ -103,7 +117,8 @@ public final class Panes {
         if (e.isCanceled() || !AllItems.WRENCH.isIn(e.getItemStack()) || p.isShiftKeyDown() || p.isSpectator() || !p.mayBuild()) return;
         Level level = e.getLevel();
         BlockState s = level.getBlockState(e.getPos());
-        if (!isPane(s) || !level.mayInteract(p, e.getPos())) return;
+        if (!canCut(level, e.getPos(), s) || !level.mayInteract(p, e.getPos())) return;
+        if (!isPane(s) && !onPane(level, e.getPos(), e.getHitVec())) return;
         Direction d = side(level, e.getPos(), s, e.getHitVec());
         if (d == null || !toggle(level, e.getPos(), d)) return;
         e.setCanceled(true);

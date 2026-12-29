@@ -13,6 +13,7 @@ import net.neoforged.neoforge.common.NeoForge;
 public final class ShaderFixes {
     public ShaderFixes(IEventBus bus) {
         if (ModList.get().isLoaded("create_wizardry")) bus.addListener(EventPriority.HIGHEST, ShaderFixes::wizardryModels);
+        bus.addListener(EventPriority.HIGHEST, RecipeKinds::register);
         NeoForge.EVENT_BUS.addListener(LateSunBeams::onStage);
         if (ModList.get().isLoaded("iris")) {
             NeoForge.EVENT_BUS.addListener(LateDraws::onStage);

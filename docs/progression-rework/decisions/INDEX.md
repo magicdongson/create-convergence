@@ -2,10 +2,46 @@
 
 Made by `tools/decisions.py --index` from the logs in this folder. Do not edit it: change the log.
 
-490 decisions: 442 active, 14 proposed, 34 replaced. Newest first.
+526 decisions: 478 active, 14 proposed, 34 replaced. Newest first.
 
 | No. | Date | Decision | Decided by | Status |
 |---|---|---|---|---|
+| [QA-053](qa.md) | 2026-12-29 | After an AMD player's log: the copy of the frost stays the fast one, Wayland is not asked to move the pointer | this agent | Active |
+| [QA-052](qa.md) | 2026-12-29 | What the open test areas ask for, and the Momentum enchantment | this agent | Active |
+| [VISUALS-085](visuals.md) | 2026-12-29 | What glows faintly keeps its own colour in the dark | user, World Designer, this agent | Active |
+| [VISUALS-084](visuals.md) | 2026-12-29 | No flickering line at the top of the window | user, this agent | Active |
+| [VISUALS-083](visuals.md) | 2026-12-29 | Coloured light passes small blocks by their shape | this agent | Active |
+| [VISUALS-082](visuals.md) | 2026-12-29 | A steady depth for what is drawn after the shader | this agent | Active |
+| [QUESTS-067](quests.md) | 2026-12-29 | The meal has the hands while it is on screen | this agent, agreed with the Combat and Recipes agents | Active |
+| [QUESTS-066](quests.md) | 2026-12-29 | Off by default, with the switch under Accessibility | this agent | Active |
+| [QUESTS-065](quests.md) | 2026-12-29 | The authors' own animations stay, unchanged, for their dishes only | this agent | Active |
+| [QUESTS-064](quests.md) | 2026-12-29 | How a food is eaten is told by rules, not by a list | this agent | Active |
+| [QUESTS-063](quests.md) | 2026-12-29 | Eating animations are a mod of our own, for the player's side only | this agent | Active |
+| [COMBAT-064](combat.md) | 2026-12-29 | Keys of Punchy | combat | Active |
+| [COMBAT-063](combat.md) | 2026-12-29 | Punchy leaves hands that another mod draws | combat | Active |
+| [COMBAT-062](combat.md) | 2026-12-29 | Punchy keeps Better Combat's own blows | combat | Active |
+| [COMBAT-061](combat.md) | 2026-12-29 | A blow without a list of trails no longer stops the game | combat | Active |
+| [COMBAT-060](combat.md) | 2026-12-29 | Horses leave players alone | user, combat | Active |
+| [QA-051](qa.md) | 2026-12-29 | What stays in the log | this agent | Active |
+| [QA-050](qa.md) | 2026-12-29 | Three libraries repaired from outside | this agent | Active |
+| [QA-049](qa.md) | 2026-12-29 | The kinds of recipes without a book are named, not filtered | this agent | Active |
+| [QA-048](qa.md) | 2026-12-29 | Texture copies that a driver refuses go through a framebuffer | this agent | Active |
+| [PROGRESSION-036](progression.md) | 2026-12-29 | The wrench works on 100 more addon blocks, by list | this agent | Active |
+| [PROGRESSION-035](progression.md) | 2026-12-29 | Three magic skills, each about as strong as one piece of armor | this agent | Active |
+| [PROGRESSION-034](progression.md) | 2026-12-29 | One step of the scroll wheel moves one item | this agent | Active |
+| [WORLD-061](world.md) | 2026-12-29 | Ores glow fainter and in their own colour | user, this agent | Active |
+| [WORLD-060](world.md) | 2026-12-29 | Climbing gets faster after a second and a half | user, this agent | Active |
+| [WORLD-059](world.md) | 2026-12-29 | Zip packs get an index of their files | user, this agent | Active |
+| [WORLD-058](world.md) | 2026-12-29 | The pack list leaves out what mods bring themselves | user, this agent | Active |
+| [RECIPES-053](recipes.md) | 2026-12-29 | What does not open up close | this agent | Active |
+| [RECIPES-052](recipes.md) | 2026-12-29 | Kaleidoscope's stations up close: an own mod, and every click stays Kaleidoscope's own use | user, this agent | Active |
+| [EQUIPMENT-037](equipment.md) | 2026-12-29 | Tool slots show on the body in the places the hotbar leaves empty | user, this agent | Active |
+| [EQUIPMENT-036](equipment.md) | 2026-12-29 | The tool slot key takes a weapon for a mob | user | Active |
+| [EQUIPMENT-035](equipment.md) | 2026-12-29 | Press repair costs half the metal | user ("it should take half the materials to repair broken tool heads") | Active |
+| [VISUALS-081](visuals.md) | 2026-12-29 | No ground snow from the shader | user, this agent | Active |
+| [EQUIPMENT-034](equipment.md) | 2026-12-29 | The Boots of the Traveller help all three magic mods | user, lead | Active |
+| [WORLD-057](world.md) | 2026-12-29 | The clicked half of a casing gets the block | user, lead | Active |
+| [WORLD-056](world.md) | 2026-12-29 | A pane in a frame is a pane | user, lead | Active |
 | [VISUALS-080](visuals.md) | 2026-12-28 | Fogged windows are hidden by what is in front | user, lead | Active |
 | [VISUALS-079](visuals.md) | 2026-12-28 | Ores glow by masks of our own | user, lead | Active |
 | [LEAD-071](lead.md) | 2026-12-28 | Alchemy grows brass from brass | user, lead | Active |

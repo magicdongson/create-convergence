@@ -1,0 +1,168 @@
+{
+ "values": [
+  {
+   "id": "aeronauticswinds:sail_loft",
+   "required": false
+  },
+  {
+   "id": "alloyed:bronze_pillar",
+   "required": false
+  },
+  {
+   "id": "alloyed:cut_bronze_stairs",
+   "required": false
+  },
+  {
+   "id": "alloyed:cut_exposed_bronze_stairs",
+   "required": false
+  },
+  {
+   "id": "alloyed:cut_oxidized_bronze_stairs",
+   "required": false
+  },
+  {
+   "id": "alloyed:cut_weathered_bronze_stairs",
+   "required": false
+  },
+  {
+   "id": "alloyed:exposed_bronze_pillar",
+   "required": false
+  },
+  {
+   "id": "alloyed:forge",
+   "required": false
+  },
+  {
+   "id": "alloyed:oxidized_bronze_pillar",
+   "required": false
+  },
+  {
+   "id": "alloyed:steel_sheet_stairs",
+   "required": false
+  },
+  {
+   "id": "alloyed:steel_trapdoor",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_bronze_pillar",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_cut_bronze_stairs",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_cut_exposed_bronze_stairs",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_cut_oxidized_bronze_stairs",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_cut_weathered_bronze_stairs",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_exposed_bronze_pillar",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_oxidized_bronze_pillar",
+   "required": false
+  },
+  {
+   "id": "alloyed:waxed_weathered_bronze_pillar",
+   "required": false
+  },
+  {
+   "id": "alloyed:weathered_bronze_pillar",
+   "required": false
+  },
+  {
+   "id": "brassterminal:crafting_terminal",
+   "required": false
+  },
+  {
+   "id": "brassterminal:storage_terminal",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:arcane_stone_pillar",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:cut_arcane_brick_stairs",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:cut_arcane_stone_stairs",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:drafting_table",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:flux_stained_cut_arcane_stone_stairs",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:mossy_arcane_brick_stairs",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:mossy_cut_arcane_stone_stairs",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:mossy_polished_cut_arcane_stone_stairs",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:mossy_small_arcane_brick_stairs",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:polished_cut_arcane_stone_stairs",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:small_arcane_brick_stairs",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:thaumium_chain",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:thaumium_shingle_stairs",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:thaumium_support",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:thaumium_tile_stairs",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:void_chain",
+   "required": false
+  },
+  {
+   "id": "create_thaumaturgy:void_support",
+   "required": false
+  },
+  {
+   "id": "protection_pixel:armorhanger",
+   "required": false
+  },
+  {
+   "id": "protection_pixel:armorloadplatform",
+   "required": false
+  }
+ ]
+}

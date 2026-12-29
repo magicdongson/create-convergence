@@ -55,6 +55,10 @@ Minecraft 1.21.1, NeoForge 21.1.268, about 195 mods. Other authors' mods are nev
 | `thinoutline` | How thick the block outline is | no |
 | `titlescreen` | The pack's title screen | no |
 | `wildorchard` | Fruit trees | extra seed: RECIPES-051; tree shapes: WORLD-044 |
+| `handfit` | Punchy steps aside for hands and big weapons that other mods draw, client only | **new**, COMBAT-063 |
+| `kitchenhands` | The eight Kaleidoscope Cookery stations worked close up, with Hands-On Delight | **new**, RECIPES-052 |
+| `mealtime` | Eating animations for every food and drink, off by default, client only. Its dishes are CC BY-NC-ND: not for money | **new**, QUESTS-063 to QUESTS-067 |
+| `wrenchmore` | The Create wrench turns and picks up 100 addon blocks, list in `WRENCH.md` | **new**, PROGRESSION-036 |
 | `nexustest` | Tests in the game. **Never in the pack** | many new tests |
 
 A mod's `deps` file lists the jars it compiles against. Its `README.md`, where there is one, says more.

@@ -4,7 +4,7 @@ Usage: ore_glow.py [--sheet picture.png]     PACK_MODS and PACK_RESOURCES name t
 
 A mask is a LabPBR map (<texture>_s.png) with nothing in it but the strength of the glow in its alpha, so it holds no pixel of
 anyone's drawing. Shader packs read it as it is. Without a shader pack the mod cuts the ore out of the loaded texture with the
-same mask (packpolish: OreSprites) and draws it as if a little light fell on it.
+same mask (packpolish: OreGlow) and draws it darkened, but in its own colour, where no light falls on it.
 Run it again after a change of the ore textures (Ashen Bundle, Convergence Fixes) or of the list of mods."""
 import glob, io, json, os, re, sys, zipfile
 from PIL import Image
@@ -14,12 +14,13 @@ MC = os.path.join(HERE, "..", "..", "minecraft")
 MODS = os.environ.get("PACK_MODS") or os.path.join(MC, "mods")
 PACKS = os.environ.get("PACK_RESOURCES") or os.path.join(MC, "resourcepacks")
 PRISM = os.environ.get("PRISM_DATA") or os.path.join(HERE, "..", "..", "..", "..")
-OUT = os.path.join(HERE, "..", "packpolish", "res", "assets")
+OUT = os.path.abspath(os.path.join(HERE, "..", "packpolish", "res", "assets"))   # a short path: Windows stops at 260 letters
 
-# How bright the ore is by itself, as light that leaves the block. 0.02 is what a copper ore shows in torch light of level 8.
-PLAIN, MAGIC = 0.020, 0.034
-STRONGEST = 0.6            # a black ore cannot be made to shine: more than this and coal looks like a lamp
-SEEN = (0.13, 0.18)        # the same two without a shader pack: brightness on the screen, 0 to 1
+# How bright the ore is by itself, as light that leaves the block. The shader opens its eye in the dark and shows about ten times as much.
+PLAIN, MAGIC = 0.0028, 0.0045
+STRONGEST = 0.018, 0.05    # plain, magic: a black ore cannot shine in its own colour, so it stays darker than the others
+SEEN = (0.09, 0.125)       # the same two without a shader pack: brightness on the screen, 0 to 1
+DIMMEST, BRIGHTEST = 0.08, (0.24, 0.35)   # and how much of its texture's brightness an ore may show then
 RICH = re.compile(r"redstone|lapis|diamond|emerald|amber|cinnabar|kairite|levitite|nimbusite|mithril|arcane|ender|iesnium|ruby|uranium|quartz_overlay")
 ORE = re.compile(r"(^|_)ore(_|$)|debris$|^bostroxore$|^gilded_blackstone$")
 NOT = re.compile(r"leaves|^lit_")
@@ -146,12 +147,11 @@ def main():
             print("no ore found in", t); continue
         rich = bool(RICH.search(t.split("/")[-1]))
         mean = sum(light(im.getpixel(p)) for p in ore) / len(ore)
-        k = min((MAGIC if rich else PLAIN) / mean, STRONGEST)
+        k = min((MAGIC if rich else PLAIN) / mean, STRONGEST[rich])
         a = max(1, round(255 * (k / 5) ** 0.5))       # Eclipse: light = colour * 5 * alpha squared
-        # without a shader: the light level that gives the wished brightness, in the game's own curve at normal brightness
+        # without a shader: how much of the texture's own brightness is left in the dark
         want = SEEN[rich] / (sum(sum(im.getpixel(p)[:3]) / 765 for p in ore) / len(ore))
-        curve = lambda l: (lambda b: (b + 1 - (1 - b) ** 4) / 2)(l / 15 / (4 - 3 * l / 15))
-        level = min(range(3, 11), key=lambda l: abs(curve(l) - want))
+        shown = round(min(max(want, DIMMEST), BRIGHTEST[rich]), 3)
         mask = Image.new("RGBA", im.size, (0, 0, 0, 0))
         for p in ore:
             mask.putpixel(p, (0, 0, 0, a))
@@ -161,13 +161,13 @@ def main():
         if im.size[1] != im.size[0]:                  # animated: the mask runs along with the texture
             anim = json.loads(files[f + ".mcmeta"]())["animation"]
             json.dump({"animation": anim}, open(to + ".mcmeta", "w", encoding="utf-8", newline="\n"))
-        index[t] = level
-        sheet.append((t, im.crop((0, 0, 16, 16)), mask.crop((0, 0, 16, 16)), a, level, len([p for p in ore if p[1] < 16])))
+        index[t] = shown
+        sheet.append((t, im.crop((0, 0, 16, 16)), mask.crop((0, 0, 16, 16)), a, shown, len([p for p in ore if p[1] < 16])))
     os.makedirs(os.path.join(OUT, "packpolish"), exist_ok=True)
     json.dump({"blocks": blocks, "textures": index}, open(os.path.join(OUT, "packpolish", "ore_glow.json"), "w", encoding="utf-8", newline="\n"), indent=1)
     print(f"{len(blocks)} ore blocks, {len(index)} textures")
     for t, _, _, a, l, n in sheet:
-        print(f"{t:60} shader {a:3}  light {l:2}  pixels {n}")
+        print(f"{t:60} shader {a:3}  shown {l:5}  pixels {n}")
     if "--sheet" in sys.argv:
         z, cols = 4, 10
         s = Image.new("RGB", (cols * 34 * z, (len(sheet) + cols - 1) // cols * 18 * z), (40, 0, 60))

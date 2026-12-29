@@ -1,0 +1,13 @@
+Mealtime, eating animations for every food.
+Copyright (C) 2026 the Create: Convergence pack
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License, version 3 only,
+as published by the Free Software Foundation. It comes with no warranty. See LICENSE. The source is in convergence-src/mealtime of the pack's repository.
+
+It is derived from "Kaleidoscope: ImmersiveEating" by XianYue and the Immersive_Eating Team,
+https://github.com/MemoryToame/ImmersiveEating, branch neoforge1.21.1, commit 26c0447671fc979e834fe10a89dde97a5a34f994, code under GPL-3.0-only.
+Changed on 2026-12-29: DishRenderer.java and DishArms.java are adapted from CustomRenderer.java and VanillaArmRenderer.java; everything else is new.
+The original's packets, items, key and sounds are not used: the game itself decides when a meal is eaten.
+
+Artwork: every file below assets/food/ (geo, animations, textures) is by the Immersive_Eating Team (K.C.J, MLeaf_Ming, Swiyds_Cold, hmrrr, Yang Chenqi, Liz)
+and licensed under CC BY-NC-ND 4.0, https://creativecommons.org/licenses/by-nc-nd/4.0/. The files are unchanged. See LICENSE-ASSETS.

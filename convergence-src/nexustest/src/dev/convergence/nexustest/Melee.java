@@ -48,6 +48,7 @@ final class Melee {
         });
         run(() -> { mc.options.setCameraType(CameraType.FIRST_PERSON); mc.player.getInventory().selected = 0; });
         sleep(800);
+        if (System.getProperty("nexustest.part", "").equals("mining")) { mining(); return; }
         attributes(); aimed(); combined(); others(); grass(); mining(); pictures();
         run(() -> mc.options.setCameraType(CameraType.FIRST_PERSON));
         clear();
@@ -80,7 +81,27 @@ final class Melee {
     }
     private static double hurt(int id) { return HURT.getOrDefault(id, 0.0); }
     private static void click(KeyMapping k) { run(() -> KeyMapping.click(k.getKey())); }
-    private static void hold(KeyMapping k, long ms) { run(() -> { KeyMapping.set(k.getKey(), true); KeyMapping.click(k.getKey()); }); sleep(ms); run(() -> KeyMapping.set(k.getKey(), false)); }
+    private static volatile boolean ours;
+    private static java.lang.reflect.Field grabbed;
+    /** The game only goes on mining while it has the mouse. A window in the background gives it back at once, so it is taken again before each tick. */
+    private static void mouse(boolean on) {
+        run(() -> {
+            try {
+                if (grabbed == null) {
+                    grabbed = net.minecraft.client.MouseHandler.class.getDeclaredField("mouseGrabbed"); grabbed.setAccessible(true);
+                    NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Pre e) -> { if (ours) try { grabbed.setBoolean(mc.mouseHandler, true); } catch (IllegalAccessException x) { throw new RuntimeException(x); } });
+                }
+                ours = on;
+                if (!on) grabbed.setBoolean(mc.mouseHandler, false);
+            } catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+        });
+    }
+    private static void hold(KeyMapping k, long ms, Runnable halfway) {
+        mouse(true); run(() -> { KeyMapping.set(k.getKey(), true); KeyMapping.click(k.getKey()); });
+        sleep(200); run(halfway); sleep(ms - 200); run(halfway);
+        run(() -> KeyMapping.set(k.getKey(), false)); mouse(false);
+    }
+    private static void hold(KeyMapping k, long ms) { mouse(true); run(() -> { KeyMapping.set(k.getKey(), true); KeyMapping.click(k.getKey()); }); sleep(ms); run(() -> KeyMapping.set(k.getKey(), false)); mouse(false); }
     private static int count(String field) {
         return server(p -> { try { var f = Class.forName("dev.convergence.combine.Hits").getDeclaredField(field); f.setAccessible(true); return f.getInt(null); } catch (ReflectiveOperationException e) { throw new RuntimeException(e); } });
     }
@@ -159,7 +180,8 @@ final class Melee {
     private static void grass() {
         clear();
         BlockPos g = o.offset(0, 0, 1);
-        srv(p -> DoublePlantBlock.placeAt(p.serverLevel(), Blocks.TALL_GRASS.defaultBlockState(), g, 2));
+        var floor = server(p -> p.serverLevel().getBlockState(g.below()));
+        srv(p -> { p.serverLevel().setBlock(g.below(), Blocks.GRASS_BLOCK.defaultBlockState(), 3); DoublePlantBlock.placeAt(p.serverLevel(), Blocks.TALL_GRASS.defaultBlockState(), g, 2); });
         int zombie = put(EntityType.ZOMBIE, 0, 2.2);
         for (String s : List.of("minecraft:iron_sword", "minecraft:diamond_axe", "combine:cinderjaw")) {
             HURT.clear();
@@ -170,7 +192,7 @@ final class Melee {
             check("the grass still stands", server(p -> p.serverLevel().getBlockState(g).is(Blocks.TALL_GRASS)));
         }
         shot("melee_grass");
-        srv(p -> p.serverLevel().setBlock(g, Blocks.AIR.defaultBlockState(), 3));
+        srv(p -> { p.serverLevel().setBlock(g, Blocks.AIR.defaultBlockState(), 3); p.serverLevel().setBlock(g.below(), floor, 3); });
     }
 
     private static void mining() {
@@ -179,7 +201,8 @@ final class Melee {
         for (var e : Map.of("minecraft:diamond_pickaxe", Blocks.STONE, "minecraft:diamond_axe", Blocks.OAK_LOG, "minecraft:diamond_shovel", Blocks.DIRT, "alloygear:brass_pickaxe", Blocks.STONE).entrySet()) {
             srv(p -> p.serverLevel().setBlock(b, e.getValue().defaultBlockState(), 3));
             stand(e.getKey(), 5);
-            hold(mc.options.keyAttack, 2500);
+            hold(mc.options.keyAttack, 2500, () -> log("  held: aims at " + (mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult h ? h.getBlockPos().equals(b) + " " + mc.level.getBlockState(h.getBlockPos()) : mc.hitResult) + ", key " + mc.options.keyAttack.isDown()
+                + ", mouse " + mc.mouseHandler.isMouseGrabbed() + ", screen " + mc.screen + ", mining " + mc.gameMode.isDestroying() + ", stage " + mc.gameMode.getDestroyStage() + ", hand " + mc.player.getMainHandItem()));
             check(e.getKey() + " still mines", server(p -> p.serverLevel().getBlockState(b).isAir()));
             srv(p -> p.serverLevel().setBlock(b, Blocks.AIR.defaultBlockState(), 3));
         }

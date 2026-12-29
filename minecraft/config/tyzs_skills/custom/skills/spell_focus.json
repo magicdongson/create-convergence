@@ -1,0 +1,30 @@
+{
+  "active": true,
+  "id": "spell_focus",
+  "type": "CUSTOM",
+  "category": "abilities",
+  "icon": "irons_spellbooks:textures/item/arcane_rune.png",
+  "displayName": "Spell Focus",
+  "description": "Makes the spells of Iron's Spells and Ars Nouveau 1% stronger for every level.",
+  "prices": [
+    6,
+    9,
+    13,
+    18,
+    24
+  ],
+  "modifiers": [
+    {
+      "attribute": "irons_spellbooks:spell_power",
+      "operation": "ADD_MULTIPLIED_BASE",
+      "values": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "unit": "skill.tyzs_skills.unit.percentage"
+    }
+  ]
+}

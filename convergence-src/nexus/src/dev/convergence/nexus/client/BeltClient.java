@@ -22,16 +22,24 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -45,7 +53,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/** The extra hotbar slot and the wheel that chooses its tool. Tap the key for the tool that fits the block in view, or to switch between hotbar and tool; hold it for the wheel. */
+/** The extra hotbar slot and the wheel that chooses its tool. Tap the key for the tool that fits the block or mob in view, or to switch between hotbar and tool; hold it for the wheel. */
 public final class BeltClient {
     public static final KeyMapping KEY = new KeyMapping("key.nexus.belt", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, InputConstants.KEY_0, "key.categories.nexus");
     private static final int TOOLS = Belt.Kind.values().length, HOLD = 4;
@@ -141,13 +149,40 @@ public final class BeltClient {
         else tap(p);
     }
 
-    /** Takes the tool for the block under the crosshair. With that one in the hand already, or no block there, the key goes between hotbar and tool. */
+    /** Takes the weapon for the mob or the tool for the block under the crosshair. With that one in the hand already, or nothing there, the key goes between hotbar and tool. */
     private static void tap(Player p) {
-        int fit = ClientConfig.get(ClientConfig.BELT_PICK) ? toolFor(p, Minecraft.getInstance().hitResult) : -1;
+        int fit = -1;
+        if (ClientConfig.get(ClientConfig.BELT_PICK)) {
+            if (mobInView(p) != null) fit = weapon(p);
+            if (fit < 0) fit = toolFor(p, Minecraft.getInstance().hitResult);
+        }
         if (fit >= 0 && fit != Belt.selected(p)) Belt.select(p, fit);
         else if (Belt.active(p)) Belt.select(p, -1);
         else if (current(p) >= 0) Belt.select(p, current(p));
         else p.displayClientMessage(Component.translatable("nexus.belt.none"), true);
+    }
+
+    /** How far away a mob may be, in blocks. Farther than the hand reaches: the weapon comes out before the fight. */
+    private static final double SIGHT = 24;
+    private static final Belt.Kind[] WEAPONS = {Belt.Kind.SWORD, Belt.Kind.AXE, Belt.Kind.KNIFE};
+
+    /** The first weapon there is, or -1. */
+    public static int weapon(Player p) {
+        for (Belt.Kind k : WEAPONS) if (has(p, k.ordinal())) return k.ordinal();
+        return -1;
+    }
+
+    /** The mob under the crosshair, or null. Grass does not hide it, walls do. The player's own mount and pets do not count. */
+    public static LivingEntity mobInView(Player p) {
+        Vec3 eye = p.getEyePosition(), way = p.getViewVector(1).scale(SIGHT);
+        Vec3 end = p.level().clip(new ClipContext(eye, eye.add(way), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p)).getLocation();
+        EntityHitResult hit = ProjectileUtil.getEntityHitResult(p, eye, end, p.getBoundingBox().expandTowards(way).inflate(1), e -> fair(p, e), eye.distanceToSqr(end));
+        return hit != null && hit.getEntity() instanceof LivingEntity l ? l : null;
+    }
+
+    private static boolean fair(Player p, Entity e) {
+        return e instanceof LivingEntity l && !(e instanceof ArmorStand) && l.isAlive() && e.isPickable() && !e.isSpectator() && !e.isInvisibleTo(p) && !e.isPassengerOfSameVehicle(p)
+                && !(e instanceof OwnableEntity o && p.getUUID().equals(o.getOwnerUUID()));
     }
 
     /** What breaks without a drop unless the tool has Silk Touch, and which no tool is quicker for. */
