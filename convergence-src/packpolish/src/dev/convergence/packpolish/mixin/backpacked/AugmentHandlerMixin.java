@@ -28,7 +28,7 @@ abstract class AugmentHandlerMixin {
     private static List<?> packpolish$alone(Player p, AugmentType<?> funnel, AugmentType<?> loot, Operation<List<?>> original) {
         List<?> both = original.call(p, funnel, loot);
         if (!both.isEmpty()) return both;
-        return BackpackHelper.getBackpackInventoriesWithAugment(p, ModAugmentTypes.LOOTBOUND.get()).stream().map(o -> new InventoryAugmentSnapshot.Two<>(o.inventory(), Augments.ALL, o.augment())).toList();
+        return BackpackHelper.getBackpackInventoriesWithAugment(p, ModAugmentTypes.LOOTBOUND.get()).stream().map(o -> new InventoryAugmentSnapshot.Two<>(o.inventory(), Augments.all(), o.augment())).toList();
     }
 
     @WrapOperation(method = {"onLootDroppedByEntity", "onLootDroppedByBlock"}, at = @At(value = "INVOKE", target = "Lcom/mrcrayfish/backpacked/common/augment/AugmentHandler;funnelDropsIntoBackpack(Ljava/util/Collection;Lnet/minecraft/world/entity/player/Player;)V"))
@@ -41,7 +41,7 @@ abstract class AugmentHandlerMixin {
     private static List<?> packpolish$into(Player p, AugmentType<?> funnel, Operation<List<?>> original) {
         List<?> packs = original.call(p, funnel);
         if (!packs.isEmpty() || !Augments.LOOT.get()) return packs;
-        return BackpackHelper.getBackpackInventoriesWithAugment(p, ModAugmentTypes.LOOTBOUND.get()).stream().map(o -> new InventoryAugmentSnapshot.One<>(o.inventory(), Augments.ALL)).toList();
+        return BackpackHelper.getBackpackInventoriesWithAugment(p, ModAugmentTypes.LOOTBOUND.get()).stream().map(o -> new InventoryAugmentSnapshot.One<>(o.inventory(), Augments.all())).toList();
     }
 
     @ModifyReturnValue(method = "lambda$onPlayerPickupExperienceOrb$5", at = @At("RETURN"))

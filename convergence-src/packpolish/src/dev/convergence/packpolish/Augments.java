@@ -42,7 +42,10 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  */
 public final class Augments {
     /** Funnelling as it is before anyone sets a filter: everything goes in. */
-    public static final FunnellingAugment ALL = new FunnellingAugment(ItemCollection.EMPTY, FunnellingAugment.Mode.DISALLOW);
+    public static FunnellingAugment all() { return All.IT; }
+
+    /** Made on first use: its constructor reads Backpacked's config, which is not loaded yet when mods are created. */
+    private static final class All { static final FunnellingAugment IT = new FunnellingAugment(ItemCollection.EMPTY, FunnellingAugment.Mode.DISALLOW); }
     /** Set while the drops of a Lootbound backpack go in: it may not need Funnelling. */
     public static final ThreadLocal<Boolean> LOOT = ThreadLocal.withInitial(() -> false);
 

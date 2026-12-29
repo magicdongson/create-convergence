@@ -18,7 +18,6 @@ SHEARS = "minecraft:shears alloyed:steel_shears betternether:cincinnasite_shears
 GRASS = {
     "natures_spirit": "beach_grass frigid_grass melic_grass oat_grass scorched_grass sedge_grass "
                       "tall_beach_grass tall_frigid_grass tall_melic_grass tall_oat_grass tall_scorched_grass tall_sedge_grass",
-    "terrain_slabs": "short_grass_on_top",
 }
 
 

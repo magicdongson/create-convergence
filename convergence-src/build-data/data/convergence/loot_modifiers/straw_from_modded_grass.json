@@ -62,10 +62,6 @@
         {
           "condition": "minecraft:block_state_property",
           "block": "natures_spirit:tall_sedge_grass"
-        },
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "terrain_slabs:short_grass_on_top"
         }
       ]
     }
