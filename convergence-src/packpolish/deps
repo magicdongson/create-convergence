@@ -1,0 +1,11 @@
+backpacked-*.jar
+AugmentedBackpacks*.jar
+framework-*.jar
+legendarysurvivaloverhaul-*.jar
+obscure_tooltips-*.jar
+fragmentum-*.jar
+ftb-library-*.jar
+iris-*.jar
+alloygear.jar
+inside:forgified-fabric-api-*.jar:*render*.jar
+inside:forgified-fabric-api-*.jar:fabric-api-base-*.jar

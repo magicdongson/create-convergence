@@ -8,8 +8,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -41,7 +39,7 @@ import java.util.WeakHashMap;
 /** What a combined weapon does by itself on swings, hits and kills. Server only. */
 final class Hits {
     /** What a player's swings add up to. */
-    private static final class Fighter { LivingEntity target; long hitAt = -1; final Map<String, Integer> counts = new HashMap<>(); long guardUntil, softUntil; double guard; int element; }
+    private static final class Fighter { final Set<LivingEntity> struck = new HashSet<>(); long swungAt = -1; boolean spent; final Map<String, Integer> counts = new HashMap<>(); long guardUntil, softUntil; double guard; int element; }
     private static final Map<UUID, Fighter> FIGHTERS = new HashMap<>();
     private record Mark(int stacks, long until) {}
     private static final Map<LivingEntity, Map<String, Mark>> MARKS = new WeakHashMap<>();
@@ -65,20 +63,29 @@ final class Hits {
     static void attack(AttackEntityEvent e) {
         if (e.isCanceled() || !(e.getEntity() instanceof ServerPlayer p)) return;
         Weapon w = weapon(p.getMainHandItem());
-        if (w == null || w.shooting() != null || p.getAttackStrengthScale(0.5F) < 0.9F) return;
+        if (w == null || w.shooting() != null || p.getAttackStrengthScale(0.5F) < 0.8F) return;
         Fighter f = fighter(p);
-        f.target = e.getTarget() instanceof LivingEntity t ? t : null;
-        f.hitAt = p.level().getGameTime();
-        swing(p, p.getMainHandItem(), w);
+        long now = p.level().getGameTime();
+        boolean first = f.swungAt != now;
+        if (first) { f.struck.clear(); f.spent = false; }
+        f.swungAt = now;
+        if (e.getTarget() instanceof LivingEntity t) f.struck.add(t);
+        // Better Combat strikes several foes in one go: this event comes for each of them, the swing was one
+        if (first) swing(p, p.getMainHandItem(), w);
     }
-    static void air(ServerPlayer p) {
-        ItemStack s = p.getMainHandItem();
+    static void air(ServerPlayer p, boolean offhand) {
+        ItemStack s = offhand ? p.getOffhandItem() : p.getMainHandItem();
         Weapon w = weapon(s);
-        if (w == null || w.shooting() != null || p.isSpectator() || p.getAttackStrengthScale(0.5F) < 0.9F) return;
+        if (w == null || w.shooting() != null || p.isSpectator() || p.getAttackStrengthScale(0.5F) < 0.8F) return;
         p.resetAttackStrengthTicker();
         swing(p, s, w);
     }
+    /** How many swings and how many blows with effects there were: the test game reads them. */
+    static int swings, landed;
+
     private static void swing(ServerPlayer p, ItemStack s, Weapon w) {
+        swings++;
+        Aim.take(p, 14); // so that a wave also hurts the animal it is sent at
         for (Move m : w.effects()) {
             if (!m.swing() || !turn(p, w.id() + "/" + m.kind(), m.count("every", 1))) continue;
             switch (m.kind()) {
@@ -96,7 +103,8 @@ final class Hits {
         x.life = (int) (m.num("range", 9) / speed);
         x.launch(p.getEyePosition().add(look.scale(0.8)).add(0, -0.35, 0), look.scale(speed));
         x.setRoll(p.getRandom().nextFloat() * 50 - 25);
-        p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.7F, 0.7F);
+        Sounds.play(p.serverLevel(), p.position(), "wave", 0.7);
+        if (m.text("status", "").equals("fire")) Sounds.play(p.serverLevel(), p.position(), "fissure.fire", 0.35, 1.2);
     }
     /** The blades a weapon was made of fly out in curves and meet where the player looks. */
     private static void ghosts(ServerPlayer p, ItemStack s, Weapon w, Move m) {
@@ -116,6 +124,7 @@ final class Hits {
             Vec3 out = look.scale(0.75).add(side.scale(a)).add(0, p.getRandom().nextDouble() * 0.5 - 0.1, 0);
             x.launch(eye.add(look.scale(1.3)).add(side.scale(a * 0.9)).add(0, -0.35, 0), out.normalize().scale(0.95));
         }
+        Sounds.play(p.serverLevel(), eye, "ghosts", 0.45);
     }
 
     // ------------------------------------------------------------ hits
@@ -124,9 +133,10 @@ final class Hits {
         ItemStack s = p.getMainHandItem();
         Weapon w = weapon(s);
         Fighter f = fighter(p);
-        if (w == null || f.target != e.getEntity() || f.hitAt != p.level().getGameTime()) return;
-        f.target = null; // once a swing
         LivingEntity t = e.getEntity();
+        if (w == null || f.spent || f.swungAt != p.level().getGameTime() || !f.struck.contains(t)) return;
+        landed++;
+        f.spent = true; // the first one hurt gets the effects of the swing, once
         float dealt = e.getNewDamage();
         for (Move m : w.effects()) if (m.kind().equals("leech")) leech(p, dealt, m);
         Later.in(p.serverLevel(), 0, () -> { if (p.isAlive()) hit(p, s, w, t); }); // not inside the hit itself
@@ -157,7 +167,9 @@ final class Hits {
                 default -> {}
             }
         }
-        if (w.step() > 1) level.sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 4, 0.3, 0.3, 0.3, 0.1);
+        Sounds.play(level, at, impact(w), 0.8);
+        Fx.send(level, Fx.HIT, w.color(), (w.damage() >= 14 ? 1.25 : 0.95) + 0.15 * w.step(), 6, at, at.add(p.getLookAngle()));
+        if (w.kind().equals("hammer") || w.kind().equals("anchor")) Fx.shake(level, at, 0.25);
     }
 
     static void blades(ServerPlayer p, ItemStack s, Weapon w, LivingEntity t, int count, double power) {
@@ -169,7 +181,7 @@ final class Hits {
             double a = count == 1 ? 0 : (i / (count - 1.0) - 0.5) * 2;
             x.launch(p.getEyePosition().add(side.scale(a * 1.1)).add(0, 0.7 - Math.abs(a) * 0.35, 0).subtract(look.scale(0.3)), look.scale(0.9).add(side.scale(a * 0.25)));
         }
-        p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.TRIDENT_THROW.value(), SoundSource.PLAYERS, 0.5F, 1.3F);
+        Sounds.play(p.serverLevel(), p.position(), "ghosts", 0.6, 0.85);
     }
 
     private static void mark(ServerPlayer p, ItemStack s, Weapon w, LivingEntity t, Move m) {
@@ -195,18 +207,18 @@ final class Hits {
             case "ember" -> {
                 Fx.send(level, Fx.BURST, w.color(), radius, 9, at);
                 level.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 10, 0.4, 0.4, 0.4, 0.1);
-                sound(level, at, SoundEvents.GENERIC_EXPLODE.value(), 0.5F, 1.5F);
+                Sounds.play(level, at, "ember", 0.9);
             }
             case "chill" -> {
                 Fx.send(level, Fx.BURST, w.color(), radius, 9, at);
                 level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.PACKED_ICE.defaultBlockState()), at.x, at.y, at.z, 26, 0.5, 0.6, 0.5, 0.2);
-                sound(level, at, SoundEvents.GLASS_BREAK, 0.9F, 0.8F);
+                Sounds.play(level, at, "chill", 0.9);
             }
             default -> {
                 Vec3 side = p.getLookAngle().cross(new Vec3(0, 1, 0)).normalize().scale(0.9);
                 Fx.send(level, Fx.SLASH, 0xC0392F, 1.6, 7, at.add(side).add(0, 0.7, 0), at.subtract(side).add(0, -0.7, 0));
                 level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.REDSTONE_BLOCK.defaultBlockState()), at.x, at.y, at.z, 24, 0.35, 0.5, 0.35, 0.15);
-                sound(level, at, SoundEvents.PLAYER_ATTACK_CRIT, 0.9F, 0.6F);
+                Sounds.play(level, at, "bleed", 0.9);
             }
         }
     }
@@ -229,7 +241,7 @@ final class Hits {
             way.add(way.getFirst().add(0, from.getBbHeight() * 0.7 + 0.4, 0));
         }
         Fx.send(p.serverLevel(), Fx.ARC, w.color(), 0.09, 8, way);
-        sound(p.serverLevel(), way.getFirst(), SoundEvents.AMETHYST_BLOCK_RESONATE, 0.7F, 1.6F);
+        Sounds.play(p.serverLevel(), way.getFirst(), "chain", 0.6);
     }
 
     static void erupt(ServerPlayer p, ItemStack s, Weapon w, Vec3 at, double radius, double power, String status, LivingEntity first) {
@@ -242,7 +254,7 @@ final class Hits {
         if (status.equals("soak")) {
             Fx.send(level, Fx.RING, w.color(), radius, 10, ground.add(0, 0.15, 0));
             level.sendParticles(ParticleTypes.SPLASH, ground.x, ground.y + 0.4, ground.z, 40, radius * 0.4, 0.2, radius * 0.4, 0.2);
-            sound(level, ground, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 0.6F, 0.9F);
+            Sounds.play(level, ground, "splash", 0.8);
         } else {
             List<Vec3> spikes = new ArrayList<>();
             for (int i = 0; i < 9; i++) {
@@ -251,7 +263,7 @@ final class Hits {
             }
             Fx.send(level, Fx.SPIKES, w.color(), 1.0, 16, spikes);
             dust(level, ground, radius * 0.5, 30);
-            sound(level, ground, SoundEvents.ROOTED_DIRT_BREAK, 1.0F, 0.6F);
+            Sounds.play(level, ground, "roots", 0.9);
         }
     }
 
@@ -264,7 +276,7 @@ final class Hits {
         Fx.send(level, Fx.ARC, color, 0.2, 9, foot, foot.add(level.random.nextDouble() * 2 - 1, 6, level.random.nextDouble() * 2 - 1), foot.add(level.random.nextDouble() * 4 - 2, 14, level.random.nextDouble() * 4 - 2));
         Fx.send(level, Fx.RING, color, 1.8, 7, foot.add(0, 0.1, 0));
         level.sendParticles(ParticleTypes.ELECTRIC_SPARK, foot.x, foot.y + 0.4, foot.z, 14, 0.5, 0.3, 0.5, 0.3);
-        sound(level, foot, SoundEvents.TRIDENT_THUNDER.value(), 0.35F, 1.4F);
+        Sounds.play(level, foot, "thunder", 0.7);
     }
 
     private static final int[] ELEMENTS = {0xF09040, 0x9CDDEB, 0xB9D8F5, 0x9A6FD8};
@@ -278,7 +290,7 @@ final class Hits {
         for (LivingEntity x : Harm.near(p, at, radius)) Harm.share(p, s, p, x, power, e == 0 ? "fire" : e == 1 ? "freeze" : "void");
         Fx.send(level, Fx.BURST, ELEMENTS[e], radius, 10, at);
         level.sendParticles(e == 0 ? ParticleTypes.FLAME : e == 1 ? ParticleTypes.SNOWFLAKE : ParticleTypes.PORTAL, at.x, at.y, at.z, 30, 0.6, 0.6, 0.6, 0.12);
-        sound(level, at, e == 0 ? SoundEvents.FIRECHARGE_USE : e == 1 ? SoundEvents.GLASS_BREAK : SoundEvents.ENDERMAN_TELEPORT, 0.6F, 0.8F);
+        Sounds.play(level, at, e == 0 ? "ember" : e == 1 ? "chill" : "void", 0.9);
     }
 
     // ------------------------------------------------------------ kills
@@ -304,7 +316,7 @@ final class Hits {
                             x.life = 24; x.homing = 0.18; x.wait = 0; x.seek = 7;
                             x.launch(at, new Vec3(Math.cos(a) * 0.45, 0.28, Math.sin(a) * 0.45));
                         }
-                        sound(p.serverLevel(), at, SoundEvents.BONE_BLOCK_BREAK, 1.0F, 0.7F);
+                        Sounds.play(p.serverLevel(), at, "shards", 0.9);
                     });
                 }
                 default -> {}
@@ -339,7 +351,9 @@ final class Hits {
     }
 
     // ------------------------------------------------------------ small things
-    static void sound(ServerLevel l, Vec3 at, net.minecraft.sounds.SoundEvent s, float volume, float pitch) { l.playSound(null, at.x, at.y, at.z, s, SoundSource.PLAYERS, volume, pitch); }
+    private static String impact(Weapon w) {
+        return "impact." + switch (w.kind()) { case "axe" -> "bone"; case "sword" -> w.speed() < 1.4 ? "heavy" : "blade"; default -> w.kind(); };
+    }
     /** Dust of the block that lies there. */
     static void dust(ServerLevel l, Vec3 ground, double spread, int n) {
         var b = l.getBlockState(net.minecraft.core.BlockPos.containing(ground.x, ground.y - 0.2, ground.z));

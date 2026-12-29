@@ -10,6 +10,9 @@ Format and rules: `RULES.md`, "Decision log". Inventory, HUD, skill screen and w
 | UI-004 | A wide "Clear Items" button under the crafting grid | this agent | Active |
 | UI-005 | A question before a skill is bought or refunded | this agent | Active |
 | UI-006 | What hangs on the back makes room for the backpack | this agent | Active |
+| UI-008 | Obscure Tooltips draws every hover box | lead | Active |
+| UI-009 | The tool key picks the tool | lead | Active |
+| UI-010 | Sorted reads chests quietly | lead | Active |
 
 ### UI-001: Sorting is done by the server in one step
 - Date, status: 2026-12-28, Active
@@ -73,3 +76,30 @@ Format and rules: `RULES.md`, "Decision log". Inventory, HUD, skill screen and w
 - Instead of: A bigger hat, which still fails for horned helmets; hiding the items on the back.
 - Where: `nexus`: `client/OnTheBack.java` (`hat`, `TANK`), `HelmetUnderHatMixin`, `StrawHatMixin`; test `Hats`
 - To change it: Take the mixin out of `nexus.mixins.json`, or change `OnTheBack.TANK`.
+
+### UI-008: Obscure Tooltips draws every hover box
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), lead (how)
+- Choice: Mixins in `packpolish` give every hover box its panel and frame, and items a durability bar in place of the durability line.
+- Why: Its files may not be changed, but its licence allows mixins in a modpack.
+- Instead of: A second tooltip mod.
+- Where: `packpolish`, Tooltips and mixin/obscure_tooltips
+- To change it: Take a mixin out of `packpolish.mixins.json`.
+
+### UI-009: The tool key picks the tool
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), lead (how)
+- Choice: A short press takes the tool that gets drops, then the fastest. Silk Touch decides for glass and ice, Fortune breaks ties on ores. With that tool in the hand the key goes back to the hotbar.
+- Why: The player asked for it, and the way back to the hotbar had to stay.
+- Instead of: A key of its own.
+- Where: `nexus`, BeltClient.toolFor
+- To change it: `toolForBlock` in the client config.
+
+### UI-010: Sorted reads chests quietly
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), lead (how)
+- Choice: The server opens the chest with all its checks but counts no viewer, so nobody sees or hears it. Storing and taking items still moves the lid.
+- Why: Muting the sound for the player alone would still disturb others.
+- Instead of: Muting sounds in the client.
+- Where: `nexus`, Quiet
+- To change it: Remove `SortedQuietMixin`.

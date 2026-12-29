@@ -138,6 +138,8 @@ public final class NexusClient {
     /** The server's answer to a sort. */
     public static void arranged(int request, int result) { if (SORTED) dev.convergence.nexus.compat.SortedCompat.arranged(request, result); }
 
+    public static void looked(net.minecraft.core.BlockPos pos) { if (SORTED) dev.convergence.nexus.compat.SortedCompat.looked(pos); }
+
     private static final boolean SORTED = ModList.get().isLoaded("sorted");
     private static int recorded;
 

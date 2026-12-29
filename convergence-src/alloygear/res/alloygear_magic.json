@@ -1,0 +1,27 @@
+{
+  "comment": "What magic armor gives the other magic mods (EQUIPMENT-033). mana: Iron's mana, which Ars Nouveau shares. power: percent spell power. vis: percent off the vis cost of Thaumaturge.",
+  "sets": [
+    {"items": ["irons_spellbooks:wandering_magician_helmet", "irons_spellbooks:wandering_magician_chestplate", "irons_spellbooks:wandering_magician_leggings", "irons_spellbooks:wandering_magician_boots"], "vis": 1},
+    {"items": ["irons_spellbooks:pumpkin_helmet", "irons_spellbooks:pumpkin_chestplate", "irons_spellbooks:pumpkin_leggings", "irons_spellbooks:pumpkin_boots"], "vis": 2},
+    {"items": ["irons_spellbooks:archevoker_helmet", "irons_spellbooks:archevoker_chestplate", "irons_spellbooks:archevoker_leggings", "irons_spellbooks:archevoker_boots"], "vis": 3},
+    {"items": ["irons_spellbooks:cryomancer_helmet", "irons_spellbooks:cryomancer_chestplate", "irons_spellbooks:cryomancer_leggings", "irons_spellbooks:cryomancer_boots"], "vis": 3},
+    {"items": ["irons_spellbooks:cultist_helmet", "irons_spellbooks:cultist_chestplate", "irons_spellbooks:cultist_leggings", "irons_spellbooks:cultist_boots"], "vis": 3},
+    {"items": ["irons_spellbooks:electromancer_helmet", "irons_spellbooks:electromancer_chestplate", "irons_spellbooks:electromancer_leggings", "irons_spellbooks:electromancer_boots"], "vis": 3},
+    {"items": ["irons_spellbooks:plagued_helmet", "irons_spellbooks:plagued_chestplate", "irons_spellbooks:plagued_leggings", "irons_spellbooks:plagued_boots"], "vis": 3},
+    {"items": ["irons_spellbooks:priest_helmet", "irons_spellbooks:priest_chestplate", "irons_spellbooks:priest_leggings", "irons_spellbooks:priest_boots"], "vis": 3},
+    {"items": ["irons_spellbooks:pyromancer_helmet", "irons_spellbooks:pyromancer_chestplate", "irons_spellbooks:pyromancer_leggings", "irons_spellbooks:pyromancer_boots"], "vis": 3},
+    {"items": ["irons_spellbooks:shadowwalker_helmet", "irons_spellbooks:shadowwalker_chestplate", "irons_spellbooks:shadowwalker_leggings", "irons_spellbooks:shadowwalker_boots"], "vis": 3},
+    {"items": ["irons_spellbooks:wizard_helmet", "irons_spellbooks:wizard_chestplate", "irons_spellbooks:wizard_leggings", "irons_spellbooks:wizard_boots", "irons_spellbooks:wizard_hat"], "vis": 3},
+    {"items": ["irons_spellbooks:netherite_mage_helmet", "irons_spellbooks:netherite_mage_chestplate", "irons_spellbooks:netherite_mage_leggings", "irons_spellbooks:netherite_mage_boots"], "vis": 4},
+    {"items": ["irons_spellbooks:infernal_sorcerer_chestplate", "irons_spellbooks:paladin_chestplate", "irons_spellbooks:tarnished_helmet"], "vis": 4},
+    {"items": ["ars_nouveau:sorcerer_hood", "ars_nouveau:sorcerer_robes", "ars_nouveau:sorcerer_leggings", "ars_nouveau:sorcerer_boots"], "vis": 3},
+    {"items": ["ars_nouveau:arcanist_hood", "ars_nouveau:arcanist_robes", "ars_nouveau:arcanist_leggings", "ars_nouveau:arcanist_boots"], "vis": 3},
+    {"items": ["ars_nouveau:battlemage_hood", "ars_nouveau:battlemage_robes", "ars_nouveau:battlemage_leggings", "ars_nouveau:battlemage_boots"], "vis": 3},
+    {"items": ["thaumaturge:goggles_revealing"], "mana": 50},
+    {"items": ["thaumaturge:cloth_chest", "thaumaturge:cloth_legs", "thaumaturge:cloth_boots"], "mana": 50},
+    {"items": ["thaumaturge:crimson_robe_helm", "thaumaturge:crimson_robe_chest", "thaumaturge:crimson_robe_legs"], "mana": 75, "power": 2},
+    {"items": ["thaumaturge:fortress_helm", "thaumaturge:fortress_chest", "thaumaturge:fortress_legs"], "mana": 75, "power": 2},
+    {"items": ["thaumaturge:void_robe_helm", "thaumaturge:void_robe_chest", "thaumaturge:void_robe_legs"], "mana": 150, "power": 8},
+    {"items": ["supergear:convergence_helmet", "supergear:convergence_chestplate", "supergear:convergence_leggings", "supergear:convergence_boots"], "vis": 5}
+  ]
+}

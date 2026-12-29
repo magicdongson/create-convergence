@@ -11,19 +11,21 @@ import org.slf4j.LoggerFactory;
 /** Eclipse can draw the world smaller than the screen (TAA_UPSCALING, SCALE_FACTOR) and enlarge the picture at the end. The depth stays
  *  small in the lower left corner, so whatever is drawn after the pack was hidden by a shrunken ghost of the landscape and not by
  *  the real one. This enlarges the depth too, once a frame and only when something late needs it. */
-final class LateDepth {
+public final class LateDepth {
     private static int fbo = -1, texture = -1, wide, high, kind;
-    private static boolean done;
+    private static boolean done, enlarged;
 
     private LateDepth() {}
 
     static void frameDone() { done = false; }
 
-    static void ready() {
-        if (done) return;
+    /** True: the depth is an enlarged one. */
+    public static boolean ready() {
+        if (done) return enlarged;
         done = true;
         float scale = scale();
-        if (scale >= 1 || scale <= 0) return;
+        enlarged = scale < 1 && scale > 0;
+        if (!enlarged) return false;
         RenderTarget main = Minecraft.getInstance().getMainRenderTarget();
         int w = main.width, h = main.height;
         GlStateManager._bindTexture(main.getDepthTextureId());
@@ -50,6 +52,7 @@ final class LateDepth {
         GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, main.frameBufferId);
         GlStateManager._glBlitFrameBuffer(0, 0, w, h, 0, 0, w, h, GL11.GL_DEPTH_BUFFER_BIT, GL11.GL_NEAREST);
         main.bindWrite(false);
+        return true;
     }
 
     private static float scale() {

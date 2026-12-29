@@ -24,7 +24,7 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 021 were written af
 | EQUIPMENT-018 | Bronze without heat | lead (LEAD-040) | Active |
 | EQUIPMENT-019 | What stays although it stands out | this agent | Active |
 | EQUIPMENT-020 | No new item, no change to durability | this agent | Active |
-| EQUIPMENT-021 | Convergence Armor is left alone | lead (task text and `DESIGN.md` 6) | Active |
+| EQUIPMENT-021 | Convergence Armor is left alone | lead (task text and `DESIGN.md` 6) | Extended by EQUIPMENT-033 |
 | EQUIPMENT-022 | One list in `alloygear` for changed item values | this agent | Active |
 | EQUIPMENT-023 | Gun files are made from the mod's jar | this agent | Active |
 | EQUIPMENT-024 | The build is compared with `changes.tsv` | this agent | Active |
@@ -36,6 +36,7 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 021 were written af
 | EQUIPMENT-030 | The game test also covers terminite and old steel tools | lead (task text) | Active |
 | EQUIPMENT-031 | The bronze mining bonus is an attribute | this agent | Active |
 | EQUIPMENT-032 | The Protection test reads the damage, not the health | this agent | Active |
+| EQUIPMENT-033 | Magic armor helps all three magic mods | user, lead | Active |
 
 ### EQUIPMENT-001: Usual gear of each age
 - Date, status: 2026-12-27, Active
@@ -338,3 +339,13 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 021 were written af
 - To change it: Nothing planned. The limbs are settings in `minecraft/config/legendarysurvivaloverhaul-common.toml`.
 - In play: A broken limb costs one heart until it is healed. A projectile to a head without a helmet does double damage (`onEntityHurtDamage`: final damage x 2.0, only for damage tagged `is_projectile`). `EQUIPMENT.md` 2 says what that means for the table.
 - Corrected: This entry first said that a badly hurt chest means 20% more damage, which is only the effect's text. The code (`onEntityHurt`) multiplies by 1 + 0.2 x level + 1, so by 2. Found by the Combat Designer; the effect goes off the chest in the sixth build (LEAD-065).
+
+### EQUIPMENT-033: Magic armor helps all three magic mods
+- Date, status: 2026-12-28, Active
+- Decided by: user (the request), lead (the numbers)
+- Choice: Per piece. Thaumaturge's robe 50 mana, goggles of revealing 50 mana, crimson robe and fortress 75 mana and 2% spell power, void robe 150 mana and 8% spell power (raised from 125 and 5% on the same day, by the user). Iron's sets 1% (wandering magician), 2% (pumpkin), 3% (schools, wizard), 4% (netherite battlemage and boss pieces) off vis costs; Ars robes 3%. Convergence Armor 5% per piece, what the void robe inside it gave.
+- Why: Iron's and Ars already share mana and spell power, so only Thaumaturge stood apart. Its own discounts are 2-3% (robe) and 5% (void), which is the scale used. The void robe is Age IV and has to beat Iron's school robes, which are made in Age 0 and give 125 mana and 5% general spell power.
+- Instead of: One merged armor set, which takes away looks and recipes; mana for wands, which would do away with vis.
+- Where: `alloygear/res/alloygear_magic.json`, `MagicArmor.java`; test `Magic`
+- To change it: The numbers in that file.
+- Extends: EQUIPMENT-021. Convergence Armor gains the discount it had lost.

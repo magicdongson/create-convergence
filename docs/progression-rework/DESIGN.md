@@ -92,7 +92,7 @@ Numbers are those of `PROGRESSION.md` section 8, of `RENEWABLES-MATRIX.md` secti
 - **48 and 49: yes.** The Abyss Eye and the Flame Eye become keys by recipe. The other six stay guides; no code.
 - **50 and 51: yes**, with the changes they describe.
 - Primordial Pearl leaves `thaumaturge:gameplay/loot_bag_rare` (L5): it is the armor's tie to the Outer Lands.
-- Thaumaturge's crucible keeps making brass: it costs research and aspects.
+- Thaumaturge's crucible doubles brass and cannot make the first ingot (LEAD-071).
 
 ### Renewables
 - **Approved:** matrix rulings 1 to 6 and 9, and the rows for amber, silver, glowstone and terracotta. The 100 rejections and the deferred aluminium stand. This approval is the lead's; the Progression Architect confirms it in `agents/progression.md` before the recipes are merged.

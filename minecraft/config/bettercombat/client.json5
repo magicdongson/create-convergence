@@ -1,0 +1,10 @@
+{
+	"isHoldToAttackEnabled": true,
+	// Weapons and tools still mine the block they point at
+	"isMiningWithWeaponsEnabled": true,
+	// Swings pass through grass and flowers, except for the tools that harvest them
+	"isSwingThruGrassEnabled": true,
+	"isSwingThruGrassSmart": true,
+	"swingThruGrassBlacklist": "farmersdelight|knife|_hoe|hoe_|sickle",
+	"isDebugOBBEnabled": false
+}

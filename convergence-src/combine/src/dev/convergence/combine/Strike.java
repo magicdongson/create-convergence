@@ -6,7 +6,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -38,6 +37,8 @@ public final class Strike extends Projectile {
     String status = "";
     int pierce, life = 30, wait;
     double homing, seek = 10, gravity, burst, drag, heal, floor = Double.NaN;
+    /** A plain shot that has not turned after anyone yet: what it runs into was aimed at. */
+    boolean straight;
     /** Flies through walls. Only for blades that start and end near the player. */
     boolean ghost;
     LivingEntity target;
@@ -100,6 +101,7 @@ public final class Strike extends Projectile {
         if (homing > 0) {
             if (target == null || !target.isAlive()) target = level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(seek), t -> Harm.foe(p, t) && !seen.contains(t.getId()))
                     .stream().min(Comparator.comparingDouble(t -> t.distanceToSqr(this))).orElse(null);
+            if (target != null) straight = false;
             Vec3 to = target != null ? target.getBoundingBox().getCenter() : goal;
             if (to != null && to.distanceToSqr(at) > 0.25) {
                 double speed = Math.max(v.length(), start.length());
@@ -120,8 +122,9 @@ public final class Strike extends Projectile {
         }
         double wide = look() == WAVE ? size() * 0.8 : 0.35 * size();
         AABB path = new AABB(at, next).inflate(wide, look() == WAVE ? 0.7 : wide, wide);
-        for (LivingEntity t : level().getEntitiesOfClass(LivingEntity.class, path, t -> Harm.foe(p, t) && !seen.contains(t.getId()))) {
+        for (LivingEntity t : level().getEntitiesOfClass(LivingEntity.class, path, t -> (straight ? Harm.may(p, t) : Harm.foe(p, t)) && !seen.contains(t.getId()))) {
             seen.add(t.getId());
+            if (straight) Harm.aimed(p, t);
             if (burst > 0 || drag > 0) { setPos(t.getBoundingBox().getCenter()); end(p); return; }
             hurt(p, t);
             if (t == target) target = null;
@@ -146,7 +149,8 @@ public final class Strike extends Projectile {
             Fx.send(l, Fx.BURST, color(), burst, 10, at);
             l.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 8, 0.4, 0.2, 0.4, 0.1);
             l.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 1, 0, 0, 0, 0);
-            Hits.sound(l, at, SoundEvents.GENERIC_EXPLODE.value(), 0.6F, 1.2F);
+            Fx.shake(l, at, 0.5);
+            Sounds.play(l, at, "blast", 0.9);
         }
         if (drag > 0) {
             Vec3 home = p.position();
@@ -158,7 +162,8 @@ public final class Strike extends Projectile {
             }
             Fx.send(l, Fx.RING, color(), drag, 11, at.add(0, 0.1, 0));
             Hits.dust(l, at, 1, 40);
-            Hits.sound(l, at, SoundEvents.ANVIL_LAND, 0.7F, 0.6F);
+            Fx.shake(l, at, 0.7);
+            Sounds.play(l, at, "anchor.land", 1.1);
         }
         discard();
     }

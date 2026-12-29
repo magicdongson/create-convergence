@@ -30,7 +30,12 @@ for m in "$@"; do
   rm -rf "$m/classes"; mkdir -p "$m/classes"
   # argument file: the classpath is longer than Windows allows on a command line
   # optional "$m/deps": globs of mod jars (in minecraft/mods) this mod compiles against
-  XCP=""; [ -f "$m/deps" ] && while read -r g; do [ -n "$g" ] && for j in "$MODS"/$g; do XCP="$XCP$j$SEP"; done; done < <(tr -d '\r' < "$m/deps")
+  XCP=""; [ -f "$m/deps" ] && while read -r g; do case "$g" in
+    "") ;;
+    connector:*) for j in "$INST"/minecraft/.cache/connector/${g#*:}; do XCP="$XCP$j$SEP"; done ;;  # a Fabric mod as Connector rewrote it at the last launch
+    inside:*) j="${g#inside:}"; (cd "$JIJ" && jar --extract --file "$(echo "$MODS"/${j%%:*})" "META-INF/jars"); for k in "$JIJW"/META-INF/jars/${j#*:}; do XCP="$XCP$k$SEP"; done ;;  # a jar inside a mod jar
+    *) for j in "$MODS"/$g; do XCP="$XCP$j$SEP"; done ;;
+  esac; done < <(tr -d '\r' < "$m/deps")
   { printf -- '-cp "%s"\n' "$XCP$CP"; find "$m/src" -name '*.java' | sed 's/.*/"&"/'; } > "$ARGS"
   javac --release 21 -proc:none -nowarn -encoding UTF-8 -d "$m/classes" "@$(command -v cygpath >/dev/null && cygpath -m "$ARGS" || echo "$ARGS")"
   cp -r "$m/res/." "$m/classes/"

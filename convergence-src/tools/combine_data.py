@@ -30,6 +30,8 @@ for c in D["curios"]:
     i = f"item.combine.{c['id']}"
     lang |= {i: c["name"]} | {f"{i}.line{n}": t for n, t in enumerate(c["text"], 1)}
 assert not any("\u2014" in v for v in lang.values())
+old = json.load(open(os.path.join(RES, "assets/combine/lang/en_us.json"), encoding="utf-8"))
+lang |= {k: v for k, v in old.items() if k.startswith("subtitles.")}  # from combine/tools/attacks.py
 save("assets/combine/lang/en_us", lang)
 
 ids = lambda *kinds: ["combine:" + w["id"] for w in D["weapons"] if w["kind"] in kinds]

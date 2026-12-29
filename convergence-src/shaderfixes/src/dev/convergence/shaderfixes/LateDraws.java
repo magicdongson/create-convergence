@@ -110,7 +110,6 @@ public final class LateDraws {
     static void onStage(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL) return;
         if (!held.isEmpty()) LateDepth.ready();
-        LateDepth.frameDone(); // the sun beams come before
         if (held.isEmpty()) return;
         Matrix4fStack view = RenderSystem.getModelViewStack();
         RenderSystem.backupProjectionMatrix();

@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.convergence.builderlinks.mixin",
+  "plugin": "dev.convergence.builderlinks.mixin.Plugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlockConnectionMixin",
+    "CopycatMaterialMixin",
+    "EncasedBlockMixin",
+    "IronBarsBlockMixin"
+  ],
+  "client": [
+    "CopycatEncasedModelMixin",
+    "CreateGlassAccessor",
+    "CreateGlassDataMixin",
+    "FramedBlockModelMixin",
+    "JoinedCasingModelMixin",
+    "JoinedFramedModelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -49,6 +49,11 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 022 were written af
 | WORLD-043 | A sickle picks bushes and leaves them standing | user (the wish), this agent (how) | Active |
 | WORLD-044 | Fruit trees grow crooked | user (the wish), this agent (how) | Active |
 | WORLD-045 | Double doors open together | user (the wish), this agent (how) | Active |
+| WORLD-051 | Spectral Hammer breaks ground, not ores | lead | Active |
+| WORLD-052 | The summoned horse has a Better Horses body | lead | Active |
+| WORLD-053 | Panes leave moving Create parts alone | lead | Active |
+| WORLD-054 | Bare branches count as leaves | lead | Active |
+| WORLD-055 | Two augments get a new effect under their old id | lead | Active |
 
 ### WORLD-001: Five places count as worlds, three do not
 - Date, status: 2026-12-27, Active
@@ -473,3 +478,75 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 022 were written af
 - Instead of: Turning them off, which would also take away their hats.
 - Where: `gen/modules/93_animals.py`
 - To change it: `patrol_chance` and `raid_bandits_per_wave` there, then `gen/run.py` and `package.py`.
+
+### WORLD-048: Framed blocks around shafts
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), lead (how)
+- Choice: Create: Copycat Casing hides shafts, cogwheels and pipes, and 152 framed shapes can be its look, camo included. A standing framed block takes a shaft in when a casing is in the other hand; the casing is not used up.
+- Why: The user wanted shafts inside blocks, and with FramedBlocks if possible.
+- Instead of: Doors, chests, buttons, panes, fences and walls as a look: they do something of their own or leave no room for a shaft.
+- Where: new mod `builderlinks`; test `Hidden`
+- To change it: block tag `builderlinks:casing_frames`.
+
+### WORLD-049: The Create wrench disconnects panes
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), lead (how)
+- Choice: A right-click with the wrench on a side of a pane or of iron bars disconnects it, a second one connects it again. Between two panes both let go. The sides are kept with the chunk.
+- Why: The user wanted panes that do not stick to every block beside them.
+- Instead of: New block states, which every pane of every mod would need.
+- Where: `builderlinks`, `Panes`
+- To change it: remove `Panes::onClick` in `BuilderLinks`. A pane that a contraption moves may connect again.
+
+### WORLD-050: Glass in framed blocks joins
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), lead (how)
+- Choice: Framed glass connects to framed and real glass, in every framed shape. A glass pane gives a framed block the glass it is cut from, and comes back as a pane.
+- Why: FramedBlocks puts its own model where Continuity had put the joined one, and Create's glass was compared with the framed block instead of its camo.
+- Instead of: Joining every camo that has connected textures. The overlays of the texture pack (grass over stone and the like) are made for whole faces and would look wrong on cut shapes. The pane gives back a pane, not a glass block, because a pane costs less than half a block.
+- Where: `builderlinks`, `Glass`, `PaneCamo` and the mixins `Joined*`, `FramedBlockModelMixin`, `CreateGlass*`
+- To change it: `PaneCamo.glass` decides which camos count as glass.
+
+### WORLD-051: Spectral Hammer breaks ground, not ores
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), lead (how)
+- Choice: Its block list gains the natural ground of all mods and Terrain Slabs. Ores stay out.
+- Why: Iron's own list has no ores, and the hammer ignores the level of tool a block needs.
+- Instead of: Adding ores, which would skip the tool steps of the pack.
+- Where: `gen/modules/95f_hammer_ground.py`
+- To change it: Add `#c:ores` there.
+
+### WORLD-052: The summoned horse has a Better Horses body
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), lead (how)
+- Choice: An entity of our own on that mod's Andalusian, without an owner as far as that mod knows.
+- Why: Herd, handbook, whistle and revival go by the owner, so no ghosts can stay behind.
+- Instead of: A normal horse with a mark, which needs a guard in each of those places.
+- Where: `worldrules`, SummonedSteed
+- To change it: Another breed class there and its renderer in SteedLook.
+
+### WORLD-053: Panes leave moving Create parts alone
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), lead (how)
+- Choice: One block tag stops panes, bars, fences and walls from connecting.
+- Why: All four had the fault.
+- Instead of: A rule for water wheels only.
+- Where: `builderlinks:panes_ignore`
+- To change it: The tag.
+
+### WORLD-054: Bare branches count as leaves
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), lead (how)
+- Choice: They fall with their tree and drop what the leaf that Atmospherics remembers there would. Branches near another log stay.
+- Why: They hung in the air after a tree fell in winter.
+- Instead of: Leaving them to decay.
+- Where: `worldrules`, BareBranches, tag `treechop:leaves_like`
+- To change it: The tag.
+
+### WORLD-055: Two augments get a new effect under their old id
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), lead (how)
+- Choice: Gridlock is now Restock and Pilferproof is now Waterskin. Reforge respects tools that only a press repairs.
+- Why: Nexus has a crafting page already, and nobody steals here.
+- Instead of: Turning them off, which leaves dead bays in old backpacks.
+- Where: `packpolish`, Augments, Waterskin
+- To change it: Remove those parts and their texts.

@@ -9,18 +9,29 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.convergence.nexus.Belt;
 import dev.convergence.nexus.Nexus;
 import dev.convergence.nexus.net.Net;
+import java.util.List;
 import net.minecraft.client.AttackIndicatorStatus;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -31,9 +42,10 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/** The extra hotbar slot and the wheel that chooses its tool. Tap the key to switch between hotbar and tool, hold it for the wheel. */
+/** The extra hotbar slot and the wheel that chooses its tool. Tap the key for the tool that fits the block in view, or to switch between hotbar and tool; hold it for the wheel. */
 public final class BeltClient {
     public static final KeyMapping KEY = new KeyMapping("key.nexus.belt", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, InputConstants.KEY_0, "key.categories.nexus");
     private static final int TOOLS = Belt.Kind.values().length, HOLD = 4;
@@ -126,9 +138,47 @@ public final class BeltClient {
         }
         down = false;
         if (wheel) close(true);
+        else tap(p);
+    }
+
+    /** Takes the tool for the block under the crosshair. With that one in the hand already, or no block there, the key goes between hotbar and tool. */
+    private static void tap(Player p) {
+        int fit = ClientConfig.get(ClientConfig.BELT_PICK) ? toolFor(p, Minecraft.getInstance().hitResult) : -1;
+        if (fit >= 0 && fit != Belt.selected(p)) Belt.select(p, fit);
         else if (Belt.active(p)) Belt.select(p, -1);
         else if (current(p) >= 0) Belt.select(p, current(p));
         else p.displayClientMessage(Component.translatable("nexus.belt.none"), true);
+    }
+
+    /** What breaks without a drop unless the tool has Silk Touch, and which no tool is quicker for. */
+    private static final List<TagKey<Block>> FRAGILE = List.of(Tags.Blocks.GLASS_BLOCKS, Tags.Blocks.GLASS_PANES, BlockTags.ICE);
+
+    /**
+     * The best equipped tool for that block, or -1 if none is better than the bare hand. First whether it drops anything, then the speed
+     * with Efficiency. For glass and ice Silk Touch decides, for ores of equal speed Fortune.
+     */
+    public static int toolFor(Player p, HitResult look) {
+        if (!(look instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) return -1;
+        BlockState s = p.level().getBlockState(hit.getBlockPos());
+        if (s.isAir() || s.getDestroySpeed(p.level(), hit.getBlockPos()) < 0) return -1;
+        boolean fragile = FRAGILE.stream().anyMatch(s::is), ore = s.is(Tags.Blocks.ORES);
+        int best = -1;
+        double most = 0;
+        for (int i = 0; i < TOOLS; i++) {
+            ItemStack t = Belt.get(p, i);
+            if (t.isEmpty()) continue;
+            double speed = t.getDestroySpeed(s);
+            boolean right = t.isCorrectToolForDrops(s), silk = fragile && level(p, t, Enchantments.SILK_TOUCH) > 0;
+            if (s.requiresCorrectToolForDrops() ? !right && speed <= 1 : speed <= 1 && !silk) continue; // no better than the hand
+            if (speed > 1) { int e = level(p, t, Enchantments.EFFICIENCY); if (e > 0) speed += e * e + 1; }
+            double worth = speed + (right || !s.requiresCorrectToolForDrops() ? 1e6 : 0) + (silk ? 1e7 : 0) + (ore ? level(p, t, Enchantments.FORTUNE) * 1e-3 : 0);
+            if (worth > most) { most = worth; best = i; }
+        }
+        return best;
+    }
+
+    private static int level(Player p, ItemStack s, ResourceKey<Enchantment> e) {
+        return p.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(e).map(s::getEnchantmentLevel).orElse(0);
     }
 
     private static void open(Player p) {

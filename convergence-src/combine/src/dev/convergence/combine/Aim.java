@@ -18,6 +18,20 @@ final class Aim {
         return p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(range), t -> Harm.foe(p, t) && t.distanceTo(p) <= range && angle(eye, look, t) >= narrow && p.hasLineOfSight(t))
                 .stream().max(Comparator.comparingDouble(t -> angle(eye, look, t) - t.distanceTo(p) * 0.004)).orElse(null);
     }
+    /** Whatever living thing is right under the crosshair and may be hurt, an animal too. From now on it counts as a foe for a moment. */
+    static LivingEntity take(LivingEntity p, double range) {
+        Vec3 eye = p.getEyePosition(), end = wall(p, eye, eye.add(p.getLookAngle().scale(range)));
+        LivingEntity first = null;
+        double near = Double.MAX_VALUE;
+        for (LivingEntity t : p.level().getEntitiesOfClass(LivingEntity.class, new AABB(eye, end).inflate(1), t -> t != p && t.isPickable())) {
+            AABB box = t.getBoundingBox().inflate(0.15);
+            double d = box.contains(eye) ? 0 : box.clip(eye, end).map(eye::distanceToSqr).orElse(Double.MAX_VALUE);
+            if (d < near) { near = d; first = t; }
+        }
+        if (first == null || !Harm.may(p, first)) return null; // a friend in the way shields what stands behind
+        Harm.aimed(p, first);
+        return first;
+    }
     private static double angle(Vec3 eye, Vec3 look, LivingEntity t) {
         if (t.getBoundingBox().inflate(0.3).clip(eye, eye.add(look.scale(64))).isPresent()) return 1;
         return t.getBoundingBox().getCenter().subtract(eye).normalize().dot(look);

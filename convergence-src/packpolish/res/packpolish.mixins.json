@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.convergence.packpolish.mixin",
+  "plugin": "dev.convergence.packpolish.mixin.Plugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "augmented.CookingEventMixin",
+    "augmented.StealEventMixin",
+    "backpacked.AugmentHandlerMixin",
+    "backpacked.AugmentTypeMixin"
+  ],
+  "client": [
+    "backpacked.AugmentSettingsFactoriesMixin",
+    "ftblibrary.ScreenWrapperMixin",
+    "obscure_tooltips.AbstractHeaderLayoutMixin",
+    "obscure_tooltips.RemovedGuiUtilsMixin",
+    "obscure_tooltips.TooltipRendererMixin",
+    "obscure_tooltips.TooltipRenderUtilMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

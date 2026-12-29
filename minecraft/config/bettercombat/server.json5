@@ -1,0 +1,21 @@
+{
+	// Convergence: only what differs from Better Combat's own values matters, the game adds the rest when it starts
+	// Several foes in one swing: with two extra targets each hit already does only 40%
+	"allow_reworked_sweeping": true,
+	"reworked_sweeping_extra_target_count": 2,
+	"reworked_sweeping_maximum_damage_penalty": 0.6,
+	"allow_vanilla_sweeping": false,
+	"allow_attacking_thru_walls": false,
+	// Two weapons: 10% faster instead of 20%, and the second one hits for 85%
+	"dual_wielding_attack_speed_multiplier": 1.1,
+	"dual_wielding_main_hand_damage_multiplier": 1.0,
+	"dual_wielding_off_hand_damage_multiplier": 0.85,
+	// A swing only hurts these when the crosshair is on them
+	"player_relation_to_self_and_pets": "NEUTRAL",
+	"player_relation_to_teammates": "NEUTRAL",
+	"player_relation_to_passives": "NEUTRAL",
+	"player_relation_to_hostiles": "HOSTILE",
+	"player_relation_to_other": "HOSTILE",
+	// Guessing by name would hand swings to guns, staffs and wrenches. The convergence pack data covers every weapon instead
+	"fallback_compatibility_enabled": false
+}

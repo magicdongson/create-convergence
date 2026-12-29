@@ -30,6 +30,16 @@ final class FxClient {
         else if (!Minecraft.getInstance().isPaused()) LIVE.removeIf(l -> ++l.age > l.fx.ticks());
     }
 
+    /** How much the view shakes here: the strongest of the blows around, less with distance and time. */
+    static float shake(Vec3 eye, float part) {
+        float most = 0;
+        for (Live l : LIVE) if (l.fx.kind() == Fx.SHAKE) {
+            float far = (float) Math.max(0, 1 - l.fx.points().getFirst().distanceTo(eye) / 18), old = Math.max(0, 1 - (l.age + part) / l.fx.ticks());
+            most = Math.max(most, l.fx.size() * far * old * old);
+        }
+        return most;
+    }
+
     static void draw(RenderLevelStageEvent e) {
         if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) Mesh.frame();
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || LIVE.isEmpty()) return;
@@ -67,8 +77,9 @@ final class FxClient {
                 case Fx.RING -> {
                     double rad = f.size() * (0.25 + 0.75 * out);
                     Mesh.ring(b, m, p.getFirst(), new Vec3(1, 0, 0), new Vec3(0, 0, 1), Math.max(0, rad - 0.35 - f.size() * 0.22 * fade), rad, f.color(), 0.75F * fade);
+                    wall(b, m, p.getFirst(), rad, 0.25 + 0.16 * f.size() * fade, f.color(), 0.55F * fade * fade);
                 }
-                case Fx.BEAM -> { for (int i = 0; i + 1 < p.size(); i++) Mesh.ray(b, m, p.get(i), p.get(i + 1), o, f.size() * (0.35 + 0.65 * fade), f.color(), 0.95F * fade); }
+                case Fx.BEAM -> { if (f.size() > 0.2) beam(b, m, p.getFirst(), p.getLast(), o, f, t, fade); for (int i = 0; i + 1 < p.size(); i++) Mesh.ray(b, m, p.get(i), p.get(i + 1), o, f.size() * (0.35 + 0.65 * fade), f.color(), 0.95F * fade); }
                 case Fx.SLASH -> {
                     Vec3 a = p.getFirst(), z = p.getLast(), d = z.subtract(a);
                     double grow = Math.min(1, t * 3), from = Math.max(0, t * 1.5 - 0.6);
@@ -87,10 +98,45 @@ final class FxClient {
                     Vec3 c = p.getFirst(), n = c.normalize(), s = n.cross(new Vec3(0, 1, 0)).normalize(), up = s.cross(n);
                     double rad = f.size() * (0.2 + 0.8 * out);
                     Mesh.ring(b, m, c, s, up, rad * 0.62, rad, f.color(), 0.5F * fade);
-                    for (int i = 0; i < 16; i++) {
+                    if (t < 0.45) { // a white core for the first moment
+                        float hot = 1 - t / 0.45F;
+                        for (int i = 0; i < 5; i++) {
+                            Vec3 d = new Vec3(r.nextGaussian(), r.nextGaussian(), r.nextGaussian()).normalize().scale(rad * 0.55);
+                            Mesh.band(b, m, c.add(d), c.subtract(d), o, 0.16 * f.size() * hot, 0.16 * f.size() * hot, Mesh.white(f.color(), 0.65F), hot * 0.7F, hot * 0.7F);
+                        }
+                    }
+                    for (int i = 0; i < 26; i++) {
                         Vec3 d = new Vec3(r.nextGaussian(), r.nextGaussian(), r.nextGaussian()).normalize();
                         double far = rad * (0.75 + 0.5 * r.nextDouble());
                         Mesh.band(b, m, c.add(d.scale(far * (0.15 + 0.6 * t))), c.add(d.scale(far)), o, 0.05 * f.size() * fade, 0, Mesh.white(f.color(), 0.1F), 0.9F * fade, 0.1F);
+                    }
+                }
+                case Fx.FLASH -> { // a star at the muzzle, longest forwards
+                    Vec3 c = p.getFirst(), ahead = p.getLast().subtract(c).normalize(), s = Mesh.side(ahead, c, o), up = s.cross(ahead);
+                    double big = f.size() * (0.7 + 0.5 * r.nextDouble()) * (0.5 + 0.5 * fade);
+                    Mesh.band(b, m, c, c.add(ahead.scale(big * 3.2)), o, big * 0.55, 0, f.color(), 0.95F * fade, 0);
+                    Mesh.band(b, m, c, c.add(ahead.scale(big * 1.9)), o, big * 0.3, 0, Mesh.white(f.color(), 0.7F), fade, 0);
+                    double turn = r.nextDouble() * Math.PI;
+                    for (int i = 0; i < 5; i++) {
+                        double a = turn + i * Math.PI * 2 / 5;
+                        Vec3 d = s.scale(Math.cos(a)).add(up.scale(Math.sin(a))).add(ahead.scale(0.45));
+                        Mesh.band(b, m, c, c.add(d.scale(big * (0.9 + 0.5 * r.nextDouble()))), o, big * 0.24, 0, f.color(), 0.8F * fade, 0);
+                    }
+                }
+                case Fx.HIT -> { // a bright cut across the target, and sparks that fly on in the direction of the blow
+                    Vec3 c = p.getFirst(), ahead = p.getLast().subtract(c).normalize(), s = Mesh.side(ahead, c, o), up = s.cross(ahead);
+                    double a = r.nextDouble() * Math.PI, big = f.size();
+                    for (int i = 0; i < 2; i++) {
+                        Vec3 d = s.scale(Math.cos(a + i * 1.3)).add(up.scale(Math.sin(a + i * 1.3))).scale(big * (i == 0 ? 1.15 : 0.65) * (0.6 + 0.4 * out));
+                        double w = 0.13 * big * fade;
+                        Mesh.band(b, m, c.subtract(d), c, o, 0, w, f.color(), 0.2F * fade, fade); Mesh.band(b, m, c, c.add(d), o, w, 0, f.color(), fade, 0.2F * fade);
+                        Mesh.band(b, m, c.subtract(d.scale(0.8)), c, o, 0, w * 0.4, 0xFFFFFF, 0, fade); Mesh.band(b, m, c, c.add(d.scale(0.8)), o, w * 0.4, 0, 0xFFFFFF, fade, 0);
+                    }
+                    for (int i = 0; i < 9; i++) {
+                        Vec3 d = ahead.scale(0.55).add(r.nextGaussian() * 0.6, r.nextGaussian() * 0.5, r.nextGaussian() * 0.6).normalize();
+                        double far = big * (0.5 + 1.1 * r.nextDouble()) * out;
+                        Vec3 q = c.add(d.scale(far)).add(0, -0.35 * t * t, 0);
+                        Mesh.band(b, m, q.subtract(d.scale(0.28 * big * fade)), q, o, 0, 0.035 * big, Mesh.white(f.color(), 0.35F), 0, 0.95F * fade);
                     }
                 }
                 default -> {}
@@ -98,6 +144,30 @@ final class FxClient {
         }
         buffers.endBatch(RenderType.lightning());
         pose.popPose();
+    }
+    /** The pressure that a blow on the ground pushes outwards: a low wall of light around the ring. */
+    private static void wall(VertexConsumer b, org.joml.Matrix4f m, Vec3 c, double rad, double high, int rgb, float a) {
+        Vec3 last = null;
+        for (int i = 0; i <= 36; i++) {
+            Vec3 q = c.add(Math.cos(i * Math.PI / 18) * rad, 0, Math.sin(i * Math.PI / 18) * rad);
+            if (last != null) Mesh.quad(b, m, last, q, q.add(0, high, 0), last.add(0, high, 0), rgb, a, a, 0, 0);
+            last = q;
+        }
+    }
+    /** A wide glow and two threads that wind around a strong ray. */
+    private static void beam(VertexConsumer b, org.joml.Matrix4f m, Vec3 a, Vec3 z, Vec3 o, Fx f, float t, float fade) {
+        Vec3 d = z.subtract(a), n = d.normalize(), s = n.cross(Math.abs(n.y) > 0.95 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0)).normalize(), up = s.cross(n);
+        Mesh.band(b, m, a, z, o, f.size() * 3.2 * fade, f.size() * 3.2 * fade, f.color(), 0.28F * fade, 0.28F * fade);
+        int k = (int) Math.min(110, d.length() * 2.5);
+        for (int side = 0; side < 2; side++) {
+            Vec3 last = null;
+            for (int i = 0; i <= k; i++) {
+                double g = i * 0.55 + side * Math.PI - t * 5, w = f.size() * (0.9 + 1.6 * t);
+                Vec3 q = a.add(d.scale(i / (double) k)).add(s.scale(Math.cos(g) * w)).add(up.scale(Math.sin(g) * w));
+                if (last != null) Mesh.band(b, m, last, q, o, 0.045, 0.045, Mesh.white(f.color(), 0.3F), 0.8F * fade, 0.8F * fade);
+                last = q;
+            }
+        }
     }
     private static double jit(RandomSource r, double by) { return (r.nextDouble() * 2 - 1) * by; }
 

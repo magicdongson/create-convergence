@@ -36,10 +36,18 @@ final class StrikeRenderer extends EntityRenderer<Strike> {
                 float in = Math.min(1, (s.tickCount + part) / 3);
                 double r = size * (0.6 + 0.4 * in);
                 Mesh.crescent(b, m, dir.scale(-r * 0.75), x, dir, r, r * 0.42, 1.25, s.color(), 0.95F * in);
+                // a hard bright edge in front, and a few streaks torn off behind it
+                Mesh.crescent(b, m, dir.scale(-r * 0.75 + 0.05), x, dir, r * 1.01, r * 0.1, 1.3, Mesh.white(s.color(), 0.6F), in);
+                for (int i = 0; i < 7; i++) {
+                    double a = (i / 6.0 - 0.5) * 2.1, len = r * (0.5 + 0.35 * Math.sin(i * 2.4 + (s.tickCount + part) * 0.9));
+                    Vec3 q = dir.scale(-r * 0.75).add(x.scale(Math.sin(a) * r * 0.95)).add(dir.scale(Math.cos(a) * r * 0.95));
+                    Mesh.band(b, m, q, q.subtract(dir.scale(len)), eye, 0.05 * size, 0, s.color(), 0.6F * in, 0);
+                }
                 for (int i = 1; i < 4; i++) Mesh.crescent(b, m, dir.scale(-r * 0.75 - i * 0.3), x, dir, r * (1 - i * 0.05), r * 0.3, 1.2 - i * 0.12, s.color(), (0.32F - i * 0.08F) * in);
             }
             case Strike.BLADE -> {
                 trail(s, here, eye, m, b, 0.24 * size, 0.6F);
+                trail(s, here, eye, m, b, 0.08 * size, 0.8F);
                 if (s.item().isEmpty()) break;
                 pose.pushPose();
                 pose.mulPose(Axis.YP.rotation(yr));

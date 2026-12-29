@@ -1,0 +1,317 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "create:water_wheel",
+      "required": false
+    },
+    {
+      "id": "create:large_water_wheel",
+      "required": false
+    },
+    {
+      "id": "create:water_wheel_structure",
+      "required": false
+    },
+    {
+      "id": "create:windmill_bearing",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_bearing",
+      "required": false
+    },
+    {
+      "id": "create:clockwork_bearing",
+      "required": false
+    },
+    {
+      "id": "create:cogwheel",
+      "required": false
+    },
+    {
+      "id": "create:large_cogwheel",
+      "required": false
+    },
+    {
+      "id": "create:shaft",
+      "required": false
+    },
+    {
+      "id": "create:powered_shaft",
+      "required": false
+    },
+    {
+      "id": "create:gantry_shaft",
+      "required": false
+    },
+    {
+      "id": "create:belt",
+      "required": false
+    },
+    {
+      "id": "create:flywheel",
+      "required": false
+    },
+    {
+      "id": "create:hand_crank",
+      "required": false
+    },
+    {
+      "id": "create:crushing_wheel",
+      "required": false
+    },
+    {
+      "id": "create:crushing_wheel_controller",
+      "required": false
+    },
+    {
+      "id": "create:millstone",
+      "required": false
+    },
+    {
+      "id": "create:turntable",
+      "required": false
+    },
+    {
+      "id": "create:chain_conveyor",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_drill",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_saw",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_harvester",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_plough",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_roller",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_piston",
+      "required": false
+    },
+    {
+      "id": "create:sticky_mechanical_piston",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_piston_head",
+      "required": false
+    },
+    {
+      "id": "create:piston_extension_pole",
+      "required": false
+    },
+    {
+      "id": "create:rope_pulley",
+      "required": false
+    },
+    {
+      "id": "create:hose_pulley",
+      "required": false
+    },
+    {
+      "id": "create:elevator_pulley",
+      "required": false
+    },
+    {
+      "id": "create:pulley_magnet",
+      "required": false
+    },
+    {
+      "id": "create:rope",
+      "required": false
+    },
+    {
+      "id": "create:gantry_carriage",
+      "required": false
+    },
+    {
+      "id": "create:cart_assembler",
+      "required": false
+    },
+    {
+      "id": "create:deployer",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_arm",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_press",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_mixer",
+      "required": false
+    },
+    {
+      "id": "create:mechanical_pump",
+      "required": false
+    },
+    {
+      "id": "create:steam_engine",
+      "required": false
+    },
+    {
+      "id": "create:portable_storage_interface",
+      "required": false
+    },
+    {
+      "id": "create:portable_fluid_interface",
+      "required": false
+    },
+    {
+      "id": "create:large_bogey",
+      "required": false
+    },
+    {
+      "id": "create:small_bogey",
+      "required": false
+    },
+    {
+      "id": "create:track",
+      "required": false
+    },
+    {
+      "id": "create:fake_track",
+      "required": false
+    },
+    {
+      "id": "aeronautics:propeller_bearing",
+      "required": false
+    },
+    {
+      "id": "aeronautics:gyroscopic_propeller_bearing",
+      "required": false
+    },
+    {
+      "id": "aeronautics:andesite_propeller",
+      "required": false
+    },
+    {
+      "id": "aeronautics:wooden_propeller",
+      "required": false
+    },
+    {
+      "id": "aeronautics:smart_propeller",
+      "required": false
+    },
+    {
+      "id": "offroad:borehead_bearing",
+      "required": false
+    },
+    {
+      "id": "offroad:rockcutting_wheel",
+      "required": false
+    },
+    {
+      "id": "offroad:wheel_mount",
+      "required": false
+    },
+    {
+      "id": "simulated:swivel_bearing",
+      "required": false
+    },
+    {
+      "id": "simulated:swivel_bearing_link_block",
+      "required": false
+    },
+    {
+      "id": "simulated:auger_shaft",
+      "required": false
+    },
+    {
+      "id": "simulated:auger_cog",
+      "required": false
+    },
+    {
+      "id": "simulated:rope_winch",
+      "required": false
+    },
+    {
+      "id": "simulated:steering_wheel",
+      "required": false
+    },
+    {
+      "id": "create_connected:crank_wheel",
+      "required": false
+    },
+    {
+      "id": "create_connected:large_crank_wheel",
+      "required": false
+    },
+    {
+      "id": "create_thaumaturgy:golem_treadwheel",
+      "required": false
+    },
+    {
+      "id": "create_thaumaturgy:golem_treadwheel_structure",
+      "required": false
+    },
+    {
+      "id": "create_thaumaturgy:siphon_bearing",
+      "required": false
+    },
+    {
+      "id": "create_thaumaturgy:taintacle_wheel",
+      "required": false
+    },
+    {
+      "id": "create_thaumaturgy:infernal_crusher",
+      "required": false
+    },
+    {
+      "id": "create_thaumaturgy:infernal_crusher_controller",
+      "required": false
+    },
+    {
+      "id": "create_thaumaturgy:triaxial_cogwheel",
+      "required": false
+    },
+    {
+      "id": "create_thaumaturgy:thaumium_drill",
+      "required": false
+    },
+    {
+      "id": "ars_creo:starbuncle_wheel",
+      "required": false
+    },
+    {
+      "id": "createaddition:rolling_mill",
+      "required": false
+    },
+    {
+      "id": "create_enchantment_industry:mechanical_grindstone",
+      "required": false
+    },
+    {
+      "id": "sliceanddice:slicer",
+      "required": false
+    },
+    {
+      "id": "aeronauticswinds:anchor_winch",
+      "required": false
+    },
+    {
+      "id": "aeronauticswinds:rudder",
+      "required": false
+    },
+    {
+      "id": "aeronauticswinds:rudder_blade",
+      "required": false
+    }
+  ]
+}

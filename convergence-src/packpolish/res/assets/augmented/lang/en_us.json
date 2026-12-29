@@ -1,0 +1,7 @@
+{
+  "augment.augmented.crafting": "Restock",
+  "augment.augmented.crafting.desc": "When you use up the last item in your hand, the next stack comes out of the backpack.\nWorks for blocks, food and anything else that stacks, in both hands.",
+  "augment.augmented.stealing": "Waterskin",
+  "augment.augmented.stealing.desc": "Drinks from the backpack when you are thirsty.\nTakes canteens, water bottles and juice, but only if they are clean.",
+  "augment.augmented.recovery.desc": "After you die, a trail leads you to the place.\nIn the first 5 minutes you also run faster on the way back."
+}

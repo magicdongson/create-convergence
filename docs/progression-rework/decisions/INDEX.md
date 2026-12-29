@@ -2,10 +2,29 @@
 
 Made by `tools/decisions.py --index` from the logs in this folder. Do not edit it: change the log.
 
-471 decisions: 425 active, 14 proposed, 32 replaced. Newest first.
+490 decisions: 442 active, 14 proposed, 34 replaced. Newest first.
 
 | No. | Date | Decision | Decided by | Status |
 |---|---|---|---|---|
+| [VISUALS-080](visuals.md) | 2026-12-28 | Fogged windows are hidden by what is in front | user, lead | Active |
+| [VISUALS-079](visuals.md) | 2026-12-28 | Ores glow by masks of our own | user, lead | Active |
+| [LEAD-071](lead.md) | 2026-12-28 | Alchemy grows brass from brass | user, lead | Active |
+| [COMBAT-059](combat.md) | 2026-12-28 | Wide swings do less to each foe | lead | Active |
+| [COMBAT-058](combat.md) | 2026-12-28 | Better Combat with data of our own for every weapon | user, lead | Active |
+| [WORLD-055](world.md) | 2026-12-28 | Two augments get a new effect under their old id | user, lead | Active |
+| [WORLD-054](world.md) | 2026-12-28 | Bare branches count as leaves | user, lead | Active |
+| [WORLD-053](world.md) | 2026-12-28 | Panes leave moving Create parts alone | user, lead | Active |
+| [WORLD-052](world.md) | 2026-12-28 | The summoned horse has a Better Horses body | user, lead | Active |
+| [WORLD-051](world.md) | 2026-12-28 | Spectral Hammer breaks ground, not ores | user, lead | Active |
+| [WORLD-050](world.md) | 2026-12-28 | Glass in framed blocks joins | user, lead | Active |
+| [WORLD-049](world.md) | 2026-12-28 | The Create wrench disconnects panes | user, lead | Active |
+| [WORLD-048](world.md) | 2026-12-28 | Framed blocks around shafts | user, lead | Active |
+| [EQUIPMENT-033](equipment.md) | 2026-12-28 | Magic armor helps all three magic mods | user, lead | Active |
+| [COMBINE-014](combine.md) | 2026-12-28 | One swing, one effect | lead | Active |
+| [COMBINE-013](combine.md) | 2026-12-28 | What you aim at can be hurt | user, lead | Active |
+| [UI-010](ui.md) | 2026-12-28 | Sorted reads chests quietly | user, lead | Active |
+| [UI-009](ui.md) | 2026-12-28 | The tool key picks the tool | user, lead | Active |
+| [UI-008](ui.md) | 2026-12-28 | Obscure Tooltips draws every hover box | user, lead | Active |
 | [WORLD-047](world.md) | 2026-12-28 | Fewer bandits than Better Horses wants | lead | Active |
 | [WORLD-046](world.md) | 2026-12-28 | The zebra is a real breed of Better Horses | user, lead | Active |
 | [UI-007](ui.md) | 2026-12-28 | A straw hat hides the helmet, and a backtank carries the items outside | lead | Active |
@@ -258,7 +277,7 @@ Made by `tools/decisions.py --index` from the logs in this folder. Do not edit i
 | [VISUALS-020](visuals.md) | 2026-12-27 | Ashen's pixels only for rock, its shades for the rest | this agent | Active |
 | [VISUALS-019](visuals.md) | 2026-12-27 | The shader script keeps edits made by hand | this agent | Active |
 | [VISUALS-018](visuals.md) | 2026-12-27 | Hanging and stiff plants get light, but do not sway | this agent | Active |
-| [VISUALS-017](visuals.md) | 2026-12-27 | Ore glow leaves out ores in chert | this agent | Active |
+| [VISUALS-017](visuals.md) | 2026-12-27 | Ore glow leaves out ores in chert | this agent | Replaced by VISUALS-079 |
 | [VISUALS-016](visuals.md) | 2026-12-27 | The 12 source packs are used for a full rebuild | the user, passed on by the lead | Active |
 | [QA-019](qa.md) | 2026-12-27 | A fault in packdata.py is mended from outside | this agent | Replaced by QA-025 |
 | [QA-018](qa.md) | 2026-12-27 | The index is written only on request | this agent | Active |
@@ -471,7 +490,7 @@ Made by `tools/decisions.py --index` from the logs in this folder. Do not edit i
 | [LEAD-009](lead.md) | 2026-12-27 | World tiers: deeds and names | lead, on Combat's advice | Active |
 | [LEAD-008](lead.md) | 2026-12-27 | Lairs stay open | lead, on Combat's advice | Active |
 | [LEAD-007](lead.md) | 2026-12-27 | Two eyes become keys | lead | Active |
-| [LEAD-006](lead.md) | 2026-12-27 | The crucible keeps making brass | lead | Active |
+| [LEAD-006](lead.md) | 2026-12-27 | The crucible keeps making brass | lead | Replaced by LEAD-071 |
 | [LEAD-005](lead.md) | 2026-12-27 | The Nether comes before the End | lead | Active |
 | [LEAD-004](lead.md) | 2026-12-27 | Ages follow the recipes; the Upfall comes before the gauntlet | lead | Active |
 | [LEAD-003](lead.md) | 2026-12-27 | Agents start in two waves | lead | Active |

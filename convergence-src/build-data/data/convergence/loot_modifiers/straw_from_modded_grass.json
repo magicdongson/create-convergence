@@ -1,0 +1,73 @@
+{
+  "type": "farmersdelight:add_item",
+  "item": "farmersdelight:straw",
+  "conditions": [
+    {
+      "condition": "minecraft:match_tool",
+      "predicate": {
+        "items": "#farmersdelight:straw_harvesters"
+      }
+    },
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.2
+    },
+    {
+      "condition": "minecraft:any_of",
+      "terms": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "natures_spirit:beach_grass"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "natures_spirit:frigid_grass"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "natures_spirit:melic_grass"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "natures_spirit:oat_grass"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "natures_spirit:scorched_grass"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "natures_spirit:sedge_grass"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "natures_spirit:tall_beach_grass"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "natures_spirit:tall_frigid_grass"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "natures_spirit:tall_melic_grass"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "natures_spirit:tall_oat_grass"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "natures_spirit:tall_scorched_grass"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "natures_spirit:tall_sedge_grass"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "terrain_slabs:short_grass_on_top"
+        }
+      ]
+    }
+  ]
+}

@@ -7,7 +7,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -76,7 +75,7 @@ public final class Field extends Entity {
             if (!owner.getMainHandItem().is(weapon.getItem())) { discard(); return; }
             setPos(owner.position());
             if (tickCount % 8 == 0) for (LivingEntity t : Harm.near(owner, position().add(0, 1, 0), r + 0.6)) Harm.share(owner, weapon, this, t, power, status);
-            if (tickCount % 12 == 0) Hits.sound(l, position(), SoundEvents.PLAYER_ATTACK_SWEEP, 0.35F, 1.2F);
+            if (tickCount % 12 == 0) Sounds.play(l, position(), "orbit.pass", 0.5);
             return;
         }
         Vec3 c = position().add(0, 0.6, 0);
@@ -90,7 +89,7 @@ public final class Field extends Entity {
             }
             if (hurt) Harm.share(owner, weapon, this, t, power, status);
         }
-        if (tickCount % 14 == 0) Hits.sound(l, c, status.equals("soak") ? SoundEvents.BUBBLE_COLUMN_WHIRLPOOL_INSIDE : SoundEvents.BREEZE_IDLE_GROUND, 0.9F, 0.8F);
+        if (tickCount % 14 == 0) Sounds.play(l, c, status.equals("soak") ? "vortex.water" : "vortex.wind", 0.8);
         if (tickCount >= life()) {
             for (LivingEntity t : Harm.near(owner, c, r)) {
                 Harm.share(owner, weapon, this, t, end, status);
@@ -99,7 +98,9 @@ public final class Field extends Entity {
             Fx.send(l, Fx.BURST, color(), r * 0.9, 12, c);
             Fx.send(l, Fx.RING, color(), r * 1.2, 12, position().add(0, 0.12, 0));
             l.sendParticles(status.equals("soak") ? ParticleTypes.SPLASH : ParticleTypes.CLOUD, c.x, c.y, c.z, 60, r * 0.4, 0.4, r * 0.4, 0.25);
-            Hits.sound(l, c, status.equals("soak") ? SoundEvents.GENERIC_SPLASH : SoundEvents.WIND_CHARGE_BURST.value(), 1.0F, 0.7F);
+            if (status.equals("soak")) Sounds.play(l, c, "splash", 1, 0.8);
+            Sounds.play(l, c, "vortex.end", 1);
+            Fx.shake(l, c, 0.5);
             discard();
         }
     }

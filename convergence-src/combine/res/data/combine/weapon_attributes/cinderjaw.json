@@ -1,0 +1,117 @@
+{
+ "attributes": {
+  "two_handed": true,
+  "pose": "bettercombat:pose_two_handed_sword",
+  "category": "sword",
+  "attacks": [
+   {
+    "hitbox": "VERTICAL_PLANE",
+    "damage_multiplier": 0.9,
+    "angle": 140,
+    "upswing": 0.5,
+    "animation": "combine:cleave",
+    "swing_sound": {
+     "id": "combine:swing.blade",
+     "volume": 0.8,
+     "pitch": 0.94,
+     "randomness": 0.08
+    },
+    "trail_particles": [
+     {
+      "particle_type": "slash180",
+      "x_addition": 0,
+      "y_addition": -0.1,
+      "z_addition": 0,
+      "local_yaw": 0,
+      "pitch_addition": 0,
+      "roll_set": -55
+     }
+    ]
+   },
+   {
+    "hitbox": "VERTICAL_PLANE",
+    "damage_multiplier": 0.95,
+    "angle": 130,
+    "upswing": 0.5,
+    "animation": "combine:rising",
+    "swing_sound": {
+     "id": "combine:swing.blade",
+     "volume": 0.8,
+     "pitch": 1.0,
+     "randomness": 0.08
+    },
+    "trail_particles": [
+     {
+      "particle_type": "slash180",
+      "x_addition": 0,
+      "y_addition": -0.1,
+      "z_addition": 0,
+      "local_yaw": 0,
+      "pitch_addition": 0,
+      "roll_set": 125
+     }
+    ]
+   },
+   {
+    "hitbox": "HORIZONTAL_PLANE",
+    "damage_multiplier": 0.95,
+    "angle": 170,
+    "upswing": 0.5,
+    "animation": "combine:reap",
+    "swing_sound": {
+     "id": "combine:swing.blade",
+     "volume": 0.8,
+     "pitch": 1.06,
+     "randomness": 0.08
+    },
+    "trail_particles": [
+     {
+      "particle_type": "slash180",
+      "x_addition": 0,
+      "y_addition": -0.1,
+      "z_addition": 0,
+      "local_yaw": 0,
+      "pitch_addition": 0,
+      "roll_set": -5
+     }
+    ]
+   },
+   {
+    "hitbox": "VERTICAL_PLANE",
+    "damage_multiplier": 1.2,
+    "angle": 90,
+    "upswing": 0.5,
+    "animation": "combine:crush",
+    "swing_sound": {
+     "id": "combine:swing.blade",
+     "volume": 0.8,
+     "pitch": 1.12,
+     "randomness": 0.08
+    },
+    "trail_particles": [
+     {
+      "particle_type": "slash90",
+      "x_addition": 0,
+      "y_addition": -0.1,
+      "z_addition": 0,
+      "local_yaw": 45,
+      "pitch_addition": 0,
+      "roll_set": -90
+     }
+    ]
+   }
+  ],
+  "trail_appearance": {
+   "default_appearance": {
+    "primary": {
+     "color_rgba": 4123437035,
+     "glows": true
+    },
+    "secondary": {
+     "color_rgba": 3900718280,
+     "glows": true
+    }
+   }
+  }
+ }
+}

@@ -93,6 +93,7 @@ public final class AlloyGear {
         AlloyBonuses.register();
         ModularEvents.register();
         ItemBalance.register();
+        MagicArmor.register();
         if (ModList.get().isLoaded("create")) DepotRepair.register();
         container.registerConfig(ModConfig.Type.SERVER, ModularConfig.SPEC);
         if (FMLEnvironment.dist == Dist.CLIENT) AlloyClient.init(modBus);

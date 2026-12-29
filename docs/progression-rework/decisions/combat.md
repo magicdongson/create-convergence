@@ -60,6 +60,8 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 011 were written af
 | COMBAT-054 | No elite's sign rides it any more | Active |
 | COMBAT-055 | The seven elites on trial are switched on | Active |
 | COMBAT-056 | The Rift Stalker stays immune to arrows | Active |
+| COMBAT-058 | Better Combat with data of our own for every weapon | lead | Active |
+| COMBAT-059 | Wide swings do less to each foe | lead | Active |
 
 ### COMBAT-001: World tiers: seven, with deeds and names
 - Date, status: 2026-12-27, Active
@@ -575,3 +577,21 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 011 were written af
 - Instead of: A later day alone, which says nothing about gear; the portal taken away, which is the point of the patrol and the cult's only way into the Overworld.
 - Where: `PATROLS` in `96b_world_tiers.py`, `SpawnGate.patrol`, `crimsonPatrolChance = 15.0` in `thaumaturge-common.toml`, a line in `qc_tiers.py`
 - To change it: Those numbers. The config is the chance at the highest tier; `share` is multiplied with it.
+
+### COMBAT-058: Better Combat with data of our own for every weapon
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), lead (how)
+- Choice: 321 weapons and tools of other mods get a swing by rule, and guessing by name is off. Chorus Scythe, Lush Mace and the Theri Claws keep their own fighting system.
+- Why: Guessing gives swings to guns, staffs and wrenches.
+- Instead of: The guess of Better Combat.
+- Where: `gen/modules/99zy_better_combat.py`, `config/bettercombat/server.json5`
+- To change it: A rule or an exception in the module. The build stops when a weapon has none.
+
+### COMBAT-059: Wide swings do less to each foe
+- Date, status: 2026-12-28, Active
+- Decided by: lead
+- Choice: 70% with two foes, 40% with three or more, before Sweeping Edge. Two weapons are 10% faster, and the second one does 85%. Animals, villagers, pets and team mates are only hit when aimed at.
+- Why: Fights should not get far easier.
+- Instead of: The values of Better Combat: 50% at five foes, 20% faster, 100%.
+- Where: `config/bettercombat/server.json5`
+- To change it: The same file.

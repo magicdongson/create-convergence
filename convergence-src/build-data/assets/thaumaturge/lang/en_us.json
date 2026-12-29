@@ -35,5 +35,6 @@
   "block.thaumaturge.wall_banner_red": "Red Thaumic Banner",
   "block.thaumaturge.banner_black": "Black Thaumic Banner",
   "block.thaumaturge.wall_banner_black": "Black Thaumic Banner",
+  "research.thaumaturge.metallurgy.stage_0": "Brass is a sturdy, low friction metal, perfect for intricate mechanical devices.<BR>Engineers blend it from copper and zinc in a heated basin. Alchemy cannot make it from nothing, but it can make it grow: a single ingot, dropped into a crucible rich in metal and craft, comes out as two.<BR>No zinc, no blaze. I only need the first ingot.",
   "research.thaumaturge.metallurgy.stage_1": "Metals have proven to be quite easy to manipulate via thaumaturgical principles. My first experiments has led to the discovery of brass made by alchemy, but it was a simple matter to create something that already exists. It is time to create something new.<BR>I have theorized that by infusing a base metal like iron with magical energy should result in something with very interesting properties.<BR> It should be harder than iron with the ability to accept enchantments beyond that which iron is normally capable of.<BR>A metal such as this should have many applications in the crafting of more advanced thaumaturgical devices."
 }

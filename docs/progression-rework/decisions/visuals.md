@@ -20,7 +20,7 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 015 were written af
 | VISUALS-014 | Full rebuild from the 12 source packs | open: user | Replaced by VISUALS-016 |
 | VISUALS-015 | Modded stones in Ashen's blending come last | this agent | Proposed |
 | VISUALS-016 | The 12 source packs are used for a full rebuild | user | Active |
-| VISUALS-017 | Ore glow leaves out ores in chert | this agent | Active |
+| VISUALS-017 | Ore glow leaves out ores in chert | this agent | Replaced by VISUALS-079 |
 | VISUALS-018 | Hanging and stiff plants get light, but do not sway | this agent | Active |
 | VISUALS-019 | The shader script keeps edits made by hand | this agent | Active |
 | VISUALS-020 | Ashen's pixels only for rock, its shades for the rest | this agent | Active |
@@ -57,6 +57,8 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 015 were written af
 | VISUALS-076 | A cast head has the outline of Create Weaponry's heads | this agent | Active |
 | VISUALS-077 | Crystalite is only calmed | this agent | Active |
 | VISUALS-078 | Food on the chopping board keeps its size and is really cut | this agent | Active |
+| VISUALS-079 | Ores glow by masks of our own | lead | Active |
+| VISUALS-080 | Fogged windows are hidden by what is in front | lead | Active |
 
 ### VISUALS-001: Limits are the range of 95% of Ashen's own textures
 - Date, status: 2026-12-27, Active
@@ -203,7 +205,7 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 015 were written af
 - To change it: Put the old `ashen.patch` back from git.
 
 ### VISUALS-017: Ore glow leaves out ores in chert
-- Date, status: 2026-12-27, Active
+- Date, status: 2026-12-27, Replaced by VISUALS-079
 - Decided by: this agent
 - Choice: All modded ores glow like vanilla's, except the 8 in chert.
 - Why: The shader lets saturated pixels glow, and the chert itself is saturated: the whole block would shine.
@@ -534,3 +536,21 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 015 were written af
 - Instead of: Own 3D models for 60 kinds of meat, flowers and hides.
 - Where: `gen/board_models.py`, `BOARD_CAKES`, `BOARD_MODEL`, `BOARD_PICTURES` in `97b_one_kitchen.py`
 - To change it: Add the food to one of the three tables, build Convergence again.
+
+### VISUALS-079: Ores glow by masks of our own
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), lead (how)
+- Choice: One mask for each ore texture, its strength set by how bright the ore is. This changes how VISUALS-006 is done.
+- Why: The shader only lit bright, saturated pixels, so most ores stayed black.
+- Instead of: A higher strength in the shader, which only makes the bright ones brighter; emissive textures of Continuity, which are fully bright.
+- Where: `tools/ore_glow.py`, `packpolish` OreGlow, EMISSIVE_ORES=0 in the shader settings
+- To change it: `PLAIN`, `MAGIC` and `SEEN` in the script, then run it again.
+
+### VISUALS-080: Fogged windows are hidden by what is in front
+- Date, status: 2026-12-28, Active
+- Decided by: user (the report), lead (how)
+- Choice: Weather Glass keeps its fogged windows, drawn with the enlarged depth that the sun beams already use.
+- Why: It draws after the shader pack, which leaves a depth of three quarters the size, so windows showed through roofs.
+- Instead of: Turning the fog on windows off, or drawing the world at full size, which costs frames.
+- Where: `shaderfixes`, WeatherGlassFogMixin, LateDepth; test `Frost`
+- To change it: Take the mixin out of `shaderfixes.mixins.json`.

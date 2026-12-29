@@ -74,6 +74,7 @@ dialog{border:0;padding:0;width:min(820px,100vw - 24px);max-height:min(88vh,1000
 /* rest */
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 56px;margin-top:24px}.two ul{margin:12px 0 0;padding-left:20px}.two li{margin-bottom:9px;overflow-wrap:anywhere}
 #new{background:var(--brass);color:var(--onbrass)}#new .lead{color:inherit}.day{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px;padding:18px 0;border-top:2px solid var(--onbrass)}.day h3{font-size:27px}
+.log{border-top:1px solid var(--line);padding:12px 0}.log summary{cursor:pointer;font-weight:700;font-size:18px}.log h4{margin:18px 0 6px}.log p{margin-top:10px}.log ul{margin:6px 0 8px;padding-left:20px}.log li{margin:5px 0}.log code{font-size:.9em}
 .day details,.day p{padding:4px 0}.day summary{cursor:pointer;font-weight:500}.day ul{margin:6px 0 8px;padding-left:20px;font-size:15px}
 #join{background:var(--onbrass);color:#f6e9cf}#join .lead,#join p{color:#d9c39b}pre{overflow-x:auto;background:#0d0803;color:#ffe3a4;padding:14px;border-radius:6px;font:14px/1.5 ui-monospace,Consolas,monospace;margin:10px 0 0}#join h3{margin-top:22px}#join .copy{margin-top:8px;border:0;border-radius:4px;background:var(--brass);color:#1d1204;padding:0 18px;font-weight:700}
 @media(max-width:900px){#top .in{grid-template-columns:minmax(0,1fr);gap:0}#top .in>div{display:contents}#wheel{order:1;margin-top:26px;max-width:640px;justify-self:center}#info{order:2}.ages b{font-size:27px}.ages{grid-template-columns:minmax(0,1fr)}.ages button{flex-direction:row;text-align:start;flex-wrap:wrap}.ages button>div:not(.ico){flex:1}.ages li:not(:last-child) button::after{display:none}.ages .ico{width:64px;height:64px;background-size:372px 70px;background-position:-10px -3px}.wishes,.two{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr)}}
@@ -99,7 +100,7 @@ dialog{border:0;padding:0;width:min(820px,100vw - 24px);max-height:min(88vh,1000
 <section id="book" class="band"><div class="in"><h2>The whole quest book</h2><p class="lead">Open a chapter, or search every quest at once.</p><div class="tools"><input id="qs" type="search" placeholder="Search quests, like airship or coffee" aria-label="Search quests"></div><div id="found"></div><div id="chapters"></div></div></section>
 <section id="mods" class="band"><div class="in"><h2>Every mod in the pack</h2><p class="lead" id="modcount" role="status"></p><div class="tools"><input id="ms" type="search" placeholder="Search mods" aria-label="Search mods"></div><div class="chips" id="kinds"></div><div class="mods" id="modlist"></div></div></section>
 <section id="how" class="band" style="background:var(--card)"><div class="in"><h2>How it all connects</h2><div class="two" id="notes"></div></div></section>
-<section id="new" class="band"><div class="in"><h2>What's new</h2><p class="lead">Straight from the pack's change history.</p><div id="news" style="margin-top:24px"></div></div></section>
+<section id="new" class="band"><div class="in"><h2>What's new</h2><p class="lead">The changelog first, then the pack's change history.</p><div id="log" style="margin-top:24px"></div><h3 style="margin-top:32px">Every change, day by day</h3><div id="news" style="margin-top:12px"></div></div></section>
 <section id="join" class="band"><div class="in"><h2>Install it</h2><p class="lead">You need Prism Launcher and a Minecraft account. One command makes a new instance called Create Convergence Progression Rework, next to anything you already have.</p>
 <h3>Windows, in PowerShell</h3><pre id="c1">irm https://raw.githubusercontent.com/magicdongson/create-convergence/convergence-progression-rework/install.ps1 | iex</pre><button class="copy" data-c="c1">Copy</button>
 <h3>Linux and Mac</h3><pre id="c2">curl -fsSL https://raw.githubusercontent.com/magicdongson/create-convergence/convergence-progression-rework/install.sh | bash</pre><button class="copy" data-c="c2">Copy</button>
@@ -174,6 +175,8 @@ const mods=()=>{const s=$('ms').value.trim().toLowerCase(),l=D.mods.filter(m=>(k
 $('kinds').innerHTML=kinds.map(k=>`<button>${E(k)}</button>`).join('');
 $('kinds').onclick=e=>{if(e.target.matches('button')){kind=e.target.textContent;mods()}};$('ms').oninput=mods;mods();
 
+// changelog
+$('log').innerHTML=D.log.map((s,i)=>{let o='',l=0;for(const[k,t]of s.b){if((k=='li')!=l){o+=l?'</ul>':'<ul>';l=!l}o+=k=='h'?`<h4>${t}</h4>`:k=='li'?`<li>${t}</li>`:`<p>${t}</p>`}return `<details class="log"${i?'':' open'}><summary>${E(s.t)}</summary>${o}${l?'</ul>':''}</details>`}).join('');
 // news
 const days=Object.groupBy?Object.groupBy(D.news,n=>n.day):D.news.reduce((o,n)=>((o[n.day]=o[n.day]||[]).push(n),o),{});
 $('news').innerHTML=Object.entries(days).map(([d,l])=>{const[y,m,a]=d.split('-').map(Number);return `<div class="day"><h3>${new Date(y,m-1,a).toLocaleDateString('en',{month:'long',day:'numeric'})}</h3><div>${l.map(n=>n.d.length?`<details><summary>${E(n.t)}</summary><ul>${n.d.map(x=>`<li>${E(x)}</li>`).join('')}</ul></details>`:`<p>${E(n.t)}</p>`).join('')}</div></div>`}).join('');

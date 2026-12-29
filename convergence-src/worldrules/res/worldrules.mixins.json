@@ -1,8 +1,9 @@
 {
   "required": true,
   "package": "dev.convergence.worldrules.mixin",
+  "plugin": "dev.convergence.worldrules.mixin.Plugin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["AlloyedArmorRepairMixin", "AlloyedRepairMixin", "FernBrewingMixin", "WalkerChestMixin", "PackRepositoryMixin", "ManaSiphonMixin", "LocalRainMixin", "ShadeMixin", "SewingTableMixin", "GraveDeathMixin", "GravePlacedMixin", "GraveRecords"],
+  "mixins": ["AlloyedArmorRepairMixin", "AlloyedRepairMixin", "FernBrewingMixin", "WalkerChestMixin", "PackRepositoryMixin", "ManaSiphonMixin", "LocalRainMixin", "ShadeMixin", "SewingTableMixin", "GraveDeathMixin", "GravePlacedMixin", "GraveRecords", "SteedSpellMixin"],
   "client": ["client.GuiHeartsMixin", "client.BrokenHeartsMixin"],
   "injectors": {"defaultRequire": 1}
 }

@@ -1,0 +1,7 @@
+{
+  "augment.backpacked.imbued_hide.desc": "The backpack does not burn.\nIts lining also keeps heat and cold off you: 2 points of thermal resistance.",
+  "augment.backpacked.lightweaver.desc": "Places torches from the backpack at your feet where it is dark.\nWorks with every torch that gives light, soul torches too.\nYou set how dark it must be.",
+  "augment.backpacked.lootbound.desc": "What you mine and what you kill drops goes straight into the backpack, from any distance.\nWorks alone. With Funnelling in the same backpack its filter decides what goes in.",
+  "augment.backpacked.quiverlink.desc": "Bows and crossbows take their arrows from the backpack.\nYou choose if the backpack or your inventory comes first.\nGuns of Create Gunsmithing take ammo from a worn backpack without this.",
+  "augment.backpacked.reforge.desc": "Experience you pick up repairs items in the backpack. You still get the experience.\nEvery item with Mending is repaired at once.\nWithout Mending, each orb repairs one random item, half as fast.\nMetal tools that need a Mechanical Press are left out."
+}

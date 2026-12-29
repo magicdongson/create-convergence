@@ -5,7 +5,6 @@ import dev.convergence.combine.Fusions.Weapon;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.BowItem;
@@ -30,6 +29,20 @@ public final class FusedBow extends BowItem implements Fused {
     }
 
     @Override
+    public net.minecraft.world.InteractionResultHolder<ItemStack> use(Level level, net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+        var r = super.use(level, player, hand);
+        if (r.getResult().consumesAction() && player instanceof ServerPlayer p) Sounds.play(p.serverLevel(), p.getEyePosition(), "bow.draw", 0.7);
+        return r;
+    }
+    /** A small light and a chime say when the bow is fully drawn. */
+    @Override
+    public void onUseTick(Level level, LivingEntity user, ItemStack stack, int left) {
+        if (!(user instanceof ServerPlayer p) || getUseDuration(stack, user) - left != 20) return;
+        Sounds.play(p.serverLevel(), p.getEyePosition(), "bow.ready", 0.6);
+        Fx.send(p.serverLevel(), Fx.FLASH, spec.color(), 0.16, 4, p.getEyePosition().add(p.getLookAngle().scale(1.2)).add(0, -0.12, 0), p.getEyePosition().add(p.getLookAngle().scale(2.2)).add(0, -0.12, 0));
+    }
+
+    @Override
     public void releaseUsing(ItemStack stack, Level level, LivingEntity user, int left) {
         boolean ammo = user instanceof ServerPlayer p && !p.getProjectile(stack).isEmpty();
         float power = getPowerForTime(getUseDuration(stack, user) - left);
@@ -38,6 +51,9 @@ public final class FusedBow extends BowItem implements Fused {
         ServerPlayer p = (ServerPlayer) user;
         Move m = spec.shooting();
         Vec3 look = p.getLookAngle(), eye = p.getEyePosition(), side = look.cross(new Vec3(0, 1, 0)).normalize();
+        Aim.take(p, 40);
+        Sounds.play(p.serverLevel(), eye, "bow.loose", 0.9);
+        Sounds.play(p.serverLevel(), eye, "echo", 0.6);
         LivingEntity aim = Aim.foe(p, 40, 0.96);
         int n = m.count("echoes", 2);
         for (int i = 0; i < n; i++) {
@@ -54,6 +70,7 @@ public final class FusedBow extends BowItem implements Fused {
     /** Hits everything in a line up to the first wall. */
     static void beam(ServerPlayer p, ItemStack weapon, int color, double range, double damage, boolean dispel, boolean sonic) {
         ServerLevel l = p.serverLevel();
+        Aim.take(p, range);
         Vec3 eye = p.getEyePosition(), end = Aim.wall(p, eye, eye.add(p.getLookAngle().scale(range)));
         for (LivingEntity t : l.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(eye, end).inflate(1.5), t -> Harm.foe(p, t))) {
             if (t.getBoundingBox().inflate(0.8).clip(eye, end).isEmpty() && !t.getBoundingBox().inflate(0.8).contains(eye)) continue;
@@ -65,7 +82,8 @@ public final class FusedBow extends BowItem implements Fused {
             double d = from.distanceTo(end);
             for (int i = 1; i < d; i += 2) { Vec3 q = from.lerp(end, i / d); l.sendParticles(net.minecraft.core.particles.ParticleTypes.SONIC_BOOM, q.x, q.y, q.z, 1, 0, 0, 0, 0); }
         } else Fx.send(l, Fx.BURST, color, 1.6, 10, end);
-        Hits.sound(l, eye, sonic ? SoundEvents.WARDEN_SONIC_BOOM : SoundEvents.BEACON_DEACTIVATE, sonic ? 0.6F : 1.2F, sonic ? 1.3F : 1.8F);
+        Fx.shake(l, eye, 0.35);
+        Sounds.play(l, eye, sonic ? "beam.echo" : "beam", 1);
     }
 
     @Override public int getEnchantmentValue() { return 20; }

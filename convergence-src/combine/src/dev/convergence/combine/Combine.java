@@ -70,6 +70,7 @@ public final class Combine {
         ENTITIES.register(bus);
         COMPONENTS.register(bus);
         TABS.register(bus);
+        Sounds.register(bus);
         bus.addListener(Net::register);
         // vanilla gives every sword wear, and would then "repair" two of them into one
         bus.addListener((net.neoforged.neoforge.event.ModifyDefaultComponentsEvent e) -> {

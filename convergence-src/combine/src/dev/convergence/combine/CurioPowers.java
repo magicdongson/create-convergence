@@ -12,7 +12,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -109,7 +108,7 @@ final class CurioPowers {
         if (e.isCanceled() || !(e.getEntity() instanceof ServerPlayer p) || e.getAmount() < 1 || !magic(e) || !Worn.power(p, "absorb") || !ready(p, "absorb", 600)) return;
         e.setCanceled(true);
         Fx.send(p.serverLevel(), Fx.BURST, 0xC08AD0, 1.6, 9, p.position().add(0, 1, 0));
-        Hits.sound(p.serverLevel(), p.position(), SoundEvents.AMETHYST_BLOCK_RESONATE, 1.2F, 0.7F);
+        Sounds.play(p.serverLevel(), p.position(), "curio.bloom", 0.8);
     }
 
     private static void damaged(LivingDamageEvent.Post e) {
@@ -117,12 +116,12 @@ final class CurioPowers {
         if (e.getEntity() instanceof ServerPlayer p && p.isAlive()) {
             if (e.getSource().getEntity() instanceof LivingEntity && Worn.power(p, "guard") && ready(p, "guard", 300)) {
                 p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 200, 0));
-                Hits.sound(p.serverLevel(), p.position(), SoundEvents.SHIELD_BLOCK, 0.6F, 1.4F);
+                Sounds.play(p.serverLevel(), p.position(), "curio.ward", 0.7);
             }
             if (p.getHealth() < p.getMaxHealth() * 0.3F && Worn.power(p, "accord") && ready(p, "accord", 1200)) {
                 p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 120, 1));
                 Fx.send(p.serverLevel(), Fx.RING, 0xD8B0F0, 2.2, 12, p.position().add(0, 1, 0));
-                Hits.sound(p.serverLevel(), p.position(), SoundEvents.BEACON_ACTIVATE, 0.8F, 1.7F);
+                Sounds.play(p.serverLevel(), p.position(), "curio.bloom", 0.9, 1.2);
             }
         }
         if (e.getSource().getEntity() instanceof ServerPlayer p && e.getEntity() != p) {
@@ -170,7 +169,8 @@ final class CurioPowers {
         Fx.send(l, Fx.BURST, 0xE89050, 4.5, 16, c);
         Fx.send(l, Fx.RING, 0xE89050, 6, 16, p.position().add(0, 0.15, 0));
         l.sendParticles(ParticleTypes.FLAME, c.x, c.y, c.z, 90, 0.6, 0.9, 0.6, 0.18);
-        Hits.sound(l, c, SoundEvents.TOTEM_USE, 0.9F, 0.8F);
+        Sounds.play(l, c, "curio.saved", 1);
+        Sounds.play(l, c, "blast", 0.6);
         p.displayClientMessage(Component.translatable("combine.phoenix"), true);
         return true;
     }
@@ -188,7 +188,7 @@ final class CurioPowers {
             if (!p.isAlive() || p.level() != l) return;
             for (LivingEntity t : Harm.near(p, at, 4)) Harm.hurt(p, p, t, 14, "void");
             Fx.send(l, Fx.BURST, 0xA070D0, 3.6, 12, at);
-            Hits.sound(l, at, SoundEvents.ILLUSIONER_MIRROR_MOVE, 1.0F, 0.7F);
+            Sounds.play(l, at, "void", 0.9);
         });
     }
 

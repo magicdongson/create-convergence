@@ -16,6 +16,8 @@ Format and rules: `RULES.md`, "Decision log". "Active" means the choice holds, n
 | COMBINE-010 | Our own shapes, drawn by script | this agent | Active |
 | COMBINE-011 | One mesh for each effect | this agent | Active |
 | COMBINE-012 | A chapter of its own, as a proposal | this agent | Active |
+| COMBINE-013 | What you aim at can be hurt | lead | Active |
+| COMBINE-014 | One swing, one effect | lead | Active |
 
 ### COMBINE-001: The crafter is the forge
 - Date, status: 2026-12-28, Active
@@ -124,3 +126,21 @@ Format and rules: `RULES.md`, "Decision log". "Active" means the choice holds, n
 - Instead of: Quests inside Spoils.
 - Where: qc_combine.py
 - To change it: add `qc_combine` to the import in gen_quests.py
+
+### COMBINE-013: What you aim at can be hurt
+- Date, status: 2026-12-28, Active
+- Decided by: user (the wish), lead (how)
+- Choice: What stands under the crosshair, or what a plain shot runs into, may be hurt for 3 seconds, animals and villagers too. Bystanders, own pets and team mates stay safe. This adds to COMBINE-007.
+- Why: The Horizon could never hurt an animal, however well aimed.
+- Instead of: Letting effects hurt everything, which kills cattle beside a fight.
+- Where: Harm.aimed, Aim.take, Strike.straight
+- To change it: The 60 ticks in `Harm.aimed`.
+
+### COMBINE-014: One swing, one effect
+- Date, status: 2026-12-28, Active
+- Decided by: lead
+- Choice: An effect on hit goes to the first foe hurt in a swing.
+- Why: Better Combat hits several foes with one swing, and each would have started the effect.
+- Instead of: Once for each target.
+- Where: Hits.attack, Hits.dealt
+- To change it: `Hits.dealt`.

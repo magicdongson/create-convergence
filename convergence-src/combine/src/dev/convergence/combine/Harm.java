@@ -20,15 +20,33 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
 
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.WeakHashMap;
 import java.util.function.Predicate;
 
 /** Who may be hurt, and how. Everything a combined item sends out goes through here. */
 final class Harm {
     private static final boolean TEAMS = ModList.get().isLoaded("ftbteams");
 
-    /** Enemies, whoever hunts the owner, and what the owner struck last. Never friends, pets, villagers or cattle that merely stand near. */
+    /** What a player aimed a shot or an ability at, and until when it counts. */
+    private static final Map<LivingEntity, Map<UUID, Long>> AIMED = new WeakHashMap<>();
+    /** From now on, for three seconds, this one may be hurt by the player: it was aimed at, whatever it is. Friends and own pets stay safe. */
+    static void aimed(LivingEntity owner, LivingEntity t) {
+        if (t != null && may(owner, t)) AIMED.computeIfAbsent(t, x -> new HashMap<>()).put(owner.getUUID(), owner.level().getGameTime() + 60);
+    }
+
+    /** Enemies, whoever hunts the owner, what the owner struck last, and what was aimed at. Never friends, pets, villagers or cattle that merely stand near. */
     static boolean foe(LivingEntity owner, Entity e) {
+        if (!(e instanceof LivingEntity t) || !may(owner, t)) return false;
+        if (t instanceof Enemy || t instanceof Player || t instanceof Mob m && m.getTarget() == owner || t == owner.getLastHurtMob()) return true;
+        var by = AIMED.get(t);
+        return by != null && by.getOrDefault(owner.getUUID(), 0L) >= owner.level().getGameTime();
+    }
+    /** Whether the owner may hurt this one at all: no friend, no own pet, nothing that cannot be hurt. */
+    static boolean may(LivingEntity owner, Entity e) {
         if (!(e instanceof LivingEntity t) || t == owner || !t.isAlive() || t.isSpectator() || t.isInvulnerable() || t instanceof ArmorStand) return false;
         if (owner.isAlliedTo(t) || t.isAlliedTo(owner) || owner.isPassengerOfSameVehicle(t)) return false;
         if (t instanceof Player p) return player(owner, p);
@@ -36,7 +54,7 @@ final class Harm {
             if (pet.getOwnerUUID().equals(owner.getUUID())) return false;
             if (pet.getOwner() instanceof Player p && !player(owner, p)) return false;
         }
-        return t instanceof Enemy || t instanceof Mob m && m.getTarget() == owner || t == owner.getLastHurtMob();
+        return true;
     }
     private static boolean player(LivingEntity owner, Player p) {
         return p != owner && Config.get(Config.PLAYERS) && !p.isCreative() && owner instanceof Player o && o.canHarmPlayer(p) && !(TEAMS && Teams.same(o, p));

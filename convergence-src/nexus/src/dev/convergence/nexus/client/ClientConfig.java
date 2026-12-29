@@ -14,7 +14,7 @@ public final class ClientConfig {
 
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.BooleanValue REPLACE, BACKPACKED, OTHERS, MOUNTS, STORAGE, TERMINALS, CAPACITY, PANE_ADDS, DESCRIPTIONS, RETURN, MODEL, EFFECTS, ACCESSORIES_PANE, PACK_TABS, SEARCH_DIM, SEARCH_TOOLTIPS,
-            SEARCH_FOCUS, PROTECT_LOCKED, TOOL_LINES, TOOL_OVERLAYS, OVERLAYS, BELT_SCROLL, CONFIRM_SKILLS;
+            SEARCH_FOCUS, PROTECT_LOCKED, TOOL_LINES, TOOL_OVERLAYS, OVERLAYS, BELT_SCROLL, BELT_PICK, CONFIRM_SKILLS;
     public static final ModConfigSpec.EnumValue<Theme> THEME;
     public static final ModConfigSpec.EnumValue<Preview> PREVIEW;
     public static final ModConfigSpec.IntValue PANES, SCALE, ROWS, OFFSET_X, OFFSET_Y;
@@ -58,6 +58,7 @@ public final class ClientConfig {
         OVERLAYS_OFF = b.comment("Tools whose overlay is turned off: compass, map, clock, calendar, thermometer, speedometer, wind.")
                 .defineListAllowEmpty("overlaysOff", List.of(), () -> "", o -> o instanceof String);
         BELT_SCROLL = b.comment("The scroll wheel also reaches the extra tool slot, between the last and the first slot of the hotbar.").define("scrollToToolSlot", true);
+        BELT_PICK = b.comment("A short press of the tool slot key takes the equipped tool that fits the block you look at.").define("toolForBlock", true);
         b.pop().push("tabs");
         START = b.comment("Page the inventory opens on: one of the tabs below, or last for the one that was open before.").define("openOn", "equipment");
         ORDER = b.comment("Tab order.").defineListAllowEmpty("order", DEFAULT_ORDER, () -> "", o -> o instanceof String);

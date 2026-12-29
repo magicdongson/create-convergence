@@ -64,7 +64,6 @@ public final class FusedWeapon extends SwordItem implements Fused {
         if (!(player instanceof ServerPlayer p)) return InteractionResultHolder.consume(s);
         if (!Abilities.run(p, s, spec)) return InteractionResultHolder.fail(s);
         p.getCooldowns().addCooldown(this, (int) (spec.ability().num("cooldown", 10) * 20 * Config.get(Config.COOLDOWN)));
-        p.swing(hand, true);
         if (s.isDamageableItem()) s.hurtAndBreak(2, p, EquipmentSlot.MAINHAND);
         return InteractionResultHolder.consume(s);
     }

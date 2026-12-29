@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:shears",
+      "required": false
+    },
+    {
+      "id": "alloyed:steel_shears",
+      "required": false
+    },
+    {
+      "id": "betternether:cincinnasite_shears",
+      "required": false
+    }
+  ]
+}

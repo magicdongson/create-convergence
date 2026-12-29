@@ -1,0 +1,56 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="packpolish"
+version="1.0.0"
+displayName="Pack Polish"
+authors="Generated for this instance"
+description='''Backpack augments that are worth their bay in this pack, one look for every tooltip with a durability bar, and ores that glow a little in the dark.'''
+
+[[mixins]]
+config="packpolish.mixins.json"
+
+[[dependencies.packpolish]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.packpolish]]
+modId="create"
+type="required"
+versionRange="[6,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.packpolish]]
+modId="backpacked"
+type="optional"
+versionRange="[3,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.packpolish]]
+modId="augmented"
+type="optional"
+versionRange="[1.2,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.packpolish]]
+modId="obscure_tooltips"
+type="optional"
+versionRange="[4.2,)"
+ordering="AFTER"
+side="CLIENT"
+
+# its glow maps for three ores give way to ours
+[[dependencies.packpolish]]
+modId="betterend"
+type="optional"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"

@@ -6,7 +6,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,6 +24,7 @@ import java.util.Set;
 final class Abilities {
     static boolean run(ServerPlayer p, ItemStack s, Weapon w) {
         Move m = w.ability();
+        Aim.take(p, m.num("range", m.num("length", 14))); // the thing under the crosshair is fair game, an animal too
         return switch (m.kind()) {
             case "orbit" -> orbit(p, s, w, m);
             case "grind" -> grind(p, s, w, m);
@@ -53,7 +53,8 @@ final class Abilities {
         f.setItem(new ItemStack(s.getItem()));
         p.serverLevel().addFreshEntity(f);
         Hits.protect(p, ticks, m.num("guard", 0.3));
-        Hits.sound(p.serverLevel(), p.position(), SoundEvents.TRIDENT_RIPTIDE_1.value(), 0.7F, 0.7F);
+        Net.pose(p, "raise");
+        Sounds.play(p.serverLevel(), p.position(), "orbit", 0.9);
         return true;
     }
 
@@ -62,8 +63,10 @@ final class Abilities {
         int turns = m.count("ticks", 40) / 4;
         double range = m.num("range", 3.5);
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, m.count("ticks", 40), 1, false, false));
+        Net.pose(p, "grind");
         Later.repeat(l, 0, 4, n -> {
             if (!holds(p, s)) return false;
+            Aim.take(p, range);
             Vec3 look = p.getLookAngle(), at = p.getEyePosition().add(look.scale(range * 0.6)).add(0, -0.3, 0);
             for (LivingEntity t : Harm.near(p, at, range * 0.62)) {
                 Harm.share(p, s, p, t, m.num("power", 0.3), "");
@@ -73,7 +76,7 @@ final class Abilities {
             double tilt = n % 2 == 0 ? 0.5 : -0.5;
             Fx.send(l, Fx.SLASH, w.color(), range * 0.5, 5, at.add(side).add(0, tilt, 0), at.subtract(side).add(0, -tilt, 0));
             l.sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 6, 0.5, 0.4, 0.5, 0.3);
-            Hits.sound(l, at, SoundEvents.GRINDSTONE_USE, 0.45F, 1.6F);
+            Sounds.play(l, at, "grind", 0.7);
             return n + 1 < turns;
         });
         return true;
@@ -85,6 +88,8 @@ final class Abilities {
         String status = m.text("status", "");
         Vec3 from = p.position();
         float yaw = p.getYRot();
+        Net.pose(p, "plant");
+        Fx.shake(l, from, 0.35);
         Set<LivingEntity> seen = new HashSet<>();
         double[] y = new double[lines];
         java.util.Arrays.fill(y, from.y);
@@ -108,7 +113,7 @@ final class Abilities {
                 if (n % 2 == 0) Hits.dust(l, at, 0.3, 6);
             }
             Fx.send(l, Fx.SPIKES, w.color(), status.equals("frost") ? 1.25 : 1.05, 15, spikes);
-            if (n % 2 == 0 && !spikes.isEmpty()) Hits.sound(l, spikes.getFirst(), status.equals("fire") ? SoundEvents.FIRECHARGE_USE : SoundEvents.GLASS_BREAK, 0.5F, 0.6F + n * 0.04F);
+            if (n % 2 == 0 && !spikes.isEmpty()) Sounds.play(l, spikes.getFirst(), status.equals("fire") ? "fissure.fire" : "fissure.ice", 0.75, 0.85 + n * 0.03);
             return n + 1 < length;
         });
         return true;
@@ -118,6 +123,8 @@ final class Abilities {
         ServerLevel l = p.serverLevel();
         double radius = m.num("radius", 5);
         Vec3 at = p.position();
+        Net.pose(p, "plant");
+        Fx.shake(l, at, 0.4);
         Set<LivingEntity> seen = new HashSet<>();
         Later.repeat(l, 0, 3, n -> {
             double r = radius * (n + 1) / 3;
@@ -134,7 +141,7 @@ final class Abilities {
                 Harm.push(t, t.position().subtract(at).normalize().scale(0.35).add(0, 0.2, 0));
             }
             l.sendParticles(ParticleTypes.SNOWFLAKE, at.x, at.y + 0.5, at.z, 25, r * 0.5, 0.3, r * 0.5, 0.05);
-            Hits.sound(l, at, SoundEvents.GLASS_BREAK, 0.8F, 0.6F + n * 0.15F);
+            if (n == 0) Sounds.play(l, at, "nova", 1); else Sounds.play(l, at, "fissure.ice", 0.5, 0.9 + n * 0.12);
             return n < 2;
         });
         return true;
@@ -153,7 +160,8 @@ final class Abilities {
             Vec3 ring = side.scale(Math.cos(a)).add(up.scale(Math.sin(a)));
             x.launch(p.getEyePosition().add(ring.scale(0.9)), look.scale(0.55).add(ring.scale(0.45)));
         }
-        Hits.sound(p.serverLevel(), p.position(), SoundEvents.WARDEN_HEARTBEAT, 1.0F, 1.2F);
+        Net.pose(p, "rite");
+        Sounds.play(p.serverLevel(), p.position(), "rite", 1);
         return true;
     }
 
@@ -182,7 +190,8 @@ final class Abilities {
             last[0] = now;
             return n < 8;
         });
-        Hits.sound(l, p.position(), SoundEvents.TRIDENT_RIPTIDE_2.value(), 0.6F, 1.5F);
+        Net.pose(p, "lunge");
+        Sounds.play(l, p.position(), "dash", 0.9);
         return true;
     }
 
@@ -192,7 +201,8 @@ final class Abilities {
         f.end = m.num("end", 1);
         f.moveTo(at.x, at.y, at.z);
         p.serverLevel().addFreshEntity(f);
-        Hits.sound(p.serverLevel(), at, SoundEvents.TRIDENT_RIPTIDE_3.value(), 0.9F, 0.6F);
+        Net.pose(p, "raise");
+        Sounds.play(p.serverLevel(), at, "vortex", 1);
         return true;
     }
 
@@ -211,11 +221,13 @@ final class Abilities {
             land(p, s, w, m, p.position());
             return false;
         });
-        Hits.sound(l, p.position(), SoundEvents.BREEZE_JUMP, 0.8F, 0.7F);
+        Net.pose(p, "leap");
+        Sounds.play(l, p.position(), "leap", 0.9);
         return true;
     }
     private static void land(ServerPlayer p, ItemStack s, Weapon w, Move m, Vec3 at) {
         ServerLevel l = p.serverLevel();
+        Net.pose(p, "land");
         int rings = m.count("rings", 1);
         double first = m.num("radius", 5);
         Later.repeat(l, 0, 7, n -> {
@@ -233,7 +245,8 @@ final class Abilities {
                 Harm.push(t, new Vec3(0, 0.4, 0));
             }
             Hits.dust(l, at, r * 0.45, 60);
-            Hits.sound(l, at, SoundEvents.MACE_SMASH_GROUND_HEAVY, 0.9F, 0.8F - n * 0.12F);
+            Fx.shake(l, at, 0.9 - n * 0.15);
+            Sounds.play(l, at, "slam", 1.1, 1 - n * 0.1);
             return n + 1 < rings;
         });
     }
@@ -248,7 +261,7 @@ final class Abilities {
         p.teleportTo(e.getTargetX(), e.getTargetY(), e.getTargetZ());
         p.resetFallDistance();
         l.sendParticles(ParticleTypes.PORTAL, p.getX(), p.getY() + 1, p.getZ(), 24, 0.3, 0.6, 0.3, 0.3);
-        Hits.sound(l, p.position(), SoundEvents.ENDERMAN_TELEPORT, 0.6F, 1.1F);
+        Sounds.play(l, p.position(), "blink", 0.8);
         return true;
     }
     private static void face(ServerPlayer p, LivingEntity t) { p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, t.getBoundingBox().getCenter()); }
@@ -286,13 +299,14 @@ final class Abilities {
     static void circle(ServerPlayer p, ItemStack s, Weapon w, double radius, double power, String status) {
         ServerLevel l = p.serverLevel();
         Vec3 c = p.position().add(0, 1, 0);
+        Net.pose(p, "whirl_quick");
         for (LivingEntity t : Harm.near(p, c, radius)) Harm.share(p, s, p, t, power, status);
         Vec3[] ring = new Vec3[13];
         for (int i = 0; i < 13; i++) ring[i] = c.add(Math.cos(i * Math.PI / 6) * radius * 0.85, 0, Math.sin(i * Math.PI / 6) * radius * 0.85);
         Fx.send(l, Fx.RING, w.color(), radius, 8, c.add(0, -0.1, 0));
         Fx.send(l, Fx.BEAM, w.color(), 0.12, 7, List.of(ring));
         l.sendParticles(ParticleTypes.SWEEP_ATTACK, c.x, c.y, c.z, 5, radius * 0.4, 0.1, radius * 0.4, 0);
-        Hits.sound(l, c, SoundEvents.PLAYER_ATTACK_SWEEP, 1.0F, 0.7F);
+        Sounds.play(l, c, "spin", 1);
     }
 
     private static boolean anchor(ServerPlayer p, ItemStack s, Weapon w, Move m) {
@@ -301,7 +315,8 @@ final class Abilities {
         x.setItem(new ItemStack(s.getItem()));
         x.life = (int) (m.num("range", 20) / 1.15); x.gravity = 0.025; x.drag = m.num("radius", 5);
         x.launch(p.getEyePosition().add(look.scale(0.7)), look.scale(1.25));
-        Hits.sound(p.serverLevel(), p.position(), SoundEvents.TRIDENT_THROW.value(), 1.0F, 0.5F);
+        Net.pose(p, "hurl");
+        Sounds.play(p.serverLevel(), p.position(), "anchor.throw", 1);
         return true;
     }
 
@@ -319,7 +334,8 @@ final class Abilities {
             x.launch(from, to.subtract(from).normalize().scale(1.2));
             return n + 1 < count;
         });
-        Hits.sound(l, at, SoundEvents.BLAZE_SHOOT, 1.0F, 0.5F);
+        Net.pose(p, "raise");
+        Sounds.play(l, p.position(), "meteor.call", 1);
         return true;
     }
 
@@ -342,7 +358,8 @@ final class Abilities {
             }
             return n + 1 < turns;
         });
-        Hits.sound(l, p.position(), SoundEvents.TRIDENT_THUNDER.value(), 0.6F, 0.8F);
+        Net.pose(p, "raise");
+        Sounds.play(l, p.position(), "storm.call", 1);
         return true;
     }
 
@@ -368,6 +385,9 @@ final class Abilities {
             Harm.share(p, s, p, t, m.num("power", 1), "void");
             Vec3 c = t.getBoundingBox().getCenter(), side = Vec3.directionFromRotation(0, p.getYRot() + 90).scale(1.2);
             Fx.send(l, Fx.BEAM, w.color(), 0.1, 10, from.add(0, 1, 0), p.position().add(0, 1, 0));
+            Net.pose(p, n % 2 == 0 ? "reap_quick" : "reap_return");
+            Sounds.play(l, c, "swing.scythe", 0.9, 1.1);
+            Sounds.play(l, c, "impact.scythe", 0.8);
             Fx.send(l, Fx.SLASH, w.color(), 1.7, 8, c.add(side).add(0, 0.8, 0), c.subtract(side).add(0, -0.8, 0));
             return true;
         });
@@ -395,9 +415,11 @@ final class Abilities {
             for (LivingEntity t : Harm.near(p, at.add(0, 0.8, 0), radius * 0.7)) Harm.share(p, s, p, t, m.num("power", 0.5) * 3, "stagger");
             Fx.send(l, Fx.BURST, w.color(), radius * 0.8, 14, at.add(0, 1, 0));
             Fx.send(l, Fx.RING, w.color(), radius * 1.2, 14, at.add(0, 0.15, 0));
-            Hits.sound(l, at, SoundEvents.MACE_SMASH_GROUND_HEAVY, 1.0F, 0.6F);
+            Fx.shake(l, at, 1);
+            Sounds.play(l, at, "converge.end", 1.3);
         });
-        Hits.sound(l, at, SoundEvents.BEACON_ACTIVATE, 1.0F, 1.3F);
+        Net.pose(p, "raise");
+        Sounds.play(l, at, "converge.call", 1.1);
         return true;
     }
 

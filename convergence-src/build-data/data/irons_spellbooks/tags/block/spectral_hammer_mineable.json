@@ -1,0 +1,465 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:clay",
+      "required": false
+    },
+    {
+      "id": "minecraft:snow_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:dripstone_block",
+      "required": false
+    },
+    {
+      "id": "minecraft:end_stone",
+      "required": false
+    },
+    {
+      "id": "minecraft:magma_block",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:pink_sandstone",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:white_chalk",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:kaolin",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:black_kaolin",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:blue_kaolin",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:brown_kaolin",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:cyan_kaolin",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:gray_kaolin",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:green_kaolin",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:light_blue_kaolin",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:light_gray_kaolin",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:lime_kaolin",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:magenta_kaolin",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:orange_kaolin",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:pink_kaolin",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:purple_kaolin",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:red_kaolin",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:white_kaolin",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:yellow_kaolin",
+      "required": false
+    },
+    {
+      "id": "subterrous:arkose",
+      "required": false
+    },
+    {
+      "id": "subterrous:shale",
+      "required": false
+    },
+    {
+      "id": "subterrous:marl",
+      "required": false
+    },
+    {
+      "id": "subterrous:grus",
+      "required": false
+    },
+    {
+      "id": "subterrous:marlstone",
+      "required": false
+    },
+    {
+      "id": "subterrous:black_marlstone",
+      "required": false
+    },
+    {
+      "id": "subterrous:blue_marlstone",
+      "required": false
+    },
+    {
+      "id": "subterrous:brown_marlstone",
+      "required": false
+    },
+    {
+      "id": "subterrous:cyan_marlstone",
+      "required": false
+    },
+    {
+      "id": "subterrous:gray_marlstone",
+      "required": false
+    },
+    {
+      "id": "subterrous:green_marlstone",
+      "required": false
+    },
+    {
+      "id": "subterrous:light_blue_marlstone",
+      "required": false
+    },
+    {
+      "id": "subterrous:light_gray_marlstone",
+      "required": false
+    },
+    {
+      "id": "subterrous:lime_marlstone",
+      "required": false
+    },
+    {
+      "id": "subterrous:magenta_marlstone",
+      "required": false
+    },
+    {
+      "id": "subterrous:orange_marlstone",
+      "required": false
+    },
+    {
+      "id": "subterrous:pink_marlstone",
+      "required": false
+    },
+    {
+      "id": "subterrous:purple_marlstone",
+      "required": false
+    },
+    {
+      "id": "subterrous:red_marlstone",
+      "required": false
+    },
+    {
+      "id": "subterrous:white_marlstone",
+      "required": false
+    },
+    {
+      "id": "subterrous:yellow_marlstone",
+      "required": false
+    },
+    {
+      "id": "betterend:flavolite",
+      "required": false
+    },
+    {
+      "id": "betterend:brimstone",
+      "required": false
+    },
+    {
+      "id": "betterend:sulphuric_rock",
+      "required": false
+    },
+    {
+      "id": "betterend:violecite",
+      "required": false
+    },
+    {
+      "id": "betterend:umbralith",
+      "required": false
+    },
+    {
+      "id": "betterend:azure_jadestone",
+      "required": false
+    },
+    {
+      "id": "betterend:sandy_jadestone",
+      "required": false
+    },
+    {
+      "id": "betterend:virid_jadestone",
+      "required": false
+    },
+    {
+      "id": "betterend:end_mycelium",
+      "required": false
+    },
+    {
+      "id": "betterend:endstone_dust",
+      "required": false
+    },
+    {
+      "id": "betternether:netherrack_moss",
+      "required": false
+    },
+    {
+      "id": "betternether:soul_sandstone",
+      "required": false
+    },
+    {
+      "id": "betternether:veined_sand",
+      "required": false
+    },
+    {
+      "id": "betternether:bleached_gloomsculk",
+      "required": false
+    },
+    {
+      "id": "betternether:veined_gloomsculk",
+      "required": false
+    },
+    {
+      "id": "betternether:molten_gloomsculk",
+      "required": false
+    },
+    {
+      "id": "upfall:duskslate",
+      "required": false
+    },
+    {
+      "id": "upfall:pearlstone",
+      "required": false
+    },
+    {
+      "id": "upfall:rustslate",
+      "required": false
+    },
+    {
+      "id": "upfall:lumen_rock",
+      "required": false
+    },
+    {
+      "id": "upfall:verdigris_moss_block",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:enderstone",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:basalt_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:black_terracotta_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:blue_ice_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:brown_terracotta_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:calcite_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:clay_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:coarse_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:crimson_nylium_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:cyan_terracotta_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:deepslate_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:dirt_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:endstone_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:grass_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:gravel_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:ice_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:light_blue_terracotta_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:light_gray_terracotta_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:moss_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:mud_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:mycelium_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:netherrack_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:orange_terracotta_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:packed_ice_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:podzol_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:red_sand_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:red_terracotta_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:rooted_dirt_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:sand_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:smooth_basalt_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:snow_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:soul_sand_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:soul_soil_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:terracotta_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:terrain_andesite_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:terrain_blackstone_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:terrain_cobbled_deepslate_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:terrain_cobblestone_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:terrain_diorite_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:terrain_granite_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:terrain_mossy_cobblestone_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:terrain_prismarine_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:terrain_red_sandstone_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:terrain_sandstone_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:terrain_stone_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:terrain_tuff_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:warped_nylium_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:white_terracotta_slab",
+      "required": false
+    },
+    {
+      "id": "terrain_slabs:yellow_terracotta_slab",
+      "required": false
+    }
+  ]
+}

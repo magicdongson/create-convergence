@@ -179,6 +179,22 @@ def mod_map(titles):
     return out, [[at[a], at[b], n] for (a, b), n in sorted(links.items(), key=lambda x: x[1])]
 
 
+def changelog():
+    """CHANGELOG.md as [{t: title, b: [[kind, html]]}], newest first. Kinds: h (heading), p, li."""
+    text = lambda t: re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", re.sub(r"`([^`]+)`", r"<code>\1</code>", re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", html.escape(t, False))))
+    out = []
+    for line in read("CHANGELOG.md").split("\n"):
+        if line.startswith("## "): out.append({"t": line[3:], "b": []})
+        elif not out or not line.strip(): continue
+        elif line.startswith("#"): out[-1]["b"].append(["h", text(line.lstrip("# "))])
+        elif re.match(r"\s*- ", line): out[-1]["b"].append(["li", text(line.strip()[2:])])
+        elif line.startswith("|"):
+            cells = [c.strip() for c in line.strip("| ").split("|")]
+            if not all(re.fullmatch(r":?-+:?", c) for c in cells): out[-1]["b"].append(["li", ": ".join(text(c) for c in cells if c)])
+        else: out[-1]["b"].append(["p", text(line)])
+    return out
+
+
 def news():
     skip = re.compile(r"^(handoff|readme|status|restore|take |merge|update the showcase|rebuild showcase|test |docs|documents?:|qa\b|tracker|hold back |pack jar |.*\bmerged build|create ars nouveau left out)", re.I)
     out = []
@@ -257,7 +273,7 @@ def build(argv):
     recipes = len(json.loads(read("convergence-src/build-data/recipes_written.json")))
     nq, nc = len(titles), sum(len(g["chapters"]) for g in groups)
     data = {"groups": groups, "mods": [{k: m[k] for k in ("name", "text", "icon", "url", "kind")} for m in mods], "own": own, "nodes": nodes, "links": links,
-            "wishes": wish, "news": news(), "notes": notes(),
+            "wishes": wish, "news": news(), "log": changelog(), "notes": notes(),
             "stats": [[f"{len(mods) + len(own)}", "mods"], [f"{nq}", "quests"], [f"{recipes:,}", "custom recipes"], [f"{len(own)}", "mods made for this pack"]]}
     built = os.path.join(ROOT, "tools", "packs", "packs.json")  # made on the player's PC by build_packs.py
     built = "\n".join(o["file"] for o in json.load(open(built, encoding="utf-8"))["outputs"]) if os.path.exists(built) else ""

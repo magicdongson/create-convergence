@@ -2,7 +2,7 @@
   "required": true,
   "package": "dev.convergence.nexus.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["OpenersCounterMixin", "OffhandMixin", "HealSpellMixin", "AreaHealMixin", "GreaterHealMixin", "InventoryMixin", "PlayerMixin", "HeldRemovalMixin"],
-  "client": ["MouseTweaksMixin", "SortedMixin", "SortedServerMixin", "SortedPlanMixin", "SortedLearnMixin", "SortedGlanceMixin", "HotbarKeysMixin", "HotbarMixin", "ItemPhysicMixin", "KeyMappingAccess", "OptionsMixin", "BodyHudMixin", "TemperatureHudMixin", "SkillConfirmMixin", "WeaponsOnBackMixin", "OthersWeaponsMixin", "BackpackUnderTankMixin", "HelmetUnderHatMixin", "StrawHatMixin", "CuriosityBandMixin"],
+  "mixins": ["OpenersCounterMixin", "OffhandMixin", "HealSpellMixin", "AreaHealMixin", "GreaterHealMixin", "InventoryMixin", "PlayerMixin", "HeldRemovalMixin", "QuietUseMixin", "QuietPlayerMixin", "QuietShulkerMixin", "QuietPiglinMixin", "QuietLevelMixin"],
+  "client": ["MouseTweaksMixin", "SortedMixin", "SortedServerMixin", "SortedPlanMixin", "SortedLearnMixin", "SortedGlanceMixin", "SortedQuietMixin", "HotbarKeysMixin", "HotbarMixin", "ItemPhysicMixin", "KeyMappingAccess", "OptionsMixin", "BodyHudMixin", "TemperatureHudMixin", "SkillConfirmMixin", "WeaponsOnBackMixin", "OthersWeaponsMixin", "BackpackUnderTankMixin", "HelmetUnderHatMixin", "StrawHatMixin", "CuriosityBandMixin"],
   "injectors": {"defaultRequire": 1}
 }

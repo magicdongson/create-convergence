@@ -2,6 +2,7 @@ package dev.convergence.combine.client;
 
 import dev.convergence.combine.Combine;
 import dev.convergence.combine.Fused;
+import dev.convergence.combine.FusedBow;
 import dev.convergence.combine.FusedGun;
 import dev.convergence.combine.Fx;
 import dev.convergence.combine.Net;
@@ -20,10 +21,13 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
@@ -34,6 +38,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 @Mod(value = Combine.ID, dist = Dist.CLIENT)
 public final class CombineClient {
+    private static final boolean COMBAT = ModList.get().isLoaded("bettercombat");
+
     public CombineClient(IEventBus bus, ModContainer container) {
         Fx.show = FxClient::add;
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
@@ -42,14 +48,46 @@ public final class CombineClient {
             e.registerEntityRenderer(Combine.FIELD.get(), FieldRenderer::new);
         });
         bus.addListener(CombineClient::bows);
+        if (ModList.get().isLoaded("playeranimator")) bus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(Poses::setup));
+        else Net.Pose.show = m -> { // without Player Animator an ability is a plain swing of the arm
+            var level = net.minecraft.client.Minecraft.getInstance().level;
+            if (level != null && level.getEntity(m.player()) instanceof net.minecraft.world.entity.LivingEntity p) p.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        };
+        NeoForge.EVENT_BUS.addListener(CombineClient::camera);
+        NeoForge.EVENT_BUS.addListener((ComputeFovModifierEvent e) -> { // the game only zooms in for its own bow
+            if (e.getPlayer().isUsingItem() && e.getPlayer().getUseItem().getItem() instanceof FusedBow b) {
+                float t = Math.min(1, e.getPlayer().getTicksUsingItem() / 20F);
+                e.setNewFovModifier(e.getNewFovModifier() * (1 - t * t * (b.spec().step() == 1 ? 0.15F : 0.22F)));
+            }
+        });
         bus.addListener(CombineClient::guns);
         NeoForge.EVENT_BUS.addListener(FxClient::tick);
         NeoForge.EVENT_BUS.addListener(FxClient::draw);
-        NeoForge.EVENT_BUS.addListener((PlayerInteractEvent.LeftClickEmpty e) -> { if (e.getItemStack().getItem() instanceof Fused) PacketDistributor.sendToServer(new Net.Swing()); });
+        NeoForge.EVENT_BUS.addListener((PlayerInteractEvent.LeftClickEmpty e) -> { 
+            boolean off = COMBAT && Blows.offhand();
+            if ((off ? e.getEntity().getOffhandItem() : e.getItemStack()).getItem() instanceof Fused) PacketDistributor.sendToServer(new Net.Swing(off));
+        });
         // holding the trigger would slow the player down like eating does
         NeoForge.EVENT_BUS.addListener((MovementInputUpdateEvent e) -> {
             if (e.getEntity().isUsingItem() && e.getEntity().getUseItem().getItem() instanceof FusedGun && !e.getEntity().isPassenger()) { e.getInput().leftImpulse *= 4; e.getInput().forwardImpulse *= 4; }
         });
+    }
+
+    /** The kick of a gun, the tremble of a full draw and heavy blows close by move the view a little. Aiming stays exact: only the picture moves. */
+    private static void camera(ViewportEvent.ComputeCameraAngles e) {
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        if (mc.player == null) return;
+        float part = (float) e.getPartialTick(), much = mc.options.damageTiltStrength().get().floatValue(), time = mc.player.tickCount + part;
+        float shake = FxClient.shake(mc.player.getEyePosition(), part) * much;
+        if (shake > 0.01F) {
+            e.setPitch(e.getPitch() + Mth.sin(time * 2.9F) * shake * 1.3F);
+            e.setYaw(e.getYaw() + Mth.sin(time * 2.3F + 1) * shake * 0.9F);
+            e.setRoll(e.getRoll() + Mth.sin(time * 1.9F + 2) * shake * 1.1F);
+        }
+        if (mc.options.getCameraType().isFirstPerson() && mc.player.isUsingItem() && mc.player.getUseItem().getItem() instanceof Fused) {
+            if (Feel.kick(mc.player, part) > 0) e.setPitch(e.getPitch() - Feel.kick(mc.player, part) * 0.7F * much);
+            else if (Feel.drawn(mc.player, part) >= 1) e.setRoll(e.getRoll() + Mth.sin(time * 1.4F) * 0.12F * much);
+        }
     }
 
     private static void bows(FMLClientSetupEvent e) {
@@ -68,8 +106,10 @@ public final class CombineClient {
                 int every = ((FusedGun) s.getItem()).spec().shooting().count("every", 5);
                 float t = ((s.getUseDuration(p) - p.getUseItemRemainingTicks()) % every + part) / every, kick = Math.max(0, 1 - t * 1.6F);
                 int side = arm == HumanoidArm.RIGHT ? 1 : -1;
-                pose.translate(side * 0.56F, -0.52F + equip * -0.6F + kick * 0.01F, -0.72F + kick * 0.09F);
-                pose.mulPose(Axis.XP.rotationDegrees(kick * 3.5F + Mth.sin(p.tickCount + part) * 0.15F));
+                kick *= kick;
+                pose.translate(side * 0.56F, -0.52F + equip * -0.6F + kick * 0.025F, -0.72F + kick * 0.16F);
+                pose.mulPose(Axis.ZP.rotationDegrees(side * kick * -2));
+                pose.mulPose(Axis.XP.rotationDegrees(kick * 7F + Mth.sin(p.tickCount + part) * 0.15F));
                 return true;
             }
         };

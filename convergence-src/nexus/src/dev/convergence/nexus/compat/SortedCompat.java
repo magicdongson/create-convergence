@@ -44,6 +44,18 @@ public final class SortedCompat {
         if (c.storageBlocks != null && c.storageBlocks.values().removeIf(b -> b != null && "nexus:nexus".equals(b.menu))) com.sorted.config.ConfigManager.save();
     }
 
+    // ---- reading chests without a sound, see Quiet ----
+
+    /** Sorted is about to click this container only to see what is in it. */
+    public static void looks(net.minecraft.core.BlockPos pos) {
+        var con = Minecraft.getInstance().getConnection();
+        if (con != null && con.hasChannel(dev.convergence.nexus.net.Net.Look.TYPE))
+            net.neoforged.neoforge.network.PacketDistributor.sendToServer(new dev.convergence.nexus.net.Net.Look(pos));
+    }
+
+    /** For Sorted it is as if the lid had moved. */
+    public static void looked(net.minecraft.core.BlockPos pos) { SortedClient.onBlockEvent(pos, 1, 1); }
+
     // ---- sorting in one step, see Arrange ----
 
     private static int request, pending, tries;

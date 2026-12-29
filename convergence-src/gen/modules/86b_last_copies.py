@@ -36,6 +36,10 @@ def build(g):
             g.disable(T + rid)
         r = g.orig(T + "crucible/ingot_brass")
         r["result"]["id"] = C + "brass_ingot"
+        # brass grows from brass: from copper alone it skipped the Nether, zinc and the mixer. The aspects are what an ingot is worth
+        r["catalyst"] = {"tag": "c:ingots/brass"}
+        r["aspects"] = [{"amount": 10, "aspect": T + "metallum"}, {"amount": 5, "aspect": T + "instrumentum"}]
+        r["result"]["count"] = 2
         g.write(T + "crucible/ingot_brass", r)
         # loot, research pages and scans that named the copies
         for jar in sorted(os.listdir(g.mods_dir)):
@@ -54,6 +58,7 @@ def build(g):
                 d = json.loads(swap(json.dumps(d), BRASS))
                 if d != json.loads(s) and any(f'"{old}"' in s for old in BRASS):
                     g.file(n, d)
+        g.lang("thaumaturge", {"research.thaumaturge.metallurgy.stage_0": "Brass is a sturdy, low friction metal, perfect for intricate mechanical devices.<BR>Engineers blend it from copper and zinc in a heated basin. Alchemy cannot make it from nothing, but it can make it grow: a single ingot, dropped into a crucible rich in metal and craft, comes out as two.<BR>No zinc, no blaze. I only need the first ingot."})
         g.lang("thaumaturge", {"research.thaumaturge.metallurgy.stage_1": lang(g, "research.thaumaturge.metallurgy.stage_1").replace("Alchemical Brass", "brass made by alchemy")})
     if g.has("oreganized", "immersiveengineering"):
         retire(g, {O + "netherite_nugget": IE + "nugget_netherite"}, lambda i: "nuggets/netherite")

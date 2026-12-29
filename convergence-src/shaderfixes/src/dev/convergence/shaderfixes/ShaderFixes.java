@@ -6,6 +6,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(value = "shaderfixes", dist = Dist.CLIENT)
@@ -13,7 +14,10 @@ public final class ShaderFixes {
     public ShaderFixes(IEventBus bus) {
         if (ModList.get().isLoaded("create_wizardry")) bus.addListener(EventPriority.HIGHEST, ShaderFixes::wizardryModels);
         NeoForge.EVENT_BUS.addListener(LateSunBeams::onStage);
-        if (ModList.get().isLoaded("iris")) NeoForge.EVENT_BUS.addListener(LateDraws::onStage);
+        if (ModList.get().isLoaded("iris")) {
+            NeoForge.EVENT_BUS.addListener(LateDraws::onStage);
+            NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre e) -> LateDepth.frameDone());
+        }
         if (ModList.get().isLoaded("aeronauticswinds")) bus.addListener(PuddleModel::replace);
     }
 

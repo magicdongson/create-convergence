@@ -2,19 +2,23 @@
   "type": "thaumaturge:crucible",
   "aspects": [
     {
+      "amount": 10,
+      "aspect": "thaumaturge:metallum"
+    },
+    {
       "amount": 5,
       "aspect": "thaumaturge:instrumentum"
     }
   ],
   "catalyst": {
-    "tag": "c:ingots/copper"
+    "tag": "c:ingots/brass"
   },
   "research": {
     "entry": "thaumaturge:metallurgy",
     "stage": 0
   },
   "result": {
-    "count": 1,
+    "count": 2,
     "id": "create:brass_ingot"
   }
 }

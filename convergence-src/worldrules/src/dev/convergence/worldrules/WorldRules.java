@@ -53,6 +53,8 @@ public final class WorldRules {
         modBus.addListener(WorldRules::packs);
         Graves.register(modBus);
         Sickles.register();
+        BareBranches.register(modBus);
+        if (ModList.get().isLoaded("irons_spellbooks") && ModList.get().isLoaded("icys_better_horses")) Steeds.register(modBus);
     }
 
     public static final String TOP_PACK = "mod/worldrules_convergence_top";

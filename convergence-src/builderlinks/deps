@@ -1,0 +1,5 @@
+createcopycatcasing-*.jar
+FramedBlocks-*.jar
+inside:forgified-fabric-api-*.jar:*render*.jar
+connector:continuity-*_mapped_moj_*.jar
+inside:forgified-fabric-api-*.jar:fabric-api-base-*.jar

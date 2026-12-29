@@ -1,0 +1,41 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="builderlinks"
+version="1.0.0"
+displayName="Builder Links"
+authors="Generated for this instance"
+description='''Framed blocks of FramedBlocks fit around shafts, cogwheels and pipes in a Copycat Casing. The Create wrench disconnects panes and bars from a side. Glass in framed blocks joins its neighbours, and glass panes work as glass for them.'''
+
+[[mixins]]
+config="builderlinks.mixins.json"
+
+[[dependencies.builderlinks]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.builderlinks]]
+modId="create"
+type="required"
+versionRange="[6,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.builderlinks]]
+modId="createcopycatcasing"
+type="required"
+versionRange="[0.7.1,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.builderlinks]]
+modId="framedblocks"
+type="required"
+versionRange="[10.6,)"
+ordering="AFTER"
+side="BOTH"

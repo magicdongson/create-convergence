@@ -69,6 +69,7 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 018 were written af
 | LEAD-063 | No Cursed Pyramid in the drylands | lead |
 | LEAD-064 | Limb damage stays as it is | lead |
 | LEAD-065 | A badly hurt chest no longer doubles damage | lead |
+| LEAD-071 | Alchemy grows brass from brass | lead |
 
 ### LEAD-001: Separate instance and branch
 - Date, status: 2026-12-27, Active
@@ -116,7 +117,7 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 018 were written af
 - To change it: Drop those three recipe edits.
 
 ### LEAD-006: The crucible keeps making brass
-- Date, status: 2026-12-27, Active
+- Date, status: 2026-12-27, Replaced by LEAD-071
 - Decided by: lead
 - Choice: `thaumaturge:crucible/ingot_brass` stays.
 - Why: It costs research and aspects, and is a magic player's own way.
@@ -699,3 +700,12 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 018 were written af
 - Instead of: taking the whole folder. It is older than two later wishes of the user, so `enableSeasonalGrassAndFlowerGrowth` stays false and `crimsonPatrolChance` stays 15.0 with its day and tier rule. Also left out: Nexus' dark theme (personal), its quest book (older), lists the mods wrote about that player's own chests and worlds.
 - Where: `minecraft/config/`
 - To change it: edit those four files
+
+### LEAD-071: Alchemy grows brass from brass
+- Date, status: 2026-12-28, Active
+- Decided by: user (the objection, and asking for a better link), lead (how)
+- Choice: One brass ingot in the crucible with 10 Metallum and 5 Instrumentum becomes two. It stays on the first page of Alchemical Metallurgy.
+- Why: Before, one copper and one flint made a brass ingot, so Age II opened without a Blaze Burner, zinc or a mixer. Now the first ingot is Create's, and alchemy saves the zinc and the blaze afterwards. The aspects are what an ingot is worth, so melting brass down gains nothing.
+- Instead of: A research page that asks for an ingot first and then keeps the cheap recipe (built, then dropped: a lock, not a link); removing the recipe.
+- Where: `gen/modules/86b_last_copies.py`, recipe `thaumaturge:crucible/ingot_brass`
+- To change it: The catalyst and aspects in that module.

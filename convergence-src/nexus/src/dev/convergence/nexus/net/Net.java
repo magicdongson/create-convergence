@@ -3,6 +3,7 @@ package dev.convergence.nexus.net;
 import dev.convergence.nexus.Locks;
 import dev.convergence.nexus.Nexus;
 import dev.convergence.nexus.NexusMenu;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -109,6 +110,20 @@ public final class Net {
         @Override public Type<Arrange> type() { return TYPE; }
     }
 
+    /** To the server: the next click on this block is Sorted reading the container, see {@link dev.convergence.nexus.Quiet}. */
+    public record Look(BlockPos pos) implements CustomPacketPayload {
+        public static final Type<Look> TYPE = new Type<>(Nexus.rl("look"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Look> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, Look::pos, Look::new);
+        @Override public Type<Look> type() { return TYPE; }
+    }
+
+    /** To the client: that click opened this container, though its lid stayed shut. */
+    public record Looked(BlockPos pos) implements CustomPacketPayload {
+        public static final Type<Looked> TYPE = new Type<>(Nexus.rl("looked"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Looked> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, Looked::pos, Looked::new);
+        @Override public Type<Looked> type() { return TYPE; }
+    }
+
     public record Arranged(int request, int result) implements CustomPacketPayload {
         public static final Type<Arranged> TYPE = new Type<>(Nexus.rl("arranged"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Arranged> CODEC = StreamCodec.composite(
@@ -148,6 +163,8 @@ public final class Net {
             else if (!p.isSpectator()) dev.convergence.nexus.Belt.put(p, m.slot());
         });
         r.playToServer(ClearGrid.TYPE, ClearGrid.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) dev.convergence.nexus.GridClear.clear(p, m.menuId()); });
+        r.playToServer(Look.TYPE, Look.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) dev.convergence.nexus.Quiet.ask(p, m.pos()); });
+        r.playToClient(Looked.TYPE, Looked.CODEC, (m, c) -> dev.convergence.nexus.client.NexusClient.looked(m.pos()));
         r.playToServer(Arrange.TYPE, Arrange.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) dev.convergence.nexus.Arrange.answer(p, m); });
         r.playToClient(Arranged.TYPE, Arranged.CODEC, (m, c) -> dev.convergence.nexus.client.NexusClient.arranged(m.request(), m.result()));
         r.playToClient(LockSync.TYPE, LockSync.CODEC, (m, c) -> Locks.clientMask = m.mask());

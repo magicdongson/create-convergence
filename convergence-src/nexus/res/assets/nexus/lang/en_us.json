@@ -742,6 +742,8 @@
   "nexus.stat.speed.short": "Speed",
   "nexus.cfg.belt_scroll": "Scroll to the tool slot",
   "nexus.cfg.belt_scroll.tip": "The scroll wheel also reaches the extra tool slot next to the hotbar",
+  "nexus.cfg.belt_pick": "Tool key picks the tool",
+  "nexus.cfg.belt_pick.tip": "A short press takes the equipped tool that fits the block you look at. Looking at air, it only selects the tool slot",
   "curios.identifier.nexus_tool_pickaxe": "Pickaxe",
   "curios.identifier.nexus_tool_shovel": "Shovel",
   "curios.identifier.nexus_tool_sword": "Sword",

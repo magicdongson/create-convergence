@@ -1,5 +1,65 @@
 # Changelog
 
+## 28 December 2026, third update: Better Combat, new weapon sounds, hidden shafts and glass
+
+**Before you join the server, close the game and run the install command again.** This update adds Better Combat, Cut Through, Puzzles Lib, Create: Copycat Casing, Builder Links and Pack Polish. The server needs the new mods too, except Cut Through and Puzzles Lib.
+
+### Fighting
+
+- **Better Combat** is new. Melee weapons and tools of every mod have a swing that fits them. A swing can hit several foes, but each hit then does less: 70% with two, 40% with three or more. Two weapons at once are 10% faster, and the second one does 85%.
+- **Cut Through** is new. Grass and other plants no longer block your attack.
+- A swing only hurts animals, villagers, pets and team mates when you aim at them.
+- **The Horizon hurts animals.** The same goes for every combined gun, bow and beam: what you aim straight at can be hurt. Animals beside it, your own pets and team mates stay safe.
+- **Combined melee weapons have their own combos**, and their abilities move the whole body.
+- Combined weapons have their own sounds, better impacts and trails, and the guns have muzzle flash and recoil.
+
+### Magic
+
+- **Alchemy no longer skips to brass.** Thaumaturge's crucible used to turn copper into brass. Now it turns one brass ingot into two, for 10 Metallum and 5 Instrumentum. The first ingot has to come from Create; after that alchemy saves you the zinc and the blaze.
+- **Magic armor works for all three magic mods.** Thaumaturge's robes now give mana (the void robe also spell power), which Iron's Spells and Ars Nouveau share. The robes of Iron's Spells and Ars Nouveau make Thaumaturge's wands and crafting cheaper in vis. Armor you already have changes too.
+- **Spectral Hammer** also breaks Terrain Slabs' ground and the natural stone, sand, clay, Nether and End ground of the other mods. Ores stay out, as before.
+- **Summon Horse** calls a horse of Icy's Better Horses, already saddled. It is still a summon and drops nothing.
+
+### Tools and trees
+
+- Knives of BetterEnd and BetterNether, the butcher knives of Occultism and the primitive machete work on the chopping board and wherever a knife is asked for. All shears count as shears.
+- **A short press of the tool slot key takes the equipped tool that fits the block you look at.** Looking at air, it only selects the slot. You can turn this off in the Nexus settings.
+- Sickles sometimes find straw in grass, like knives do.
+- Bare winter branches fall with their tree.
+
+### Backpacks
+
+- **Gridlock is now Restock:** it refills your hand from the backpack when a stack runs out.
+- **Pilferproof is now Waterskin:** it drinks clean water for you when you are thirsty.
+- Imbued Hide protects from heat and cold. Reforge also repairs items without Mending. Lootbound works without Funnelling. Lightweaver places any torch. Walkthrough makes you faster on the way back to where you died.
+- Augments you already have stay in place.
+
+### Looks and quiet
+
+- **All hover boxes share the look of Obscure Tooltips**, and items show a durability bar.
+- **Ores glow faintly in the dark**, with and without shaders. They don't light up anything around them.
+- **Sorted looks into chests without a sound** and without moving the lid.
+- **Fogged windows no longer show through roofs and walls** when a shader pack is on.
+- **Glass panes, bars, fences and walls no longer connect to water wheels** and other moving Create parts. Panes that already stand let go when a block next to them changes.
+
+### Hide shafts inside blocks
+
+- **Create: Copycat Casing** is new. Use zinc on a stripped log to make the casing, then right-click a shaft, cogwheel or fluid pipe with it. Right-click it again with any full block, and it takes that block's look.
+- **It works with FramedBlocks.** Right-click the casing with a framed slope, stairs, slab or another of 152 framed shapes, and the shaft runs through that shape. Right-click the frame with a block to give it a camo.
+- The same framed block again turns the shape. The wrench gives the framed block back with its camo.
+- For a framed block that already stands: hold a shaft or cogwheel, with a Copycat Casing in the other hand, and right-click the side it should go through. The casing isn't used up.
+- Framed blocks that do something of their own, such as doors, chests and buttons, don't fit, and neither do panes, fences and walls.
+
+### The wrench takes panes off a side
+
+- Right-click a glass pane or iron bars with the Create wrench to disconnect the side you point at. Right-click again to connect it.
+- The side stays disconnected when you change the blocks around it. Two panes let go of each other.
+
+### Glass in framed blocks connects
+
+- **Framed blocks with a glass camo now connect** to each other and to real glass beside them, like the glass itself does. This works for plain and stained glass and for Create's glass and windows, and also for slabs, panels, stairs and double shapes.
+- **Glass panes work on framed blocks.** Right-click a framed block with a pane to give it that pane's glass. Taking the camo off gives the pane back.
+
 ## 28 December 2026, second update: Better Horses 2.5 and zebras
 
 **Before you join the server, close the game and run the install command again.** This update replaces Icy's Better Horses and adds Zebra Breed. The server needs both too.

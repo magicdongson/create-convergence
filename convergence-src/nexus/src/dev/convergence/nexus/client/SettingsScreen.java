@@ -125,7 +125,7 @@ public final class SettingsScreen extends Screen {
                 bool(l, "return", ClientConfig.RETURN);
                 bool(l, "protect", ClientConfig.PROTECT_LOCKED);
                 if (mods.isLoaded("tyzs_skills")) bool(l, "confirm_skills", ClientConfig.CONFIRM_SKILLS);
-                if (mods.isLoaded("curios")) bool(l, "belt_scroll", ClientConfig.BELT_SCROLL);
+                if (mods.isLoaded("curios")) { bool(l, "belt_scroll", ClientConfig.BELT_SCROLL); bool(l, "belt_pick", ClientConfig.BELT_PICK); }
                 if (mods.isLoaded("diorama")) bool(l, "tool_lines", ClientConfig.TOOL_LINES);
                 if (mods.isLoaded("immersiveoverlays")) bool(l, "tool_overlays", ClientConfig.TOOL_OVERLAYS);
                 l.add(new Line(t("server"), () -> t("open"), d -> minecraft.setScreen(new ConfigurationScreen(NexusClient.container, this)), t("server.tip"), null));

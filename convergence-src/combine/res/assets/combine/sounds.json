@@ -1,0 +1,786 @@
+{
+ "swing.blade": {
+  "subtitle": "subtitles.combine.swing",
+  "sounds": [
+   {
+    "name": "combine:swing/blade1"
+   },
+   {
+    "name": "combine:swing/blade2"
+   },
+   {
+    "name": "combine:swing/blade3"
+   }
+  ]
+ },
+ "swing.heavy": {
+  "subtitle": "subtitles.combine.swing",
+  "sounds": [
+   {
+    "name": "combine:swing/heavy1"
+   },
+   {
+    "name": "combine:swing/heavy2"
+   },
+   {
+    "name": "combine:swing/heavy3"
+   }
+  ]
+ },
+ "swing.scythe": {
+  "subtitle": "subtitles.combine.swing",
+  "sounds": [
+   {
+    "name": "combine:swing/scythe1"
+   },
+   {
+    "name": "combine:swing/scythe2"
+   },
+   {
+    "name": "combine:swing/scythe3"
+   }
+  ]
+ },
+ "swing.spear": {
+  "subtitle": "subtitles.combine.swing",
+  "sounds": [
+   {
+    "name": "combine:swing/spear1"
+   },
+   {
+    "name": "combine:swing/spear2"
+   },
+   {
+    "name": "combine:swing/spear3"
+   }
+  ]
+ },
+ "swing.anchor": {
+  "subtitle": "subtitles.combine.swing",
+  "sounds": [
+   {
+    "name": "combine:swing/anchor1"
+   },
+   {
+    "name": "combine:swing/anchor2"
+   },
+   {
+    "name": "combine:swing/anchor3"
+   }
+  ]
+ },
+ "swing.saw": {
+  "subtitle": "subtitles.combine.swing",
+  "sounds": [
+   {
+    "name": "combine:swing/saw1"
+   },
+   {
+    "name": "combine:swing/saw2"
+   },
+   {
+    "name": "combine:swing/saw3"
+   }
+  ]
+ },
+ "impact.blade": {
+  "subtitle": "subtitles.combine.impact",
+  "sounds": [
+   {
+    "name": "combine:impact/blade1"
+   },
+   {
+    "name": "combine:impact/blade2"
+   },
+   {
+    "name": "combine:impact/blade3"
+   }
+  ]
+ },
+ "impact.heavy": {
+  "subtitle": "subtitles.combine.impact",
+  "sounds": [
+   {
+    "name": "combine:impact/heavy1"
+   },
+   {
+    "name": "combine:impact/heavy2"
+   },
+   {
+    "name": "combine:impact/heavy3"
+   }
+  ]
+ },
+ "impact.hammer": {
+  "subtitle": "subtitles.combine.impact",
+  "sounds": [
+   {
+    "name": "combine:impact/hammer1"
+   },
+   {
+    "name": "combine:impact/hammer2"
+   },
+   {
+    "name": "combine:impact/hammer3"
+   }
+  ]
+ },
+ "impact.scythe": {
+  "subtitle": "subtitles.combine.impact",
+  "sounds": [
+   {
+    "name": "combine:impact/scythe1"
+   },
+   {
+    "name": "combine:impact/scythe2"
+   },
+   {
+    "name": "combine:impact/scythe3"
+   }
+  ]
+ },
+ "impact.spear": {
+  "subtitle": "subtitles.combine.impact",
+  "sounds": [
+   {
+    "name": "combine:impact/spear1"
+   },
+   {
+    "name": "combine:impact/spear2"
+   },
+   {
+    "name": "combine:impact/spear3"
+   }
+  ]
+ },
+ "impact.anchor": {
+  "subtitle": "subtitles.combine.impact",
+  "sounds": [
+   {
+    "name": "combine:impact/anchor1"
+   },
+   {
+    "name": "combine:impact/anchor2"
+   },
+   {
+    "name": "combine:impact/anchor3"
+   }
+  ]
+ },
+ "impact.bone": {
+  "subtitle": "subtitles.combine.impact",
+  "sounds": [
+   {
+    "name": "combine:impact/bone1"
+   },
+   {
+    "name": "combine:impact/bone2"
+   },
+   {
+    "name": "combine:impact/bone3"
+   }
+  ]
+ },
+ "wave": {
+  "subtitle": "subtitles.combine.wave",
+  "sounds": [
+   {
+    "name": "combine:wave1"
+   },
+   {
+    "name": "combine:wave2"
+   },
+   {
+    "name": "combine:wave3"
+   }
+  ]
+ },
+ "ghosts": {
+  "subtitle": "subtitles.combine.blades",
+  "sounds": [
+   {
+    "name": "combine:ghosts1"
+   },
+   {
+    "name": "combine:ghosts2"
+   },
+   {
+    "name": "combine:ghosts3"
+   }
+  ]
+ },
+ "ember": {
+  "subtitle": "subtitles.combine.fire",
+  "sounds": [
+   {
+    "name": "combine:ember1"
+   },
+   {
+    "name": "combine:ember2"
+   }
+  ]
+ },
+ "chill": {
+  "subtitle": "subtitles.combine.ice",
+  "sounds": [
+   {
+    "name": "combine:chill1"
+   },
+   {
+    "name": "combine:chill2"
+   }
+  ]
+ },
+ "bleed": {
+  "subtitle": "subtitles.combine.bleed",
+  "sounds": [
+   {
+    "name": "combine:bleed1"
+   },
+   {
+    "name": "combine:bleed2"
+   }
+  ]
+ },
+ "chain": {
+  "subtitle": "subtitles.combine.spark",
+  "sounds": [
+   {
+    "name": "combine:chain1"
+   },
+   {
+    "name": "combine:chain2"
+   },
+   {
+    "name": "combine:chain3"
+   }
+  ]
+ },
+ "thunder": {
+  "subtitle": "subtitles.combine.thunder",
+  "sounds": [
+   {
+    "name": "combine:thunder1"
+   },
+   {
+    "name": "combine:thunder2"
+   },
+   {
+    "name": "combine:thunder3"
+   }
+  ]
+ },
+ "roots": {
+  "subtitle": "subtitles.combine.earth",
+  "sounds": [
+   {
+    "name": "combine:roots1"
+   },
+   {
+    "name": "combine:roots2"
+   }
+  ]
+ },
+ "splash": {
+  "subtitle": "subtitles.combine.water",
+  "sounds": [
+   {
+    "name": "combine:splash1"
+   },
+   {
+    "name": "combine:splash2"
+   }
+  ]
+ },
+ "void": {
+  "subtitle": "subtitles.combine.void",
+  "sounds": [
+   {
+    "name": "combine:void1"
+   },
+   {
+    "name": "combine:void2"
+   }
+  ]
+ },
+ "shards": {
+  "subtitle": "subtitles.combine.bone",
+  "sounds": [
+   {
+    "name": "combine:shards1"
+   },
+   {
+    "name": "combine:shards2"
+   }
+  ]
+ },
+ "orbit": {
+  "subtitle": "subtitles.combine.ability",
+  "sounds": [
+   {
+    "name": "combine:orbit1"
+   },
+   {
+    "name": "combine:orbit2"
+   }
+  ]
+ },
+ "orbit.pass": {
+  "subtitle": "subtitles.combine.swing",
+  "sounds": [
+   {
+    "name": "combine:orbit/pass1",
+    "volume": 0.8
+   },
+   {
+    "name": "combine:orbit/pass2",
+    "volume": 0.8
+   },
+   {
+    "name": "combine:orbit/pass3",
+    "volume": 0.8
+   }
+  ]
+ },
+ "grind": {
+  "subtitle": "subtitles.combine.saw",
+  "sounds": [
+   {
+    "name": "combine:grind1"
+   },
+   {
+    "name": "combine:grind2"
+   },
+   {
+    "name": "combine:grind3"
+   },
+   {
+    "name": "combine:grind4"
+   }
+  ]
+ },
+ "fissure.fire": {
+  "subtitle": "subtitles.combine.fire",
+  "sounds": [
+   {
+    "name": "combine:fissure/fire1"
+   },
+   {
+    "name": "combine:fissure/fire2"
+   },
+   {
+    "name": "combine:fissure/fire3"
+   }
+  ]
+ },
+ "fissure.ice": {
+  "subtitle": "subtitles.combine.ice",
+  "sounds": [
+   {
+    "name": "combine:fissure/ice1"
+   },
+   {
+    "name": "combine:fissure/ice2"
+   },
+   {
+    "name": "combine:fissure/ice3"
+   }
+  ]
+ },
+ "nova": {
+  "subtitle": "subtitles.combine.ice",
+  "sounds": [
+   {
+    "name": "combine:nova1"
+   },
+   {
+    "name": "combine:nova2"
+   }
+  ]
+ },
+ "rite": {
+  "subtitle": "subtitles.combine.blood",
+  "sounds": [
+   {
+    "name": "combine:rite1"
+   },
+   {
+    "name": "combine:rite2"
+   }
+  ]
+ },
+ "dash": {
+  "subtitle": "subtitles.combine.ability",
+  "sounds": [
+   {
+    "name": "combine:dash1"
+   },
+   {
+    "name": "combine:dash2"
+   }
+  ]
+ },
+ "vortex": {
+  "subtitle": "subtitles.combine.wind",
+  "sounds": [
+   {
+    "name": "combine:vortex1"
+   },
+   {
+    "name": "combine:vortex2"
+   }
+  ]
+ },
+ "vortex.wind": {
+  "subtitle": "subtitles.combine.wind",
+  "sounds": [
+   {
+    "name": "combine:vortex/wind1",
+    "volume": 0.8
+   },
+   {
+    "name": "combine:vortex/wind2",
+    "volume": 0.8
+   },
+   {
+    "name": "combine:vortex/wind3",
+    "volume": 0.8
+   }
+  ]
+ },
+ "vortex.water": {
+  "subtitle": "subtitles.combine.water",
+  "sounds": [
+   {
+    "name": "combine:vortex/water1",
+    "volume": 0.8
+   },
+   {
+    "name": "combine:vortex/water2",
+    "volume": 0.8
+   },
+   {
+    "name": "combine:vortex/water3",
+    "volume": 0.8
+   }
+  ]
+ },
+ "vortex.end": {
+  "subtitle": "subtitles.combine.wind",
+  "sounds": [
+   {
+    "name": "combine:vortex/end1"
+   },
+   {
+    "name": "combine:vortex/end2"
+   }
+  ]
+ },
+ "leap": {
+  "subtitle": "subtitles.combine.ability",
+  "sounds": [
+   {
+    "name": "combine:leap1"
+   },
+   {
+    "name": "combine:leap2"
+   }
+  ]
+ },
+ "slam": {
+  "subtitle": "subtitles.combine.slam",
+  "sounds": [
+   {
+    "name": "combine:slam1"
+   },
+   {
+    "name": "combine:slam2"
+   },
+   {
+    "name": "combine:slam3"
+   }
+  ]
+ },
+ "blink": {
+  "subtitle": "subtitles.combine.teleport",
+  "sounds": [
+   {
+    "name": "combine:blink1"
+   },
+   {
+    "name": "combine:blink2"
+   }
+  ]
+ },
+ "spin": {
+  "subtitle": "subtitles.combine.swing",
+  "sounds": [
+   {
+    "name": "combine:spin1"
+   },
+   {
+    "name": "combine:spin2"
+   },
+   {
+    "name": "combine:spin3"
+   }
+  ]
+ },
+ "anchor.throw": {
+  "subtitle": "subtitles.combine.ability",
+  "sounds": [
+   {
+    "name": "combine:anchor/throw1"
+   },
+   {
+    "name": "combine:anchor/throw2"
+   }
+  ]
+ },
+ "anchor.land": {
+  "subtitle": "subtitles.combine.slam",
+  "sounds": [
+   {
+    "name": "combine:anchor/land1"
+   },
+   {
+    "name": "combine:anchor/land2"
+   }
+  ]
+ },
+ "meteor.call": {
+  "subtitle": "subtitles.combine.fire",
+  "sounds": [
+   {
+    "name": "combine:meteor/call1"
+   },
+   {
+    "name": "combine:meteor/call2"
+   }
+  ]
+ },
+ "blast": {
+  "subtitle": "subtitles.combine.explosion",
+  "sounds": [
+   {
+    "name": "combine:blast1"
+   },
+   {
+    "name": "combine:blast2"
+   },
+   {
+    "name": "combine:blast3"
+   }
+  ]
+ },
+ "storm.call": {
+  "subtitle": "subtitles.combine.thunder",
+  "sounds": [
+   {
+    "name": "combine:storm/call1"
+   },
+   {
+    "name": "combine:storm/call2"
+   }
+  ]
+ },
+ "converge.call": {
+  "subtitle": "subtitles.combine.ability",
+  "sounds": [
+   {
+    "name": "combine:converge/call1"
+   }
+  ]
+ },
+ "converge.end": {
+  "subtitle": "subtitles.combine.slam",
+  "sounds": [
+   {
+    "name": "combine:converge/end1"
+   }
+  ]
+ },
+ "shot.fusillade": {
+  "subtitle": "subtitles.combine.shot",
+  "sounds": [
+   {
+    "name": "combine:shot/fusillade1"
+   },
+   {
+    "name": "combine:shot/fusillade2"
+   },
+   {
+    "name": "combine:shot/fusillade3"
+   },
+   {
+    "name": "combine:shot/fusillade4"
+   }
+  ]
+ },
+ "shot.doomspeaker": {
+  "subtitle": "subtitles.combine.shot",
+  "sounds": [
+   {
+    "name": "combine:shot/doomspeaker1"
+   },
+   {
+    "name": "combine:shot/doomspeaker2"
+   },
+   {
+    "name": "combine:shot/doomspeaker3"
+   },
+   {
+    "name": "combine:shot/doomspeaker4"
+   }
+  ]
+ },
+ "shot.horizon": {
+  "subtitle": "subtitles.combine.shot",
+  "sounds": [
+   {
+    "name": "combine:shot/horizon1"
+   },
+   {
+    "name": "combine:shot/horizon2"
+   },
+   {
+    "name": "combine:shot/horizon3"
+   },
+   {
+    "name": "combine:shot/horizon4"
+   }
+  ]
+ },
+ "shot.scatter": {
+  "subtitle": "subtitles.combine.shot",
+  "sounds": [
+   {
+    "name": "combine:shot/scatter1"
+   },
+   {
+    "name": "combine:shot/scatter2"
+   }
+  ]
+ },
+ "shot.rocket": {
+  "subtitle": "subtitles.combine.shot",
+  "sounds": [
+   {
+    "name": "combine:shot/rocket1"
+   },
+   {
+    "name": "combine:shot/rocket2"
+   }
+  ]
+ },
+ "beam": {
+  "subtitle": "subtitles.combine.beam",
+  "sounds": [
+   {
+    "name": "combine:beam1"
+   },
+   {
+    "name": "combine:beam2"
+   }
+  ]
+ },
+ "beam.echo": {
+  "subtitle": "subtitles.combine.beam",
+  "sounds": [
+   {
+    "name": "combine:beam/echo1"
+   },
+   {
+    "name": "combine:beam/echo2"
+   }
+  ]
+ },
+ "vent": {
+  "subtitle": "subtitles.combine.steam",
+  "sounds": [
+   {
+    "name": "combine:vent1"
+   },
+   {
+    "name": "combine:vent2"
+   }
+  ]
+ },
+ "vent.blast": {
+  "subtitle": "subtitles.combine.steam",
+  "sounds": [
+   {
+    "name": "combine:vent/blast1"
+   }
+  ]
+ },
+ "bow.draw": {
+  "subtitle": "subtitles.combine.bow",
+  "sounds": [
+   {
+    "name": "combine:bow/draw1"
+   },
+   {
+    "name": "combine:bow/draw2"
+   }
+  ]
+ },
+ "bow.ready": {
+  "subtitle": "subtitles.combine.bow",
+  "sounds": [
+   {
+    "name": "combine:bow/ready1",
+    "volume": 0.7
+   }
+  ]
+ },
+ "bow.loose": {
+  "subtitle": "subtitles.combine.bow",
+  "sounds": [
+   {
+    "name": "combine:bow/loose1"
+   },
+   {
+    "name": "combine:bow/loose2"
+   },
+   {
+    "name": "combine:bow/loose3"
+   }
+  ]
+ },
+ "echo": {
+  "subtitle": "subtitles.combine.blades",
+  "sounds": [
+   {
+    "name": "combine:echo1"
+   },
+   {
+    "name": "combine:echo2"
+   }
+  ]
+ },
+ "curio.ward": {
+  "subtitle": "subtitles.combine.ward",
+  "sounds": [
+   {
+    "name": "combine:curio/ward1"
+   }
+  ]
+ },
+ "curio.bloom": {
+  "subtitle": "subtitles.combine.ability",
+  "sounds": [
+   {
+    "name": "combine:curio/bloom1"
+   }
+  ]
+ },
+ "curio.saved": {
+  "subtitle": "subtitles.combine.ability",
+  "sounds": [
+   {
+    "name": "combine:curio/saved1"
+   }
+  ]
+ }
+}

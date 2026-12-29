@@ -6,6 +6,6 @@
   "compatibilityLevel": "JAVA_21",
   "client": ["ThaumaturgeLateQueueMixin", "ThaumaturgeObeliskMixin", "BclibAutoFixMixin", "ExmiUpgradeOrbMixin", "AtmosphericsSunBeamsMixin", "AtmosphericsFoamLightMixin",
     "AtmosphericsEclipseMixin", "AtmosphericsPackTypeMixin", "AtmosphericsMistMixin", "AtmosphericsCloudHoleMixin", "AtmosphericsRainSlantMixin", "AtmosphericsRainDropMixin", "AtmosphericsRainEdgeMixin", "AtmosphericsRealShadersMixin", "IrisEclipseUniformMixin", "LateDrawsMixin",
-    "SortedLabelMixin", "SortedLabelSinkMixin", "HorizonsFarTintMixin", "ArsSecondSkyMixin", "AtmosphericsSecondSkyMixin"],
+    "SortedLabelMixin", "SortedLabelSinkMixin", "HorizonsFarTintMixin", "WeatherGlassFogMixin", "ArsSecondSkyMixin", "AtmosphericsSecondSkyMixin"],
   "injectors": {"defaultRequire": 1}
 }

@@ -6,7 +6,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
@@ -55,29 +54,35 @@ public final class FusedGun extends Item implements Fused {
 
     private void fire(ServerPlayer p, ItemStack s, Move m) {
         ServerLevel l = p.serverLevel();
+        Aim.take(p, m.num("range", 40)); // also an animal, when the crosshair is right on it
         Vec3 look = p.getLookAngle(), side = look.cross(new Vec3(0, 1, 0)).normalize();
         Vec3 muzzle = p.getEyePosition().add(look.scale(1.1)).add(side.scale(0.3)).add(0, -0.22, 0);
         Vec3 aim = Aim.wall(p, p.getEyePosition(), p.getEyePosition().add(look.scale(40))).subtract(muzzle).normalize();
-        double speed = m.num("speed", 2.5), by = Config.get(Config.WEAPON);
+        double speed = m.num("speed", 2.5), by = Config.get(Config.WEAPON), flash = 1;
         if (m.count("scatter_every", 0) > 0 && Hits.turn(p, spec.id() + "/scatter", m.count("scatter_every", 8))) {
             for (int i = 0; i < m.count("scatter", 6); i++) {
                 Strike x = bolt(p, s, m.num("bolt", 5) * m.num("scatter_power", 0.6) * by, 0.45, 10);
                 x.launch(muzzle, spread(p, aim, 0.16).scale(speed));
             }
-            Hits.sound(l, muzzle, SoundEvents.GENERIC_EXPLODE.value(), 0.4F, 1.7F);
+            flash = 1.8;
+            Sounds.play(l, muzzle, "shot.scatter", 0.9);
         } else if (m.count("rocket_every", 0) > 0 && Hits.turn(p, spec.id() + "/rocket", m.count("rocket_every", 10))) {
             Strike x = Strike.of(p, s, Strike.ORB, spec.color(), 0.7, 0, "fire");
             x.fixed = m.num("rocket", 12) * by; x.burst = 3; x.homing = 0.2; x.seek = 14; x.life = 60; x.target = Aim.foe(p, 48, 0.94);
             x.launch(muzzle, aim.scale(1.2));
-            Hits.sound(l, muzzle, SoundEvents.FIREWORK_ROCKET_LAUNCH, 1.0F, 0.7F);
+            flash = 1.6;
+            Sounds.play(l, muzzle, "shot.rocket", 1);
         } else if (m.count("beam_every", 0) > 0 && Hits.turn(p, spec.id() + "/beam", m.count("beam_every", 15))) {
+            flash = 2;
             FusedBow.beam(p, s, spec.color(), m.num("beam_range", 50), m.num("beam", 30) * by, true, false);
         } else {
             Strike x = bolt(p, s, m.num("bolt", 5) * by, 0.6, (int) (m.num("range", 40) / speed));
             if (m.data().has("homing")) { x.homing = 0.16; x.seek = 9; x.target = Aim.foe(p, 48, 0.97); x.pierce = 1; }
+            x.straight = true;
             x.launch(muzzle, spread(p, aim, 0.012).scale(speed));
-            Hits.sound(l, muzzle, m.data().has("homing") ? SoundEvents.AMETHYST_BLOCK_CHIME : SoundEvents.CROSSBOW_SHOOT, 0.7F, spec.step() == 1 ? 1.5F : 0.9F + l.random.nextFloat() * 0.2F);
+            Sounds.play(l, muzzle, "shot." + spec.id(), 0.6);
         }
+        Fx.send(l, Fx.FLASH, spec.color(), 0.32 * flash, 2, muzzle, muzzle.add(aim));
         l.sendParticles(p, ParticleTypes.SMOKE, true, muzzle.x, muzzle.y, muzzle.z, 1, 0.02, 0.02, 0.02, 0.01);
         if (s.isDamageableItem()) s.hurtAndBreak(1, p, EquipmentSlot.MAINHAND);
     }
@@ -94,8 +99,9 @@ public final class FusedGun extends Item implements Fused {
         ServerLevel l = p.serverLevel();
         Vec3 c = p.position().add(0, 1, 0);
         l.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, c.x, c.y + 0.2, c.z, 10, 0.3, 0.2, 0.3, 0.02);
-        Hits.sound(l, c, SoundEvents.FIRE_EXTINGUISH, 0.8F, 0.8F);
+        Sounds.play(l, c, damage > 0 ? "vent.blast" : "vent", 0.9);
         if (damage <= 0) return;
+        Fx.shake(l, c, 0.5);
         for (LivingEntity t : Harm.near(p, c, 4)) {
             Harm.hurt(p, p, t, damage, "stagger");
             Harm.push(t, t.position().subtract(p.position()).normalize().scale(0.8));

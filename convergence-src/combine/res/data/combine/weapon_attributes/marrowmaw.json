@@ -1,0 +1,93 @@
+{
+ "attributes": {
+  "two_handed": true,
+  "pose": "bettercombat:pose_two_handed_heavy",
+  "category": "axe",
+  "attacks": [
+   {
+    "hitbox": "HORIZONTAL_PLANE",
+    "damage_multiplier": 0.9,
+    "angle": 170,
+    "upswing": 0.5,
+    "animation": "combine:reap",
+    "swing_sound": {
+     "id": "combine:swing.saw",
+     "volume": 0.8,
+     "pitch": 0.94,
+     "randomness": 0.08
+    },
+    "trail_particles": [
+     {
+      "particle_type": "slash180",
+      "x_addition": 0,
+      "y_addition": -0.1,
+      "z_addition": 0,
+      "local_yaw": 0,
+      "pitch_addition": 0,
+      "roll_set": -5
+     }
+    ]
+   },
+   {
+    "hitbox": "VERTICAL_PLANE",
+    "damage_multiplier": 0.95,
+    "angle": 130,
+    "upswing": 0.5,
+    "animation": "combine:rising",
+    "swing_sound": {
+     "id": "combine:swing.saw",
+     "volume": 0.8,
+     "pitch": 1.0,
+     "randomness": 0.08
+    },
+    "trail_particles": [
+     {
+      "particle_type": "slash180",
+      "x_addition": 0,
+      "y_addition": -0.1,
+      "z_addition": 0,
+      "local_yaw": 0,
+      "pitch_addition": 0,
+      "roll_set": 125
+     }
+    ]
+   },
+   {
+    "hitbox": "VERTICAL_PLANE",
+    "damage_multiplier": 1.15,
+    "angle": 140,
+    "upswing": 0.5,
+    "animation": "combine:cleave",
+    "swing_sound": {
+     "id": "combine:swing.saw",
+     "volume": 0.8,
+     "pitch": 1.06,
+     "randomness": 0.08
+    },
+    "trail_particles": [
+     {
+      "particle_type": "slash180",
+      "x_addition": 0,
+      "y_addition": -0.1,
+      "z_addition": 0,
+      "local_yaw": 0,
+      "pitch_addition": 0,
+      "roll_set": -55
+     }
+    ]
+   }
+  ],
+  "trail_appearance": {
+   "default_appearance": {
+    "primary": {
+     "color_rgba": 3890204395,
+     "glows": true
+    },
+    "secondary": {
+     "color_rgba": 3384316360,
+     "glows": true
+    }
+   }
+  }
+ }
+}
