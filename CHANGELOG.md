@@ -1,5 +1,12 @@
 # Changelog
 
+## 29 December 2026, late evening: glass fixes
+
+- **Glass panes now go into the slabs that refused them:** Cataclysm's Stone Tile Slab, and 16 slabs and stairs from Legendary Monsters, Nature's Spirit and Wan's Ancient Beasts.
+- **Framed glass has an edge where it meets a block.** The dark rim now runs along the solid half of a framed block, also around steps and slopes.
+- **Fixed: stray glass edges in framed blocks.** Half a block of glass beside half a block of wood or stone showed its edges on the wrong sides, depending on which way it faced.
+- **Glass panes connect to the narrow end of vertical stairs.** Panes that already stand there connect once you place or break a block next to them.
+
 ## 29 December 2026, evening: Throwback, new ways to fight, boss bags and blocks off the grid
 
 **Before you join the server, close the game and run the install command again.** One mod, Throwback, has to be downloaded by hand, because its author allows downloads only on CurseForge. The installer opens the page, waits for the file in your downloads folder and puts it in place. This update also adds Fight Club, Offgrid and Villages Unbound.

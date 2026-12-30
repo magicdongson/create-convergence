@@ -63,7 +63,7 @@ public final class Panes {
     private static boolean wouldAttach(Level level, BlockPos pos, BlockState s, Direction d) {
         BlockPos n = pos.relative(d);
         BlockState ns = level.getBlockState(n);
-        return ((IronBarsBlock) s.getBlock()).attachsTo(ns, ns.isFaceSturdy(level, n, d.getOpposite())) || Thin.meetsPane(level, n, d.getOpposite());
+        return ((IronBarsBlock) s.getBlock()).attachsTo(ns, ns.isFaceSturdy(level, n, d.getOpposite())) || Thin.takesPane(level, n, d.getOpposite());
     }
 
     /** A pane, or a pane in a frame. */

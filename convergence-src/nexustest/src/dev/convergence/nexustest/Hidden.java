@@ -247,6 +247,58 @@ final class Hidden {
         check("all " + n + " shapes are drawn with panes " + bad, bad.isEmpty());
         put(a, Blocks.AIR.defaultBlockState()); put(a.west(), Blocks.AIR.defaultBlockState()); put(a.east(), Blocks.AIR.defaultBlockState());
         gone();
+        rims(a);
+    }
+
+    /** A rim where the glass is cut, on both large faces, and none where it goes on. Between two panes that run east and west. */
+    static void rims(BlockPos a) {
+        String gp = "minecraft:glass_pane", st = "minecraft:stone_bricks";
+        var turned = one("framed_double_panel").rotate(net.minecraft.world.level.block.Rotation.CLOCKWISE_90);
+        Object[][] all = {{"slab beside stone", one("framed_double_slab"), true, new String[] {st, gp}}, {"slab alone", one("framed_slab"), true, new String[] {gp}},
+                {"panel beside stone", turned, true, new String[] {st, gp}}, {"stairs beside stone", one("framed_double_stairs"), true, new String[] {st, gp}},
+                {"slope beside stone", one("framed_double_slope").rotate(net.minecraft.world.level.block.Rotation.CLOCKWISE_90), true, new String[] {st, gp}},
+                {"whole block", one("framed_cube"), false, new String[] {gp}}, {"two glass slabs", one("framed_double_slab"), false, new String[] {gp, gp}},
+                {"two glass panels", turned, false, new String[] {gp, gp}}};
+        for (Object[] t : all) {
+            real(a.west(), gp); real(a.east(), gp); framed(a, (BlockState) t[1], (String[]) t[3]); sleep(400);
+            int[] n = rim(a);
+            check("rim, " + t[0] + ": " + n[0] + " to the north, " + n[1] + " to the south", (Boolean) t[2] ? n[0] > 0 && n[1] > 0 : n[0] + n[1] == 0);
+            for (BlockPos b : java.util.List.of(a, a.west(), a.east())) put(b, Blocks.AIR.defaultBlockState());
+        }
+        // panes hold on to the narrow ends of vertical stairs, plain ones and framed ones
+        int tips = 0;
+        for (Direction turn : Direction.Plane.HORIZONTAL) {
+            put(a, block("framedblocks:framed_vertical_stairs").defaultBlockState().setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, turn));
+            var full = dev.convergence.builderlinks.Thin.full(st(a));
+            for (Direction d : Direction.Plane.HORIZONTAL) {
+                boolean whole = Block.isFaceFull(full, d);
+                real(a.relative(d), gp); sleep(150);
+                boolean plain = side(st(a.relative(d)), d.getOpposite());
+                framed(a.relative(d), one("framed_cube"), gp); sleep(150);
+                var t = touch(a.relative(d)).move(d.getStepX(), 0, d.getStepZ());
+                boolean thin = t.max(d.getAxis()) - t.min(d.getAxis()) > .5;
+                check("vertical stairs " + turn + ", " + (whole ? "broad" : "narrow") + " side " + d + ": plain " + plain + ", framed " + thin, plain && thin);
+                if (!whole) tips++;
+                put(a.relative(d), Blocks.AIR.defaultBlockState());
+            }
+        }
+        check("vertical stairs have two narrow ends each: " + tips, tips == 8);
+        put(a, Blocks.AIR.defaultBlockState());
+        gone();
+    }
+
+    /** Faces to the north and south that are marked as a rim. */
+    static int[] rim(BlockPos a) {
+        return client(() -> {
+            BlockState s = mc.level.getBlockState(a);
+            var model = mc.getBlockRenderer().getBlockModel(s);
+            var data = model.getModelData(mc.level, a, s, mc.level.getBlockEntity(a).getModelData());
+            var rnd = net.minecraft.util.RandomSource.create(1);
+            int[] n = new int[2];
+            for (var l : model.getRenderTypes(s, rnd, data)) for (int d = -1; d < 6; d++) for (var q : model.getQuads(s, d < 0 ? null : Direction.values()[d], rnd, data, l))
+                if ((q.getVertices()[7] & 1 << 24) != 0) { if (q.getDirection() == Direction.NORTH) n[0]++; if (q.getDirection() == Direction.SOUTH) n[1]++; }
+            return n;
+        });
     }
 
     /** How many faces, and which pictures are on them. */
@@ -297,6 +349,20 @@ final class Hidden {
         look(.5, 1.6, -2.5, 0, 0, "thin_shapes");
         look(3.5, 3.4, 1.5, 0, 35, "thin_shapes_near");
         look(-3.5, 3.4, 1.5, 0, 35, "thin_shapes_near2");
+        // a window: half a block of stone on each side and above, a step in the corner, glass between
+        srv(p -> { for (BlockPos b : BlockPos.betweenClosed(o.offset(-12, 0, 1), o.offset(12, 8, 12))) p.serverLevel().setBlock(b, Blocks.AIR.defaultBlockState(), 2); });
+        String st = "minecraft:stone_bricks";
+        var panel = one("framed_double_panel");
+        for (int y = 0; y < 3; y++) {
+            framed(o.offset(2, y, 5), panel.rotate(net.minecraft.world.level.block.Rotation.CLOCKWISE_90), st, gp);
+            framed(o.offset(-2, y, 5), panel.rotate(net.minecraft.world.level.block.Rotation.CLOCKWISE_90), gp, st);
+            for (int x = -1; x < 2; x++) framed(o.offset(x, y, 5), one("framed_cube"), gp);
+        }
+        for (int x = -1; x < 2; x++) framed(o.offset(x, 3, 5), one("framed_double_slab"), gp, st);
+        framed(o.offset(1, 2, 5), one("framed_double_stairs"), st, gp);
+        for (int k = 0; k < 4; k++) { BlockPos at = o.offset(8 - k * 5 - (k > 1 ? 1 : 0), 0, 9); put(at, block("framedblocks:framed_vertical_stairs").defaultBlockState().setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, Direction.from2DDataValue(k))); real(at.east(), gp); real(at.west(), gp); }
+        look(.5, 1.2, 1.5, 0, 0, "rim_window");
+        look(1.5, 2.2, 3.2, 0, -5, "rim_window_near");
         run(() -> mc.options.hideGui = false);
         srv(p -> p.setGameMode(GameType.SURVIVAL));
     }

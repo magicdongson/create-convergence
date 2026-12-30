@@ -51,6 +51,9 @@ public final class Thin {
     private record Meet(BlockState mine, BlockState theirs, Direction side) {}
     private static final Map<Meet, Boolean> MEET = new ConcurrentHashMap<>();
 
+    private record End(BlockState stairs, Direction side, double lo) {}
+    private static final Map<End, Boolean> TIP = new ConcurrentHashMap<>();
+
     public static Block paneOf(CamoContainer<?, ?> camo) {
         if (camo.isEmpty() || !(camo.getFactory() instanceof PaneCamo)) return null;
         Block b = BuiltInRegistries.BLOCK.get(BuiltInRegistries.BLOCK.getKey(camo.getContent().getAsBlockState().getBlock()).withSuffix("_pane"));
@@ -135,6 +138,34 @@ public final class Thin {
         return false;
     }
 
+    /** Whether a pane whose end lies from lo to lo + 2/16 along that side holds on to the narrow end of vertical stairs. They are half a block wide there and cover half of the pane. */
+    private static boolean tip(BlockState stairs, Direction side, double lo) {
+        if (!BuiltInRegistries.BLOCK.getKey(stairs.getBlock()).getPath().contains("vertical")) return false;
+        return TIP.computeIfAbsent(new End(stairs, side, lo), k -> {
+            double hi = k.lo + 2 / 16D;
+            VoxelShape on = Shapes.join(full(k.stairs), switch (k.side) {
+                case NORTH -> Shapes.box(k.lo, 0, 0, hi, 1, EPS);
+                case SOUTH -> Shapes.box(k.lo, 0, 1 - EPS, hi, 1, 1);
+                case WEST -> Shapes.box(0, 0, k.lo, EPS, 1, hi);
+                default -> Shapes.box(1 - EPS, 0, k.lo, 1, 1, hi);
+            }, BooleanOp.AND);
+            if (on.isEmpty()) return false;
+            var b = on.bounds();
+            return b.getYsize() > 0.999 && Math.max(k.side.getAxis() == Direction.Axis.X ? b.getZsize() : 0, k.side.getAxis() == Direction.Axis.Z ? b.getXsize() : 0) > 0.06
+                    && !Shapes.joinIsNotEmpty(Shapes.create(b), on, BooleanOp.ONLY_FIRST);
+        });
+    }
+
+    /** What a plain pane holds on to besides what the game lets it. */
+    public static boolean takesPane(BlockGetter level, BlockPos pos, Direction side) {
+        if (meetsPane(level, pos, side)) return true;
+        FramedBlockEntity be = at(level, pos);
+        List<Part> parts = parts(be);
+        if (parts == null) return tip(be != null ? be.getBlockState() : level.getBlockState(pos), side, 7 / 16D);
+        for (Part p : parts) if (!p.thin() && tip(p.shape, side, 7 / 16D)) return true;
+        return false;
+    }
+
     private static boolean isCut(BlockGetter level, BlockPos pos, Direction d) {
         Level l = level instanceof Level w ? w : net.neoforged.fml.loading.FMLEnvironment.dist.isClient() ? ClientLinks.level() : null;
         return l != null && (Panes.isCut(l, pos, d) || Panes.isCut(l, pos.relative(d), d.getOpposite()));
@@ -157,11 +188,12 @@ public final class Thin {
         if (level instanceof Level l && !l.isLoaded(n)) return false;
         BlockState s = level.getBlockState(n);
         FramedBlockEntity be = at(level, n);
-        if (be == null) return ((IronBarsBlock) p.pane).attachsTo(s, !s.is(BlockTags.LEAVES) && s.isFaceSturdy(level, n, d.getOpposite()));
+        double lo = 7 / 16D + shift(p.shape, d.getClockWise().getAxis());
+        if (be == null) return ((IronBarsBlock) p.pane).attachsTo(s, !s.is(BlockTags.LEAVES) && s.isFaceSturdy(level, n, d.getOpposite())) || tip(s, d.getOpposite(), lo);
         if (s.getBlock() instanceof IronBarsBlock) return true;
         List<Part> theirs = parts(be);
-        if (theirs == null) return covers(p.shape, be.getBlockState(), d);
-        for (Part o : theirs) if (o.thin() ? reaches(o.shape, d.getOpposite()) : covers(p.shape, o.shape, d)) return true;
+        if (theirs == null) return covers(p.shape, be.getBlockState(), d) || tip(be.getBlockState(), d.getOpposite(), lo);
+        for (Part o : theirs) if (o.thin() ? reaches(o.shape, d.getOpposite()) : covers(p.shape, o.shape, d) || tip(o.shape, d.getOpposite(), lo)) return true;
         return false;
     }
 

@@ -19,8 +19,10 @@ import net.neoforged.neoforge.client.model.data.ModelProperty;
 
 /** Draws the pane of a thin part: the pane's own model, cut along the faces of the framed shape. */
 public final class ThinQuads {
-    /** @param pane the pane with its arms, data what its own model gets, over and under: whether the pane goes on there */
-    public record Look(BlockState pane, int mask, ModelData data, boolean over, boolean under) {}
+    /** @param pane the pane with its arms, data what its own model gets, over and under: whether the pane goes on there,
+     *  glass: where the same pane is around this shape, in this block and in framed ones next door,
+     *  sides: a bit for each framed block next door that has it. Its picture has no rim there, also where that block is only partly glass */
+    public record Look(BlockState pane, int mask, ModelData data, boolean over, boolean under, List<AABB> glass, int sides) {}
     public static final ModelProperty<Look> LOOK = new ModelProperty<>();
 
     /** Everything on one side of a plane: nx*x + ny*y + nz*z <= d. */
@@ -44,8 +46,23 @@ public final class ThinQuads {
         int mask = Thin.mask(level, pos, parts, mine);
         BlockState s = Thin.state(pane, mask);
         var full = Thin.full(shape);
+        List<AABB> glass = new ArrayList<>();
+        for (var p : parts) if (p != mine && p.pane() == pane && p.thin()) glass.addAll(Thin.full(p.shape()).toAabbs());
+        int sides = 0;
+        for (Direction d : Direction.values()) {
+            var next = Thin.parts(Thin.at(level, pos.relative(d)));
+            if (next != null) for (var p : next) if (p.pane() == pane && p.thin() && meets(p.shape(), d.getOpposite())) {
+                sides |= 1 << d.get3DDataValue();
+                for (AABB b : Thin.full(p.shape()).toAabbs()) glass.add(b.move(d.getStepX(), d.getStepY(), d.getStepZ()));
+            }
+        }
         return new Look(s, mask, model(s).getModelData(level, pos, s, ModelData.EMPTY),
-                full.max(Direction.Axis.Y) > 0.999 && goesOn(level, pos.above(), pane, false), full.min(Direction.Axis.Y) < 0.001 && goesOn(level, pos.below(), pane, true));
+                full.max(Direction.Axis.Y) > 0.999 && goesOn(level, pos.above(), pane, false), full.min(Direction.Axis.Y) < 0.001 && goesOn(level, pos.below(), pane, true), glass, sides);
+    }
+
+    private static boolean meets(BlockState shape, Direction d) {
+        if (d.getAxis().isHorizontal()) return Thin.reaches(shape, d);
+        return d == Direction.UP ? Thin.full(shape).max(Direction.Axis.Y) > 0.999 : Thin.full(shape).min(Direction.Axis.Y) < 0.001;
     }
 
     private static boolean goesOn(BlockAndTintGetter level, BlockPos n, Block pane, boolean top) {
@@ -84,15 +101,17 @@ public final class ThinQuads {
         double sx = Thin.shift(shape, Direction.Axis.X), sz = Thin.shift(shape, Direction.Axis.Z);
         List<BakedQuad> out = new ArrayList<>();
         List<AABB> boxes = planes.isEmpty() ? Thin.full(shape).toAabbs() : List.of();
-        BakedQuad edge = null;
+        BakedQuad edge = model.getQuads(look.pane, Direction.UP, rand, look.data, layer).stream().findFirst().orElse(null);
+        if (edge == null) for (BakedQuad q : model.getQuads(look.pane, null, rand, look.data, layer)) if (q.getDirection() == Direction.UP) edge = q;
         for (int i = -1; i < 6; i++) for (BakedQuad q : model.getQuads(look.pane, i < 0 ? null : Direction.from3DDataValue(i), rand, look.data, layer)) {
             Direction d = q.getDirection();
-            if (d == Direction.UP) edge = q;
             List<V> v = read(q, 0, 0);
             if (d == Direction.UP && look.over || d == Direction.DOWN && look.under || d.getAxis().isHorizontal() && (look.mask & 1 << d.get2DDataValue()) != 0 && at(v, d)) continue;
             v = read(q, sx, sz);
-            if (!boxes.isEmpty()) for (AABB b : boxes) write(out, q, clip(v, within(b), null));
-            else write(out, q, clip(v, planes, null));
+            // the two large faces get a rim along each cut, as a pane has it along its sides
+            TextureAtlasSprite rim = edge != null && d.getAxis().isHorizontal() && q.getSprite() != edge.getSprite() ? model.getParticleIcon(look.data) : null;
+            if (boxes.isEmpty()) face(out, q, rim, d, clip(v, planes, null), planes, null, null, look.glass, look.sides);
+            else for (AABB b : boxes) face(out, q, rim, d, clip(v, within(b), null), within(b), boxes, b, look.glass, look.sides);
         }
         if (edge == null) edge = model.getQuads(look.pane, null, rand, look.data, layer).stream().findFirst().orElse(null);
         if (edge == null) return out;
@@ -102,6 +121,96 @@ public final class ThinQuads {
             else for (AABB b : boxes) for (Plane p : within(b)) if (!p.edge()) cap(out, edge, arm, p, within(b), boxes, b);
         }
         return out;
+    }
+
+    private static final double RIM = 2 / 16D;
+
+    /** One face of the glass and the rim where the shape cuts it. There is no rim where the glass goes on, in another box of the shape or in the other half. */
+    private static void face(List<BakedQuad> out, BakedQuad q, TextureAtlasSprite rim, Direction d, List<V> glass, List<Plane> planes, List<AABB> boxes, AABB mine, List<AABB> around, int sides) {
+        if (rim != null) for (Plane p : planes) {
+            if (glass.size() < 3) return;
+            // the part of the plane's direction that lies in the face
+            double n = d.getAxis() == Direction.Axis.X ? Math.hypot(p.ny, p.nz) : Math.hypot(p.nx, p.ny);
+            if (n < 0.2 || p.edge() && (sides & 1 << Direction.getNearest(p.nx, p.ny, p.nz).get3DDataValue()) == 0) continue;
+            Plane in = new Plane(p.nx, p.ny, p.nz, (float) (p.d - RIM * n)), back = new Plane(-in.nx, -in.ny, -in.nz, -in.d);
+            List<V> strip = clip(glass, List.of(back), null);
+            if (strip.size() < 3 || area(strip) < 1e-7) continue;
+            List<List<V>> open = new ArrayList<>(List.of(strip)), shut = new ArrayList<>();
+            List<AABB> on = new ArrayList<>();
+            if (boxes != null) for (AABB b : boxes) if (b != mine && touches(p, b)) on.add(deep(b, d));
+            for (AABB b : around) if (beyond(strip, p, n, deep(b, d))) on.add(deep(b, d));
+            for (AABB b : on) {
+                List<List<V>> next = new ArrayList<>();
+                for (List<V> o : open) { outside(o, b, p, next); shut.add(clip(o, beside(b, p), null)); }
+                open = next;
+            }
+            glass = clip(glass, List.of(in), null);
+            for (List<V> o : shut) quarters(out, q, o);
+            for (List<V> o : open) rim(out, q, rim, p, n, o);
+        }
+        if (rim != null) quarters(out, q, glass); else write(out, q, glass);
+    }
+
+    /** Joined glass has a picture of its own for each quarter of a face. Continuity finds the quarters of a rectangle, but gives up on a slanted side, so they are cut here. */
+    private static void quarters(List<BakedQuad> out, BakedQuad q, List<V> face) {
+        TextureAtlasSprite s = q.getSprite();
+        double u = (s.getU0() + s.getU1()) / 2D, v = (s.getV0() + s.getV1()) / 2D, eu = (s.getU1() - s.getU0()) * 2e-4, ev = (s.getV1() - s.getV0()) * 2e-4;
+        for (int i = -1; i < 2; i += 2) for (int j = -1; j < 2; j += 2) {
+            List<V> part = half(half(face, true, u, i), false, v, j), in = new ArrayList<>(part.size());
+            // a hair off the middle, or rounding puts a corner into the next quarter
+            for (V a : part) in.add(new V(a.x, a.y, a.z, i < 0 ? Math.min(a.u, u - eu) : Math.max(a.u, u + eu), j < 0 ? Math.min(a.v, v - ev) : Math.max(a.v, v + ev)));
+            write(out, q, in);
+        }
+    }
+
+    /** The part of a face on one side of a line in its picture. */
+    private static List<V> half(List<V> in, boolean u, double at, int side) {
+        List<V> out = new ArrayList<>(in.size() + 1);
+        for (int i = 0; i < in.size(); i++) {
+            V a = in.get(i), b = in.get((i + 1) % in.size());
+            double da = ((u ? a.u : a.v) - at) * side, db = ((u ? b.u : b.v) - at) * side;
+            if (da >= 0) out.add(a);
+            if (da > 0 && db < 0 || da < 0 && db > 0) out.add(a.to(b, da / (da - db)));
+        }
+        return out;
+    }
+
+    /** The sides of a box that do not face the plane. */
+    private static List<Plane> beside(AABB b, Plane p) {
+        List<Plane> out = new ArrayList<>();
+        for (Plane s : within(b)) if (Math.abs(s.nx * p.nx + s.ny * p.ny + s.nz * p.nz) <= 0.5) out.add(s);
+        return out;
+    }
+
+    /** Panes stand at different depths in their shapes, which does not matter for where one goes on. */
+    private static AABB deep(AABB b, Direction d) { return d.getAxis() == Direction.Axis.X ? new AABB(-1, b.minY, b.minZ, 2, b.maxY, b.maxZ) : new AABB(b.minX, b.minY, -1, b.maxX, b.maxY, 2); }
+
+    /** Whether any of the strip has the box right behind it, across the plane. */
+    private static boolean beyond(List<V> strip, Plane p, double n, AABB b) {
+        List<V> there = new ArrayList<>(strip.size());
+        double out = RIM * 1.5 / n;
+        for (V v : strip) there.add(new V(v.x + p.nx * out, v.y + p.ny * out, v.z + p.nz * out, 0, 0));
+        there = clip(there, within(b), null);
+        return there.size() > 2 && area(there) > 1e-5;
+    }
+
+    /** Set in a vertex where nothing else is: this quad is a rim as it is, and is not to be joined. */
+    static final int RIM_MARK = 1 << 24;
+
+    static boolean isRim(BakedQuad q) { return (q.getVertices()[7] & RIM_MARK) != 0; }
+
+    /** The rim is the left side of the glass that is not joined, two pixels wide, laid along the cut. */
+    private static void rim(List<BakedQuad> out, BakedQuad q, TextureAtlasSprite s, Plane p, double n, List<V> strip) {
+        boolean up = Math.abs(p.ny) < 0.7;
+        List<V> v = new ArrayList<>(strip.size());
+        for (V a : strip) {
+            double along = up ? 1 - a.y : q.getDirection().getAxis() == Direction.Axis.X ? a.z : a.x;
+            // the ends of the picture belong to the corners
+            v.add(new V(a.x, a.y, a.z, s.getU((float) Math.clamp(-p.off(a) / n, 0.002, RIM - 0.002)), s.getV((float) Math.clamp(along, RIM, 1 - RIM))));
+        }
+        int from = out.size();
+        write(out, new BakedQuad(q.getVertices(), q.getTintIndex(), q.getDirection(), s, q.isShade()), v);
+        for (int i = from; i < out.size(); i++) for (int k = 7; k < 32; k += 8) out.get(i).getVertices()[k] |= RIM_MARK;
     }
 
     /** Whether this face lies on the side of the block that it looks at. */
@@ -219,7 +328,7 @@ public final class ThinQuads {
         int[] old = like.getVertices();
         int n = old.length / 4;
         for (int i = 1; i + 1 < v.size(); i += 2) {
-            V[] c = {a, v.get(i), v.get(i + 1), v.get(Math.min(i + 2, v.size() - 1))};
+            V[] c = i + 2 < v.size() ? turned(old, a, v.get(i), v.get(i + 1), v.get(i + 2)) : turned(old, a, v.get(i), v.get(i + 1));
             int[] d = old.clone();
             for (int k = 0; k < 4; k++) {
                 d[k * n] = Float.floatToRawIntBits((float) c[k].x); d[k * n + 1] = Float.floatToRawIntBits((float) c[k].y); d[k * n + 2] = Float.floatToRawIntBits((float) c[k].z);
@@ -229,6 +338,41 @@ public final class ThinQuads {
             out.add(new BakedQuad(d, like.getTintIndex(), like.getDirection(), like.getSprite(), like.isShade(), like.hasAmbientOcclusion()));
         }
     }
+
+    /**
+     * Continuity tells how a picture lies on a face from which corner is nearest to the start of the atlas, and from the way around.
+     * Cutting moves the first corner, so the corners are turned until both are as in the quad they come from.
+     */
+    private static V[] turned(int[] old, V... in) {
+        int n = old.length / 4;
+        float[] u = new float[4], v = new float[4];
+        for (int i = 0; i < 4; i++) { u[i] = f(old[i * n + 4]); v[i] = f(old[i * n + 5]); }
+        int first = first(u, v);
+        double way = way(u, v);
+        V[] any = null;
+        // a triangle gets its fourth corner on one of its sides
+        for (int side = 0; side < (in.length == 4 ? 1 : 3); side++) {
+            V[] c = new V[4];
+            if (in.length == 4) c = in;
+            else for (int i = 0, k = 0; i < 3; i++) { c[k++] = in[i]; if (i == side) c[k++] = in[i].to(in[(i + 1) % 3], 0.5); }
+            for (int t = 0; t < 4; t++) {
+                V[] w = {c[t], c[(t + 1) % 4], c[(t + 2) % 4], c[(t + 3) % 4]};
+                if (any == null) any = w;
+                for (int i = 0; i < 4; i++) { u[i] = (float) w[i].u; v[i] = (float) w[i].v; }
+                if (first(u, v) == first && way(u, v) * way > 0) return w;
+            }
+        }
+        return any;
+    }
+
+    private static int first(float[] u, float[] v) {
+        int first = 0;
+        float least = 3;
+        for (int i = 0; i < 4; i++) { float l = u[i] * u[i] + v[i] * v[i]; if (l < least) { least = l; first = i; } }
+        return first;
+    }
+
+    private static double way(float[] u, float[] v) { return (u[3] - u[0]) * (v[1] - v[0]) - (v[3] - v[0]) * (u[1] - u[0]); }
 
     private static boolean far(V a, V b) { return Math.abs(a.x - b.x) + Math.abs(a.y - b.y) + Math.abs(a.z - b.z) > 1e-5; }
 }

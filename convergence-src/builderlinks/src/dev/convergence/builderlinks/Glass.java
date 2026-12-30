@@ -94,6 +94,7 @@ public final class Glass {
                 for (int q = 0, k = 0; q < quads.size(); q++) {
                     if (known) while (q >= ends[k]) k++;
                     join.part(known ? parts.get(k) : first);
+                    join.plain = ThinQuads.isRim(quads.get(q));
                     out.fromVanilla(quads.get(q), material, side);
                     out.emit();
                 }
@@ -124,7 +125,7 @@ public final class Glass {
         Supplier<RandomSource> rand;
         RenderContext ctx;
         Part part;
-        boolean joins;
+        boolean joins, plain;
         Function<TextureAtlasSprite, QuadProcessors.Slice> rules;
 
         void start(BlockAndTintGetter level, BlockPos pos, Supplier<RandomSource> rand, RenderContext ctx) {
@@ -143,7 +144,7 @@ public final class Glass {
         @Override
         public boolean transform(MutableQuadView quad) {
             if (ctx.isFaceCulled(quad.cullFace())) return false;
-            if (rules == null) return true;
+            if (rules == null || plain) return true;
             passes:
             for (int pass = 0; pass < 4; pass++) {
                 TextureAtlasSprite sprite = RenderUtil.getSpriteFinder().find(quad);

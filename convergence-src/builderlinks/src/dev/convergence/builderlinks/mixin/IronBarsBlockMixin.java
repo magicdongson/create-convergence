@@ -27,7 +27,7 @@ abstract class IronBarsBlockMixin extends Block {
         BlockState s = cir.getReturnValue();
         var p = PipeBlock.PROPERTY_BY_DIRECTION.get(side);
         if (!s.is(this)) return;
-        boolean on = (s.getValue(p) || Thin.meetsPane(l, npos, side.getOpposite())) && !Panes.isCut(l, pos, side);
+        boolean on = (s.getValue(p) || Thin.takesPane(l, npos, side.getOpposite())) && !Panes.isCut(l, pos, side);
         if (on != s.getValue(p)) cir.setReturnValue(s.setValue(p, on));
     }
 
@@ -35,7 +35,7 @@ abstract class IronBarsBlockMixin extends Block {
     private void links$toFrames(BlockPlaceContext ctx, CallbackInfoReturnable<BlockState> cir) {
         BlockState s = cir.getReturnValue();
         if (s == null || !s.is(this)) return;
-        for (Direction d : Direction.Plane.HORIZONTAL) if (!s.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d)) && Thin.meetsPane(ctx.getLevel(), ctx.getClickedPos().relative(d), d.getOpposite())) s = s.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d), true);
+        for (Direction d : Direction.Plane.HORIZONTAL) if (!s.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d)) && Thin.takesPane(ctx.getLevel(), ctx.getClickedPos().relative(d), d.getOpposite())) s = s.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d), true);
         cir.setReturnValue(s);
     }
 

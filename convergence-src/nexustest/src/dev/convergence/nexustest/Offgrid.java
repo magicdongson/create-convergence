@@ -303,7 +303,7 @@ final class Offgrid {
         look("og_slabs", 0, 3, -4, v(0, 0, 2));
     }
 
-    private static final String[] HOSTS = {"minecraft:oak_slab", "minecraft:oak_slab[type=top]", "minecraft:oak_stairs[facing=south]", "minecraft:oak_trapdoor[half=bottom]", "terrain_slabs:dirt_slab"};
+    private static final String[] HOSTS = {"minecraft:oak_slab", "minecraft:oak_slab[type=top]", "minecraft:oak_stairs[facing=south]", "minecraft:oak_trapdoor[half=bottom]", "terrain_slabs:dirt_slab", "cataclysm:stone_tile_slab"};
     private static final String[] PANES = {"minecraft:glass_pane", "minecraft:iron_bars", "minecraft:oak_fence", "minecraft:cobblestone_wall", "minecraft:chain", "create:brass_bars", "framedblocks:framed_pane"};
 
     private static void panes() {
