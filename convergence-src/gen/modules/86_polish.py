@@ -144,7 +144,50 @@ def build(g):
         "subterrous:block.andesite_pillar": "Carved Andesite Pillar",
         "subterrous:block.diorite_pillar": "Carved Diorite Pillar",
         "subterrous:block.granite_pillar": "Carved Granite Pillar",
+        # wizard clothes: Throwback's gives 13 armor and 3% spell damage a piece, Iron's 15 to 16 armor, 125 mana and 5% spell power
+        "throwback:item.wizard_set_helmet": "Shabby Wizard's Hat",
+        "throwback:item.wizard_set_chestplate": "Shabby Wizard's Robe",
+        "throwback:item.wizard_set_leggings": "Shabby Wizard's Leggings",
+        "throwback:item.wizard_set_boots": "Shabby Wizard's Boots",
+        # weapons and gear (Throwback colors its names by rarity, so the color stays)
+        "legendary_monsters:item.void_sword": "Void Greatsword",
+        "throwback:item.ice_staff": "§aRicochet Ice Staff",
+        "throwback:item.musket": "§9Bastion Musket",
+        "throwback:item.blood_gold_repeater": "§9Blood Gold Repeater",
+        "throwback:item.extendo_grip": "§9Extendo Glove",
+        "throwback:item.treasure_bag": "§dRedstone Golem Treasure Bag",
+        "throwback:item.treasure_bag_frightener": "§dFrightener Treasure Bag",
+        "throwback:item.treasure_bag_hellmuncher": "§dHellmuncher Treasure Bag",
+        "throwback:item.seed_bag": "§aBag of Random Seeds",
+        "irons_artifice:item.cowboy_hat": "Gunslinger's Hat",
+        "oreganized:item.thermometer": "Lead Thermometer",
+        "oreganized:item.speedometer": "Electrum Speedometer",
+        # scrolls: one holds a spell, one is bound to a waystone, Ars Nouveau's Warp Scroll keeps its name
+        "ars_n_spells:item.blank_scroll": "Blank Spell Scroll",
+        "waystones:item.blank_scroll": "Blank Waystone Scroll",
+        "waystones:item.warp_scroll": "Waystone Warp Scroll",
+        "waystones:item.warp_scroll_bound": "Waystone Warp Scroll (Bound)",
+        # machines, plants and materials
+        "aeronauticswinds:block.anemometer": "Kinetic Anemometer",
+        "aeronauticswinds:item.anemometer": "Kinetic Anemometer",
+        "aeronauticswinds:block.wind_vane": "Kinetic Wind Vane",
+        "aeronauticswinds:item.wind_vane": "Kinetic Wind Vane",
+        "kaleidoscope_cookery:block.millstone": "Animal Millstone",
+        "kaleidoscope_cookery:block.straw_block": "Rice Straw Bale",
+        "betternether:block.smoker": "Smoker Plant",
+        "ec_ad:item.amber": "Fossil Amber",
+        "ec_ad:block.amber_ore": "Fossil Amber Ore",
+        "lendersdelight:item.raw_brute_deepling_meat": "Raw Deepling Brute Meat",
+        "lendersdelight:item.raw_warlock_deepling_meat": "Raw Deepling Warlock Meat",
+        "undead_revamp2:block.darkoakinducerinactive": "Dark Oak Log Inducer",
     }
+    for m in ("stone", "iron", "diamond", "netherite"):  # they go on the gun; the cast heads of the same name go on a tool
+        for t in ("axe", "hammer"):
+            names[f"cgs:item.{t}_{m}"] = f"{m.title()} Pneumatic {t.title()} Head"
+    for w in "oak spruce birch jungle acacia dark_oak mangrove cherry bamboo crimson warped".split():
+        for t in ("chair", "table"):  # other mods make chairs and tables of the same woods; these go with its Dining Bench
+            names[f"handcrafted:block.{w}_{t}"] = f"{w.replace('_', ' ').title()} Dining {t.title()}"
+        names[f"betternether:block.{w}_chair"] = f"Rustic {w.replace('_', ' ').title()} Chair"  # Kaleidoscope's keep the plain name
     for c in ("white orange magenta light_blue yellow lime pink gray light_gray cyan purple blue brown green red black").split():
         for k in ("banner_", "wall_banner_"):
             names[f"thaumaturge:block.{k}{c}"] = c.replace("_", " ").title() + " Thaumic Banner"

@@ -47,7 +47,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class NexusTest {
     static final Minecraft mc = Minecraft.getInstance();
     static final String WHAT = System.getProperty("nexustest", "");
-    static final String WORLD = "nexustest";
+    static String WORLD = "nexustest"; // Final gives each area a world of its own
     static boolean started;
     static int passed, failed;
 
@@ -83,12 +83,15 @@ public final class NexusTest {
                     case "foods+trades" -> { Trades.main(); Foods.eat(); }
                     case "trades" -> Trades.main();
                     case "bags" -> Bags.main();
+                    case "tomebooks" -> Tomebooks.main();
                     case "script" -> Script.main();
                     case "tree" -> Trees.main();
                     case "title" -> Title.main();
                     case "guides" -> Guides.main();
                     case "paneweather" -> PaneWeather.main();
                     case "slabglass" -> PaneWeather.slabs();
+                    case "stairtips" -> PaneWeather.tips();
+                    case "framecost" -> FrameCost.main();
                     case "recipes" -> Recipes.main();
                     case "scroll" -> Scroll.main();
                     case "terminals" -> Terminals.main();

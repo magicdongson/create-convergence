@@ -44,6 +44,7 @@ public final class Nexus {
         NeoForge.EVENT_BUS.register(Prone.class);
         NeoForge.EVENT_BUS.register(Belt.class);
         NeoForge.EVENT_BUS.register(MagicHeal.class);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> RecipeChoice.forget(e.getEntity()));
         if (net.neoforged.fml.ModList.get().isLoaded("curios")) {
             Books.register();
             Belt.register();

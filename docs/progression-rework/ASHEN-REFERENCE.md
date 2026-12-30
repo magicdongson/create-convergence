@@ -128,6 +128,8 @@ Block textures wider than 64 pixels take a plainer rule without the tone cut.
 
 **To predict a result:** shapes stay, a grey stays neutral, a strong colour keeps about two thirds of its strength, and an item loses its smooth gradients.
 
+**Furniture** (Handcrafted) has rules of its own in `convergence-src/tools/furniture.py`: every part names the vanilla block it is made of, and its shades become the ones Ashen gave that block, in order of lightness. A chair is therefore exactly as warm as the planks beside it, a cushion as the wool, a handle as an anvil. The fire in the oven stays as it is, and paintings only lose a little color. Closest pairs in Oklab: spruce and acacia 0.024 (Ashen's own planks: 0.025).
+
 ## 8. Subsurface scattering
 ### Where it comes from
 - **Ashen has no material maps.** The bundle has no `_n` file. Its only 14 `_s` files belong to BetterEnd and are there by mistake (see below).

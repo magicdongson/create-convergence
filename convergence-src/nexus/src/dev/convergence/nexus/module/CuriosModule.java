@@ -103,12 +103,21 @@ public final class CuriosModule implements SlotModule {
             return new NexusMenu.DeadSlot();
         }
         return new CurioSlot(p, stacks, i, id, 0, 0, h.getRenders(), h.getActiveStates(), h.canToggleRendering(), cosmetic, cosmetic) {
+            // Taking off an accessory that brings slots takes them away before the new layout is here; until then the slot is empty and shut
+            private boolean gone() { return i >= stacks.getSlots() || i >= h.getRenders().size(); }
+            @Override public net.minecraft.world.item.ItemStack getItem() { return gone() ? net.minecraft.world.item.ItemStack.EMPTY : super.getItem(); }
+            @Override public void set(net.minecraft.world.item.ItemStack s) { if (!gone()) super.set(s); }
+            @Override public net.minecraft.world.item.ItemStack remove(int n) { return gone() ? net.minecraft.world.item.ItemStack.EMPTY : super.remove(n); }
+            @Override public boolean mayPlace(net.minecraft.world.item.ItemStack s) { return !gone() && super.mayPlace(s); }
+            @Override public boolean mayPickup(Player who) { return !gone() && super.mayPickup(who); }
+            @Override public boolean getRenderStatus() { return !gone() && super.getRenderStatus(); }
+            @Override public boolean isActiveState() { return !gone() && super.isActiveState(); }
             private boolean one() { return id.startsWith(dev.convergence.nexus.Tools.SLOT); } // a tool, not a pile of them
             @Override public com.mojang.datafixers.util.Pair<net.minecraft.resources.ResourceLocation, net.minecraft.resources.ResourceLocation> getNoItemIcon() {
                 return id.startsWith(dev.convergence.nexus.Books.SLOT) ? null : super.getNoItemIcon(); // the page draws the book itself
             }
-            @Override public int getMaxStackSize() { return one() ? 1 : super.getMaxStackSize(); }
-            @Override public int getMaxStackSize(net.minecraft.world.item.ItemStack s) { return one() ? 1 : super.getMaxStackSize(s); }
+            @Override public int getMaxStackSize() { return one() ? 1 : gone() ? 0 : super.getMaxStackSize(); }
+            @Override public int getMaxStackSize(net.minecraft.world.item.ItemStack s) { return one() ? 1 : gone() ? 0 : super.getMaxStackSize(s); }
         };
     }
 }

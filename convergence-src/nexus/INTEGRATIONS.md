@@ -143,3 +143,12 @@ works inside the Nexus screen. "Panel" means Nexus shows the mod's own synced da
   the tools). The scroll wheel also passes the slot between places 9 and 1: client setting `scrollToToolSlot`.
 - The offhand key does nothing when the offhand item does not fit the tool slot.
 - Tests: `run.py belt belt --only nexus,curios,cosmeticarmorreworked,backpacked,farmersdelight,emi,ftbquests`, and `beltserver` with `server.py`.
+
+## Recipe button, search and HUD cards
+- `RecipeChoice.java` (server) keeps which recipe a player means when several fit the same items; `client/RecipeCycle.java` finds them on the client, once per change of
+  the grid. The button is part of `RecipeBook` in Nexus and `CycleButton` in the inventory, the crafting table and the crafting screens of brassterminal,
+  Immersive Engineering, Thaumaturge, Occultism and Ars Nouveau. A further screen needs its class in `ChosenRecipeOthersMixin` and in `CycleButton.KNOWN`.
+- `client/SearchBox.java` is the edit box with the X. `NexusScreen.forgetSearch` empties all searches when an inventory is left (setting `clearOnClose`).
+- `client/HudCards.java` with `GreenhouseCardMixin` and `InfoCardMixin`: Create Atmospherics' cards in the left upper corner, the greenhouse card only while Tab is held.
+  `EffectRowsMixin`: the effect icons beside Diorama's map go on in further rows before they reach the middle.
+- Tests: `Cycles`, `SlotMatrix` (every accessory in every slot), `HudLayout` (all HUD parts at three window sizes and GUI scales 1 to 4).

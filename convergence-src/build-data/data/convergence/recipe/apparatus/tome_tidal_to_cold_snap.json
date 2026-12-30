@@ -1,0 +1,48 @@
+{
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "reagent": {
+    "item": "throwback:tidal_tome"
+  },
+  "pedestalItems": [
+    {
+      "item": "irons_spellbooks:arcane_essence"
+    },
+    {
+      "item": "ars_nouveau:water_essence"
+    },
+    {
+      "item": "irons_spellbooks:arcane_essence"
+    },
+    {
+      "item": "minecraft:prismarine_crystals"
+    },
+    {
+      "item": "irons_spellbooks:arcane_essence"
+    }
+  ],
+  "sourceCost": 2000,
+  "result": {
+    "count": 1,
+    "id": "ars_nouveau:glyph_cold_snap",
+    "components": {
+      "minecraft:lore": [
+        "{\"translate\":\"convergence.tome.from_tidal\",\"color\":\"gray\",\"italic\":false}"
+      ]
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "throwback"
+    }
+  ]
+}

@@ -2,10 +2,54 @@
 
 Made by `tools/decisions.py --index` from the logs in this folder. Do not edit it: change the log.
 
-581 decisions: 533 active, 14 proposed, 34 replaced. Newest first.
+625 decisions: 575 active, 14 proposed, 35 replaced, 1 undone. Newest first.
 
 | No. | Date | Decision | Decided by | Status |
 |---|---|---|---|---|
+| [FIGHT-008](fight.md) | 2026-12-30 | Aiming over the shoulder works on ships | lead | Active |
+| [LEAD-074](lead.md) | 2026-12-30 | A closed world ignores late chunk work | lead | Active |
+| [LEAD-073](lead.md) | 2026-12-30 | Java keeps its garbage collector | lead | Active |
+| [LEAD-072](lead.md) | 2026-12-30 | Speed without giving up the look | user, lead | Active |
+| [NEXUS-012](nexus.md) | 2026-12-30 | The Unbreakable Skull stays in the talisman slot | this agent | Active |
+| [NEXUS-011](nexus.md) | 2026-12-30 | Effect icons always stay beside the map | this agent | Active |
+| [LOOKS-007](looks.md) | 2026-12-30 | Ad Astra stays on the wall | this agent | Active |
+| [NEXUS-010](nexus.md) | 2026-12-30 | A slot that has just gone counts as empty and shut | this agent | Active |
+| [NEXUS-009](nexus.md) | 2026-12-30 | Effect icons go on in a second pair of rows | this agent | Replaced by NEXUS-011 |
+| [FIGHT-007](fight.md) | 2026-12-30 | The view over the shoulder knows Sable's ships | this agent | Active |
+| [NEXUS-008](nexus.md) | 2026-12-29 | A worn tool counts in every slot that takes it | this agent | Active |
+| [NEXUS-007](nexus.md) | 2026-12-29 | The sleeping clock goes to the left upper corner | this agent | Active |
+| [NEXUS-006](nexus.md) | 2026-12-29 | Create Atmospherics' cards share the left upper corner | this agent | Active |
+| [NEXUS-005](nexus.md) | 2026-12-29 | Accessories for the back stay chest armor | this agent | Active |
+| [NEXUS-004](nexus.md) | 2026-12-29 | The Unbreakable Skull goes on the charm slot | this agent | Undone |
+| [NEXUS-003](nexus.md) | 2026-12-29 | The search is cleared on closing, unless turned off | this agent | Active |
+| [NEXUS-002](nexus.md) | 2026-12-29 | One button, two meanings | this agent | Active |
+| [NEXUS-001](nexus.md) | 2026-12-29 | The server keeps which recipe is meant | this agent | Active |
+| [FIGHT-006](fight.md) | 2026-12-29 | Swings, spells and Freecam in the view over the shoulder | this agent | Active |
+| [FIGHT-005](fight.md) | 2026-12-29 | Its keys are ALT with left, right, Home, End, Page Up, Page Down and F5 | this agent | Active |
+| [FIGHT-004](fight.md) | 2026-12-29 | First person stays, the view over the shoulder is one more step of F5 | this agent | Active |
+| [FIGHT-003](fight.md) | 2026-12-29 | Only the death names the player, not each bit of damage | this agent | Active |
+| [FIGHT-002](fight.md) | 2026-12-29 | Whose work an effect is, when the mod does not say | this agent | Active |
+| [FIGHT-001](fight.md) | 2026-12-29 | A creature remembers who poisoned it, set it on fire or froze it | this agent | Active |
+| [TOMES-007](tomes.md) | 2026-12-29 | The foci ask for the research of their parts | this agent | Active |
+| [TOMES-006](tomes.md) | 2026-12-29 | Six translations at the altars that exist | user, this agent | Active |
+| [TOMES-005](tomes.md) | 2026-12-29 | Punchy keeps the hand | brief | Active |
+| [TOMES-004](tomes.md) | 2026-12-29 | The book opens before it shoots | user, this agent | Active |
+| [TOMES-003](tomes.md) | 2026-12-29 | What a shot costs and does | this agent | Active |
+| [TOMES-002](tomes.md) | 2026-12-29 | No durability at all | user | Active |
+| [TOMES-001](tomes.md) | 2026-12-29 | The tomes are books of our own code | this agent | Active |
+| [LOOKS-006](looks.md) | 2026-12-29 | Twins that stay twins | this agent | Active |
+| [LOOKS-005](looks.md) | 2026-12-29 | Same names only where nobody can mix them up | user, this agent | Active |
+| [LOOKS-004](looks.md) | 2026-12-29 | Cupboards and drawers count as chests | lead, this agent | Active |
+| [LOOKS-003](looks.md) | 2026-12-29 | Furniture is Age 0 decoration | this agent | Active |
+| [LOOKS-002](looks.md) | 2026-12-29 | The mod's art is made on the player's computer | this agent | Active |
+| [LOOKS-001](looks.md) | 2026-12-29 | Furniture takes its colors from the block it is made of | user, this agent | Active |
+| [PIPES-005](pipes.md) | 2026-12-29 | Range and number of storages stay as they are | this agent | Active |
+| [PIPES-004](pipes.md) | 2026-12-29 | Two brass sheets and a green glass pane give four pipes | this agent | Active |
+| [PIPES-003](pipes.md) | 2026-12-29 | Pipes join by themselves, the wrench shuts single sides | this agent | Active |
+| [PIPES-002](pipes.md) | 2026-12-29 | The link is a wooden box in an andesite frame, the pipe runs in channels on its sides | this agent | Active |
+| [PIPES-001](pipes.md) | 2026-12-29 | The connections of a link stand in its block state, the network does not read them | this agent | Active |
+| [QA-055](qa.md) | 2026-12-29 | What Offgrid leaves imperfect stays so | this agent | Active |
+| [QA-054](qa.md) | 2026-12-29 | Offgrid goes in as it is | this agent | Active |
 | [TBWORLD-008](tbworld.md) | 2026-12-29 | Feral Claws and Hermes Boots leave the early chests | lead | Active |
 | [QUESTS-068](quests.md) | 2026-12-29 | The second brief's additions hang on the pages that lead to them | the lead | Active |
 | [TBCLASS-018](tbclass.md) | 2026-12-29 | Ammunition chooses itself | this agent, under the user's words "you choose all choices" | Active |

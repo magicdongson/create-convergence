@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/block","textures":{"particle":"brassterminal:block/storage_link","box":"brassterminal:block/storage_link","run":"brassterminal:block/storage_link_pipe"},"elements":[{"from":[16,2,0],"to":[16,14,2],"faces":{"east":{"uv":[14,2,16,14],"texture":"#box","cullface":"east"}}}]}

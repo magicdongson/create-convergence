@@ -1,0 +1,36 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:item/generated",
+    "textures": {
+      "layer0": "throwback:item/tidal_tome"
+    }
+  },
+  "perspectives": {
+    "firstperson_righthand": {
+      "parent": "tomes:item/held_book",
+      "textures": {
+        "particle": "throwback:item/tidal_tome"
+      }
+    },
+    "firstperson_lefthand": {
+      "parent": "tomes:item/held_book",
+      "textures": {
+        "particle": "throwback:item/tidal_tome"
+      }
+    },
+    "thirdperson_righthand": {
+      "parent": "tomes:item/held_book",
+      "textures": {
+        "particle": "throwback:item/tidal_tome"
+      }
+    },
+    "thirdperson_lefthand": {
+      "parent": "tomes:item/held_book",
+      "textures": {
+        "particle": "throwback:item/tidal_tome"
+      }
+    }
+  }
+}

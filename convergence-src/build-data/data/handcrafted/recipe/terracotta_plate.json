@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:terracotta"
+    }
+  },
+  "result": {
+    "count": 2,
+    "id": "handcrafted:terracotta_plate"
+  }
+}

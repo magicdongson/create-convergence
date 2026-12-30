@@ -14,7 +14,7 @@ public final class ClientConfig {
 
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.BooleanValue REPLACE, BACKPACKED, OTHERS, MOUNTS, STORAGE, TERMINALS, CAPACITY, PANE_ADDS, DESCRIPTIONS, RETURN, MODEL, EFFECTS, ACCESSORIES_PANE, PACK_TABS, SEARCH_DIM, SEARCH_TOOLTIPS,
-            SEARCH_FOCUS, PROTECT_LOCKED, TOOL_LINES, TOOL_OVERLAYS, OVERLAYS, BELT_SCROLL, BELT_PICK, CONFIRM_SKILLS;
+            SEARCH_FOCUS, SEARCH_CLEAR, PROTECT_LOCKED, TOOL_LINES, TOOL_OVERLAYS, OVERLAYS, BELT_SCROLL, BELT_PICK, CONFIRM_SKILLS;
     public static final ModConfigSpec.EnumValue<Theme> THEME;
     public static final ModConfigSpec.EnumValue<Preview> PREVIEW;
     public static final ModConfigSpec.IntValue PANES, SCALE, ROWS, OFFSET_X, OFFSET_Y;
@@ -69,6 +69,7 @@ public final class ClientConfig {
         SEARCH_DIM = b.comment("Darken items that do not match the search.").define("dimOthers", true);
         SEARCH_TOOLTIPS = b.comment("Search in tooltips as well as names.").define("searchTooltips", false);
         SEARCH_FOCUS = b.comment("Put the cursor in the search box when its pane opens.").define("focusOnOpen", true);
+        SEARCH_CLEAR = b.comment("Empty the search boxes when an inventory is closed or another one is opened. Off: the search stays until you change it.").define("clearOnClose", true);
         b.pop();
         SPEC = b.build();
     }

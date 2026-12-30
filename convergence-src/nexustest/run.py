@@ -11,7 +11,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("name"); ap.add_argument("what"); ap.add_argument("--mods"); ap.add_argument("--all", action="store_true")
 ap.add_argument("--without", action="append", default=[]); ap.add_argument("--heap", default="4"); ap.add_argument("--user", default="NexusTester")
 ap.add_argument("--sync", default=""); ap.add_argument("--timeout", type=int, default=900); ap.add_argument("--part", default="")
-ap.add_argument("--only", default=""); ap.add_argument("--jar", action="append", default=[]); ap.add_argument("--packs", action="store_true"); ap.add_argument("--script", default=""); ap.add_argument("--shaders", default="")
+ap.add_argument("--only", default=""); ap.add_argument("--jar", action="append", default=[]); ap.add_argument("--packs", action="store_true"); ap.add_argument("--script", default=""); ap.add_argument("--shaders", default=""); ap.add_argument("--server", default="", help="folder of a server that runs beside the game, see server.py"); ap.add_argument("--jvm", default="", help="options instead of the usual garbage collector, with commas between them: --jvm=-XX:+UseZGC,-XX:+ZGenerational")
 ap.add_argument("--config", default=""); ap.add_argument("--world", default="")
 a = ap.parse_args()
 inst = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -99,7 +99,10 @@ def s(x):
     for k, v in sub.items(): x = x.replace(k, v)
     return x
 java = prism + "/java/java-runtime-delta/bin/java" + (".exe" if win else "")
-cmd = [java, f"-Xmx{a.heap}g", "-Xms1g", "-XX:+UseSerialGC" if float(a.heap) < 3 else "-XX:+UseG1GC", "-XX:+IgnoreUnrecognizedVMOptions", "-XX:-UseBASE64Intrinsics", f"-Dnexustest={a.what}", f"-Dnexustest.sync={a.sync}", f"-Dnexustest.part={a.part}", *(["-Dnexustest.script=" + os.path.abspath(a.script)] if a.script else []), *(["-Djdk.net.unixdomain.tmpdir=C:/nonexistent"] if win else []), *map(s, ver["arguments"]["jvm"]),
+if a.server:
+    a.sync = run + "/sync"; os.makedirs(a.sync, exist_ok=True)
+    side = subprocess.Popen([sys.executable, os.path.dirname(os.path.abspath(__file__)) + "/server.py", a.server, a.sync, java], stdout=open(run + "/server.txt", "w"), stderr=subprocess.STDOUT)
+cmd = [java, f"-Xmx{a.heap}g", "-Xms1g", *(a.jvm.split(",") if a.jvm else ["-XX:+UseSerialGC" if float(a.heap) < 3 else "-XX:+UseG1GC"]), "-XX:+IgnoreUnrecognizedVMOptions", "-XX:-UseBASE64Intrinsics", f"-Dnexustest={a.what}", f"-Dnexustest.sync={a.sync}", f"-Dnexustest.part={a.part}", *(["-Dnexustest.script=" + os.path.abspath(a.script)] if a.script else []), *(["-Djdk.net.unixdomain.tmpdir=C:/nonexistent"] if win else []), *map(s, ver["arguments"]["jvm"]),
        "-cp", os.pathsep.join(cp), ver["mainClass"], "--username", a.user, "--version", "1.21.1", "--gameDir", run, "--assetsDir", prism + "/assets", "--assetIndex", "17",
        "--uuid", "0" * 31 + str(len(a.user) % 10), "--accessToken", "0", "--userType", "legacy", "--versionType", "test", "--width", "1280", "--height", "720", *(["--resourcePackDir", os.environ.get("PACK_RESOURCES") or src + "/resourcepacks"] if a.packs else []), *ver["arguments"]["game"]]
 BROKEN = ("Error during pre-loading phase", "Failed to load registries due to", "to a broken mod state")
@@ -149,6 +152,10 @@ else:
         except OSError: pass
     if why: os.killpg(p.pid, 15); p.wait(); print("stopped:", why[:400])
     else: print("exit", p.returncode)
+if a.server:
+    try: side.wait(90)
+    except subprocess.TimeoutExpired: side.terminate()
+    os.makedirs(run + "/logs", exist_ok=True); shutil.copy(a.server + "/out.txt", run + "/logs/server.txt"); shutil.copy(run + "/server.txt", run + "/logs/server-run.txt")
 seen = set()
 for l in open(run + "/out.txt", errors="replace"):
     i = l.find("NXT ")

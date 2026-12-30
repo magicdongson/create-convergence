@@ -25,7 +25,7 @@ PACK = f"{LIVE}/resourcepacks/Ashen Bundle (dino magic).zip"
 FIXES = f"{LIVE}/resourcepacks/Convergence Fixes"
 SHADER = f"{LIVE}/shaderpacks/Eclipse Convergence.zip"
 OURS = {"convergence", "flavorbuffs", "brassterminal", "wildorchard", "nexus", "firebox", "alloygear", "supergear", "blockxp",
-        "craftingtree", "questitems", "titlescreen", "worldrules", "packview", "shaderfixes", "tetheredcam", "thinoutline", "steadyconnection", "pairdoors", "nexustest", "mealtime", "handfit", "kitchenhands", "wrenchmore"}
+        "craftingtree", "questitems", "titlescreen", "worldrules", "packview", "shaderfixes", "tetheredcam", "thinoutline", "steadyconnection", "pairdoors", "nexustest", "mealtime", "handfit", "kitchenhands", "wrenchmore", "tomes"}
 WANT = re.compile(r"assets/[^/]+/(textures/.+\.png|models/.+\.json|blockstates/.+\.json)$")
 W = np.array([.299, .587, .114])
 # vanilla blocks a mod is likely to have copied as the background of its own block

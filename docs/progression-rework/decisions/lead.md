@@ -709,3 +709,30 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 018 were written af
 - Instead of: A research page that asks for an ingot first and then keeps the cheap recipe (built, then dropped: a lock, not a link); removing the recipe.
 - Where: `gen/modules/86b_last_copies.py`, recipe `thaumaturge:crucible/ingot_brass`
 - To change it: The catalyst and aspects in that module.
+
+### LEAD-072: Speed without giving up the look
+- Date, status: 2026-12-30, Active
+- Decided by: user (more FPS), lead (how)
+- Choice: Fog, coloured shadows and all other effects stay as the user set them. Only lookups whose result cannot matter are left out of the shader (`CHEAP_LOOKUPS`), models are written to the card in one piece again, and the minimap remembers which pack holds a mob's texture.
+- Why: On a GTX 1080 Ti the fog is the dearest effect (2.7 of 16 ms at 2560x1440), but it is most of the pack's mood. The models were a plain fault: Sodium 0.8.15 renamed a method and compares vertex formats exactly, so with a shader pack every mob went in vertex by vertex.
+- Instead of: Computing the clouds' shadow in fog for every second step only (saved 0.1 ms and changes the picture, so dropped); turning fog or coloured shadows off.
+- Where: `tools/packs/eclipse.patch` (`lib/settings.glsl`), `shaderfixes/FastModels`, `shaderfixes/PackStacks`
+- To change it: comment `CHEAP_LOOKUPS` out in the shader; start with `-Dshaderfixes.fastmodels=false`
+
+### LEAD-073: Java keeps its garbage collector
+- Date, status: 2026-12-30, Active
+- Decided by: lead
+- Choice: `instance.portable.cfg` stays with G1.
+- Why: On 8 real threads G1 is good enough: 126 fps over new land, the slowest hundredth of the frames 21 ms, 263 ms of pauses in 25 s. The stutter seen first (76 fps, 81 ms) came from the test container, whose quota stopped all threads at once. Generational ZGC has no pauses, but one of two runs with it ran out of its 8 GB and froze for a whole second.
+- Instead of: `-XX:+UseZGC -XX:+ZGenerational`.
+- Where: `instance.portable.cfg`; test `FrameCost`, part `fly`, with `run.py --jvm=`
+- To change it: `JvmArgs` in that file; players who have the pack already keep theirs, `setup.py` would have to change it.
+
+### LEAD-074: A closed world ignores late chunk work
+- Date, status: 2026-12-30, Active
+- Decided by: lead
+- Choice: Chunk updates for a world that has stopped, asked for by another thread, do nothing.
+- Why: Leaving a world and opening another soon after ended the game ("Async update chunks"). Voxy World Gen handed in requests of the world that was left. Its licence allows no changes to it, so the check sits in Minecraft's own class.
+- Instead of: a patch to Voxy World Gen; leaving the mod out.
+- Where: `worldrules`, `ClosedWorldMixin`; test `Final`, part `closed`
+- To change it: take the mixin out of `worldrules.mixins.json`

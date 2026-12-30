@@ -21,6 +21,8 @@ chapter("storage", "&bBrass Terminal Storage", BT + "storage_terminal", "tech", 
     Q("t.crafting", "item:" + BT + "crafting_terminal", None, "Turn your terminal into one with a crafting grid. It takes what it needs from your chests and fills the grid again after each craft.\n"
       "@recipe:brassterminal:crafting_terminal",
       ["t.terminal", "b.crafter"], 6, -1.5, size=1.25, xp=150),
+    Q("t.pipe", "item:" + BT + "storage_pipe", None, "Carries the network where you do not want a row of boxes. Pipes join by themselves. Use a Wrench on a side to shut it, so two lines can run side by side.\n"
+      "@recipe:brassterminal:storage_pipe", "t.link", 0, -3.2, opt=True, xp=30),
     Q("t.tip1", "check", "What counts as storage", "Almost everything that holds items works: chests, barrels and vaults. Machines are left out, so nobody takes the ore out of your furnace by mistake.",
       "t.link", 2, 1.5, icon="minecraft:chest", xp=30),
     Q("t.tip2", "check", "Backpacks & the network", "Your backpack is not part of the network. When you come home, press Store All and it is empty.", "t.tip1", 4, 1.5, icon="backpacked:backpack", xp=10, opt=True),
@@ -86,6 +88,8 @@ chapter("home", "&eHome & Decor", "framedblocks:framing_saw", "tech", "FramedBlo
     Q("d.slabs", "check", "Slabs & terrain", "Place a slab of grass or sand on a slope and hills turn smooth. Break half of a double slab and the other half stays.",
       "d.saw", -2, 0, icon="minecraft:stone_slab", opt=True),
     Q("d.diorama", "check", "Diorama", "Build a small world and put it in a frame. Show your base inside your base.", "d.slabs", -4, 0, icon="minecraft:item_frame", opt=True),
+    Q("d.furnish", "item:handcrafted:oak_chair", "Furnish a Room", "Any wood will do: chairs, tables, couches, beds and shelves. Cupboards, drawers and counters hold as much as a chest, and the &6Storage Terminal&r finds what is in them.\n"
+      "@recipe:handcrafted:oak_chair", "d.slabs", -4, 2, opt=True),
     Q("d.rug", "item:farmersdelight:canvas_rug", None, "Craft canvas from straw and lay it on the floor.", "d.slabs", -2, 2, opt=True),
     Q("d.chime", "item:windchimes:bamboo_chime", "Wind Chimes", "Hang it under a block and listen. It moves in the wind, and on a ship it swings with every turn. The copper and iron ones need rods from a &6Rolling Mill&r.\n"
       "@recipe:windchimes:copper_chime",

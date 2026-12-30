@@ -21,6 +21,8 @@ def build(g):
     blueprint("factory_gauge", [(CR + "stock_link", 1), (IE + "component_electronic", 1)], CR + "factory_gauge", 2)
     if g.has("brassterminal"):
         blueprint("storage_link", [("#c:plates/brass", 4), (CR + "andesite_casing", 1), (IE + "circuit_board", 1)], "brassterminal:storage_link", 8)
+        if "brassterminal:storage_pipe" in g.items:   # brassterminal from before the pipes does not have it
+            blueprint("storage_pipe", [("#c:plates/brass", 2), ("minecraft:green_stained_glass_pane", 1), (IE + "circuit_board", 1)], "brassterminal:storage_pipe", 8)
     r = g.orig(IE + "crafting/blueprint_components")
     r["key"].update({"j": g.I("#c:plates/brass"), "k": g.I(CR + "electron_tube"), "l": g.I("#c:ingots/steel")})
     r["result"]["components"] = {IE + "blueprint": BLUEPRINT}

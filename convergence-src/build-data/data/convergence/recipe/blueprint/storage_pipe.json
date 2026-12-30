@@ -1,0 +1,32 @@
+{
+  "type": "immersiveengineering:blueprint",
+  "category": "create_parts",
+  "inputs": [
+    {
+      "basePredicate": {
+        "tag": "c:plates/brass"
+      },
+      "count": 2
+    },
+    {
+      "item": "minecraft:green_stained_glass_pane"
+    },
+    {
+      "item": "immersiveengineering:circuit_board"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "brassterminal:storage_pipe"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brassterminal"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ]
+}

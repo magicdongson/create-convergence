@@ -34,6 +34,7 @@ tetheredcam.jar
 yagm-*.jar
 OctoLib-*.jar
 supergear.jar
+tomes.jar
 
 create-1.21.1-*.jar
 create_connected-*.jar
@@ -63,3 +64,4 @@ packpolish.jar
 weatherglass-*.jar
 weaponmaster_ydm-*.jar
 fight_club-*.jar
+geckolib-*.jar

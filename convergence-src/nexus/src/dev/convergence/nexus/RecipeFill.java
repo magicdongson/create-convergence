@@ -174,6 +174,7 @@ public final class RecipeFill {
         pool = Pool.of(m, false);
         kind = assign(plan, pool, times);
         if (kind == null) return;
+        RecipeChoice.remember(p, id); // these items may fit another recipe too
         List<Slot> from = RecipeSources.of(m);
         for (int i = 0; i < kind.length; i++) {
             ItemStack want = pool.kinds.get(kind[i]), have = ItemStack.EMPTY;

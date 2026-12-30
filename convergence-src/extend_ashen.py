@@ -15,6 +15,7 @@ build_ashen_bundle.py recolours mod *block* textures. This adds, for every insta
   menus     only screens drawn in vanilla's grey, remapped to the greys Ashen uses for vanilla menus
 Blocks and items then go through the rules in tools/ashen_rules.py: Ashen's rock behind ores, one copper, fewer tones, limits.
 Left alone: glow/emissive layers, biome-tinted masks, coloured GUI art, dyes, and anything a source pack provides.
+Handcrafted's furniture goes through tools/furniture.py instead: each colour to Ashen's shades of the block it was painted from.
 Files it adds are listed in ADDED inside the zip, so a re-run replaces them instead of stacking.
 Ashen must sit ABOVE mod_resources in options.txt, or the mods' own textures cover all of this.
 """
@@ -27,7 +28,7 @@ sys.path.insert(0, HERE)
 from json import dumps, loads
 from pack_paths import INST, MODS, need_vanilla
 sys.path.insert(1, os.path.join(HERE, "tools"))
-import ashen_rules, ie_style
+import ashen_rules, furniture, ie_style
 
 PACK = os.environ.get("ASHEN_BUNDLE") or f"{INST}/minecraft/resourcepacks/Ashen Bundle (dino magic).zip"
 ADDED = "convergence_added.txt"
@@ -204,9 +205,15 @@ def main():
     rules = ashen_rules.Rules(lambda n: VAN_JAR.read(n) if n in van else None, lambda n: src.read(n) if n in have else None)
     hosts, look = loads(src.read(ashen_rules.HOSTS))["onto"] if ashen_rules.HOSTS in have else {}, {}
     names = [n for n in names if n != ashen_rules.HOSTS]
+    home = furniture.Furniture(lambda n: VAN_JAR.read(n) if n in van else None, lambda n: src.read(n) if n in have else None)
     for _, z in jars:
         zn = set(z.namelist())
         for n in sorted(zn):
+            if furniture.WANT.match(n):
+                r = home.restyle(n, load(z.read(n)), grade)
+                new[n] = r if isinstance(r, bytes) else png(r)
+                stat["furniture", "in Ashen's shades"] += 1
+                continue
             m = re.match(r"assets/([^/]+)/textures/(blocks?|items?|entity|models/armor|gui)/(.+)\.png$", n)
             other = None if m else next((k for rx, k in OTHER if rx.match(n)), None)
             if other:

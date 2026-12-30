@@ -1,0 +1,61 @@
+{
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "reagent": {
+    "item": "throwback:tidal_tome"
+  },
+  "pedestalItems": [
+    {
+      "item": "irons_spellbooks:arcane_essence"
+    },
+    {
+      "item": "irons_spellbooks:uncommon_ink"
+    },
+    {
+      "item": "irons_spellbooks:arcane_essence"
+    },
+    {
+      "item": "irons_spellbooks:ice_rune"
+    },
+    {
+      "item": "irons_spellbooks:arcane_essence"
+    }
+  ],
+  "sourceCost": 2000,
+  "result": {
+    "count": 1,
+    "id": "irons_spellbooks:scroll",
+    "components": {
+      "minecraft:lore": [
+        "{\"translate\":\"convergence.tome.from_tidal\",\"color\":\"gray\",\"italic\":false}"
+      ],
+      "irons_spellbooks:spell_container": {
+        "data": [
+          {
+            "id": "irons_spellbooks:ray_of_frost",
+            "index": 0,
+            "level": 2,
+            "locked": true
+          }
+        ],
+        "maxSpells": 1,
+        "mustEquip": false,
+        "spellWheel": false
+      }
+    }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ars_nouveau"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "throwback"
+    }
+  ]
+}

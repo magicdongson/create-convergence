@@ -113,6 +113,7 @@ public final class SettingsScreen extends Screen {
                 bool(l, "dim", ClientConfig.SEARCH_DIM);
                 bool(l, "tooltips", ClientConfig.SEARCH_TOOLTIPS);
                 bool(l, "focus", ClientConfig.SEARCH_FOCUS);
+                bool(l, "clear_search", ClientConfig.SEARCH_CLEAR);
             }
             default -> {
                 bool(l, "replace", ClientConfig.REPLACE);

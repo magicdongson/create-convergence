@@ -436,6 +436,50 @@
 		{
 			dependencies: ["5EFECD2136F96BBF", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
+			id: "5DDE06DC10CB1EBA"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "41816AD2AF9E787E"
+					item: {
+						count: 1
+						id: "create:large_cogwheel"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "5F7CAF403CCE5D08"
+					item: {
+						count: 1
+						id: "farmersdelight:chicken_sandwich"
+					}
+					type: "item"
+				}
+				{
+					id: "706A3975DEC534C2"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "051FFE591C18C471"
+					item: {
+						count: 1
+						id: "handcrafted:oak_chair"
+					}
+					type: "item"
+				}
+			]
+			x: -4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["5EFECD2136F96BBF", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "2A1DE5FF4D9E7A27"
 			optional: true
 			rewards: [

@@ -32,6 +32,9 @@ public final class Freecam {
     private static long lastFrame;
     private static float health;
     private static boolean sneaking, sneakKey, sprintKey;
+    private static final boolean SHOULDER = net.neoforged.fml.ModList.get().isLoaded("shouldersurfing");
+    /** The view was over the shoulder before the flight. */
+    private static boolean shoulder;
     /** Keys that flew the camera and are still down: they must not move the body before they are let go. */
     private static final Set<KeyMapping> held = new HashSet<>();
 
@@ -71,6 +74,7 @@ public final class Freecam {
         yaw = camera.getYRot();
         pitch = Mth.clamp(camera.getXRot(), -90, 90);
         lastFrame = Util.getNanos();
+        shoulder = SHOULDER && Shoulder.pause();
         level = mc.level;
         body = p;
         say(Component.translatable("tetheredcam.on"));
@@ -80,6 +84,7 @@ public final class Freecam {
         if (!active()) return;
         body = null;
         level = null;
+        if (shoulder) { shoulder = false; Shoulder.resume(); }
         var o = mc.options;
         // a toggled sneak or sprint is again what it was before the flight
         if (o.toggleCrouch().get()) ((KeyMappingAccess) o.keyShift).tetheredcam$set(sneakKey);

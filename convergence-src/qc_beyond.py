@@ -63,6 +63,15 @@ into("spells",
       "@recipe:throwback:mana_crystal_item", ["s.book", "m.arcaneingot", "b.crafter"], 1, -4.5, xp=80),
 )
 
+into("spells",
+    Q("tb.tidal", f"item:{T}tidal_tome", "A Book of the Sea", "A book, kelp and Water Charges in the &6Mechanical Crafter&r. Hold the use key and it throws a jet of water for &9mana&r. It pushes, puts out fires and never wears out.\n@recipe:throwback:tidal_tome",
+      ["s.book", "b.crafter"], 3, -4.5, opt=True, xp=60),
+    Q("tb.soul", f"item:{T}soul_tome", "A Book of Souls", "It lies in the chests of &cNether fortresses&r. It breathes soul fire on up to three enemies close to you, for &9mana&r.",
+      "tb.tidal", 5, -4.5, opt=True, xp=60),
+    Q("tb.translate", "check", "Lost in Translation", "The &dEnchanting Apparatus&r turns a tome into a scroll for Iron's Spells or a glyph for Ars Nouveau. The &dRunic Matrix&r turns it into a focus. The tome is used up. "
+      "Look up what a tome can become with &7U&r over it.", ["tb.tidal", "ar.apparatus"], 5, -6, opt=True, icon=T + "soul_tome", xp=60),
+)
+
 into("brass",
     Q("tb.golem", f"kill:{T}redstone_golem", None, "It marches in the &cfifth wave of a raid&r, so not on easy. Beat a captain, drink his Ominous Bottle and walk into a village you can defend.\n---\n"
       "300 health. Stay beside it, not in front, and step back when it raises its arms. Everybody who hurts it gets a bag with &cRedstone Geodes&r.\n&cSave the villagers first:&r shut their doors.",

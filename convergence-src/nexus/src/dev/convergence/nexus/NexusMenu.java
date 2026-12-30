@@ -324,8 +324,8 @@ public final class NexusMenu extends AbstractContainerMenu {
         if (c != craft || !(player instanceof ServerPlayer sp)) return;
         CraftingInput in = craft.asCraftInput();
         ItemStack out = ItemStack.EMPTY;
-        Optional<RecipeHolder<CraftingRecipe>> found =
-                sp.server.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, in, sp.level());
+        Optional<RecipeHolder<CraftingRecipe>> found = Optional.ofNullable(RecipeChoice.of(sp, sp.server.getRecipeManager(), in, sp.level()))
+                .or(() -> sp.server.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, in, sp.level()));
         if (found.isPresent() && result.setRecipeUsed(sp.level(), sp, found.get())) {
             ItemStack made = found.get().value().assemble(in, sp.level().registryAccess());
             if (made.isItemEnabled(sp.level().enabledFeatures())) out = made;
@@ -489,6 +489,7 @@ public final class NexusMenu extends AbstractContainerMenu {
             case "lock" -> Locks.toggle(p, arg);
             case "trash" -> trash.clearContent();
             case "clear_grid" -> clearGrid(p);
+            case "return_grid" -> returnGrid(); // for the recipe button: what does not fit stays in the grid
             case "read" -> Books.read(p, this, arg);
             case "rotate" -> { if (ServerConfig.on(ServerConfig.ROTATE)) rotate(p, arg < 0 ? 3 : 1); }
             default -> Nexus.LOG.debug("Nexus: unknown action {}", kind);

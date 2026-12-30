@@ -7,7 +7,7 @@ modId="packpolish"
 version="1.0.0"
 displayName="Pack Polish"
 authors="Generated for this instance"
-description='''Backpack augments that are worth their bay in this pack, one look for every tooltip with a durability bar, and ores that glow a little in the dark.'''
+description='''Backpack augments that are worth their bay in this pack, one look for every tooltip with a durability bar, ores that glow a little in the dark, and furniture that funnels and terminals can use.'''
 
 [[mixins]]
 config="packpolish.mixins.json"

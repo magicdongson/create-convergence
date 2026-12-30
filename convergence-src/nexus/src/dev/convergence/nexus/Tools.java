@@ -31,7 +31,7 @@ public final class Tools {
         return -1;
     }
 
-    /** The equipped tool, else one carried in the inventory or offhand, else empty. */
+    /** The equipped tool, in its own slot or in any other that takes it (a thermometer also fits the belt), else one carried in the inventory or offhand, else empty. */
     public static ItemStack find(Player p, Tool t) {
         if (CURIOS) {
             ItemStack s = Slots.find(p, t);
@@ -46,9 +46,11 @@ public final class Tools {
 
     private static final class Slots {
         static ItemStack find(Player p, Tool t) {
-            var h = top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(p).flatMap(i -> i.getStacksHandler(t.slot)).orElse(null);
-            if (h == null) return ItemStack.EMPTY;
-            for (int i = 0; i < h.getStacks().getSlots(); i++) if (!h.getStacks().getStackInSlot(i).isEmpty()) return h.getStacks().getStackInSlot(i);
+            var worn = top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(p).orElse(null);
+            if (worn == null) return ItemStack.EMPTY;
+            var own = worn.getCurios().get(t.slot);
+            if (own != null) for (int i = 0; i < own.getStacks().getSlots(); i++) if (!own.getStacks().getStackInSlot(i).isEmpty()) return own.getStacks().getStackInSlot(i);
+            for (var h : worn.getCurios().values()) if (h != own) for (int i = 0; i < h.getStacks().getSlots(); i++) if (h.getStacks().getStackInSlot(i).is(t.tag)) return h.getStacks().getStackInSlot(i);
             return ItemStack.EMPTY;
         }
     }

@@ -616,7 +616,7 @@
 ]
 ],
 "ars_nouveau irons_spellbooks": [
-27,
+31,
 [
 "ars_nouveau:amulet_of_mana_regen",
 "irons_spellbooks:fang_swirl",
@@ -675,6 +675,14 @@
 "combine:skystride_boots",
 "ars_nouveau:air_essence",
 "ars_nouveau:earth_essence"
+]
+],
+"ars_nouveau throwback": [
+4,
+[
+"irons_spellbooks:fire_breath",
+"ars_nouveau:glyph_flare",
+"ars_nouveau:glyph_cold_snap"
 ]
 ],
 "ars_nouveau upfall": [
@@ -1034,17 +1042,18 @@
 ]
 ],
 "brassterminal create": [
-4,
+6,
 [
 "brassterminal:crafting_terminal",
 "brassterminal:storage_link",
-"brassterminal:storage_link"
+"brassterminal:storage_pipe"
 ]
 ],
 "brassterminal immersiveengineering": [
-1,
+2,
 [
-"brassterminal:storage_link"
+"brassterminal:storage_link",
+"brassterminal:storage_pipe"
 ]
 ],
 "brassterminal occultism": [
@@ -1508,7 +1517,7 @@
 ]
 ],
 "create immersiveengineering": [
-236,
+237,
 [
 "aeronauticswinds:thermometer",
 "cataclysm:laser_gatling",
@@ -2521,7 +2530,7 @@
 ]
 ],
 "irons_spellbooks thaumaturge": [
-24,
+26,
 [
 "combine:bloodrite",
 "combine:skystride_boots",
@@ -2529,10 +2538,11 @@
 ]
 ],
 "irons_spellbooks throwback": [
-2,
+8,
 [
-"irons_spellbooks:blood_rune",
-"throwback:mana_crystal_item"
+"irons_spellbooks:fire_breath",
+"ars_nouveau:glyph_flare",
+"ars_nouveau:glyph_cold_snap"
 ]
 ],
 "irons_spellbooks upfall": [
@@ -2938,6 +2948,13 @@
 "supergear:convergence_core",
 "supergear:convergence_boots_frame",
 "supergear:convergence_chestplate_frame"
+]
+],
+"thaumaturge throwback": [
+2,
+[
+"thaumaturge:focus_1",
+"thaumaturge:focus_1"
 ]
 ],
 "thaumaturge trading_floor": [

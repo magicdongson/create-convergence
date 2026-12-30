@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "dev.convergence.tomes.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["TomeItemMixin"],
+  "client": ["ArmsMixin"],
+  "injectors": {"defaultRequire": 1}
+}

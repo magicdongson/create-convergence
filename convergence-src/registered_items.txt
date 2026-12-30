@@ -3553,6 +3553,7 @@ bountifulfares:virid_pickets
 bountifulfares:virid_trellis
 brassterminal:crafting_terminal
 brassterminal:storage_link
+brassterminal:storage_pipe
 brassterminal:storage_terminal
 cataclysm:abyss_eye
 cataclysm:abyssal_egg

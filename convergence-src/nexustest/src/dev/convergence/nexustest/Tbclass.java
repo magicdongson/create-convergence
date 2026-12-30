@@ -166,7 +166,7 @@ final class Tbclass {
         srv(p -> p.getAttribute(attr(I + "mana_regen")).setBaseValue(0));
         sleep(300);
         for (var w : List.of(Map.entry("wooden_wand", 2), Map.entry("copper_wand", 4), Map.entry("ruby_wand", 8), Map.entry("blood_gold_wand", 9), Map.entry("enchanted_staff", 6), Map.entry("ice_staff", 8), Map.entry("magic_bell", 7),
-                Map.entry("redstone_coil", 8), Map.entry("shadow_rose", 11), Map.entry("soul_tome", 2), Map.entry("sporecaster", 12), Map.entry("the_looter", 4), Map.entry("the_seer", 9), Map.entry("thunder_zapper", 9), Map.entry("tidal_tome", 3), Map.entry("wand_of_sparking", 3), Map.entry("golden_wand", 6), Map.entry("emerald_wand", 8))) {
+                Map.entry("redstone_coil", 8), Map.entry("shadow_rose", 11), Map.entry("sporecaster", 12), Map.entry("the_looter", 4), Map.entry("the_seer", 9), Map.entry("thunder_zapper", 9), Map.entry("wand_of_sparking", 3), Map.entry("golden_wand", 6), Map.entry("emerald_wand", 8))) {
             srv(p -> { magic(p).setMana(80); p.setItemInHand(InteractionHand.MAIN_HAND, item(T + w.getKey(), 1)); });
             sleep(400);
             srv(p -> p.gameMode.useItem(p, p.level(), p.getMainHandItem(), InteractionHand.MAIN_HAND));

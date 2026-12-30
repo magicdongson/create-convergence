@@ -8,6 +8,6 @@
     "AtmosphericsEclipseMixin", "AtmosphericsPackTypeMixin", "AtmosphericsMistMixin", "AtmosphericsCloudHoleMixin", "AtmosphericsRainSlantMixin", "AtmosphericsRainDropMixin", "AtmosphericsRainEdgeMixin", "AtmosphericsRealShadersMixin", "IrisEclipseUniformMixin", "IrisLightShapesMixin", "LateDrawsMixin",
     "SortedLabelMixin", "SortedLabelSinkMixin", "HorizonsFarTintMixin", "WeatherGlassFogMixin", "ArsSecondSkyMixin", "AtmosphericsSecondSkyMixin",
     "CopyIrisDepthMixin", "CopyWeatherGlassMixin", "CopyVeilDepthMixin", "CopySproutDepthMixin", "NtglProjectilesMixin",
-    "CopyWeatherGlassStagingMixin", "CopyForgetMixin", "NexusLibNamesMixin", "NtglListOnceMixin", "IronsCurioOnceMixin", "WaylandCursorMixin"],
+    "CopyWeatherGlassStagingMixin", "CopyForgetMixin", "NexusLibNamesMixin", "NtglListOnceMixin", "IronsCurioOnceMixin", "WaylandCursorMixin", "FastModelsBufferMixin", "FastModelsEmfMixin", "DioramaFacesMixin"],
   "injectors": {"defaultRequire": 1}
 }

@@ -15,6 +15,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -38,7 +39,8 @@ final class RecipeBook {
     private static final class Entry {
         final ItemStack out;
         final List<RecipeHolder<CraftingRecipe>> recipes = new ArrayList<>(1);
-        RecipeHolder<CraftingRecipe> ready, next;
+        /** The first that can be made; what the player chose with the recipe button goes before the others. */
+        RecipeHolder<CraftingRecipe> ready, next, chosen;
         Entry(ItemStack out) { this.out = out; }
     }
 
@@ -54,6 +56,10 @@ final class RecipeBook {
     private int x, y, h, scroll, at = -1, signature, built;
     private boolean large, scanned;
     private RecipeHolder<CraftingRecipe> ghost;
+    /** The grid is being emptied for the ghost: until then its items do not end it. */
+    private long ghostWaits;
+    /** The entry that was clicked: the recipe button goes through all of its recipes. */
+    private Entry picked;
 
     RecipeBook(NexusMenu menu) { this.menu = menu; }
 
@@ -62,7 +68,7 @@ final class RecipeBook {
     EditBox init(int x, int y, int w, int h) {
         this.x = x; this.y = y; this.h = h;
         var font = Minecraft.getInstance().font;
-        box = new EditBox(font, x + 8, y + TOP, w - 16 - 17, 14, t("nexus.book.search"));
+        box = new SearchBox(font, x + 8, y + TOP, w - 16 - 17, 14, t("nexus.book.search"));
         box.setMaxLength(80);
         box.setHint(t("nexus.search").copy().withStyle(ChatFormatting.DARK_GRAY));
         box.setValue(query);
@@ -103,6 +109,8 @@ final class RecipeBook {
     /** The server sent its recipes: after /reload they are in the same manager, and often there are just as many. */
     static void reloaded() { builtFrom = null; }
 
+    static void forgetSearch() { query = ""; }
+
     private static void build() {
         Minecraft mc = Minecraft.getInstance();
         RecipeManager m = mc.level.getRecipeManager();
@@ -133,6 +141,8 @@ final class RecipeBook {
     void tick() {
         build();
         RecipeFill.Pool pool = pool(true);
+        if (built != builds) picked = null;
+        cycle = findCycle(pool);
         int sig = pool.signature() * 2 + (large() ? 1 : 0);
         if (built != builds) { built = builds; scanned = false; at = -1; } // other entries, so none of them was looked at
         if (sig != signature || at < 0 && !scanned) { signature = sig; at = 0; }
@@ -142,6 +152,7 @@ final class RecipeBook {
         while (at < all.size() && Util.getNanos() < end) {
             Entry e = all.get(at++);
             e.next = null;
+            if (e.chosen != null && canMake(e.chosen, pool)) { e.next = e.chosen; continue; }
             for (RecipeHolder<CraftingRecipe> r : e.recipes) if (canMake(r, pool)) { e.next = r; break; }
         }
         if (at < all.size()) return;
@@ -181,6 +192,7 @@ final class RecipeBook {
         g.pose().popPose();
         if (ht) tip.lines = List.of(t(onlyReady ? "nexus.book.ready" : "nexus.book.all"), t("nexus.book.toggle").copy().withStyle(ChatFormatting.GRAY));
         ghost(g, mx, my, tip);
+        drawCycle(g, mx, my, tip);
         int top = y + TOP + 18;
         if (shown.isEmpty()) {
             if (scanned) g.drawWordWrap(Minecraft.getInstance().font, t(query.isBlank() ? "nexus.book.none" : "nexus.search.none"), x + 8, top + 3, 86, Ui.dim());
@@ -231,7 +243,7 @@ final class RecipeBook {
     /** The recipe that was clicked without having the items, drawn faintly in the empty grid. */
     private void ghost(GuiGraphics g, int mx, int my, PageBuilder.Tip tip) {
         if (ghost == null) return;
-        for (Slot s : grid()) if (s.hasItem()) { ghost = null; return; }
+        for (Slot s : grid()) if (s.hasItem()) { if (Util.getMillis() > ghostWaits) ghost = null; return; }
         RecipeFill.Plan p = RecipeFill.plan(ghost.value(), true);
         RecipeFill.Pool pool = pool(false);
         for (int i = 0; i < p.cell().length; i++) {
@@ -254,6 +266,7 @@ final class RecipeBook {
     // ---- input ----
 
     boolean click(double mx, double my, int button) {
+        if (clickCycle(mx, my, button)) return true;
         if (button == 0 && Ui.in(mx, my, toggleX(), y + TOP - 1, 16, 16)) {
             onlyReady = !onlyReady;
             scroll = 0;
@@ -270,16 +283,141 @@ final class RecipeBook {
         if (button == 1) {
             if (ModList.get().isLoaded("emi")) Emi.show(e.out);
         } else if (e.ready == null) {
-            ghost = e.recipes.get(0);
+            picked = e;
+            ghost = e.chosen != null ? e.chosen : e.recipes.get(0);
         } else {
-            ghost = null;
-            boolean most = net.minecraft.client.gui.screens.Screen.hasShiftDown();
-            if (terminal()) { TerminalCompat.fill(e.ready.id(), most); return true; }
-            CompoundTag d = new CompoundTag();
-            d.putString("id", e.ready.id().toString());
-            d.putBoolean("most", most);
-            PacketDistributor.sendToServer(new Net.Data(menu.containerId, "recipe", NexusMenu.G_CRAFT, d));
+            picked = e;
+            fill(e.ready.id(), net.minecraft.client.gui.screens.Screen.hasShiftDown());
         }
+        return true;
+    }
+
+    private void fill(ResourceLocation id, boolean most) {
+        ghost = null;
+        if (terminal()) { choose(id); TerminalCompat.fill(id, most); return; }
+        CompoundTag d = new CompoundTag();
+        d.putString("id", id.toString());
+        d.putBoolean("most", most);
+        PacketDistributor.sendToServer(new Net.Data(menu.containerId, "recipe", NexusMenu.G_CRAFT, d));
+    }
+
+    // ---- the recipe button ----
+
+    private void choose(ResourceLocation id) {
+        var con = Minecraft.getInstance().getConnection();
+        if (con != null && con.hasChannel(Net.Choose.TYPE)) PacketDistributor.sendToServer(new Net.Choose(menu.containerId, id));
+    }
+
+    /** What the button goes through. results: other things from the same items; else other recipes for the same thing. */
+    private record Cycle(boolean results, List<RecipeHolder<CraftingRecipe>> recipes, List<Component> names, List<Boolean> can, int at, Entry entry) {}
+
+    private Cycle cycle;
+    private RecipeHolder<CraftingRecipe> want;
+    private long wantUntil;
+
+    private ItemStack result() {
+        List<Slot> l = terminal() ? menu.slotsOf(NexusMenu.G_TERMINAL_CRAFT) : List.of(menu.slots.get(NexusMenu.RESULT));
+        return l.isEmpty() ? ItemStack.EMPTY : l.get(0).getItem();
+    }
+
+    private Entry entry(ItemStack out) {
+        if (picked != null && ItemStack.isSameItemSameComponents(picked.out, out)) return picked;
+        if (last != null && ItemStack.isSameItemSameComponents(lastOf, out)) return last;
+        lastOf = out.copy();
+        last = null;
+        for (Entry e : all) if (ItemStack.isSameItemSameComponents(e.out, out)) { last = e; break; }
+        return last;
+    }
+    private Entry last;
+    private ItemStack lastOf = ItemStack.EMPTY;
+
+    /** Null when there is nothing to choose: then there is no button. */
+    private Cycle findCycle(RecipeFill.Pool pool) {
+        large = large();
+        if (Util.getMillis() > wantUntil) want = null;
+        List<ItemStack> cells = grid().stream().map(Slot::getItem).toList();
+        boolean waiting = ghost != null && Util.getMillis() <= ghostWaits;
+        if (ghost != null && (waiting || cells.stream().allMatch(ItemStack::isEmpty))) return picked == null ? null : recipes(picked, ghost, null, pool, true);
+        if (cells.size() < 9 || cells.stream().allMatch(ItemStack::isEmpty)) return null;
+        ItemStack out = result();
+        List<RecipeCycle.Option> l = RecipeCycle.results(cells, 3, 3);
+        int at = RecipeCycle.at(l, out);
+        if (at < 0) return null;
+        if (l.size() > 1) {
+            var all = l.stream().map(RecipeCycle.Option::recipe).toList();
+            if (want != null && all.contains(want) && all.indexOf(want) != at) at = all.indexOf(want); else want = null;
+            return new Cycle(true, all, l.stream().map(o -> RecipeCycle.name(o.out())).toList(), null, at, null);
+        }
+        Entry e = entry(out);
+        if (e == null || e.recipes.size() < 2) return null;
+        var in = net.minecraft.world.item.crafting.CraftingInput.of(3, 3, cells);
+        var level = Minecraft.getInstance().level;
+        RecipeHolder<CraftingRecipe> now = want != null && e.recipes.contains(want) ? want : e.chosen != null && e.chosen.value().matches(in, level) ? e.chosen : null;
+        if (now == null) for (var r : e.recipes) if (r.value().matches(in, level)) { now = r; break; }
+        return now == null ? null : recipes(e, now, in, pool, picked == e);
+    }
+
+    /** @param every also those there are no items for: the player asked for this result in the book. Else only what the button could lay out at once */
+    private Cycle recipes(Entry e, RecipeHolder<CraftingRecipe> now, net.minecraft.world.item.crafting.CraftingInput in, RecipeFill.Pool pool, boolean every) {
+        List<RecipeHolder<CraftingRecipe>> l = new ArrayList<>();
+        List<Component> names = new ArrayList<>();
+        List<Boolean> can = new ArrayList<>();
+        for (var r : e.recipes) {
+            boolean ok = canMake(r, pool);
+            if (r != now && (!ok && !every || RecipeFill.plan(r.value(), true) == null || in != null && r.value().matches(in, Minecraft.getInstance().level))) continue;
+            l.add(r);
+            names.add(ingredients(r.value()));
+            can.add(ok);
+        }
+        return l.size() < 2 ? null : new Cycle(false, l, names, can, l.indexOf(now), e);
+    }
+
+    /** "Bamboo", or "Iron Ingot, Stick" */
+    private static Component ingredients(CraftingRecipe r) {
+        List<String> l = new ArrayList<>();
+        for (Ingredient i : r.getIngredients()) {
+            ItemStack[] any = i.getItems();
+            if (any.length == 0) continue;
+            String s = any[0].getHoverName().getString() + (any.length > 1 ? " +" + (any.length - 1) : "");
+            if (!l.contains(s)) l.add(s);
+        }
+        return Component.literal(String.join(", ", l.size() > 3 ? l.subList(0, 3) : l) + (l.size() > 3 ? ", ..." : ""));
+    }
+
+    private static final int CYCLE_W = 30;
+    private int cycleX() { return x + 85 - CYCLE_W / 2; }
+    private int cycleY() { return y + NexusScreen.GRID_Y + 24; }
+
+    private void drawCycle(GuiGraphics g, int mx, int my, PageBuilder.Tip tip) {
+        if (cycle == null) return;
+        boolean over = Ui.in(mx, my, cycleX(), cycleY(), CYCLE_W, RecipeCycle.H);
+        Ui.button(g, cycleX(), cycleY(), CYCLE_W, RecipeCycle.H, false, over);
+        RecipeCycle.face(g, cycleX(), cycleY(), CYCLE_W, cycle.at, cycle.recipes.size(), over ? Ui.accent() : Ui.text());
+        if (over) tip.lines = RecipeCycle.tip(cycle.results ? "nexus.cycle.results" : "nexus.cycle.recipes", cycle.names, cycle.at, cycle.can);
+    }
+
+    private boolean clickCycle(double mx, double my, int button) {
+        if (cycle == null || button > 1 || !Ui.in(mx, my, cycleX(), cycleY(), CYCLE_W, RecipeCycle.H)) return false;
+        Ui.click();
+        int to = Math.floorMod(cycle.at + (button == 0 ? 1 : -1), cycle.recipes.size());
+        RecipeHolder<CraftingRecipe> r = cycle.recipes.get(to);
+        wantUntil = Util.getMillis() + 1000;
+        want = r;
+        if (cycle.results) choose(r.id());
+        else {
+            picked = cycle.entry;
+            picked.chosen = r;
+            if (cycle.can.get(to)) { ghostWaits = 0; fill(r.id(), false); }
+            else {
+                if (grid().stream().anyMatch(Slot::hasItem)) {
+                    if (terminal()) TerminalCompat.clearGrid(menu);
+                    else PacketDistributor.sendToServer(new Net.Action(menu.containerId, "return_grid", "", 0));
+                    ghostWaits = wantUntil;
+                }
+                ghost = r;
+            }
+        }
+        cycle = new Cycle(cycle.results, cycle.recipes, cycle.names, cycle.can, to, cycle.entry); // shown at once; the server's answer comes with the next ticks
         return true;
     }
 

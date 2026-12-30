@@ -42,7 +42,7 @@ Work of step 3 starts when the lead says so in your chat.
 
 ## Computer load
 The PC has 32 GB, and the user works and plays on it.
-- **Do not start Minecraft, a test server or a full-pack run.** There is one test slot, and the lead hands it out by message. It needs 10 GB free.
+- **Do not start Minecraft or a test server on this PC.** Test games run on the user's server box through `srv.sh`, one at a time, with at most 14 GB of memory and 8 threads (both set by the user).
 - One heavy script at a time. No more than one subagent at once. Stop only what you started.
 
 ## Facts

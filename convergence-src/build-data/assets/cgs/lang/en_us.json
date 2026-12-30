@@ -1,4 +1,12 @@
 {
+  "item.cgs.axe_stone": "Stone Pneumatic Axe Head",
+  "item.cgs.hammer_stone": "Stone Pneumatic Hammer Head",
+  "item.cgs.axe_iron": "Iron Pneumatic Axe Head",
+  "item.cgs.hammer_iron": "Iron Pneumatic Hammer Head",
+  "item.cgs.axe_diamond": "Diamond Pneumatic Axe Head",
+  "item.cgs.hammer_diamond": "Diamond Pneumatic Hammer Head",
+  "item.cgs.axe_netherite": "Netherite Pneumatic Axe Head",
+  "item.cgs.hammer_netherite": "Netherite Pneumatic Hammer Head",
   "item.cgs.flintlock": "Gunsmith's Flintlock",
   "item.cgs.revolver": "Gunsmith's Revolver",
   "item.cgs.shotgun": "Gunsmith's Shotgun",

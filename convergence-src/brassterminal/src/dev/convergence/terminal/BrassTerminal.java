@@ -26,7 +26,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
 
-/** Brass Terminal: a Create-styled storage network. Storage Links connect Item Vaults, chests and barrels to a terminal. */
+/** Brass Terminal: a Create-styled storage network. Storage Links and Storage Pipes connect Item Vaults, chests and barrels to a terminal. */
 @Mod(BrassTerminal.MODID)
 public final class BrassTerminal {
     public static final String MODID = "brassterminal";
@@ -44,11 +44,13 @@ public final class BrassTerminal {
             () -> new TerminalBlock(casing().lightLevel(s -> 7), false));
     public static final DeferredBlock<TerminalBlock> CRAFTING_TERMINAL = BLOCKS.register("crafting_terminal",
             () -> new TerminalBlock(casing().lightLevel(s -> 7), true));
-    public static final DeferredBlock<Block> LINK = BLOCKS.register("storage_link", () -> new Block(casing()));
+    public static final DeferredBlock<LinkBlock> LINK = BLOCKS.register("storage_link", () -> new LinkBlock(casing().noOcclusion()));
+    public static final DeferredBlock<PipeBlock> PIPE = BLOCKS.register("storage_pipe", () -> new PipeBlock(casing().strength(1.5f, 6f).noOcclusion()));
 
     public static final DeferredItem<BlockItem> TERMINAL_ITEM = ITEMS.registerSimpleBlockItem(TERMINAL);
     public static final DeferredItem<BlockItem> CRAFTING_TERMINAL_ITEM = ITEMS.registerSimpleBlockItem(CRAFTING_TERMINAL);
     public static final DeferredItem<BlockItem> LINK_ITEM = ITEMS.registerSimpleBlockItem(LINK);
+    public static final DeferredItem<BlockItem> PIPE_ITEM = ITEMS.registerSimpleBlockItem(PIPE);
 
     @SuppressWarnings("DataFlowIssue")
     public static final Supplier<BlockEntityType<TerminalBlockEntity>> TERMINAL_BE = BLOCK_ENTITIES.register("terminal",
@@ -71,6 +73,7 @@ public final class BrassTerminal {
         container.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
         modBus.addListener(BrassTerminal::payloads);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Balance::attributes);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Pipes::loaded);
         modBus.addListener(BrassTerminal::tabs);
         if (FMLEnvironment.dist.isClient()) dev.convergence.terminal.client.ClientSetup.init(modBus, container);
     }
@@ -93,6 +96,7 @@ public final class BrassTerminal {
             e.accept(TERMINAL_ITEM);
             e.accept(CRAFTING_TERMINAL_ITEM);
             e.accept(LINK_ITEM);
+            e.accept(PIPE_ITEM);
         }
     }
 
@@ -103,7 +107,7 @@ public final class BrassTerminal {
         static {
             var b = new ModConfigSpec.Builder();
             b.comment("Brass Terminal storage network.").push("network");
-            RANGE = b.comment("How far (in blocks, from the terminal) a network may reach through Storage Links.").defineInRange("range", 64, 4, 256);
+            RANGE = b.comment("How far (in blocks, from the terminal) a network may reach through Storage Links and Storage Pipes.").defineInRange("range", 64, 4, 256);
             MAX_INVENTORIES = b.comment("Most inventories one terminal can use.").defineInRange("maxInventories", 256, 1, 4096);
             REFRESH_TICKS = b.comment("How often (ticks) an open terminal rescans the network and refreshes its view.").defineInRange("refreshTicks", 10, 2, 200);
             b.pop();

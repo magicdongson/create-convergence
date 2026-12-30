@@ -204,6 +204,50 @@
 		{
 			dependencies: ["5B344697FA1331D1", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
+			id: "2CCEDC781881E691"
+			optional: true
+			rewards: [
+				{
+					count: 18
+					id: "762C31EAE15E67F9"
+					item: {
+						count: 1
+						id: "create:brass_nugget"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "3DBF2A86CD0F9641"
+					item: {
+						count: 1
+						id: "wildorchard:orange"
+					}
+					type: "item"
+				}
+				{
+					id: "7D93C2963AB61DD2"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "384BC62C9F31ADE1"
+					item: {
+						count: 1
+						id: "brassterminal:storage_pipe"
+					}
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -3.2d
+		}
+		{
+			dependencies: ["5B344697FA1331D1", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			icon: {
 				id: "minecraft:chest"
 			}

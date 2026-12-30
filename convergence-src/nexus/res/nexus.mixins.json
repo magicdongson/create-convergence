@@ -2,7 +2,7 @@
   "required": true,
   "package": "dev.convergence.nexus.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["OpenersCounterMixin", "OffhandMixin", "HealSpellMixin", "AreaHealMixin", "GreaterHealMixin", "InventoryMixin", "PlayerMixin", "BodyToolsServerMixin", "HeldRemovalMixin", "QuietUseMixin", "QuietPlayerMixin", "QuietShulkerMixin", "QuietPiglinMixin", "QuietLevelMixin"],
-  "client": ["MouseTweaksMixin", "SortedMixin", "SortedServerMixin", "SortedPlanMixin", "SortedLearnMixin", "SortedGlanceMixin", "SortedQuietMixin", "HotbarKeysMixin", "HotbarMixin", "ItemPhysicMixin", "KeyMappingAccess", "OptionsMixin", "BodyHudMixin", "TemperatureHudMixin", "SkillConfirmMixin", "WeaponsOnBackMixin", "BodyToolsMixin", "OthersWeaponsMixin", "BackpackUnderTankMixin", "HelmetUnderHatMixin", "StrawHatMixin", "CuriosityBandMixin"],
+  "mixins": ["ChosenRecipeMixin", "ChosenRemainsMixin", "ChosenRecipeOthersMixin", "ChosenRecipeLecternMixin", "OpenersCounterMixin", "OffhandMixin", "HealSpellMixin", "AreaHealMixin", "GreaterHealMixin", "InventoryMixin", "PlayerMixin", "BodyToolsServerMixin", "HeldRemovalMixin", "QuietUseMixin", "QuietPlayerMixin", "QuietShulkerMixin", "QuietPiglinMixin", "QuietLevelMixin"],
+  "client": ["MouseTweaksMixin", "SortedMixin", "SortedServerMixin", "SortedPlanMixin", "SortedLearnMixin", "SortedGlanceMixin", "SortedQuietMixin", "HotbarKeysMixin", "HotbarMixin", "ItemPhysicMixin", "KeyMappingAccess", "OptionsMixin", "BodyHudMixin", "TemperatureHudMixin", "SkillConfirmMixin", "WeaponsOnBackMixin", "BodyToolsMixin", "OthersWeaponsMixin", "BackpackUnderTankMixin", "HelmetUnderHatMixin", "StrawHatMixin", "CuriosityBandMixin", "GreenhouseCardMixin", "InfoCardMixin", "EffectRowsMixin"],
   "injectors": {"defaultRequire": 1}
 }

@@ -72,7 +72,8 @@ public final class NexusClient {
         }));
         NeoForge.EVENT_BUS.register(NexusClient.class);
         NeoForge.EVENT_BUS.addListener(ClearButton::add);
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RecipesUpdatedEvent e) -> RecipeBook.reloaded());
+        NeoForge.EVENT_BUS.addListener(CycleButton::add);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RecipesUpdatedEvent e) -> { RecipeBook.reloaded(); RecipeCycle.reloaded(); });
         // the last one to look at a tooltip: other mods, Flavor Buffs too, add their effects as late as they can
         bus.addListener((net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent e) -> e.enqueueWork(() -> NeoForge.EVENT_BUS.register(Descriptions.class)));
         dev.convergence.nexus.client.tools.ToolHud.init();
@@ -240,6 +241,7 @@ public final class NexusClient {
         while (OPEN_PACK.consumeClick()) if (mc.screen == null) open("backpacks");
         Screen s = mc.screen;
         if (s == null) wantOriginal = false;
+        if (s == null && trip == Trip.NONE) NexusScreen.forgetSearch(); // on a trip the player comes back to the same inventory
         if (trip == Trip.LEAVING) {
             if (s != null && !(s instanceof NexusScreen)) trip = Trip.AWAY;
             else if (++tripTicks > 40) trip = Trip.NONE;

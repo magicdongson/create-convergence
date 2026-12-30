@@ -82,6 +82,7 @@ final class Fights {
         if (!(boss.level() instanceof ServerLevel level) || e.getNewDamage() <= 0 || !Config.ENABLED.get() || Kinds.of(boss) == null) return;
         GameProfile who = player(level.getServer(), e.getSource().getEntity(), 0);
         if (who == null) who = player(level.getServer(), e.getSource().getDirectEntity(), 0);
+        if (who == null) who = profile(level.getServer(), Blame.player(boss, e.getSource()));
         if (who == null) return;
         CompoundTag all = boss.getPersistentData().getCompound(KEY);
         long now = level.getGameTime();
@@ -105,11 +106,15 @@ final class Fights {
         if (e instanceof OwnableEntity o) {
             if (o.getOwner() instanceof Entity x && x != e) return player(server, x, deep + 1);
             UUID id = o.getOwnerUUID();  // the owner is elsewhere or away
-            if (id == null) return null;
-            ServerPlayer p = server.getPlayerList().getPlayer(id);
-            return p != null ? p.getGameProfile() : server.getProfileCache() == null ? null : server.getProfileCache().get(id).orElse(null);
+            return profile(server, id);
         }
         return e instanceof TraceableEntity t && t.getOwner() != e ? player(server, t.getOwner(), deep + 1) : null;
+    }
+
+    private static GameProfile profile(MinecraftServer server, UUID id) {
+        if (id == null) return null;
+        ServerPlayer p = server.getPlayerList().getPlayer(id);
+        return p != null ? p.getGameProfile() : server.getProfileCache() == null ? null : server.getProfileCache().get(id).orElse(null);
     }
 
     @SubscribeEvent

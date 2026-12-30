@@ -359,11 +359,11 @@
 	#Moves the info card (the wind, weather and instrument readouts shown mid-screen) sideways, in GUI pixels from where it is put. It is kept on the screen.
 	# Default: 0
 	# Range: -600 ~ 600
-	infoCardOffsetX = 0
+	infoCardOffsetX = -600
 	#Moves the info card up (negative) or down, in GUI pixels from where it is put: just under the crosshair.
 	# Default: 0
 	# Range: -400 ~ 400
-	infoCardOffsetY = 0
+	infoCardOffsetY = -400
 	#How solid the info card is drawn. Lower lets the world show through it.
 	# Default: 1.0
 	# Range: 0.2 ~ 1.0

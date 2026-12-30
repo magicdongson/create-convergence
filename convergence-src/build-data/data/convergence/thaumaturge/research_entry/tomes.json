@@ -1,0 +1,49 @@
+{
+  "category": "convergence:convergence_arcana",
+  "name": "research.convergence.tomes.title",
+  "parents": [
+    "convergence:cloth",
+    "~thaumaturge:focus_beam",
+    "~thaumaturge:focus_elemental"
+  ],
+  "column": 4,
+  "row": 3,
+  "icons": [
+    "throwback:soul_tome",
+    "throwback:tidal_tome"
+  ],
+  "stages": [
+    {
+      "text": "research.convergence.tomes.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.convergence.tomes.stage_1",
+      "recipes": [
+        "convergence:infusion/tome_soul_to_focus",
+        "convergence:infusion/tome_tidal_to_focus"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

@@ -20,6 +20,9 @@ public final class Plugin implements IMixinConfigPlugin {
         if (mixin.endsWith("ExmiUpgradeOrbMixin")) return LoadingModList.get().getModFileById("extra_mod_integrations_irons_spellbooks") != null;
         boolean glass = LoadingModList.get().getModFileById("weatherglass") != null;
         boolean iris = LoadingModList.get().getModFileById("iris") != null;
+        if (mixin.endsWith("FastModelsEmfMixin")) return LoadingModList.get().getModFileById("entity_model_features") != null;
+        if (mixin.endsWith("DioramaFacesMixin")) return LoadingModList.get().getModFileById("diorama") != null;
+        if (mixin.endsWith("FastModelsBufferMixin")) return iris && LoadingModList.get().getModFileById("sodium") != null;
         if (!iris && (mixin.endsWith("IrisLightShapesMixin") || mixin.endsWith("LateDrawsMixin") || mixin.endsWith("IrisEclipseUniformMixin") || mixin.endsWith("AtmosphericsEclipseMixin") || mixin.endsWith("AtmosphericsPackTypeMixin") || mixin.endsWith("AtmosphericsMistMixin") || mixin.endsWith("AtmosphericsRealShadersMixin"))) return false;
         if (mixin.contains(".Irons")) return LoadingModList.get().getModFileById("irons_spellbooks") != null;
         if (mixin.contains(".Ntgl")) return LoadingModList.get().getModFileById("ntgl") != null;

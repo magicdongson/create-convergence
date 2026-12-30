@@ -178,6 +178,58 @@ final class PaneWeather {
         }
     }
 
+    /** Oak vertical stairs with a pane at each narrow end: every direction, normal and framed panes, the pane placed after or before the stairs. */
+    static void tips() throws Exception {
+        room();
+        srv(p -> { for (BlockPos b : BlockPos.betweenClosed(o.offset(-14, 0, -14), o.offset(14, 14, 14))) p.serverLevel().setBlock(b, Blocks.AIR.defaultBlockState(), 2); });
+        biome("minecraft:plains");
+        var f = net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
+        var cube = Hidden.one("framed_cube");
+        String[] kinds = {"plain", "plain_first", "framed", "framed_first"};
+        Direction[] faces = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
+        var ends = new Direction[4][];
+        for (int i = 0; i < 4; i++) {
+            var shape = Hidden.one("framed_vertical_stairs").setValue(f, faces[i]);
+            var box = shape.getShape(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+            ends[i] = Direction.Plane.HORIZONTAL.stream().filter(d -> !net.minecraft.world.level.block.Block.isFaceFull(box, d)).toArray(Direction[]::new);
+            check("vertical stairs " + faces[i] + " have two narrow ends: " + java.util.Arrays.toString(ends[i]), ends[i].length == 2);
+            for (int k = 0; k < 4; k++) for (int y = 0; y < 2; y++) {
+                BlockPos c = o.offset(-9 + 6 * i, y, -9 + 6 * k);
+                if (k % 2 == 0) Hidden.framed(c, shape, "minecraft:oak_planks");
+                for (Direction d : ends[i]) if (k < 2) Hidden.real(c.relative(d), GP); else Hidden.framed(c.relative(d), cube, GP);
+                if (k % 2 == 1) Hidden.framed(c, shape, "minecraft:oak_planks");
+            }
+        }
+        sleep(3000);
+        for (int i = 0; i < 4; i++) for (int k = 0; k < 4; k++) for (int y = 0; y < 2; y++) for (Direction d : ends[i]) {
+            BlockPos at = o.offset(-9 + 6 * i, y, -9 + 6 * k).relative(d); int kk = k;
+            Boolean joined = client(() -> {
+                if (kk < 2) return mc.level.getBlockState(at).getValue(net.minecraft.world.level.block.PipeBlock.PROPERTY_BY_DIRECTION.get(d.getOpposite()));
+                var parts = dev.convergence.builderlinks.Thin.parts(dev.convergence.builderlinks.Thin.at(mc.level, at));
+                return parts != null && (dev.convergence.builderlinks.Thin.mask(mc.level, at, parts, parts.get(0)) >> d.getOpposite().get2DDataValue() & 1) == 1;
+            });
+            check(kinds[k] + " pane holds on to stairs " + faces[i] + ", end " + d + ", height " + y, joined);
+        }
+        run(() -> { FogCover.devHeld = true; FogCover.set(0); FilmSprites.setFrost(0); });
+        sky(5000, false); redraw();
+        String tag = "tip" + System.getProperty("nexustest.part", "") + "_";
+        for (int k = 0; k < 4; k += 2) for (int i = 0; i < 4; i++) near(i, k, ends[i], 1.9, tag + kinds[k] + "_" + faces[i].getName());
+        for (int k = 0; k < 4; k += 2) { // straight down on the end, then level with it
+            double x = -9 + .5, z = -9 + 6 * k + .5; Direction d = ends[0][0];
+            view(x + d.getStepX() * .5, 1.7, z + d.getStepZ() * .5, 0, 90, tag + kinds[k] + "_above");
+            Direction q = ends[0][1];
+            view(x + d.getStepX() * .5 + q.getStepX() * 2.2, -.6, z + d.getStepZ() * .5 + q.getStepZ() * 2.2, q.getOpposite().toYRot(), 0, tag + kinds[k] + "_level");
+        }
+        biome("minecraft:snowy_plains"); sky(5000, true); run(() -> { FogCover.set(1); FilmSprites.setFrost(1); }); redraw();
+        for (int k = 0; k < 4; k += 2) near(0, k, ends[0], 1.9, tag + kinds[k] + "_frost");
+        run(() -> { FogCover.devHeld = false; mc.options.hideGui = false; });
+    }
+    /** From the corner that the stairs leave free, where both ends are seen. */
+    private static void near(int i, int k, Direction[] ends, double far, String name) throws Exception {
+        double x = ends[0].getStepX() + ends[1].getStepX(), z = ends[0].getStepZ() + ends[1].getStepZ();
+        view(-9 + 6 * i + .5 + x * far, .9, -9 + 6 * k + .5 + z * far, (float) Math.toDegrees(Math.atan2(x, -z)), 30, name);
+    }
+
     static void main() throws Exception {
         room();
         var cube = Hidden.one("framed_cube");

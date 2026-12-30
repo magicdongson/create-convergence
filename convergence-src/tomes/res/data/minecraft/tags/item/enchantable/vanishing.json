@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "throwback:soul_tome",
+      "required": false
+    },
+    {
+      "id": "throwback:tidal_tome",
+      "required": false
+    }
+  ]
+}

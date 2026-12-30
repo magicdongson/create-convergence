@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/brass"
+    },
+    "G": {
+      "item": "minecraft:green_stained_glass_pane"
+    }
+  },
+  "result": {
+    "id": "brassterminal:storage_pipe",
+    "count": 4
+  }
+}

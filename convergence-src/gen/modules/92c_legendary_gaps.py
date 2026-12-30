@@ -67,7 +67,7 @@ def build(g):
         g.need(*[LM + i for i in items])
         g.tag("item", f"irons_spellbooks:{school}_focus", [LM + i for i in items])
 
-    # the Void Sword's gem had no source: the Enchanting Apparatus makes one from enderitium
+    # the Void Greatsword's gem had no source: the Enchanting Apparatus makes one from enderitium
     g.need(LM + "void_gem", "cataclysm:void_jaw", AN + "manipulation_essence")
     g.write("convergence:apparatus/void_gem", {"type": AN + "enchanting_apparatus", "keepNbtOfReagent": False, "sourceCost": 2000,
         "reagent": g.I(LM + "enderitium_gem"), "result": {"count": 1, "id": LM + "void_gem"},

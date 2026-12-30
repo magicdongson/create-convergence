@@ -68,19 +68,22 @@ public final class StorageNetwork {
         visited.add(origin);
         while (!queue.isEmpty()) {
             BlockPos pos = queue.poll();
+            BlockState self = level.getBlockState(pos);
             for (Direction d : Direction.values()) {
+                if (!Pipes.open(self, d)) continue;
                 BlockPos n = pos.relative(d);
-                if (!visited.add(n) || n.distManhattan(origin) > range || !level.isLoaded(n)) continue;
+                if (visited.contains(n) || n.distManhattan(origin) > range || !level.isLoaded(n)) continue;
                 BlockState st = level.getBlockState(n);
-                if (st.getBlock() instanceof TerminalBlock || st.is(BrassTerminal.LINK.get())) {
-                    queue.add(n);
+                if (Pipes.isNetwork(st)) {
+                    if (Pipes.joined(self, st, d)) { // else another side of it may still be open to us
+                        visited.add(n);
+                        queue.add(n);
+                    }
                     continue;
                 }
-                if (st.isAir() || st.is(BrassTerminal.EXCLUDED)) continue;
                 BlockEntity be = level.getBlockEntity(n);
-                IItemHandler h = level.getCapability(Capabilities.ItemHandler.BLOCK, n, st, be, d.getOpposite());
-                if (h == null || h.getSlots() == 0) continue;
-                if (!storages.add(storageKey(n, st, be))) continue;
+                IItemHandler h = Pipes.storage(level, n, st, be, d.getOpposite());
+                if (h == null || !storages.add(storageKey(n, st, be))) continue;
                 net.add(h, be instanceof IMultiBlockEntityContainer mb && mb.getController() != null ? mb.getController() : n, be);
                 if (net.handlers.size() >= max) return net;
             }

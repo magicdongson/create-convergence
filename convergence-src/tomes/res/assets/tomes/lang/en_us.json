@@ -1,0 +1,11 @@
+{
+  "death.attack.tomes.soul_fire": "%1$s was burned from an open tome",
+  "death.attack.tomes.soul_fire.player": "%1$s was burned by %2$s's Soul Tome",
+  "death.attack.tomes.tide": "%1$s was swept away from an open tome",
+  "death.attack.tomes.tide.player": "%1$s was swept away by %2$s's Tidal Tome",
+  "tomes.no_mana": "Not enough mana for the %s",
+  "tomes.tip.tidal": "§7A jet of water, §e14 blocks§7 far. Pushes, puts out fires, and does §6half more§7 to what cannot stand water",
+  "tomes.tip.translate": "§7Its knowledge can be translated:",
+  "tomes.tip.soul.1": "§7Fire Breath (Iron's), Flare (Ars Nouveau), a focus of spraying fire (Thaumaturge)",
+  "tomes.tip.tidal.1": "§7Ray of Frost (Iron's), Cold Snap (Ars Nouveau), a focus of a cold beam (Thaumaturge)"
+}

@@ -21,7 +21,7 @@ Generator code: `convergence-src/gen/modules/92c_legendary_gaps.py` (new) and `9
 | Gear | 14 recipes are built in Mechanical Crafters: Axe of Lightning, Monstrous Anchor, Fiery Jaw, Sand Cannon, Chorus Cannon, Atmospheric Boots, Blastproof Helmet, Withered Scythe, Withered Ribcage, Atom Splitter, Tesseract, Buckler of Annihilation, Ender Anchor, Annihilator template |
 | Drops used elsewhere | Cloud Rod: Ars Nouveau Ring of Jumping. Bottle of Annihilation: Ars Jar of Voiding and Iron's Artifice Singularity Charge. Eye Crystal: Occultism Staff of True Sight. Enderitium Ingot: Create: Thaumaturgy Mirror Gate and beacons |
 | Iron's Spells | Seven schools accept a Legendary Monsters drop as a focus |
-| Void Sword | Its Void Gem had no source. An Ars Enchanting Apparatus now makes it |
+| Void Greatsword | Its Void Gem had no source. An Ars Enchanting Apparatus now makes it |
 | Broken or missing recipes | Cobbled enderstone smelted into itself. Cloud blocks, cloud bricks and the ancient dripstone pillar had no recipe or block drop |
 | Enderitium | Ore drops 1 to 3 gems and accepts Fortune; crushing gives 3 or 4. Common `c:` tags added |
 | Loot | Cloud Golem: always a rune and 2 to 4 rods, boots at 20% (they were certain). Eight lair chests also hold some items from the rest of the pack |
@@ -31,7 +31,7 @@ Generator code: `convergence-src/gen/modules/92c_legendary_gaps.py` (new) and `9
 | Balance | Soul Great Sword damage x0.85 in `legendary_monsters-common.toml`: it never breaks and an Overworld boss always drops it. Everything else sits within Cataclysm's range |
 | Hidden from EMI/JEI | Guide book, the unfinished Sharp Battle Axe, and creative-only lair blocks and traps |
 | Texture | Chorus Mask recoloured in the Convergence Fixes pack; the rest of the mod was already in the Ashen bundle |
-| Quests (`legends` chapter) | New: Somber Key, Eye Crystal, Void Sword. Texts updated for the Cloud Golem, its boots and enderitium. Rewards were not designed here; the three use the engine's defaults |
+| Quests (`legends` chapter) | New: Somber Key, Eye Crystal, Void Greatsword. Texts updated for the Cloud Golem, its boots and enderitium. Rewards were not designed here; the three use the engine's defaults |
 
 ## Tested
 - On the current base: `gen/run.py` (3,272 recipes), `validate.py`, `quest_flow.py`, `dupe_check.py`, `gen_quests.py` and `package.py`.
@@ -49,7 +49,7 @@ Generator code: `convergence-src/gen/modules/92c_legendary_gaps.py` (new) and `9
 - Natural spawning of Choruslings and Bombers, and the armor insulation values.
 
 ## Notes
-- Thaumaturge also has an item named "Void Sword". Both keep their names.
+- Thaumaturge also has an item named "Void Sword". This mod's is now called "Void Greatsword".
 - The Annihilator Chestplate gives about 4 seconds of invulnerability every 20 seconds below half health. That is fixed in the mod's code, so it stays.
 - When merging, regenerate `build-data`, the quests and the convergence jar instead of merging those files by hand.
 

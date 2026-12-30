@@ -2,6 +2,7 @@
   "values": [
     "brassterminal:storage_terminal",
     "brassterminal:crafting_terminal",
-    "brassterminal:storage_link"
+    "brassterminal:storage_link",
+    "brassterminal:storage_pipe"
   ]
 }

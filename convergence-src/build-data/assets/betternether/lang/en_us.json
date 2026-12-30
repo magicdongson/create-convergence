@@ -5,5 +5,17 @@
   "block.betternether.jungle_grass": "Nether Jungle Grass",
   "block.betternether.obsidian_bricks": "Polished Obsidian Bricks",
   "block.betternether.obsidian_bricks_slab": "Polished Obsidian Brick Slab",
-  "block.betternether.obsidian_bricks_stairs": "Polished Obsidian Brick Stairs"
+  "block.betternether.obsidian_bricks_stairs": "Polished Obsidian Brick Stairs",
+  "block.betternether.smoker": "Smoker Plant",
+  "block.betternether.oak_chair": "Rustic Oak Chair",
+  "block.betternether.spruce_chair": "Rustic Spruce Chair",
+  "block.betternether.birch_chair": "Rustic Birch Chair",
+  "block.betternether.jungle_chair": "Rustic Jungle Chair",
+  "block.betternether.acacia_chair": "Rustic Acacia Chair",
+  "block.betternether.dark_oak_chair": "Rustic Dark Oak Chair",
+  "block.betternether.mangrove_chair": "Rustic Mangrove Chair",
+  "block.betternether.cherry_chair": "Rustic Cherry Chair",
+  "block.betternether.bamboo_chair": "Rustic Bamboo Chair",
+  "block.betternether.crimson_chair": "Rustic Crimson Chair",
+  "block.betternether.warped_chair": "Rustic Warped Chair"
 }

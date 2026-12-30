@@ -7,7 +7,7 @@ modId="brassterminal"
 version="1.0.0"
 displayName="Brass Terminal"
 authors="Generated for this instance"
-description='''A Create-styled storage network: Storage Links connect Item Vaults, chests and barrels to a Storage Terminal or Crafting Terminal with search, sorting and a network-refilling crafting grid.'''
+description='''A Create-styled storage network: Storage Links and Brass Storage Pipes connect Item Vaults, chests and barrels to a Storage Terminal or Crafting Terminal with search, sorting and a network-refilling crafting grid.'''
 
 [[dependencies.brassterminal]]
 modId="neoforge"

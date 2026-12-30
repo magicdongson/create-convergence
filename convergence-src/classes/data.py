@@ -47,7 +47,7 @@ WEAPONS = {
 SPEARS = ["storm_spear", "blood_gold_spear"]  # they may charge; Fight Club gives no throw to a weapon of another mod
 LONGSWORDS = ["eviscerator", "seismic_blade"]  # two-handed, without a right click: they spin
 # damage of one shot. The Soul Tome shot 4.5 every 0.16 seconds, and every shot counts: 28 a second, more than anything before Age VI
-SHOTS = {"soul_tome": 2.5}
+SHOTS = {}  # the tomes: mod `tomes`
 
 # ---- bosses: health, armor and damage of a hit, by the ages of ROUTE.md
 A = "minecraft:generic."

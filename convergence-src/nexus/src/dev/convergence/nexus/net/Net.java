@@ -101,6 +101,14 @@ public final class Net {
         @Override public Type<ClearGrid> type() { return TYPE; }
     }
 
+    /** The recipe button: this one of the recipes that fit is meant. The server checks that it fits, see {@link dev.convergence.nexus.RecipeChoice}. */
+    public record Choose(int menuId, net.minecraft.resources.ResourceLocation recipe) implements CustomPacketPayload {
+        public static final Type<Choose> TYPE = new Type<>(Nexus.rl("choose"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Choose> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Choose::menuId, net.minecraft.resources.ResourceLocation.STREAM_CODEC, Choose::recipe, Choose::new);
+        @Override public Type<Choose> type() { return TYPE; }
+    }
+
     /** Sorting in one step. moves: from, to, count; or, when quick, the slots to shift-click. */
     public record Arrange(int request, int menuId, int slots, boolean quick, int[] moves) implements CustomPacketPayload {
         public static final Type<Arrange> TYPE = new Type<>(Nexus.rl("arrange"));
@@ -163,6 +171,7 @@ public final class Net {
             else if (!p.isSpectator()) dev.convergence.nexus.Belt.put(p, m.slot());
         });
         r.playToServer(ClearGrid.TYPE, ClearGrid.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) dev.convergence.nexus.GridClear.clear(p, m.menuId()); });
+        r.playToServer(Choose.TYPE, Choose.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) dev.convergence.nexus.RecipeChoice.choose(p, m.menuId(), m.recipe()); });
         r.playToServer(Look.TYPE, Look.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) dev.convergence.nexus.Quiet.ask(p, m.pos()); });
         r.playToClient(Looked.TYPE, Looked.CODEC, (m, c) -> dev.convergence.nexus.client.NexusClient.looked(m.pos()));
         r.playToServer(Arrange.TYPE, Arrange.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) dev.convergence.nexus.Arrange.answer(p, m); });

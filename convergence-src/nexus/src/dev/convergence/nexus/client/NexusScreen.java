@@ -73,7 +73,15 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     private final RecipeBook book;
     private EditBox bookSearch, terminalSearch;
 
-    public NexusScreen(NexusMenu menu, Inventory inv, Component title) { super(menu, inv, title); packPane = PackUi.pane(menu); book = new RecipeBook(menu); land(); }
+    public NexusScreen(NexusMenu menu, Inventory inv, Component title) { super(menu, inv, title); packPane = PackUi.pane(menu); book = new RecipeBook(menu); if (!keepPanes) forgetSearch(); land(); }
+
+    /** The player left an inventory: the search goes with it, if the settings say so. */
+    static void forgetSearch() {
+        if (!ClientConfig.get(ClientConfig.SEARCH_CLEAR)) return;
+        query = "";
+        RecipeBook.forgetSearch();
+        if (dev.convergence.nexus.compat.TerminalCompat.ON && !dev.convergence.nexus.client.page.TerminalPage.query().isEmpty()) dev.convergence.nexus.client.page.TerminalPage.query("");
+    }
 
     /** The panes to open with. */
     private void land() {
@@ -146,7 +154,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         imageHeight = hotY + 18 + 2 * PAD;
         super.init();
         topPos = Math.clamp((height - imageHeight) / 2 + ClientConfig.get(ClientConfig.OFFSET_Y), 0, Math.max(0, height - imageHeight));
-        search = new EditBox(font, leftPos + 8, topPos + BODY + 8, LEFT_W - 16, 14, Component.translatable("nexus.search"));
+        search = new SearchBox(font, leftPos + 8, topPos + BODY + 8, LEFT_W - 16, 14, Component.translatable("nexus.search"));
         search.setMaxLength(80);
         search.setHint(Component.translatable("nexus.search").withStyle(ChatFormatting.DARK_GRAY));
         search.setValue(query);
@@ -155,7 +163,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         bookSearch = addRenderableWidget(book.init(leftPos, topPos + BODY, LEFT_W, paneH()));
         terminalSearch = null;
         if (menu.group(NexusMenu.G_TERMINAL) != null) {
-            terminalSearch = new EditBox(font, 0, 0, 100, 16, Component.translatable("nexus.search"));
+            terminalSearch = new SearchBox(font, 0, 0, 100, 16, Component.translatable("nexus.search"));
             terminalSearch.setMaxLength(256);
             terminalSearch.setHint(Component.translatable("nexus.search").withStyle(ChatFormatting.DARK_GRAY));
             terminalSearch.setValue(dev.convergence.nexus.client.page.TerminalPage.query());
@@ -551,6 +559,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         }
         page.draw(this, g, mx, my, tip);
         page.drawScrollbar(this, g);
+        for (EditBox b : boxes()) if (b instanceof SearchBox s && s.overX(mx, my)) { tip.item = ItemStack.EMPTY; tip.lines = List.of(Component.translatable("nexus.search.clear")); }
     }
 
     @Override protected void renderLabels(GuiGraphics g, int mx, int my) {}

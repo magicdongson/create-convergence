@@ -1,5 +1,54 @@
 # Changelog
 
+## 30 December 2026: living tomes, storage pipes, furniture and a view over the shoulder
+
+**Everybody has to update before joining the server: close the game and run the install command again.** There are three new mods, Handcrafted, its library Resourceful Lib, and Shoulder Surfing Reloaded.
+
+### Magic
+
+- **The Soul Tome and the Tidal Tome now cost mana and never wear out.** Unbreaking and Mending on old ones come back as a book.
+- **Tomes open and float in front of you while you cast,** and other players see it.
+- **Both are much stronger.** The Soul Tome burns up to three enemies at close range. The Tidal Tome hits far, pushes and puts out fires.
+- **Either tome can be translated** into a spell of Iron's Spells, a glyph of Ars Nouveau or a focus of Thaumaturge, from Age IV. The tome is used up. Look up its uses in EMI.
+
+### Fighting
+
+- **Kills by poison, wither, fire, frost and other lasting damage now count for whoever caused them:** experience, loot, quests, advancements, boss bags and world tiers.
+- **New: a view over the shoulder.** Press F5 until you reach it. The game still starts in first person and remembers your choice. Blows, spells and guns go where the crosshair points, and the camera does not pass through ship walls. ALT with the arrow keys, Home, End and Page Up or Down moves the camera, ALT + F5 changes the shoulder.
+
+### Storage
+
+- **Storage Links now look like a box with a brass pipe through it,** and the pipe connects to everything the link reaches.
+- **New: Brass Storage Pipes carry your storage network from room to room.** Use a wrench on a side to shut or open it, or sneak with it to pick the pipe up.
+
+### Furniture
+
+- **New: tables, chairs, couches, beds, cupboards, drawers, pots, trophies and paintings in the pack's own colours,** from the mod Handcrafted.
+- **Cupboards, drawers, counters and shelves store as much as a chest,** and the Storage Terminal finds what is in them.
+
+### Nexus and the screen
+
+- **When the same items can make several things, a small button under the result lets you choose.** It works in the inventory, the crafting tables, the Crafting Terminal, the Arcane Workbench and Ars Nouveau's lectern. In Nexus it also goes through the other recipes for an item.
+- **Search boxes have an X,** and searches are cleared when you close an inventory. That can be turned off in the settings.
+- **Fixed: a crash when taking off a Cataclysm belt in Nexus.**
+- A thermometer worn on the belt now works.
+- The greenhouse card shows only while you hold Tab, in the upper left corner. The sleeping clock no longer covers the minimap, and effect icons no longer cover the block info box or boss bars.
+
+### Names
+
+- **Things that shared a name now have their own.** Throwback's weaker wizard clothes are the Shabby Wizard's set, its ice staff is the Ricochet Ice Staff, and the Void Sword of Legendary Monsters is the Void Greatsword.
+
+### Speed
+
+- **More FPS near many animals, villagers and machines.** Mobs, items and chests go to the graphics card in one piece again. In a test workshop with 60 animals and 100 machines that gave about 14% more frames with the shader on.
+- **Less stutter near animals.** The minimap looked up the picture of every mob again and again. The time lost in slow frames fell by a third.
+- The shader skips work that cannot be seen. The picture stays the same.
+- **Crash fixed:** leaving a world and opening another one right away could end the game.
+
+### Quests
+
+- New quests for the two tomes, the storage pipe and a first piece of furniture.
+
 ## 29 December 2026, night: panes in slabs and vertical stairs
 
 - **Glass panes in slabs and stairs now join the glass around them,** normal panes, framed ones and other panes in slabs. They have a clean edge where the slab cuts them, and frost, rain and fog show on them.

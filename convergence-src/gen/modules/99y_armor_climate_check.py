@@ -9,6 +9,7 @@ FREE = {  # no values, and why
     **dict.fromkeys(["ars_nouveau:alchemists_crown", "cataclysm:sturdy_boots", "create_thaumaturgy:flux_hood", "kaleidoscope_chinesefood:doll_0_helmet",
                      "kaleidoscope_nether:doll_0_helmet", "legendary_monsters:dinosaur_bone_helmet", "legendary_monsters:sapphire_helmet",
                      "ntgl:t45_helmet"], "only a picture or model in its mod: no item that can be worn"),
+    "handcrafted:kitchen_hood": "furniture over an oven",
     **dict.fromkeys(["combine:skystride_boots", "combine:tempest_crown"], "a Curios charm and a spear"),
 }
 

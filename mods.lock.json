@@ -207,6 +207,14 @@
   "version": "10.1.0.9"
  },
  {
+  "file": "ShoulderSurfing-NeoForge-1.21.1-5.4.0.jar",
+  "sha1": "e0ab35551e64abdabc610d3e4c0cce4d24b7ea5a",
+  "size": 453520,
+  "url": "https://cdn.modrinth.com/data/kepjj2sy/versions/3WHToFgZ/ShoulderSurfing-NeoForge-1.21.1-5.4.0.jar",
+  "project": "kepjj2sy",
+  "version": "1.21.1-5.4.0+neoforge"
+ },
+ {
   "file": "SmartBrainLib-neoforge-1.21.1-1.16.11.jar",
   "sha1": "0310135a01eeceefbc7f1ab017498a65f3ad6836",
   "size": 391053,
@@ -922,6 +930,14 @@
   "version": "4.9.6"
  },
  {
+  "file": "handcrafted-neoforge-1.21.1-4.0.3.jar",
+  "sha1": "8ecd27f1d66f9b742cfae3c8ffa773765f574b52",
+  "size": 7132842,
+  "url": "https://cdn.modrinth.com/data/pJmCFF0p/versions/JfqnpP2Z/handcrafted-neoforge-1.21.1-4.0.3.jar",
+  "project": "pJmCFF0p",
+  "version": "4.0.3"
+ },
+ {
   "file": "handson_delight-neoforge-1.21.1-1.11.1.jar",
   "sha1": "bb2ee9debf8db938f2f67ddca49af6e480e17369",
   "size": 2295433,
@@ -1292,6 +1308,14 @@
   "url": "https://cdn.modrinth.com/data/N9WucjHL/versions/S2Tpgv5Q/remi-neoforge-1.21.1-4.10.0.jar",
   "project": "N9WucjHL",
   "version": "4.10.0-1.21.1-neoforge"
+ },
+ {
+  "file": "resourcefullib-neoforge-1.21-3.0.12.jar",
+  "sha1": "24389c8e48ff0e8594e4686b750c494c66a5f8df",
+  "size": 484332,
+  "url": "https://cdn.modrinth.com/data/G1hIVOrD/versions/x99nCLTm/resourcefullib-neoforge-1.21-3.0.12.jar",
+  "project": "G1hIVOrD",
+  "version": "3.0.12"
  },
  {
   "file": "roxy-1.21.1-NeoForge-0.4.2.1.jar",

@@ -13,6 +13,10 @@
       "required": false
     },
     {
+      "id": "handcrafted:oven",
+      "required": false
+    },
+    {
       "id": "minecraft:brewing_stand",
       "required": false
     },

@@ -15,7 +15,7 @@ Percent per piece. "Own" is what the armor's mod gives already.
 
 | Age | Fighter: attack damage | Ranger: ranged damage | Mage |
 |---|---|---|---|
-| 0 | iron 1% | leather 2% | Wandering Magician (own), Wizard set of Throwback (own) |
+| 0 | iron 1% | leather 2% | Wandering Magician (own), Shabby Wizard set (own) |
 | I | bronze 1% | constantan 2.5% | Thaumaturge's robe: mana (own), magic 2% |
 | II | steel 1.5% | brass 3%, Fossil set (own 4%) | robes of Iron's schools (own), Redstone set (own 7%) |
 | III | netherite 2%, nether ruby 4% | cincinnasite 3.5% | Netherite Battlemage (own) |
@@ -23,7 +23,7 @@ Percent per piece. "Own" is what the armor's mod gives already.
 | V | aeternium 3% | terminite 4.5% | crystalite: magic 5%, 50 mana |
 | VI | ignitium 3.5% | cursium 5% | Infernal Sorcerer (own) |
 
-Weapons by class: melee below; Ranger: slingshots (0 to I), Big Iron and guns of the pack (II), Thunderbow, Netherite Repeater, Musket (III), Blood Gold Repeater (IV); Mage: wooden to golden wand (0 to I), emerald and Redstone Coil (II), ruby, Seer, Soul Tome (III), Blood Gold wand, Shadow Rose (IV).
+Weapons by class: melee below; Ranger: slingshots (0 to I), Big Iron and guns of the pack (II), Thunderbow, Netherite Repeater, Bastion Musket (III), Blood Gold Repeater (IV); Mage: wooden to golden wand (0 to I), emerald and Redstone Coil (II), ruby, Seer, Soul Tome (III), Blood Gold wand, Shadow Rose (IV).
 
 ## Throwback's melee weapons
 Damage and speed as the tooltip shows them. Special effects stay (life steal, fire, slowness, evoker fangs, beams). "Own" numbers are Throwback's.

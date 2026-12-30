@@ -443,9 +443,21 @@ Code: `convergence-src/nexus`, `client/KeyMemory.java` and `mixin/OptionsMixin.j
 |---|---|---|
 | Open Skill Menu | I | `key.tyzs_skills.open_menu` |
 
+### Shoulder Surfing
+
+| Action | Key | Internal name |
+|---|---|---|
+| Adjust Camera Down | ALT + Page Down | `key.shouldersurfing.adjust_camera_down` |
+| Adjust Camera In | ALT + Home | `key.shouldersurfing.adjust_camera_in` |
+| Adjust Camera Left | ALT + Left Arrow | `key.shouldersurfing.adjust_camera_left` |
+| Adjust Camera Out | ALT + End | `key.shouldersurfing.adjust_camera_out` |
+| Adjust Camera Right | ALT + Right Arrow | `key.shouldersurfing.adjust_camera_right` |
+| Adjust Camera Up | ALT + Page Up | `key.shouldersurfing.adjust_camera_up` |
+| Swap Shoulder | ALT + F5 | `key.shouldersurfing.swap_shoulder` |
+
 ## Not set
 
-134 more actions have no key. Set one in Options, Controls, Key Binds if you want it.
+146 more actions have no key. Set one in Options, Controls, Key Binds if you want it.
 
 ## Keys used more than once
 
