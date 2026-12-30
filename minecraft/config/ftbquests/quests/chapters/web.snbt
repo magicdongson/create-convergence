@@ -330,11 +330,27 @@
 		}
 		{
 			height: 2.334d
-			image: "convergence:textures/quests/web_framed.png"
+			image: "convergence:textures/quests/web_throwback.png"
 			rotation: 0.0d
 			width: 30.8d
 			x: 13.2d
 			y: 87.75d
+		}
+		{
+			height: 2.334d
+			image: "convergence:textures/quests/web_fightclub.png"
+			rotation: 0.0d
+			width: 30.8d
+			x: 13.2d
+			y: 90.0d
+		}
+		{
+			height: 2.334d
+			image: "convergence:textures/quests/web_framed.png"
+			rotation: 0.0d
+			width: 30.8d
+			x: 13.2d
+			y: 92.25d
 		}
 		{
 			height: 31.5d
@@ -1834,31 +1850,108 @@
 		}
 		{
 			hide_dependency_lines: true
-			id: "6AA0A67E6DB1BE21"
-			linked_quest: "0916C56C20DA2939"
+			id: "6116FB1E43E13DD1"
+			linked_quest: "6B28560450A5AB0E"
 			x: 7.4d
 			y: 87.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "14A8E333308DD829"
-			linked_quest: "28085EAF0CD8990E"
+			id: "0C020382023FA5E0"
+			linked_quest: "5F91035DAEFC7D50"
 			x: 9.200000000000001d
 			y: 87.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "7C2093DD0FE3728C"
-			linked_quest: "525F8A0AF31469FE"
+			id: "501BA4F691E98EF9"
+			linked_quest: "21DF32E553518ABA"
 			x: 11.0d
 			y: 87.75d
 		}
 		{
 			hide_dependency_lines: true
-			id: "163A35CD55D97882"
-			linked_quest: "22B3E177912E6EA3"
+			id: "24277FBD8404642C"
+			linked_quest: "78C93D0757365568"
 			x: 12.8d
 			y: 87.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3ED87429E5FE32A4"
+			linked_quest: "5ACFB1CD3618A83F"
+			x: 14.600000000000001d
+			y: 87.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "62D0C8BE5FA36025"
+			linked_quest: "1FCE82ED7C2CAF56"
+			x: 16.4d
+			y: 87.75d
+		}
+		{
+			hide_dependency_lines: true
+			id: "56C621DB6C431BF7"
+			linked_quest: "6738D6D514EC02AE"
+			x: 7.4d
+			y: 90.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "19D21856345F2E33"
+			linked_quest: "27C9DE25560933A7"
+			x: 9.200000000000001d
+			y: 90.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3FBF134BEDF07EB6"
+			linked_quest: "6D2DF494FEA245F6"
+			x: 11.0d
+			y: 90.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "64175EA88C106AF1"
+			linked_quest: "30EC90F4AA603819"
+			x: 12.8d
+			y: 90.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "0B9919724014A6DF"
+			linked_quest: "0BF2A000BB7AB681"
+			x: 14.600000000000001d
+			y: 90.0d
+		}
+		{
+			hide_dependency_lines: true
+			id: "3EC21CBA6B17F591"
+			linked_quest: "0916C56C20DA2939"
+			x: 7.4d
+			y: 92.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "35CB2BF3DD99B834"
+			linked_quest: "28085EAF0CD8990E"
+			x: 9.200000000000001d
+			y: 92.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "10DA953D80409011"
+			linked_quest: "525F8A0AF31469FE"
+			x: 11.0d
+			y: 92.25d
+		}
+		{
+			hide_dependency_lines: true
+			id: "25B37D8C1775B385"
+			linked_quest: "22B3E177912E6EA3"
+			x: 12.8d
+			y: 92.25d
 		}
 	]
 	quests: [
@@ -2956,6 +3049,62 @@
 		}
 		{
 			icon: {
+				id: "throwback:redstone_geode"
+			}
+			id: "4B0D714C1C542E45"
+			optional: true
+			rewards: [
+				{
+					count: 1
+					id: "53FD9CDA1B1E941C"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:carrot_juice"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "5BE1F1F642E747C6"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 87.75d
+		}
+		{
+			icon: {
+				id: "fight_club:iron_longsword"
+			}
+			id: "37101AA914D64079"
+			optional: true
+			rewards: [
+				{
+					count: 1
+					id: "4D3E71E4357A5487"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:carrot_juice"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.25d
+			tasks: [
+				{
+					id: "46BBFD4ACEE69CDF"
+					type: "checkmark"
+				}
+			]
+			x: 0.95d
+			y: 90.0d
+		}
+		{
+			icon: {
 				id: "framedblocks:framing_saw"
 			}
 			id: "0874C8872CF38315"
@@ -2980,7 +3129,7 @@
 				}
 			]
 			x: 0.95d
-			y: 87.75d
+			y: 92.25d
 		}
 		{
 			icon: {
@@ -3008,7 +3157,7 @@
 				}
 			]
 			x: 0.95d
-			y: 90.0d
+			y: 94.5d
 		}
 	]
 }

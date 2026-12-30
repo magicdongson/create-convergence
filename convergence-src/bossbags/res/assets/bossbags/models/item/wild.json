@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "bossbags:item/wild",
+  "layer1": "bossbags:item/wild_seal"
+ }
+}

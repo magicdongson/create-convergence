@@ -21,6 +21,9 @@ final public class ClientLinks {
     /** Sides that a neighbour with the same look covers, a bit for each. */
     public static final ModelProperty<Integer> COVERED = new ModelProperty<>();
 
+    static final boolean IRIS = there("iris") && there("sodium"), WEATHER = there("weatherglass") && there("continuity");
+    private static boolean there(String mod) { return net.neoforged.fml.loading.LoadingModList.get().getModFileById(mod) != null; }
+
     static net.minecraft.world.level.Level level() { return Minecraft.getInstance().level; }
 
     static void init(IEventBus bus) {

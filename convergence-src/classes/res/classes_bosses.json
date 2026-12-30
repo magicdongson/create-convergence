@@ -1,0 +1,25 @@
+{
+  "bosses": {
+    "throwback:redstone_golem": {
+      "minecraft:generic.max_health": 300,
+      "minecraft:generic.armor": 10,
+      "minecraft:generic.attack_damage": 13,
+      "minecraft:generic.attack_knockback": 2
+    },
+    "throwback:frightener": {
+      "minecraft:generic.max_health": 450,
+      "minecraft:generic.armor": 12,
+      "minecraft:generic.attack_damage": 14
+    },
+    "throwback:hellmuncher_head": {
+      "minecraft:generic.max_health": 650,
+      "minecraft:generic.armor": 14,
+      "minecraft:generic.attack_damage": 18
+    },
+    "throwback:hellmuncher_body": {
+      "minecraft:generic.max_health": 650,
+      "minecraft:generic.armor": 0,
+      "minecraft:generic.attack_damage": 5
+    }
+  }
+}

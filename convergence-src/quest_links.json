@@ -87,6 +87,9 @@
  "f.wolfarmor": [
   "b.crafter"
  ],
+ "fc.longsword": [
+  "b.deployer"
+ ],
  "gx.waystone": [
   "ar.gem",
   "m.essence",
@@ -187,6 +190,15 @@
  ],
  "s.pyro": [
   "m.armor"
+ ],
+ "tb.blood": [
+  "b.mixer"
+ ],
+ "tb.glint": [
+  "b.crafter"
+ ],
+ "tb.mass": [
+  "b.mixer"
  ],
  "tc.assembler": [
   "b.sheet",

@@ -170,6 +170,10 @@
       "required": false
     },
     {
+      "id": "throwback:ashwood_slab",
+      "required": false
+    },
+    {
       "id": "upfall:gildroot_slab",
       "required": false
     },

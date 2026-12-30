@@ -30,6 +30,14 @@ irm https://raw.githubusercontent.com/magicdongson/create-convergence/convergenc
 ```bash
 curl -fsSL https://raw.githubusercontent.com/magicdongson/create-convergence/convergence-progression-rework/install.sh | bash
 ```
+**One file you download yourself.** The author of [Throwback](https://www.curseforge.com/minecraft/mc-mods/throwback/files/all) allows
+downloads only on CurseForge. The command opens that page and waits: download the named file, leave it in your downloads folder, and
+the command finds it, checks it and puts it in its place. Closed it too early? Run the same command again. Without the file the game
+stops at the start and says what is missing.
+
+**Server owners** do the same once: `python3 tools/fetch_mods.py --manual-into SERVER/mods [FILE]`. Do not pass Throwback's file on
+to others, also not inside a server zip.
+
 **[Explore the rework](https://magicdongson.github.io/create-convergence/rework/)**: its quests, recipes, mods and what is new.
 
 Start a new world: worlds of the normal pack do not fit.

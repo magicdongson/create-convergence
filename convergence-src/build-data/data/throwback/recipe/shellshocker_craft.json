@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "equipment",
+  "pattern": [
+    "abc",
+    "a d",
+    "ab "
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:string"
+    },
+    "b": {
+      "item": "minecraft:nautilus_shell"
+    },
+    "c": {
+      "item": "minecraft:fire_coral"
+    },
+    "d": {
+      "item": "minecraft:fire_coral_block"
+    }
+  },
+  "result": {
+    "id": "throwback:shellshocker",
+    "count": 1
+  },
+  "show_notification": false
+}

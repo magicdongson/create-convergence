@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aa",
+    "aa"
+  ],
+  "key": {
+    "a": {
+      "item": "create:iron_sheet"
+    }
+  },
+  "result": {
+    "id": "throwback:iron_pauldron",
+    "count": 1
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "values": [
+    {
+      "id": "ntgl:bullet",
+      "required": false
+    },
+    {
+      "id": "ntgl:energy",
+      "required": false
+    },
+    {
+      "id": "ntgl:explosive",
+      "required": false
+    },
+    {
+      "id": "ntgl:fire",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:railgun",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:revolver_armorpiercing",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:revolver_buckshot",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:revolver_casull",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:revolver_dragonsbreath",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:revolver_homing",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:revolver_potion",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:revolver_silver",
+      "required": false
+    },
+    {
+      "id": "immersiveengineering:revolver_wolfpack",
+      "required": false
+    },
+    {
+      "id": "create:potato_cannon",
+      "required": false
+    },
+    {
+      "id": "irons_artifice:bullet",
+      "required": false
+    }
+  ]
+}

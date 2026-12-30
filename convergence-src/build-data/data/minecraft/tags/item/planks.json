@@ -5,5 +5,11 @@
       "id": "betternether:nether_reed_planks",
       "required": false
     }
+  ],
+  "remove": [
+    {
+      "id": "throwback:mahogany_planks",
+      "required": false
+    }
   ]
 }

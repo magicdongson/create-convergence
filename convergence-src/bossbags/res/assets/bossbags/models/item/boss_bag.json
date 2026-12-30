@@ -1,0 +1,77 @@
+{
+ "parent": "bossbags:item/plain",
+ "overrides": [
+  {
+   "predicate": {
+    "bossbags:look": 0.0
+   },
+   "model": "bossbags:item/plain"
+  },
+  {
+   "predicate": {
+    "bossbags:look": 0.01
+   },
+   "model": "bossbags:item/flame"
+  },
+  {
+   "predicate": {
+    "bossbags:look": 0.02
+   },
+   "model": "bossbags:item/sea"
+  },
+  {
+   "predicate": {
+    "bossbags:look": 0.03
+   },
+   "model": "bossbags:item/void"
+  },
+  {
+   "predicate": {
+    "bossbags:look": 0.04
+   },
+   "model": "bossbags:item/undead"
+  },
+  {
+   "predicate": {
+    "bossbags:look": 0.05
+   },
+   "model": "bossbags:item/machine"
+  },
+  {
+   "predicate": {
+    "bossbags:look": 0.06
+   },
+   "model": "bossbags:item/sand"
+  },
+  {
+   "predicate": {
+    "bossbags:look": 0.07
+   },
+   "model": "bossbags:item/eldritch"
+  },
+  {
+   "predicate": {
+    "bossbags:look": 0.08
+   },
+   "model": "bossbags:item/wild"
+  },
+  {
+   "predicate": {
+    "bossbags:look": 0.09
+   },
+   "model": "bossbags:item/frost"
+  },
+  {
+   "predicate": {
+    "bossbags:look": 0.1
+   },
+   "model": "bossbags:item/sky"
+  },
+  {
+   "predicate": {
+    "bossbags:look": 0.11
+   },
+   "model": "bossbags:item/sculk"
+  }
+ ]
+}

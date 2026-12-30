@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "throwback:bogis_chocolate",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "throwback:magic_reagents",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

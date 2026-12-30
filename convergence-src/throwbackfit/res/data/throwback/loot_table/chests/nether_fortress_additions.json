@@ -1,0 +1,39 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "throwback:dark_blade",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "throwback:wheat_shoes",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "throwback:magma_stones",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "throwback:magma_skull",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "throwback:soul_tome",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:empty",
+     "weight": 35
+    }
+   ]
+  }
+ ]
+}

@@ -79,7 +79,7 @@ public final class ThinQuads {
     }
 
     public static List<BakedQuad> quads(Look look, BlockState shape, List<Plane> planes, RandomSource rand, RenderType layer) {
-        BakedModel model = model(look.pane);
+        BakedModel model = ClientLinks.WEATHER ? Films.bare(model(look.pane)) : model(look.pane);
         if (layer != null && !model.getRenderTypes(look.pane, rand, look.data).contains(layer)) return List.of();
         double sx = Thin.shift(shape, Direction.Axis.X), sz = Thin.shift(shape, Direction.Axis.Z);
         List<BakedQuad> out = new ArrayList<>();
@@ -111,7 +111,7 @@ public final class ThinQuads {
         return true;
     }
 
-    private static List<Plane> within(AABB b) {
+    static List<Plane> within(AABB b) {
         return List.of(new Plane(-1, 0, 0, (float) -b.minX), new Plane(1, 0, 0, (float) b.maxX), new Plane(0, -1, 0, (float) -b.minY), new Plane(0, 1, 0, (float) b.maxY), new Plane(0, 0, -1, (float) -b.minZ), new Plane(0, 0, 1, (float) b.maxZ));
     }
 

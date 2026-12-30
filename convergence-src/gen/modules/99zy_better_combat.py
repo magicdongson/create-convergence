@@ -40,6 +40,7 @@ TAGS = re.compile(r"data/(?:minecraft|c)/tags/item/((?:swords|axes|pickaxes|shov
 
 
 def build(g):
+    # Fight Club also ships ways for Minecraft's axes; ours stay
     shipped, wanted = {}, set()
     def scan(z):
         for n in z.namelist():
@@ -53,7 +54,7 @@ def build(g):
                     v = v if isinstance(v, str) else v["id"]
                     if not v.startswith("#"): wanted.add(v)
     for f in sorted(os.listdir(g.mods_dir)):
-        if f.endswith(".jar") and not f.startswith("convergence"): scan(zipfile.ZipFile(os.path.join(g.mods_dir, f)))
+        if f.endswith(".jar") and not f.startswith(("convergence", "fight_club")): scan(zipfile.ZipFile(os.path.join(g.mods_dir, f)))
     real = set(open(os.path.join(HERE, "..", "..", "registered_items.txt"), encoding="utf-8").read().split())
     mine = {l.split("\t")[0] for l in open(os.path.join(HERE, "..", "..", "..", "docs", "progression-rework", "equipment", "gear.tsv"), encoding="utf-8")
             if l.split("\t")[1:2] and l.split("\t")[1] in ("sword", "axe", "pickaxe", "shovel", "hoe", "mace", "spear", "weapon", "tool or weapon")}

@@ -1,0 +1,9 @@
+{
+  "name": "Hollow Marshal",
+  "mark": {
+    "key": "worldtiers:elite",
+    "value": "hollow_marshal"
+  },
+  "look": "undead",
+  "color": "b0b8c8"
+}

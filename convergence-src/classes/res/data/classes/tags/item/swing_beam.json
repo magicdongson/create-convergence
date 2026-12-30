@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "throwback:dark_blade",
+      "required": false
+    },
+    {
+      "id": "throwback:enchanted_sword",
+      "required": false
+    }
+  ]
+}

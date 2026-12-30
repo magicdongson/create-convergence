@@ -13,7 +13,7 @@
 			image: "convergence:textures/quests/bn_brass.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: 6.5d
+			x: 4.5d
 			y: -6.827d
 		}
 	]
@@ -927,6 +927,87 @@
 			]
 			x: -1.0d
 			y: -2.0d
+		}
+		{
+			dependencies: ["6D577AB12CA5F25B", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "throwback:redstone_geode"
+			}
+			id: "21DF32E553518ABA"
+			optional: true
+			rewards: [
+				{
+					count: 1
+					id: "7941E1469CECC8E3"
+					item: {
+						count: 1
+						id: "farmersdelight:roasted_mutton_chops"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "79B65C835B809227"
+					item: {
+						count: 1
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+				}
+				{
+					id: "19D8A9411E4CE569"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [
+				{
+					entity: "throwback:redstone_golem"
+					id: "7186893DC3FDB384"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["21DF32E553518ABA", "4D2EAC1D6297D46A", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "13CDE750B246F690"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "3F7F6128398066F6"
+					item: {
+						count: 1
+						id: "create:fluid_pipe"
+					}
+					type: "item"
+				}
+				{
+					id: "44357380F1D6CF28"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "1B475FEFED95A197"
+					item: {
+						count: 1
+						id: "throwback:redstone_armor_chestplate"
+					}
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: 0.0d
 		}
 	]
 }

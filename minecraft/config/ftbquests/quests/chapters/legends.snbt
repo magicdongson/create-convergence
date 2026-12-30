@@ -13,7 +13,7 @@
 			image: "convergence:textures/quests/bn_legends.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: 5.0d
+			x: 4.0d
 			y: -6.327d
 		}
 	]
@@ -1511,6 +1511,39 @@
 			]
 			x: 10.0d
 			y: 14.0d
+		}
+		{
+			dependencies: ["49DB5061F90D6D47", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "4C6B1684C6BF081D"
+			rewards: [
+				{
+					count: 12
+					id: "733ACE0EEBB7E373"
+					item: {
+						count: 1
+						id: "minecraft:rabbit_hide"
+					}
+					type: "item"
+				}
+				{
+					id: "3A508D22FDF9AC8F"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "3F01B8E075CD70F2"
+					item: {
+						count: 1
+						id: "bossbags:boss_bag"
+					}
+					type: "item"
+				}
+			]
+			x: -2.0d
+			y: -2.0d
 		}
 	]
 }

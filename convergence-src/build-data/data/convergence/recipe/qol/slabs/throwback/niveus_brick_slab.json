@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "throwback:niveus_brick_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "throwback:niveus_bricks"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "throwback"
+    }
+  ]
+}

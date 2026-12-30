@@ -1,0 +1,9 @@
+{
+  "name": "Slagback",
+  "mark": {
+    "key": "worldtiers:elite",
+    "value": "slagback"
+  },
+  "look": "flame",
+  "color": "e06020"
+}

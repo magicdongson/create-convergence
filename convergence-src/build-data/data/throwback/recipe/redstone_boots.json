@@ -1,0 +1,19 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "a a",
+    "a a"
+  ],
+  "key": {
+    "a": {
+      "item": "throwback:redstone_geode"
+    }
+  },
+  "result": {
+    "id": "throwback:redstone_armor_boots",
+    "count": 1
+  },
+  "show_notification": false
+}

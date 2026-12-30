@@ -1,0 +1,12 @@
+{
+  "type": "lithostitched:set_pool_aliases",
+  "structures": "villages_unbound:village_cold_taiga",
+  "append": true,
+  "pool_aliases": [
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/taiga/villagers",
+      "target": "settlements:people/cold_taiga"
+    }
+  ]
+}

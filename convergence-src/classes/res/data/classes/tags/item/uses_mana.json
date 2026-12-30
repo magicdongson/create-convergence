@@ -1,0 +1,76 @@
+{
+  "values": [
+    {
+      "id": "throwback:wooden_wand",
+      "required": false
+    },
+    {
+      "id": "throwback:copper_wand",
+      "required": false
+    },
+    {
+      "id": "throwback:golden_wand",
+      "required": false
+    },
+    {
+      "id": "throwback:emerald_wand",
+      "required": false
+    },
+    {
+      "id": "throwback:ruby_wand",
+      "required": false
+    },
+    {
+      "id": "throwback:blood_gold_wand",
+      "required": false
+    },
+    {
+      "id": "throwback:enchanted_staff",
+      "required": false
+    },
+    {
+      "id": "throwback:ice_staff",
+      "required": false
+    },
+    {
+      "id": "throwback:magic_bell",
+      "required": false
+    },
+    {
+      "id": "throwback:redstone_coil",
+      "required": false
+    },
+    {
+      "id": "throwback:shadow_rose",
+      "required": false
+    },
+    {
+      "id": "throwback:soul_tome",
+      "required": false
+    },
+    {
+      "id": "throwback:sporecaster",
+      "required": false
+    },
+    {
+      "id": "throwback:the_looter",
+      "required": false
+    },
+    {
+      "id": "throwback:the_seer",
+      "required": false
+    },
+    {
+      "id": "throwback:thunder_zapper",
+      "required": false
+    },
+    {
+      "id": "throwback:tidal_tome",
+      "required": false
+    },
+    {
+      "id": "throwback:wand_of_sparking",
+      "required": false
+    }
+  ]
+}

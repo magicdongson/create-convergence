@@ -33,7 +33,7 @@ for m in "$@"; do
   XCP=""; [ -f "$m/deps" ] && while read -r g; do case "$g" in
     "") ;;
     connector:*) for j in "$INST"/minecraft/.cache/connector/${g#*:}; do XCP="$XCP$j$SEP"; done ;;  # a Fabric mod as Connector rewrote it at the last launch
-    inside:*) j="${g#inside:}"; (cd "$JIJ" && jar --extract --file "$(echo "$MODS"/${j%%:*})" "META-INF/jars"); for k in "$JIJW"/META-INF/jars/${j#*:}; do XCP="$XCP$k$SEP"; done ;;  # a jar inside a mod jar
+    inside:*) j="${g#inside:}"; (cd "$JIJ" && jar --extract --file "$(echo "$MODS"/${j%%:*})" META-INF/jars META-INF/jarjar); for k in "$JIJW"/META-INF/jar*/${j#*:}; do XCP="$XCP$k$SEP"; done ;;  # a jar inside a mod jar
     *) for j in "$MODS"/$g; do XCP="$XCP$j$SEP"; done ;;
   esac; done < <(tr -d '\r' < "$m/deps")
   { printf -- '-cp "%s"\n' "$XCP$CP"; find "$m/src" -name '*.java' | sed 's/.*/"&"/'; } > "$ARGS"

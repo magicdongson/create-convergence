@@ -670,6 +670,10 @@
       "required": false
     },
     {
+      "id": "alloyed:steel_spear",
+      "required": false
+    },
+    {
       "id": "aces_spell_utils:example_ap_magic_sword",
       "required": false
     },
@@ -1762,6 +1766,214 @@
       "required": false
     },
     {
+      "id": "throwback:chiseled_dungeon_bricks",
+      "required": false
+    },
+    {
+      "id": "throwback:debug_acc",
+      "required": false
+    },
+    {
+      "id": "throwback:dungeon_block",
+      "required": false
+    },
+    {
+      "id": "throwback:dungeon_block_slab",
+      "required": false
+    },
+    {
+      "id": "throwback:dungeon_block_stairs",
+      "required": false
+    },
+    {
+      "id": "throwback:dungeon_block_wall",
+      "required": false
+    },
+    {
+      "id": "throwback:dungeon_brick_slab",
+      "required": false
+    },
+    {
+      "id": "throwback:dungeon_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "throwback:dungeon_brick_wall",
+      "required": false
+    },
+    {
+      "id": "throwback:dungeon_bricks",
+      "required": false
+    },
+    {
+      "id": "throwback:dungeon_grate",
+      "required": false
+    },
+    {
+      "id": "throwback:dungeon_pillar",
+      "required": false
+    },
+    {
+      "id": "throwback:dungeon_tile_slab",
+      "required": false
+    },
+    {
+      "id": "throwback:dungeon_tile_stairs",
+      "required": false
+    },
+    {
+      "id": "throwback:dungeon_tile_wall",
+      "required": false
+    },
+    {
+      "id": "throwback:dungeon_tiles",
+      "required": false
+    },
+    {
+      "id": "throwback:iron_grate",
+      "required": false
+    },
+    {
+      "id": "throwback:mahogany_button",
+      "required": false
+    },
+    {
+      "id": "throwback:mahogany_fence",
+      "required": false
+    },
+    {
+      "id": "throwback:mahogany_fence_gate",
+      "required": false
+    },
+    {
+      "id": "throwback:mahogany_leaves",
+      "required": false
+    },
+    {
+      "id": "throwback:mahogany_log",
+      "required": false
+    },
+    {
+      "id": "throwback:mahogany_planks",
+      "required": false
+    },
+    {
+      "id": "throwback:mahogany_pressure_plate",
+      "required": false
+    },
+    {
+      "id": "throwback:mahogany_sapling",
+      "required": false
+    },
+    {
+      "id": "throwback:mahogany_slab",
+      "required": false
+    },
+    {
+      "id": "throwback:mahogany_stairs",
+      "required": false
+    },
+    {
+      "id": "throwback:mahogany_wood",
+      "required": false
+    },
+    {
+      "id": "throwback:ruby",
+      "required": false
+    },
+    {
+      "id": "throwback:ruby_armor_armor_boots",
+      "required": false
+    },
+    {
+      "id": "throwback:ruby_armor_armor_chestplate",
+      "required": false
+    },
+    {
+      "id": "throwback:ruby_armor_armor_helmet",
+      "required": false
+    },
+    {
+      "id": "throwback:ruby_armor_armor_leggings",
+      "required": false
+    },
+    {
+      "id": "throwback:ruby_block",
+      "required": false
+    },
+    {
+      "id": "throwback:ruby_ore",
+      "required": false
+    },
+    {
+      "id": "throwback:ruby_tool_axe",
+      "required": false
+    },
+    {
+      "id": "throwback:ruby_tool_hoe",
+      "required": false
+    },
+    {
+      "id": "throwback:ruby_tool_pickaxe",
+      "required": false
+    },
+    {
+      "id": "throwback:ruby_tool_shovel",
+      "required": false
+    },
+    {
+      "id": "throwback:ruby_tool_sword",
+      "required": false
+    },
+    {
+      "id": "throwback:shit",
+      "required": false
+    },
+    {
+      "id": "throwback:stripped_mahogany_log",
+      "required": false
+    },
+    {
+      "id": "throwback:stripped_mahogany_wood",
+      "required": false
+    },
+    {
+      "id": "throwback:whisperwood_bookshelf",
+      "required": false
+    },
+    {
+      "id": "throwback:whisperwood_plank_fence",
+      "required": false
+    },
+    {
+      "id": "throwback:whisperwood_plank_fence_gate",
+      "required": false
+    },
+    {
+      "id": "throwback:whisperwood_plank_slab",
+      "required": false
+    },
+    {
+      "id": "throwback:whisperwood_plank_stairs",
+      "required": false
+    },
+    {
+      "id": "throwback:whisperwood_planks",
+      "required": false
+    },
+    {
+      "id": "throwback:bandage",
+      "required": false
+    },
+    {
+      "id": "throwback:reptile_meat",
+      "required": false
+    },
+    {
+      "id": "throwback:cooked_reptile_meat",
+      "required": false
+    },
+    {
       "id": "thaumaturge:ingot_brass",
       "required": false
     },
@@ -2443,6 +2655,86 @@
     },
     {
       "id": "immersiveengineering:sword_steel",
+      "required": false
+    },
+    {
+      "id": "fight_club:wood_dagger",
+      "required": false
+    },
+    {
+      "id": "fight_club:stone_dagger",
+      "required": false
+    },
+    {
+      "id": "fight_club:copper_dagger",
+      "required": false
+    },
+    {
+      "id": "fight_club:iron_dagger",
+      "required": false
+    },
+    {
+      "id": "fight_club:gold_dagger",
+      "required": false
+    },
+    {
+      "id": "fight_club:diamond_dagger",
+      "required": false
+    },
+    {
+      "id": "fight_club:netherite_dagger",
+      "required": false
+    },
+    {
+      "id": "fight_club:generic/silver/dagger",
+      "required": false
+    },
+    {
+      "id": "fight_club:oreganized/electrum/dagger",
+      "required": false
+    },
+    {
+      "id": "fight_club:wood_longsword",
+      "required": false
+    },
+    {
+      "id": "fight_club:stone_longsword",
+      "required": false
+    },
+    {
+      "id": "fight_club:copper_longsword",
+      "required": false
+    },
+    {
+      "id": "fight_club:gold_longsword",
+      "required": false
+    },
+    {
+      "id": "fight_club:generic/silver/longsword",
+      "required": false
+    },
+    {
+      "id": "fight_club:oreganized/electrum/longsword",
+      "required": false
+    },
+    {
+      "id": "fight_club:wood_spear",
+      "required": false
+    },
+    {
+      "id": "fight_club:copper_spear",
+      "required": false
+    },
+    {
+      "id": "fight_club:gold_spear",
+      "required": false
+    },
+    {
+      "id": "fight_club:generic/silver/spear",
+      "required": false
+    },
+    {
+      "id": "fight_club:oreganized/electrum/spear",
       "required": false
     }
   ]

@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "throwback:cave_lamp",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "throwback:bombers_hat",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "throwback:magnet",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "throwback:juice",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

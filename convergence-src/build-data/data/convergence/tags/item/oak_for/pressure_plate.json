@@ -14,6 +14,10 @@
       "required": false
     },
     {
+      "id": "throwback:mahogany_planks",
+      "required": false
+    },
+    {
       "id": "upfall:woven_planks",
       "required": false
     }

@@ -78,6 +78,10 @@
       "required": false
     },
     {
+      "id": "throwback:stripped_ashwood_wood",
+      "required": false
+    },
+    {
       "id": "upfall:stripped_gildroot_wood",
       "required": false
     },

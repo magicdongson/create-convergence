@@ -1,0 +1,9 @@
+{
+  "name": "Cinder Herald",
+  "mark": {
+    "key": "worldtiers:elite",
+    "value": "cinder_herald"
+  },
+  "look": "flame",
+  "color": "ff8030"
+}

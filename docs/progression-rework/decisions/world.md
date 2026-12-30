@@ -58,6 +58,16 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 022 were written af
 | WORLD-059 | Zip packs get an index of their files | user (the wish), this agent (how) | Active |
 | WORLD-060 | Climbing gets faster after a second and a half | user (the wish), this agent (how) | Active |
 | WORLD-061 | Ores glow fainter and in their own colour | user (the wish), this agent (how) | Active |
+| WORLD-062 | Villages Unbound comes in with modifications | this agent | Active |
+| WORLD-063 | The old pool names are renamed while loading | this agent | Active |
+| WORLD-064 | Village chests hold village goods | this agent | Active |
+| WORLD-065 | No riches in walls, frames and on stands | this agent | Active |
+| WORLD-066 | A village needs fitting ground | this agent | Active |
+| WORLD-067 | A village stands alone | this agent | Active |
+| WORLD-068 | The village on stilts moves to the cold oceans | this agent | Active |
+| WORLD-069 | Taiga and jungle villages also in Nature's Spirit's forests | this agent | Active |
+| WORLD-070 | As many people as beds, and grown ones | this agent | Active |
+| WORLD-071 | Villager trades stay as they are | this agent | Active |
 
 ### WORLD-001: Five places count as worlds, three do not
 - Date, status: 2026-12-27, Active
@@ -608,3 +618,93 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 022 were written af
 - Instead of: Switching the night vision off, which changes every dark place.
 - Where: `tools/ore_glow.py`, `packpolish` OreGlow; in the shader `composite`, `composite4` and `composite11` (**visuals**). This changes the numbers of VISUALS-079, not its idea.
 - To change it: `PLAIN`, `MAGIC`, `STRONGEST` and `SEEN` in the script, then run it again.
+
+### WORLD-062: Villages Unbound comes in with modifications
+- Date, status: 2026-12-29, Active
+- Decided by: this agent; the user leaves design choices to us
+- Choice: The mod is adopted, together with our own small mod `settlements`. Not without it.
+- Why: The buildings are the best villages seen for this pack, but as shipped the jungle village is one lone house, the chests are dungeon and shipwreck chests, and villages stand in lava, on cliffs and through ruins.
+- Instead of: Taking it as it is, or only some of its villages: all five are good once repaired.
+- Where: `convergence-src/settlements`, `additions/world.md`
+- To change it: Remove both jars. Villages already built stay as they are.
+
+### WORLD-063: The old pool names are renamed while loading
+- Date, status: 2026-12-29, Active
+- Decided by: this agent; the user leaves design choices to us
+- Choice: Joints that still say `beyond_the_village:` are read as `villages_unbound:`. The two pools of villagers nobody ships are ours.
+- Why: Pool, name and target of 49 joints carry the mod's old name. A joint fits only if target and name agree, so pools under the old name alone would not have helped.
+- Instead of: Changed copies of the buildings: the mod is all rights reserved.
+- Where: `settlements`, StructureTemplateMixin and `data.py`
+- To change it: Drop the mixin when the author repairs the names.
+
+### WORLD-064: Village chests hold village goods
+- Date, status: 2026-12-29, Active
+- Decided by: this agent; the user leaves design choices to us
+- Choice: Every dungeon, wreck, temple, stronghold and fortress table in the buildings becomes the village table of the same trade. Three chests in ten keep it, the others hold a few household things.
+- Why: Nobody guards a village. One had up to 126 chests, a vanilla one has about ten.
+- Instead of: Empty chests, or taking the chests away.
+- Where: `settlements`, processor `settlements:by_age`
+- To change it: `LOOT` and `SHARE` in `data.py`, then run it.
+
+### WORLD-065: No riches in walls, frames and on stands
+- Date, status: 2026-12-29, Active
+- Decided by: this agent; the user leaves design choices to us
+- Choice: Diamond block to warped wart block, gold and raw gold block to honeycomb block, enchanting table to bookshelf, ender chest to barrel. Enchanted books, tipped arrows, golden apples, diamonds and diamond boots become plain things.
+- Why: They could be broken out or picked up on the first day.
+- Instead of: Leaving a few as a find.
+- Where: `settlements`, processor `settlements:by_age`
+- To change it: `BLOCKS` and `ITEMS` in `data.py`.
+
+### WORLD-066: A village needs fitting ground
+- Date, status: 2026-12-29, Active
+- Decided by: this agent; the user leaves design choices to us
+- Choice: On land at most 12% of the ground under it may be water or more than 5 blocks off the floor; in the Nether at most 25% may be lava or a drop; the village on stilts needs water below 75% and its middle at sea level. Otherwise it is not built.
+- Why: Tectonic's mountains left whole streets hanging in the air, and a quarter of the Nether village stood in the lava sea.
+- Instead of: Moving the village to a better place near by: the game asks for a fixed place in the grid.
+- Where: `settlements`, Ground
+- To change it: `WORST`, `WORST_ON_LAND`, `STEEP`.
+
+### WORLD-067: A village stands alone
+- Date, status: 2026-12-29, Active
+- Decided by: this agent; the user leaves design choices to us
+- Choice: The game's plan of every other structure within 12 chunks is made first; if a piece would touch the village, the village is not built.
+- Why: An ocean ruin stood inside the village on stilts. The answer depends only on the seed, not on which land was made first.
+- Instead of: An exclusion zone against single sets: only one can be named, and mods add dozens.
+- Where: `settlements`, Ground
+- To change it: Tag `settlements:ignored_by_villages`, empty today.
+
+### WORLD-068: The village on stilts moves to the cold oceans
+- Date, status: 2026-12-29, Active
+- Decided by: this agent; the user leaves design choices to us
+- Choice: `cold_ocean` and `deep_cold_ocean` instead of frozen oceans and frozen rivers.
+- Why: Icebergs are made after the village and grew through its houses.
+- Instead of: Forbidding icebergs near by.
+- Where: tag `villages_unbound:worldgen/biome/village_cold_ocean`
+- To change it: `MORE` and `LESS` in `data.py`.
+
+### WORLD-069: Taiga and jungle villages also in Nature's Spirit's forests
+- Date, status: 2026-12-29, Active
+- Decided by: this agent; the user leaves design choices to us
+- Choice: Boreal taiga, fir and redwood forest; tropical woods, sparse tropical woods and tropical basin. No taiga river.
+- Why: These forests carry none of the tags the mod asks for.
+- Instead of: Only the vanilla biomes.
+- Where: the two biome tags
+- To change it: `MORE` in `data.py`.
+
+### WORLD-070: As many people as beds, and grown ones
+- Date, status: 2026-12-29, Active
+- Decided by: this agent; the user leaves design choices to us
+- Choice: About 45% of the places for people on the ocean, 70% in the taiga and 50% in the Nether are used. Three of four villagers of the mushroom village are adults. Offers saved into the buildings are forgotten.
+- Why: 60 people had 26 beds, and all 42 mushroom villagers were saved as children for ever, so none could work. A saved offer sold Frost Walker II.
+- Instead of: More beds: that would change the buildings.
+- Where: `settlements`, pool aliases and `settlements:by_age`
+- To change it: `PEOPLE` in `data.py`.
+
+### WORLD-071: Villager trades stay as they are
+- Date, status: 2026-12-29, Active
+- Decided by: this agent; the user leaves design choices to us
+- Choice: Nothing is taken out of the offers.
+- Why: The five villages hold only workplaces of the plain game, so they sell what every village in the pack already sells. No good among them closes an age. One old oddity was found and is left to the lead: the machinist sells Heavy Engineering Blocks at level 4.
+- Instead of: Taking diamond gear out of the offers, which would change all villages.
+- Where: nowhere
+- To change it: NeoForge's villager trades event.

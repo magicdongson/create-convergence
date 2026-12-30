@@ -43,7 +43,7 @@ for _n in ast.parse(open(f"{HERE}/../build_ashen_bundle.py", encoding="utf-8").r
         exec(compile(ast.Module([_n], []), "build_ashen_bundle.py", "exec"), globals())
 
 EXCLUDE = {"minecraft", "convergence", "ftbquests", "delicate_dyes", "moonlight", "iris", "sodium", "ars_n_spells", "comforts",
-           "flavorbuffs", "brassterminal", "wildorchard", "nexus", "firebox", "alloygear", "supergear", "craftingtree", "shaderfixes", "combine"}  # drawn in Ashen's colours already: grading them again left them grey
+           "flavorbuffs", "brassterminal", "wildorchard", "nexus", "firebox", "alloygear", "supergear", "craftingtree", "shaderfixes", "combine", "bossbags", "throwbackfit", "classes", "settlements"}  # drawn in Ashen's colours already: grading them again left them grey
 # build_ashen_bundle.py adds these, but the mod's own version is the finished one
 DROP = {"assets/brassterminal/textures/block/storage_link_port.png"}
 # food keeps at least this much colour (85th percentile of max - min), unless the original has less; one texture per line
@@ -53,7 +53,7 @@ SKIP = re.compile(r"(leaves|leaf|grass|foliage|vine|moss_carpet|tint|glow(?!shro
 AURORA = re.compile(r"betterend/textures/(models/armor/crystalite|entity/elytra_)")
 # folders with names of their own -> how to treat them
 OTHER = [(ie_style.MODELS, "machine"),
-         (re.compile(r"assets/(undead_revamp2|protection_pixel)/textures/entities/"), "entity"),
+         (re.compile(r"assets/(undead_revamp2|protection_pixel|throwback)/textures/entities/"), "entity"),
          (re.compile(r"assets/(cgs/textures/(weapons|projectile)|ntgl/textures/weapons)/"), "entity"),
          (re.compile(r"assets/(backpacked|backpacked_shells|leans_extra_backpacks)/textures/backpack/"), "entity"),   # not backpackedwoc: dyes
          (re.compile(r"assets/cataclysm/textures/(armor|curiositem)/"), "entity"),

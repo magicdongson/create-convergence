@@ -13,8 +13,8 @@
 			image: "convergence:textures/quests/bn_under.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: 2.0d
-			y: -5.327d
+			x: -1.0d
+			y: -5.452d
 		}
 	]
 	order_index: 20
@@ -482,6 +482,356 @@
 			]
 			x: 4.0d
 			y: 3.0d
+		}
+		{
+			dependencies: ["24C6D6AA746D1250", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "throwback:fossil_block"
+			}
+			id: "6B28560450A5AB0E"
+			rewards: [
+				{
+					count: 2
+					id: "23691645732DB797"
+					item: {
+						count: 1
+						id: "minecraft:white_wool"
+					}
+					type: "item"
+				}
+				{
+					count: 3
+					id: "5305645655AEE845"
+					item: {
+						count: 1
+						id: "minecraft:cooked_mutton"
+					}
+					type: "item"
+				}
+				{
+					id: "3988E444CCD2417A"
+					type: "xp"
+					xp: 60
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					advancement: "throwback:walk_without_rhythm"
+					criterion: ""
+					id: "5BD135AF1C8AE9AC"
+					type: "advancement"
+				}
+			]
+			x: -4.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["6B28560450A5AB0E", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "5F91035DAEFC7D50"
+			rewards: [
+				{
+					count: 16
+					id: "0A3CD36C43171F2D"
+					item: {
+						count: 1
+						id: "minecraft:arrow"
+					}
+					type: "item"
+				}
+				{
+					id: "3C0104B456B3AE46"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [
+				{
+					id: "1FB207A64B89A55F"
+					item: {
+						count: 1
+						id: "throwback:fossil_bar"
+					}
+					type: "item"
+				}
+			]
+			x: -6.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["5F91035DAEFC7D50", "4D2EAC1D6297D46A", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "74395C11E013A5F8"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "670CD2B7DDBE0BFC"
+					item: {
+						count: 1
+						id: "minecraft:arrow"
+					}
+					type: "item"
+				}
+				{
+					id: "3416249E70337783"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "457EB6E348DD829E"
+					item: {
+						count: 1
+						id: "throwback:fossil_armor_chestplate"
+					}
+					type: "item"
+				}
+			]
+			x: -8.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["6B28560450A5AB0E", "4D2EAC1D6297D46A", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "2ADD6F47FC01F982"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "356435EEE442B802"
+					item: {
+						count: 1
+						id: "minecraft:lantern"
+					}
+					type: "item"
+				}
+				{
+					id: "20240EC5A9F194F2"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "77E7D02BE4DF8E0E"
+					item: {
+						count: 1
+						id: "throwback:glintblade"
+					}
+					type: "item"
+				}
+			]
+			x: -6.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["24C6D6AA746D1250", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "throwback:ice_shard"
+			}
+			id: "1FC1E7B2A298B066"
+			rewards: [
+				{
+					count: 2
+					id: "0B4C6BAD0FE71B83"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:cactus_juice"
+					}
+					type: "item"
+				}
+				{
+					count: 6
+					id: "0A604A9723B4B60F"
+					item: {
+						count: 1
+						id: "wildorchard:dried_apple"
+					}
+					type: "item"
+				}
+				{
+					id: "40DAF3DC57EE6585"
+					type: "xp"
+					xp: 60
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					advancement: "throwback:slide_right_in"
+					criterion: ""
+					id: "4134CF0CCDC16E80"
+					type: "advancement"
+				}
+			]
+			x: -4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["1FC1E7B2A298B066", "4D2EAC1D6297D46A", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "7E08967A3215AAE5"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "371263DF75206AF3"
+					item: {
+						count: 1
+						id: "minecraft:arrow"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "5BBB5C82A67D9640"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:beetroot_juice"
+					}
+					type: "item"
+				}
+				{
+					id: "2043723E481FFB9F"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "16FAB32B3A46322E"
+					item: {
+						count: 1
+						id: "throwback:frigid_armor_chestplate"
+					}
+					type: "item"
+				}
+			]
+			x: -6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["24C6D6AA746D1250", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "throwback:poison_ivy"
+			}
+			id: "674CFB13017718DD"
+			rewards: [
+				{
+					count: 12
+					id: "519516614E4EEFA5"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+				}
+				{
+					count: 6
+					id: "0E542E8B78E82EF1"
+					item: {
+						count: 1
+						id: "wildorchard:dried_apple"
+					}
+					type: "item"
+				}
+				{
+					id: "009F8A9149E69C60"
+					type: "xp"
+					xp: 60
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					advancement: "throwback:raiders_of_the_lost_cave"
+					criterion: ""
+					id: "12084A56C2AAC553"
+					type: "advancement"
+				}
+			]
+			x: -4.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["674CFB13017718DD", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:feather"
+			}
+			id: "17CECA86DD1221CB"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "16DB98DE2F17CA6C"
+					item: {
+						count: 1
+						id: "minecraft:white_wool"
+					}
+					type: "item"
+				}
+				{
+					id: "46A61521D6134F91"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					advancement: "throwback:wing_of_the_jungle"
+					criterion: ""
+					id: "05FC315215CCE5B8"
+					type: "advancement"
+				}
+			]
+			x: -6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["674CFB13017718DD", "371E26C977A1DAA8", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "1F4808AB8EDA3972"
+			optional: true
+			rewards: [
+				{
+					count: 3
+					id: "16B3AE358436C3E3"
+					item: {
+						count: 1
+						id: "minecraft:slime_ball"
+					}
+					type: "item"
+				}
+				{
+					id: "0632915663573242"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "7372336F562444D1"
+					item: {
+						count: 1
+						id: "throwback:organic_mass"
+					}
+					type: "item"
+				}
+			]
+			x: -6.0d
+			y: 3.5d
 		}
 	]
 }

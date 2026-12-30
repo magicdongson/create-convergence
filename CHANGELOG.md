@@ -1,5 +1,51 @@
 # Changelog
 
+## 29 December 2026, evening: Throwback, new ways to fight, boss bags and blocks off the grid
+
+**Before you join the server, close the game and run the install command again.** One mod, Throwback, has to be downloaded by hand, because its author allows downloads only on CurseForge. The installer opens the page, waits for the file in your downloads folder and puts it in place. This update also adds Fight Club, Offgrid and Villages Unbound.
+
+### Fighting
+
+- **Weapons do more when you hold the attack key.** A spear charges for double damage, a knife leaps, a mace winds up. A tap is a normal swing, as before.
+- **Right-click with a sword to block.** It stops 40% of a blow from the front. A longsword spins instead and hits everybody around you. Spears can be thrown.
+- **The glaive, katana, mace and hammer each have a move on right-click:** Wide Reap, Passing Cut, Crack Armor and Ground Slam. The weapons hit harder now, and their very long reach is shorter.
+- **New longswords and spears.** The stone spear is made by hand. Iron and diamond ones come from cast sword heads, a Deployer and a Mechanical Press, netherite ones from a Smithing Table.
+- **Fixed: eight combined weapons could not be made.** The Gravewarden, Marrowmaw and Fusillade asked for a steel ingot the pack no longer makes, and five others are built from them. They take normal steel now.
+- From world tier 1 on, a zombie now and then carries a longsword. It never drops it.
+- **Fighter, ranger or mage: what you wear and hold decides.** Many armors now help one way of fighting, and the tooltip says which. Ranged damage counts for bows, crossbows, tridents and guns of every mod, magic damage for the spells and wands of every mod. You can mix.
+
+### Boss bags
+
+- **When a boss falls, everybody who hurt it gets a bag of their own.** Nobody else can pick yours up. Pets, summons, spells and arrows count.
+- Lava, fire, explosions and the void cannot destroy a bag. If you were dead, far away or offline, it comes to you later.
+- `/bossbags` lists the bags you have not opened, and `/bossbags recall` brings lost ones back.
+- Everybody who fought the Wither now also gets the Redstone Golem's loot in the bag.
+
+### Throwback
+
+- **Three new caves far underground:** a desert, an ice cave and a jungle. They hold the pack's own ores too.
+- **Three new bosses.** The Redstone Golem comes with the fifth wave of a raid. A lamp from a woodland mansion calls the Frightener. An idol thrown into lava in the Nether calls the Hellmuncher. You do not have to beat any of them to reach the Nether or the End.
+- **Its bows, slingshots and guns use the ammunition you carry.** A key changes which kind.
+- **Its wands use the same mana as all other spells.** Mana Crystals give you more of it for good.
+- **Life Crystals give a heart for good, and they are rare.** They count with the Heart Containers, up to ten extra hearts together.
+- You can wear one of its accessories, two from world tier 2 and three from world tier 4.
+- **Its materials fit the pack.** Rubies are the Nether Rubies you know, mahogany, bandages and reptile meat are the ones the pack already had. From the Brass Age on, its gear is made with Create machines.
+- Its chests, cabins and shrines are rare. Some of the finds lie in shipwrecks, temples, mineshafts and other old places instead.
+- All of it is drawn in the pack's Ashen colors.
+
+### Building
+
+- **Blocks can share a space.** Put two different slabs in one block, a glass pane into a slab or stairs, or snow and carpets over almost anything. Paintings and item frames hang on every flat side.
+- **Framed glass now looks like normal glass.** It has the same light, frost, fog, rain and snow as the panes beside it.
+
+### World
+
+- **Five rare kinds of village:** on stilts in cold oceans, under grass roofs in the taiga, in the jungle, among giant mushrooms, and a walled castle in the Nether. They appear only in land nobody has seen yet.
+
+### Quests
+
+- **30 new quests** for all of this, on the pages where they belong.
+
 ## 29 December 2026: Cook up close, livelier hands, calmer glass and thin panes
 
 **Before you join the server, close the game and run the install command again.** This update adds Punchy, Hands-On Delight and its library Diegesis, and four small mods of our own. The server needs all of them except Punchy, Hand Fit and Mealtime.

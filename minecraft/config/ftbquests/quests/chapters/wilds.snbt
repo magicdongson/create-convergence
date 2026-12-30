@@ -553,5 +553,39 @@
 			x: -2.0d
 			y: 2.0d
 		}
+		{
+			dependencies: ["4C8B593C2AC9F143", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:bell"
+			}
+			id: "4525134437938FB5"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "5AC3118235E4437E"
+					item: {
+						count: 1
+						id: "wildorchard:dried_pear"
+					}
+					type: "item"
+				}
+				{
+					id: "79FECB133B9F5A00"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "17A1BFC179BC2F3D"
+					type: "checkmark"
+				}
+			]
+			x: -2.0d
+			y: -1.5d
+		}
 	]
 }

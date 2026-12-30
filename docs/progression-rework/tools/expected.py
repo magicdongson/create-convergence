@@ -167,7 +167,12 @@ GLANCE = ("oreganized:crushing/glance", ["create:crushed_raw_lead", "immersiveen
 CLOSES = {"create:blaze_burner": 1}
 
 # Items without a recipe or a find in any file, because a mod's code makes them. Only with the class that does it.
-CODED = {"create_enchantment_industry:super_experience_block": "lightning into a lightning rod on a Block of Experience: ExperienceLightningCharger"}
+CODED = {"create_enchantment_industry:super_experience_block": "lightning into a lightning rod on a Block of Experience: ExperienceLightningCharger",
+         "throwback:bug_meat": "dropped by code: BugDiesProcedure", "throwback:spiketail_leg": "dropped by code: SpiketailEntityDiesProcedure",
+         "throwback:thunderstone_ore": "the ore gives its stone when mined; the recipes for the block itself are for creative players"}
+
+# Recipes that give more than they take on purpose, because they cost aspects, which the loop check does not count
+GROWS = {"thaumaturge:crucible/ingot_brass": "LEAD-071: one ingot, 10 Metallum and 5 Instrumentum make two"}
 
 # Pairs of recipes with one input and two results that were looked at one by one. In all of them the first one always wins by BCLib's order
 # (namespace by alphabet, minecraft last), and the second keeps other inputs or another way. (pattern, why it does no harm)

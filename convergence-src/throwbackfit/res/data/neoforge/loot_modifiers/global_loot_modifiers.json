@@ -1,0 +1,15 @@
+{
+ "replace": false,
+ "entries": [
+  "throwbackfit:shipwreck",
+  "throwbackfit:dungeon",
+  "throwbackfit:mineshaft",
+  "throwbackfit:desert",
+  "throwbackfit:jungle",
+  "throwbackfit:igloo",
+  "throwbackfit:stronghold",
+  "throwbackfit:library",
+  "throwbackfit:mansion",
+  "throwbackfit:end"
+ ]
+}

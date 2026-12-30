@@ -1,0 +1,11 @@
+{
+ "type": "throwbackfit:swap",
+ "conditions": [
+  {
+   "condition": "neoforge:loot_table_id",
+   "loot_table_id": "minecraft:chests/igloo_chest"
+  }
+ ],
+ "table": "throwbackfit:finds/igloo",
+ "chance": 0.15
+}

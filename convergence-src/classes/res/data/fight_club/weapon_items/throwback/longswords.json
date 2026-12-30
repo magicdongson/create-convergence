@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "fight_club"
+    }
+  ],
+  "weapon": "longsword",
+  "material": "iron",
+  "items": [
+    "throwback:eviscerator",
+    "throwback:seismic_blade"
+  ],
+  "match_held_model": false
+}

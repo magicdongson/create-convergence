@@ -837,6 +837,15 @@
   "version": "7.0.3-neoforge"
  },
  {
+  "file": "fight_club-neoforge-1.21.1-1.1.2.jar",
+  "sha1": "b5d516333dbde6734510f2b1f60dfbdac574dc1a",
+  "size": 1284853,
+  "url": "https://cdn.modrinth.com/data/hfawgVIF/versions/h1o8YIUv/fight_club-neoforge-1.21.1-1.1.2.jar",
+  "page": "https://modrinth.com/mod/fight_club/version/h1o8YIUv",
+  "name": "Fight Club",
+  "text": "Longswords, spears and daggers with moves of their own: charge, leap, spin, throw and block."
+ },
+ {
   "file": "forgified-fabric-api-0.116.14+2.3.0+1.21.1.jar",
   "sha1": "f03504497d29c72a4a7747515d7aa06bbc78c93d",
   "size": 5592346,
@@ -1227,6 +1236,15 @@
   "version": "1.0.4"
  },
  {
+  "file": "offgrid-neoforge-2.0.0+1.21.1.jar",
+  "sha1": "051988d3f56fac8091970305376a3e143d18c6f1",
+  "size": 980958,
+  "url": "https://cdn.modrinth.com/data/vvgTqF0n/versions/NGs1VtJL/offgrid-neoforge-2.0.0%2B1.21.1.jar",
+  "page": "https://modrinth.com/mod/offgrid/version/NGs1VtJL",
+  "name": "Offgrid",
+  "text": "Several blocks in one space, and blocks that move to meet the surface beside them."
+ },
+ {
   "file": "packetfixer-3.3.1-1.20.5-1.21.X-merged.jar",
   "sha1": "a8bb6e25807682e72c23bf4065f3cd5f6373ece3",
   "size": 46623,
@@ -1373,6 +1391,15 @@
   "version": "1.8f+1.21.1-neoforge"
  },
  {
+  "file": "throwback-beta1-neoforge-1.21.1.jar",
+  "sha1": "b749e39d4a760911848d71df2bf40a3ddea1c96e",
+  "size": 3142538,
+  "manual": true,
+  "page": "https://www.curseforge.com/minecraft/mc-mods/throwback/files/all",
+  "name": "Throwback",
+  "text": "Bosses, weapons and caves in the spirit of an old favourite. Its author allows downloads only on CurseForge: you download this one yourself."
+ },
+ {
   "file": "trading_floor-3.0.16.jar",
   "sha1": "7be6d8b24f3120fa6a2520c32a2e6c8c4254322c",
   "size": 214343,
@@ -1395,6 +1422,15 @@
   "url": "https://cdn.modrinth.com/data/ojKP4ZTu/versions/snzXQ1oO/upfall-1.4.0%2B1.21.1.jar",
   "project": "ojKP4ZTu",
   "version": "1.4.0"
+ },
+ {
+  "file": "villages-unbound-1.0.2.jar",
+  "sha1": "ec87762fdf5b609319151b1cfc098e624b32db59",
+  "size": 5298607,
+  "url": "https://cdn.modrinth.com/data/f4fhmnfk/versions/x7CimfuY/villages-unbound-1.0.2.jar",
+  "page": "https://modrinth.com/mod/villages-unbound/version/x7CimfuY",
+  "name": "Villages Unbound",
+  "text": "Five rare villages in cold oceans, the taiga, the jungle, mushroom fields and the Nether."
  },
  {
   "file": "voxy-0.2.16-beta+1.21.11.jar",

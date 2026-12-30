@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "bossbags:item/flame",
+  "layer1": "bossbags:item/flame_seal"
+ }
+}

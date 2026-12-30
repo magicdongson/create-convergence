@@ -1,0 +1,42 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="throwbackfit"
+version="1.0.0"
+displayName="Throwback Fit"
+authors="Generated for this instance"
+description='''Fits the mod Throwback into this pack: its life crystals count as heart containers, its treasures are rare, its caves have the pack's ores, and its events cost less. Contains nothing of Throwback itself.'''
+
+[[dependencies.throwbackfit]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.throwbackfit]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.throwbackfit]]
+modId="throwback"
+type="required"
+versionRange="[1.0.0,)"
+ordering="AFTER"
+side="BOTH"
+reason="Throwback can only be downloaded by you: get throwback-beta1-neoforge-1.21.1.jar from curseforge.com/minecraft/mc-mods/throwback, leave it in your downloads folder and run the pack's install command again."
+
+[[dependencies.throwbackfit]]
+modId="legendarysurvivaloverhaul"
+type="optional"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[mixins]]
+config="throwbackfit.mixins.json"

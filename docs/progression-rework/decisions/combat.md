@@ -645,3 +645,66 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 011 were written af
 - Instead of: Its defaults.
 - Where: `config/nexus-default-keys.txt`
 - To change it: The same file, or Controls.
+
+### COMBAT-065: One owner for every blow
+- Date, status: 2026-12-29, Active
+- Decided by: combat
+- Choice: Better Combat owns every normal swing: who is hit, how far, how wide, with one weapon or two. Punchy with `handfit` draws the hands. Fight Club owns only its special moves (charge, pounce, spin, throw, block, bash, the mace's charge), and `weaponarts` the four moves of Create Weaponry. While a special move runs, Better Combat is told to pause.
+- Why: Fight Club's own sweep and thrust run for every target of a Better Combat swing, so one swing would hurt twice.
+- Instead of: Fight Club for everything (it knows 24 weapons, the pack has 384); leaving out its moves.
+- Where: `config/fight_club.toml`: `data_driven_sweeps`, `thrust_penetration`, `dual_wielding`, `longsword_offhand_penalty`, `swing_through_grass` off
+- To change it: The same file.
+
+### COMBAT-066: Swords block, a shield stays better
+- Date, status: 2026-12-29, Active
+- Decided by: combat
+- Choice: Holding right click with a sword takes 40% off a blow from the front. Only real swords do it: 39 items that are swords just for the game's code, or have a right click of their own (staffs, clubs, scythes, boss weapons, our combined weapons), do not. What the other hand can use goes first: shield, food, pearl, bow. While sneaking the sword goes first.
+- Why: It gives plain swords something that boss weapons do not have. A shield still stops all of a blow. Without the last rule nobody could eat with a sword in the hand.
+- Instead of: No sword block; block for everything the game calls a sword.
+- Where: `gen/no_block.json`, tag `weaponarts:no_block`, `weaponarts/.../OffHand.java`
+- To change it: `sword_blocking` in `config/fight_club.toml`, or the list.
+
+### COMBAT-067: Fight Club's changes to Minecraft
+- Date, status: 2026-12-29, Active
+- Decided by: combat
+- Choice: Off: the anvil limit stays, potions do not stack and have no wait, the shield keeps its half circle, skeletons do not throw daggers. On: shield bash; zombies with longswords, but only from world tier 1 on, and they never drop one.
+- Why: The Blaze Forger is the pack's way past the anvil limit. Stacks of 16 potions would make potions, brewing and the bags for them worthless. Bosses hit from the side, so a narrower shield would only hurt. A zombie's diamond longsword would skip an age.
+- Instead of: The mod's defaults.
+- Where: `config/fight_club.toml`, `weaponarts/.../MobWeaponsMixin.java`
+- To change it: The same file; the tier in `MobWeaponsMixin`.
+
+### COMBAT-068: Which weapons of the pack join Fight Club
+- Date, status: 2026-12-29, Active
+- Decided by: combat
+- Choice: 37 knives pounce but cannot be thrown. Athame and Bone Dagger can also be thrown. Seven two-handed swords without a right click of their own spin: Claymore, both Flamberges, Boreal Blade, Void Sword, Shattered Greatsword, Bostrox Sword. The Ancient Spear charges. Everything else stays with Better Combat alone. All keep their own damage and speed.
+- Why: A knife that flies off the cutting board is a nuisance. Boss weapons and staffs already have an ability on the right click.
+- Instead of: Fight Club's own tag of all knives, which also takes in a mace, a machete and a sword.
+- Where: `gen/modules/99zz_fight_club.py`; every weapon in `additions/combat-weapons.tsv`
+- To change it: The lists at the top of the module.
+
+### COMBAT-069: Seven weapons of Fight Club's own stay
+- Date, status: 2026-12-29, Active
+- Decided by: combat
+- Choice: Longsword in iron, diamond and netherite; spear in stone, iron, diamond and netherite. The other 17 are hidden, without recipe. Iron and diamond ones are made by Deployer and Mechanical Press from Create Weaponry's sword heads and handles, netherite on the smithing table like every other netherite tool, the stone spear by hand.
+- Why: The pack had no plain two-handed sword and no plain spear. Its daggers are the knives we already have. Wood, gold, silver and electrum add nothing.
+- Instead of: All of them; new heads and patterns for the Spout, which would be the same work twice.
+- Where: `gen/modules/99zz_fight_club.py`
+- To change it: `OWN` in the module.
+
+### COMBAT-070: Glaive, katana, mace and hammer get a move each
+- Date, status: 2026-12-29, Active
+- Decided by: combat
+- Choice: On right click, in our mod `weaponarts`. Glaive, Wide Reap: a full circle that pushes back, but the shaft does little to those close by. Katana, Passing Cut: a dash that cuts everyone on the way, then one second in which blows hurt 30% more. Mace, Crack Armor: one heavy blow, the foe loses 30% of its armor for six seconds (big foes 15%), but only one foe, and a miss costs the wait. Hammer, Ground Slam: a wave that lifts and slows, but slow, broken by a hit, and it misses what is in the air. Each has a wait of 5 to 8 seconds, for all weapons of its kind together.
+- Why: Fight Club has no type for them, and until now they were only weaker swords.
+- Instead of: Calling them longswords and spears.
+- Where: `convergence-src/weaponarts`, all numbers in `Art.java`
+- To change it: `Art.java`.
+
+### COMBAT-071: Create Weaponry's numbers
+- Date, status: 2026-12-29, Active
+- Decided by: combat
+- Choice: More damage and speed, normal reach. In iron: glaive 8.5 at 1.0 a second, katana 6.5 at 1.6, mace 7 at 1.1, hammer 11 at 0.8. The reach bonus of three blocks becomes 1.25 for the glaive, 0.5 for the katana, 0.25 for the mace. Knockback of the mace 1 instead of 2.
+- Why: They dealt 3 to 6 a second in iron, where a sword deals 9.6, and made up for it by hitting from six blocks away, out of reach of every foe.
+- Instead of: The earlier decision to leave them.
+- Where: `Art.java`
+- To change it: `Art.java`.

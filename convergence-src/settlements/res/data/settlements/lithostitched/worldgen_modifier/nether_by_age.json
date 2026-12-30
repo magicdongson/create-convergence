@@ -1,0 +1,9 @@
+{
+  "type": "lithostitched:set_pool_element_processors",
+  "template_pools": [
+    "villages_unbound:village/nether/streets",
+    "villages_unbound:village/nether/town_centers"
+  ],
+  "processor_list": "settlements:nether",
+  "append": true
+}

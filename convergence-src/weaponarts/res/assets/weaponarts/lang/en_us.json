@@ -1,0 +1,16 @@
+{
+  "weaponarts.use": "Right click: %s",
+  "weaponarts.move.wide_reap": "Wide Reap",
+  "weaponarts.move.wide_reap.good": "A full circle that throws foes back",
+  "weaponarts.move.wide_reap.bad": "Little harm to those who stand close",
+  "weaponarts.move.passing_cut": "Passing Cut",
+  "weaponarts.move.passing_cut.good": "A dash that cuts everyone on the way",
+  "weaponarts.move.passing_cut.bad": "Open guard for a second: hits hurt 30% more",
+  "weaponarts.move.crack_armor": "Crack Armor",
+  "weaponarts.move.crack_armor.good": "One heavy blow; the foe's armor counts for less",
+  "weaponarts.move.crack_armor.bad": "Only one foe, and a miss is a miss",
+  "weaponarts.move.ground_slam": "Ground Slam",
+  "weaponarts.move.ground_slam.good": "A wave that lifts and slows all in front",
+  "weaponarts.move.ground_slam.bad": "Slow, broken by a hit, misses what is in the air",
+  "effect.weaponarts.cracked_armor": "Cracked Armor"
+}

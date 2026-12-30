@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "villages_unbound:village_cold_taiga",
+      "required": false
+    },
+    {
+      "id": "villages_unbound:village_jungle",
+      "required": false
+    },
+    {
+      "id": "villages_unbound:village_mushroom_fields",
+      "required": false
+    },
+    {
+      "id": "villages_unbound:village_nether",
+      "required": false
+    }
+  ]
+}

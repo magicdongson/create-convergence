@@ -1,0 +1,161 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "aces_spell_utils:example_ap_magic_sword",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_ap_sword",
+      "required": false
+    },
+    {
+      "id": "aces_spell_utils:example_gun",
+      "required": false
+    },
+    {
+      "id": "cataclysm_weaponery:ignitium_sword",
+      "required": false
+    },
+    {
+      "id": "combine:bloodrite",
+      "required": false
+    },
+    {
+      "id": "combine:cinderjaw",
+      "required": false
+    },
+    {
+      "id": "combine:confluence",
+      "required": false
+    },
+    {
+      "id": "combine:galepiercer",
+      "required": false
+    },
+    {
+      "id": "combine:gravewarden",
+      "required": false
+    },
+    {
+      "id": "combine:leviathans_due",
+      "required": false
+    },
+    {
+      "id": "combine:marrowmaw",
+      "required": false
+    },
+    {
+      "id": "combine:nightfall",
+      "required": false
+    },
+    {
+      "id": "combine:pyre_sovereign",
+      "required": false
+    },
+    {
+      "id": "combine:riftreaper",
+      "required": false
+    },
+    {
+      "id": "combine:rimefang",
+      "required": false
+    },
+    {
+      "id": "combine:soulwinter",
+      "required": false
+    },
+    {
+      "id": "combine:spellrender",
+      "required": false
+    },
+    {
+      "id": "combine:tempest_crown",
+      "required": false
+    },
+    {
+      "id": "combine:undertow",
+      "required": false
+    },
+    {
+      "id": "combine:worldbreaker",
+      "required": false
+    },
+    {
+      "id": "combine:worldroot",
+      "required": false
+    },
+    {
+      "id": "create_thaumaturgy:flux_syringe_blade",
+      "required": false
+    },
+    {
+      "id": "farmers_spell:gospel",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:decrepit_scythe",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:hellrazor",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:twilight_gale",
+      "required": false
+    },
+    {
+      "id": "kaleidoscope_cookery:sickle",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:anchor_handle",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:chorus_blade",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:dinosaur_bone_club",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:monstrous_anchor",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:somber_key",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:soul_great_sword",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:the_great_frost",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:the_tesseract",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:elemental_sword",
+      "required": false
+    },
+    {
+      "id": "undead_revamp2:chainsword",
+      "required": false
+    },
+    {
+      "id": "undead_revamp2:toothmace",
+      "required": false
+    },
+    {
+      "id": "wan_ancient_beasts:ancient_club",
+      "required": false
+    }
+  ]
+}

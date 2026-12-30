@@ -3117,6 +3117,338 @@
           "amount": 5
         }
       ]
+    },
+    "throwback:blood_of_the_devourer": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "throwback"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vitium",
+          "amount": 5
+        }
+      ]
+    },
+    "throwback:redstone_geode": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "throwback"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:potentia",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        }
+      ]
+    },
+    "throwback:frigid_scraps": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "throwback"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:gelum",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        }
+      ]
+    },
+    "throwback:desert_fossil": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "throwback"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:mortuus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        }
+      ]
+    },
+    "throwback:thunderstone": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "throwback"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:potentia",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aer",
+          "amount": 5
+        }
+      ]
+    },
+    "throwback:ice_shard": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "throwback"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:gelum",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 5
+        }
+      ]
+    },
+    "throwback:life_crystal_item": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "throwback"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 30
+        },
+        {
+          "aspect": "thaumaturge:vitreus",
+          "amount": 15
+        }
+      ]
+    },
+    "throwback:bug_meat": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "throwback"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 5
+        }
+      ]
+    },
+    "throwback:spiketail_leg": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "throwback"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:victus",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:gelum",
+          "amount": 5
+        }
+      ]
+    },
+    "throwback:mantis_eye": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "throwback"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:sensus",
+          "amount": 10
+        },
+        {
+          "aspect": "thaumaturge:bestia",
+          "amount": 5
+        }
+      ]
+    },
+    "throwback:boulder_rod": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "throwback"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 5
+        }
+      ]
+    },
+    "throwback:billow_rod": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "throwback"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 15
+        },
+        {
+          "aspect": "thaumaturge:praecantatio",
+          "amount": 5
+        }
+      ]
+    },
+    "throwback:jungle_spores": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "throwback"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aversio",
+          "amount": 5
+        }
+      ]
+    },
+    "throwback:frigid_pear": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "throwback"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:gelum",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:herba",
+          "amount": 5
+        }
+      ]
+    },
+    "throwback:limestone": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "throwback"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        }
+      ]
+    },
+    "throwback:niveus": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "throwback"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:gelum",
+          "amount": 2
+        }
+      ]
+    },
+    "throwback:ferralsol": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "throwback"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        }
+      ]
+    },
+    "throwback:mudstones": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "throwback"
+        }
+      ],
+      "value": [
+        {
+          "aspect": "thaumaturge:terra",
+          "amount": 5
+        },
+        {
+          "aspect": "thaumaturge:aqua",
+          "amount": 2
+        }
+      ]
     }
   }
 }

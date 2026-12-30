@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "throwback:crab_claw",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "throwback:golden_sextant",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "throwback:diving_mask",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

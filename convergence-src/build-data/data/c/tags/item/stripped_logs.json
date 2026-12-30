@@ -94,6 +94,10 @@
       "required": false
     },
     {
+      "id": "throwback:stripped_ashwood_log",
+      "required": false
+    },
+    {
       "id": "upfall:stripped_gildroot_log",
       "required": false
     },

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "throwback:polished_basalt"
+  },
+  "result": {
+    "id": "throwback:polished_basalt_wall",
+    "count": 1
+  }
+}

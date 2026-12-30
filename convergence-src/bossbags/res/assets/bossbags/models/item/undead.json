@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "bossbags:item/undead",
+  "layer1": "bossbags:item/undead_seal"
+ }
+}

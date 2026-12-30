@@ -190,6 +190,10 @@
       "required": false
     },
     {
+      "id": "throwback:ashwood_fence",
+      "required": false
+    },
+    {
       "id": "upfall:gildroot_fence",
       "required": false
     },

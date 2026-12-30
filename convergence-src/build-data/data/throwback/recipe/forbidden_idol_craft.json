@@ -1,0 +1,26 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "aca",
+    "aba"
+  ],
+  "key": {
+    "a": {
+      "item": "throwback:redstone_geode"
+    },
+    "b": {
+      "item": "betternether:nether_ruby"
+    },
+    "c": {
+      "item": "minecraft:totem_of_undying"
+    }
+  },
+  "result": {
+    "id": "throwback:forbidden_idol",
+    "count": 1
+  },
+  "show_notification": false
+}

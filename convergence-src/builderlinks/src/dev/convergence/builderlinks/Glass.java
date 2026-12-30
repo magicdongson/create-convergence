@@ -59,7 +59,8 @@ public final class Glass {
     /** @param look the framed block that is seen, data what its model gets */
     public static void emit(BakedModel model, BlockAndTintGetter level, BlockState state, BlockPos pos, Supplier<RandomSource> rand, RenderContext ctx, BlockState look, ModelData data) {
         List<Part> parts = new ArrayList<>(2);
-        if (ContinuityConfig.INSTANCE.connectedTextures.get() && ContinuityFeatureStates.get().getConnectedTexturesState().isEnabled()) parts(look, data, parts);
+        parts(look, data, parts);
+        boolean joins = ContinuityConfig.INSTANCE.connectedTextures.get() && ContinuityFeatureStates.get().getConnectedTexturesState().isEnabled();
         Part first = null;
         for (Part p : parts) if (first == null && p.glass) first = p;
         Join join = JOIN.get();
@@ -73,6 +74,7 @@ public final class Glass {
         if (ao == TriState.FALSE || ao == TriState.DEFAULT && !model.useAmbientOcclusion()) material = renderer.materialFinder().ambientOcclusion(TriState.FALSE).find();
         var shaper = Minecraft.getInstance().getBlockRenderer();
         join.start(level, pos, rand, ctx);
+        join.joins = joins;
         ctx.pushTransform(join);
         try {
             var out = ctx.getEmitter();
@@ -99,9 +101,17 @@ public final class Glass {
         } finally {
             ctx.popTransform();
             join.level = null;
+            if (ClientLinks.IRIS) ShaderGlass.name(ctx, null);
         }
-        join.more.outputTo(ctx.getEmitter());
-        join.more.reset();
+        if (ClientLinks.IRIS) ShaderGlass.name(ctx, first.camo);
+        try {
+            join.more.outputTo(ctx.getEmitter());
+            join.more.reset();
+            if (ClientLinks.WEATHER) for (Part p : parts) if (p.glass) {
+                if (ClientLinks.IRIS) ShaderGlass.name(ctx, p.camo);
+                Films.emit(level, pos, p.shape, p.camo, ctx);
+            }
+        } finally { if (ClientLinks.IRIS) ShaderGlass.name(ctx, null); }
     }
 
     private static final ThreadLocal<Join> JOIN = ThreadLocal.withInitial(Join::new);
@@ -114,6 +124,7 @@ public final class Glass {
         Supplier<RandomSource> rand;
         RenderContext ctx;
         Part part;
+        boolean joins;
         Function<TextureAtlasSprite, QuadProcessors.Slice> rules;
 
         void start(BlockAndTintGetter level, BlockPos pos, Supplier<RandomSource> rand, RenderContext ctx) {
@@ -125,7 +136,8 @@ public final class Glass {
         void part(Part p) {
             if (p == part) return;
             part = p;
-            rules = p.glass ? QuadProcessors.getCache(p.camo) : null;
+            if (ClientLinks.IRIS) ShaderGlass.name(ctx, p.glass ? p.camo : null);
+            rules = p.glass && joins ? QuadProcessors.getCache(p.camo) : null;
         }
 
         @Override

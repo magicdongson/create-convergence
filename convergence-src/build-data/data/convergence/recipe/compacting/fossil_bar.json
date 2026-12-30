@@ -1,0 +1,32 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "throwback:sturdy_fossil"
+    },
+    {
+      "item": "throwback:sturdy_fossil"
+    },
+    {
+      "item": "throwback:sturdy_fossil"
+    },
+    {
+      "item": "throwback:sturdy_fossil"
+    }
+  ],
+  "results": [
+    {
+      "id": "throwback:fossil_bar"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "throwback"
+    }
+  ]
+}

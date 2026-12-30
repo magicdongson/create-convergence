@@ -1,0 +1,40 @@
+{
+  "processors": [
+    {
+      "processor_type": "settlements:by_age",
+      "blocks": {
+        "minecraft:diamond_block": "minecraft:warped_wart_block",
+        "minecraft:gold_block": "minecraft:honeycomb_block",
+        "minecraft:raw_gold_block": "minecraft:honeycomb_block",
+        "minecraft:enchanting_table": "minecraft:bookshelf",
+        "minecraft:ender_chest": "minecraft:barrel"
+      },
+      "loot": {
+        "minecraft:chests/stronghold_library": "minecraft:chests/village/village_cartographer",
+        "minecraft:chests/stronghold_corridor": "minecraft:chests/village/village_toolsmith",
+        "minecraft:chests/simple_dungeon": "minecraft:chests/village/village_toolsmith",
+        "minecraft:chests/abandoned_mineshaft": "minecraft:chests/village/village_toolsmith",
+        "minecraft:chests/pillager_outpost": "minecraft:chests/village/village_fletcher",
+        "minecraft:chests/jungle_temple": "minecraft:chests/village/village_temple",
+        "minecraft:chests/ruined_portal": "minecraft:chests/village/village_temple",
+        "minecraft:chests/shipwreck_treasure": "minecraft:chests/village/village_fisher",
+        "minecraft:chests/shipwreck_supply": "minecraft:chests/village/village_fisher",
+        "minecraft:chests/shipwreck_map": "minecraft:chests/village/village_cartographer",
+        "minecraft:chests/underwater_ruin_big": "minecraft:chests/village/village_fisher",
+        "minecraft:chests/underwater_ruin_small": "minecraft:chests/village/village_fisher",
+        "minecraft:chests/stone": "minecraft:chests/village/village_mason"
+      },
+      "items": {
+        "minecraft:enchanted_book": "minecraft:book",
+        "minecraft:tipped_arrow": "minecraft:arrow",
+        "minecraft:diamond": "minecraft:amethyst_shard",
+        "minecraft:diamond_boots": "minecraft:iron_boots",
+        "minecraft:golden_apple": "minecraft:apple",
+        "minecraft:bow": "minecraft:bow",
+        "minecraft:crossbow": "minecraft:crossbow"
+      },
+      "share": 0.3,
+      "rest": "settlements:chests/household"
+    }
+  ]
+}

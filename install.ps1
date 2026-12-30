@@ -64,6 +64,7 @@ Say 'Downloading the mods and textures (about 1 GB the first time)'
 $ErrorActionPreference = 'Continue'
 $rest = @($py | Select-Object -Skip 1)
 & $py[0] @rest "$dir\tools\setup.py"
+if ($LASTEXITCODE -eq 3) { throw 'One file is missing, and only you may download it (see just above). Save it in your Downloads folder, then run the same command again: it finds the file and finishes.' }
 if ($LASTEXITCODE) { throw 'Not everything could be downloaded. Read the messages above, then run the same command again: it only gets what is missing.' }
 Say "Done. Restart Prism Launcher and start `"$name`"."
 }

@@ -198,6 +198,14 @@
       "required": false
     },
     {
+      "id": "throwback:ashwood_planks",
+      "required": false
+    },
+    {
+      "id": "throwback:mahogany_planks",
+      "required": false
+    },
+    {
       "id": "upfall:gildroot_planks",
       "required": false
     },

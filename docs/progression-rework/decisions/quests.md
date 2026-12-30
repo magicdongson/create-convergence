@@ -599,3 +599,11 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 012 were written af
 - Instead of: a mixin into Punchy, which breaks with its next version
 - Where: `Mealtime.java` (`punchy`), `Station.java`
 - To change it: remove the call in `Mealtime.java`; Punchy then moves the hands as well
+### QUESTS-068: The second brief's additions hang on the pages that lead to them
+- Date, status: 2026-12-29, Active
+- Decided by: the lead; "no page for Throwback alone" is the user's (BRIEF-2, 4.8)
+- Choice: 30 quests in `qc_beyond.py`. Fight Club and the classes on Skills and Combat, the four moves on Cast and Forge, the three caves in The Underground, life crystals in Legendary Survival, mana crystals in Spells, the Redstone Golem beside brass, the Frightener with the Undead, the Hellmuncher and blood gold in the Nether, boss bags on Legendary Monsters, villages in The Wilds, Offgrid in Home. Two rows on the Mod Map. The bosses are side quests: nothing on the main line needs them
+- Why: each thing is met while doing the work of that page, and each needs that page's machine or gem
+- Instead of: one chapter per mod
+- Where: `qc_beyond.py`, positions in `quest_layout.json`
+- To change it: move a quest to another `into(...)`. Its id stays, so progress is kept

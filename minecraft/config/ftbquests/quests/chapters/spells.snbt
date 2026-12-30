@@ -14,7 +14,7 @@
 			rotation: 0.0d
 			width: 9.625d
 			x: 5.0d
-			y: -6.527d
+			y: -6.827d
 		}
 	]
 	order_index: 12
@@ -1141,6 +1141,39 @@
 			]
 			x: -3.0d
 			y: 5.0d
+		}
+		{
+			dependencies: ["3E47C85057E5C8CD", "7B90B2FBE6D4B56A", "4D2EAC1D6297D46A", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "045ADAB7E65DACB8"
+			rewards: [
+				{
+					count: 4
+					id: "31C689F35739F3B3"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_shard"
+					}
+					type: "item"
+				}
+				{
+					id: "6CECDE6FC28102C1"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "1A120B80B74FC2C2"
+					item: {
+						count: 1
+						id: "throwback:mana_crystal_item"
+					}
+					type: "item"
+				}
+			]
+			x: 1.0d
+			y: -4.5d
 		}
 	]
 }

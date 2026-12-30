@@ -532,3 +532,21 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 011 and 016 were wr
 - Instead of: `gpuCopies` off, which also works. A log filter.
 - Where: `shaderfixes`: `CopyWeatherGlassStagingMixin`, `WaylandCursorMixin`; test `Frost`
 - To change it: The mixins are listed one by one in `shaderfixes.mixins.json`.
+
+### QA-054: Offgrid goes in as it is
+- Date, status: 2026-12-29, Active
+- Decided by: this agent
+- Choice: Offgrid 2.0.0 on both sides with its own settings, once the shader pictures of the whole pack are looked at. No recipe, gate or quest condition.
+- Why: Every feature works for a survival player. No block or item was doubled or lost by breaking, pistons, explosions, drills, deployers, water, bearings, ships, a chunk border or a reopened world. One speed run each way shows no large cost.
+- Instead of: Leaving it out, or turning features off.
+- Where: `additions/offgrid.md`; tests `Offgrid`, `OgPerf`
+- To change it: `config/offgrid/common.toml`; the block tag `offgrid:never_offgrid` takes single blocks out.
+
+### QA-055: What Offgrid leaves imperfect stays so
+- Date, status: 2026-12-29, Active
+- Decided by: this agent
+- Choice: Two kinds of slab in one block stay grey on Diorama's map. The wrench cuts a pane in a slab on its own side only.
+- Why: Both are small. Both need changes against the inside of a mod that may not be shipped changed. A stand-in model for far land was written and taken out again: the map does not need it, and Voxy could not be tested.
+- Instead of: Mixins into Offgrid.
+- Where: -
+- To change it: `builderlinks`, `Panes.set`

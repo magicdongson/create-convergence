@@ -92,6 +92,10 @@
     {
       "id": "subterrous:virid_stairs",
       "required": false
+    },
+    {
+      "id": "throwback:ashwood_stairs",
+      "required": false
     }
   ]
 }

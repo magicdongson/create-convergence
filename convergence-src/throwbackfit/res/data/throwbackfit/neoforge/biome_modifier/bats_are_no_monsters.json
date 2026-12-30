@@ -1,0 +1,8 @@
+{
+ "type": "throwbackfit:right_category",
+ "biomes": [
+  "throwback:ice_cavern",
+  "throwback:underground_desert",
+  "throwback:underground_jungle"
+ ]
+}

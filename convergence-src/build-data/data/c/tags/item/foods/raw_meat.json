@@ -4,6 +4,14 @@
     {
       "id": "wan_ancient_beasts:raw_ancient_meat",
       "required": false
+    },
+    {
+      "id": "throwback:bug_meat",
+      "required": false
+    },
+    {
+      "id": "throwback:spiketail_leg",
+      "required": false
     }
   ]
 }

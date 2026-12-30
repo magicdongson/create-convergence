@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "throwback:morgenstern",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "throwback:lightning_charm",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "throwback:bone_slingshot",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

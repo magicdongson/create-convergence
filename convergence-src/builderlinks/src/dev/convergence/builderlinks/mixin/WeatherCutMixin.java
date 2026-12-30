@@ -1,0 +1,41 @@
+package dev.convergence.builderlinks.mixin;
+
+import com.duffopuffo.weatherglass.client.FogBlurRenderer;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import dev.convergence.builderlinks.Films;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.phys.Vec3;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/** The fog covers a whole pane; a framed one is moved and cut. */
+@Mixin(value = FogBlurRenderer.class, remap = false)
+abstract class WeatherCutMixin {
+    @Inject(method = "fogQuad", at = @At("HEAD"))
+    private static void links$fog(BufferBuilder out, BlockPos pos, Direction side, float plane, Vec3 camera, TextureAtlasSprite sprite, int[] light, float[] thick, float u0, float u1, float inset, CallbackInfo ci) { Films.begin(pos, side, camera); }
+
+    @WrapOperation(method = "fogQuad", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/BufferBuilder;addVertex(FFFIFFIIFFF)V"))
+    private static void links$fogCorner(BufferBuilder out, float x, float y, float z, int color, float u, float v, int overlay, int light, float nx, float ny, float nz, Operation<Void> original) {
+        if (!Films.corner(x, y, z, color >>> 24, u, v, LightTexture.block(light), LightTexture.sky(light))) original.call(out, x, y, z, color, u, v, overlay, light, nx, ny, nz);
+    }
+
+    @Inject(method = "fogQuad", at = @At("RETURN"))
+    private static void links$fogEnd(BufferBuilder out, BlockPos pos, Direction side, float plane, Vec3 camera, TextureAtlasSprite sprite, int[] light, float[] thick, float u0, float u1, float inset, CallbackInfo ci) { Films.endFog(out, OverlayTexture.NO_OVERLAY); }
+
+    @Inject(method = "maskQuad", at = @At("HEAD"))
+    private static void links$mask(BufferBuilder out, BlockPos pos, Direction side, float plane, Vec3 camera, int strength, float[] thick, float u0, float u1, float v0, float v1, CallbackInfo ci) { Films.begin(pos, side, camera); }
+
+    @WrapOperation(method = "maskQuad", at = @At(value = "INVOKE", target = "Lcom/duffopuffo/weatherglass/client/FogBlurRenderer;vertex(Lcom/mojang/blaze3d/vertex/BufferBuilder;FFFI)V"))
+    private static void links$maskCorner(BufferBuilder out, float x, float y, float z, int alpha, Operation<Void> original) { if (!Films.corner(x, y, z, alpha)) original.call(out, x, y, z, alpha); }
+
+    @Inject(method = "maskQuad", at = @At("RETURN"))
+    private static void links$maskEnd(BufferBuilder out, BlockPos pos, Direction side, float plane, Vec3 camera, int strength, float[] thick, float u0, float u1, float v0, float v1, CallbackInfo ci) { Films.endMask(out); }
+}

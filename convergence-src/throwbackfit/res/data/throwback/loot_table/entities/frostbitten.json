@@ -1,0 +1,49 @@
+{
+ "type": "minecraft:entity",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:rotten_flesh",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:raw_iron",
+     "weight": 17
+    },
+    {
+     "type": "minecraft:item",
+     "name": "throwback:frigid_scraps",
+     "weight": 2
+    },
+    {
+     "type": "minecraft:item",
+     "name": "legendarysurvivaloverhaul:bandage",
+     "weight": 1
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:empty",
+     "weight": 19
+    },
+    {
+     "type": "minecraft:item",
+     "name": "throwback:holy_mackarel",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

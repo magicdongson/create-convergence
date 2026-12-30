@@ -1,0 +1,409 @@
+item	place	normal swing (Better Combat)	special move	damage before	speed	right click in its code
+aces_spell_utils:example_ap_magic_sword	as it is	none	none	8.5	1.00	
+aces_spell_utils:example_ap_sword	as it is	none	none	8.5	1.00	
+aces_spell_utils:example_gun	as it is	none	none	8.5	1.00	
+advancednetherite:netherite_diamond_axe	as it is	axe	its own right click (useOn)	13.0	1.00	useOn@AxeItem
+advancednetherite:netherite_diamond_hoe	as it is	sickle	its own right click (useOn)	1.0	4.00	useOn@HoeItem
+advancednetherite:netherite_diamond_pickaxe	as it is	pickaxe	none	7.0	1.20	
+advancednetherite:netherite_diamond_shovel	as it is	axe	its own right click (useOn)	7.0	1.00	useOn@ShovelItem
+advancednetherite:netherite_diamond_sword	sword	sword	block	11.0	1.60	
+advancednetherite:netherite_emerald_axe	as it is	axe	its own right click (useOn)	12.0	1.00	useOn@AxeItem
+advancednetherite:netherite_emerald_hoe	as it is	sickle	its own right click (useOn)	1.0	4.00	useOn@HoeItem
+advancednetherite:netherite_emerald_pickaxe	as it is	pickaxe	none	7.0	1.20	
+advancednetherite:netherite_emerald_shovel	as it is	axe	its own right click (useOn)	7.0	1.00	useOn@ShovelItem
+advancednetherite:netherite_emerald_sword	sword	sword	block	10.0	1.60	
+advancednetherite:netherite_gold_axe	as it is	axe	its own right click (useOn)	11.0	1.00	useOn@AxeItem
+advancednetherite:netherite_gold_hoe	as it is	sickle	its own right click (useOn)	1.0	4.00	useOn@HoeItem
+advancednetherite:netherite_gold_pickaxe	as it is	pickaxe	none	6.0	1.20	
+advancednetherite:netherite_gold_shovel	as it is	axe	its own right click (useOn)	6.5	1.00	useOn@ShovelItem
+advancednetherite:netherite_gold_sword	sword	sword	block	9.0	1.60	
+advancednetherite:netherite_iron_axe	as it is	axe	its own right click (useOn)	10.0	1.00	useOn@AxeItem
+advancednetherite:netherite_iron_hoe	as it is	sickle	its own right click (useOn)	1.0	4.00	useOn@HoeItem
+advancednetherite:netherite_iron_pickaxe	as it is	pickaxe	none	6.0	1.20	
+advancednetherite:netherite_iron_shovel	as it is	axe	its own right click (useOn)	6.5	1.00	useOn@ShovelItem
+advancednetherite:netherite_iron_sword	sword	sword	block	8.0	1.60	
+alloyed:steel_axe	as it is	axe	its own right click (useOn)	9.0	1.00	useOn@AxeItem
+alloyed:steel_hoe	as it is	sickle	its own right click (useOn)	1.0	4.00	useOn@HoeItem
+alloyed:steel_knife	knife	dagger	pounce	4.5	2.00	useOn@KnifeItem
+alloyed:steel_pickaxe	as it is	pickaxe	none	5.0	1.20	
+alloyed:steel_shovel	as it is	axe	its own right click (useOn)	5.5	1.00	useOn@ShovelItem
+alloyed:steel_spear	hidden	spear	none	1.0	4.00	
+alloyed:steel_sword	sword	sword	block	7.0	1.60	
+alloygear:brass_axe	as it is	axe	its own right click (useOn)	9.0	0.90	useOn@AxeItem
+alloygear:brass_hoe	as it is	sickle	its own right click (useOn)	1.0	3.00	useOn@HoeItem
+alloygear:brass_pickaxe	as it is	pickaxe	none	4.0	1.20	
+alloygear:brass_shovel	as it is	axe	its own right click (useOn)	4.5	1.00	useOn@ShovelItem
+alloygear:brass_sword	sword	sword	block	6.0	1.60	
+alloygear:bronze_axe	as it is	axe	its own right click (useOn)	9.0	0.90	useOn@AxeItem
+alloygear:bronze_hoe	as it is	sickle	its own right click (useOn)	1.0	3.00	useOn@HoeItem
+alloygear:bronze_pickaxe	as it is	pickaxe	none	4.0	1.20	
+alloygear:bronze_shovel	as it is	axe	its own right click (useOn)	4.5	1.00	useOn@ShovelItem
+alloygear:bronze_sword	sword	sword	block	6.0	1.60	
+alloygear:constantan_axe	as it is	axe	its own right click (useOn)	9.5	0.90	useOn@AxeItem
+alloygear:constantan_hoe	as it is	sickle	its own right click (useOn)	1.5	3.00	useOn@HoeItem
+alloygear:constantan_pickaxe	as it is	pickaxe	none	4.5	1.20	
+alloygear:constantan_shovel	as it is	axe	its own right click (useOn)	5.0	1.00	useOn@ShovelItem
+alloygear:constantan_sword	sword	sword	block	6.5	1.60	
+ars_nouveau:enchanters_gauntlet	as it is	fist	its own right click (use)	1.0	4.00	use@EnchantersGauntlet
+ars_nouveau:enchanters_sword	sword	sword	block	8.0	1.60	
+arsdelight:enchanters_knife	knife	dagger	pounce	6.0	2.00	useOn@KnifeItem
+betterend:aeternium_axe	as it is	axe	its own right click (useOn)	10.5	1.00	useOn@AxeItem
+betterend:aeternium_hammer	as it is	hammer	none	11.5	1.00	
+betterend:aeternium_hoe	as it is	sickle	its own right click (useOn)	2.5	4.00	useOn@HoeItem
+betterend:aeternium_knife	knife	dagger	pounce	6.0	2.00	useOn@KnifeItem
+betterend:aeternium_pickaxe	as it is	pickaxe	none	6.5	1.20	
+betterend:aeternium_shovel	as it is	axe	its own right click (useOn)	7.0	1.00	useOn@ShovelItem
+betterend:aeternium_sword	sword	sword	block	8.5	1.60	
+betterend:diamond_hammer	as it is	hammer	none	9.5	0.90	
+betterend:golden_hammer	as it is	hammer	none	5.5	0.60	
+betterend:iron_hammer	as it is	hammer	none	8.0	0.80	
+betterend:netherite_hammer	as it is	hammer	none	10.0	1.00	
+betterend:terminite_axe	as it is	axe	its own right click (useOn)	10.0	1.00	useOn@AxeItem
+betterend:terminite_hammer	as it is	hammer	none	9.0	0.80	
+betterend:terminite_hoe	as it is	sickle	its own right click (useOn)	1.0	4.00	useOn@HoeItem
+betterend:terminite_knife	knife	dagger	pounce	4.5	2.00	useOn@KnifeItem
+betterend:terminite_pickaxe	as it is	pickaxe	none	5.0	1.20	
+betterend:terminite_shovel	as it is	axe	its own right click (useOn)	5.5	1.00	useOn@ShovelItem
+betterend:terminite_sword	sword	sword	block	8.0	1.60	
+betterend:thallasium_axe	as it is	axe	its own right click (useOn)	8.5	1.00	useOn@AxeItem
+betterend:thallasium_hammer	as it is	hammer	none	7.5	0.80	
+betterend:thallasium_hoe	as it is	sickle	its own right click (useOn)	-0.5	4.00	useOn@HoeItem
+betterend:thallasium_knife	knife	dagger	pounce	3.0	2.00	useOn@KnifeItem
+betterend:thallasium_pickaxe	as it is	pickaxe	none	3.5	1.20	
+betterend:thallasium_shovel	as it is	axe	its own right click (useOn)	4.0	1.00	useOn@ShovelItem
+betterend:thallasium_sword	sword	sword	block	5.5	1.60	
+betternether:cincinnasite_axe	as it is	axe	its own right click (useOn)	9.5	1.10	useOn@AxeItem
+betternether:cincinnasite_axe_diamond	as it is	axe	its own right click (useOn)	9.7	1.30	useOn@AxeItem
+betternether:cincinnasite_hoe	as it is	sickle	its own right click (useOn)	1.5	3.20	useOn@HoeItem
+betternether:cincinnasite_hoe_diamond	as it is	sickle	its own right click (useOn)	1.7	4.30	useOn@HoeItem
+betternether:cincinnasite_knife	knife	dagger	pounce	4.0	2.00	useOn@KnifeItem
+betternether:cincinnasite_pickaxe	as it is	pickaxe	none	4.5	1.40	
+betternether:cincinnasite_pickaxe_diamond	as it is	pickaxe	none	5.7	1.50	
+betternether:cincinnasite_shovel	as it is	axe	its own right click (useOn)	5.0	1.20	useOn@ShovelItem
+betternether:cincinnasite_shovel_diamond	as it is	axe	its own right click (useOn)	6.2	1.30	useOn@ShovelItem
+betternether:cincinnasite_sword	sword	sword	block	6.5	1.80	
+betternether:cincinnasite_sword_diamond	sword	sword	block	7.7	1.90	
+betternether:flaming_ruby_axe	as it is	axe	its own right click (useOn)	12.0	1.40	useOn@AxeItem
+betternether:flaming_ruby_hoe	as it is	sickle	its own right click (useOn)	3.0	3.90	useOn@HoeItem
+betternether:flaming_ruby_knife	knife	dagger	pounce	7.5	2.00	useOn@KnifeItem
+betternether:flaming_ruby_pickaxe	as it is	pickaxe	none	8.0	1.60	
+betternether:flaming_ruby_shovel	as it is	axe	its own right click (useOn)	8.5	1.40	useOn@ShovelItem
+betternether:flaming_ruby_sword	sword	sword	block	8.5	1.80	
+betternether:nether_ruby_axe	as it is	axe	its own right click (useOn)	9.1	1.20	useOn@AxeItem
+betternether:nether_ruby_hoe	as it is	sickle	its own right click (useOn)	1.1	4.20	useOn@HoeItem
+betternether:nether_ruby_knife	knife	dagger	pounce	4.6	2.00	useOn@KnifeItem
+betternether:nether_ruby_pickaxe	as it is	pickaxe	none	5.1	1.40	
+betternether:nether_ruby_shovel	as it is	axe	its own right click (useOn)	5.6	1.20	useOn@ShovelItem
+betternether:nether_ruby_sword	sword	sword	block	7.1	1.80	
+cataclysm:ancient_spear	spear	trident	charge	9.5	1.40	
+cataclysm:astrape	as it is	spear	its own right click (use)	10.5	1.40	use@Astrape getUseDuration@Astrape
+cataclysm:athame	dagger	dagger	pounce, throw	5.0	2.20	
+cataclysm:black_steel_axe	as it is	axe	its own right click (useOn)	9.0	0.90	useOn@AxeItem
+cataclysm:black_steel_hoe	as it is	sickle	its own right click (useOn)	1.0	3.00	useOn@HoeItem
+cataclysm:black_steel_pickaxe	as it is	pickaxe	none	4.0	1.20	
+cataclysm:black_steel_shovel	as it is	axe	its own right click (useOn)	4.5	1.00	useOn@ShovelItem
+cataclysm:black_steel_sword	sword	sword	block	6.0	1.60	
+cataclysm:brontes	as it is	hammer	its own right click (use)	14.0	1.00	use@Brontes getUseDuration@Brontes
+cataclysm:bulwark_of_the_flame	as it is	fist	its own right click (use)	1.0	4.00	use@Bulwark_of_the_flame getUseDuration@Bulwark_of_the_flame
+cataclysm:ceraunus	as it is	anchor	its own right click (use)	16.0	0.70	use@Ceraunus getUseDuration@Ceraunus
+cataclysm:coral_bardiche	as it is	glaive	its own right click (use)	10.0	0.80	use@Coral_Bardiche getUseDuration@Coral_Bardiche
+cataclysm:coral_spear	as it is	spear	its own right click (use)	6.5	1.10	use@Coral_Spear getUseDuration@Coral_Spear
+cataclysm:gauntlet_of_bulwark	as it is	fist	its own right click (use)	11.0	1.60	use@Gauntlet_of_Bulwark getUseDuration@Gauntlet_of_Bulwark
+cataclysm:gauntlet_of_guard	as it is	fist	its own right click (use)	11.0	1.60	use@Gauntlet_of_Guard getUseDuration@Gauntlet_of_Guard
+cataclysm:gauntlet_of_maelstrom	as it is	fist	its own right click (use)	11.0	1.60	use@Gauntlet_of_Maelstrom getUseDuration@Gauntlet_of_Maelstrom
+cataclysm:infernal_forge	as it is	hammer	its own right click (useOn)	14.0	1.00	useOn@Infernal_forge
+cataclysm:khopesh	sword	cutlass	block	6.0	1.60	
+cataclysm:meat_shredder	as it is	cutlass	its own right click (use)	12.0	1.40	use@Meat_Shredder getUseDuration@Meat_Shredder
+cataclysm:soul_render	as it is	halberd	its own right click (use)	15.0	1.05	use@Soul_Render getUseDuration@Soul_Render
+cataclysm:the_annihilator	as it is	double_axe	its own right click (use)	11.0	1.60	use@The_Annihilator getUseDuration@The_Annihilator
+cataclysm:the_immolator	as it is	double_axe	its own right click (use)	12.0	1.60	use@The_Immolator getUseDuration@The_Immolator
+cataclysm:the_incinerator	as it is	claymore	its own right click (use)	14.0	1.40	use@The_Incinerator getUseDuration@The_Incinerator
+cataclysm:tidal_claws	as it is	fist	its own right click (use)	11.0	1.60	use@Tidal_Claws getUseDuration@Tidal_Claws
+cataclysm:void_forge	as it is	hammer	its own right click (useOn)	14.0	1.00	useOn@Void_forge
+cataclysm_weaponery:ignitium_axe	as it is	axe	its own right click (useOn)	13.5	1.00	useOn@AxeItem
+cataclysm_weaponery:ignitium_hoe	as it is	sickle	its own right click (use)	6.0	2.00	use@IgnitiumHoeItem useOn@HoeItem
+cataclysm_weaponery:ignitium_pickaxe	as it is	pickaxe	its own right click (use)	10.0	1.30	use@IgnitiumPickaxeItem
+cataclysm_weaponery:ignitium_shovel	as it is	axe	its own right click (useOn)	9.0	1.70	useOn@IgnitiumShovelItem
+cataclysm_weaponery:ignitium_sword	as it is	sword	its own right click (use)	13.0	1.50	use@IgnitiumSwordItem
+combine:bloodrite	as it is	sword	its own right click (use)	9.0	2.20	use@FusedWeapon
+combine:cinderjaw	as it is	sword	its own right click (use)	11.0	1.60	use@FusedWeapon
+combine:confluence	as it is	sword	its own right click (use)	22.0	1.80	use@FusedWeapon
+combine:galepiercer	as it is	spear	its own right click (use)	11.0	1.50	use@FusedWeapon
+combine:gravewarden	as it is	sword	its own right click (use)	11.0	1.20	use@FusedWeapon
+combine:leviathans_due	as it is	anchor	its own right click (use)	21.0	0.95	use@FusedWeapon
+combine:marrowmaw	as it is	axe	its own right click (use)	9.0	1.50	use@FusedWeapon
+combine:nightfall	as it is	scythe	its own right click (use)	14.0	1.90	use@FusedWeapon
+combine:pyre_sovereign	as it is	sword	its own right click (use)	16.0	1.50	use@FusedWeapon
+combine:riftreaper	as it is	scythe	its own right click (use)	12.0	1.50	use@FusedWeapon
+combine:rimefang	as it is	sword	its own right click (use)	15.0	1.15	use@FusedWeapon
+combine:soulwinter	as it is	sword	its own right click (use)	18.0	1.20	use@FusedWeapon
+combine:spellrender	as it is	sword	its own right click (use)	9.0	2.10	use@FusedWeapon
+combine:tempest_crown	as it is	spear	its own right click (use)	14.0	1.60	use@FusedWeapon
+combine:undertow	as it is	anchor	its own right click (use)	17.0	0.85	use@FusedWeapon
+combine:worldbreaker	as it is	hammer	its own right click (use)	22.0	0.95	use@FusedWeapon
+combine:worldroot	as it is	hammer	its own right click (use)	15.0	1.00	use@FusedWeapon
+create:cardboard_sword	sword	sword	block	1.0	4.00	
+create_thaumaturgy:flux_syringe_blade	as it is	sword	its own right click (use)	6.5	1.60	use@FluxSyringeBladeItem getUseDuration@FluxSyringeBladeItem
+create_wt:aquite_glaive	art	glaive	Wide Reap	6.0	0.50	
+create_wt:aquite_hammer	art	hammer	Ground Slam	10.0	0.80	
+create_wt:aquite_katana	art	katana	Passing Cut	5.0	1.10	
+create_wt:aquite_mace	art	mace	Crack Armor	4.0	0.60	
+create_wt:brass_glaive	art	glaive	Wide Reap	7.0	0.50	
+create_wt:brass_hammer	art	hammer	Ground Slam	11.0	0.80	
+create_wt:brass_katana	art	katana	Passing Cut	6.0	1.10	
+create_wt:brass_mace	art	mace	Crack Armor	5.0	0.60	
+create_wt:calorite_glaive	art	glaive	Wide Reap	12.0	0.50	
+create_wt:calorite_hammer	art	hammer	Ground Slam	16.0	0.80	
+create_wt:calorite_katana	art	katana	Passing Cut	11.0	1.10	
+create_wt:calorite_mace	art	mace	Crack Armor	10.0	0.60	
+create_wt:charoite_glaive	art	glaive	Wide Reap	7.0	0.50	
+create_wt:charoite_hammer	art	hammer	Ground Slam	11.0	0.80	
+create_wt:charoite_katana	art	katana	Passing Cut	6.0	1.10	
+create_wt:charoite_mace	art	mace	Crack Armor	5.0	0.60	
+create_wt:copper_glaive	art	glaive	Wide Reap	6.0	0.50	
+create_wt:copper_hammer	art	hammer	Ground Slam	10.0	0.80	
+create_wt:copper_katana	art	katana	Passing Cut	5.0	1.10	
+create_wt:copper_mace	art	mace	Crack Armor	4.0	0.60	
+create_wt:desh_glaive	art	glaive	Wide Reap	11.0	0.50	
+create_wt:desh_hammer	art	hammer	Ground Slam	15.0	0.80	
+create_wt:desh_katana	art	katana	Passing Cut	10.0	1.10	
+create_wt:desh_mace	art	mace	Crack Armor	9.0	0.60	
+create_wt:diamond_glaive	art	glaive	Wide Reap	7.0	0.70	
+create_wt:diamond_hammer	art	hammer	Ground Slam	11.0	0.80	
+create_wt:diamond_katana	art	katana	Passing Cut	6.0	1.30	
+create_wt:diamond_mace	art	mace	Crack Armor	5.0	0.80	
+create_wt:diopside_glaive	art	glaive	Wide Reap	9.0	0.50	
+create_wt:diopside_hammer	art	hammer	Ground Slam	13.0	0.80	
+create_wt:diopside_katana	art	katana	Passing Cut	8.0	1.10	
+create_wt:diopside_mace	art	mace	Crack Armor	7.0	0.60	
+create_wt:golden_glaive	art	glaive	Wide Reap	4.0	0.50	
+create_wt:golden_hammer	art	hammer	Ground Slam	8.0	0.70	
+create_wt:golden_katana	art	katana	Passing Cut	3.0	1.10	
+create_wt:golden_mace	art	mace	Crack Armor	2.0	0.60	
+create_wt:horizonite_glaive	art	glaive	Wide Reap	6.0	0.50	
+create_wt:horizonite_hammer	art	hammer	Ground Slam	10.0	0.60	
+create_wt:horizonite_katana	art	katana	Passing Cut	5.0	1.10	
+create_wt:horizonite_mace	art	mace	Crack Armor	4.0	0.60	
+create_wt:iron_glaive	art	glaive	Wide Reap	6.0	0.60	
+create_wt:iron_hammer	art	hammer	Ground Slam	10.0	0.60	
+create_wt:iron_katana	art	katana	Passing Cut	5.0	1.20	
+create_wt:iron_mace	art	mace	Crack Armor	4.0	0.70	
+create_wt:netherite_glaive	art	glaive	Wide Reap	8.0	0.70	
+create_wt:netherite_hammer	art	hammer	Ground Slam	12.0	0.80	
+create_wt:netherite_katana	art	katana	Passing Cut	7.0	1.30	
+create_wt:netherite_mace	art	mace	Crack Armor	6.0	0.80	
+create_wt:pyrope_glaive	art	glaive	Wide Reap	5.0	0.50	
+create_wt:pyrope_hammer	art	hammer	Ground Slam	9.0	0.70	
+create_wt:pyrope_katana	art	katana	Passing Cut	4.0	1.10	
+create_wt:pyrope_mace	art	mace	Crack Armor	3.0	0.60	
+create_wt:steel_glaive	art	glaive	Wide Reap	7.0	0.50	
+create_wt:steel_hammer	art	hammer	Ground Slam	11.0	0.80	
+create_wt:steel_katana	art	katana	Passing Cut	6.0	1.10	
+create_wt:steel_mace	art	mace	Crack Armor	5.0	0.60	
+create_wt:stone_glaive	art	glaive	Wide Reap	5.0	0.50	
+create_wt:stone_hammer	art	hammer	Ground Slam	9.0	0.60	
+create_wt:stone_katana	art	katana	Passing Cut	4.0	1.10	
+create_wt:stone_mace	art	mace	Crack Armor	3.0	0.60	
+create_wt:tiny_diamond_pickaxe	as it is	pickaxe	none	0.5	1.20	
+create_wt:tiny_iron_pickaxe	as it is	pickaxe	none	0.5	1.20	
+create_wt:wooden_glaive	art	glaive	Wide Reap	4.0	0.50	
+create_wt:wooden_hammer	art	hammer	Ground Slam	8.0	0.60	
+create_wt:wooden_katana	art	katana	Passing Cut	3.0	1.10	
+create_wt:wooden_mace	art	mace	Crack Armor	2.0	0.60	
+create_wt:zinc_glaive	art	glaive	Wide Reap	6.0	0.50	
+create_wt:zinc_hammer	art	hammer	Ground Slam	10.0	0.80	
+create_wt:zinc_katana	art	katana	Passing Cut	5.0	1.10	
+create_wt:zinc_mace	art	mace	Crack Armor	4.0	0.60	
+ec_ad:mossy_claw	as it is	claw	none	1.0	4.00	
+ends_delight:dragon_egg_shell_knife	knife	dagger	pounce	4.0	2.00	useOn@KnifeItem
+ends_delight:dragon_tooth_knife	knife	dagger	pounce	5.0	2.00	useOn@KnifeItem
+ends_delight:end_stone_knife	knife	dagger	pounce	2.5	2.00	useOn@KnifeItem
+ends_delight:purpur_knife	knife	dagger	pounce	2.5	2.00	useOn@KnifeItem
+farmers_spell:boreal_knife	knife	dagger	pounce	8.0	2.00	
+farmers_spell:cherry_spoon	as it is	mace	none	4.0	1.00	
+farmers_spell:echoing_knife	knife	dagger	pounce	8.0	2.00	
+farmers_spell:gospel	as it is	mace	none	4.5	2.00	
+farmers_spell:grow_knife	knife	dagger	pounce	1.0	3.00	useOn@GrowKnife
+farmers_spell:hell_knife	knife	dagger	pounce	8.0	2.00	
+farmers_spell:iris_fork	as it is	trident	none	9.0	1.00	
+farmers_spell:mithril_knife	knife	dagger	pounce	5.5	2.00	useOn@KnifeItem
+farmers_spell:twilight_blade	sword	sword	block	6.0	1.60	
+farmersdelight:diamond_knife	knife	dagger	pounce	4.5	2.00	useOn@KnifeItem
+farmersdelight:flint_knife	knife	dagger	pounce	2.5	2.00	useOn@KnifeItem
+farmersdelight:golden_knife	knife	dagger	pounce	1.5	2.00	useOn@KnifeItem
+farmersdelight:iron_knife	knife	dagger	pounce	3.5	2.00	useOn@KnifeItem
+farmersdelight:netherite_knife	knife	dagger	pounce	5.5	2.00	useOn@KnifeItem
+farmersdelight:skillet	as it is	mace	its own right click (use)	8.0	0.90	use@SkilletItem getUseDuration@SkilletItem useOn@BlockItem
+farmersdelight:wolfram_knife	knife	dagger	pounce	5.5	1.50	useOn@KnifeItem
+fight_club:diamond_dagger	hidden	dagger	none	3.4	2.20	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:diamond_longsword	own	claymore	spin	11.9	1.00	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:diamond_spear	own	spear	charge, throw	6.8	1.40	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:generic/silver/dagger	hidden	dagger	none	2.8	2.20	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:generic/silver/longsword	hidden	claymore	none	9.8	1.00	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:generic/silver/spear	hidden	spear	none	5.6	1.40	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:gold_dagger	hidden	dagger	none	2.2	2.20	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:gold_longsword	hidden	claymore	none	7.7	1.00	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:gold_spear	hidden	spear	none	4.4	1.40	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:iron_dagger	hidden	dagger	none	2.8	2.20	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:iron_longsword	own	claymore	spin	9.8	1.00	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:iron_spear	own	spear	charge, throw	5.6	1.40	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:netherite_dagger	hidden	dagger	none	3.8	2.20	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:netherite_longsword	own	claymore	spin	13.3	1.00	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:netherite_spear	own	spear	charge, throw	7.6	1.40	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:oreganized/electrum/dagger	hidden	dagger	none	3.4	2.20	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:oreganized/electrum/longsword	hidden	claymore	none	11.9	1.00	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:oreganized/electrum/spear	hidden	spear	none	6.8	1.40	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:stone_dagger	hidden	dagger	none	2.3	2.20	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:stone_longsword	hidden	claymore	none	8.1	1.00	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:stone_spear	own	spear	charge, throw	4.6	1.40	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:wood_dagger	hidden	dagger	none	2.0	2.20	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:wood_longsword	hidden	claymore	none	7.0	1.00	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+fight_club:wood_spear	hidden	spear	none	4.0	1.40	use@CombatWeaponItem getUseDuration@CombatWeaponItem
+immersiveengineering:axe_steel	as it is	axe	its own right click (useOn)	10.0	0.90	useOn@AxeItem
+immersiveengineering:hoe_steel	as it is	sickle	its own right click (useOn)	2.0	3.00	useOn@HoeItem
+immersiveengineering:pickaxe_steel	as it is	pickaxe	none	5.0	1.20	
+immersiveengineering:shovel_steel	as it is	axe	its own right click (useOn)	5.5	1.00	useOn@ShovelItem
+immersiveengineering:sword_steel	sword	sword	block	7.0	1.60	
+irons_spellbooks:amethyst_rapier	sword	rapier	block	8.0	2.30	
+irons_spellbooks:artificer_cane	as it is	mace	none	4.0	1.00	
+irons_spellbooks:blood_staff	as it is	mace	none	8.0	1.00	
+irons_spellbooks:boreal_blade	longsword	claymore	spin	16.0	0.90	
+irons_spellbooks:claymore	longsword	claymore	spin	10.0	1.30	
+irons_spellbooks:decrepit_scythe	as it is	scythe	none	11.0	1.40	
+irons_spellbooks:graybeard_staff	as it is	mace	none	3.0	1.00	
+irons_spellbooks:hellrazor	as it is	scythe	none	13.0	1.40	
+irons_spellbooks:ice_staff	as it is	mace	none	5.0	1.00	
+irons_spellbooks:keeper_flamberge	longsword	claymore	spin	11.0	1.30	
+irons_spellbooks:legionnaire_flamberge	longsword	claymore	spin	11.0	1.50	
+irons_spellbooks:lightning_rod	as it is	mace	none	5.0	1.00	
+irons_spellbooks:magehunter	sword	sword	block	7.0	1.60	
+irons_spellbooks:misery	sword	rapier	block	8.0	1.90	
+irons_spellbooks:pyrium_staff	as it is	mace	none	9.0	1.50	
+irons_spellbooks:spellbreaker	sword	spellbreaker	block	10.0	1.80	
+irons_spellbooks:twilight_gale	as it is	spear	its own right click (use)	13.0	1.40	use@TwilightGaleItem getUseDuration@TwilightGaleItem
+kaleidoscope_cookery:diamond_kitchen_knife	knife	dagger	pounce	7.0	1.60	
+kaleidoscope_cookery:gold_kitchen_knife	knife	dagger	pounce	4.0	1.60	
+kaleidoscope_cookery:iron_kitchen_knife	knife	dagger	pounce	6.0	1.60	
+kaleidoscope_cookery:kitchen_shovel	as it is	mace	its own right click (useOn)	2.0	2.00	useOn@KitchenShovelItem
+kaleidoscope_cookery:netherite_kitchen_knife	knife	dagger	pounce	8.0	1.60	
+kaleidoscope_cookery:sickle	as it is	sickle	its own right click (useOn)	1.0	4.00	useOn@SickleItem
+kaleidoscope_nether:primitive_machete	sword	cutlass	block	9.0	1.60	
+legendary_monsters:anchor_handle	as it is	sword	none	6.0	1.00	
+legendary_monsters:axe_of_lightning	as it is	axe	its own right click (use)	13.0	1.20	use@Axe_Of_LightningItem useOn@Axe_Of_LightningItem
+legendary_monsters:chorus_blade	as it is	claymore	its own right click (use)	8.0	1.60	use@ChorusBladeItem
+legendary_monsters:dinosaur_bone_club	as it is	sword	its own right click (useOn)	9.0	1.00	useOn@DinosaurBoneClubItem
+legendary_monsters:enderitium_axe	as it is	axe	its own right click (useOn)	12.0	1.00	useOn@AxeItem
+legendary_monsters:enderitium_hoe	as it is	sickle	its own right click (useOn)	1.5	4.00	useOn@HoeItem
+legendary_monsters:enderitium_pickaxe	as it is	pickaxe	none	5.5	1.20	
+legendary_monsters:enderitium_shovel	as it is	axe	its own right click (useOn)	6.0	1.00	useOn@ShovelItem
+legendary_monsters:enderitium_sword	sword	sword	block	10.0	1.60	
+legendary_monsters:fiery_jaw	as it is	fist	its own right click (use)	9.0	1.00	use@FieryJawItem useOn@AxeItem
+legendary_monsters:golden_halbert	as it is	claymore	its own right click (useOn)	9.0	1.00	useOn@AxeItem
+legendary_monsters:knights_sword	sword	sword	block	6.0	1.70	
+legendary_monsters:monstrous_anchor	as it is	hammer	its own right click (use)	14.0	0.65	use@MonstrousAnchorItem getUseDuration@MonstrousAnchorItem
+legendary_monsters:mossy_hammer	as it is	hammer	its own right click (useOn)	9.0	0.80	useOn@MossyHammerItem
+legendary_monsters:resurrected_javelin	as it is	trident	its own right click (use)	10.0	1.30	use@ResurrectedJavelinItem getUseDuration@ResurrectedJavelinItem
+legendary_monsters:sharp_battle_axe	as it is	double_axe	its own right click (useOn)	7.0	1.00	useOn@AxeItem
+legendary_monsters:shattered_greatsword	longsword	claymore	spin	12.0	1.00	
+legendary_monsters:somber_key	as it is	mace	none	7.5	1.50	
+legendary_monsters:soul_great_sword	as it is	claymore	its own right click (use)	12.5	1.30	use@SoulGreatSwordItem getUseDuration@SoulGreatSwordItem
+legendary_monsters:the_great_frost	as it is	claymore	its own right click (use)	7.0	1.60	use@TheGreatFrostItem useOn@TheGreatFrostItem
+legendary_monsters:the_tesseract	as it is	claymore	its own right click (use)	16.0	1.25	use@TheTesseractItem getUseDuration@TheTesseractItem
+legendary_monsters:void_sword	longsword	claymore	spin	10.0	1.20	
+legendary_monsters:wand_of_clouds	as it is	sword	its own right click (use)	11.0	1.30	use@WandOfCloudsItem
+legendary_monsters:withered_scythe	as it is	scythe	its own right click (use)	10.0	1.20	use@WitheredScytheItem getUseDuration@WitheredScytheItem
+lendersdelight:abyssal_knife	knife	dagger	pounce	5.5	2.00	useOn@KnifeItem
+lendersdelight:ancient_knife	knife	dagger	pounce	4.5	2.00	useOn@KnifeItem
+lendersdelight:black_steel_knife	knife	dagger	pounce	4.5	2.00	useOn@KnifeItem
+lendersdelight:cursium_knife	knife	dagger	pounce	5.5	2.00	useOn@KnifeItem
+lendersdelight:ignitium_knife	knife	dagger	pounce	4.5	2.00	useOn@KnifeItem
+lendersdelight:lacrima_anchor_knife	knife	dagger	pounce	5.5	2.00	useOn@KnifeItem
+lendersdelight:witherite_knife	knife	dagger	pounce	4.5	2.00	useOn@KnifeItem
+minecraft:diamond_axe	as it is	axe	its own right click (useOn)	9.0	1.00	useOn@AxeItem
+minecraft:diamond_hoe	as it is	sickle	its own right click (useOn)	1.0	4.00	useOn@HoeItem
+minecraft:diamond_pickaxe	as it is	pickaxe	none	5.0	1.20	
+minecraft:diamond_shovel	as it is	axe	its own right click (useOn)	5.5	1.00	useOn@ShovelItem
+minecraft:diamond_sword	sword	sword	block	7.0	1.60	
+minecraft:golden_axe	as it is	axe	its own right click (useOn)	7.0	1.00	useOn@AxeItem
+minecraft:golden_hoe	as it is	sickle	its own right click (useOn)	1.0	1.00	useOn@HoeItem
+minecraft:golden_pickaxe	as it is	pickaxe	none	2.0	1.20	
+minecraft:golden_shovel	as it is	axe	its own right click (useOn)	2.5	1.00	useOn@ShovelItem
+minecraft:golden_sword	sword	sword	block	4.0	1.60	
+minecraft:iron_axe	as it is	axe	its own right click (useOn)	9.0	0.90	useOn@AxeItem
+minecraft:iron_hoe	as it is	sickle	its own right click (useOn)	1.0	3.00	useOn@HoeItem
+minecraft:iron_pickaxe	as it is	pickaxe	none	4.0	1.20	
+minecraft:iron_shovel	as it is	axe	its own right click (useOn)	4.5	1.00	useOn@ShovelItem
+minecraft:iron_sword	sword	sword	block	6.0	1.60	
+minecraft:mace	mace	mace	charge, hit streak	6.0	0.60	
+minecraft:netherite_axe	as it is	axe	its own right click (useOn)	10.0	1.00	useOn@AxeItem
+minecraft:netherite_hoe	as it is	sickle	its own right click (useOn)	1.0	4.00	useOn@HoeItem
+minecraft:netherite_pickaxe	as it is	pickaxe	none	6.0	1.20	
+minecraft:netherite_shovel	as it is	axe	its own right click (useOn)	6.5	1.00	useOn@ShovelItem
+minecraft:netherite_sword	sword	sword	block	8.0	1.60	
+minecraft:stone_axe	as it is	axe	its own right click (useOn)	9.0	0.80	useOn@AxeItem
+minecraft:stone_hoe	as it is	sickle	its own right click (useOn)	1.0	2.00	useOn@HoeItem
+minecraft:stone_pickaxe	as it is	pickaxe	none	3.0	1.20	
+minecraft:stone_shovel	as it is	axe	its own right click (useOn)	3.5	1.00	useOn@ShovelItem
+minecraft:stone_sword	sword	sword	block	5.0	1.60	
+minecraft:trident	as it is	trident	its own right click (use)	9.0	1.10	use@TridentItem getUseDuration@TridentItem
+minecraft:wooden_axe	as it is	axe	its own right click (useOn)	7.0	0.80	useOn@AxeItem
+minecraft:wooden_hoe	as it is	sickle	its own right click (useOn)	1.0	1.00	useOn@HoeItem
+minecraft:wooden_pickaxe	as it is	pickaxe	none	2.0	1.20	
+minecraft:wooden_shovel	as it is	axe	its own right click (useOn)	2.5	1.00	useOn@ShovelItem
+minecraft:wooden_sword	sword	sword	block	4.0	1.60	
+occultism:butcher_knife	knife	dagger	pounce	6.0	1.60	
+occultism:iesnium_butcher_knife	knife	dagger	pounce	8.0	2.20	
+occultism:iesnium_pickaxe	as it is	pickaxe	none	6.0	1.20	
+occultism:infused_pickaxe	as it is	pickaxe	none	5.0	1.20	
+oreganized:bush_hammer	as it is	hammer	none	1.0	4.00	
+oreganized:electrum_axe	as it is	axe	its own right click (useOn)	10.0	0.90	useOn@AxeItem
+oreganized:electrum_hoe	as it is	sickle	its own right click (useOn)	2.0	3.00	useOn@HoeItem
+oreganized:electrum_knife	knife	dagger	pounce	4.5	2.00	useOn@KnifeItem
+oreganized:electrum_machete	sword	cutlass	block	1.0	4.00	
+oreganized:electrum_pickaxe	as it is	pickaxe	none	5.0	1.20	
+oreganized:electrum_shovel	as it is	axe	its own right click (useOn)	5.5	1.00	useOn@ShovelItem
+oreganized:electrum_sword	sword	sword	block	7.0	1.60	
+oreganized:silver_axe	as it is	axe	its own right click (useOn)	9.0	0.90	useOn@AxeItem
+oreganized:silver_hoe	as it is	sickle	its own right click (useOn)	1.0	3.00	useOn@HoeItem
+oreganized:silver_pickaxe	as it is	pickaxe	none	4.0	1.20	
+oreganized:silver_shovel	as it is	axe	its own right click (useOn)	4.5	1.00	useOn@ShovelItem
+oreganized:silver_sword	sword	sword	block	6.0	1.60	
+subterrous:wolfram_axe	as it is	axe	its own right click (useOn)	10.0	0.80	useOn@AxeItem
+subterrous:wolfram_hoe	as it is	sickle	its own right click (useOn)	1.0	1.00	useOn@HoeItem
+subterrous:wolfram_pickaxe	as it is	pickaxe	none	6.0	0.80	
+subterrous:wolfram_shovel	as it is	axe	its own right click (useOn)	6.5	1.00	useOn@ShovelItem
+subterrous:wolfram_sword	sword	sword	block	8.0	1.20	
+thaumaturge:crimson_blade	sword	sword	block	7.5	1.60	
+thaumaturge:elemental_axe	as it is	axe	its own right click (use)	9.0	1.00	use@ElementalAxeItem getUseDuration@ElementalAxeItem useOn@AxeItem
+thaumaturge:elemental_hoe	as it is	sickle	its own right click (useOn)	1.0	4.00	useOn@ElementalHoeItem
+thaumaturge:elemental_pickaxe	as it is	pickaxe	none	5.0	1.20	
+thaumaturge:elemental_shovel	as it is	axe	its own right click (useOn)	5.5	1.00	useOn@ElementalShovelItem
+thaumaturge:elemental_sword	as it is	sword	its own right click (use)	7.0	1.60	use@ElementalSwordItem getUseDuration@ElementalSwordItem
+thaumaturge:primal_crusher	as it is	hammer	none	8.5	1.20	
+thaumaturge:thaumium_axe	as it is	axe	its own right click (useOn)	8.0	1.00	useOn@AxeItem
+thaumaturge:thaumium_hoe	as it is	sickle	its own right click (useOn)	0.5	4.00	useOn@HoeItem
+thaumaturge:thaumium_pickaxe	as it is	pickaxe	none	4.5	1.20	
+thaumaturge:thaumium_shovel	as it is	axe	its own right click (useOn)	5.0	1.00	useOn@ShovelItem
+thaumaturge:thaumium_sword	sword	sword	block	6.5	1.60	
+thaumaturge:void_axe	as it is	axe	its own right click (useOn)	8.0	1.00	useOn@AxeItem
+thaumaturge:void_hoe	as it is	sickle	its own right click (useOn)	1.0	4.00	useOn@HoeItem
+thaumaturge:void_pickaxe	as it is	pickaxe	none	5.0	1.20	
+thaumaturge:void_shovel	as it is	axe	its own right click (useOn)	5.5	1.00	useOn@ShovelItem
+thaumaturge:void_sword	sword	sword	block	7.0	1.60	
+undead_revamp2:bonedagger	dagger	dagger	pounce, throw	4.0	2.40	
+undead_revamp2:bostroxsword	longsword	claymore	spin	6.5	1.60	
+undead_revamp2:chainsword	as it is	claymore	none	4.0	100.00	
+undead_revamp2:toothmace	as it is	mace	none	16.0	0.20	
+undead_revamp2:wincallerfan	as it is	claw	its own right click (use)	4.0	1.00	use@WincallerfanItem
+upfall:abandoned_pickaxe	as it is	pickaxe	its own right click (useOn)	1.0	4.00	useOn@BlockItem
+upfall:levitite_axe	as it is	axe	its own right click (useOn)	12.0	1.00	useOn@AxeItem
+upfall:levitite_hoe	as it is	sickle	its own right click (useOn)	1.0	4.00	useOn@HoeItem
+upfall:levitite_pickaxe	as it is	pickaxe	none	8.0	1.20	
+upfall:levitite_shovel	as it is	axe	its own right click (useOn)	8.5	1.00	useOn@ShovelItem
+upfall:levitite_sword	sword	sword	block	10.0	1.60	
+upfall:nimbusite_axe	as it is	axe	its own right click (useOn)	11.0	1.00	useOn@AxeItem
+upfall:nimbusite_hoe	as it is	sickle	its own right click (useOn)	1.0	4.00	useOn@HoeItem
+upfall:nimbusite_pickaxe	as it is	pickaxe	none	7.0	1.20	
+upfall:nimbusite_shovel	as it is	axe	its own right click (useOn)	7.5	1.00	useOn@ShovelItem
+upfall:nimbusite_sword	sword	sword	block	9.0	1.60	
+wan_ancient_beasts:ancient_club	as it is	mace	none	7.0	1.00	

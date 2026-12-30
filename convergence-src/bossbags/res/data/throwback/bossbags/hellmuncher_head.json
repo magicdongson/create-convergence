@@ -1,0 +1,10 @@
+{
+  "look": "flame",
+  "color": "d83028",
+  "loot": [
+    "throwback:hellmuncher_loot"
+  ],
+  "replaces": [
+    "throwback:treasure_bag_hellmuncher"
+  ]
+}

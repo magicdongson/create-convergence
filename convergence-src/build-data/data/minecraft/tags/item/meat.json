@@ -33,5 +33,15 @@
       "id": "kaleidoscope_nether:roasted_ham",
       "required": false
     }
+  ],
+  "remove": [
+    {
+      "id": "throwback:cooked_reptile_meat",
+      "required": false
+    },
+    {
+      "id": "throwback:reptile_meat",
+      "required": false
+    }
   ]
 }

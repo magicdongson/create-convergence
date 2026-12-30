@@ -1,0 +1,36 @@
+{
+  "processors": [
+    {
+      "processor_type": "settlements:by_age",
+      "blocks": {
+        "minecraft:diamond_block": "minecraft:warped_wart_block",
+        "minecraft:gold_block": "minecraft:honeycomb_block",
+        "minecraft:raw_gold_block": "minecraft:honeycomb_block",
+        "minecraft:enchanting_table": "minecraft:bookshelf",
+        "minecraft:ender_chest": "minecraft:barrel"
+      },
+      "loot": {
+        "minecraft:chests/simple_dungeon": "settlements:chests/nether_store",
+        "minecraft:chests/stronghold_library": "settlements:chests/nether_store",
+        "minecraft:chests/shipwreck_supply": "settlements:chests/nether_store",
+        "minecraft:chests/shipwreck_treasure": "settlements:chests/nether_store",
+        "minecraft:chests/underwater_ruin_big": "settlements:chests/nether_store",
+        "minecraft:chests/underwater_ruin_small": "settlements:chests/nether_store",
+        "minecraft:chests/bastion_other": "settlements:chests/nether_store",
+        "minecraft:chests/nether_fortress/fort_inside_generic": "settlements:chests/nether_store",
+        "minecraft:chests/village/village_fisher": "settlements:chests/nether_store"
+      },
+      "items": {
+        "minecraft:enchanted_book": "minecraft:book",
+        "minecraft:tipped_arrow": "minecraft:arrow",
+        "minecraft:diamond": "minecraft:amethyst_shard",
+        "minecraft:diamond_boots": "minecraft:iron_boots",
+        "minecraft:golden_apple": "minecraft:apple",
+        "minecraft:bow": "minecraft:bow",
+        "minecraft:crossbow": "minecraft:crossbow"
+      },
+      "share": 0.3,
+      "rest": "settlements:chests/household"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+ "type": "throwbackfit:swap",
+ "conditions": [
+  {
+   "condition": "neoforge:loot_table_id",
+   "loot_table_id": "minecraft:chests/abandoned_mineshaft"
+  }
+ ],
+ "table": "throwbackfit:finds/mineshaft",
+ "chance": 0.03
+}

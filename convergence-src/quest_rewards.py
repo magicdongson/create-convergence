@@ -81,7 +81,7 @@ AT = {f"wt.{n}": min(n, 5) for n in range(1, 7)} | {"b.portal": 2, "b.empty": 2,
       "hd.blast": 1} | {k: 2 for k in ("kn.intro", "kn.parts", "kn.pepper", "kn.fruit", "kn.caterpillar", "kn.rice", "kn.star", "kn.pendant")}
 
 # the Mod Map shows every mod: the snack of the quest is from that mod's corner of the kitchen
-MAP = {"web." + k: t for t, ks in {"shop": "create addons storage castforge metals framed", "heat": "electric immersive pixel xp", "fight": "guns artifice cataclysm undead legends",
+MAP = {"web." + k: t for t, ks in {"shop": "create addons storage castforge metals framed", "heat": "electric immersive pixel xp", "fight": "guns artifice cataclysm undead legends throwback fightclub",
        "sail": "sky weather", "spell": "irons wizardry spellfood", "source": "ars arsfood", "ritual": "occult", "arcana": "thaum thaumcreate", "nether": "nether", "end": "farend",
        "cloud": "upfall", "wild": "subterrous fossils beasts lso animals wilds horses packs", "cook": "kitchen farming kaleido brew", "start": "quiet"}.items() for k in ks.split()}
 

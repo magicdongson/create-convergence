@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "throwback:pretty_mirror",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "throwback:hermesboots",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "throwback:mana_brew",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

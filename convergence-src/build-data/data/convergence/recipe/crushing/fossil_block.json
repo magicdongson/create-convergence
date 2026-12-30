@@ -1,0 +1,34 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "throwback:fossil_block"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "throwback:desert_fossil",
+      "count": 4
+    },
+    {
+      "id": "throwback:desert_fossil",
+      "chance": 0.5
+    },
+    {
+      "id": "minecraft:bone_meal",
+      "count": 2,
+      "chance": 0.5
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "throwback"
+    }
+  ]
+}

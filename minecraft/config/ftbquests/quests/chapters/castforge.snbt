@@ -879,5 +879,37 @@
 			x: 4.0d
 			y: -10.0d
 		}
+		{
+			dependencies: ["6D2DF494FEA245F6", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "create_wt:iron_glaive"
+			}
+			id: "0BF2A000BB7AB681"
+			rewards: [
+				{
+					count: 2
+					id: "070D975CE1B19CCE"
+					item: {
+						count: 1
+						id: "create:sweet_roll"
+					}
+					type: "item"
+				}
+				{
+					id: "538037D22EDC5F36"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "247634AD3F03EFFB"
+					type: "checkmark"
+				}
+			]
+			x: 12.0d
+			y: 4.5d
+		}
 	]
 }

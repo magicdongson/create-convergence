@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "dev.convergence.weaponarts.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlockingSwordMixin",
+    "OtherHandMixin",
+    "MobWeaponsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "HoldMixin"
+  ]
+}

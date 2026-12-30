@@ -1,0 +1,43 @@
+# Convergence: Better Combat owns every normal swing. Fight Club owns only its special moves (charge, pounce, spin, throw, block, bash).
+[gameplay]
+sword_blocking = true
+mallard_guard_sword_blocking = false
+# Better Combat already swings with two weapons
+dual_wielding = false
+shield_bash = true
+# A shield keeps the full half circle: bosses of this pack hit from the side
+narrow_shield_angle = false
+# Better Combat holds longswords in both hands
+longsword_offhand_penalty = false
+longsword_no_crits = true
+spear_charge_crits = true
+# These two would strike a second time for every target of a Better Combat swing
+thrust_penetration = false
+data_driven_sweeps = false
+charged_attacks = true
+running_charge = true
+spear_throwing = true
+dagger_throwing = true
+recovery = true
+longsword_spin = true
+mace_charge = true
+mace_hit_streak = true
+# Zombies with longswords come with world tier 1 (mod "weaponarts"); daggers are hidden, so skeletons get none
+zombie_longswords = true
+hide_replaced_weapons = true
+skeleton_knives = false
+potion_throw_cooldown = false
+[vanilla]
+# The Blaze Forger is the way past the limit
+remove_anvil_limit = false
+potion_stack_size = 1
+[client]
+animations = true
+match_held_models = false
+punchy_special_poses = true
+swing_whooshes = false
+swing_through_grass = false
+charge_indicator = true
+offhand_placing = true
+pounce_outline = true
+pounce_fov = true

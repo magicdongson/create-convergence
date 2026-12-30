@@ -13,7 +13,7 @@
 			image: "convergence:textures/quests/bn_nether.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: 2.0d
+			x: 3.0d
 			y: -9.577d
 		}
 	]
@@ -892,6 +892,172 @@
 			]
 			x: -4.0d
 			y: 0.0d
+		}
+		{
+			dependencies: ["7469DE99C92669B9", "21DF32E553518ABA", "4D2EAC1D6297D46A", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "78C93D0757365568"
+			rewards: [
+				{
+					count: 16
+					id: "44AB3F43DA960FF9"
+					item: {
+						count: 1
+						id: "minecraft:nether_brick"
+					}
+					type: "item"
+				}
+				{
+					id: "7BED29A8C85E5FF7"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "530D9112723625F7"
+					item: {
+						count: 1
+						id: "throwback:forbidden_idol"
+					}
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["78C93D0757365568", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "throwback:blood_of_the_devourer"
+			}
+			id: "5ACFB1CD3618A83F"
+			rewards: [
+				{
+					count: 2
+					id: "436013CA45F519AF"
+					item: {
+						count: 1
+						id: "kaleidoscope_nether:golden_kabob"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "395A9FADF1B57BE7"
+					item: {
+						count: 1
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+				}
+				{
+					id: "4D84D5684CF37D97"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "octagon"
+			size: 1.25d
+			tasks: [
+				{
+					entity: "throwback:hellmuncher_head"
+					id: "1F2F3FA960D92404"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 6.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["5ACFB1CD3618A83F", "371E26C977A1DAA8", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "1FCE82ED7C2CAF56"
+			rewards: [
+				{
+					count: 2
+					id: "2DB61CCF34BAFE36"
+					item: {
+						count: 1
+						id: "minecraft:raw_gold"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "36FEF0DD86F69C32"
+					item: {
+						count: 1
+						id: "mynethersdelight:boiled_egg"
+					}
+					type: "item"
+				}
+				{
+					id: "5B0D9654AF52A1A0"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3ABD8F399077E6CD"
+					item: {
+						count: 1
+						id: "throwback:blood_gold_bar"
+					}
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["1FCE82ED7C2CAF56", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "13BE2482D965E321"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "0D8E24AA519B459B"
+					item: {
+						count: 1
+						id: "minecraft:glowstone_dust"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "23C9E5459CF81B8D"
+					item: {
+						count: 1
+						id: "mynethersdelight:hot_wings"
+					}
+					type: "item"
+				}
+				{
+					id: "4A6CDCF923D777E9"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "gear"
+			tasks: [
+				{
+					id: "3A78F2885DBAE326"
+					item: {
+						count: 1
+						id: "throwback:blood_gold_armor_chestplate"
+					}
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -4.5d
 		}
 	]
 }

@@ -1,0 +1,12 @@
+{
+  "type": "lithostitched:set_pool_aliases",
+  "structures": "villages_unbound:village_nether",
+  "append": true,
+  "pool_aliases": [
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/desert/villagers",
+      "target": "settlements:people/nether"
+    }
+  ]
+}

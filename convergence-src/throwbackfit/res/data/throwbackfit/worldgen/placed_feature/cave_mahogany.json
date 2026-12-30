@@ -1,0 +1,12 @@
+{
+ "feature": "throwbackfit:cave_mahogany",
+ "placement": [
+  {
+   "type": "minecraft:count_on_every_layer",
+   "count": 1
+  },
+  {
+   "type": "minecraft:biome"
+  }
+ ]
+}

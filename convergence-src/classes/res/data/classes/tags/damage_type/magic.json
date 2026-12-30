@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "thaumaturge:focus_fire",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:focus_frost",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:eldritch_spell",
+      "required": false
+    }
+  ]
+}

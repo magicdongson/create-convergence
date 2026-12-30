@@ -365,11 +365,11 @@
 			id: "19A6494F80E53089"
 			rewards: [
 				{
-					count: 4
+					count: 2
 					id: "39B1CC5D493F0D9C"
 					item: {
 						count: 1
-						id: "legendarysurvivaloverhaul:plaster"
+						id: "immersiveengineering:plate_steel"
 					}
 					type: "item"
 				}
@@ -625,11 +625,11 @@
 			id: "75D64C407B5C851C"
 			rewards: [
 				{
-					count: 6
+					count: 2
 					id: "59EE1998D0654943"
 					item: {
 						count: 1
-						id: "minecraft:gunpowder"
+						id: "immersiveengineering:plate_steel"
 					}
 					type: "item"
 				}
@@ -842,11 +842,11 @@
 			id: "1C78A144F53A09D0"
 			rewards: [
 				{
-					count: 12
+					count: 2
 					id: "42711BC214FF70DE"
 					item: {
 						count: 1
-						id: "minecraft:rabbit_hide"
+						id: "immersiveengineering:plate_steel"
 					}
 					type: "item"
 				}

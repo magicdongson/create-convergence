@@ -3,7 +3,7 @@
 import glob, json, os, sys, zipfile
 from pack_paths import MODS
 BUILD, OUT = sys.argv[1], sys.argv[2]
-AFTER = ["kaleidoscope_nether", "kaleidoscope_chinesefood", "kaleidoscope_compat", "kaleidoscope_contraption", "emi", "create", "createaddition", "create_wizardry", "irons_spellbooks", "cataclysm", "ec_ad", "subterrous", "simulated",
+AFTER = ["fight_club", "weaponarts", "kaleidoscope_nether", "kaleidoscope_chinesefood", "kaleidoscope_compat", "kaleidoscope_contraption", "emi", "create", "createaddition", "create_wizardry", "irons_spellbooks", "cataclysm", "ec_ad", "subterrous", "simulated",
          "aeronautics", "ftbquests", "lithostitched", "tectonic", "natures_spirit", "ars_nouveau", "thaumaturge",
          "create_thaumaturgy", "legendarysurvivaloverhaul", "backpacked", "farmersdelight", "brassterminal", "undead_revamp2",
          "upfall", "create_enchantment_industry", "arsdelight", "farmers_spell", "naturalist", "betterend", "betternether", "icys_better_horses",
@@ -12,7 +12,7 @@ AFTER = ["kaleidoscope_nether", "kaleidoscope_chinesefood", "kaleidoscope_compat
          "leans_extra_backpacks", "cgs", "ntgl", "windchimes", "waystones", "create_dragons_plus", "streamsreflowing", "trading_floor", "deployer",
          "alloyed", "create_wt", "kaleidoscope_cookery", "advancednetherite", "cataclysm_weaponery", "legendary_monsters",
          "alloygear", "oreganized", "oreganized_argentum", "oreganized_plumbum", "oreganized_electrum", "oreganized_engraved",
-         "oreganized_armament", "oreganized_antiques", "oreganized_device", "oreganized_glance", "oreganized_gothic", "oreganized_waxed", "firebox", "comforts", "supergear", "combine", "bettercombat"]
+         "oreganized_armament", "oreganized_antiques", "oreganized_device", "oreganized_glance", "oreganized_gothic", "oreganized_waxed", "firebox", "comforts", "supergear", "combine", "bettercombat", "throwback", "throwbackfit", "classes", "settlements"]
 toml = '''modLoader="lowcodefml"
 loaderVersion="[4,)"
 license="MIT"

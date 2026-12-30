@@ -1,0 +1,322 @@
+{
+  "sets": [
+    {
+      "age": 0,
+      "class": "fighter",
+      "items": [
+        "minecraft:iron_helmet",
+        "minecraft:iron_chestplate",
+        "minecraft:iron_leggings",
+        "minecraft:iron_boots"
+      ],
+      "each_piece": {
+        "minecraft:generic.attack_damage": 0.01
+      }
+    },
+    {
+      "age": 1,
+      "class": "fighter",
+      "items": [
+        "alloygear:bronze_helmet",
+        "alloygear:bronze_chestplate",
+        "alloygear:bronze_leggings",
+        "alloygear:bronze_boots"
+      ],
+      "each_piece": {
+        "minecraft:generic.attack_damage": 0.01
+      }
+    },
+    {
+      "age": 2,
+      "class": "fighter",
+      "items": [
+        "alloyed:steel_helmet",
+        "alloyed:steel_chestplate",
+        "alloyed:steel_leggings",
+        "alloyed:steel_boots"
+      ],
+      "each_piece": {
+        "minecraft:generic.attack_damage": 0.015
+      }
+    },
+    {
+      "age": 3,
+      "class": "fighter",
+      "items": [
+        "minecraft:netherite_helmet",
+        "minecraft:netherite_chestplate",
+        "minecraft:netherite_leggings",
+        "minecraft:netherite_boots"
+      ],
+      "each_piece": {
+        "minecraft:generic.attack_damage": 0.02
+      }
+    },
+    {
+      "age": 3,
+      "class": "fighter",
+      "items": [
+        "betternether:nether_ruby_helmet",
+        "betternether:nether_ruby_chestplate",
+        "betternether:nether_ruby_leggings",
+        "betternether:nether_ruby_boots"
+      ],
+      "each_piece": {
+        "minecraft:generic.attack_damage": 0.04
+      }
+    },
+    {
+      "age": 4,
+      "class": "fighter",
+      "items": [
+        "advancednetherite:netherite_emerald_helmet",
+        "advancednetherite:netherite_emerald_chestplate",
+        "advancednetherite:netherite_emerald_leggings",
+        "advancednetherite:netherite_emerald_boots"
+      ],
+      "each_piece": {
+        "minecraft:generic.attack_damage": 0.025
+      }
+    },
+    {
+      "age": 5,
+      "class": "fighter",
+      "items": [
+        "betterend:aeternium_helmet",
+        "betterend:aeternium_chestplate",
+        "betterend:aeternium_leggings",
+        "betterend:aeternium_boots"
+      ],
+      "each_piece": {
+        "minecraft:generic.attack_damage": 0.03
+      }
+    },
+    {
+      "age": 6,
+      "class": "fighter",
+      "items": [
+        "cataclysm:ignitium_helmet",
+        "cataclysm:ignitium_chestplate",
+        "cataclysm:ignitium_leggings",
+        "cataclysm:ignitium_boots"
+      ],
+      "each_piece": {
+        "minecraft:generic.attack_damage": 0.035
+      }
+    },
+    {
+      "age": 0,
+      "class": "ranger",
+      "items": [
+        "minecraft:leather_helmet",
+        "minecraft:leather_chestplate",
+        "minecraft:leather_leggings",
+        "minecraft:leather_boots"
+      ],
+      "each_piece": {
+        "throwback:ranged_damage": 0.02
+      }
+    },
+    {
+      "age": 1,
+      "class": "ranger",
+      "items": [
+        "alloygear:constantan_helmet",
+        "alloygear:constantan_chestplate",
+        "alloygear:constantan_leggings",
+        "alloygear:constantan_boots"
+      ],
+      "each_piece": {
+        "throwback:ranged_damage": 0.025
+      }
+    },
+    {
+      "age": 2,
+      "class": "ranger",
+      "items": [
+        "alloygear:brass_helmet",
+        "alloygear:brass_chestplate",
+        "alloygear:brass_leggings",
+        "alloygear:brass_boots"
+      ],
+      "each_piece": {
+        "throwback:ranged_damage": 0.03
+      }
+    },
+    {
+      "age": 3,
+      "class": "ranger",
+      "items": [
+        "betternether:cincinnasite_helmet",
+        "betternether:cincinnasite_chestplate",
+        "betternether:cincinnasite_leggings",
+        "betternether:cincinnasite_boots"
+      ],
+      "each_piece": {
+        "throwback:ranged_damage": 0.035
+      }
+    },
+    {
+      "age": 4,
+      "class": "ranger",
+      "items": [
+        "advancednetherite:netherite_gold_helmet",
+        "advancednetherite:netherite_gold_chestplate",
+        "advancednetherite:netherite_gold_leggings",
+        "advancednetherite:netherite_gold_boots"
+      ],
+      "each_piece": {
+        "throwback:ranged_damage": 0.04
+      }
+    },
+    {
+      "age": 5,
+      "class": "ranger",
+      "items": [
+        "betterend:terminite_helmet",
+        "betterend:terminite_chestplate",
+        "betterend:terminite_leggings",
+        "betterend:terminite_boots"
+      ],
+      "each_piece": {
+        "throwback:ranged_damage": 0.045
+      }
+    },
+    {
+      "age": 6,
+      "class": "ranger",
+      "items": [
+        "cataclysm:cursium_helmet",
+        "cataclysm:cursium_chestplate",
+        "cataclysm:cursium_leggings",
+        "cataclysm:cursium_boots"
+      ],
+      "each_piece": {
+        "throwback:ranged_damage": 0.05
+      }
+    },
+    {
+      "age": 1,
+      "class": "mage",
+      "items": [
+        "thaumaturge:cloth_chest",
+        "thaumaturge:cloth_legs",
+        "thaumaturge:cloth_boots"
+      ],
+      "each_piece": {
+        "throwback:magic_damage": 0.02
+      }
+    },
+    {
+      "age": 5,
+      "class": "mage",
+      "items": [
+        "betterend:crystalite_helmet",
+        "betterend:crystalite_chestplate",
+        "betterend:crystalite_leggings",
+        "betterend:crystalite_boots"
+      ],
+      "each_piece": {
+        "throwback:magic_damage": 0.05,
+        "+irons_spellbooks:max_mana": 50
+      }
+    }
+  ],
+  "weapons": {
+    "throwback:polish_handshake": [
+      5.5,
+      1.6
+    ],
+    "throwback:sandman": [
+      4.5,
+      1.6
+    ],
+    "throwback:icicle": [
+      6,
+      1.6
+    ],
+    "throwback:glintblade": [
+      6.5,
+      1.6
+    ],
+    "throwback:billhook": [
+      5.5,
+      2.0
+    ],
+    "throwback:morgenstern": [
+      12,
+      0.8
+    ],
+    "throwback:enchanted_sword": [
+      5,
+      1.6
+    ],
+    "throwback:holy_mackarel": [
+      8,
+      1.2
+    ],
+    "throwback:hewer": [
+      9,
+      1.2
+    ],
+    "throwback:phage": [
+      5,
+      1.2
+    ],
+    "throwback:seismic_blade": [
+      7,
+      1.6
+    ],
+    "throwback:feuerstern": [
+      12,
+      0.8
+    ],
+    "throwback:storm_spear": [
+      9,
+      1.1
+    ],
+    "throwback:bewitched_hammer": [
+      9,
+      1.2
+    ],
+    "throwback:dark_blade": [
+      6.5,
+      1.6
+    ],
+    "throwback:eviscerator": [
+      11,
+      1.2
+    ],
+    "throwback:homewrecker": [
+      11,
+      1.2
+    ],
+    "throwback:serpents_fang": [
+      6.5,
+      2.5
+    ],
+    "throwback:spinebreaker": [
+      18,
+      0.8
+    ],
+    "throwback:black_cleaver": [
+      26,
+      0.5
+    ],
+    "throwback:blood_gold_sword": [
+      10,
+      1.6
+    ],
+    "throwback:blood_gold_axe": [
+      14,
+      1.1
+    ],
+    "throwback:blood_gold_spear": [
+      13,
+      1.1
+    ]
+  },
+  "shots": {
+    "throwback:soul_tome": 2.5
+  }
+}

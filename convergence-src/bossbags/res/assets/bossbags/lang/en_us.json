@@ -1,0 +1,21 @@
+{
+  "item.bossbags.boss_bag": "Boss Bag",
+  "item.bossbags.boss_bag.of": "Bag of %s",
+  "item.bossbags.boss_bag.lying": "For %s",
+  "item.bossbags.boss_bag.owner": "Belongs to %s, nobody else can open it",
+  "item.bossbags.boss_bag.use": "Use it to open",
+  "message.bossbags.dropped": "%s left a bag for you",
+  "message.bossbags.came": "The bag of %s has found its way to you.",
+  "message.bossbags.waiting": "%s boss bags are waiting for you. Make room in your inventory.",
+  "message.bossbags.opened": "In the bag of %s: %s",
+  "message.bossbags.not_yours": "This bag belongs to %s",
+  "message.bossbags.went_home": "The bag went back to %s",
+  "message.bossbags.empty": "There is nothing left in this bag",
+  "message.bossbags.no_room": "%s stacks did not fit and stay in the bag",
+  "message.bossbags.unknown_items": "%s items in this bag come from a mod that is missing",
+  "message.bossbags.none": "You have no unopened boss bags.",
+  "message.bossbags.list": "%s unopened boss bags. /bossbags recall brings them to you.",
+  "message.bossbags.state.waiting": "waits for you",
+  "message.bossbags.state.ground": "lies on the ground",
+  "message.bossbags.state.held": "in an inventory or a chest"
+}

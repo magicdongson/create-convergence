@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "bossbags:item/frost",
+  "layer1": "bossbags:item/frost_seal"
+ }
+}

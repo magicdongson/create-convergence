@@ -75,6 +75,13 @@ A = {
     "legendary_monsters:eye_crystal": dict(sensus=20, alienis=15), "legendary_monsters:enderitium_gem": dict(alienis=15, vitreus=10), "legendary_monsters:metal_debris": dict(metallum=5, mortuus=2),
     "legendary_monsters:knights_sword_blade_half": dict(metallum=10, aversio=5), "legendary_monsters:long_stick_half": dict(herba=5, instrumentum=2), "legendary_monsters:ancient_spike": dict(terra=5, aversio=5),
     "the_ravenous:screecher_echolocation_organ": dict(bestia=10, sensus=20), "yagm:ghost_pearl": dict(spiritus=15, alienis=5),
+    # Throwback: what no recipe makes
+    "throwback:blood_of_the_devourer": dict(victus=15, bestia=10, vitium=5), "throwback:redstone_geode": dict(potentia=15, vitreus=5), "throwback:frigid_scraps": dict(gelum=10, bestia=5),
+    "throwback:desert_fossil": dict(mortuus=5, terra=5, bestia=5), "throwback:thunderstone": dict(potentia=10, vitreus=5, aer=5), "throwback:ice_shard": dict(gelum=5, vitreus=5),
+    "throwback:life_crystal_item": dict(victus=30, vitreus=15), "throwback:bug_meat": dict(bestia=5, victus=5), "throwback:spiketail_leg": dict(bestia=5, victus=5, gelum=5),
+    "throwback:mantis_eye": dict(sensus=10, bestia=5), "throwback:boulder_rod": dict(terra=15, praecantatio=5), "throwback:billow_rod": dict(aqua=15, praecantatio=5),
+    "throwback:jungle_spores": dict(herba=5, aversio=5), "throwback:frigid_pear": dict(gelum=5, herba=5), "throwback:limestone": dict(terra=5), "throwback:niveus": dict(terra=5, gelum=2),
+    "throwback:ferralsol": dict(terra=5), "throwback:mudstones": dict(terra=5, aqua=2),
 }
 
 

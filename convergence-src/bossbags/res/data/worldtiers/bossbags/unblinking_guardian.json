@@ -1,0 +1,9 @@
+{
+  "name": "Unblinking Guardian",
+  "mark": {
+    "key": "worldtiers:elite",
+    "value": "unblinking_guardian"
+  },
+  "look": "sea",
+  "color": "90d0b8"
+}

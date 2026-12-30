@@ -4,6 +4,10 @@
     {
       "id": "cataclysm:chorus_trapdoor",
       "required": false
+    },
+    {
+      "id": "throwback:ashwood_trapdoor",
+      "required": false
     }
   ]
 }

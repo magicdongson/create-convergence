@@ -173,7 +173,7 @@ Guns stay a bit above swords on purpose: they cost ammunition and cannot be ench
 | Bone Dagger | I | 4 @ 1.0 | speed 2.4 |
 | Bronze gear | II | sword 6, armor 15/2 | mix bronze without heat, so it opens in Age I |
 | Thallasium gear | V | sword 5.5, armor 12 | leave. It is a step on the way through the End, not a goal |
-| Create Weaponry: katana, glaive, mace | I to III | 3 to 10 a second | leave. The katana and glaive reach three blocks further |
+| Create Weaponry: katana, glaive, mace | I to III | 3 to 10 a second | done, COMBAT-071: 7.7 to 10.4 a second in iron, normal reach, a move each |
 
 `gear.tsv` marks more Age VI weapons as weak by numbers (Brontes, Void Forge, Ceraunus, Astrape). They stay as they are, because the storm, rune, wave or bolt is the weapon.
 

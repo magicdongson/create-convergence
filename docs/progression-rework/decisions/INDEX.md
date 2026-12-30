@@ -2,10 +2,65 @@
 
 Made by `tools/decisions.py --index` from the logs in this folder. Do not edit it: change the log.
 
-526 decisions: 478 active, 14 proposed, 34 replaced. Newest first.
+581 decisions: 533 active, 14 proposed, 34 replaced. Newest first.
 
 | No. | Date | Decision | Decided by | Status |
 |---|---|---|---|---|
+| [TBWORLD-008](tbworld.md) | 2026-12-29 | Feral Claws and Hermes Boots leave the early chests | lead | Active |
+| [QUESTS-068](quests.md) | 2026-12-29 | The second brief's additions hang on the pages that lead to them | the lead | Active |
+| [TBCLASS-018](tbclass.md) | 2026-12-29 | Ammunition chooses itself | this agent, under the user's words "you choose all choices" | Active |
+| [WORLD-071](world.md) | 2026-12-29 | Villager trades stay as they are | this agent | Active |
+| [WORLD-070](world.md) | 2026-12-29 | As many people as beds, and grown ones | this agent | Active |
+| [WORLD-069](world.md) | 2026-12-29 | Taiga and jungle villages also in Nature's Spirit's forests | this agent | Active |
+| [WORLD-068](world.md) | 2026-12-29 | The village on stilts moves to the cold oceans | this agent | Active |
+| [WORLD-067](world.md) | 2026-12-29 | A village stands alone | this agent | Active |
+| [WORLD-066](world.md) | 2026-12-29 | A village needs fitting ground | this agent | Active |
+| [WORLD-065](world.md) | 2026-12-29 | No riches in walls, frames and on stands | this agent | Active |
+| [WORLD-064](world.md) | 2026-12-29 | Village chests hold village goods | this agent | Active |
+| [WORLD-063](world.md) | 2026-12-29 | The old pool names are renamed while loading | this agent | Active |
+| [WORLD-062](world.md) | 2026-12-29 | Villages Unbound comes in with modifications | this agent | Active |
+| [TBCLASS-017](tbclass.md) | 2026-12-29 | The weapon models stay as they are | this agent, under the user's words "you choose all choices" | Active |
+| [TBWORLD-007](tbworld.md) | 2026-12-29 | Three of its seven events for every entity are cut short | this agent | Active |
+| [TBWORLD-006](tbworld.md) | 2026-12-29 | Nobody downloads Throwback for the player | lead, this agent | Active |
+| [TBWORLD-005](tbworld.md) | 2026-12-29 | A life crystal is a heart container | user, lead, this agent | Active |
+| [TBWORLD-004](tbworld.md) | 2026-12-29 | Finds are rare, and move by swapping | user, numbers by this agent | Active |
+| [TBWORLD-003](tbworld.md) | 2026-12-29 | World data in a mod of its own | this agent | Active |
+| [TBWORLD-002](tbworld.md) | 2026-12-29 | Blood gold and fossils stay | this agent, within lead's decision 5 | Active |
+| [TBWORLD-001](tbworld.md) | 2026-12-29 | Four things merge, two get new names | lead, this agent | Active |
+| [TBCLASS-016](tbclass.md) | 2026-12-29 | Beams of swords come with each swing and stop at walls | this agent, under the user's words "you choose all choices" | Active |
+| [TBCLASS-015](tbclass.md) | 2026-12-29 | Throwback's melee weapons, one by one | this agent, under the user's words "you choose all choices" | Active |
+| [TBCLASS-014](tbclass.md) | 2026-12-29 | Accessory slots: 1, then 2, then 3 | this agent, under the user's words "you choose all choices" | Active |
+| [TBCLASS-013](tbclass.md) | 2026-12-29 | The Hellmuncher's body asks for its head by name | this agent, under the user's words "you choose all choices" | Active |
+| [TBCLASS-012](tbclass.md) | 2026-12-29 | The three bosses fit Ages II, III and IV | this agent, under the user's words "you choose all choices" | Active |
+| [TBCLASS-011](tbclass.md) | 2026-12-29 | Bosses keep the health they have | this agent, under the user's words "you choose all choices" | Active |
+| [TBCLASS-010](tbclass.md) | 2026-12-29 | Armor shred stays | this agent, under the user's words "you choose all choices" | Active |
+| [TBCLASS-009](tbclass.md) | 2026-12-29 | Netherite armor stays as it was | this agent, under the user's words "you choose all choices" | Active |
+| [TBCLASS-008](tbclass.md) | 2026-12-29 | The time a mob cannot be hurt is the game's again | this agent, under the user's words "you choose all choices" | Active |
+| [TBCLASS-007](tbclass.md) | 2026-12-29 | Life steal is real damage and at most 2 health a second | this agent, under the user's words "you choose all choices" | Active |
+| [TBCLASS-006](tbclass.md) | 2026-12-29 | Limits for what adds up | this agent, under the user's words "you choose all choices" | Active |
+| [TBCLASS-005](tbclass.md) | 2026-12-29 | No class menu and no lock | this agent, under the user's words "you choose all choices" | Active |
+| [TBCLASS-004](tbclass.md) | 2026-12-29 | What counts as ranged | this agent, under the user's words "you choose all choices" | Active |
+| [TBCLASS-003](tbclass.md) | 2026-12-29 | Mage gear works both ways | this agent, under the user's words "you choose all choices" | Active |
+| [TBCLASS-002](tbclass.md) | 2026-12-29 | One mana, held by Iron's Spells | this agent, under the user's words "you choose all choices" | Active |
+| [TBCLASS-001](tbclass.md) | 2026-12-29 | The Nether and the End are open | this agent, under the user's words "you choose all choices" | Active |
+| [LOOT-011](loot.md) | 2026-12-29 | Throwback's treasure bags are replaced by two fields in a boss's file | lead, this agent | Active |
+| [LOOT-010](loot.md) | 2026-12-29 | Mazes, the Crimson Portal and experience stay as they are | this agent | Active |
+| [LOOT-009](loot.md) | 2026-12-29 | Bags on the ground go home after five minutes | this agent | Active |
+| [LOOT-008](loot.md) | 2026-12-29 | The nine world tier elites get bags | this agent | Active |
+| [LOOT-007](loot.md) | 2026-12-29 | Five so-called mini-bosses get no bag | this agent | Active |
+| [LOOT-006](loot.md) | 2026-12-29 | Bosses are found by the tag `c:bosses` | this agent | Active |
+| [LOOT-005](loot.md) | 2026-12-29 | A boss that no player hurt drops as before | this agent | Active |
+| [LOOT-004](loot.md) | 2026-12-29 | Lava or a machine may finish a boss | this agent | Active |
+| [LOOT-003](loot.md) | 2026-12-29 | The others get a kill of their own, not a copy | this agent | Active |
+| [LOOT-002](loot.md) | 2026-12-29 | Every player who took health from the boss gets one bag | this agent | Active |
+| [LOOT-001](loot.md) | 2026-12-29 | The loot lies in the world's save, the bag is only a claim | this agent | Active |
+| [COMBAT-071](combat.md) | 2026-12-29 | Create Weaponry's numbers | combat | Active |
+| [COMBAT-070](combat.md) | 2026-12-29 | Glaive, katana, mace and hammer get a move each | combat | Active |
+| [COMBAT-069](combat.md) | 2026-12-29 | Seven weapons of Fight Club's own stay | combat | Active |
+| [COMBAT-068](combat.md) | 2026-12-29 | Which weapons of the pack join Fight Club | combat | Active |
+| [COMBAT-067](combat.md) | 2026-12-29 | Fight Club's changes to Minecraft | combat | Active |
+| [COMBAT-066](combat.md) | 2026-12-29 | Swords block, a shield stays better | combat | Active |
+| [COMBAT-065](combat.md) | 2026-12-29 | One owner for every blow | combat | Active |
 | [QA-053](qa.md) | 2026-12-29 | After an AMD player's log: the copy of the frost stays the fast one, Wayland is not asked to move the pointer | this agent | Active |
 | [QA-052](qa.md) | 2026-12-29 | What the open test areas ask for, and the Momentum enchantment | this agent | Active |
 | [VISUALS-085](visuals.md) | 2026-12-29 | What glows faintly keeps its own colour in the dark | user, World Designer, this agent | Active |

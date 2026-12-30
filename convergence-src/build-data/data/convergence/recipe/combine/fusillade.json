@@ -12,7 +12,7 @@
       "item": "createaddition:electrum_ingot"
     },
     "G": {
-      "item": "alloyed:steel_ingot"
+      "item": "immersiveengineering:ingot_steel"
     },
     "X": {
       "item": "irons_spellbooks:energized_core"
@@ -82,10 +82,6 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "alloyed"
-    },
-    {
-      "type": "neoforge:mod_loaded",
       "modid": "cgs"
     },
     {
@@ -99,6 +95,10 @@
     {
       "type": "neoforge:mod_loaded",
       "modid": "createaddition"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
     },
     {
       "type": "neoforge:mod_loaded",

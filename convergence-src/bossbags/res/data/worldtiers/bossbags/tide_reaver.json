@@ -1,0 +1,9 @@
+{
+  "name": "Tide Reaver",
+  "mark": {
+    "key": "worldtiers:elite",
+    "value": "tide_reaver"
+  },
+  "look": "sea",
+  "color": "50a0d0"
+}

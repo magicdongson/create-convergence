@@ -13,7 +13,7 @@
 			image: "convergence:textures/quests/bn_home.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: 1.0d
+			x: 0.5d
 			y: -4.327d
 		}
 	]
@@ -537,6 +537,40 @@
 			]
 			x: -3.0d
 			y: 2.5d
+		}
+		{
+			dependencies: ["5EFECD2136F96BBF", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:white_carpet"
+			}
+			id: "16DA029975E6FAD4"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "178E0FF7B31C39CA"
+					item: {
+						count: 1
+						id: "create:sweet_roll"
+					}
+					type: "item"
+				}
+				{
+					id: "03DE3B535DCA3B2C"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "0C23B9D7AB50B107"
+					type: "checkmark"
+				}
+			]
+			x: -5.0d
+			y: -0.5d
 		}
 	]
 }

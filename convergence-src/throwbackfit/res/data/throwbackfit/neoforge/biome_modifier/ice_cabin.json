@@ -1,0 +1,6 @@
+{
+ "type": "neoforge:add_features",
+ "biomes": "throwback:ice_cavern",
+ "features": "throwbackfit:ice_cabin",
+ "step": "surface_structures"
+}

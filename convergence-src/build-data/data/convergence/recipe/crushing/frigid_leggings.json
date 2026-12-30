@@ -1,0 +1,29 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "throwback:frigid_armor_leggings"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "throwback:frigid_scraps",
+      "count": 3
+    },
+    {
+      "id": "throwback:frigid_scraps",
+      "chance": 0.5
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "throwback"
+    }
+  ]
+}

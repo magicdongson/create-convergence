@@ -1,0 +1,22 @@
+{
+  "weapon": "longsword",
+  "material": "iron",
+  "items": [
+    "irons_spellbooks:claymore",
+    "irons_spellbooks:keeper_flamberge",
+    "irons_spellbooks:legionnaire_flamberge",
+    "irons_spellbooks:boreal_blade",
+    "legendary_monsters:void_sword",
+    "legendary_monsters:shattered_greatsword",
+    "undead_revamp2:bostroxsword"
+  ],
+  "match_held_model": false,
+  "replaces": [
+    "wood",
+    "stone",
+    "copper",
+    "gold",
+    "generic/silver",
+    "oreganized/electrum"
+  ]
+}

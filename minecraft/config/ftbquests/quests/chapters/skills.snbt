@@ -13,8 +13,8 @@
 			image: "convergence:textures/quests/bn_skills.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: 0.0d
-			y: -2.577d
+			x: 1.0d
+			y: -3.327d
 		}
 	]
 	order_index: 27
@@ -154,6 +154,245 @@
 			]
 			x: -2.0d
 			y: 0.0d
+		}
+		{
+			dependencies: ["7A1292E2A80E3E10", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "fight_club:iron_longsword"
+			}
+			id: "6738D6D514EC02AE"
+			rewards: [
+				{
+					count: 8
+					id: "4F230F33A42ECADA"
+					item: {
+						count: 1
+						id: "minecraft:cookie"
+					}
+					type: "item"
+				}
+				{
+					id: "5DCE5505A9F05047"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					id: "693293758452AAD6"
+					type: "checkmark"
+				}
+			]
+			x: -2.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["6738D6D514EC02AE", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "27C9DE25560933A7"
+			rewards: [
+				{
+					count: 16
+					id: "308B64EA59C99F6B"
+					item: {
+						count: 1
+						id: "minecraft:bamboo"
+					}
+					type: "item"
+				}
+				{
+					id: "3189D81326F0F4B7"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					id: "6650573D0BCC1462"
+					item: {
+						count: 1
+						id: "fight_club:stone_spear"
+					}
+					type: "item"
+				}
+			]
+			x: -4.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["6738D6D514EC02AE", "6D2DF494FEA245F6", "6B09046C00819CF9", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "30EC90F4AA603819"
+			rewards: [
+				{
+					count: 4
+					id: "6E0CA94426603779"
+					item: {
+						count: 1
+						id: "minecraft:lantern"
+					}
+					type: "item"
+				}
+				{
+					id: "2947CE97A74248F8"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					id: "4237D60F388812F1"
+					item: {
+						count: 1
+						id: "fight_club:iron_longsword"
+					}
+					type: "item"
+				}
+			]
+			x: -4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7A1292E2A80E3E10", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "minecraft:armor_stand"
+			}
+			id: "2D6A378CFFE41303"
+			rewards: [
+				{
+					count: 8
+					id: "7F298A6C8F0DAA4E"
+					item: {
+						count: 1
+						id: "minecraft:cookie"
+					}
+					type: "item"
+				}
+				{
+					id: "4B5326FFD85A1AAA"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					id: "181A0FDE74DE57C9"
+					type: "checkmark"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2D6A378CFFE41303", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "0C3A6B8DC2526D14"
+			rewards: [
+				{
+					count: 16
+					id: "25E1DF6105E28DB5"
+					item: {
+						count: 1
+						id: "minecraft:bamboo"
+					}
+					type: "item"
+				}
+				{
+					count: 2
+					id: "6CF02159F5840E21"
+					item: {
+						count: 1
+						id: "minecraft:pumpkin_pie"
+					}
+					type: "item"
+				}
+				{
+					id: "59DD9C932596EE0E"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					id: "222F44F15811CAF9"
+					item: {
+						count: 1
+						id: "throwback:wooden_wand"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["2D6A378CFFE41303", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "683657FE28E288D3"
+			rewards: [
+				{
+					count: 2
+					id: "4B6973F6C9376CF9"
+					item: {
+						count: 1
+						id: "minecraft:white_wool"
+					}
+					type: "item"
+				}
+				{
+					id: "4424DAC9158868DF"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					id: "62705A24D29CF7B9"
+					item: {
+						count: 1
+						id: "throwback:wooden_slingshot"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["2D6A378CFFE41303", "5B65533CACFF5BA1", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "throwback:frog_leg"
+			}
+			id: "2015505FC6E0ED29"
+			rewards: [
+				{
+					count: 9
+					id: "4185F5CB6511158B"
+					item: {
+						count: 1
+						id: "minecraft:iron_nugget"
+					}
+					type: "item"
+				}
+				{
+					id: "558B23DCD593C637"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					advancement: "throwback:dress_to_impress"
+					criterion: ""
+					id: "46C7D89A2FC828BB"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 2.0d
 		}
 	]
 }

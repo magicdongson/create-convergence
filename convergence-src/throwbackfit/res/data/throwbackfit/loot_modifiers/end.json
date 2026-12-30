@@ -1,0 +1,11 @@
+{
+ "type": "throwbackfit:swap",
+ "conditions": [
+  {
+   "condition": "neoforge:loot_table_id",
+   "loot_table_id": "minecraft:chests/end_city_treasure"
+  }
+ ],
+ "table": "throwbackfit:finds/end",
+ "chance": 0.04
+}

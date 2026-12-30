@@ -1,0 +1,19 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "equipment",
+  "pattern": [
+    "aaa",
+    "a a"
+  ],
+  "key": {
+    "a": {
+      "item": "throwback:frigid_scraps"
+    }
+  },
+  "result": {
+    "id": "throwback:frigid_armor_helmet",
+    "count": 1
+  },
+  "show_notification": false
+}

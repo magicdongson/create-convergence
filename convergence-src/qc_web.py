@@ -86,6 +86,10 @@ MODS = {
                 "The pack's one kitchen: a hands-on wok, stockpot, steamer and teapot, with Nether and Chinese dishes."),
     "brew": ("Orchard & Infusions", "wildorchard:coffee", FOOD, ["wildorchard", "flavorbuffs"], ["cb.intro", "cb.coffee", "cb.caffeinated", "cb.washed", "cb.over", "cb.price"],
              "Wild fruit, coffee and infused food. Redstone washed by a Create fan, Source Gems and ghast tears all go into lunch."),
+    "throwback": ("Throwback", "throwback:redstone_geode", WILD, ["throwback", "throwbackfit"], ["tb.desert", "tb.fossil", "tb.golem", "tb.idol", "tb.worm", "tb.blood"],
+                  "Three caves, three bosses and gear for fighters, rangers and mages. Create washes, presses and mixes its finds, and its wands share the mana of all spells."),
+    "fightclub": ("Fight Club", "fight_club:iron_longsword", TECH, ["fight_club"], ["fc.hold", "fc.spear", "cw.weapons", "fc.longsword", "cw.arts"],
+                  "Charges, leaps, spins and blocks. Its longswords and spears are built from cast sword heads by Deployer and Press."),
     "framed": ("FramedBlocks", "framedblocks:framing_saw", HOME, ["framedblocks"], ["d.cube", "d.saw", "d.power", "d.paste"],
                "Blocks in any shape that copy any texture. Use them to dress up machines."),
 }
@@ -173,8 +177,8 @@ for i, k in enumerate(MODS):
 _y = len(MODS) * PITCH
 _q.append(Q("web.quiet", "check", "Mods without a tech tree", [
     "These change the world or the interface, so they have nothing to progress through or craft with.", "",
-    "&6World&r: Tectonic, Terrain Slabs, YUNG's structures, Streams Reflowing, Traveler's Titles, TreeChop",
-    "&6Combat and levels&r: Tyz's Skills, Combat Roll, Block XP, World Tiers (see The World Is Changing)",
+    "&6World&r: Tectonic, Terrain Slabs, Offgrid, Villages Unbound, YUNG's structures, Streams Reflowing, Traveler's Titles, TreeChop",
+    "&6Combat and levels&r: Tyz's Skills, Combat Roll, Block XP, World Tiers (see The World Is Changing), Boss Bags",
     "&6Handy&r: EMI, Jade, Mouse Tweaks, Klee Slabs, Sorted, Better Days, Advanced Loot Info, Cosmetic Armor (see Gear Extras)",
     "&6Looks&r: Iris, Subtle Effects, Rustling Leaves, Item Physic, Diorama"],
     (), 0.95, _y, sh="gear", size=1.25, xp=0, icon="minecraft:map", opt=True))

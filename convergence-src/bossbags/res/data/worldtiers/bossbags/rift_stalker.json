@@ -1,0 +1,9 @@
+{
+  "name": "Rift Stalker",
+  "mark": {
+    "key": "worldtiers:elite",
+    "value": "rift_stalker"
+  },
+  "look": "void",
+  "color": "b050f0"
+}

@@ -63,7 +63,9 @@ if [ ! -f "$dir/instance.cfg" ]; then
     sed -e "s/^name=.*/name=$name/" -e "s/^uuid=.*/uuid=$id/" "$dir/instance.portable.cfg" > "$dir/instance.cfg"
 fi
 echo "Downloading the mods and textures (about 1 GB the first time)"
-"$py" "$dir/tools/setup.py" || stop "Not everything could be downloaded. Read the messages above, then run the same command again: it only gets what is missing."
+code=0; "$py" "$dir/tools/setup.py" || code=$?
+[ "$code" != 3 ] || stop "One file is missing, and only you may download it (see just above). Save it in your downloads folder, then run the same command again: it finds the file and finishes."
+[ "$code" = 0 ] || stop "Not everything could be downloaded. Read the messages above, then run the same command again: it only gets what is missing."
 echo; echo "Done. It is in: $dir"
 echo "Close Prism Launcher completely, open it again and start \"$name\"."
 }

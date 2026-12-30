@@ -2,11 +2,12 @@
 """Bring mods.lock.json up to date with the jars in minecraft/mods. Run it after adding or updating mods:
 
     python3 tools/lock_mods.py                         mods from Modrinth (found by their SHA-1)
+    python3 tools/lock_mods.py --manual FILE.jar PAGE-URL ...   a mod whose author switched off downloads outside CurseForge:
+                                                       players are asked to download it, see tools/fetch_mods.py
     python3 tools/lock_mods.py FILE.jar PAGE-URL ...   a mod from CurseForge: its jar in minecraft/mods and the address of
                                                        that file's page, .../mc-mods/<mod>/files/<number>
 
-Never commit another author's jar: this repo is public, and most licences forbid it. If an author switched off downloads
-outside CurseForge, leave the mod out of the list and tell the players to get it by hand."""
+Never commit another author's jar: this repo is public, and most licences forbid it."""
 import hashlib, json, os, re, sys, urllib.parse, urllib.request
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -24,8 +25,15 @@ for f in sorted(os.listdir(mods)):
             jars[f] = hashlib.sha1(j.read()).hexdigest()
 
 lock = []
+manual = "--manual" in sys.argv
+if manual:
+    sys.argv.remove("--manual")
 for f, page in zip(sys.argv[1::2], sys.argv[2::2]):
     number = re.search(r"/files/(\d+)", page)
+    if manual and f in jars and page.startswith("https://www.curseforge.com/"):
+        name, text = jar_info(os.path.join(mods, f))
+        lock.append({"file": f, "sha1": jars[f], "size": os.path.getsize(os.path.join(mods, f)), "manual": True, "page": page, "name": name or f[:-4], "text": text})
+        continue
     if f not in jars or not number:
         sys.exit(f"need a jar in minecraft/mods and a page ending in /files/<number>: {f} {page}")
     n, size = int(number[1]), os.path.getsize(os.path.join(mods, f))

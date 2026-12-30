@@ -4,6 +4,14 @@
     {
       "id": "wan_ancient_beasts:cooked_ancient_meat",
       "required": false
+    },
+    {
+      "id": "throwback:cooked_bug_meat",
+      "required": false
+    },
+    {
+      "id": "throwback:cooked_spiketail_leg",
+      "required": false
     }
   ]
 }

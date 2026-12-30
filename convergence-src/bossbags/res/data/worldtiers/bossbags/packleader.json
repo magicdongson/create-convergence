@@ -1,0 +1,9 @@
+{
+  "name": "Packleader",
+  "mark": {
+    "key": "worldtiers:elite",
+    "value": "packleader"
+  },
+  "look": "wild",
+  "color": "c09060"
+}

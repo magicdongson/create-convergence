@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "dev.convergence.classes.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["SilencedMixin", "HurtTimeBeforeMixin", "HurtTimeAfterMixin", "NetherPortalMixin", "EndPortalMixin", "FrightenerDeathMixin", "HellmuncherDeathMixin", "GolemShockwaveMixin", "HellmuncherBodyMixin"],
+  "client": ["ManaBarMixin", "ManaOverlayMixin"],
+  "injectors": {"defaultRequire": 1}
+}

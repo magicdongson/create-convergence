@@ -1,0 +1,11 @@
+{
+ "type": "throwbackfit:swap",
+ "conditions": [
+  {
+   "condition": "neoforge:loot_table_id",
+   "loot_table_id": "minecraft:chests/simple_dungeon"
+  }
+ ],
+ "table": "throwbackfit:finds/dungeon",
+ "chance": 0.06
+}

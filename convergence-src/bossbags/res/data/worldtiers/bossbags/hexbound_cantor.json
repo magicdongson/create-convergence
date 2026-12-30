@@ -1,0 +1,9 @@
+{
+  "name": "Hexbound Cantor",
+  "mark": {
+    "key": "worldtiers:elite",
+    "value": "hexbound_cantor"
+  },
+  "look": "eldritch",
+  "color": "c060d0"
+}

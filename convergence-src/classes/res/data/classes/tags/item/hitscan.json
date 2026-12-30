@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "combine:horizon",
+      "required": false
+    },
+    {
+      "id": "combine:fusillade",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="bossbags"
+version="1.0.0"
+displayName="Boss Bags"
+authors="Generated for this instance"
+description='''Every player who hurt a boss gets a bag of their own with its loot. Only they can take and open it, and nothing in the world can destroy it. Which mobs are bosses comes from data files.'''
+
+[[dependencies.bossbags]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.bossbags]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[mixins]]
+config="bossbags.mixins.json"

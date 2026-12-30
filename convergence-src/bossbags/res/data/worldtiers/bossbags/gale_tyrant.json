@@ -1,0 +1,9 @@
+{
+  "name": "Gale Tyrant",
+  "mark": {
+    "key": "worldtiers:elite",
+    "value": "gale_tyrant"
+  },
+  "look": "sky",
+  "color": "b0e0f0"
+}

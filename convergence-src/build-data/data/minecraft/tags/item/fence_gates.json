@@ -92,6 +92,10 @@
     {
       "id": "mynethersdelight:powdery_fence_gate",
       "required": false
+    },
+    {
+      "id": "throwback:ashwood_fence_gate",
+      "required": false
     }
   ]
 }

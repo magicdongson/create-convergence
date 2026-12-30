@@ -11,7 +11,7 @@ static_check.py runs this as its check "decisions". Exit 0: fine. 1: something i
 import argparse, datetime, os, re, subprocess, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
-AGENTS = ["lead", "progression", "recipes", "combat", "visuals", "qa", "world", "equipment", "quests", "ui", "combine"]
+AGENTS = ["lead", "progression", "recipes", "combat", "visuals", "qa", "world", "equipment", "quests", "ui", "combine", "loot", "tbworld", "tbclass"]
 FIELDS = ["Date, status", "Decided by", "Choice", "Why", "Instead of", "Where", "To change it"]
 REL = "docs/progression-rework/decisions"
 HEAD = re.compile(r"^### ([A-Z]+-\d+):[ \t]*(.*)$")

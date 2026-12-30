@@ -1,0 +1,19 @@
+{
+  "type": "lithostitched:set_pool_element_processors",
+  "template_pools": [
+    "villages_unbound:village/cold_ocean/streets",
+    "villages_unbound:village/cold_ocean/supports",
+    "villages_unbound:village/cold_ocean/town_centers",
+    "villages_unbound:village/cold_taiga/houses",
+    "villages_unbound:village/cold_taiga/streets",
+    "villages_unbound:village/cold_taiga/town_centers",
+    "villages_unbound:village/jungle/houses",
+    "villages_unbound:village/jungle/streets",
+    "villages_unbound:village/jungle/town_centers",
+    "villages_unbound:village/mushroom_fields/houses",
+    "villages_unbound:village/mushroom_fields/streets",
+    "villages_unbound:village/mushroom_fields/town_centers"
+  ],
+  "processor_list": "settlements:overworld",
+  "append": true
+}

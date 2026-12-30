@@ -384,6 +384,8 @@ def sandbox(work, name, build, art):
     d = os.path.join(work, name)
     skip = shutil.ignore_patterns("classes", "*.jar", "src", "res", "__pycache__", ".cache", "build-data", "supergear-design", *([] if art else ["*.png"]))
     shutil.copytree(SRC, os.path.join(d, "convergence-src"), ignore=skip)
+    os.makedirs(os.path.join(d, "convergence-src", "combine", "res"))   # the chapter reads the list of weapons that the mod reads too
+    shutil.copy(os.path.join(SRC, "combine", "res", "combine_fusions.json"), os.path.join(d, "convergence-src", "combine", "res"))
     bd = os.path.join(d, "convergence-src", "build-data"); os.makedirs(bd)
     if art:
         # the quest pictures are drawn again; copying them would only cost time
@@ -457,6 +459,7 @@ def main():
         m = json.load(open(out, encoding="utf-8")); res.update(m["checks"]); res["_recipes"] = m["recipes"]
 
     def loops(free):
+        import expected
         name = "loops_free" if free else "loops_paid"
         src = sandbox(work, "f" if free else "p", build, False)
         r = jobs.run(name, os.path.join(src, "tools", "dupe_check.py"), *(["free"] if free else []), cwd=src)
@@ -468,7 +471,7 @@ def main():
             ids = [ln.split()[0] for ln in block.splitlines() if ln.startswith("     ")]
             bad[f"{name} " + " ".join(sorted(ids))] = f"grows {label}: " + " -> ".join(ids)
         for ln in text.splitlines():
-            if ln.startswith("  GROWS") or "still falling" in ln: bad[f"{name} {ln.strip()[:120]}"] = f"{label}: {ln.strip()[:300]}"
+            if (ln.startswith("  GROWS") or "still falling" in ln) and not any(f in ln for f in expected.GROWS): bad[f"{name} {ln.strip()[:120]}"] = f"{label}: {ln.strip()[:300]}"
             if ln.startswith("  NOT READ"): bad[f"{name} {ln.strip()[:120]}"] = ln.strip()[:300]
         if not bad and "no more circles" not in text: return fail(name, r)
         with jobs.lock:

@@ -14,7 +14,7 @@
 			rotation: 0.0d
 			width: 9.625d
 			x: 1.0d
-			y: -7.952d
+			y: -9.327d
 		}
 	]
 	order_index: 15
@@ -974,6 +974,48 @@
 			]
 			x: 10.0d
 			y: -1.5d
+		}
+		{
+			dependencies: ["351D1A2029983DE3", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "270ABDAD1BB3C255"
+			rewards: [
+				{
+					count: 2
+					id: "6DFAD42582F2560A"
+					item: {
+						count: 1
+						id: "legendarysurvivaloverhaul:cactus_juice"
+					}
+					type: "item"
+				}
+				{
+					count: 6
+					id: "61E3DD1EDB9FD60A"
+					item: {
+						count: 1
+						id: "wildorchard:dried_apple"
+					}
+					type: "item"
+				}
+				{
+					id: "3E2E94281ED340B8"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "3B008765B3BA3110"
+					item: {
+						count: 1
+						id: "throwback:life_crystal_item"
+					}
+					type: "item"
+				}
+			]
+			x: -2.0d
+			y: -7.0d
 		}
 	]
 }

@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "throwback:block/revolver",
+      "sprite": "throwback:item/revolver"
+    }
+  ]
+}

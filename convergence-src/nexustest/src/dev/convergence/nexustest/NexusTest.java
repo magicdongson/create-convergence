@@ -87,6 +87,7 @@ public final class NexusTest {
                     case "tree" -> Trees.main();
                     case "title" -> Title.main();
                     case "guides" -> Guides.main();
+                    case "paneweather" -> PaneWeather.main();
                     case "recipes" -> Recipes.main();
                     case "scroll" -> Scroll.main();
                     case "terminals" -> Terminals.main();

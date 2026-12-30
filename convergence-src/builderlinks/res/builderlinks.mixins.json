@@ -20,10 +20,17 @@
     "CreateGlassAccessor",
     "CreateGlassDataMixin",
     "FramedBlockModelMixin",
+    "KeepPassMixin",
     "FramedDoubleModelMixin",
     "JoinedCasingModelMixin",
     "JoinedFramedModelMixin",
-    "ThinModelMixin"
+    "ThinModelMixin",
+    "WeatherCutMixin",
+    "WeatherFilmsAccessor",
+    "WeatherLooksMixin",
+    "WeatherSeesMixin",
+    "WeatherShapeMixin",
+    "WeatherWrappedAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

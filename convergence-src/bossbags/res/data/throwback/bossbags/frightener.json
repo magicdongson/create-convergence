@@ -1,0 +1,10 @@
+{
+  "look": "eldritch",
+  "color": "9a70d8",
+  "loot": [
+    "throwback:frightener_loot"
+  ],
+  "replaces": [
+    "throwback:treasure_bag_frightener"
+  ]
+}

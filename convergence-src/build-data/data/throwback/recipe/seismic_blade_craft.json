@@ -1,0 +1,29 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "equipment",
+  "pattern": [
+    "  a",
+    " bc",
+    "d  "
+  ],
+  "key": {
+    "a": {
+      "item": "throwback:earth_charge"
+    },
+    "b": {
+      "item": "throwback:mudstones"
+    },
+    "c": {
+      "item": "minecraft:lava_bucket"
+    },
+    "d": {
+      "item": "throwback:boulder_rod"
+    }
+  },
+  "result": {
+    "id": "throwback:seismic_blade",
+    "count": 1
+  },
+  "show_notification": false
+}

@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "throwback:duneriders",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "throwback:sand_glove",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "throwback:sandworm_flute",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "throwback:eye_of_the_prophet",
+     "weight": 1
+    }
+   ]
+  }
+ ]
+}

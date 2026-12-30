@@ -1,0 +1,9 @@
+{
+  "weapon": "dagger",
+  "material": "iron",
+  "items": [
+    "farmersdelight:flint_knife"
+  ],
+  "match_held_model": false,
+  "right_click": false
+}

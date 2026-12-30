@@ -1,0 +1,12 @@
+{
+  "type": "lithostitched:set_pool_aliases",
+  "structures": "villages_unbound:village_cold_ocean",
+  "append": true,
+  "pool_aliases": [
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/snowy/villagers",
+      "target": "settlements:people/cold_ocean"
+    }
+  ]
+}

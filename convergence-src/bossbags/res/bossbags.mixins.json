@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.convergence.bossbags.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["HandOutMixin", "LivingEntityAccess"],
+  "injectors": {"defaultRequire": 1}
+}

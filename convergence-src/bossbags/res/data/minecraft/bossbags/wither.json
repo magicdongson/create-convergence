@@ -1,0 +1,10 @@
+{
+  "look": "undead",
+  "color": "8a8f98",
+  "loot": [
+    "throwback:gameplay/redstone_golem_bag"
+  ],
+  "replaces": [
+    "throwback:treasure_bag"
+  ]
+}

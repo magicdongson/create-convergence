@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [],
+  "remove": [
+    {
+      "id": "throwback:ruby_armor_armor_leggings",
+      "required": false
+    }
+  ]
+}

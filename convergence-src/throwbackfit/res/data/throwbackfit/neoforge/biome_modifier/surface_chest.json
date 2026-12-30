@@ -1,0 +1,6 @@
+{
+ "type": "neoforge:add_features",
+ "biomes": "#throwback:surface_chest_generates",
+ "features": "throwbackfit:surface_chest",
+ "step": "vegetal_decoration"
+}

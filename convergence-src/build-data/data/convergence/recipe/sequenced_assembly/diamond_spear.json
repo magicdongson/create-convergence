@@ -1,0 +1,76 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create_wt:handle"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "fight_club:diamond_spear"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_wt:handle"
+        },
+        {
+          "item": "create_wt:diamond_sword_head"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_wt:handle"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_wt:handle"
+        },
+        {
+          "item": "create_wt:handle"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_wt:handle"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_wt:handle"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_wt:handle"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "create_wt:handle"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_wt"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "fight_club"
+    }
+  ]
+}

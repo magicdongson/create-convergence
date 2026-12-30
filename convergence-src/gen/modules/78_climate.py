@@ -45,6 +45,10 @@ ARMOR |= {  # light robes keep the sun off, heavy ones and metal for deep cold k
          "alloygear:bronze": (0.5, 0.5), "alloygear:brass": (1.0, 0.0), "alloygear:constantan": (0.5, 0.5),  # constantan's set adds thermal resistance
          "supergear:convergence": (3.0, 3.0),  # single pieces; the whole set takes any temperature
          "upfall:levitite": (1.0, 1.0), "upfall:nimbusite": (1.5, 0.5)}
+ARMOR |= {  # Throwback. Ruby is not shown any more, it has the values of the nether ruby it became
+         "throwback:blood_gold_armor": (0.5, 1.5), "throwback:blood_gold_headgear": (0.5, 1.5), "throwback:blood_gold_helmet": (0.5, 1.5), "throwback:blood_gold_mask": (0.5, 1.5),
+         "throwback:fossil_armor": (1.5, 0.0), "throwback:frigid_armor": (3.0, 0.0), "throwback:redstone_armor": (0.0, 1.0),
+         "throwback:tribal_armor": (1.5, 0.0), "throwback:wizard_set": (0.5, 1.0), "throwback:ruby_armor_armor": (1.5, 0.0)}
 PIECES = {"helmet": .5, "helm": .5, "hood": .5, "hat": .5, "chestplate": 1, "chest": 1, "chest_plate": 1, "robes": 1, "apron": 1,
           "leggings": .8, "legs": .8, "boots": .35}
 SINGLE = {  # piece: (heat resistance, cold resistance)

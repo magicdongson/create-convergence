@@ -1,0 +1,35 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cde",
+    "afa"
+  ],
+  "key": {
+    "a": {
+      "tag": "minecraft:wool"
+    },
+    "b": {
+      "item": "minecraft:fire_charge"
+    },
+    "c": {
+      "item": "minecraft:wind_charge"
+    },
+    "d": {
+      "item": "minecraft:nether_star"
+    },
+    "e": {
+      "item": "throwback:earth_charge"
+    },
+    "f": {
+      "item": "throwback:water_charge"
+    }
+  },
+  "result": {
+    "id": "throwback:power_scarf",
+    "count": 1
+  },
+  "show_notification": false
+}

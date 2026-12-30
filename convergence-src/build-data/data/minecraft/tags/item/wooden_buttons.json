@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "throwback:ashwood_button",
+      "required": false
+    }
+  ]
+}

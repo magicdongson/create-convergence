@@ -2,6 +2,7 @@ package dev.convergence.builderlinks.mixin;
 
 import dev.convergence.builderlinks.Thin;
 import dev.convergence.builderlinks.ThinQuads;
+import dev.convergence.builderlinks.Windows;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.renderer.RenderType;
@@ -52,6 +53,7 @@ abstract class ThinModelMixin {
             List<BakedQuad> all = new ArrayList<>();
             for (int i = -1; i < 6; i++) all.addAll(((FramedBlockModel) (Object) this).getQuads(state, i < 0 ? null : Direction.from3DDataValue(i), rand, whole, null));
             links$planes = planes = ThinQuads.planes(all);
+            Windows.learn(state, planes);
         }
         cir.setReturnValue(ThinQuads.quads(look, state, planes, rand, layer));
     }

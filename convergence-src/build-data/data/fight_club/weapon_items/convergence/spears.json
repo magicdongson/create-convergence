@@ -1,0 +1,16 @@
+{
+  "weapon": "spear",
+  "material": "netherite",
+  "items": [
+    "cataclysm:ancient_spear"
+  ],
+  "match_held_model": false,
+  "right_click": false,
+  "replaces": [
+    "wood",
+    "copper",
+    "gold",
+    "generic/silver",
+    "oreganized/electrum"
+  ]
+}

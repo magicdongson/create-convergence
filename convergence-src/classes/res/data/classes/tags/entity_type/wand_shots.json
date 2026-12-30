@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "throwback:magic_missile",
+      "required": false
+    },
+    {
+      "id": "throwback:spark_missile",
+      "required": false
+    },
+    {
+      "id": "throwback:magic_bell_missile",
+      "required": false
+    },
+    {
+      "id": "throwback:shadow_rose_missile",
+      "required": false
+    },
+    {
+      "id": "throwback:sporecaster_missile",
+      "required": false
+    }
+  ]
+}

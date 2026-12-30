@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="settlements"
+version="1.0.0"
+displayName="Settlements"
+authors="Generated for this instance"
+description='''Fits the villages of Villages Unbound into Create: Convergence: whole again, loot and blocks of their age, on free ground.'''
+
+[[mixins]]
+config="settlements.mixins.json"
+
+[[dependencies.settlements]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.settlements]]
+modId="lithostitched"
+type="required"
+versionRange="[1.8,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.settlements]]
+modId="mr_villages_unbound"
+type="required"
+versionRange="[1.0.2,)"
+ordering="AFTER"
+side="BOTH"

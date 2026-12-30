@@ -1,0 +1,9 @@
+{
+  "weapon": "dagger",
+  "material": "iron",
+  "items": [
+    "cataclysm:athame",
+    "undead_revamp2:bonedagger"
+  ],
+  "match_held_model": false
+}

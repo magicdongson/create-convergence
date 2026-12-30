@@ -255,28 +255,8 @@
 "supergear:convergence_helmet_frame"
 ]
 ],
-"alloyed cataclysm": [
-1,
-[
-"combine:gravewarden"
-]
-],
-"alloyed cgs": [
-1,
-[
-"combine:fusillade"
-]
-],
-"alloyed combine": [
-3,
-[
-"combine:fusillade",
-"combine:gravewarden",
-"combine:marrowmaw"
-]
-],
 "alloyed create": [
-39,
+36,
 [
 "alloyed:bronze_ingot",
 "alloyed:bronze_ingot",
@@ -292,9 +272,8 @@
 ]
 ],
 "alloyed createaddition": [
-2,
+1,
 [
-"combine:fusillade",
 "immersiveengineering:toolupgrade_revolver_bayonet"
 ]
 ],
@@ -315,22 +294,9 @@
 ]
 ],
 "alloyed irons_artifice": [
-2,
+1,
 [
-"combine:fusillade",
 "irons_artifice:bayonet_attachment_modifier"
-]
-],
-"alloyed irons_spellbooks": [
-1,
-[
-"combine:fusillade"
-]
-],
-"alloyed legendary_monsters": [
-1,
-[
-"combine:gravewarden"
 ]
 ],
 "alloyed oreganized": [
@@ -372,11 +338,11 @@
 ]
 ],
 "alloyed undead_revamp2": [
-9,
+8,
 [
-"combine:marrowmaw",
 "supergear:convergence_boots_frame",
-"supergear:convergence_chestplate_frame"
+"supergear:convergence_chestplate_frame",
+"supergear:convergence_helmet_frame"
 ]
 ],
 "alloyed upfall": [
@@ -928,7 +894,7 @@
 ]
 ],
 "betternether create": [
-44,
+46,
 [
 "cataclysm:flame_eye",
 "alloygear:molten_cincinnasite",
@@ -1029,6 +995,13 @@
 "supergear:convergence_boots_frame",
 "supergear:convergence_chestplate_frame",
 "supergear:convergence_helmet_frame"
+]
+],
+"betternether throwback": [
+2,
+[
+"throwback:forbidden_idol",
+"throwback:ruby_wand"
 ]
 ],
 "betternether undead_revamp2": [
@@ -1149,11 +1122,11 @@
 ]
 ],
 "cataclysm immersiveengineering": [
-5,
+6,
 [
 "cataclysm:laser_gatling",
 "cataclysm:mechanical_fusion_anvil",
-"cataclysm:chorus_planks"
+"combine:gravewarden"
 ]
 ],
 "cataclysm irons_spellbooks": [
@@ -1268,7 +1241,7 @@
 ]
 ],
 "cgs immersiveengineering": [
-23,
+24,
 [
 "cgs:gatling",
 "cgs:launcher",
@@ -1323,6 +1296,14 @@
 1,
 [
 "combine:rimefang"
+]
+],
+"combine immersiveengineering": [
+3,
+[
+"combine:fusillade",
+"combine:gravewarden",
+"combine:marrowmaw"
 ]
 ],
 "combine irons_artifice": [
@@ -1436,7 +1417,7 @@
 ]
 ],
 "create create_wt": [
-187,
+191,
 [
 "create_wt:brass_axe_head",
 "create_wt:brass_hoe_head",
@@ -1449,6 +1430,13 @@
 "ars_nouveau:enchanting_apparatus",
 "cataclysm:desert_eye",
 "cataclysm:mech_eye"
+]
+],
+"create createcopycatcasing": [
+2,
+[
+"createcopycatcasing:copycat_casing",
+"createcopycatcasing:copycat_casing"
 ]
 ],
 "create ec_ad": [
@@ -1476,11 +1464,19 @@
 ]
 ],
 "create farmersdelight": [
-138,
+140,
 [
 "thaumaturge:amber",
 "farmersdelight:tree_bark",
 "farmersdelight:tree_bark"
+]
+],
+"create fight_club": [
+4,
+[
+"fight_club:diamond_longsword",
+"fight_club:diamond_spear",
+"fight_club:iron_longsword"
 ]
 ],
 "create firebox": [
@@ -1512,7 +1508,7 @@
 ]
 ],
 "create immersiveengineering": [
-233,
+236,
 [
 "aeronauticswinds:thermometer",
 "cataclysm:laser_gatling",
@@ -1528,7 +1524,7 @@
 ]
 ],
 "create irons_spellbooks": [
-291,
+293,
 [
 "cataclysm:cursed_eye",
 "cataclysm:flame_eye",
@@ -1693,6 +1689,14 @@
 "alloygear:molten_void_metal"
 ]
 ],
+"create throwback": [
+61,
+[
+"throwback:ap_rounds",
+"throwback:diamond_bullets",
+"throwback:fossil_bar"
+]
+],
 "create trading_floor": [
 1,
 [
@@ -1849,6 +1853,14 @@
 "simulated:gimbal_sensor"
 ]
 ],
+"create_wt fight_club": [
+4,
+[
+"fight_club:diamond_longsword",
+"fight_club:diamond_spear",
+"fight_club:iron_longsword"
+]
+],
 "create_wt immersiveengineering": [
 13,
 [
@@ -1874,11 +1886,11 @@
 ]
 ],
 "createaddition immersiveengineering": [
-51,
+52,
 [
 "create:electron_tube",
-"createaddition:modular_accumulator",
-"immersiveengineering:component_electronic"
+"combine:fusillade",
+"createaddition:modular_accumulator"
 ]
 ],
 "createaddition irons_artifice": [
@@ -2203,6 +2215,13 @@
 "farmersdelight:tree_bark"
 ]
 ],
+"farmersdelight throwback": [
+2,
+[
+"farmersdelight:tree_bark",
+"farmersdelight:tree_bark"
+]
+],
 "farmersdelight upfall": [
 7,
 [
@@ -2294,7 +2313,7 @@
 ]
 ],
 "immersiveengineering irons_artifice": [
-12,
+13,
 [
 "cgs:revolver",
 "cgs:shotgun",
@@ -2302,11 +2321,11 @@
 ]
 ],
 "immersiveengineering irons_spellbooks": [
-6,
+7,
 [
 "cataclysm:mechanical_fusion_anvil",
 "advancednetherite:netherite_gold_ingot",
-"create_wizardry:arcane_sheet"
+"combine:fusillade"
 ]
 ],
 "immersiveengineering kaleidoscope_cookery": [
@@ -2318,11 +2337,11 @@
 ]
 ],
 "immersiveengineering legendary_monsters": [
-6,
+7,
 [
+"combine:gravewarden",
 "immersiveengineering:toolupgrade_skyhook_mace",
-"legendary_monsters:blastproof_helmet",
-"legendary_monsters:fiery_jaw"
+"legendary_monsters:blastproof_helmet"
 ]
 ],
 "immersiveengineering mynethersdelight": [
@@ -2401,12 +2420,20 @@
 "minecraft:cobbled_deepslate"
 ]
 ],
-"immersiveengineering undead_revamp2": [
-6,
+"immersiveengineering throwback": [
+8,
 [
+"throwback:thunderstone",
+"throwback:ashwood_planks",
+"throwback:ashwood_planks"
+]
+],
+"immersiveengineering undead_revamp2": [
+7,
+[
+"combine:marrowmaw",
 "undead_revamp2:bostroxingot",
-"supergear:convergence_boots_frame",
-"supergear:convergence_chestplate_frame"
+"supergear:convergence_boots_frame"
 ]
 ],
 "immersiveengineering upfall": [
@@ -2499,6 +2526,13 @@
 "combine:bloodrite",
 "combine:skystride_boots",
 "combine:worldroot"
+]
+],
+"irons_spellbooks throwback": [
+2,
+[
+"irons_spellbooks:blood_rune",
+"throwback:mana_crystal_item"
 ]
 ],
 "irons_spellbooks upfall": [
@@ -2688,6 +2722,14 @@
 "wildorchard:golden_ice_tea",
 "wildorchard:golden_sun_tea",
 "wildorchard:ice_fern_tea"
+]
+],
+"natures_spirit throwback": [
+4,
+[
+"throwback:tribal_armor_boots",
+"throwback:tribal_armor_leggings",
+"throwback:tribal_armor_helmet"
 ]
 ],
 "natures_spirit wildorchard": [
