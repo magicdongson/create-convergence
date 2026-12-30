@@ -8,6 +8,7 @@ import com.duffopuffo.weatherglass.client.FogCover;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Screenshot;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
@@ -55,7 +56,7 @@ final class PaneWeather {
     private static void sky(int time, boolean wet) { srv(p -> { p.serverLevel().setDayTime(time); p.serverLevel().setWeatherParameters(wet ? 0 : 24000, wet ? 24000 : 0, wet, false); }); }
     private static void redraw() { run(() -> mc.levelRenderer.allChanged()); sleep(5000); }
 
-    static void main() throws Exception {
+    private static void room() throws Exception {
         if (mc.player == null) create();
         close();
         srv(p -> {
@@ -74,6 +75,111 @@ final class PaneWeather {
             l.setBlock(o.offset(0, 4, 0), Blocks.SEA_LANTERN.defaultBlockState(), 3);
         });
         biome("minecraft:snowy_plains");
+        run(() -> { mc.options.hideGui = true; mc.options.bobView().set(false); mc.getWindow().setWindowed(1280, 720); });
+    }
+
+    /** A pane into the slab or the stairs at a place, as Offgrid keeps it. */
+    private static void slot(BlockPos at, String id) {
+        srv(p -> {
+            try {
+                var l = p.serverLevel();
+                var s = net.minecraft.world.level.block.Block.updateFromNeighbourShapes(Hidden.block(id).defaultBlockState(), l, at);
+                Class.forName("dev.tazer.offgrid.world.Overlays").getMethod("add", net.minecraft.server.level.ServerLevel.class, BlockPos.class, net.minecraft.world.level.block.state.BlockState.class, net.minecraft.world.phys.Vec3.class, net.minecraft.nbt.CompoundTag.class).invoke(null, l, at, s, net.minecraft.world.phys.Vec3.ZERO, null);
+            } catch (ReflectiveOperationException e) { throw new RuntimeException(e); }
+        });
+    }
+    private static void settle(BlockPos at) {
+        srv(p -> { try { Class.forName("dev.tazer.offgrid.world.Connections").getMethod("update", net.minecraft.server.level.ServerLevel.class, BlockPos.class).invoke(null, p.serverLevel(), at); } catch (ReflectiveOperationException e) { throw new RuntimeException(e); } });
+    }
+    private static String slots(BlockPos at) { return client(() -> Offgrid.overlays(mc.level, at).stream().map(Offgrid::state).toList().toString()); }
+
+    /** Panes in slabs and stairs, and panes at and in vertical stairs: joined, with edges, in snow, rain, fog and lamp light. */
+    static void slabs() throws Exception {
+        room();
+        var cube = Hidden.one("framed_cube");
+        var slab = Blocks.STONE_BRICK_SLAB.defaultBlockState();
+        var top = slab.setValue(net.minecraft.world.level.block.SlabBlock.TYPE, net.minecraft.world.level.block.state.properties.SlabType.TOP);
+        // north wall: glass between two rows of slabs whose free halves hold panes. Normal in the west, framed in the east
+        for (int x = -4; x <= 4; x++) {
+            Hidden.put(o.offset(x, 1, -5), slab); Hidden.put(o.offset(x, 3, -5), top);
+            if (x < 0) Hidden.real(o.offset(x, 2, -5), GP); else Hidden.framed(o.offset(x, 2, -5), cube, GP);
+        }
+        for (int x = -4; x <= 4; x++) { slot(o.offset(x, 1, -5), GP); slot(o.offset(x, 3, -5), GP); }
+        // south wall: vertical stairs. Framed glass beside wooden ones in the west, glass ones between panes in the east
+        var vs = Hidden.one("framed_vertical_stairs");
+        var f = net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
+        for (int y = 1; y < 4; y++) {
+            Hidden.framed(o.offset(-4, y, 5), cube, GP);
+            Hidden.framed(o.offset(-3, y, 5), vs.setValue(f, y == 2 ? Direction.EAST : Direction.WEST), "minecraft:spruce_planks");
+            Hidden.framed(o.offset(-2, y, 5), cube, GP);
+            Hidden.real(o.offset(-1, y, 5), GP);
+            Hidden.framed(o.offset(0, y, 5), vs.setValue(f, Direction.from2DDataValue(y)), GP);
+            Hidden.framed(o.offset(1, y, 5), cube, GP);
+            Hidden.framed(o.offset(2, y, 5), vs.setValue(f, y == 1 ? Direction.SOUTH : y == 2 ? Direction.EAST : Direction.WEST), GP);
+            Hidden.framed(o.offset(3, y, 5), Hidden.one("framed_vertical_double_stairs").setValue(f, y == 2 ? Direction.EAST : Direction.WEST), "minecraft:stone_bricks", GP);
+            Hidden.framed(o.offset(4, y, 5), cube, GP);
+        }
+        // west wall: stairs with panes in what they leave
+        for (int z = -4; z <= 4; z++) for (int y = 1; y < 4; y++) {
+            BlockPos at = o.offset(-5, y, z);
+            if (y != 2) Hidden.put(at, Blocks.STONE_BRICK_STAIRS.defaultBlockState().setValue(net.minecraft.world.level.block.StairBlock.FACING, z < 0 ? Direction.NORTH : z == 0 ? Direction.WEST : Direction.SOUTH).setValue(net.minecraft.world.level.block.StairBlock.HALF, y == 1 ? net.minecraft.world.level.block.state.properties.Half.BOTTOM : net.minecraft.world.level.block.state.properties.Half.TOP));
+            else Hidden.real(at, GP);
+        }
+        for (int z = -4; z <= 4; z++) { slot(o.offset(-5, 1, z), GP); slot(o.offset(-5, 3, z), GP); }
+        for (BlockPos b : BlockPos.betweenClosed(o.offset(-5, 1, -5), o.offset(5, 3, 5))) settle(b.immutable());
+        sleep(3000);
+        for (BlockPos b : new BlockPos[] {o.offset(-2, 1, -5), o.offset(2, 1, -5), o.offset(2, 3, -5), o.offset(-5, 1, -3), o.offset(-5, 1, 0)}) { String t = slots(b); log("slot " + b + " " + t); check("a pane shares the block", t.contains("glass_pane")); }
+        run(() -> { FogCover.devHeld = true; FogCover.set(0); FilmSprites.setFrost(0); });
+        String tag = "sg_" + System.getProperty("nexustest.part", "");
+        if (tag.equals("sg_vs")) { seam(); return; }
+        sky(5000, false); redraw();
+        same("slabs, day, inside", view(.5, .8, 0, 180, 0, tag + "day_in"));
+        view(.5, .8, -10, 0, 0, tag + "day_out");
+        view(-2, .8, -2.4, 180, 5, tag + "day_near_plain"); view(3, .8, -2.4, 180, 5, tag + "day_near_framed");
+        view(-2, .8, 2, 0, 0, tag + "day_vs_wood"); view(2.5, .8, 1.8, 0, 0, tag + "day_vs_glass"); view(2.5, .8, 9.2, 180, 0, tag + "day_vs_glass_out");
+        view(-2, .8, .5, 90, 0, tag + "day_stairs");
+        sky(18000, false); sleep(1500); view(.5, .8, 0, 180, 0, tag + "night_in");
+        sky(5000, true); run(() -> { FogCover.set(1); FilmSprites.setFrost(1); }); redraw();
+        same("slabs, frost, inside", view(.5, .8, 0, 180, 0, tag + "frost_in"));
+        log("fog faces " + FogBlurRenderer.lastFaces);
+        view(.5, .8, -10, 0, 0, tag + "frost_out");
+        view(-2, .8, .5, 90, 0, tag + "frost_stairs"); view(1, .8, 0, 0, 0, tag + "frost_vs");
+        run(() -> { FogCover.set(0); FilmSprites.setFrost(0); }); biome("minecraft:plains"); sleep(4000); redraw();
+        same("slabs, rain, inside", view(.5, .8, 0, 180, 0, tag + "rain_in"));
+        run(() -> { FogCover.devHeld = false; mc.options.hideGui = false; });
+    }
+
+    /** Where the thin line at the border of vertical stairs comes from. */
+    private static void seam() throws Exception {
+        for (int y = 1; y < 4; y++) for (int x : new int[] {0, 1, 2}) {
+            BlockPos at = o.offset(x, y, 5);
+            String t = client(() -> {
+                var b = new StringBuilder();
+                try {
+                    var st = mc.level.getBlockState(at); var m = mc.getBlockRenderer().getBlockModel(st);
+                    var data = m.getModelData(mc.level, at, st, mc.level.getModelData(at));
+                    var r = net.minecraft.util.RandomSource.create(1);
+                    for (var layer : m.getRenderTypes(st, r, data)) for (int i = -1; i < 6; i++) for (var q : m.getQuads(st, i < 0 ? null : Direction.from3DDataValue(i), r, data, layer)) {
+                        int[] v = q.getVertices(); int n = v.length / 4; float x0 = 9, x1 = -9, y0 = 9, y1 = -9, z0 = 9, z1 = -9;
+                        for (int k = 0; k < 4; k++) { float vx = Float.intBitsToFloat(v[k * n]), vy = Float.intBitsToFloat(v[k * n + 1]), vz = Float.intBitsToFloat(v[k * n + 2]); x0 = Math.min(x0, vx); x1 = Math.max(x1, vx); y0 = Math.min(y0, vy); y1 = Math.max(y1, vy); z0 = Math.min(z0, vz); z1 = Math.max(z1, vz); }
+                        b.append("\n   cull ").append(i).append(" ").append(q.getDirection()).append(" %.3f-%.3f %.3f-%.3f %.3f-%.3f ".formatted(x0, x1, y0, y1, z0, z1)).append(q.getSprite().contents().name());
+                    }
+                } catch (Throwable e) { b.append(e); }
+                return b.toString();
+            });
+            log("faces at x " + x + " y " + y + t);
+        }
+        sky(5000, true);
+        run(() -> { FogCover.set(0); FilmSprites.setFrost(0); });
+        // from here two block borders fall on the middle of a screen pixel, where a sprite without a margin shows a line of its neighbour
+        for (int k = 0; k < 4; k++) {
+            int kk = k; run(() -> { FogCover.set(kk & 1); FilmSprites.setFrost(kk >> 1); }); sleep(3000);
+            view(1, .8, 0, 0, 0, "vs_fog" + (k & 1) + "_frost" + (k >> 1));
+        }
+    }
+
+    static void main() throws Exception {
+        room();
         var cube = Hidden.one("framed_cube");
         // north wall: normal on the west, framed on the east. The south wall holds shapes
         for (int y = 1; y < 4; y++) for (int x = -4; x <= 4; x++) if (x < 0) Hidden.real(o.offset(x, y, -5), GP); else Hidden.framed(o.offset(x, y, -5), cube, GP);

@@ -46,7 +46,7 @@ public final class Windows {
         List<List<ThinQuads.Plane>> cells = new ArrayList<>();
         if (!planes.isEmpty()) cells.add(planes);
         else {
-            List<AABB> boxes = Thin.full(shape).toAabbs();
+            List<AABB> boxes = thin ? Thin.room(shape, mask(camo)).boxes() : Thin.full(shape).toAabbs();
             if (boxes.isEmpty() || !thin && boxes.size() > MANY) return null;
             for (AABB b : boxes) cells.add(ThinQuads.within(b));
         }
@@ -54,9 +54,24 @@ public final class Windows {
         return new Pane(camo, thin ? Thin.shift(shape, Direction.Axis.X) : 0, thin ? Thin.shift(shape, Direction.Axis.Z) : 0, whole ? null : cells);
     }
 
+    private static int mask(BlockState pane) {
+        int m = 0;
+        for (Direction d : Direction.Plane.HORIZONTAL) if (pane.getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(d))) m |= 1 << d.get2DDataValue();
+        return m;
+    }
+
+    static Pane pane(SlabPanes.Slot s) {
+        List<List<ThinQuads.Plane>> cells = new ArrayList<>();
+        for (AABB b : s.boxes()) cells.add(ThinQuads.within(b));
+        return new Pane(s.state(), 0, 0, cells);
+    }
+
     /** The first glass of the framed block here; the other half is added to it when it stands in the same place. */
     public static Pane at(BlockAndTintGetter level, BlockPos pos, BlockState here) {
-        if (!framed(here)) return null;
+        if (!framed(here)) {
+            SlabPanes.Slot s = !Thin.SLOTS || here.isAir() || here.getBlock() instanceof IronBarsBlock ? null : SlabPanes.at(level, pos);
+            return s == null ? null : pane(s);
+        }
         FramedBlockEntity be = Thin.at(level, pos);
         if (be == null) return null;
         List<Thin.Part> parts = Thin.parts(be);
@@ -108,6 +123,8 @@ public final class Windows {
                     if (off(p, v[0]) > 0.02F) continue cells;
                     continue;
                 }
+                // a face ends at the border of its block by itself, and a cut there leaves a fine gap to the next block
+                if (p.edge() && pane.x == 0 && pane.z == 0) continue;
                 v = clip(v, p);
                 if (v.length < 3) continue cells;
             }

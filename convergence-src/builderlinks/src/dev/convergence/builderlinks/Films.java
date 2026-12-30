@@ -32,7 +32,11 @@ public final class Films {
     /** Rain, snow, frost and dust on one shape of a framed block, as Weather Glass puts it on glass of its own. */
     static void emit(BlockAndTintGetter level, BlockPos pos, BlockState shape, BlockState camo, RenderContext ctx) {
         if (ctx.getRenderType() != null && ctx.getRenderType() != RenderType.translucent()) return;
-        Windows.Pane pane = Windows.pane(shape, camo);
+        emit(level, pos, Windows.pane(shape, camo), ctx);
+    }
+
+    static void emit(BlockAndTintGetter level, BlockPos pos, Windows.Pane pane, RenderContext ctx) {
+        if (ctx.getRenderType() != null && ctx.getRenderType() != RenderType.translucent()) return;
         if (pane == null || !GlassBlocks.is(pane.glass()) || !(Minecraft.getInstance().getBlockRenderer().getBlockModel(pane.glass()) instanceof FrapiGlassModel m)) return;
         if (material == null) material = RendererAccess.INSTANCE.getRenderer().materialFinder().blendMode(BlendMode.TRANSLUCENT).ambientOcclusion(TriState.FALSE).find();
         var out = ctx.getEmitter();

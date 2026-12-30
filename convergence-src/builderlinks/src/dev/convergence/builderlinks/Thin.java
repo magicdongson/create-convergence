@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -42,6 +43,8 @@ public final class Thin {
         public boolean thin() { return pane != null && chunky(shape); }
     }
 
+    /** Whether Offgrid can put panes into slabs. */
+    static final boolean SLOTS = net.neoforged.fml.loading.LoadingModList.get().getModFileById("offgrid") != null;
     private static final double EPS = 1 / 64D;
     private static final Map<BlockState, VoxelShape> FULL = new ConcurrentHashMap<>();
     private record Side(BlockState shape, Direction side) {}
@@ -187,6 +190,7 @@ public final class Thin {
         BlockPos n = pos.relative(d);
         if (level instanceof Level l && !l.isLoaded(n)) return false;
         BlockState s = level.getBlockState(n);
+        if (SLOTS && SlabPanes.at(level, n) instanceof SlabPanes.Slot slot && SlabPanes.reaches(slot, d.getOpposite())) return true;
         FramedBlockEntity be = at(level, n);
         double lo = 7 / 16D + shift(p.shape, d.getClockWise().getAxis());
         if (be == null) return ((IronBarsBlock) p.pane).attachsTo(s, !s.is(BlockTags.LEAVES) && s.isFaceSturdy(level, n, d.getOpposite())) || tip(s, d.getOpposite(), lo);
@@ -197,6 +201,40 @@ public final class Thin {
         return false;
     }
 
+    /** What a shape leaves of its pane. @param tight whether the boxes already lie within the pane, so that most of their sides are no cuts */
+    public record Room(List<AABB> boxes, boolean tight) {}
+    private static final Map<Cut, Room> ROOM = new ConcurrentHashMap<>();
+
+    /**
+     * Shapes with a corner, as stairs, end in the middle of the block, and that is in the middle of a pane along that side: half of the pane
+     * was cut off lengthwise, and what was left showed the cut. There the shape goes on to the other face of the pane.
+     */
+    public static Room room(BlockState shape, int mask) {
+        return ROOM.computeIfAbsent(new Cut(shape, mask), k -> {
+            List<AABB> base = full(k.shape).toAabbs();
+            if (shift(k.shape, Direction.Axis.X) != 0 || shift(k.shape, Direction.Axis.Z) != 0) return new Room(base, false);
+            int ns = 1 << Direction.NORTH.get2DDataValue() | 1 << Direction.SOUTH.get2DDataValue(), ew = 15 & ~ns;
+            boolean half = false;
+            for (Direction d : Direction.Plane.HORIZONTAL) if ((k.mask & 1 << d.get2DDataValue()) != 0)
+                for (AABB b : Shapes.join(full(k.shape), end(k.shape, d), BooleanOp.AND).toAabbs()) half |= (d.getAxis() == Direction.Axis.X ? b.getZsize() : b.getXsize()) < 0.12;
+            if (!half) return new Room(base, false);
+            VoxelShape wideX = Shapes.empty(), wideZ = Shapes.empty();
+            for (AABB b : base) {
+                wideX = Shapes.or(wideX, Shapes.create(new AABB(past(b.minX, 7 / 16D), b.minY, b.minZ, past(b.maxX, 9 / 16D), b.maxY, b.maxZ)));
+                wideZ = Shapes.or(wideZ, Shapes.create(new AABB(b.minX, b.minY, past(b.minZ, 7 / 16D), b.maxX, b.maxY, past(b.maxZ, 9 / 16D))));
+            }
+            VoxelShape out = Shapes.empty();
+            if ((k.mask & ns) != 0) out = Shapes.or(out, Shapes.join(arms(k.shape, k.mask & ns), wideX, BooleanOp.AND));
+            if ((k.mask & ew) != 0) out = Shapes.or(out, Shapes.join(arms(k.shape, k.mask & ew), wideZ, BooleanOp.AND));
+            return new Room(out.optimize().toAabbs(), true);
+        });
+    }
+
+    private static double past(double at, double to) { return Math.abs(at - 0.5) < 1e-6 ? to : at; }
+
+    /** The arms of a pane that stands in the middle. */
+    static VoxelShape arms(int mask) { return arms(null, mask).optimize(); }
+
     private static VoxelShape arms(BlockState shape, int mask) {
         double a = 7 / 16D, b = 9 / 16D;
         VoxelShape s = Shapes.box(a, 0, a, b, 1, b);
@@ -204,7 +242,7 @@ public final class Thin {
         if ((mask & 1 << Direction.SOUTH.get2DDataValue()) != 0) s = Shapes.or(s, Shapes.box(a, 0, b, b, 1, 1));
         if ((mask & 1 << Direction.WEST.get2DDataValue()) != 0) s = Shapes.or(s, Shapes.box(0, 0, a, a, 1, b));
         if ((mask & 1 << Direction.EAST.get2DDataValue()) != 0) s = Shapes.or(s, Shapes.box(b, 0, a, 1, 1, b));
-        return s.move(shift(shape, Direction.Axis.X), 0, shift(shape, Direction.Axis.Z));
+        return shape == null ? s : s.move(shift(shape, Direction.Axis.X), 0, shift(shape, Direction.Axis.Z));
     }
 
     /** The pane in this part, not cut to it yet. */
@@ -216,7 +254,13 @@ public final class Thin {
         if (!anyThin(parts)) return null;
         VoxelShape all = Shapes.empty();
         for (Part p : parts) {
-            VoxelShape s = !p.thin() ? full(p.shape) : CUT.computeIfAbsent(new Cut(p.shape, mask(level, pos, parts, p)), k -> Shapes.join(uncut(k.shape, k.mask), full(k.shape), BooleanOp.AND).optimize());
+            VoxelShape s = !p.thin() ? full(p.shape) : CUT.computeIfAbsent(new Cut(p.shape, mask(level, pos, parts, p)), k -> {
+                Room r = room(k.shape, k.mask);
+                if (!r.tight) return Shapes.join(uncut(k.shape, k.mask), full(k.shape), BooleanOp.AND).optimize();
+                VoxelShape v = Shapes.empty();
+                for (AABB b : r.boxes) v = Shapes.or(v, Shapes.create(b));
+                return v.optimize();
+            });
             all = all.isEmpty() ? s : Shapes.or(all, s);
         }
         return all;

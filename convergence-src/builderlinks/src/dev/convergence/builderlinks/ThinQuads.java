@@ -47,17 +47,35 @@ public final class ThinQuads {
         BlockState s = Thin.state(pane, mask);
         var full = Thin.full(shape);
         List<AABB> glass = new ArrayList<>();
+        int sides = around(level, pos, pane, glass);
         for (var p : parts) if (p != mine && p.pane() == pane && p.thin()) glass.addAll(Thin.full(p.shape()).toAabbs());
+        return new Look(s, mask, model(s).getModelData(level, pos, s, ModelData.EMPTY),
+                full.max(Direction.Axis.Y) > 0.999 && goesOn(level, pos.above(), pane, false), full.min(Direction.Axis.Y) < 0.001 && goesOn(level, pos.below(), pane, true), glass, sides);
+    }
+
+    /** The same for a pane in a slab. */
+    static Look look(BlockAndTintGetter level, BlockPos pos, SlabPanes.Slot slot, ModelData data) {
+        BlockState s = slot.state();
+        List<AABB> glass = new ArrayList<>();
+        int mask = 0, sides = around(level, pos, s.getBlock(), glass);
+        for (Direction d : Direction.Plane.HORIZONTAL) if (s.getValue(net.minecraft.world.level.block.PipeBlock.PROPERTY_BY_DIRECTION.get(d))) mask |= 1 << d.get2DDataValue();
+        return new Look(s, mask, data, SlabPanes.reaches(slot, Direction.UP) && goesOn(level, pos.above(), s.getBlock(), false), SlabPanes.reaches(slot, Direction.DOWN) && goesOn(level, pos.below(), s.getBlock(), true), glass, sides);
+    }
+
+    private static int around(BlockAndTintGetter level, BlockPos pos, Block pane, List<AABB> glass) {
         int sides = 0;
         for (Direction d : Direction.values()) {
+            if (Thin.SLOTS && SlabPanes.at(level, pos.relative(d)) instanceof SlabPanes.Slot o && o.state().is(pane) && SlabPanes.reaches(o, d.getOpposite())) {
+                sides |= 1 << d.get3DDataValue();
+                for (AABB b : o.boxes()) glass.add(b.move(d.getStepX(), d.getStepY(), d.getStepZ()));
+            }
             var next = Thin.parts(Thin.at(level, pos.relative(d)));
             if (next != null) for (var p : next) if (p.pane() == pane && p.thin() && meets(p.shape(), d.getOpposite())) {
                 sides |= 1 << d.get3DDataValue();
                 for (AABB b : Thin.full(p.shape()).toAabbs()) glass.add(b.move(d.getStepX(), d.getStepY(), d.getStepZ()));
             }
         }
-        return new Look(s, mask, model(s).getModelData(level, pos, s, ModelData.EMPTY),
-                full.max(Direction.Axis.Y) > 0.999 && goesOn(level, pos.above(), pane, false), full.min(Direction.Axis.Y) < 0.001 && goesOn(level, pos.below(), pane, true), glass, sides);
+        return sides;
     }
 
     private static boolean meets(BlockState shape, Direction d) {
@@ -67,6 +85,7 @@ public final class ThinQuads {
 
     private static boolean goesOn(BlockAndTintGetter level, BlockPos n, Block pane, boolean top) {
         if (level.getBlockState(n).is(pane)) return true;
+        if (Thin.SLOTS && SlabPanes.at(level, n) instanceof SlabPanes.Slot o && o.state().is(pane) && SlabPanes.reaches(o, top ? Direction.UP : Direction.DOWN)) return true;
         var parts = Thin.parts(Thin.at(level, n));
         if (parts != null) for (var p : parts) if (p.pane() == pane && p.thin() && (top ? Thin.full(p.shape()).max(Direction.Axis.Y) > 0.999 : Thin.full(p.shape()).min(Direction.Axis.Y) < 0.001)) return true;
         return false;
@@ -96,11 +115,15 @@ public final class ThinQuads {
     }
 
     public static List<BakedQuad> quads(Look look, BlockState shape, List<Plane> planes, RandomSource rand, RenderType layer) {
+        Thin.Room room = planes.isEmpty() ? Thin.room(shape, look.mask) : new Thin.Room(List.of(), false);
+        return quads(look, Thin.shift(shape, Direction.Axis.X), Thin.shift(shape, Direction.Axis.Z), planes, room.boxes(), room.tight(), Thin.uncut(shape, look.mask).toAabbs(), rand, layer);
+    }
+
+    /** @param boxes what is left of the block for the pane when there are no planes, whole the pane before it is cut */
+    static List<BakedQuad> quads(Look look, double sx, double sz, List<Plane> planes, List<AABB> boxes, boolean tight, List<AABB> whole, RandomSource rand, RenderType layer) {
         BakedModel model = ClientLinks.WEATHER ? Films.bare(model(look.pane)) : model(look.pane);
         if (layer != null && !model.getRenderTypes(look.pane, rand, look.data).contains(layer)) return List.of();
-        double sx = Thin.shift(shape, Direction.Axis.X), sz = Thin.shift(shape, Direction.Axis.Z);
         List<BakedQuad> out = new ArrayList<>();
-        List<AABB> boxes = planes.isEmpty() ? Thin.full(shape).toAabbs() : List.of();
         BakedQuad edge = model.getQuads(look.pane, Direction.UP, rand, look.data, layer).stream().findFirst().orElse(null);
         if (edge == null) for (BakedQuad q : model.getQuads(look.pane, null, rand, look.data, layer)) if (q.getDirection() == Direction.UP) edge = q;
         for (int i = -1; i < 6; i++) for (BakedQuad q : model.getQuads(look.pane, i < 0 ? null : Direction.from3DDataValue(i), rand, look.data, layer)) {
@@ -110,15 +133,15 @@ public final class ThinQuads {
             v = read(q, sx, sz);
             // the two large faces get a rim along each cut, as a pane has it along its sides
             TextureAtlasSprite rim = edge != null && d.getAxis().isHorizontal() && q.getSprite() != edge.getSprite() ? model.getParticleIcon(look.data) : null;
-            if (boxes.isEmpty()) face(out, q, rim, d, clip(v, planes, null), planes, null, null, look.glass, look.sides);
-            else for (AABB b : boxes) face(out, q, rim, d, clip(v, within(b), null), within(b), boxes, b, look.glass, look.sides);
+            if (boxes.isEmpty()) face(out, q, rim, d, clip(v, planes, null), planes, null, null, look.glass, look.sides, null);
+            else for (AABB b : boxes) face(out, q, rim, d, clip(v, within(b), null), within(b), boxes, b, look.glass, look.sides, tight ? whole : null);
         }
         if (edge == null) edge = model.getQuads(look.pane, null, rand, look.data, layer).stream().findFirst().orElse(null);
         if (edge == null) return out;
         // the new faces where the shape cut the pane
-        for (AABB arm : Thin.uncut(shape, look.mask).toAabbs()) {
-            if (boxes.isEmpty()) { for (Plane p : planes) if (!p.edge()) cap(out, edge, arm, p, planes, null, null); }
-            else for (AABB b : boxes) for (Plane p : within(b)) if (!p.edge()) cap(out, edge, arm, p, within(b), boxes, b);
+        for (AABB arm : whole) {
+            if (boxes.isEmpty()) { for (Plane p : planes) if (!p.edge()) cap(out, edge, arm, p, planes, null, null, null); }
+            else for (AABB b : boxes) for (Plane p : within(b)) if (!p.edge()) cap(out, edge, arm, p, within(b), boxes, b, tight ? whole : null);
         }
         return out;
     }
@@ -126,7 +149,7 @@ public final class ThinQuads {
     private static final double RIM = 2 / 16D;
 
     /** One face of the glass and the rim where the shape cuts it. There is no rim where the glass goes on, in another box of the shape or in the other half. */
-    private static void face(List<BakedQuad> out, BakedQuad q, TextureAtlasSprite rim, Direction d, List<V> glass, List<Plane> planes, List<AABB> boxes, AABB mine, List<AABB> around, int sides) {
+    private static void face(List<BakedQuad> out, BakedQuad q, TextureAtlasSprite rim, Direction d, List<V> glass, List<Plane> planes, List<AABB> boxes, AABB mine, List<AABB> around, int sides, List<AABB> whole) {
         if (rim != null) for (Plane p : planes) {
             if (glass.size() < 3) return;
             // the part of the plane's direction that lies in the face
@@ -135,6 +158,7 @@ public final class ThinQuads {
             Plane in = new Plane(p.nx, p.ny, p.nz, (float) (p.d - RIM * n)), back = new Plane(-in.nx, -in.ny, -in.nz, -in.d);
             List<V> strip = clip(glass, List.of(back), null);
             if (strip.size() < 3 || area(strip) < 1e-7) continue;
+            if (whole != null && !cuts(strip, p, d, whole)) continue;
             List<List<V>> open = new ArrayList<>(List.of(strip)), shut = new ArrayList<>();
             List<AABB> on = new ArrayList<>();
             if (boxes != null) for (AABB b : boxes) if (b != mine && touches(p, b)) on.add(deep(b, d));
@@ -239,7 +263,7 @@ public final class ThinQuads {
         return in;
     }
 
-    private static void cap(List<BakedQuad> out, BakedQuad edge, AABB arm, Plane p, List<Plane> planes, List<AABB> boxes, AABB mine) {
+    private static void cap(List<BakedQuad> out, BakedQuad edge, AABB arm, Plane p, List<Plane> planes, List<AABB> boxes, AABB mine, List<AABB> whole) {
         // two directions along the plane, u x v = n
         double ux, uy, uz;
         if (Math.abs(p.ny) > 0.9) { ux = 1; uy = -p.nx / p.ny; uz = 0; } else { double l = Math.hypot(p.nx, p.nz); ux = p.nz / l; uy = 0; uz = -p.nx / l; }
@@ -249,7 +273,7 @@ public final class ThinQuads {
         List<V> v = new ArrayList<>(4);
         for (int[] k : new int[][] {{-4, -4}, {4, -4}, {4, 4}, {-4, 4}}) v.add(new V(cx + ux * k[0] + vx * k[1], cy + uy * k[0] + vy * k[1], cz + uz * k[0] + vz * k[1], 0, 0));
         v = clip(clip(v, planes, p), within(arm), null);
-        if (v.size() < 3) return;
+        if (v.size() < 3 || whole != null && !cuts(v, p, null, whole)) return;
         if (boxes != null) { // a face against another box of the same shape is no face
             List<List<V>> open = List.of(v);
             for (AABB b : boxes) {
@@ -260,6 +284,18 @@ public final class ThinQuads {
             }
             for (List<V> o : open) paint(out, edge, arm, p, o);
         } else paint(out, edge, arm, p, v);
+    }
+
+    /** Whether the pane went on behind this plane before it was cut. @param d the face this lies on, which is a side of the pane */
+    private static boolean cuts(List<V> face, Plane p, Direction d, List<AABB> whole) {
+        double x = 0, y = 0, z = 0;
+        double k = face.size(), out = d == null ? 0.004 : RIM + 0.004;
+        for (V v : face) { x += v.x / k; y += v.y / k; z += v.z / k; }
+        // a rim starts at the plane and lies before it
+        x += p.nx * out; y += p.ny * out; z += p.nz * out;
+        if (d != null) { x -= d.getStepX() * 0.004; z -= d.getStepZ() * 0.004; }
+        for (AABB b : whole) if (b.contains(x, y, z)) return true;
+        return false;
     }
 
     private static boolean touches(Plane p, AABB b) {

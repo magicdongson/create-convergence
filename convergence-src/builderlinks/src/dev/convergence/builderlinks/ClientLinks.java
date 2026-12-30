@@ -22,6 +22,8 @@ final public class ClientLinks {
     public static final ModelProperty<Integer> COVERED = new ModelProperty<>();
 
     static final boolean IRIS = there("iris") && there("sodium"), WEATHER = there("weatherglass") && there("continuity");
+    /** Panes in slabs are drawn by the chunk itself, which takes all of these. */
+    static final boolean DRAWS_SLOTS = Thin.SLOTS && there("sodium") && there("continuity");
     private static boolean there(String mod) { return net.neoforged.fml.loading.LoadingModList.get().getModFileById(mod) != null; }
 
     static net.minecraft.world.level.Level level() { return Minecraft.getInstance().level; }

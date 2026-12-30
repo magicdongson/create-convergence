@@ -7,3 +7,4 @@ iris-neoforge-*.jar
 weatherglass-*.jar
 sodium-neoforge-*.jar
 inside:sodium-neoforge-*.jar:net.caffeinemc.sodium*.jar
+offgrid-neoforge-*.jar

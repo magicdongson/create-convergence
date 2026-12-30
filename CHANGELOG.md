@@ -1,5 +1,11 @@
 # Changelog
 
+## 29 December 2026, night: panes in slabs and vertical stairs
+
+- **Glass panes in slabs and stairs now join the glass around them,** normal panes, framed ones and other panes in slabs. They have a clean edge where the slab cuts them, and frost, rain and fog show on them.
+- **Fixed: a grey, blurry strip in vertical stairs with framed glass.** The pane keeps its full thickness there and connects to its neighbours.
+- **Fixed: a thin green or brown line on windows in cold places.** It showed at the top or bottom of the glass from some spots and came and went as you moved.
+
 ## 29 December 2026, late evening: glass fixes
 
 - **Glass panes now go into the slabs that refused them:** Cataclysm's Stone Tile Slab, and 16 slabs and stairs from Legendary Monsters, Nature's Spirit and Wan's Ancient Beasts.

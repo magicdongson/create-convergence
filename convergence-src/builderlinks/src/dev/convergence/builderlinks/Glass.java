@@ -115,6 +115,35 @@ public final class Glass {
         } finally { if (ClientLinks.IRIS) ShaderGlass.name(ctx, null); }
     }
 
+    /** A pane in a slab. */
+    static void emit(SlabPanes.Slot slot, SlotModel model, BlockAndTintGetter level, BlockState state, BlockPos pos, Supplier<RandomSource> rand, RenderContext ctx) {
+        ThinQuads.Look look = ctx.getModelData().get(ThinQuads.LOOK);
+        Join join = JOIN.get();
+        if (look == null || join.level != null) return;
+        var renderer = RendererAccess.INSTANCE.getRenderer();
+        RenderMaterial material = renderer.materialById(RenderMaterial.MATERIAL_STANDARD);
+        if (!model.useAmbientOcclusion()) material = renderer.materialFinder().ambientOcclusion(TriState.FALSE).find();
+        join.start(level, pos, rand, ctx);
+        join.joins = ContinuityConfig.INSTANCE.connectedTextures.get() && ContinuityFeatureStates.get().getConnectedTexturesState().isEnabled();
+        ctx.pushTransform(join);
+        try {
+            join.part(new Part(state, state, ctx.getModelData(), true));
+            for (BakedQuad q : ThinQuads.quads(look, 0, 0, List.of(), slot.boxes(), false, Thin.arms(look.mask()).toAabbs(), rand.get(), ctx.getRenderType())) {
+                join.plain = ThinQuads.isRim(q);
+                ctx.getEmitter().fromVanilla(q, material, null).emit();
+            }
+        } finally {
+            ctx.popTransform();
+            join.level = null;
+        }
+        try {
+            if (ClientLinks.IRIS) ShaderGlass.name(ctx, state);
+            join.more.outputTo(ctx.getEmitter());
+            join.more.reset();
+            if (ClientLinks.WEATHER) Films.emit(level, pos, Windows.pane(slot), ctx);
+        } finally { if (ClientLinks.IRIS) ShaderGlass.name(ctx, null); }
+    }
+
     private static final ThreadLocal<Join> JOIN = ThreadLocal.withInitial(Join::new);
 
     /** What Continuity does to a quad, with the part of the framed block that the quad belongs to. */

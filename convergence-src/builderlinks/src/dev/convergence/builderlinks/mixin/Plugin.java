@@ -12,7 +12,8 @@ public final class Plugin implements IMixinConfigPlugin {
     private static boolean there(String mod) { return LoadingModList.get().getModFileById(mod) != null; }
     @Override public void onLoad(String pkg) {}
     @Override public String getRefMapperConfig() { return null; }
-    @Override public boolean shouldApplyMixin(String target, String mixin) { return (!mixin.contains(".Joined") || there("continuity")) && (!mixin.contains(".Weather") || there("weatherglass")) && (!mixin.contains(".KeepPass") || there("sodium")); }
+    @Override public boolean shouldApplyMixin(String target, String mixin) { return (!mixin.contains(".Joined") || there("continuity")) && (!mixin.contains(".Weather") || there("weatherglass")) && (!mixin.contains(".KeepPass") || there("sodium"))
+            && (!mixin.contains(".SlabPane") || there("offgrid") && there("sodium") && there("continuity")); }
     @Override public void acceptTargets(Set<String> mine, Set<String> others) {}
     @Override public List<String> getMixins() { return null; }
     @Override public void preApply(String t, ClassNode n, String m, IMixinInfo i) {}
