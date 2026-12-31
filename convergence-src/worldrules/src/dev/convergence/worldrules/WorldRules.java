@@ -56,6 +56,7 @@ public final class WorldRules {
         Sickles.register();
         BareBranches.register(modBus);
         if (ModList.get().isLoaded("irons_spellbooks") && ModList.get().isLoaded("icys_better_horses")) Steeds.register(modBus);
+        if (ModList.get().isLoaded("thaumaturge")) Reservoirs.register(modBus);
     }
 
     public static final String TOP_PACK = "mod/worldrules_convergence_top";

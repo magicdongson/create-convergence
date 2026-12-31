@@ -1,5 +1,12 @@
 # Changelog
 
+## 30 December 2026, evening: essentia reservoirs
+
+Nobody has to update to join the server. For singleplayer, close the game and run the install command again.
+
+- **The infusion altar now takes essentia out of Essentia Reservoirs,** as Thaumaturge's book says. A reservoir has to be within 12 blocks. Ones you already built work without a change.
+- **Essentia Reservoirs creak at a quarter of the volume.** They still creak more often the fuller they are.
+
 ## 30 December 2026: living tomes, storage pipes, furniture and a view over the shoulder
 
 **Everybody has to update before joining the server: close the game and run the install command again.** There are three new mods, Handcrafted, its library Resourceful Lib, and Shoulder Surfing Reloaded.
