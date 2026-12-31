@@ -360,6 +360,41 @@
 			y: 4.0d
 		}
 		{
+			dependencies: ["37D9789F448F31B4", "4FBA2E581527DED4", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "1F18BBB6A9799546"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "1C00909849DFC379"
+					item: {
+						count: 1
+						id: "minecraft:book"
+					}
+					type: "item"
+				}
+				{
+					id: "0460672573EB5BDD"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "diamond"
+			tasks: [
+				{
+					id: "43D12796CF9518EE"
+					item: {
+						count: 1
+						id: "auric:auric_sourcelink"
+					}
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 6.0d
+		}
+		{
 			dependencies: ["2CD4EBA0FE712617", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
 			id: "2D13A153809873E8"

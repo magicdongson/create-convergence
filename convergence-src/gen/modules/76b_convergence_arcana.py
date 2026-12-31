@@ -1,6 +1,6 @@
 """Convergence Arcana: a Thaumonomicon tab for the recipes that join Thaumaturge to the other magic mods. Scan a machine or
 table of Ars Nouveau or Iron's Spells to open it. Every recipe here is an extra way to an item that keeps its own recipe."""
-REQUIRES = ["ars_nouveau", "irons_spellbooks", "thaumaturge", "cataclysm", "create"]
+REQUIRES = ["ars_nouveau", "irons_spellbooks", "thaumaturge", "cataclysm", "create", "create_thaumaturgy", "auric"]
 CAT = "convergence:convergence_arcana"
 ICON = "ars_nouveau:textures/item/source_gem.png"
 TEXT = {
@@ -9,6 +9,9 @@ TEXT = {
         "Source, mana and vis are one power in three shapes, and each can be turned into the others.<BR>I will keep my notes on this in a new section of the Thaumonomicon."]),
     "arcana": ("Three Schools, One Power", [
         "My crucible can make what the other schools burn. Amethyst becomes a source gem, and lapis becomes arcane essence.<BR>An Imbuement Chamber goes the other way: it turns salis mundus into arcane essence, and arcane essence into source gems."]),
+    "auric_sourcelink": ("The Auric Sourcelink", [
+        "A Sourcelink burns wood to make source. An energized node gives vis all day and burns nothing. If a vis relay fed the link instead of a fire, a jar should fill by itself.",
+        "It works. Set the Auric Sourcelink within eight blocks of a vis relay that is linked to an energized node, and a Source Jar within five blocks of the link. An Imbuement Chamber beside the jar then never goes hungry.<BR>With an empty hand I choose the aspect it draws. Aer, terra and aqua behave alike. Ordo is slow and sparing. Ignis is quick and greedy. Perditio is the quickest and leaks a little flux.<BR>It draws nothing while the jars are full or while it feels redstone. The node takes its vis from the chunk around it, and that slowly runs down. When it gets low I tune the link to Ordo or let it rest."]),
     "essences": ("Distilled Essences", [
         "An Imbuement Chamber needs three offerings to color a source gem with an element. I think a crucible full of the right aspect would do it alone.",
         "It works. A source gem dropped into a crucible takes on fire, water, air or earth. The chamber still works too, and needs no essentia."]),
@@ -82,6 +85,8 @@ def build(g):
     entry("arcana", ["convergence:unlock_arcana"], 0, 0, ICON, [{"recipes": ["convergence:crucible/source_gem", "convergence:crucible/arcane_essence"]}], meta=["round", "hidden"])
     ess = [f"convergence:crucible/{e}_essence" for e in ELEMENTS]
     entry("essences", ["convergence:arcana"], -2, 1, "ars_nouveau:fire_essence", [{"required_knowledge": know("thaumaturge:alchemy")}, {"recipes": ess}], notes=dict(praecantatio=2, ignis=2))
+    entry("auric_sourcelink", ["convergence:arcana", "~thaumaturge:vis_relay", "~create_thaumaturgy:thaumic_mechanism"], 0, 2, "auric:auric_sourcelink",
+          [{"required_knowledge": know("thaumaturge:auromancy")}, {"recipes": ["auric:arcane_workbench/auric_sourcelink"]}], notes=dict(auram=3, praecantatio=2, permutatio=2))
     entry("cloth", ["convergence:arcana", "~thaumaturge:infusion"], 2, 1, "irons_spellbooks:magic_cloth", [{"recipes": ["convergence:infusion/magic_cloth"]}])
     entry("shield", ["convergence:cloth"], 2, 3, "ars_nouveau:enchanters_shield", [{"recipes": ["convergence:infusion/enchanters_shield"]}], notes=dict(praemunio=3, metallum=2))
     entry("knowledge", ["convergence:cloth"], 4, 1, "irons_spellbooks:ancient_knowledge_fragment", [{"recipes": ["convergence:infusion/ancient_knowledge_fragment"]}], notes=dict(cognitio=3, alienis=2))

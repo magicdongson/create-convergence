@@ -531,6 +531,13 @@
 "arsdelight:arch_sauce"
 ]
 ],
+"ars_nouveau auric": [
+2,
+[
+"auric:auric_sourcelink",
+"auric:mana_condenser"
+]
+],
 "ars_nouveau brassterminal": [
 1,
 [
@@ -554,7 +561,7 @@
 ]
 ],
 "ars_nouveau create": [
-54,
+55,
 [
 "ars_nouveau:arcane_core",
 "ars_nouveau:enchanting_apparatus",
@@ -568,11 +575,18 @@
 "create_enchantment_industry:experience"
 ]
 ],
+"ars_nouveau create_thaumaturgy": [
+1,
+[
+"auric:auric_sourcelink"
+]
+],
 "ars_nouveau create_wizardry": [
-2,
+3,
 [
 "ars_nouveau:enchanting_apparatus",
-"create_wizardry:mithril_nugget"
+"create_wizardry:mithril_nugget",
+"auric:mana_condenser"
 ]
 ],
 "ars_nouveau create_wt": [
@@ -676,7 +690,7 @@
 ]
 ],
 "ars_nouveau thaumaturge": [
-19,
+20,
 [
 "combine:skystride_boots",
 "ars_nouveau:air_essence",
@@ -729,6 +743,30 @@
 "arsdelight:activated_bastion_jam",
 "arsdelight:activated_mendosteen_jam",
 "arsdelight:arch_sauce"
+]
+],
+"auric create": [
+1,
+[
+"auric:mana_condenser"
+]
+],
+"auric create_thaumaturgy": [
+1,
+[
+"auric:auric_sourcelink"
+]
+],
+"auric create_wizardry": [
+1,
+[
+"auric:mana_condenser"
+]
+],
+"auric thaumaturge": [
+1,
+[
+"auric:auric_sourcelink"
 ]
 ],
 "backpacked create": [
@@ -1442,7 +1480,7 @@
 ]
 ],
 "create create_wizardry": [
-45,
+46,
 [
 "aeronautics:smart_propeller",
 "ars_nouveau:enchanting_apparatus",
@@ -1836,7 +1874,7 @@
 ]
 ],
 "create_thaumaturgy thaumaturge": [
-135,
+136,
 [
 "combine:bloodrite",
 "create_thaumaturgy:void_door",

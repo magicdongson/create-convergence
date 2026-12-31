@@ -1,5 +1,15 @@
 # Changelog
 
+## 31 December 2026, morning: Source from aura nodes, and liquid mana from Source
+
+**Everybody has to update before joining the server: close the game and run the install command again.** There is one new small mod of our own with two blocks.
+
+- **Auric Sourcelink:** turns the vis of an energized aura node into Source. Put it within 8 blocks of a linked Vis Relay and within 5 blocks of a Source Jar. An Imbuement Chamber beside the jar then works by itself. It makes 25 Source per second, about one Source Gem every 20 seconds.
+- **Right-click it with an empty hand to pick the aspect.** Ordo makes 15 per second and saves vis, Ignis makes 35, Perditio makes 45 and leaks a little flux. The others all make 25. It stops when the jars are full and with redstone. The chunk's vis slowly runs down while it works.
+- You make it at the Arcane Workbench. Its page is in the Thaumonomicon under Convergence Arcana.
+- **Mana Condenser:** turns Source into liquid mana, one for one: 1,000 Source fill a bucket. Put it within 5 blocks of a Source Jar. It fills a tank right below it, a bucket, or Arcane Pipes. Mana never turns back into Source.
+- Each block has a quest, and goggles show what they are doing.
+
 ## 31 December 2026: bleeding claws, fitted guns, bear armor, 3D food and a search that understands you
 
 **Everybody has to update before joining the server: close the game and run the install command again.** There are two new mods from others, Immersive Lanterns and its library TxniLib, and three small ones of our own for the search, the boss messages and the bear armor.

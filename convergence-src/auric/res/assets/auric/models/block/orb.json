@@ -1,0 +1,47 @@
+{
+ "textures": {
+  "orb": "auric:block/auric_orb",
+  "particle": "auric:block/auric_orb"
+ },
+ "elements": [
+  {
+   "from": [
+    5.75,
+    5.75,
+    5.75
+   ],
+   "to": [
+    10.25,
+    10.25,
+    10.25
+   ],
+   "faces": {
+    "north": {
+     "texture": "#orb",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#orb",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#orb",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#orb",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#orb",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#orb",
+     "tintindex": 0
+    }
+   },
+   "shade": false
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+  "category": "convergence:convergence_arcana",
+  "name": "research.convergence.auric_sourcelink.title",
+  "parents": [
+    "convergence:arcana",
+    "~thaumaturge:vis_relay",
+    "~create_thaumaturgy:thaumic_mechanism"
+  ],
+  "column": 0,
+  "row": 2,
+  "icons": [
+    "auric:auric_sourcelink"
+  ],
+  "stages": [
+    {
+      "text": "research.convergence.auric_sourcelink.stage_0",
+      "required_knowledge": [
+        {
+          "type": "observation",
+          "category": "thaumaturge:auromancy",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.convergence.auric_sourcelink.stage_1",
+      "recipes": [
+        "auric:arcane_workbench/auric_sourcelink"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

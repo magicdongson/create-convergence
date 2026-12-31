@@ -1,0 +1,56 @@
+{
+ "type": "thaumaturge:arcane_workbench_shaped",
+ "crystals": [
+  {
+   "aspect": "thaumaturge:aer",
+   "amount": 1
+  },
+  {
+   "aspect": "thaumaturge:terra",
+   "amount": 1
+  },
+  {
+   "aspect": "thaumaturge:ignis",
+   "amount": 1
+  },
+  {
+   "aspect": "thaumaturge:aqua",
+   "amount": 1
+  },
+  {
+   "aspect": "thaumaturge:ordo",
+   "amount": 1
+  },
+  {
+   "aspect": "thaumaturge:perditio",
+   "amount": 1
+  }
+ ],
+ "key": {
+  "R": {
+   "item": "thaumaturge:vis_relay"
+  },
+  "G": {
+   "item": "ars_nouveau:source_gem"
+  },
+  "V": {
+   "item": "ars_nouveau:volcanic_sourcelink"
+  },
+  "M": {
+   "item": "create_thaumaturgy:thaumic_mechanism"
+  }
+ },
+ "pattern": [
+  " R ",
+  "GVG",
+  " M "
+ ],
+ "research": {
+  "entry": "convergence:auric_sourcelink"
+ },
+ "result": {
+  "id": "auric:auric_sourcelink",
+  "count": 1
+ },
+ "vis": 150
+}
