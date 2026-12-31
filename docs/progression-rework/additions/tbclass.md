@@ -6,7 +6,7 @@
 - **Fighter, Mage, Ranger are what you wear and hold.** Nothing to choose, nothing locked. The tooltip says what a piece gives.
 - "Ranged Damage" counts for every bow, crossbow, thrown trident and gun, "Magic Damage" for wands, Iron's Spells, Ars Nouveau and Thaumaturge, attack damage for every melee weapon.
 - **One mana.** Wands of Throwback use the mana that spells use, and Iron's bar shows it. Mana Crystals and mana accessories help every spell.
-- **Throwback's bows, slingshots and guns take what you carry.** Before, they did nothing until a key had chosen the ammunition. The key still changes it.
+- **Throwback's bows and slingshots take what you carry.** Before, they did nothing until a key had chosen the ammunition. The key still changes it.
 - One accessory slot, a second one with world tier 2, a third with tier 4.
 - The Nether and the End are open. The Frightener and the Hellmuncher guard loot, not portals.
 
@@ -23,7 +23,7 @@ Percent per piece. "Own" is what the armor's mod gives already.
 | V | aeternium 3% | terminite 4.5% | crystalite: magic 5%, 50 mana |
 | VI | ignitium 3.5% | cursium 5% | Infernal Sorcerer (own) |
 
-Weapons by class: melee below; Ranger: slingshots (0 to I), Big Iron and guns of the pack (II), Thunderbow, Netherite Repeater, Bastion Musket (III), Blood Gold Repeater (IV); Mage: wooden to golden wand (0 to I), emerald and Redstone Coil (II), ruby, Seer, Soul Tome (III), Blood Gold wand, Shadow Rose (IV).
+Weapons by class: melee below; Ranger: slingshots (0 to I), guns of Iron's Artifice and Create: Gunsmithing (II), Thunderbow, Netherite Repeater, Clockwork Rifle (III), Blood Gold Repeater (IV); Mage: wooden to golden wand (0 to I), emerald and Redstone Coil (II), ruby, Seer, Soul Tome (III), Blood Gold wand, Shadow Rose (IV).
 
 ## Throwback's melee weapons
 Damage and speed as the tooltip shows them. Special effects stay (life steal, fire, slowness, evoker fangs, beams). "Own" numbers are Throwback's.

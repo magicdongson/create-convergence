@@ -363,7 +363,10 @@ public class TerminalMenu extends AbstractContainerMenu {
         sp.connection.send(new net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket(containerId, incrementStateId(), 0, out));
     }
 
-    /** Result slot that refills the grid from the network after each craft. */
+    /** A shift-click is at work. It makes as much as the grid holds and takes nothing from the storages. */
+    private boolean gridOnly;
+
+    /** Result slot. Taking one result with a click puts what it used up back into the grid from the network; a shift-click does not. */
     private final class NetworkResultSlot extends ResultSlot {
         NetworkResultSlot(Player p, TransientCraftingContainer grid, Container res, int idx, int x, int y) {
             super(p, grid, res, idx, x, y);
@@ -380,6 +383,7 @@ public class TerminalMenu extends AbstractContainerMenu {
             ItemStack[] before = new ItemStack[9];
             for (int i = 0; i < 9; i++) before[i] = craftSlots.getItem(i).copyWithCount(1);
             super.onTake(p, stack);
+            if (gridOnly) return;
             StorageNetwork n = net();
             if (n == null) return;
             for (int i = 0; i < 9; i++) {
@@ -403,7 +407,9 @@ public class TerminalMenu extends AbstractContainerMenu {
             if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY);
             else slot.setChanged();
             if (stack.getCount() == copy.getCount()) return ItemStack.EMPTY;
-            slot.onTake(p, stack);
+            // the game calls this again until the result changes, so an emptied grid ends it
+            gridOnly = true;
+            try { slot.onTake(p, stack); } finally { gridOnly = false; }
             if (!stack.isEmpty()) p.drop(stack, false); // no room left: drop the rest, as a crafting table does
             return copy;
         }

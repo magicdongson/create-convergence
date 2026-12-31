@@ -3,6 +3,6 @@
   "package": "dev.convergence.tetheredcam.mixin.ship",
   "plugin": "dev.convergence.tetheredcam.mixin.ship.Plugin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["FirstPersonMixin", "ShipKeyMixin", "ShipPerspectiveMixin", "ShipViewMixin", "ShipWallMixin", "ShipPickMixin", "ShipCrosshairMixin", "ShipAimMixin"],
+  "client": ["FirstPersonMixin", "SolidBodyMixin", "ShipKeyMixin", "ShipPerspectiveMixin", "ShipViewMixin", "ShipWallMixin", "ShipPickMixin", "ShipCrosshairMixin", "ShipAimMixin"],
   "injectors": {"defaultRequire": 1}
 }

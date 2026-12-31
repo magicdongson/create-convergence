@@ -1,9 +1,20 @@
 {
   "mealtime.option": "Eating Animations",
   "mealtime.option.tip": "Shows both hands and the food while you eat or drink, in first person. Eating takes as long as before.",
+  "mealtime.foods": "3D Food Models",
+  "mealtime.foods.tip": "Food and drinks as little 3D models instead of flat pictures. World Only keeps the flat pictures in inventories.",
+  "mealtime.foods.all": "On",
+  "mealtime.foods.world": "World Only",
+  "mealtime.foods.flat": "Off",
+  "mealtime.bites": "Bites in Food",
+  "mealtime.bites.tip": "Food in a hand gets smaller while it is eaten, and bowls and bottles empty.",
   "mealtime.now": "Eating animations: %s",
   "key.mealtime.toggle": "Eating Animations On/Off",
   "mealtime.configuration.title": "Mealtime",
   "mealtime.configuration.enabled": "Eating Animations",
-  "mealtime.configuration.enabled.tooltip": "Shows both hands and the food while you eat or drink, in first person."
+  "mealtime.configuration.enabled.tooltip": "Shows both hands and the food while you eat or drink, in first person.",
+  "mealtime.configuration.food_models": "3D Food Models",
+  "mealtime.configuration.food_models.tooltip": "Food and drinks as little 3D models. ALL: everywhere. WORLD: not in inventories. FLAT: nowhere.",
+  "mealtime.configuration.bites": "Bites in Food",
+  "mealtime.configuration.bites.tooltip": "Food in a hand gets smaller while it is eaten, and bowls and bottles empty."
 }

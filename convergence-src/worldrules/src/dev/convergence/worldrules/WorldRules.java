@@ -49,12 +49,16 @@ public final class WorldRules {
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, Siphon.SPEC);
         NeoForge.EVENT_BUS.register(this);
         NeoForge.EVENT_BUS.register(Blame.class);
+        NeoForge.EVENT_BUS.register(MobFire.class);
         NeoForge.EVENT_BUS.addListener(LimitedUses::tooltip);
-        if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) modBus.addListener(dev.convergence.worldrules.client.UseBar::register);
+        if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
+            modBus.addListener(dev.convergence.worldrules.client.UseBar::register);
+            container.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, dev.convergence.worldrules.client.LanternLight.SPEC);
+        }
         modBus.addListener(WorldRules::packs);
         Graves.register(modBus);
         Sickles.register();
-        BareBranches.register(modBus);
+        if (ModList.get().isLoaded("treechop")) BareBranches.register(modBus);
         if (ModList.get().isLoaded("irons_spellbooks") && ModList.get().isLoaded("icys_better_horses")) Steeds.register(modBus);
         if (ModList.get().isLoaded("thaumaturge")) Reservoirs.register(modBus);
     }

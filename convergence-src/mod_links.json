@@ -239,6 +239,12 @@
 "alloygear:bronze_chestplate"
 ]
 ],
+"alloyed beararmor": [
+1,
+[
+"beararmor:steel_bear_armor"
+]
+],
 "alloyed betterend": [
 4,
 [
@@ -286,7 +292,7 @@
 ]
 ],
 "alloyed immersiveengineering": [
-36,
+37,
 [
 "immersiveengineering:ingot_steel",
 "immersiveengineering:ingot_steel",
@@ -750,6 +756,24 @@
 "betterend:aeternium_axe_head",
 "betterend:aeternium_forged_plate",
 "betterend:aeternium_hammer_head"
+]
+],
+"beararmor create": [
+1,
+[
+"beararmor:iron_bear_armor"
+]
+],
+"beararmor immersiveengineering": [
+1,
+[
+"beararmor:steel_bear_armor"
+]
+],
+"beararmor naturalist": [
+1,
+[
+"beararmor:hide_bear_armor"
 ]
 ],
 "betterend betternether": [
@@ -1699,11 +1723,11 @@
 ]
 ],
 "create throwback": [
-61,
+58,
 [
-"throwback:ap_rounds",
-"throwback:diamond_bullets",
-"throwback:fossil_bar"
+"throwback:fossil_bar",
+"minecraft:bone_meal",
+"throwback:frigid_scraps"
 ]
 ],
 "create trading_floor": [

@@ -42,6 +42,7 @@ public final class CarryOver {
                 if (c != null && c.getActiveSpellCount() > 0 && (spells == null || c.getActiveSpellCount() > spells.get(ComponentRegistry.SPELL_CONTAINER.get()).getActiveSpellCount())) spells = p;
             }
             if (up != null) result.set(ComponentRegistry.UPGRADE_DATA.get(), up.get(ComponentRegistry.UPGRADE_DATA.get()));
+            Mods.carry(result, parents);
             if (spells != null) ISpellContainer.set(result, spells.get(ComponentRegistry.SPELL_CONTAINER.get()));
         }
         for (ItemStack p : parents) if (p.has(DataComponents.CUSTOM_NAME)) { result.set(DataComponents.CUSTOM_NAME, p.get(DataComponents.CUSTOM_NAME)); break; }

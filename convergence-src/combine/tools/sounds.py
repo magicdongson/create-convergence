@@ -249,12 +249,27 @@ def _(i): return room(mix((chime(1.6, 294, 440, 587, 880, half=.5, gap=.14), 1, 
 @sound("converge.end", 1, "slam")
 def _(i): return room(drive(mix((boom(1.4, 32, .32), 1, 0), (chime(1.6, 147, 294, 440, half=.45, gap=0), .6, 0), (shards(1.3, 26, 900, 4200, .09, .6), .4, 0), (fire(1.1, .22), .35, 0)), 1.6), .8, .26)
 
-@sound("shot.fusillade", 4, "shot")
-def _(i): return room(mix((band(noise(.16), u(1500, 1900), .7) * decay(.16, .016, .0004), 1, 0), (thump(.2, 260, 95, .03), .9, 0), (ring(.18, u(1000, 1150), PLATE, .022), .35, .012)), .22, .16)
-@sound("shot.doomspeaker", 4, "shot")
-def _(i): return room(drive(mix((band(noise(.22), u(900, 1200), .6) * decay(.22, .026, .0004), 1, 0), (thump(.32, 210, 58, .06), 1, 0), (tone(.24, curve(.24, (0, 420), (1, 90)), "fold") * decay(.24, .035), .5, 0)), 2.2), .28, .18)
-@sound("shot.horizon", 4, "shot")
-def _(i): return room(mix((tone(.3, curve(.3, (0, u(1900, 2200)), (.25, 900), (1, 420))) * decay(.3, .05, .001), .9, 0), (ring(.45, u(1240, 1380), GLASS, .08), .5, 0), (band(noise(.12), 4200, .8) * decay(.12, .012, .0004), .7, 0), (thump(.2, 180, 90, .035), .7, 0)), .3, .2)
+# Each gun has its own place in what the ear hears: the Fusillade is dry and brassy, the Doomspeaker deep and iron, the Horizon clear and light.
+@sound("shot.fusillade", 5, "shot", .72)
+def _(i):
+    four = np.zeros(int(.09 * RATE))  # four barrels that do not go off quite together
+    for k in range(4):
+        g = high(noise(.05), 1800) * decay(.05, .005, .0002); at = int((k * .0055 + u(0, .002)) * RATE); four[at:at + len(g)] += g * (1 - .2 * k)
+    return room(mix((four, 1.3, 0), (band(noise(.2), u(1050, 1350), .8) * decay(.2, .02, .0004), .9, 0), (thump(.22, 300, 115, .03), .55, 0),
+                    (ring(.16, u(1850, 2150), PLATE, .02), .22, .02), (ring(.05, u(2700, 3100), PLATE, .006), .28, .075)), .24, .2, 4200)
+@sound("shot.doomspeaker", 5, "shot", .85)
+def _(i):
+    return room(drive(mix((thump(.42, 210, u(48, 54), .07), .6, 0), (tone(.3, curve(.3, (0, 210), (.4, 118), (1, 72)), "fold") * decay(.3, .05), .8, 0),
+                          (band(noise(.26), u(620, 800), .6) * decay(.26, .035, .0005), 1.2, 0), (high(noise(.06), 2500) * decay(.06, .008, .0003), .7, 0),
+                          (ring(.2, u(370, 430), PLATE, .03), .4, .045)), 2.7), .34, .22, 2200)
+@sound("shot.horizon", 5, "shot", .75)
+def _(i):
+    f = u(.96, 1.04); down = curve(.26, (0, 2700 * f), (.18, 1250 * f), (1, 520 * f))
+    pure = tone(.26, down) + .6 * tone(.26, down * 1.503) + .35 * tone(.26, down * .5, "fold")
+    return room(mix((pure * decay(.26, .045, .0008), 1, 0), (ring(.5, u(1480, 1620), GLASS, .1), .45, .004), (high(noise(.05), 5200) * decay(.05, .006, .0003), .5, 0),
+                    (thump(.24, 150, 70, .04), .5, 0), (whoosh(.3, 2400, 6800, .3, .2, 2), .25, .02)), .45, .3, 7000)
+@sound("shot.quiet", 4, "shot", .8)
+def _(i): return room(mix((low(noise(.12), 750) * decay(.12, .014, .001), 1, 0), (thump(.16, 150, 70, .025), .7, 0), (ring(.06, u(2100, 2500), PLATE, .008), .2, .03)), .12, .1, 1500)
 @sound("shot.scatter", 2, "shot")
 def _(i): return room(drive(mix((boom(.5, 62, .09), 1, 0), (band(noise(.3), 1900, .5) * decay(.3, .035, .0004), 1, 0), (ring(.3, 700, PLATE, .04), .3, .02)), 2.2), .35, .2)
 @sound("shot.rocket", 2, "shot")

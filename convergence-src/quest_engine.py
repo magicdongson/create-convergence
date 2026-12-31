@@ -279,10 +279,12 @@ def write_all(OUT, REFS):
                     n = int(n)
                 tid = hid(f"t/{q['key']}/{i}")
                 if kind == "item":
-                    tasks.append({"id": tid, "item": {"count": n, "id": arg}, "type": "item"})
+                    # the amount belongs to the task: FTB Quests does not look at the count of the item
+                    tasks.append({**({"count": L(n)} if n > 1 else {}), "id": tid, "item": {"count": 1, "id": arg}, "type": "item"})
                     refs["items"].add(arg)
                 elif kind == "kill":
-                    tasks.append({"entity": arg, "id": tid, "type": "kill", "value": L(n)})
+                    arg, _, data = arg.partition("~")   # "kill:<creature>~{data}": only one that carries this data
+                    tasks.append({"entity": arg, "id": tid, **({"nbt_filter": data} if data else {}), "type": "kill", "value": L(n)})
                     refs["entities"].add(arg)
                 elif kind == "dim":
                     tasks.append({"dimension": arg, "id": tid, "type": "dimension"})

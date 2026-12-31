@@ -3,6 +3,7 @@ package dev.convergence.shaderfixes;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ModelEvent;
@@ -11,9 +12,11 @@ import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(value = "shaderfixes", dist = Dist.CLIENT)
 public final class ShaderFixes {
-    public ShaderFixes(IEventBus bus) {
+    public ShaderFixes(IEventBus bus, ModContainer mod) {
+        Settings.init(mod);
         if (ModList.get().isLoaded("create_wizardry")) bus.addListener(EventPriority.HIGHEST, ShaderFixes::wizardryModels);
         bus.addListener(EventPriority.HIGHEST, RecipeKinds::register);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOW, WaterFog::color);
         NeoForge.EVENT_BUS.addListener(LateSunBeams::onStage);
         if (ModList.get().isLoaded("iris")) {
             NeoForge.EVENT_BUS.addListener(LateDraws::onStage);

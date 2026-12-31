@@ -8,8 +8,7 @@
   "weapon": "spear",
   "material": "iron",
   "items": [
-    "throwback:storm_spear",
-    "throwback:blood_gold_spear"
+    "throwback:storm_spear"
   ],
   "match_held_model": false,
   "right_click": false

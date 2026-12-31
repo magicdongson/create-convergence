@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "id": "combine:horizon"
+    },
+    "title": "No Vacancy",
+    "description": "Fill every modifier slot of the Horizon",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "fitted": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "combine:horizon",
+            "predicates": {
+              "minecraft:container": {
+                "items": {
+                  "size": {
+                    "min": 5
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

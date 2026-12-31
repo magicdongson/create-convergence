@@ -115,7 +115,7 @@ chapter("beasts", "&6Ancient Beasts", "wan_ancient_beasts:eater_tooth", "world",
       "---\n&cEater:&r badlands temples. &6Crusher:&r desert ruins. &aGlider:&r abandoned villages in the jungle.\n"
       "&bWalker:&r castles in the ice spikes. &fSoarer:&r nests on mountains. &3Surfer:&r dead coral on stony shores.\n"
       "Dig sites can hold any egg but the Surfer's. They are rarer there.",
-      (), 0, 0, size=1.5, sh="gear", icon="minecraft:brush", xp=30),
+      "f.guidebook", 0, 0, size=1.5, sh="gear", icon="minecraft:brush", xp=30),
     # tools and helpers
     Q("wb.trader", WA + "paleontologist_trade", "Digging Deals", "Every dig site has a &6Paleontologist&r who trades for emeralds. Look for one in badlands, deserts, savannas, jungles, plains, taigas, ice spikes and mountains.\n"
       "They always sell a digging tool and pottery sherds. With luck they also have a tooth, a spike, a skull or even an egg.", "wb.intro", -2, -2, icon="minecraft:emerald"),
@@ -267,7 +267,7 @@ chapter("kitchen", "&6Kitchen & Farm", "kaleidoscope_cookery:stockpot", "world",
     Q("x.fugu", "item:oceansdelight:fugu_roll", None, "Two slices of fugu and some rice. A brave little snack.", "x.ocean", 10, 4, opt=True),
     Q("x.nether", "item:mynethersdelight:hoglin_loin", None, "Look in bastion hoglin stables, or let a Piglin sell you one for gold. Nether food cooks in the same wok and stockpot.", "x.pot", 8, 4.5, sub="My Nether's Delight"),
     Q("x.pepper", "item:mynethersdelight:bullet_pepper", None, "A Nether crop with a kick. Grow it next to the kitchen and use it in stews.", "x.nether", 10, 5.5, opt=True),
-    Q("x.hoglin", "item:mynethersdelight:roast_stuffed_hoglin", None, "A whole stuffed hoglin. Put it in the wok with crimson fungus, Nether salad and something hot. Then call everyone.", "x.nether", 12, 4.5, opt=True),
+    Q("x.hoglin", "item:mynethersdelight:roast_stuffed_hoglin", None, "A whole stuffed hoglin. The stuffing needs a &6Crimson&r and a &6Warped Fungus Colony&r: set both kinds of fungus on &eResurgent Soil&r from the bastion stables and wait. Then call everyone.", "x.nether", 12, 4.5, opt=True),
     Q("x.end", "item:ends_delight:chorus_fruit_milk_tea", None, "Milk and chorus fruit in the stockpot. It fills your thirst bar, and where else can you drink a teleport?", "x.pot", 8, -1.5, sub="End's Delight"),
     Q("x.dragon", "item:ends_delight:dragon_leg", None, "Bring a knife to the dragon fight and take a leg home.", "x.end", 10, -1.5, opt=True),
     Q("x.shulker", "item:ends_delight:shulker_meat", None, "Shulkers drop it. Cook it well.", "x.end", 10, 0, opt=True),

@@ -211,7 +211,7 @@
 					id: "0CDE5EA107608A1B"
 					item: {
 						count: 1
-						id: "minecraft:lantern"
+						id: "minecraft:jack_o_lantern"
 					}
 					type: "item"
 				}
@@ -334,9 +334,10 @@
 			]
 			tasks: [
 				{
+					count: 2L
 					id: "70A4E31E7119BE1A"
 					item: {
-						count: 2
+						count: 1
 						id: "thaumaturge:table_wood"
 					}
 					type: "item"

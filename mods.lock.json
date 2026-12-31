@@ -962,6 +962,14 @@
   "version": "2.5.1"
  },
  {
+  "file": "immersivelanterns-2.0.3+1.21.1-neoforge.jar",
+  "sha1": "3426fac87881c18069657471f27337cee05f2512",
+  "size": 80153,
+  "url": "https://cdn.modrinth.com/data/vskzdsyT/versions/uspAsanV/immersivelanterns-2.0.3%2B1.21.1-neoforge.jar",
+  "project": "vskzdsyT",
+  "version": "2.0.3+1.21.1-neoforge"
+ },
+ {
   "file": "immersiveoverlays-1.8.9+1.21.1-neoforge.jar",
   "sha1": "e07fd59daf370d532741f76f609b47a87417156a",
   "size": 600204,
@@ -1438,6 +1446,14 @@
   "url": "https://cdn.modrinth.com/data/BL7ADJ7w/versions/bEjVixg6/trimeffects-neoforge-mc1.21-2.1.1.jar",
   "project": "BL7ADJ7w",
   "version": "2.1.1"
+ },
+ {
+  "file": "txnilib-2.1.0+1.21.1-neoforge.jar",
+  "sha1": "5e1bf8d61cb1f7af8d13adda8913770066e7ae45",
+  "size": 718922,
+  "url": "https://cdn.modrinth.com/data/vBbPDuOs/versions/fqFbbxlH/txnilib-2.1.0%2B1.21.1-neoforge.jar",
+  "project": "vBbPDuOs",
+  "version": "2.1.0+1.21.1-neoforge"
  },
  {
   "file": "upfall-1.4.0+1.21.1.jar",

@@ -23,6 +23,7 @@ public final class HandFit {
 
     private static void register() {
         PunchyApi.leaveHandsToMinecraft("handfit/drawn", (player, main) -> player instanceof Player p && Drawn.byAnother(p, main));
+        PunchyApi.leaveHandsToMinecraft("handfit/aimed", (player, main) -> player instanceof Player p && OwnLook.aimed(p, main));
         PunchyApi.leaveItemsToMinecraft("handfit/items", s -> s instanceof ItemStack stack && OwnLook.has(stack));
         PunchyApi.leaveBothHandsToMinecraft("handfit/both", s -> s instanceof ItemStack stack && OwnLook.bothHands(stack));
     }

@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:husbandry/tame_an_animal",
+  "display": {
+    "icon": {
+      "id": "naturalist:fur"
+    },
+    "title": "Bear With Me",
+    "description": "Tame a bear",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "bear": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": [
+                "naturalist:bear",
+                "naturalist:black_bear"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

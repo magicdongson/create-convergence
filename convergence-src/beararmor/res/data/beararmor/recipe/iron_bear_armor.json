@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  P",
+    "PAP",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:plates/iron"
+    },
+    "A": {
+      "item": "beararmor:hide_bear_armor"
+    }
+  },
+  "result": {
+    "id": "beararmor:iron_bear_armor",
+    "count": 1
+  }
+}

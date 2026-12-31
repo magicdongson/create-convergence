@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="finder"
+version="1.0.0"
+displayName="Finder"
+authors="Generated for this instance"
+description='''Lets the item search understand what things are for: a category, a weapon type, a material, the mob or boss that drops it, the mod, or "armor ingredients". The rules are in assets/finder/categories.json.'''
+
+[[dependencies.finder]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.finder]]
+modId="emi"
+type="required"
+versionRange="[1.1.24,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[mixins]]
+config="finder.mixins.json"

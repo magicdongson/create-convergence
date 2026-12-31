@@ -128,9 +128,10 @@
 			]
 			tasks: [
 				{
+					count: 4L
 					id: "79878297DDBE1E7C"
 					item: {
-						count: 4
+						count: 1
 						id: "wildorchard:coffee_beans"
 					}
 					type: "item"
@@ -888,9 +889,10 @@
 			]
 			tasks: [
 				{
+					count: 4L
 					id: "56BA05C9A874FB72"
 					item: {
-						count: 4
+						count: 1
 						id: "flavorbuffs:washed_redstone"
 					}
 					type: "item"

@@ -28,7 +28,8 @@ GATES = [
     ("IV", "ars_nouveau:enchanting_apparatus", ["create:precision_mechanism"], "made", []),
     ("IV", "ars_nouveau:enchanting_apparatus", ["createaddition:electrum_ingot"], "made", []),
     ("IV", "ars_nouveau:enchanting_apparatus", ["create_wizardry:mithril_nugget"], "found", []),      # LEAD-025
-    ("IV", "dim:outer_lands", ["irons_spellbooks:mithril_ingot"], "found", ["loot:thaumaturge:entities/eldritch_guardian", "loot:worldtiers:elites/unblinking_guardian"]),  # LEAD-021: his 5% stays; the elite lives only in the Outer Lands
+    ("IV", "dim:outer_lands", ["irons_spellbooks:mithril_ingot"], "found", ["loot:thaumaturge:entities/eldritch_guardian", "loot:worldtiers:elites/unblinking_guardian",
+        "loot:worldtiers:chests/elites/unblinking_guardian"]),  # LEAD-021: his 5% stays; the elite lives only in the Outer Lands. The last one is only its page in the item list, nothing rolls it
     ("V", "dim:end", ["minecraft:ender_eye"], "found", []),
     ("V", "dim:end", ["dim:nether"], "found", []),
     ("V", "minecraft:end_stone", ["dim:end"], "made", []),

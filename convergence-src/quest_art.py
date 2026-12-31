@@ -536,7 +536,7 @@ def recipe(rid):
 
 
 MACHINE = {"create:crushing": ("create:crushing_wheel", "Crushing"), "create:mixing": ("create:mechanical_mixer", "Mixing"),
-           "create:mechanical_crafting": ("create:mechanical_crafter", "Mech. crafting"),
+           "create:mechanical_crafting": ("create:mechanical_crafter", "Mech. crafting"), "alloyed:forging_shaped": ("alloyed:forge", "Alloy Forge"),
            "createaddition:rolling": ("createaddition:rolling_mill", "Rolling"), "create:pressing": ("create:mechanical_press", "Pressing"),
            "create:milling": ("create:millstone", "Milling"), "minecraft:smelting": ("minecraft:furnace", "Smelting"),
            "create:compacting": ("create:basin", "Compacting"), "create:splashing": ("create:encased_fan", "Washing"),
@@ -555,8 +555,8 @@ def card_recipe(rid, name=None, title=None, sub=None, result_name=None, rjson=No
     res = r.get("result") or r.get("output") or (r.get("results") or [{}])[0]
     ritem = ing(res) if isinstance(res, (dict, list)) else (res, 1)
     title = title or ritem[0].split(":")[1].replace("_", " ").title()
-    if t in ("minecraft:crafting_shaped", "create:mechanical_crafting"):
-        mach = ("minecraft:crafting_table", "Crafting table") if "shaped" in t else MACHINE[t]
+    if t in ("minecraft:crafting_shaped", "create:mechanical_crafting", "alloyed:forging_shaped"):
+        mach = ("minecraft:crafting_table", "Crafting table") if t == "minecraft:crafting_shaped" else MACHINE[t]
         return grid(name, title, mach[1] if not sub else sub, r["pattern"], {k: ing(v) for k, v in r["key"].items()}, ritem,
                     machine=mach[0])
     if t == "minecraft:crafting_shapeless":

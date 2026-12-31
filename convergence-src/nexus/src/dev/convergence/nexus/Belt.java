@@ -62,12 +62,7 @@ public final class Belt {
         return -1;
     }
 
-    static void register() {
-        top.theillusivec4.curios.api.CuriosApi.registerCurioPredicate(Nexus.rl("belt"), r -> {
-            int n = order(r.slotContext().identifier());
-            return n >= 0 && Kind.values()[n].fits(r.stack());
-        });
-    }
+    static void register() { Slots.register(); }
 
     /** The selected tool slot, or -1. */
     public static int selected(Player p) { return ((Holder) p.getInventory()).nexus$belt(); }
@@ -130,7 +125,15 @@ public final class Belt {
         if (e.getEntity() instanceof Player p && active(p) && !e.getItemSwappedToMainHand().isEmpty() && !Kind.values()[selected(p)].fits(e.getItemSwappedToMainHand())) e.setCanceled(true);
     }
 
+    /** All that names a type of Curios. Not in Belt itself: the event bus looks at every method of Belt, also those the compiler makes of a lambda, and the game stopped without Curios. */
     private static final class Slots {
+        static void register() {
+            top.theillusivec4.curios.api.CuriosApi.registerCurioPredicate(Nexus.rl("belt"), r -> {
+                int n = order(r.slotContext().identifier());
+                return n >= 0 && Kind.values()[n].fits(r.stack());
+            });
+        }
+
         private static top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler of(Player p, Kind k) {
             var h = top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(p).flatMap(i -> i.getStacksHandler(k.slot)).orElse(null);
             return h == null || h.getStacks().getSlots() == 0 ? null : h.getStacks();

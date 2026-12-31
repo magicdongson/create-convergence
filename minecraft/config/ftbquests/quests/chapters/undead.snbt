@@ -34,7 +34,7 @@
 					id: "39B7EDF8F38CF765"
 					item: {
 						count: 1
-						id: "minecraft:lantern"
+						id: "minecraft:jack_o_lantern"
 					}
 					type: "item"
 				}
@@ -544,7 +544,7 @@
 					id: "08E2C865690D793C"
 					item: {
 						count: 1
-						id: "minecraft:lantern"
+						id: "minecraft:jack_o_lantern"
 					}
 					type: "item"
 				}

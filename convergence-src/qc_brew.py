@@ -46,7 +46,7 @@ chapter("brew", "&6Coffee & Infusions", W + "coffee", "world", "Wake up, dig fas
     Q("cb.mocha", f"item:{W}mocha", None, "A latte with cocoa. It adds a few extra hearts.", "cb.coffee", 12.5, -1.25),
     Q("cb.iced", f"item:{W}iced_coffee", None, "Coffee, ice and sugar, in the crafting grid. Keeps the heat off you too.", "cb.coffee", 12.5, 0.25),
     Q("cb.sweets", f"item:{W}tiramisu+item:{W}chocolate_coffee_beans", "Dessert Counts", "Coffee you can chew. Both hold caffeine, so be careful with washed redstone.", "cb.coffee", 10, -4, opt=True),
-    Q("cb.chai", f"item:{W}iraqi_chai", None, "Three dried tea leaves and a lot of sugar, in a stockpot of water or a heated Create mixer. Strong, sweet and served in a small glass. Offer one to every guest.", "cb.intro", 0, -2.5, opt=True),
+    Q("cb.chai", f"item:{W}iraqi_chai", None, "Three dried tea leaves and a lot of sugar (tea seeds drop from grass while you wear a &eStraw Hat&r), in a stockpot of water or a heated Create mixer. Strong, sweet and served in a small glass. Offer one to every guest.", "cb.intro", 0, -2.5, opt=True),
     # infusions without a price --------------------------------------------------------------------------------
     Q("cb.lasting", EAT + "lasting", "Lasting", "Eat a food infused with &credstone&r. Its own effects last almost twice as long.", "cb.intro", -2.5, -1.5, icon="minecraft:redstone"),
     Q("cb.potent", EAT + "potent", "Potent", "Eat a food infused with &eglowstone dust&r. Its own effects are one level stronger, for half the time.", "cb.intro", -2.5, 1.5, icon="minecraft:glowstone_dust"),

@@ -93,6 +93,9 @@ chapter("first", "&aFirst Steps", "minecraft:oak_sapling", "guide", "Your first 
       "fs.iron", 12, -2, sub="Only one iron", xp=25),
     Q("fs.canteen", "item:legendarysurvivaloverhaul:canteen", "One for the Road", "An iron ingot and five leather. Right-click water to fill it. A Furnace cleans the water inside, just like a bottle.\n@recipe:legendarysurvivaloverhaul:canteen",
       ["fs.iron", "fs.water"], 12, 2, sub="Water to go", xp=30, nxt="l.intro"),
+    Q("fs.lantern", "item:minecraft:lantern", "Light on Your Hip", "Eight iron nuggets around a torch. Put the Lantern in the &6belt slot&r of the &6Accessories&r tab and it hangs at your side and lights your way, with both hands free. A &6Soul Lantern&r hangs there too.\n"
+      "The slot is the one for belts, so you wear a light or a belt. Monsters do not mind this light and appear as before: keep placing torches where you live.\n@recipe:minecraft:lantern",
+      "fs.iron", 14, 2, sub="Worn on the belt", xp=20, nxt="nx.curio"),
     Q("fs.andesite", "item:minecraft:andesite*8", "Grey Matter", "Andesite is the plain grey stone you have been throwing away. Keep it! With a few iron nuggets it becomes &6Andesite Alloy&r, and every machine in this pack begins with that. One iron ingot gives nine nuggets.",
       "fs.iron", 12, 0, size=1.25, sub="Do not throw it away", xp=25, nxt="a.alloy"),
     Q("fs.death", "check", "When It Goes Wrong", "You will die at some point. A grave appears where you fell and keeps everything: your items, your backpack and your experience. Walk back and open it. For 15 minutes nobody else can.",
@@ -112,7 +115,7 @@ chapter("andesite", "&7I · Andesite Age", "create:andesite_alloy", "main", "You
     Q("a.alloy", "item:create:andesite_alloy", None, "Put two andesite and two iron nuggets in a square, crosswise. Make at least sixteen: every machine in this age is built from it.\n"
       "@recipe:create:andesite_alloy\n"
       "@img:st_andesite",
-      x=0, y=0, size=1.5, sub="This opens the Andesite Age"),
+      "fs.andesite", 0, 0, size=1.5, sub="This opens the Andesite Age"),
     Q("a.pick", "item:minecraft:iron_pickaxe", "Pressed for Time", "Your stone pickaxe has done its job. Set a Basin two blocks below the Mechanical Press, throw in four Iron Sheets, and out comes an &6Iron Pickaxe Head&r.\n"
       "Put it on a &6Handle&r, which is a stick bound with string, leather or wool. Now you can mine gold, redstone, zinc, wolfram and diamond.\n@card:convergence:compacting/iron_pickaxe_head\n@recipe:create:basin", ["a.sheet", "a.press"], 8, -4,
       size=1.25, sh="hexagon", sub="Your first iron pickaxe", xp=60, nxt="a.zinc"),
@@ -134,7 +137,7 @@ chapter("andesite", "&7I · Andesite Age", "create:andesite_alloy", "main", "You
       "@recipe:backpacked:backpack", "a.press", 8, -2),
     Q("a.mill", "item:create:millstone", None, "Drop things in from the top and give it rotation. It grinds ore, flowers and grain, and gives more than your hands would. Take the result out by hand or with a chute.\n"
       "@recipe:create:millstone", "a.wheel", 6, 2),
-    Q("a.fan", "item:create:encased_fan", None, "A fan blows, and what stands in the wind decides what happens. Water in front of it washes items. Fire smokes them. Lava smelts them, a whole stack at once. Soul fire haunts them.\n"
+    Q("a.fan", "item:create:encased_fan", None, "A fan blows, and what stands in the wind decides what happens. Water in front of it washes items. Fire smokes them. Lava smelts them, a whole stack at once. Soul fire haunts them.\nWash &6gravel&r for flint and iron nuggets: about 27 make an ingot, and one in 200 is a whole iron ore. &6Sand&r gives clay and some copper.\n"
       "Throw the items on the ground in front of it, or let them pass on a belt.\n"
       "@recipe:create:encased_fan", "a.wheel", 6, 0),
     Q("a.drill", "item:create:mechanical_drill", None, "Give it rotation and it breaks the block in front of it, again and again. Point it at a cobblestone generator and you never have to mine stone again.\n"
@@ -162,7 +165,7 @@ chapter("andesite", "&7I · Andesite Age", "create:andesite_alloy", "main", "You
     Q("b.empty", "item:create:empty_blaze_burner", None, "Four Iron Sheets around netherrack. Make a few, go to a fortress and right-click a &6Blaze&r with one to catch it.\n"
       "@recipe:create:empty_blaze_burner",
       "b.portal", -2.5, 0, xp=40),
-    Q("b.burner", "item:create:blaze_burner", None, "Put the caught Blaze under your Basin and feed it coal or wood with right-click. It is hotter than a Firebox and needs no fan. Recipes marked &6Heated&r work now.\n"
+    Q("b.burner", "item:create:blaze_burner", None, "Put the caught Blaze under your Basin and feed it coal or wood with right-click. Even unfed it does all that a hot Firebox does, without a fan. Fed, it is hotter: recipes marked &6Heated&r work now.\n"
       "---\nThe first of them is &6brass&r: one copper and one zinc in the Basin, with a mixer above.\n@div\n"
       "&6You have finished the Andesite Age.&r Everything after this starts with a fire that talks back.",
       "b.empty", 16.5, 0, size=2, sh="gear", sub="This ends the Andesite Age", xp=120, nxt="b.brass wt.1"),

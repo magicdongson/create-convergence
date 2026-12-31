@@ -880,9 +880,10 @@
 					type: "item"
 				}
 				{
+					count: 2L
 					id: "32A613F9EBD91F79"
 					item: {
-						count: 2
+						count: 1
 						id: "protection_pixel:steelcorecannonshell"
 					}
 					type: "item"

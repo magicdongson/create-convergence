@@ -5,8 +5,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import dev.convergence.tomes.Kind;
 import dev.convergence.tomes.Tomes;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.BookModel;
-import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -33,7 +31,7 @@ final class BookRenderer extends BlockEntityWithoutLevelRenderer {
         }
     }
     static final BookRenderer IT = new BookRenderer();
-    private BookModel model;
+    private BookMesh book;
     /** The player whose body is being drawn, and where its hand held the book. */
     private Player body; private final Matrix4f held = new Matrix4f(); private boolean seen; private ItemStack heldStack;
     /** Whether a creature is being drawn, whoever it is. */
@@ -41,7 +39,7 @@ final class BookRenderer extends BlockEntityWithoutLevelRenderer {
 
     private BookRenderer() { super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels()); }
 
-    @Override public void onResourceManagerReload(net.minecraft.server.packs.resources.ResourceManager m) { model = null; }
+    @Override public void onResourceManagerReload(net.minecraft.server.packs.resources.ResourceManager m) { book = null; }
 
     @Override
     public void renderByItem(ItemStack s, ItemDisplayContext where, PoseStack pose, MultiBufferSource to, int light, int overlay) {
@@ -104,13 +102,14 @@ final class BookRenderer extends BlockEntityWithoutLevelRenderer {
     }
 
     private void draw(ItemStack s, Kind k, Books.Book b, float part, PoseStack pose, MultiBufferSource to, int light, int overlay) {
-        if (model == null) model = new BookModel(Minecraft.getInstance().getEntityModels().bakeLayer(ModelLayers.BOOK));
+        if (book == null) book = new BookMesh();
+        var model = book.model;
         float open = b == null ? 0 : b.opened(part), page = b == null ? 0 : b.page(part), size = 1.25f - 0.25f * open;
         pose.pushPose();
         pose.scale(size, size, size);
         pose.translate(-3 / 16f * (1 - open), 0, 0); // closed, its middle lies in the hand; open, its spine in the air
         float a = Mth.clamp(Mth.frac(page + 0.25f) * 1.6f - 0.3f, 0, 1), c = Mth.clamp(Mth.frac(page + 0.75f) * 1.6f - 0.3f, 0, 1);
-        model.setupAnim(b == null ? 0 : Books.ticks + part, a, c, open);
+        book.pose(b == null ? 0 : Books.ticks + part, a, c, open);
         model.renderToBuffer(pose, ItemRenderer.getFoilBufferDirect(to, model.renderType(COVER[k.ordinal()]), false, s.hasFoil()), light, overlay, -1);
         // the writing: a glimmer in the hand, bright in the air, brightest at a shot
         float bright = 0.35f + 0.45f * open + 0.2f * (b == null ? 0 : b.kick(part));

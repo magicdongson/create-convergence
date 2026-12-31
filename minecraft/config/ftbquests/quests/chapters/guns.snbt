@@ -119,9 +119,10 @@
 			]
 			tasks: [
 				{
+					count: 4L
 					id: "0DF7157B0FF1D2A6"
 					item: {
-						count: 4
+						count: 1
 						id: "cgs:paper_cartridge"
 					}
 					type: "item"
@@ -220,9 +221,10 @@
 			]
 			tasks: [
 				{
+					count: 8L
 					id: "235E2DD77F909045"
 					item: {
-						count: 8
+						count: 1
 						id: "cgs:round_revolver_blank"
 					}
 					type: "item"
@@ -264,9 +266,10 @@
 			size: 1.25d
 			tasks: [
 				{
+					count: 8L
 					id: "672C9DF611540F0D"
 					item: {
-						count: 8
+						count: 1
 						id: "cgs:round_revolver"
 					}
 					type: "item"
@@ -308,9 +311,10 @@
 			shape: "diamond"
 			tasks: [
 				{
+					count: 8L
 					id: "2196E30903A03303"
 					item: {
-						count: 8
+						count: 1
 						id: "cgs:round_revolver_piercing"
 					}
 					type: "item"
@@ -506,9 +510,10 @@
 					type: "item"
 				}
 				{
+					count: 16L
 					id: "4992E959769AEABE"
 					item: {
-						count: 16
+						count: 1
 						id: "cgs:nail"
 					}
 					type: "item"

@@ -45,7 +45,7 @@ final class FrameCost {
     private static volatile List<double[]> into; // {ms since the last frame, ms of the card}
     private static final double[] cpu = new double[RING];
 
-    private static void hooks() {
+    static void hooks() {
         run(() -> { GL33.glGenQueries(A); GL33.glGenQueries(B); });
         NeoForge.EVENT_BUS.addListener(RenderFrameEvent.Pre.class, e -> {
             int i = frame % RING; if (marking) { collect(); mark("start"); }
@@ -99,17 +99,19 @@ final class FrameCost {
         check("measured", true);
     }
 
-    private static double measure(String name, int seconds) {
+    static double measure(String name, int seconds) {
         var l = new ArrayList<double[]>();
         sleep(1500); run(() -> into = l); sleep(seconds * 1000L); run(() -> into = null);
         double[] f = l.stream().mapToDouble(x -> x[0]).sorted().toArray(), g = l.stream().mapToDouble(x -> x[1]).sorted().toArray();
         if (f.length < 20) { log("COST " + name + ": only " + f.length + " frames"); return 0; }
         log("COST %-44s frames %5d  mean %6.2f ms = %4.0f fps  median %6.2f  p99 %6.2f  worst %6.1f  card %6.2f".formatted(name, f.length, Arrays.stream(f).average().orElse(0), 1000 / Arrays.stream(f).average().orElse(1),
                 f[f.length / 2], f[(int) (f.length * .99)], f[f.length - 1], g[g.length / 2]));
-        return g[g.length / 2];
+        median = f[f.length / 2]; return g[g.length / 2];
     }
+    /** Milliseconds between frames in the last measurement, the middle value. */
+    static double median;
 
-    private static void window(int w, int h) { run(() -> mc.getWindow().setWindowed(w, h)); sleep(2500); log("window " + client(() -> mc.getWindow().getWidth() + "x" + mc.getWindow().getHeight())); }
+    static void window(int w, int h) { run(() -> mc.getWindow().setWindowed(w, h)); sleep(2500); log("window " + client(() -> mc.getWindow().getWidth() + "x" + mc.getWindow().getHeight())); }
     private static void shader(boolean on) { run(() -> { try { Iris.getIrisConfig().setShadersEnabled(on); Iris.getIrisConfig().save(); Iris.reload(); timers(); } catch (java.io.IOException e) { throw new RuntimeException(e); } }); sleep(5000); }
     private static void command(ServerPlayer p, String c) { p.server.getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(4).withSuppressedOutput(), c); }
 

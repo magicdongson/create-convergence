@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  F",
+    "LFL",
+    "L L"
+  ],
+  "key": {
+    "F": {
+      "item": "naturalist:fur"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "id": "beararmor:hide_bear_armor",
+    "count": 1
+  }
+}

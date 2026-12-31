@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.convergence.classes.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["BleedingMixin", "LastHurtAccessor"],
+  "injectors": {"defaultRequire": 1}
+}

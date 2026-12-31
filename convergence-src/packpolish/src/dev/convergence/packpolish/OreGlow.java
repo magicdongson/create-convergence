@@ -52,7 +52,7 @@ import net.neoforged.neoforge.client.model.data.ModelProperty;
 import org.slf4j.LoggerFactory;
 
 /**
- * Ores that show a little in the dark. A shader pack reads our masks (*_s.png) itself. Without one, this cuts the ore out of the
+ * Ores that show a little in the dark. Eclipse reads our masks (*_s.png) itself. Without a shader pack, this cuts the ore out of the
  * loaded texture, whoever drew it, and lays it darkened over each side that gets less light than that. A weak light of the game would
  * be warm and turn a diamond brown, so ours is white. In brighter light there is no second layer and nothing changes.
  */
@@ -91,7 +91,26 @@ public final class OreGlow {
 
     private static ResourceLocation name(ResourceLocation texture) { return ResourceLocation.fromNamespaceAndPath("packpolish", "ore_glow/" + texture.getNamespace() + "/" + texture.getPath()); }
 
+    /** Is this the light mask of one of our ores? */
+    public static boolean isMask(ResourceLocation name) {
+        String p = name.getPath();
+        return OreMips.on && p.endsWith("_s") && SHOWN.containsKey(name.withPath(p.substring(0, p.length() - 2)));
+    }
+
+    /**
+     * The Complementary packs do not read our masks: they light an ore's pixels where vanilla's texture is colourful, and may not be changed.
+     * Ashen's are greyer, so these ores stayed dark there. For them alone the second layer is drawn with those packs too.
+     */
+    private static final Set<String> MISSED = Set.of("iron_ore", "deepslate_iron_ore", "redstone_ore", "deepslate_redstone_ore", "emerald_ore", "deepslate_emerald_ore", "coal_ore", "deepslate_coal_ore");
+
     private static boolean shaders() { return PackPolish.loaded("iris") && IrisApi.getInstance().isShaderPackInUse(); }
+    private static boolean complementary() { String p = net.irisshaders.iris.Iris.getCurrentPackName(); return p != null && p.startsWith("Complementary"); }
+    /** Is the second layer drawn for this block? */
+    private static boolean layer(BlockState state) {
+        if (!shaders()) return true;
+        ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock());
+        return id.getNamespace().equals("minecraft") && MISSED.contains(id.getPath()) && complementary();
+    }
 
     /** Adds the glow pictures to the block atlas: the loaded texture, darkened, where our mask says ore, nothing elsewhere. */
     private record Cut() implements SpriteSource {
@@ -118,7 +137,7 @@ public final class OreGlow {
                     p.setPixelRGBA(x, y, m.getLuminanceOrAlpha(x * m.getWidth() / p.getWidth(), y * m.getHeight() / p.getHeight()) == 0 ? 0 : dark);
                 }
                 FrameSize size = meta.getSection(AnimationMetadataSection.SERIALIZER).map(s -> s.calculateFrameSize(p.getWidth(), p.getHeight())).orElse(new FrameSize(p.getWidth(), p.getHeight()));
-                return new SpriteContents(id, size, p, meta);
+                return new OreMips.Glow(id, size, p, meta);
             } catch (IOException e) {
                 LoggerFactory.getLogger("packpolish").warn("no glow for {}: {}", id, e.toString());
                 return null;
@@ -138,7 +157,7 @@ public final class OreGlow {
 
         @Override public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData data) {
             ModelData d = originalModel.getModelData(level, pos, state, data);
-            if (shaders()) return d;
+            if (!layer(state)) return d;
             int all = 0;
             for (Direction side : Direction.values()) {
                 int l = LevelRenderer.getLightColor(level, pos.relative(side));
@@ -154,7 +173,7 @@ public final class OreGlow {
 
         @Override public ChunkRenderTypeSet getRenderTypes(BlockState state, RandomSource rand, ModelData data) {
             ChunkRenderTypeSet own = originalModel.getRenderTypes(state, rand, data);
-            return shaders() ? own : ChunkRenderTypeSet.union(own, ChunkRenderTypeSet.of(LAYER));
+            return !layer(state) ? own : ChunkRenderTypeSet.union(own, ChunkRenderTypeSet.of(LAYER));
         }
 
         @Override public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource rand, ModelData data, RenderType layer) {
@@ -162,7 +181,7 @@ public final class OreGlow {
             // the layer that is only ours has the glow alone
             boolean both = own(state, data).contains(LAYER);
             List<BakedQuad> under = both ? originalModel.getQuads(state, side, rand, data, layer) : List.of();
-            if (shaders()) return under;
+            if (!layer(state)) return under;
             List<BakedQuad> out = new ArrayList<>(under);
             glow(both ? under : originalModel.getQuads(state, side, rand, data, null), data, out);
             return out;
@@ -176,17 +195,18 @@ public final class OreGlow {
 
         private void glow(List<BakedQuad> ore, ModelData data, List<BakedQuad> out) {
             Integer light = data.get(LIGHT);
+            if (light == null) return;   // not a block in the world: Voxy asks once for all far ones, and they would carry the dark layer by day
             for (BakedQuad q : ore) {
                 TextureAtlasSprite from = q.getSprite(), to = glow.get(from);
                 if (to == null) continue;
                 float shown = SHOWN.getOrDefault(from.contents().name(), .15F);
-                if (light != null && bright(light >> 4 * q.getDirection().ordinal() & 15) >= shown) continue;
+                if (bright(light >> 4 * q.getDirection().ordinal() & 15) >= shown) continue;
                 int[] v = q.getVertices().clone();
                 for (int i = 0; i < 4; i++) {
                     v[i * 8 + 4] = Float.floatToRawIntBits(to.getU(from.getUOffset(Float.intBitsToFloat(v[i * 8 + 4]))));
                     v[i * 8 + 5] = Float.floatToRawIntBits(to.getV(from.getVOffset(Float.intBitsToFloat(v[i * 8 + 5]))));
                 }
-                BakedQuad lit = new BakedQuad(v, q.getTintIndex(), q.getDirection(), to, q.isShade(), q.hasAmbientOcclusion());
+                BakedQuad lit = new BakedQuad(v, q.getTintIndex(), q.getDirection(), to, !OreMips.on && q.isShade(), !OreMips.on && q.hasAmbientOcclusion());   // its own light: no side and no corner is darker
                 out.add(QuadTransformers.applyingLightmap(15, 0).process(lit));
             }
         }
@@ -197,7 +217,7 @@ public final class OreGlow {
         @Override public void emitBlockQuads(BlockAndTintGetter level, BlockState state, BlockPos pos, Supplier<RandomSource> rand, RenderContext ctx) {
             boolean ours = ctx.getRenderType() == LAYER;
             if (!ours || own(state, ctx.getModelData()).contains(LAYER)) ((FabricBakedModel) originalModel).emitBlockQuads(level, state, pos, rand, ctx);
-            if (ours && !shaders()) VanillaModelEncoder.emitBlockQuads(new Glow(this), state, rand, ctx);
+            if (ours && layer(state)) VanillaModelEncoder.emitBlockQuads(new Glow(this), state, rand, ctx);
         }
     }
 

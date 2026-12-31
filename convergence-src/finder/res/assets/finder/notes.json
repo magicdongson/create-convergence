@@ -1,0 +1,266 @@
+[
+ {
+  "text": "Use a Capture Net on a live Crab to pick it up.",
+  "items": [
+   "naturalist:crab"
+  ]
+ },
+ {
+  "text": "Use a Capture Net on a live Caterpillar to pick it up.",
+  "items": [
+   "naturalist:caterpillar"
+  ]
+ },
+ {
+  "text": "Use a Capture Net on a live Butterfly to pick it up.",
+  "items": [
+   "naturalist:butterfly"
+  ]
+ },
+ {
+  "text": "Use a Capture Net on a live Ant to pick it up.",
+  "items": [
+   "naturalist:ant"
+  ]
+ },
+ {
+  "text": "Use a Capture Net on a live Rat to pick it up.",
+  "items": [
+   "naturalist:rat"
+  ]
+ },
+ {
+  "text": "Use a Capture Net on a live Scorpion to pick it up.",
+  "items": [
+   "naturalist:scorpion"
+  ]
+ },
+ {
+  "text": "Use a Capture Net on a live Snail to pick it up.",
+  "items": [
+   "naturalist:snail"
+  ]
+ },
+ {
+  "text": "Use a Water Bucket on a live Salmon to pick it up.",
+  "items": [
+   "minecraft:salmon_bucket"
+  ]
+ },
+ {
+  "text": "Use a Water Bucket on a live Tropical Fish to pick it up.",
+  "items": [
+   "minecraft:tropical_fish_bucket"
+  ]
+ },
+ {
+  "text": "Use a Water Bucket on a live Pufferfish to pick it up.",
+  "items": [
+   "minecraft:pufferfish_bucket"
+  ]
+ },
+ {
+  "text": "Use a Water Bucket on a live Axolotl to pick it up.",
+  "items": [
+   "minecraft:axolotl_bucket"
+  ]
+ },
+ {
+  "text": "Use a Water Bucket on a live Tadpole to pick it up.",
+  "items": [
+   "minecraft:tadpole_bucket"
+  ]
+ },
+ {
+  "text": "Use a Water Bucket on a live Catfish to pick it up.",
+  "items": [
+   "naturalist:catfish_bucket"
+  ]
+ },
+ {
+  "text": "Use a Water Bucket on a live Bass to pick it up.",
+  "items": [
+   "naturalist:bass_bucket"
+  ]
+ },
+ {
+  "text": "Use a Water Bucket on a live Starfish to pick it up.",
+  "items": [
+   "naturalist:starfish_bucket"
+  ]
+ },
+ {
+  "text": "Use a Water Bucket on a live Giant Isopod to pick it up.",
+  "items": [
+   "naturalist:giant_isopod_bucket"
+  ]
+ },
+ {
+  "text": "Use a Water Bucket on a live Anglerfish to pick it up.",
+  "items": [
+   "naturalist:anglerfish_bucket"
+  ]
+ },
+ {
+  "text": "Use a Water Bucket on a live Jellyfish to pick it up.",
+  "items": [
+   "naturalist:jellyfish_bucket"
+  ]
+ },
+ {
+  "text": "Use a Water Bucket on a live Ray to pick it up.",
+  "items": [
+   "naturalist:ray_bucket"
+  ]
+ },
+ {
+  "text": "Use a Water Bucket on a live Blobfish to pick it up.",
+  "items": [
+   "naturalist:blobfish_bucket"
+  ]
+ },
+ {
+  "text": "Use a Water Bucket on a live Piranha to pick it up.",
+  "items": [
+   "naturalist:piranha_bucket"
+  ]
+ },
+ {
+  "text": "Use a Water Bucket on a live End Fish to pick it up.",
+  "items": [
+   "betterend:bucket_end_fish"
+  ]
+ },
+ {
+  "text": "Use a Water Bucket on a live Cubozoa to pick it up.",
+  "items": [
+   "betterend:bucket_cubozoa"
+  ]
+ },
+ {
+  "text": "Use a Water Bucket on a live Toxlacanth to pick it up.",
+  "items": [
+   "wan_ancient_beasts:toxlacanth_bucket"
+  ]
+ },
+ {
+  "text": "Use a Water Bucket on your own tamed Baby Leviathan to pick it up.",
+  "items": [
+   "cataclysm:the_baby_leviathan_bucket"
+  ]
+ },
+ {
+  "text": "Use an empty Bucket on your own tamed Modern Remnant to pick it up.",
+  "items": [
+   "cataclysm:modern_remnant_bucket"
+  ]
+ },
+ {
+  "text": "Use an empty Bucket on your own tamed Netherite Ministrosity to pick it up.",
+  "items": [
+   "cataclysm:netherite_ministrosity_bucket"
+  ]
+ },
+ {
+  "text": "Use a Glass Bottle on a Glowbug.",
+  "items": [
+   "throwback:bottled_glowbug"
+  ]
+ },
+ {
+  "text": "Use an empty Warded Jar on a badly wounded Taintacle.",
+  "items": [
+   "create_thaumaturgy:captured_taintacle"
+  ]
+ },
+ {
+  "text": "Laid by grown Ducks, as chickens lay eggs.",
+  "items": [
+   "naturalist:duck_egg"
+  ]
+ },
+ {
+  "text": "Laid now and then by a Tainted Chicken.",
+  "items": [
+   "thaumaturge:tainted_egg"
+  ]
+ },
+ {
+  "text": "About one wild fox in fifty carries it in its mouth.",
+  "items": [
+   "naturalist:music_disc_wild_ones"
+  ]
+ },
+ {
+  "text": "Put milk in a cauldron and wait until it has turned into cheese. Then take it out with a Bucket.",
+  "items": [
+   "natures_spirit:cheese_bucket"
+  ]
+ },
+ {
+  "text": "Use a Brush on a Calcite Bud or a Calcite Cluster.",
+  "items": [
+   "natures_spirit:chalk_powder"
+  ]
+ },
+ {
+  "text": "Use Shears on a full silk moth nest or hive in the End. A full hive gives it one time in four.",
+  "items": [
+   "betterend:silk_moth_matrix"
+  ]
+ },
+ {
+  "text": "Boil anything the Teapot has no recipe for.",
+  "items": [
+   "kaleidoscope_cookery:mystery_tea"
+  ]
+ },
+ {
+  "text": "Rarely grows in the wild in the place of an Ice Fern.",
+  "items": [
+   "legendarysurvivaloverhaul:ice_fern_gold"
+  ]
+ },
+ {
+  "text": "Rarely grows in the wild in the place of a Sun Fern.",
+  "items": [
+   "legendarysurvivaloverhaul:sun_fern_gold"
+  ]
+ },
+ {
+  "text": "Sold by a Cryomancer for Fire Ale.",
+  "items": [
+   "irons_spellbooks:music_disc_whispers_of_ice"
+  ]
+ },
+ {
+  "text": "Sold by the horse mod's Wrangler villagers in savanna villages.",
+  "items": [
+   "icys-better-horses:sombrero"
+  ]
+ },
+ {
+  "text": "Breaks off the Withered Abomination during the fight: one horn when it is cracked, the second when it is badly cracked.",
+  "items": [
+   "legendary_monsters:withered_horn"
+  ]
+ },
+ {
+  "text": "Breaks off the Frostbitten Golem during the fight: one shard when it is cracked, the second when it is badly cracked.",
+  "items": [
+   "legendary_monsters:primal_ice_shard"
+  ]
+ },
+ {
+  "text": "Left behind by the knight you summoned, when it falls.",
+  "items": [
+   "legendary_monsters:deactivated_knight_summoner"
+  ]
+ },
+ {
+  "text": "Left behind by the guard you summoned, when it falls.",
+  "items": [
+   "legendary_monsters:deactivated_guard_summoner"
+  ]
+ }
+]

@@ -1,5 +1,84 @@
 # Changelog
 
+## 31 December 2026: bleeding claws, fitted guns, bear armor, 3D food and a search that understands you
+
+**Everybody has to update before joining the server: close the game and run the install command again.** There are two new mods from others, Immersive Lanterns and its library TxniLib, and three small ones of our own for the search, the boss messages and the bear armor.
+
+### Fighting
+
+- **Claws make foes bleed,** and hit bleeding foes harder. Better claws do it more often, from 10% with gold to 30% with the Tidal Claws. Bleeding goes through armor. Some bosses do not bleed.
+- **The Fusillade, Doomspeaker and Horizon take modifiers:** 3, 4 and 5 of them, from Iron's Artifice and Create Gunsmithing. Hold the gun and press Alt + X. Take them out before you use that gun to repair another one.
+- **These three guns kick and have new sounds.** Your aim is not moved, and the recoil can be turned down in the settings.
+- **Rockets go off as big as they are.** Before, you saw one small puff.
+- **Guns from Create Gunsmithing start in the right fire mode.** Lithium had turned the list around, so a new rocket launcher fired its whole magazine at once. A gun you already switched keeps its mode.
+- **The Blood Gold Spear can be thrown.** Hold use and let go. Anyone can pick it up; with Loyalty it comes back to you.
+- **The Sporecaster shoots spores** and no longer green blocks.
+- **Musket, Big Iron and Scattergun are gone.** Guns of Iron's Artifice take their places in chests and trades. Use an old one and it turns into its successor, with its enchantments as a book. Old bullets turn into new ones the same way.
+
+### Mobs
+
+- **A message tells you when a boss or miniboss comes,** with its name, direction and distance.
+- **Bosses and minibosses have their own marks on the map,** and 86 mobs that were only dots have a face there. A wolf that attacks you shows as hostile, a tamed one as harmless.
+- **Mobs no longer burn down forests.** Their fire still hurts you.
+- **New: armor for tamed bears** in four tiers: hide, iron, steel and netherite. Right click puts it on, shears take it off.
+- **The Bigsucker, the Whale, the Giant Isopod, the Amethyst Crab and the Silk Moth of the End now live in the world.** Their own rules had kept them out everywhere.
+
+### Finding things
+
+- **The search box knows what you mean.** Try "boss drops", "armor ingredients", "made with blaze rod", "light source", "claymore" or the name of a boss. "ore" no longer finds "core".
+- **EMI shows many drops that were hidden,** such as those of bosses and elites, and tells where things come from that no recipe makes. Archie's trades have a page.
+
+### Create and storage
+
+- **Washing gravel gives twice as many iron nuggets,** and now and then a whole iron ore. Sand gives copper nuggets too.
+- **Washing crushed lead, silver, nickel, aluminium and uranium has a second result.**
+- **A Blaze Burner melts metal like a hot Firebox.** The Firebox stays.
+- **A shift-click in the Crafting Terminal only uses what is in the grid.** It no longer empties your storage.
+- **14 leftover recipes are gone.** They made or used Throwback wood and dungeon blocks that are no longer in the item list.
+
+### Food, bodies and books
+
+- **Food is 3D and gets smaller while you eat it.** It feeds you as before. Turn it off under Options, Accessibility.
+- **New, and off by default: the resource pack Convergence Voxel Items** gives tools, ingots and other flat items depth. Switch it on under Resource Packs.
+- **Your body no longer turns see-through** when you stand with your back to a wall.
+- **Open tomes no longer flicker.**
+- **Wear a lantern on your belt and it lights your way.** It takes the belt slot.
+
+### Weather, light and water
+
+- **Fog, sandstorms, heat, cold and storms now look different from clear weather** with the Eclipse shader, which draws the far land as well. Storms at noon are grey. Mods, Shader Fixes, Config has a slider for the haze.
+- **No more rainbows in rain, fog and storms, and a thunderstorm at midnight is no longer black** with Eclipse.
+- **Drops close to your eyes are no longer large white blots.**
+- **Rain, snow and wind stay out of your rooms,** also under glass roofs.
+- **The white balls that hung in the air in cold land are off.** You can turn them on again in the same place. You also no longer see your own breath in first person.
+- **Rain and frost on glass stay when you come close,** and go across whole windows, also on Create and framed glass.
+- **Far ores are no longer dark spots** with Eclipse, and without a shader their glow is a little clearer.
+- **Without a shader, the sea has the same blue below as above.**
+- **Two more shaders to choose from: Complementary Unbound and Complementary Reimagined.** Eclipse stays the default.
+
+### Map
+
+- **The map shows the far land the server has made.** On a server it fills in while the big map is open, over a few minutes.
+- **The map of the End opens on the surface** and no longer on caves.
+
+### Quests
+
+- **New quests** for bear armor, for the lantern and for modifiers in your guns.
+- **Quests that ask for several things now want all of them.** Before, one piece was enough. What you finished stays finished.
+- **The Void Metal quest tells you which research you need first.** Without it the seed only dissolves.
+- **Two quests that nobody could finish are repaired:** Gunslinger is now Drowned Pirates, and Power Trip asks for a hand crank and an alternator.
+- Ancient Beasts and Andesite Alloy now follow from an earlier quest.
+
+### Known problems
+
+- With both Complementary shaders, ores are hard to see from far away, and the weather's own haze is not drawn.
+- With the shader and Voxy, rain and snow are hard to see in front of the sky and far land.
+- With Eclipse, ores beyond your render distance do not glow at night.
+- With Eclipse, the picture can change abruptly when you dive under water on a bright, cloudy day.
+- With shaders off, the line across the deep ocean where far land begins is still there.
+- Not tested yet: the two quests for modifiers in guns.
+- Ten mobs still show as a dot on the map.
+
 ## 30 December 2026, evening: essentia reservoirs
 
 Nobody has to update to join the server. For singleplayer, close the game and run the install command again.

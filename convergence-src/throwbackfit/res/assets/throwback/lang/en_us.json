@@ -16,5 +16,7 @@
  "block.throwback.polished_basalt_brick_slab": "Honed Basalt Brick Slab",
  "block.throwback.polished_basalt_brick_wall": "Honed Basalt Brick Wall",
  "block.throwback.polished_basalt_brick_pillar": "Honed Basalt Brick Pillar",
- "block.throwback.jungle_rose": "Jungle Rose"
+ "block.throwback.jungle_rose": "Jungle Rose",
+ "tooltip.throwbackfit.retired": "Retired: use it to turn it into %s",
+ "message.throwbackfit.retired": "It turned into %s"
 }

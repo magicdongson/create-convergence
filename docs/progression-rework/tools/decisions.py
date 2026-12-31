@@ -14,8 +14,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 AGENTS = ["lead", "progression", "recipes", "combat", "visuals", "qa", "world", "equipment", "quests", "ui", "combine", "loot", "tbworld", "tbclass", "fight", "looks", "nexus", "pipes", "tomes"]
 FIELDS = ["Date, status", "Decided by", "Choice", "Why", "Instead of", "Where", "To change it"]
 REL = "docs/progression-rework/decisions"
-HEAD = re.compile(r"^### ([A-Z]+-\d+):[ \t]*(.*)$")
-STATUS = re.compile(r"(Active|Proposed|Undone|Replaced by ([A-Z]+-\d+))\b")
+HEAD = re.compile(r"^### ((?:V\d+-)?[A-Z]+-\d+):[ \t]*(.*)$")
+STATUS = re.compile(r"(Active|Proposed|Undone|Replaced by ((?:V\d+-)?[A-Z]+-\d+))\b")
 
 
 def entries(text):
@@ -60,7 +60,8 @@ def check(root=ROOT, own=None):
         if a not in logs: bad[f"{a} file"] = f"decisions/{a}.md is missing"
         elif not any(i for i, *_ in logs[a]): bad[f"{a} empty"] = f"decisions/{a}.md holds no entry"
     for a in logs:
-        if a not in AGENTS and not own: bad[f"{a} file"] = f"decisions/{a}.md belongs to no agent; expected: " + ", ".join(AGENTS)
+        if a not in AGENTS and not re.match(r"v\d+-[a-z]+$", a) and not own:   # v6-quests.md: the logs of the sixth round
+            bad[f"{a} file"] = f"decisions/{a}.md belongs to no agent; expected: " + ", ".join(AGENTS)
     past = history(root); known = {i for log in logs.values() for i, *_ in log}; titles = {t for log in logs.values() for _, t, _ in log}
     for a, log in logs.items():
         if own and a != own: continue
@@ -69,8 +70,9 @@ def check(root=ROOT, own=None):
             if not i:
                 if title.startswith("###"): bad[f"{a} {title}"] = f"decisions/{a}.md: not a heading of the form '### {a.upper()}-001: Title': {title[:80]}"
                 continue
-            name, no = i.split("-"); no = int(no)
-            if name != a.upper(): bad[i + " name"] = f"{i} stands in decisions/{a}.md, whose entries are called {a.upper()}-..."
+            name, no = i.rsplit("-", 1); no = int(no)
+            short = re.sub(r"^v\d+-", "", a)   # v6-mobs.md may call its entries MOBS-001, as long as there is no mobs.md
+            if name != a.upper() and (short in logs or name != short.upper()): bad[i + " name"] = f"{i} stands in decisions/{a}.md, whose entries are called {a.upper()}-..."
             if i in had: bad[i + " twice"] = f"{i} is there twice in decisions/{a}.md"
             elif no <= last: bad[i + " order"] = f"{i} comes after {name}-{last:03}: numbers must rise"
             had.add(i); last = max(last, no)

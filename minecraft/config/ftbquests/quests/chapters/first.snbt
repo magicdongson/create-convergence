@@ -74,9 +74,10 @@
 			size: 1.5d
 			tasks: [
 				{
+					count: 4L
 					id: "2EA01F3B59BC9AD4"
 					item: {
-						count: 4
+						count: 1
 						id: "minecraft:stick"
 					}
 					type: "item"
@@ -170,7 +171,7 @@
 					id: "00D3A054F39B532E"
 					item: {
 						count: 1
-						id: "minecraft:lantern"
+						id: "minecraft:jack_o_lantern"
 					}
 					type: "item"
 				}
@@ -291,9 +292,10 @@
 			]
 			tasks: [
 				{
+					count: 8L
 					id: "6E20885ACB646834"
 					item: {
-						count: 8
+						count: 1
 						id: "minecraft:torch"
 					}
 					type: "item"
@@ -507,9 +509,10 @@
 			size: 1.25d
 			tasks: [
 				{
+					count: 3L
 					id: "159464BC9E2DC845"
 					item: {
-						count: 3
+						count: 1
 						id: "minecraft:iron_ingot"
 					}
 					type: "item"
@@ -596,6 +599,48 @@
 		{
 			dependencies: ["3E22A438717FD663", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
+			id: "0512FD87B95864EC"
+			rewards: [
+				{
+					count: 8
+					id: "5CFA2650C93183FE"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "489ADEEE65035A40"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+				}
+				{
+					id: "35D16653B391A929"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					id: "06ACAFBF2EAD85F0"
+					item: {
+						count: 1
+						id: "minecraft:lantern"
+					}
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3E22A438717FD663", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "51DE0186380C2ACD"
 			rewards: [
 				{
@@ -625,9 +670,10 @@
 			size: 1.25d
 			tasks: [
 				{
+					count: 8L
 					id: "6635BC0CF9B13652"
 					item: {
-						count: 8
+						count: 1
 						id: "minecraft:andesite"
 					}
 					type: "item"

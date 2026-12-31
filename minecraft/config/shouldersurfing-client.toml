@@ -154,7 +154,7 @@
 
 	[player.transparency]
 		#Whether to adjust the player model transparency when view is obstructed. Changing this value may require a game restart to take full effect.
-		adjust_transparency = true
+		adjust_transparency = false
 		#Whether to turn the player model transparent when aiming. This config option only applies when adjust player transparency is enabled.
 		when_aiming = false
 		#Whether to turn the player model transparent when climbing. This config option only applies when adjust player transparency is enabled.

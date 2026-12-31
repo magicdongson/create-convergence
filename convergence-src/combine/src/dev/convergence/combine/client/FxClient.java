@@ -24,7 +24,10 @@ final class FxClient {
     private static final List<Live> LIVE = new ArrayList<>();
     private static final RenderType SPIKE = RenderType.entityCutoutNoCull(ResourceLocation.fromNamespaceAndPath("combine", "textures/entity/spike.png"));
 
-    static void add(Fx f) { if (LIVE.size() < 160) LIVE.add(new Live(f)); }
+    static void add(Fx f) {
+        if (f.kind() == Fx.KICK) { Recoil.more(f.size()); return; }
+        if (LIVE.size() < 160) LIVE.add(new Live(f));
+    }
     static void tick(ClientTickEvent.Post e) {
         if (Minecraft.getInstance().level == null) LIVE.clear();
         else if (!Minecraft.getInstance().isPaused()) LIVE.removeIf(l -> ++l.age > l.fx.ticks());

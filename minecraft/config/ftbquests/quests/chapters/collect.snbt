@@ -842,7 +842,7 @@
 					id: "046248680948505D"
 					item: {
 						count: 1
-						id: "immersiveengineering:watermill"
+						id: "createaddition:alternator"
 					}
 					type: "item"
 				}
@@ -850,7 +850,7 @@
 					id: "6A1033C63E3B9E5E"
 					item: {
 						count: 1
-						id: "immersiveengineering:windmill"
+						id: "create:hand_crank"
 					}
 					type: "item"
 				}

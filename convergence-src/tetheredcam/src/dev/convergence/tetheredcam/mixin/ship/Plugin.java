@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 /** Only with Shoulder Surfing, and what is about ships only with Sable. */
 public final class Plugin implements IMixinConfigPlugin {
-    @Override public boolean shouldApplyMixin(String target, String mixin) { return LoadingModList.get().getModFileById("shouldersurfing") != null && (mixin.endsWith(".FirstPersonMixin") || LoadingModList.get().getModFileById("sable") != null); }
+    @Override public boolean shouldApplyMixin(String target, String mixin) { return LoadingModList.get().getModFileById("shouldersurfing") != null && (mixin.endsWith(".FirstPersonMixin") || mixin.endsWith(".SolidBodyMixin") || LoadingModList.get().getModFileById("sable") != null); }
     @Override public void onLoad(String p) {}
     @Override public String getRefMapperConfig() { return null; }
     @Override public void acceptTargets(Set<String> mine, Set<String> others) {}

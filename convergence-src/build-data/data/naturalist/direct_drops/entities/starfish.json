@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "naturalist:orange_starfish"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "naturalist:red_starfish"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "naturalist:purple_starfish"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "naturalist:blue_starfish"
+        }
+      ]
+    }
+  ]
+}

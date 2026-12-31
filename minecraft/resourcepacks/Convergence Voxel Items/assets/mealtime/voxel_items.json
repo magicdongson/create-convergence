@@ -1,0 +1,16 @@
+{
+  "_": "Which flat items the mod Mealtime gives a body, and how thick. It holds no pictures: the bodies are made from the ones that are installed, Ashen's too. The first line that fits an id counts. Look: round, dish, puff or slab with how far it stands out to either side in sixteenths, or flat. Food has its own setting: Options > Accessibility > 3D Food Models.",
+  "mods": "(?!ars_n_spells|ftbquests|modonomicon|framedblocks).*",
+  "forms": [
+    {"match": ":(glyph_|.*(_glyph|_icon|_rune_symbol)$)|:(air|filled_map|barrier|light|structure_void|debug_stick|knowledge_book)$", "look": "flat"},
+    {"match": "spawn_egg$", "look": "round 8"},
+    {"match": "(_|:)(bucket|bottle|flask|vial|phial|jar)$|(bottle|flask|vial)_", "look": "round 8"},
+    {"match": "music_disc|disc_fragment|(_|:)(disc|record)$", "look": "slab 0.75"},
+    {"match": "(_|:)(paper|map|page|note|letter|banner_pattern|scroll|label|card|ticket|leaf|sheet|plate|foil|blueprint|schematic|schedule|fabric|cloth|leather|hide|membrane|web)s?$|smithing_template", "look": "slab 0.75"},
+    {"match": "(_|:)(door|trapdoor|sign|painting|item_frame|bars|pane|ladder|rail|banner)$|hanging_sign|_rail$", "look": "slab 0.75"},
+    {"match": "(_|:)(helmet|hood|hat|cap|mask|chestplate|robes?|tunic|leggings|pants|boots|shoes|horse_armor)$", "look": "slab 1.5"},
+    {"match": "(_|:)(string|feather|seeds?|sapling|flower|fern|grass|vine|roots?|wire|cable|chain|arrow|bolt|needle|stick|rod)s?$", "look": "puff 1"},
+    {"match": "(_|:)(nugget|gem|crystal|shard|pearl|orb|ball|marble|eye|egg|heart|dust|powder|ingot|brick|lump|core|essence)s?$|^minecraft:(diamond|emerald|coal|charcoal|lapis_lazuli|redstone|quartz|raw_\\w+|flint|clay_ball|slime_ball|magma_cream|snowball|ender_eye|ender_pearl)$", "look": "puff 2"},
+    {"match": "", "look": "puff 1.25"}
+  ]
+}

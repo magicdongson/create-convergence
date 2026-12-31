@@ -664,9 +664,10 @@
 			size: 1.25d
 			tasks: [
 				{
+					count: 8L
 					id: "7447D75AD5BDC13C"
 					item: {
-						count: 8
+						count: 1
 						id: "supergear:convergent_alloy"
 					}
 					type: "item"

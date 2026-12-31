@@ -13,7 +13,7 @@
 			image: "convergence:textures/quests/bn_animals.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: -0.5d
+			x: 0.5d
 			y: -7.077d
 		}
 	]
@@ -457,7 +457,7 @@
 					id: "6938BCB6596A9C49"
 					item: {
 						count: 1
-						id: "minecraft:lantern"
+						id: "minecraft:jack_o_lantern"
 					}
 					type: "item"
 				}
@@ -644,6 +644,91 @@
 			]
 			x: -2.5d
 			y: -4.75d
+		}
+		{
+			dependencies: ["1B5F01519C4440B7", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "naturalist:fur"
+			}
+			id: "3DD4D0A82CF758C1"
+			rewards: [
+				{
+					count: 8
+					id: "3ABCFC47F735580A"
+					item: {
+						count: 1
+						id: "minecraft:salmon"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "4A60F038E6323D5D"
+					item: {
+						count: 1
+						id: "minecraft:honeycomb"
+					}
+					type: "item"
+				}
+				{
+					id: "61B14D78C5B35E52"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					advancement: "convergence:bear_friend"
+					criterion: ""
+					id: "149BFC7582794B0F"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3DD4D0A82CF758C1", "2F73BD20B90BF920", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "6B13A496DF6A9658"
+			rewards: [
+				{
+					count: 12
+					id: "3FEFBE433E2A7316"
+					item: {
+						count: 1
+						id: "minecraft:rabbit_hide"
+					}
+					type: "item"
+				}
+				{
+					count: 4
+					id: "1BD5A47FBE784E4C"
+					item: {
+						count: 1
+						id: "minecraft:cooked_salmon"
+					}
+					type: "item"
+				}
+				{
+					id: "6A54EA9DB7B1E512"
+					type: "xp"
+					xp: 40
+				}
+			]
+			tasks: [
+				{
+					id: "588019DD52F7DB46"
+					item: {
+						count: 1
+						id: "beararmor:hide_bear_armor"
+					}
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.0d
 		}
 	]
 }

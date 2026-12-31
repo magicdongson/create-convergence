@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloyed"
+    }
+  ],
+  "type": "alloyed:forging_shaped",
+  "key": {
+    "X": {
+      "tag": "c:ingots/steel"
+    },
+    "I": {
+      "item": "beararmor:iron_bear_armor"
+    }
+  },
+  "pattern": [
+    "X X",
+    " I ",
+    "X X"
+  ],
+  "result": {
+    "id": "beararmor:steel_bear_armor"
+  }
+}

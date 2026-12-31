@@ -37,6 +37,8 @@ public final class Strike extends Projectile {
     String status = "";
     int pierce, life = 30, wait;
     double homing, seek = 10, gravity, burst, drag, heal, floor = Double.NaN;
+    /** From the modifiers of a gun: throws back, pulls together around the hit, jumps to more foes, bounces off walls. */
+    double push, well, chainPower; int chain, bounce;
     /** A plain shot that has not turned after anyone yet: what it runs into was aimed at. */
     boolean straight;
     /** Flies through walls. Only for blades that start and end near the player. */
@@ -118,7 +120,16 @@ public final class Strike extends Projectile {
             if (next.y <= floor) { next = new Vec3(next.x, floor, next.z); wall = true; }
         } else if (!ghost) {
             HitResult h = level().clip(new ClipContext(at, next, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
-            if (h.getType() == HitResult.Type.BLOCK) { next = h.getLocation(); wall = true; }
+            if (h.getType() == HitResult.Type.BLOCK) {
+                next = h.getLocation(); wall = true;
+                if (bounce > 0 && h instanceof net.minecraft.world.phys.BlockHitResult b) {
+                    bounce--; wall = false; straight = false; // from here on it only finds foes: nobody aimed around a corner
+                    var n = b.getDirection();
+                    next = next.add(n.getStepX() * 0.1, n.getStepY() * 0.1, n.getStepZ() * 0.1);
+                    v = new Vec3(n.getStepX() != 0 ? -v.x : v.x, n.getStepY() != 0 ? -v.y : v.y, n.getStepZ() != 0 ? -v.z : v.z);
+                    start = v; setDeltaMovement(v); turn(v);
+                }
+            }
         }
         double wide = look() == WAVE ? size() * 0.8 : 0.35 * size();
         AABB path = new AABB(at, next).inflate(wide, look() == WAVE ? 0.7 : wide, wide);
@@ -138,7 +149,27 @@ public final class Strike extends Projectile {
     private void hurt(ServerPlayer p, LivingEntity t) {
         boolean hit = fixed > 0 ? Harm.hurt(p, this, t, fixed + (EnchantPower.extra(p, weapon, t)), status) : Harm.share(p, weapon, this, t, power, status);
         if (hit && heal > 0 && p.getHealth() < p.getMaxHealth()) p.heal((float) (heal * Config.get(Config.LEECH)));
+        if (hit && push > 0) Harm.push(t, getDeltaMovement().multiply(1, 0, 1).normalize().scale(push).add(0, 0.1, 0));
+        if (hit && well > 0) pull(p, t.getBoundingBox().getCenter());
+        if (hit && chain > 0) {
+            Vec3 from = t.getBoundingBox().getCenter();
+            int jumps = chain;
+            chain = 0;
+            for (LivingEntity o : Harm.near(p, from, 5, o -> o != t && !seen.contains(o.getId()))) {
+                if (jumps-- <= 0) break;
+                Harm.hurt(p, this, o, fixed * chainPower, "");
+                Fx.send(p.serverLevel(), Fx.ARC, 0x9FD8FF, 0.06, 6, from, o.getBoundingBox().getCenter());
+            }
+        }
         if (hit && look() == BOLT && level() instanceof ServerLevel l) l.sendParticles(ParticleTypes.CRIT, getX(), getY(), getZ(), 3, 0.1, 0.1, 0.1, 0.1);
+    }
+
+    /** Foes around a point are drawn to it, once. */
+    private void pull(ServerPlayer p, Vec3 at) {
+        double wide = well;
+        well = 0;
+        for (LivingEntity o : Harm.near(p, at, wide)) if (!Harm.big(o)) Harm.pull(o, at, 0.5);
+        Fx.send(p.serverLevel(), Fx.RING, color(), wide, 8, at);
     }
 
     private void end(ServerPlayer p) {
@@ -147,10 +178,11 @@ public final class Strike extends Projectile {
         if (burst > 0) {
             for (LivingEntity t : Harm.near(p, at, burst)) hurt(p, t);
             Fx.send(l, Fx.BURST, color(), burst, 10, at);
-            l.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 8, 0.4, 0.2, 0.4, 0.1);
+            double much = Math.min(1, burst / 3);
+            l.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, (int) (8 * much), 0.4, 0.2, 0.4, 0.1);
             l.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 1, 0, 0, 0, 0);
-            Fx.shake(l, at, 0.5);
-            Sounds.play(l, at, "blast", 0.9);
+            Fx.shake(l, at, 0.5 * much);
+            Sounds.play(l, at, "blast", 1.4 * much * much);
         }
         if (drag > 0) {
             Vec3 home = p.position();

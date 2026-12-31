@@ -144,7 +144,7 @@ fb:framed_cube | oak_planks*1
 crafting_table | oak_planks*4
 oak_log | oak_planks*4 charcoal*1
 stick | bamboo*1 oak_planks*0.5
-torch | lantern*0.25 coal*0.25
+torch | jack_o_lantern*0.25 coal*0.25
 string | white_wool*0.25 feather*1
 leather | rabbit_hide*3 feather*2
 nat:hide | rabbit_hide*3
@@ -225,6 +225,7 @@ fs.bed | cookie*8 white_wool*3
 fs.bag | wo:dried_pear*6 string*4
 fs.iron | iron_ingot*3 bread*4
 fs.shield | arrow*16
+fs.lantern | coal*8 bread*4
 fs.canteen | leather*3 lso:carrot_juice
 fs.andesite | iron_nugget*18 andesite*16
 fs.death | baked_potato*4
@@ -540,7 +541,7 @@ z.dungeon | cooked_beef*4 lso:bandage*4
 wt.intro | torch*8 cookie*8
 wt.1 | torch*24 fd:beef_stew
 wt.2 | arrow*24 mnd:hot_wings*2
-wt.3 | golden_carrot*4 lantern*2
+wt.3 | golden_carrot*4 jack_o_lantern*2
 wt.4 | golden_apple fd:steak_and_potatoes
 wt.5 | golden_apple*2 fd:steak_and_potatoes*2
 wt.6 | golden_apple*3 fd:honey_glazed_ham
@@ -698,6 +699,8 @@ og.molten | ie:ingot_lead*4
 og.electrum | gold_ingot*6 ie:ingot_silver*6 fd:steak_and_potatoes
 al.casing | copper_ingot*8 oak_log*8
 al.forge | brick*16 coal*16 fd:honey_cookie*6
+al.bear | leather*6 cooked_salmon*8
+al.bearnether | gold_ingot*4 cooked_salmon*12
 lm.eyes | golden_carrot*6 compass
 lm.frost | golden_apple*2 diamond*2 blue_ice*8 fd:honey_glazed_ham
 lm.moss | golden_apple*2 emerald*6 moss_block*16 fd:steak_and_potatoes
@@ -849,6 +852,8 @@ ek.egg | snowball*16 fs:goodberry_muffin*2
 an.sack | leather*3 wo:dried_pear*6
 an.whistle | bone*6 cooked_beef*2
 an.pets | beef*12 bread*6
+an.bear | salmon*8 honeycomb*4
+an.bearhide | leather*4 cooked_salmon*4
 ie.intro | book ie:treated_wood_horizontal*16 fd:hamburger
 ie.blast | coal*24 brick*24
 ie.ores | iron_ingot*6 torch*24
@@ -866,6 +871,8 @@ cg.sulfur | gunpowder*12
 cg.engine | c:copper_sheet*6 coal*16 fd:mutton_wrap*2
 cw.handle | leather*3 string*6
 cw.broken | iron_nugget*9
+mix.fit | gunpowder*16 cooked_beef*8
+mix.fitall | golden_apple*2 cake
 s2.goal | cookie*16
 s2.alloy | c:blaze_cake*8 golden_apple*2
 s2.core | diamond*8 ender_pearl*8

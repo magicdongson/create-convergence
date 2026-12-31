@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "ec_ad:theri_claw_gold",
+      "required": false
+    },
+    {
+      "id": "ec_ad:theri_claw_copper",
+      "required": false
+    },
+    {
+      "id": "ec_ad:theri_claw_iron",
+      "required": false
+    },
+    {
+      "id": "ec_ad:theri_claw_diamond",
+      "required": false
+    },
+    {
+      "id": "ec_ad:theri_claw_netherite",
+      "required": false
+    },
+    {
+      "id": "cataclysm:tidal_claws",
+      "required": false
+    }
+  ]
+}

@@ -24,8 +24,19 @@ final class Reservoir {
     static Holder<IAspect> aspect(net.minecraft.server.level.ServerLevel l, String id) {
         return l.registryAccess().registryOrThrow(IAspect.REGISTRY_KEY).getHolderOrThrow(net.minecraft.resources.ResourceKey.create(IAspect.REGISTRY_KEY, ResourceLocation.parse("thaumaturge:" + id)));
     }
+    /** 40 Terra and 30 Victus, through its open sides. */
+    static void fill(net.minecraft.server.level.ServerLevel l, BlockPos at) {
+        var r = (BlockEntityEssentiaReservoir) l.getBlockEntity(at);
+        for (Direction d : Direction.values()) if (r.receivesOn(d)) { r.insert(aspect(l, "terra"), 40, d, false); r.insert(aspect(l, "victus"), 30, d, false); }
+    }
     static int held(String id) { return server(p -> ((BlockEntityEssentiaReservoir) p.serverLevel().getBlockEntity(store)).contents().amountOf(aspect(p.serverLevel(), id))); }
     static BlockEntityInfusionMatrix matrix(net.minecraft.server.level.ServerPlayer p) { return (BlockEntityInfusionMatrix) p.serverLevel().getBlockEntity(o.above(2)); }
+
+    /** A brass plate as the recipe wants it, by its tag: in the pack that is Create's Brass Sheet, Thaumaturge's own is taken out of the tag there. */
+    static ItemStack plate() {
+        var all = BuiltInRegistries.ITEM.getTag(net.minecraft.tags.ItemTags.create(ResourceLocation.parse("c:plates/brass"))).orElseThrow();
+        return new ItemStack(all.get(0));
+    }
 
     static final java.util.List<Float> creaks = java.util.Collections.synchronizedList(new java.util.ArrayList<>());
 
@@ -44,9 +55,8 @@ final class Reservoir {
             l.setBlock(o.above(2), block("infusion_matrix").defaultBlockState(), 3);
             l.setBlock(store, block("essentia_reservoir").defaultBlockState(), 3);
             ((BlockEntityPedestal) l.getBlockEntity(o)).setItem(new ItemStack(net.minecraft.world.item.Items.TOTEM_OF_UNDYING));
-            ((BlockEntityPedestal) l.getBlockEntity(o.offset(3, 0, 0))).setItem(item("thaumaturge:plate_brass", 1));
-            var r = (BlockEntityEssentiaReservoir) l.getBlockEntity(store);
-            for (Direction d : Direction.values()) if (r.receivesOn(d)) { r.insert(aspect(l, "terra"), 40, d, false); r.insert(aspect(l, "victus"), 30, d, false); }
+            ((BlockEntityPedestal) l.getBlockEntity(o.offset(3, 0, 0))).setItem(plate());
+            fill(l, store);
         });
         check("the reservoir holds 40 Terra and 30 Victus: " + held("terra") + ", " + held("victus"), held("terra") == 40 && held("victus") == 30);
         boolean source = server(p -> p.serverLevel().getCapability(AspectCapabilities.CONTAINER, store, null) instanceof IAspectSource);
@@ -54,6 +64,7 @@ final class Reservoir {
         srv(p -> { matrix(p).onRightClick(p.serverLevel(), p); });
         sleep(1500);
         srv(p -> { if (!matrix(p).isCrafting()) matrix(p).onRightClick(p.serverLevel(), p); });
+        log("the plate on the pedestal: " + server(p -> BuiltInRegistries.ITEM.getKey(((BlockEntityPedestal) p.serverLevel().getBlockEntity(o.offset(3, 0, 0))).getItem().getItem())));
         check("the infusion starts", until(() -> server(p -> matrix(p).isCrafting()), 5000));
         if (before) { sleep(15000); check("without the fix nothing is taken: " + held("victus"), held("victus") == 30); return; }
         shot("reservoir_01");

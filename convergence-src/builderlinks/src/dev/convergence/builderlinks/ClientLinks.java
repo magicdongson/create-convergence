@@ -30,6 +30,7 @@ final public class ClientLinks {
 
     static void init(IEventBus bus) {
         bus.addListener(EventPriority.LOWEST, ClientLinks::colors);
+        if (WEATHER) bus.addListener(EventPriority.LOWEST, Films::outermost);
         bus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> FramedBlocksClientAPI.INSTANCE.addConTexProperty(BuilderLinks.ID, CreateGlassAccessor.links$property())));
     }
 

@@ -9,6 +9,9 @@ import java.util.regex.Pattern;
 import net.mehvahdjukaar.moonlight.api.item.IFirstPersonAnimationProvider;
 import net.mehvahdjukaar.moonlight.api.item.IFirstPersonSpecialItemRenderer;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
@@ -24,6 +27,7 @@ final class OwnLook {
     private static final Pattern BIG = Pattern.compile("cataclysm:(?!black_steel_(?!targe)|athame|khopesh).*|cataclysm_weaponery:.*|legendary_monsters:(?!enderitium_|void_sword|anchor_handle).*"
         + "|immersiveengineering:(buzzsaw|chemthrower|drill|railgun|revolver|shield)"
         + "|ars_nouveau:(enchanters_(sword|shield|fishing_rod)|spell_(bow|crossbow)|(splash|lingering)_flask_cannon)|arsdelight:enchanters_knife|undead_revamp2:(chainsword|wincallerfan)");
+    private static final ResourceLocation THROWN = ResourceLocation.fromNamespaceAndPath("throwback", "blood_gold_spear");
     private static final Map<Item, Boolean> KNOWN = new IdentityHashMap<>(), TWO = new IdentityHashMap<>();
 
     static boolean has(ItemStack s) {
@@ -31,6 +35,11 @@ final class OwnLook {
         return KNOWN.computeIfAbsent(s.getItem(), i -> is(i, MOVES) || big(s) || turns(s) || MOONLIGHT && Moon.has(i)) || IRONS_LIB && Spear.has(s) || ASTEMIR && Attached.has(s);
     }
     static boolean bothHands(ItemStack s) { return !s.isEmpty() && TWO.computeIfAbsent(s.getItem(), i -> is(i, GUNS)); }
+
+    /** Fight Club draws a spear that is about to be thrown, but takes only the main hand from Punchy. In the other hand it gets this one too. */
+    static boolean aimed(Player p, boolean main) {
+        return p.isUsingItem() && main == (p.getUsedItemHand() == InteractionHand.MAIN_HAND) && BuiltInRegistries.ITEM.getKey(p.getUseItem().getItem()).equals(THROWN);
+    }
 
     private static boolean is(Item i, Set<String> names) {
         for (Class<?> c = i.getClass(); c != null; c = c.getSuperclass()) if (names.contains(c.getName())) return true;

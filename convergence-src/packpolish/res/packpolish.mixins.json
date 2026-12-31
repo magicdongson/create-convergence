@@ -15,6 +15,7 @@
   "client": [
     "backpacked.AugmentSettingsFactoriesMixin",
     "ftblibrary.ScreenWrapperMixin",
+    "iris.PbrSpriteMixin",
     "minecraft.PackEntryMixin",
     "minecraft.PackSelectionModelAccessor",
     "minecraft.PackSelectionModelMixin",

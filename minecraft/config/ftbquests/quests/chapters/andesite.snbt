@@ -77,6 +77,8 @@
 	]
 	quests: [
 		{
+			dependencies: ["51DE0186380C2ACD", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			id: "53D86D3344753DA7"
 			rewards: [
 				{

@@ -1,0 +1,9 @@
+{
+  "shaderfixes.configuration.title": "Shader Fixes",
+  "shaderfixes.configuration.section.shaderfixes.client.toml": "Your picture",
+  "shaderfixes.configuration.section.shaderfixes.client.toml.title": "Your picture",
+  "shaderfixes.configuration.hangingIceCrystals": "Hanging ice crystals",
+  "shaderfixes.configuration.hangingIceCrystals.tooltip": "White specks of ice that hang in the air in Deep Freeze and Ice Storm weather and over sunny snow. With a shader pack they look like white balls. Falling and drifting snow always stays.",
+  "shaderfixes.configuration.weatherHaze": "Weather haze with the shader",
+  "shaderfixes.configuration.weatherHaze.tooltip": "How thick fog, sandstorms, blizzards and heat haze look with the Eclipse shader. 0 is clear air. Only your picture: the weather itself stays as it is."
+}

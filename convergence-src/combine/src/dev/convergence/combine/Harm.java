@@ -111,6 +111,7 @@ final class Harm {
             }
             case "freeze" -> { status(t, "frost", owner); if (!big) t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 6), owner); }
             case "root" -> t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, big ? 0 : 4), owner);
+            case "venom" -> t.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 0), owner);
             case "void" -> { t.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0), owner); t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0), owner); }
             case "soak" -> { t.clearFire(); t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0), owner); }
             case "stagger" -> { t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, big ? 0 : 2), owner); if (!big) push(t, new Vec3(0, 0.35, 0)); }

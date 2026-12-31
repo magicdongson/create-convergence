@@ -610,7 +610,7 @@ Stats without a display name (they showed as `attribute.name...` in Nexus) are n
   Gildfruit Jam, clean water, kelp, and drops of The Undead Revamped. Instant effects are given once, like a potion (`FlavorBuffs.flavor`).
   If food and Essence give the same effect, the stronger one runs first and the longer one after it (`FlavorBuffs.given`).
 - Quests: `l.tea`, `l.goldtea` (`qc_world.py`), `cb.chai`, `cb.essence` and one per Essence (`essence_quests` in `qc_brew.py`; texts in `essences.py`).
-- `registered_items.txt` has no `wildorchard` items on purpose: once one is listed, `validate.py` wants all of them.
+- `registered_items.txt` was refreshed on 2026-12-31 from a run of the whole pack (13,493 items, now with `wildorchard`; `validate.py` passes).
 - Test: `run.py teas teas` with Legendary Survival, Kaleidoscope, Create, Farmer's Delight and EMI. 37 of 37 passed.
 
 ## 2026-12-23: showcase page as a website
@@ -662,7 +662,7 @@ Create: Atmospherics' solar eclipse is drawn by the pack itself: `lib/convergenc
 **Two skies a frame:** Ars Nouveau draws the sky again into a picture, before the view matrix of the camera is set. Anything that keeps meshes between frames and leaves out what is not in view must sit that pass out (`SecondSky`). It was the reason for clouds popping in and out without a shader pack.
 Puddles (`PuddleModel`): the wetness of a point lies on u of `puddle.png`; Eclipse reads the depth from its alpha. Block ids 9 and 10 in Eclipse Convergence are ours (`OWN` in `patch_shader_ids.py`).
 Voxy takes biome colours once, at 0 0 0: a mod that tints by position colours all far terrain by that one spot (`HorizonsFarTintMixin`).
-Open: without a shader pack, deep sea shows a line where Voxy begins: near water is an even bright blue, far water shows the dark sea floor. Not Sodium's fog culling and not the render distance (both tried); Living Horizons only moves water. With Eclipse there is no line.
+Without a shader pack, deep sea shows a line where Voxy begins. Cause (test `Vista`, part `line`): Create: Atmospherics draws the near sea itself (`aw_ocean_mesh.fsh`) and makes it 0.92 opaque where it is deeper than 10 blocks; Voxy keeps the 0.75 of the texture. Without that mod there is no line. Left as it is: the change would have to go into that mod's shader or into Voxy's models. With Eclipse a thin pale line can show from high up, where the mod's waves end and Voxy's flat water begins.
 Test: `run.py NAME Light --all --without hdr_mod --packs --shaders PACK.zip --part clouds,hole,chests,puddles,slabs,far`: pictures with and without the pack, and films of the clouds (raw RGB, 320 x 180). Voxy runs in the hidden game.
 Test: `run.py NAME script --shaders PACK.zip ...`. After changing the pack: `tools/make_pack_patch.py "Eclipse Convergence"`.
 

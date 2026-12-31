@@ -504,6 +504,9 @@
 		{
 			dependencies: ["17BA77D61D72BED8", "130446D8A60FC0D2"]
 			dependency_requirement: "one_completed"
+			icon: {
+				id: "irons_artifice:tricorne"
+			}
 			id: "3BD5165DC7511F7B"
 			optional: true
 			rewards: [
@@ -534,8 +537,9 @@
 			shape: "pentagon"
 			tasks: [
 				{
-					entity: "irons_artifice:gunslinger"
+					entity: "minecraft:drowned"
 					id: "7176CEFA6BF65F27"
+					nbt_filter: "{DeathLootTable:'irons_artifice:entities/drowned_pirate'}"
 					type: "kill"
 					value: 1L
 				}

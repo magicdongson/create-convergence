@@ -13,7 +13,7 @@ import java.util.function.Consumer;
 
 /** A picture in the world that lasts a moment: drawn by the client, no entity. */
 public record Fx(int kind, int color, float size, int ticks, List<Vec3> points) implements CustomPacketPayload {
-    public static final int ARC = 0, RING = 1, SPIKES = 2, BEAM = 3, SLASH = 4, BURST = 5, FLASH = 6, HIT = 7, SHAKE = 8;
+    public static final int ARC = 0, RING = 1, SPIKES = 2, BEAM = 3, SLASH = 4, BURST = 5, FLASH = 6, HIT = 7, SHAKE = 8, KICK = 9;
     public static final Type<Fx> TYPE = new Type<>(Combine.id("fx"));
     public static final StreamCodec<RegistryFriendlyByteBuf, Fx> CODEC = StreamCodec.of(Fx::write, Fx::read);
 

@@ -30,10 +30,13 @@ public final class ThrowbackFit {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, ThrowbackFit::wanderer);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, ThrowbackFit::villager);
         NeoForge.EVENT_BUS.addListener(Hands::join);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, Retired::use);
+        NeoForge.EVENT_BUS.addListener(Retired::tooltip);
+        bus.addListener(EventPriority.LOWEST, Retired::tabs);
     }
 
     /** Hearts are found, never bought: a trade comes back every day. */
-    private static boolean sells(VillagerTrades.ItemListing t, Item what) {
+    static boolean sells(VillagerTrades.ItemListing t, Item what) {
         if (!(t instanceof net.neoforged.neoforge.common.BasicItemListing)) return false;
         MerchantOffer o = t.getOffer(null, RandomSource.create(0));
         return o != null && o.getResult().is(what);
@@ -42,6 +45,8 @@ public final class ThrowbackFit {
     private static void wanderer(WandererTradesEvent e) {
         e.getGenericTrades().removeIf(t -> sells(t, ThrowbackModItems.LIFE_CRYSTAL_ITEM.get()));
         e.getRareTrades().removeIf(t -> sells(t, ThrowbackModItems.LIFE_CRYSTAL_ITEM.get()));
+        Retired.trade(e.getGenericTrades());
+        Retired.trade(e.getRareTrades());
     }
 
     private static void villager(VillagerTradesEvent e) {

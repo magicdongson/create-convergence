@@ -190,9 +190,10 @@
 			]
 			tasks: [
 				{
+					count: 8L
 					id: "2780A8DC745B1AAB"
 					item: {
-						count: 8
+						count: 1
 						id: "immersiveengineering:treated_wood_horizontal"
 					}
 					type: "item"
@@ -232,9 +233,10 @@
 			]
 			tasks: [
 				{
+					count: 8L
 					id: "2EA3945F680CE844"
 					item: {
-						count: 8
+						count: 1
 						id: "immersiveengineering:alloybrick"
 					}
 					type: "item"
@@ -276,9 +278,10 @@
 			shape: "diamond"
 			tasks: [
 				{
+					count: 4L
 					id: "310BF75B2100DFB2"
 					item: {
-						count: 4
+						count: 1
 						id: "immersiveengineering:hemp_fabric"
 					}
 					type: "item"
@@ -318,9 +321,10 @@
 			]
 			tasks: [
 				{
+					count: 27L
 					id: "7802FF7F978FC062"
 					item: {
-						count: 27
+						count: 1
 						id: "immersiveengineering:blastbrick"
 					}
 					type: "item"
@@ -401,7 +405,7 @@
 					id: "3B498721ABF83811"
 					item: {
 						count: 1
-						id: "minecraft:lantern"
+						id: "minecraft:jack_o_lantern"
 					}
 					type: "item"
 				}
@@ -700,9 +704,10 @@
 					type: "item"
 				}
 				{
+					count: 2L
 					id: "5287AB5F3B23B8F1"
 					item: {
-						count: 2
+						count: 1
 						id: "immersiveengineering:connector_lv"
 					}
 					type: "item"
@@ -1144,9 +1149,10 @@
 			size: 1.5d
 			tasks: [
 				{
+					count: 4L
 					id: "6F868B2AFD8D9C6D"
 					item: {
-						count: 4
+						count: 1
 						id: "immersiveengineering:generator"
 					}
 					type: "item"
@@ -1232,9 +1238,10 @@
 			size: 1.25d
 			tasks: [
 				{
+					count: 2L
 					id: "47259F610BDD803C"
 					item: {
-						count: 2
+						count: 1
 						id: "immersiveengineering:plate_duroplast"
 					}
 					type: "item"
@@ -1427,7 +1434,7 @@
 					id: "1AA0D392E3827A7E"
 					item: {
 						count: 1
-						id: "minecraft:lantern"
+						id: "minecraft:jack_o_lantern"
 					}
 					type: "item"
 				}
@@ -1473,7 +1480,7 @@
 					id: "0A58E532077420E1"
 					item: {
 						count: 1
-						id: "minecraft:lantern"
+						id: "minecraft:jack_o_lantern"
 					}
 					type: "item"
 				}
@@ -1512,7 +1519,7 @@
 					id: "6E47348676EF4806"
 					item: {
 						count: 1
-						id: "minecraft:lantern"
+						id: "minecraft:jack_o_lantern"
 					}
 					type: "item"
 				}
@@ -1629,9 +1636,10 @@
 			shape: "hexagon"
 			tasks: [
 				{
+					count: 4L
 					id: "08DC173832069507"
 					item: {
-						count: 4
+						count: 1
 						id: "immersiveengineering:bullet_casull"
 					}
 					type: "item"
@@ -1673,9 +1681,10 @@
 			shape: "diamond"
 			tasks: [
 				{
+					count: 4L
 					id: "21D5533B7E870B56"
 					item: {
-						count: 4
+						count: 1
 						id: "immersiveengineering:bullet_armor_piercing"
 					}
 					type: "item"

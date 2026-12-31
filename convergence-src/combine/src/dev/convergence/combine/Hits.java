@@ -44,6 +44,8 @@ final class Hits {
     private record Mark(int stacks, long until) {}
     private static final Map<LivingEntity, Map<String, Mark>> MARKS = new WeakHashMap<>();
 
+    private static final ResourceLocation BLEEDING = ResourceLocation.fromNamespaceAndPath("legendary_monsters", "bleeding");
+
     private static Fighter fighter(Player p) { return FIGHTERS.computeIfAbsent(p.getUUID(), u -> new Fighter()); }
     static void left(PlayerEvent.PlayerLoggedOutEvent e) { FIGHTERS.remove(e.getEntity().getUUID()); }
 
@@ -195,7 +197,11 @@ final class Hits {
         switch (kind) {
             case "ember" -> { t.igniteForSeconds(3); level.sendParticles(ParticleTypes.FLAME, at.x, at.y, at.z, 3 + n * 2, 0.3, 0.4, 0.3, 0.02); }
             case "chill" -> { Harm.status(t, "frost", p); level.sendParticles(ParticleTypes.SNOWFLAKE, at.x, at.y, at.z, 3 + n * 2, 0.3, 0.4, 0.3, 0.02); }
-            default -> level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.REDSTONE_BLOCK.defaultBlockState()), at.x, at.y, at.z, 2 + n * 2, 0.25, 0.35, 0.25, 0.05);
+            default -> {
+                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.REDSTONE_BLOCK.defaultBlockState()), at.x, at.y, at.z, 2 + n * 2, 0.25, 0.35, 0.25, 0.05);
+                // the pack's one bleeding (mod `classes` says what it does), as long as the mark lasts
+                if (t.isAlive()) BuiltInRegistries.MOB_EFFECT.getHolder(BLEEDING).ifPresent(x -> t.addEffect(new MobEffectInstance(x, 120, 0), p));
+            }
         }
         if (n < full) { own.put(kind, new Mark(n, now + 120)); return; }
         own.remove(kind);

@@ -4,11 +4,14 @@ license="GPL-3.0-only (code), CC BY-NC-ND 4.0 (assets/food)"
 
 [[mods]]
 modId="mealtime"
-version="1.0.0"
+version="1.1.0"
 displayName="Mealtime"
 authors="Create: Convergence, after ImmersiveEating by XianYue"
 credits="Kaleidoscope: ImmersiveEating by XianYue; dishes by the Immersive_Eating Team"
-description='''Eating animations in first person for every food and drink. Off by default: Options > Accessibility > Eating Animations.'''
+description='''Food as little 3D models made from its own picture, food that gets smaller while it is eaten, and eating animations in first person for every food and drink (off by default). All under Options > Accessibility.'''
+
+[[mixins]]
+config="mealtime.mixins.json"
 
 [[dependencies.mealtime]]
 modId="neoforge"

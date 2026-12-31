@@ -14,6 +14,9 @@ config="classes.mixins.json"
 [[mixins]]
 config="classes.bettercombat.mixins.json"
 requiredMods=["bettercombat"]
+[[mixins]]
+config="classes.bleeding.mixins.json"
+requiredMods=["legendary_monsters"]
 
 [[dependencies.classes]]
 modId="neoforge"
@@ -47,6 +50,24 @@ ordering="AFTER"
 side="BOTH"
 [[dependencies.classes]]
 modId="bettercombat"
+type="optional"
+versionRange="*"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.classes]]
+modId="legendary_monsters"
+type="optional"
+versionRange="*"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.classes]]
+modId="ec_ad"
+type="optional"
+versionRange="*"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.classes]]
+modId="cataclysm"
 type="optional"
 versionRange="*"
 ordering="AFTER"

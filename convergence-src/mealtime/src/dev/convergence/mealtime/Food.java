@@ -4,10 +4,10 @@ package dev.convergence.mealtime;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.ArrayList;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.WeakHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -20,13 +20,14 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
-/** The picture of a food as little blocks, one for each pixel, so that bites can be taken out of it. A food with a model of its own is drawn whole. */
+/** The picture of a food, or of another item: its pixels, how it is held, and what is left of it after a bite. A food with a model of its own is drawn whole. */
 public final class Food {
-    private record Layer(TextureAtlasSprite sprite, int tint, boolean[][] on) {}
+    private record Layer(TextureAtlasSprite sprite, int index, boolean[][] on) {}
     private static final int MOST = 32;
-    private static final Map<BakedModel, Food> KNOWN = new WeakHashMap<>();
+    private static final Map<BakedModel, Food> KNOWN = new IdentityHashMap<>();
 
     private final List<Layer> layers = new ArrayList<>();
     private final int n;             // little blocks along each side
@@ -45,11 +46,24 @@ public final class Food {
 
     public static Food of(ItemStack s) {
         var mc = Minecraft.getInstance();
-        BakedModel m = mc.getItemRenderer().getModel(s, mc.level, mc.player, 0);
-        return KNOWN.computeIfAbsent(m, k -> new Food(k.applyTransform(ItemDisplayContext.GUI, new PoseStack(), false), s));
+        BakedModel m = mc.getItemRenderer().getItemModelShaper().getItemModel(s);
+        return of(s, m.getOverrides().resolve(m, s, mc.level, mc.player, 0));
     }
+    static Food of(ItemStack s, BakedModel m) {
+        Food f = KNOWN.get(m);
+        if (f == null) KNOWN.put(m, f = new Food(m, s));
+        return f;
+    }
+    static void forget() { KNOWN.clear(); }
 
-    private Food(BakedModel m, ItemStack s) {
+    final BakedModel model;          // the game's own
+    private final ItemStack box;     // what is left over
+    private Food boxed;              // its picture, if it is the same vessel
+    private boolean asked;
+
+    private Food(BakedModel own, ItemStack s) {
+        model = own; box = new ItemStack(Kind.left(s));
+        BakedModel m = own.applyTransform(ItemDisplayContext.GUI, new PoseStack(), false);
         Map<TextureAtlasSprite, Integer> seen = new LinkedHashMap<>();
         if (!m.isCustomRenderer() && !m.isGui3d()) {
             var r = RandomSource.create(42);
@@ -74,7 +88,7 @@ public final class Food {
                 int w = 1 + Math.max(R, Math.max(G, B)) - Math.min(R, Math.min(G, B)) + (y < n / 2 ? 60 : 0);  // strong colours and the upper half: the food, not its bowl
                 sum[0] += (long) w * R * FastColor.ARGB32.red(tint) / 255; sum[1] += (long) w * G * FastColor.ARGB32.green(tint) / 255; sum[2] += (long) w * B * FastColor.ARGB32.blue(tint) / 255; sum[3] += w;
             }
-            layers.add(new Layer(e.getKey(), tint, on));
+            layers.add(new Layer(e.getKey(), e.getValue(), on));
         }
         color = sum[3] == 0 ? 0xFFC08850 : FastColor.ARGB32.color(255, (int) (sum[0] / sum[3]), (int) (sum[1] / sum[3]), (int) (sum[2] / sum[3]));
         int l = 0, r = 0;
@@ -110,39 +124,112 @@ public final class Food {
     /** How many little blocks are left, for the test. */
     public int left(float eaten) { int c = 0; for (int y = 0; y < n; y++) for (int x = 0; x < n; x++) if (there(any, x, y, eaten, false)) c++; return c; }
 
+    /** Which layer is seen at each pixel, the last one on top. */
+    private int[][] seen() {
+        int[][] on = new int[n][n];
+        for (int[] r : on) java.util.Arrays.fill(r, -1);
+        for (int l = 0; l < layers.size(); l++) for (int y = 0; y < n; y++) for (int x = 0; x < n; x++) if (layers.get(l).on[y][x]) on[y][x] = l;
+        return on;
+    }
+    float lean() { return Shape.lean(seen()); }
+
+    /** The picture of what is left over, a bowl or a bottle, or null. */
+    private Food vessel() {
+        if (asked) return boxed;
+        asked = true;
+        if (box.isEmpty() || solid) return null;
+        Food e = of(box);
+        return boxed = e.solid || e.cells() == 0 || e == this ? null : e;
+    }
+    /** Is something of it seen to go while it is eaten? For the test as well. */
+    public boolean empties() { return !solid && (box.isEmpty() || vessel() != null); }
+
+    /** Where the parts of the vessel's picture belong on this one. A bowl keeps its proportions and stands on the same ground; a bottle fills the outline. */
+    private record Onto(float kx, float ky, int ax, int ay, int bx, int by, int n) {
+        float u(float x) { return bx + (x - ax) * kx; }
+        float v(float y) { return by - (ay - y) * ky; }
+    }
+    /** left, top, right and bottom of what is drawn */
+    private static int[] edges(int[][] on) {
+        int[] r = {on.length, on.length, 0, 0};
+        for (int y = 0; y < on.length; y++) for (int x = 0; x < on.length; x++) if (on[y][x] >= 0) { r[0] = Math.min(r[0], x); r[1] = Math.min(r[1], y); r[2] = Math.max(r[2], x + 1); r[3] = Math.max(r[3], y + 1); }
+        return r;
+    }
+
+    /** The faces of its body with so much eaten. Where a bowl or bottle is left over, its content sinks and the empty one shows; else bites are taken off. */
+    void body(Forms.Look look, float eaten, boolean straight, java.util.function.ObjIntConsumer<BakedQuad> to) {
+        int[][] on = seen(); boolean[][] gone = null; Food v = eaten > 0 ? vessel() : null; Onto onto = null; int[] a = edges(on);
+        if (v != null) {
+            int[][] under = v.seen(); int[] b = edges(under); boolean dish = look.form() == Shape.Form.DISH;
+            float kx = (b[2] - b[0]) / (float) (a[2] - a[0]), ky = dish ? kx : (b[3] - b[1]) / (float) (a[3] - a[1]);
+            onto = new Onto(kx, ky, a[0], a[3], b[0], b[3], v.n);
+            float level = a[1] + eaten * (a[3] - a[1]);
+            for (int y = 0; y < n && y < level; y++) for (int x = 0; x < n; x++) if (on[y][x] >= 0) {
+                int ux = (int) onto.u(x + 0.5F), uy = (int) Math.floor(onto.v(y + 0.5F));
+                if (dish && uy < b[1]) on[y][x] = -1;
+                else if (ux >= 0 && uy >= 0 && ux < v.n && uy < v.n && under[uy][ux] >= 0) on[y][x] = layers.size() + under[uy][ux];
+            }
+        } else if (eaten > 0 && box.isEmpty()) {
+            for (float e = eaten; ; e -= 0.04F) { // the last bite stays until the game says it is eaten
+                gone = new boolean[n][n]; int still = 0;
+                for (int y = 0; y < n; y++) for (int x = 0; x < n; x++) if (any[y][x] && !(gone[y][x] = !there(any, x, y, e, straight))) still++;
+                if (e <= 0.04F || still >= Math.max(3, cells / 10)) break;
+            }
+        } else if (eaten > 0 && look.form() == Shape.Form.DISH) { // the plate has a model of its own: the food on it goes down
+            for (int y = 0; y < a[1] + eaten * (a[3] - a[1]) * 0.5F; y++) java.util.Arrays.fill(on[y], -1);
+        }
+        for (Shape.Face f : Shape.of(on, gone, look.form(), look.most() * n / 16)) {
+            boolean mine = f.layer() < layers.size(); Layer l = mine ? layers.get(f.layer()) : v.layers.get(f.layer() - layers.size());
+            to.accept(bake(f, l, mine ? null : onto), f.dir());
+        }
+    }
+    private static final Direction[] SIDES = {Direction.WEST, Direction.EAST, Direction.DOWN, Direction.UP, Direction.NORTH, Direction.SOUTH};
+    private BakedQuad bake(Shape.Face f, Layer l, Onto onto) {
+        // corners around the face, against the clock seen from outside
+        boolean forward = f.dir() == Shape.WEST || f.dir() == Shape.DOWN || f.dir() == Shape.FRONT;
+        int[] v = new int[32]; Direction d = SIDES[f.dir()]; float in = 0.02F;
+        int normal = (d.getStepX() * 127 & 255) | (d.getStepY() * 127 & 255) << 8 | (d.getStepZ() * 127 & 255) << 16;
+        for (int i = 0; i < 4; i++) {
+            int c = forward ? i : 3 - i;
+            boolean ha = c == 1 || c == 2, hb = c >= 2;
+            float a = ha ? f.a1() : f.a0(), b = hb ? f.b1() : f.b0(), u = ha ? f.u1() : f.u0(), w = hb ? f.v1() : f.v0(), x, y, z;
+            u += u == Math.min(f.u0(), f.u1()) ? in : -in; w += w == Math.min(f.v0(), f.v1()) ? in : -in;
+            if (f.dir() < 2) { x = f.at(); y = b; z = a + n / 2F; } else if (f.dir() < 4) { x = a; y = f.at(); z = b + n / 2F; } else { x = a; y = b; z = f.at() + n / 2F; }
+            int o = i * 8;
+            v[o] = Float.floatToRawIntBits(x / n); v[o + 1] = Float.floatToRawIntBits(y / n); v[o + 2] = Float.floatToRawIntBits(z / n); v[o + 3] = -1;
+            if (onto != null) { u = Mth.clamp(onto.u(u), in, onto.n - in); w = Mth.clamp(onto.v(w), in, onto.n - in); }
+            int m = onto == null ? n : onto.n;
+            v[o + 4] = Float.floatToRawIntBits(l.sprite.getU(u / m)); v[o + 5] = Float.floatToRawIntBits(l.sprite.getV(w / m)); v[o + 7] = normal;
+        }
+        return new BakedQuad(v, l.index, d, l.sprite, true, false);
+    }
+    /** The same face for a slot. The light there falls from the front, so the many small sides of a round thing would be dark stripes: they are lit as if they were half turned to the viewer. */
+    static BakedQuad slot(BakedQuad q) {
+        Direction d = q.getDirection(); if (d == Direction.SOUTH) return q;
+        int[] v = q.getVertices().clone(); int normal = d.getStepX() * 70 & 255 | (d.getStepY() * 70 & 255) << 8 | 105 << 16;
+        for (int i = 0; i < 4; i++) v[i * 8 + 7] = normal;
+        return new BakedQuad(v, q.getTintIndex(), d, q.getSprite(), q.isShade(), q.hasAmbientOcclusion());
+    }
+
     /** Draws it around the origin, one block wide, facing +z, with the handle to the lower right. */
     void draw(PoseStack ps, MultiBufferSource buf, ItemStack s, int light, float eaten, boolean straight) {
+        ps.pushPose();
         if (solid) {
             var mc = Minecraft.getInstance();
-            ps.pushPose();
             float k = 1 - 0.45F * eaten;
             ps.scale(k, k, k);
             mc.getItemRenderer().renderStatic(mc.player, s, ItemDisplayContext.GUI, false, ps, buf, mc.level, light, OverlayTexture.NO_OVERLAY, 0);
-            ps.popPose();
-            return;
-        }
-        VertexConsumer v = buf.getBuffer(RenderType.entityCutout(TextureAtlas.LOCATION_BLOCKS));
-        var pose = ps.last();
-        float t = 0.5F / 16, u = 1F / n;
-        int step = 0;
-        for (Layer l : layers) {
-            float z = t + step++ * 0.0008F;
-            for (int y = 0; y < n; y++) for (int x = 0; x < n; x++) {
-                if (!there(l.on, x, y, eaten, straight)) continue;
-                float x0 = x * u - 0.5F, x1 = x0 + u, y1 = 0.5F - y * u, y0 = y1 - u;
-                if (flip) { float h = -x0; x0 = -x1; x1 = h; }
-                float a = (x + 0.02F) * u, b = (x + 0.98F) * u, c = (y + 0.02F) * u, d = (y + 0.98F) * u;
-                if (flip) { float h = a; a = b; b = h; }
-                float u0 = l.sprite.getU(a), u1 = l.sprite.getU(b), v0 = l.sprite.getV(c), v1 = l.sprite.getV(d);
-                quad(v, pose, l.tint, light, 0, 0, 1, x0, y0, z, u0, v1, x1, y0, z, u1, v1, x1, y1, z, u1, v0, x0, y1, z, u0, v0);
-                quad(v, pose, l.tint, light, 0, 0, -1, x1, y0, -z, u1, v1, x0, y0, -z, u0, v1, x0, y1, -z, u0, v0, x1, y1, -z, u1, v0);
-                int left = flip ? x + 1 : x - 1, right = flip ? x - 1 : x + 1;
-                if (!there(l.on, left, y, eaten, straight)) quad(v, pose, l.tint, light, -1, 0, 0, x0, y0, -z, u0, v1, x0, y0, z, u1, v1, x0, y1, z, u1, v0, x0, y1, -z, u0, v0);
-                if (!there(l.on, right, y, eaten, straight)) quad(v, pose, l.tint, light, 1, 0, 0, x1, y0, z, u0, v1, x1, y0, -z, u1, v1, x1, y1, -z, u1, v0, x1, y1, z, u0, v0);
-                if (!there(l.on, x, y - 1, eaten, straight)) quad(v, pose, l.tint, light, 0, 1, 0, x0, y1, z, u0, v1, x1, y1, z, u1, v1, x1, y1, -z, u1, v0, x0, y1, -z, u0, v0);
-                if (!there(l.on, x, y + 1, eaten, straight)) quad(v, pose, l.tint, light, 0, -1, 0, x0, y0, -z, u0, v1, x1, y0, -z, u1, v1, x1, y0, z, u1, v0, x0, y0, z, u0, v0);
+        } else {
+            Body b = Body.of(s, this).after(Mealtime.bites() ? eaten : 0, straight);
+            if (flip) ps.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
+            ps.translate(-0.5F, -0.5F, -0.5F);
+            VertexConsumer v = buf.getBuffer(RenderType.entityCutout(TextureAtlas.LOCATION_BLOCKS));
+            for (BakedQuad q : b.quads()) {
+                int c = q.isTinted() ? Minecraft.getInstance().getItemColors().getColor(s, q.getTintIndex()) : -1;
+                v.putBulkData(ps.last(), q, (c >> 16 & 255) / 255F, (c >> 8 & 255) / 255F, (c & 255) / 255F, 1, light, OverlayTexture.NO_OVERLAY, true);
             }
         }
+        ps.popPose();
     }
 
     static void quad(VertexConsumer v, PoseStack.Pose p, int color, int light, float nx, float ny, float nz, float... c) {

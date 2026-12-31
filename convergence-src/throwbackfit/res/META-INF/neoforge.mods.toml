@@ -40,3 +40,6 @@ side="BOTH"
 
 [[mixins]]
 config="throwbackfit.mixins.json"
+[[mixins]]
+config="throwbackfit.fight_club.mixins.json"
+requiredMods=["fight_club"]

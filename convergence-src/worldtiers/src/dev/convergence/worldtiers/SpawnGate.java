@@ -30,7 +30,7 @@ final class SpawnGate {
 
     private SpawnGate() {}
 
-    private static boolean wild(MobSpawnType t) { return t == MobSpawnType.NATURAL || t == MobSpawnType.CHUNK_GENERATION; }
+    static boolean wild(MobSpawnType t) { return t == MobSpawnType.NATURAL || t == MobSpawnType.CHUNK_GENERATION; }
 
     /** A refused spawn is a lost turn, not a turn for another mob. So a low tier is calmer and not merely different. */
     @SubscribeEvent

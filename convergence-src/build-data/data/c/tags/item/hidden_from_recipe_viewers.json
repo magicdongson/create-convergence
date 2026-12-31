@@ -1974,6 +1974,30 @@
       "required": false
     },
     {
+      "id": "throwback:musket",
+      "required": false
+    },
+    {
+      "id": "throwback:big_iron",
+      "required": false
+    },
+    {
+      "id": "throwback:scattergun",
+      "required": false
+    },
+    {
+      "id": "throwback:musket_balls",
+      "required": false
+    },
+    {
+      "id": "throwback:diamond_bullets",
+      "required": false
+    },
+    {
+      "id": "throwback:ap_rounds",
+      "required": false
+    },
+    {
       "id": "thaumaturge:ingot_brass",
       "required": false
     },

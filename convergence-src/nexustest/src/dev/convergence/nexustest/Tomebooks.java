@@ -39,7 +39,7 @@ final class Tomebooks {
 
     static void main() throws Exception {
         NeoForge.EVENT_BUS.addListener((LivingDamageEvent.Post e) -> { if (e.getSource().getEntity() == null) return; HURT.merge(e.getEntity().getId(), (double) e.getNewDamage(), Double::sum); TIMES.merge(e.getEntity().getId(), 1, Integer::sum); });
-        create(); close();
+        if (mc.player == null) create(); close();
         String part = System.getProperty("nexustest.part", "");
         if (part.equals("recipes")) { TomeWays.main(); return; }
         srv(p -> {
@@ -187,7 +187,7 @@ final class Tomebooks {
     }
 
     static void pic(String n) { run(() -> { mc.getToasts().clear(); mc.gui.getChat().clearMessages(false); Screenshot.grab(mc.gameDirectory, "tome_" + n + ".png", mc.getMainRenderTarget(), c -> {}); }); }
-    private static void looks(String more) {
+    static void looks(String more) {
         for (String id : List.of(S, W)) for (CameraType view : List.of(CameraType.FIRST_PERSON, CameraType.THIRD_PERSON_BACK, CameraType.THIRD_PERSON_FRONT)) {
             clear(); put(EntityType.HUSK, 0, id == S ? 4.5 : 7); run(() -> mc.options.setCameraType(view)); hold(id, 100); sleep(500);
             String n = id.substring(10) + "_" + view.ordinal() + more; pic(n + "_a_held");

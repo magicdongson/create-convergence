@@ -22,8 +22,9 @@ final class Online {
     static void main() {
         hear("hosting");
         connect("joined the dedicated server");
-        console("op Guest", "gamerule doMobSpawning false", "gamerule sendCommandFeedback true", "difficulty normal", "time set noon", "gamerule doDaylightCycle false", "forceload add -8 -8 8 16", "gamemode survival Guest", "effect give Guest minecraft:resistance infinite 4 true", "effect give Guest minecraft:saturation infinite 0 true", "scoreboard objectives add kills playerKillCount", "scoreboard objectives add mobs minecraft.custom:minecraft.mob_kills");
+        console("op Guest", "gamerule doMobSpawning false", "gamerule sendCommandFeedback true", "difficulty normal", "time set noon", "weather clear 1000000", "gamerule doWeatherCycle false", "gamerule doDaylightCycle false", "forceload add -8 -8 8 16", "gamemode survival Guest", "effect give Guest minecraft:resistance infinite 4 true", "effect give Guest minecraft:saturation infinite 0 true", "scoreboard objectives add kills playerKillCount", "scoreboard objectives add mobs minecraft.custom:minecraft.mob_kills");
         sleep(3000);
+        JoinBook.arrows();
         for (String[] t : new String[][] {{"throwback:soul_tome", "3"}, {"throwback:tidal_tome", "9"}}) {
             clean();
             console("summon minecraft:husk 0.5 200 " + t[1] + ".5 {NoAI:1b,Tags:[\"t\"],Silent:1b,PersistenceRequired:1b}", "attribute @e[tag=t,limit=1] minecraft:generic.max_health base set 500", "data merge entity @e[tag=t,limit=1] {Health:500f}", "item replace entity Guest weapon.mainhand with " + t[0]);
@@ -36,13 +37,15 @@ final class Online {
             check("and it does not wear out", !held.contains("damage") && held.contains(t[0]));
         }
         clean();
-        console("scoreboard players set Guest mobs 0", "item replace entity Guest hotbar.0 with minecraft:stick[enchantments={levels:{\"minecraft:fire_aspect\":2}}]",
+        console("scoreboard players set Guest mobs 0", "item replace entity Guest hotbar.0 with minecraft:stick[enchantments={levels:{\"minecraft:fire_aspect\":3}}]",
                 "summon minecraft:husk 0.5 200 2.5 {NoAI:1b,Tags:[\"t\"],Silent:1b,PersistenceRequired:1b}"); sleep(1500);
         Entity e = client(() -> { for (var x : mc.level.entitiesForRendering()) if (BuiltInRegistries.ENTITY_TYPE.getKey(x.getType()).getPath().equals("husk")) return x; return null; });
         check("the client sees the husk", e != null);
         run(() -> { mc.player.getInventory().selected = 0; mc.gameMode.attack(mc.player, e); }); sleep(600);
+        log("fire on it " + console("data get entity @e[tag=t,limit=1] Fire").strip() + ", rain " + client(() -> mc.level.isRaining()) + ", health " + console("data get entity @e[tag=t,limit=1] Health").strip());
         console("data merge entity @e[tag=t,limit=1] {Health:6.5f}"); long t0 = System.currentTimeMillis();
         while (System.currentTimeMillis() - t0 < 14000 && !console("execute if entity @e[tag=t]").contains("failed")) sleep(300);
+        check("the husk burns to death", console("execute if entity @e[tag=t]").contains("failed"));
         double kills = number(console("scoreboard players get Guest mobs").replaceAll("\\[mobs\\].*", ""));
         log("burned to death " + (System.currentTimeMillis() - t0) / 1000.0 + " s after the blow; answer: " + console("scoreboard players get Guest mobs").strip());
         check("the kill by fire counts for the player on a server", console("execute if score Guest mobs matches 1.."). contains("passed"));

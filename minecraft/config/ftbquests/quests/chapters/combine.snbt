@@ -13,7 +13,7 @@
 			image: "convergence:textures/quests/bn_combine.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: 3.5d
+			x: 5.0d
 			y: -10.827d
 		}
 	]
@@ -1443,6 +1443,94 @@
 			]
 			x: -3.0d
 			y: 4.5d
+		}
+		{
+			dependencies: ["1C78A144F53A09D0", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "irons_artifice:gun_oil_modifier"
+			}
+			id: "55F3BFD2E92DAA4D"
+			rewards: [
+				{
+					count: 16
+					id: "14874708A44EA3A1"
+					item: {
+						count: 1
+						id: "minecraft:gunpowder"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "1F6600F3B02AE83E"
+					item: {
+						count: 1
+						id: "minecraft:cooked_beef"
+					}
+					type: "item"
+				}
+				{
+					id: "357146D38ED50E8D"
+					type: "xp"
+					xp: 200
+				}
+			]
+			tasks: [
+				{
+					advancement: "convergence:fusillade_fitted"
+					criterion: ""
+					id: "60CD17DCCFFC4823"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 9.75d
+		}
+		{
+			dependencies: ["28A979C83EE3108A", "55F3BFD2E92DAA4D", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "irons_artifice:overcharged_powder_modifier"
+			}
+			id: "54778C0F0E427D3E"
+			rewards: [
+				{
+					count: 2
+					id: "5C073EC3F54A8F66"
+					item: {
+						count: 1
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+				}
+				{
+					count: 1
+					id: "481E07409E0F2825"
+					item: {
+						count: 1
+						id: "minecraft:cake"
+					}
+					type: "item"
+				}
+				{
+					id: "1FF0FEF9BD849200"
+					type: "xp"
+					xp: 600
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					advancement: "convergence:horizon_full"
+					criterion: ""
+					id: "100FFF4DC566B649"
+					type: "advancement"
+				}
+			]
+			x: 17.0d
+			y: 6.75d
 		}
 	]
 }

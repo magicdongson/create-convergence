@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "combine:marrowmaw",
+      "required": false
+    },
+    {
+      "id": "combine:worldbreaker",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:golden_halbert",
+      "required": false
+    },
+    {
+      "id": "#classes:claws",
+      "required": false
+    }
+  ]
+}

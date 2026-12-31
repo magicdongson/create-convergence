@@ -1,0 +1,85 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "ec_ad:amber_lamp",
+      "required": false
+    },
+    {
+      "id": "occultism:spirit_lantern",
+      "required": false
+    },
+    {
+      "id": "subterrous:redstone_lantern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:paper_lantern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:white_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:orange_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:magenta_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:light_blue_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:yellow_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:lime_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:pink_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:gray_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:light_gray_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:cyan_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:purple_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:blue_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:brown_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:green_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:red_paper_lantern",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:black_paper_lantern",
+      "required": false
+    }
+  ]
+}

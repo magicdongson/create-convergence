@@ -743,5 +743,90 @@
 			x: -4.5d
 			y: 2.0d
 		}
+		{
+			dependencies: ["006AC72711111D44", "36799B89BF897968", "6B13A496DF6A9658", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "54B8748154AD482E"
+			rewards: [
+				{
+					count: 18
+					id: "0DDFB9103A0CE8CC"
+					item: {
+						count: 1
+						id: "minecraft:rabbit_hide"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "054AE9CEEAF4611A"
+					item: {
+						count: 1
+						id: "minecraft:cooked_salmon"
+					}
+					type: "item"
+				}
+				{
+					id: "6FB5D75C7BA3A191"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [
+				{
+					id: "76D4ECDB291F00A0"
+					item: {
+						count: 1
+						id: "beararmor:steel_bear_armor"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["54B8748154AD482E", "7F6AC7996178BEE3", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
+			id: "150FFD41CD6FF88A"
+			rewards: [
+				{
+					count: 4
+					id: "220D1975BB05B3CD"
+					item: {
+						count: 1
+						id: "minecraft:raw_gold"
+					}
+					type: "item"
+				}
+				{
+					count: 12
+					id: "6079C32BB56858E9"
+					item: {
+						count: 1
+						id: "minecraft:cooked_salmon"
+					}
+					type: "item"
+				}
+				{
+					id: "1B9BDA3E3D6CCFF3"
+					type: "xp"
+					xp: 120
+				}
+			]
+			size: 1.25d
+			tasks: [
+				{
+					id: "7B4B1BDE7220E246"
+					item: {
+						count: 1
+						id: "beararmor:netherite_bear_armor"
+					}
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 4.0d
+		}
 	]
 }

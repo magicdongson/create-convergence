@@ -1,6 +1,7 @@
 package dev.convergence.firebox;
 
 import com.simibubi.create.content.processing.basin.BasinRecipe;
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -11,6 +12,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
@@ -25,7 +27,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class Firebox {
     public static final String ID = "firebox";
     public static final TagKey<Item> FUEL = TagKey.create(Registries.ITEM, id("fuel"));
-    /** Fluids whose heat-free mixing recipes run over a hot Firebox only. */
+    /** Fluids whose heat-free mixing recipes need a hot Firebox or a Blaze Burner. */
     public static final TagKey<Fluid> MELTS = TagKey.create(Registries.FLUID, id("melts"));
 
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, ID);
@@ -50,7 +52,16 @@ public final class Firebox {
 
     public static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(ID, path); }
 
-    /** A recipe that melts a soft metal without a Blaze Burner. */
+    /**
+     * Hot enough for the Firebox recipes: a hot Firebox, or any burner with a blaze in it, fed or not. Create calls the heat of both
+     * "smouldering". Only blocks with Create's own heat level count. Campfires, lava and an empty burner that was set alight warm a
+     * boiler too, but they cost nothing and would make the Firebox pointless.
+     */
+    public static boolean hotEnough(BlockState s) {
+        return s.hasProperty(BlazeBurnerBlock.HEAT_LEVEL) && s.getValue(BlazeBurnerBlock.HEAT_LEVEL).isAtLeast(BlazeBurnerBlock.HeatLevel.SMOULDERING);
+    }
+
+    /** A recipe that melts a soft metal over a Firebox: no heat as far as Create knows. */
     public static boolean needsFirebox(BasinRecipe recipe) {
         return recipe.getRequiredHeat() == HeatCondition.NONE && recipe.getFluidResults().stream().anyMatch(f -> f.is(MELTS));
     }

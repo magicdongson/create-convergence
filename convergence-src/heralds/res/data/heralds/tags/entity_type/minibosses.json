@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "cataclysm:amethyst_crab",
+      "required": false
+    },
+    {
+      "id": "cataclysm:aptrgangr",
+      "required": false
+    },
+    {
+      "id": "cataclysm:clawdian",
+      "required": false
+    },
+    {
+      "id": "cataclysm:coral_golem",
+      "required": false
+    },
+    {
+      "id": "cataclysm:coralssus",
+      "required": false
+    },
+    {
+      "id": "cataclysm:ender_golem",
+      "required": false
+    },
+    {
+      "id": "cataclysm:hippocamtus",
+      "required": false
+    },
+    {
+      "id": "cataclysm:ignited_revenant",
+      "required": false
+    },
+    {
+      "id": "cataclysm:kobolediator",
+      "required": false
+    },
+    {
+      "id": "cataclysm:the_prowler",
+      "required": false
+    },
+    {
+      "id": "cataclysm:wadjet",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:ice_spider",
+      "required": false
+    },
+    {
+      "id": "thaumaturge:cultist_portal_greater",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:beheaded_knight",
+      "required": false
+    },
+    {
+      "id": "legendary_monsters:resurrected_knight",
+      "required": false
+    },
+    {
+      "id": "occultism:afrit_wild",
+      "required": false
+    },
+    {
+      "id": "occultism:marid_unbound",
+      "required": false
+    }
+  ]
+}

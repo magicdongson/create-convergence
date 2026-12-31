@@ -38,7 +38,7 @@ final class TbRules {
         } return n; });
         log(count + " recipes for Throwback's things, of the kinds " + types);
         check("no recipe makes or needs a merged thing: " + wrong, wrong.isEmpty());
-        for (String i : List.of("blood_gold_bar", "blood_gold_armor_chestplate", "blood_gold_mask_helmet", "fossil_bar", "organic_mass", "musket_balls", "ap_rounds", "diamond_bullets", "frostbite_arrow_item", "cooked_bug_meat", "sturdy_fossil", "forbidden_idol", "tribal_armor_chestplate"))
+        for (String i : List.of("blood_gold_bar", "blood_gold_armor_chestplate", "blood_gold_mask_helmet", "fossil_bar", "organic_mass", "frostbite_arrow_item", "cooked_bug_meat", "sturdy_fossil", "forbidden_idol", "tribal_armor_chestplate"))
             check("there is a way to make " + i, made.contains(TB + i));
         check("the tribal chestplate takes Nature's Spirit's mahogany", server(p -> p.serverLevel().getRecipeManager().byKey(TbWorld.id("throwback:tribal_plate")).map(r -> r.value().getIngredients().stream().anyMatch(i -> i.test(item("natures_spirit:mahogany_planks", 1)))).orElse(false)));
 

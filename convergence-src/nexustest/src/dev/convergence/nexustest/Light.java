@@ -23,7 +23,7 @@ import org.lwjgl.opengl.GL11C;
  */
 final class Light {
     private static final int X = 1200, Y = 90, Z = 1200;
-    private static final boolean SHADERS = java.nio.file.Files.exists(mc.gameDirectory.toPath().resolve("shaderpacks/Eclipse Convergence.zip"));
+    static final boolean SHADERS = java.nio.file.Files.exists(mc.gameDirectory.toPath().resolve("shaderpacks/Eclipse Convergence.zip"));
 
     static void main() throws Exception {
         String part = System.getProperty("nexustest.part", "");

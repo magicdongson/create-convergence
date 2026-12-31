@@ -152,7 +152,6 @@ def build(g):
         # weapons and gear (Throwback colors its names by rarity, so the color stays)
         "legendary_monsters:item.void_sword": "Void Greatsword",
         "throwback:item.ice_staff": "§aRicochet Ice Staff",
-        "throwback:item.musket": "§9Bastion Musket",
         "throwback:item.blood_gold_repeater": "§9Blood Gold Repeater",
         "throwback:item.extendo_grip": "§9Extendo Glove",
         "throwback:item.treasure_bag": "§dRedstone Golem Treasure Bag",

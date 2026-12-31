@@ -268,9 +268,10 @@
 					type: "item"
 				}
 				{
+					count: 4L
 					id: "6A0B2C76DFAEB73B"
 					item: {
-						count: 4
+						count: 1
 						id: "occultism:sacrificial_bowl"
 					}
 					type: "item"
@@ -991,7 +992,7 @@
 					id: "78C1F6C19E804294"
 					item: {
 						count: 1
-						id: "minecraft:lantern"
+						id: "minecraft:jack_o_lantern"
 					}
 					type: "item"
 				}

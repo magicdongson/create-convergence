@@ -61,6 +61,7 @@ def build(g):
     wanted |= mine | MORE | {i for i in real if WORDS.search(i.split(":")[1])}
     ways, lost = {}, []
     for i in sorted(wanted - shipped.keys()):
+        if i.startswith("fight_club:") or i == "handcrafted:hammer": continue  # it ships the ways of its own weapons; a tool for furniture
         if not i.startswith("minecraft:") and i.split(":")[0] not in g.loaded or i not in real and i not in g.items or any(re.fullmatch(p, i) for p in NONE): continue
         bare = re.sub(r"_(diamond|steel)$", "", i)  # betternether and immersiveengineering put the metal last
         way = next((w for p, w in RULES if re.fullmatch(p, bare)), None)

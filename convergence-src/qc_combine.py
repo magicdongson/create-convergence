@@ -53,4 +53,14 @@ for two, ones, yy in (("signet_of_accord", ["wardens_band", "archmages_seal"], -
     qs.append(quest(two, -7, sum(ys) / len(ys), ["mix." + i for i in ones]))
 qs += [quest(i, -3, v, "mix.intro") for i, v in (("allseeing_visor", 1.5), ("phoenix_heart", 3), ("reavers_grips", 4.5))]
 assert {q["key"][4:] for q in qs} - {"intro"} == set(BY), "every combination has a quest"
+SLOTS = {g: v["slots"] for g, v in json.load(open(os.path.join(E.HERE, "combine", "res", "gun_modifiers.json"), encoding="utf-8"))["guns"].items()}
+assert SLOTS == {"fusillade": 3, "doomspeaker": 4, "horizon": 5}, "the texts below name these numbers"
+IA = "irons_artifice:"
+qs += [Q("mix.fit", "adv:convergence:fusillade_fitted", "Made to Measure", "Hold the &6Fusillade&r and press &eAlt + X&r. It has three slots for modifiers of Iron's Artifice and some attachments of Gunsmithing. The text of each says what it does in this gun.\n"
+         "&6Gun Oil Modifier&r is an easy first one: the gun cools 20% faster when it was too hot.\n@card:" + IA + "gun_oil_modifier\n"
+         "---\nA gun takes one modifier of each kind, so two powders do not fit together. The &6Doomspeaker&r has four slots, the &6Horizon&r five. When you join guns, what is fitted in them moves into the new one as far as it fits, and you get the rest back.",
+         "mix.fusillade", 6, 9.75, icon=IA + "gun_oil_modifier", sub="Modifiers for the big guns", xp=200),
+       Q("mix.fitall", "adv:convergence:horizon_full", "No Vacancy", "Fill all five slots of the &6Horizon&r with &eAlt + X&r. Each modifier has to be of another kind.\n"
+         "The most damage comes from &6Overcharged Powder Modifier&r, &6Hair Trigger Modifier&r, &6Gatling: Drum Magazine&r and &6Gun Oil Modifier&r. The fifth is your choice: &6Steel Core Modifier&r shoots through one more foe, a scope sees further and a suppressor keeps you quiet.",
+         ["mix.horizon", "mix.fit"], 17, 6.75, size=1.5, sh="hexagon", icon=IA + "overcharged_powder_modifier", sub="All five slots", xp=600)]
 chapter("combine", "&6Combinations", C + "confluence", "main", "What becomes of old trophies", qs, xp=400, accent=ACC, icons=[C + "pyre_sovereign", C + "horizon"])

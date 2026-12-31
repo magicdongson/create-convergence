@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="beararmor"
+version="1.0.0"
+displayName="Bear Armor"
+authors="Generated for this instance"
+description='''Armor for the tamed bears of Naturalist, from hide to netherite.'''
+
+[[dependencies.beararmor]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.beararmor]]
+modId="naturalist"
+type="required"
+versionRange="[2,)"
+ordering="AFTER"
+side="BOTH"

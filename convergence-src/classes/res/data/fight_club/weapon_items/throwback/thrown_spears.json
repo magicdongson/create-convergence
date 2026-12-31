@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "fight_club"
+    }
+  ],
+  "weapon": "spear",
+  "material": "iron",
+  "items": [
+    "throwback:blood_gold_spear"
+  ],
+  "match_held_model": false
+}

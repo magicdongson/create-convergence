@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="heralds"
+version="1.0.0"
+displayName="Heralds"
+authors="Generated for this instance"
+description='''Tells the players near by when a boss or a rare strong monster comes, and from where. Marks both on Diorama's map.'''
+
+[[mixins]]
+config="heralds.mixins.json"
+
+[[dependencies.heralds]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.heralds]]
+modId="diorama"
+type="optional"
+versionRange="[0.15,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.heralds]]
+modId="worldtiers"
+type="optional"
+versionRange="*"
+ordering="AFTER"
+side="BOTH"

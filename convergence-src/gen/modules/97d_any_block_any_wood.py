@@ -209,8 +209,10 @@ def build(g):
         for b in (s[:-5], s[:-5] + "s"):
             if s.endswith("_slab") and b in g.items:
                 block_of.setdefault(s, b)
+    # what is out of the item list has a kept item in its place, or no source at all: no recipe of ours brings it back
+    hidden = set(json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "hidden_items.json"), encoding="utf-8")))
     for s, b in sorted(block_of.items()):
-        if (s, b) in back or not real(s) or not real(b) or s.startswith("framedblocks:") and s != "framedblocks:framed_slab":
+        if (s, b) in back or s in hidden or b in hidden or not real(s) or not real(b) or s.startswith("framedblocks:") and s != "framedblocks:framed_slab":
             continue
         # side by side: one on top of the other already makes the chiseled block, pillar or mosaic
         add("slabs", flat(s), g.shaped(["##"], {"#": s}, b))

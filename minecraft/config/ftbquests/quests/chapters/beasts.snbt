@@ -22,6 +22,8 @@
 	quest_links: [ ]
 	quests: [
 		{
+			dependencies: ["66F2347F564ABFDA", "130446D8A60FC0D2"]
+			dependency_requirement: "one_completed"
 			icon: {
 				id: "minecraft:brush"
 			}
@@ -151,7 +153,7 @@
 					id: "4BA2BCCA86C001C7"
 					item: {
 						count: 1
-						id: "minecraft:lantern"
+						id: "minecraft:jack_o_lantern"
 					}
 					type: "item"
 				}
@@ -265,7 +267,7 @@
 					id: "73ED292B7B32ACAE"
 					item: {
 						count: 1
-						id: "minecraft:lantern"
+						id: "minecraft:jack_o_lantern"
 					}
 					type: "item"
 				}
@@ -472,7 +474,7 @@
 					id: "5ED32D94E8523ED5"
 					item: {
 						count: 1
-						id: "minecraft:lantern"
+						id: "minecraft:jack_o_lantern"
 					}
 					type: "item"
 				}
@@ -633,7 +635,7 @@
 					id: "4803855625462975"
 					item: {
 						count: 1
-						id: "minecraft:lantern"
+						id: "minecraft:jack_o_lantern"
 					}
 					type: "item"
 				}
@@ -760,7 +762,7 @@
 					id: "16D70D1DE115A18F"
 					item: {
 						count: 1
-						id: "minecraft:lantern"
+						id: "minecraft:jack_o_lantern"
 					}
 					type: "item"
 				}
@@ -958,7 +960,7 @@
 					id: "74786AEC88416871"
 					item: {
 						count: 1
-						id: "minecraft:lantern"
+						id: "minecraft:jack_o_lantern"
 					}
 					type: "item"
 				}
@@ -1043,7 +1045,7 @@
 					id: "59DB0A8E5CB6B4B8"
 					item: {
 						count: 1
-						id: "minecraft:lantern"
+						id: "minecraft:jack_o_lantern"
 					}
 					type: "item"
 				}

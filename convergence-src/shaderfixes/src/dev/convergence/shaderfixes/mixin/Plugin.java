@@ -15,13 +15,14 @@ public final class Plugin implements IMixinConfigPlugin {
         if (mixin.contains(".Thaumaturge")) return LoadingModList.get().getModFileById("thaumaturge") != null;
         if (mixin.contains(".Sorted")) return LoadingModList.get().getModFileById("sorted") != null;
         if (mixin.contains(".Ars")) return LoadingModList.get().getModFileById("ars_nouveau") != null;
+        if (mixin.contains(".Voxy")) return LoadingModList.get().getModFileById("voxy") != null;
         if (mixin.contains(".Horizons")) return LoadingModList.get().getModFileById("livinghorizons") != null;
         if (mixin.endsWith("BclibAutoFixMixin")) return LoadingModList.get().getModFileById("bclib") != null;
         if (mixin.endsWith("ExmiUpgradeOrbMixin")) return LoadingModList.get().getModFileById("extra_mod_integrations_irons_spellbooks") != null;
         boolean glass = LoadingModList.get().getModFileById("weatherglass") != null;
         boolean iris = LoadingModList.get().getModFileById("iris") != null;
         if (mixin.endsWith("FastModelsEmfMixin")) return LoadingModList.get().getModFileById("entity_model_features") != null;
-        if (mixin.endsWith("DioramaFacesMixin")) return LoadingModList.get().getModFileById("diorama") != null;
+        if (mixin.contains(".Diorama")) return LoadingModList.get().getModFileById("diorama") != null;
         if (mixin.endsWith("FastModelsBufferMixin")) return iris && LoadingModList.get().getModFileById("sodium") != null;
         if (!iris && (mixin.endsWith("IrisLightShapesMixin") || mixin.endsWith("LateDrawsMixin") || mixin.endsWith("IrisEclipseUniformMixin") || mixin.endsWith("AtmosphericsEclipseMixin") || mixin.endsWith("AtmosphericsPackTypeMixin") || mixin.endsWith("AtmosphericsMistMixin") || mixin.endsWith("AtmosphericsRealShadersMixin"))) return false;
         if (mixin.contains(".Irons")) return LoadingModList.get().getModFileById("irons_spellbooks") != null;

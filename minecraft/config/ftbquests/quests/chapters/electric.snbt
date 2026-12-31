@@ -1043,9 +1043,10 @@
 			shape: "diamond"
 			tasks: [
 				{
+					count: 32L
 					id: "14C6CA3BC7B0406C"
 					item: {
-						count: 32
+						count: 1
 						id: "oreganized:glance"
 					}
 					type: "item"
@@ -1087,9 +1088,10 @@
 			shape: "diamond"
 			tasks: [
 				{
+					count: 64L
 					id: "498A8FF105723A19"
 					item: {
-						count: 64
+						count: 1
 						id: "minecraft:nether_bricks"
 					}
 					type: "item"

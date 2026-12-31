@@ -840,9 +840,10 @@
 			]
 			tasks: [
 				{
+					count: 4L
 					id: "4E8E0F9738412039"
 					item: {
-						count: 4
+						count: 1
 						id: "upfall:fold_shard"
 					}
 					type: "item"

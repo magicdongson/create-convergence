@@ -42,7 +42,7 @@ public final class Classes {
     static final TagKey<DamageType> MAGIC = TagKey.create(Registries.DAMAGE_TYPE, id("magic"));
 
     public Classes() {
-        for (Class<?> c : new Class<?>[]{Combat.class, Mana.class, Bosses.class, Gear.class, Slots.class, Ammunition.class}) NeoForge.EVENT_BUS.register(c);
+        for (Class<?> c : new Class<?>[]{Combat.class, Mana.class, Bosses.class, Gear.class, Slots.class, Ammunition.class, Claws.class}) NeoForge.EVENT_BUS.register(c);
     }
 
     static ResourceLocation id(String path) { return ResourceLocation.fromNamespaceAndPath(ID, path); }

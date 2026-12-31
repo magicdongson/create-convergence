@@ -79,6 +79,8 @@ public final class Combine {
         bus.addListener(CurioPowers::setup);
         var game = NeoForge.EVENT_BUS;
         game.addListener(Later::tick);
+        game.addListener(Mods::anvil);
+        game.addListener(Mods::grindstone);
         game.addListener(Later::stopped);
         game.addListener(EventPriority.LOWEST, Hits::attack);
         game.addListener(EventPriority.LOWEST, Hits::dealt);

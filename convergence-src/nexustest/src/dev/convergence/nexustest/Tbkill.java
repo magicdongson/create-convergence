@@ -25,7 +25,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.neoforged.fml.ModList;
 
-/** Shots of Throwback's own bows and guns with and without the ranged number, and a real death of each of its bosses with what it leaves. */
+/** Shots of Throwback's own bows with and without the ranged number, and a real death of each of its bosses with what it leaves. */
 final class Tbkill {
     /** what left the bow: the damage it carries (times its speed is what it does; the speed of pellets varies) */
     private static final List<Double> SHOTS = java.util.Collections.synchronizedList(new ArrayList<>());
@@ -37,7 +37,7 @@ final class Tbkill {
             log("shot " + BuiltInRegistries.ENTITY_TYPE.getKey(a.getType()) + " base " + f(a.getBaseDamage()) + " speed " + f(a.getDeltaMovement().length()) + " critical " + a.isCritArrow() + " ranged " + f(p.getAttributeValue(BuiltInRegistries.ATTRIBUTE.getHolder(ResourceLocation.parse("throwback:ranged_damage")).orElseThrow())) + " own " + a.getPersistentData().getBoolean("classes:own_ranged"));
         });
         srv(p -> { p.setGameMode(GameType.SURVIVAL); p.setInvulnerable(true); p.teleportTo(p.serverLevel(), o.getX() + .5, o.getY(), o.getZ() + .5, 0, 0); });
-        for (String s : List.of("minecraft:bow", "throwback:wooden_slingshot", "throwback:thunderbow", "throwback:netherite_repeater", "throwback:blood_gold_repeater", "throwback:big_iron", "throwback:musket", "throwback:scattergun")) {
+        for (String s : List.of("minecraft:bow", "throwback:wooden_slingshot", "throwback:thunderbow", "throwback:netherite_repeater", "throwback:blood_gold_repeater")) {
             double plain = shoot(o, s, 0, hurt), more = shoot(o, s, 0.5, hurt);
             log(s + ": target lost " + f(plain) + ", with 50% ranged damage " + f(more));
             if (!s.equals("minecraft:bow")) { check(s + " shoots " + f(PLAIN[0]) + ", with 50% ranged damage " + f(PLAIN[1]) + ", and hits", plain > 0 && more > 0 && Math.abs(PLAIN[1] / PLAIN[0] - 1.5) < 0.03); continue; }
@@ -57,7 +57,7 @@ final class Tbkill {
             p.getInventory().clearContent(); p.getInventory().selected = 0;
             p.setItemInHand(InteractionHand.MAIN_HAND, item(id, 1));
             int slot = 9;
-            for (String a : List.of("minecraft:arrow", "throwback:musket_balls", "throwback:rock")) p.getInventory().setItem(slot++, item(a, 64));
+            for (String a : List.of("minecraft:arrow", "throwback:rock")) p.getInventory().setItem(slot++, item(a, 64));
             var a = p.getAttribute(BuiltInRegistries.ATTRIBUTE.getHolder(ResourceLocation.parse("throwback:ranged_damage")).orElseThrow());
             var name = ResourceLocation.parse("nexustest:shot"); a.removeModifier(name); if (ranged > 0) a.addTransientModifier(new AttributeModifier(name, ranged, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
             p.getAttribute(BuiltInRegistries.ATTRIBUTE.getHolder(ResourceLocation.parse("throwback:critical_strike_chance")).orElseThrow()).setBaseValue(0);

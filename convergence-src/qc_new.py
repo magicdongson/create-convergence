@@ -122,4 +122,10 @@ chapter("animals", "&2Naturalist", N + "antler", "world", "47 animals: what they
       "&eElephant, mammoth&r: five cakes. Grown up, it takes a saddle and a chest with 25 slots.\n"
       "---\nThe same food heals a pet. A dye changes the colour of your bear, bird, duck, capybara, hedgehog, lizard or ostrich.\n&eAnts&r: set down a &6Queen Ant&r and the hill she builds is yours. Its workers defend you nearby.",
       "an.pets", 6, -2, opt=True),
+    Q("an.bear", "adv:convergence:bear_friend", "Bear With Me", "Tame a Bear or a Black Bear. Only a baby listens, and its parents attack, so get it alone. Feed it salmon, venison, honeycomb or sweet berries: each has a 1 in 3 chance. Grown up, it guards you.",
+      "an.pets", 6, 0, sub="Only as a baby", icon=N + "fur", xp=40),
+    Q("an.bearhide", "item:beararmor:hide_bear_armor", None, "Two bear furs and four leather. Right-click your own grown bear to put it on. It gives 4 armor and holds 160 points of damage; each blow wears it by a quarter of its damage.\n"
+      "Leather or fur on the bear mends a quarter. Shears take the armor off. If the bear dies, the armor drops.\n@recipe:beararmor:hide_bear_armor\n"
+      "---\nFive iron plates around it make &6Iron Bear Armor&r: 7 armor, 320 points. Steel and Netherite follow in Lead, Silver and Alloys.\n@recipe:beararmor:iron_bear_armor",
+      ["an.bear", "an.fur"], 6, 4, xp=40, nxt="al.bear"),
 ], xp=25, accent=(150, 200, 90), icons=[N + "antler", N + "butterfly"])

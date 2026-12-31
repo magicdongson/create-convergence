@@ -30,7 +30,7 @@ final class Tbswing {
         for (String s : List.of("dark_blade", "enchanted_sword")) wall("throwback:" + s);
         for (var w : data.entrySet()) one(w.getKey(), w.getValue().getAsJsonArray().get(0).getAsDouble(), w.getValue().getAsJsonArray().get(1).getAsDouble());
         for (String s : List.of("ruby_tool_sword", "ruby_tool_axe", "ruby_tool_pickaxe", "ruby_tool_shovel", "ruby_tool_hoe", "blood_gold_pickaxe", "blood_gold_shovel", "blood_gold_hoe")) one("throwback:" + s, -1, -1);
-        for (String s : List.of("wooden_slingshot", "thunderbow", "netherite_repeater", "big_iron", "musket", "scattergun", "copper_wand", "the_seer", "soul_tome")) picture("throwback:" + s);
+        for (String s : List.of("wooden_slingshot", "thunderbow", "netherite_repeater", "copper_wand", "the_seer", "soul_tome")) picture("throwback:" + s);
     }
 
     private static void clear() { srv(p -> { for (var e : p.serverLevel().getEntities(p, p.getBoundingBox().inflate(48))) e.discard(); }); hurt.clear(); times.clear(); }
@@ -66,9 +66,9 @@ final class Tbswing {
         run(() -> mc.options.setCameraType(CameraType.FIRST_PERSON));
     }
 
-    /** The five whose model files gave errors or warnings in the log: a real model in the hand and a picture of their own in the hotbar. */
+    /** Those whose model files gave errors or warnings in the log: a real model in the hand and a picture of their own in the hotbar. */
     private static void models() {
-        var all = List.of("eviscerator", "big_iron", "blood_gold_spear", "musket", "scattergun", "storm_spear");
+        var all = List.of("eviscerator", "blood_gold_spear", "storm_spear");
         for (String s : all) {
             String got = client(() -> { var m = mc.getItemRenderer().getModel(item("throwback:" + s, 1), mc.level, mc.player, 0); var none = mc.getModelManager().getMissingModel();
                 int quads = 0; var hand = m.applyTransform(net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, new com.mojang.blaze3d.vertex.PoseStack(), false);

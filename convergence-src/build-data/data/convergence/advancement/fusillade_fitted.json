@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "id": "combine:fusillade"
+    },
+    "title": "Made to Measure",
+    "description": "Fit a modifier in the Fusillade",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "fitted": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "combine:fusillade",
+            "predicates": {
+              "minecraft:container": {
+                "items": {
+                  "size": {
+                    "min": 1
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

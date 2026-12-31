@@ -88,5 +88,6 @@ plus patches that change the originals on your own PC. The website links to ever
 - [Torrezx-Blaze rework](https://modrinth.com/resourcepack/torrezx-blaze-rework/version/Kruyzpll)
 - [Effect Icons Recrafted](https://modrinth.com/resourcepack/effect-icons-recrafted/version/JOiXulBp)
 - [Eclipse shader](https://github.com/Merlin1809/Eclipse-Shader/tree/e89e6c6eda248ae946480bd131db1b2a0a0f5c9e)
+- [Complementary Shaders - Unbound](https://modrinth.com/shader/complementary-unbound/version/r5.10.1) and [Reimagined](https://modrinth.com/shader/complementary-reimagined/version/r5.10.1), two other shaders to choose from, unchanged
 
 Are you an author and something here is not right? Please open an issue, and we will fix or remove it.

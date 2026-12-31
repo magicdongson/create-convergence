@@ -41,8 +41,14 @@ public final class OnTheBack {
 
     /** A straw hat in a Curios slot is as wide as a helmet and sat inside it. The helmet is not drawn under the hat; it still protects. */
     public static boolean hat(LivingEntity e) {
-        return on && !e.getItemBySlot(EquipmentSlot.HEAD).isEmpty() && CuriosApi.getCuriosInventory(e)
-                .map(h -> h.findCurios(s -> BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().contains("straw_hat")).stream().anyMatch(r -> r.slotContext().visible())).orElse(false);
+        return on && CURIOS && !e.getItemBySlot(EquipmentSlot.HEAD).isEmpty() && Hat.worn(e);
+    }
+    private static final boolean CURIOS = net.neoforged.fml.ModList.get().isLoaded("curios");
+    private static final class Hat {
+        static boolean worn(LivingEntity e) {
+            return CuriosApi.getCuriosInventory(e)
+                    .map(h -> h.findCurios(s -> BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().contains("straw_hat")).stream().anyMatch(r -> r.slotContext().visible())).orElse(false);
+        }
     }
 
     /** Hangs the items of the hotbar on the outside of the backpack or backtank instead of inside it. */

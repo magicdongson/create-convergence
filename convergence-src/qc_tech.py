@@ -18,7 +18,7 @@ chapter("storage", "&bBrass Terminal Storage", BT + "storage_terminal", "tech", 
     Q("t.terminal", "item:" + BT + "storage_terminal", None, "Place it against a link. Type a name to find an item, or &7@create&r for everything from Create. Shift-click puts things away, and one button stores your whole bag.\n"
       "@recipe:brassterminal:storage_terminal\n"
       "@img:st_terminal", ["t.link", "b.precision"], 4, -1.5, size=1.5, sh="gear", sub="Diamond tier", xp=200),
-    Q("t.crafting", "item:" + BT + "crafting_terminal", None, "Turn your terminal into one with a crafting grid. It takes what it needs from your chests and fills the grid again after each craft.\n"
+    Q("t.crafting", "item:" + BT + "crafting_terminal", None, "Turn your terminal into one with a crafting grid. One click makes one and fills the grid again from your chests. &eShift-click&r makes everything the grid holds and takes nothing more out of storage, so lay out as much as you want to use.\n"
       "@recipe:brassterminal:crafting_terminal",
       ["t.terminal", "b.crafter"], 6, -1.5, size=1.25, xp=150),
     Q("t.pipe", "item:" + BT + "storage_pipe", None, "Carries the network where you do not want a row of boxes. Pipes join by themselves. Use a Wrench on a side to shut it, so two lines can run side by side.\n"

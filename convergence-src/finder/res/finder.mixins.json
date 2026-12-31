@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.convergence.finder.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["EmiSearchMixin", "CompiledQueryMixin"],
+  "injectors": {"defaultRequire": 1}
+}

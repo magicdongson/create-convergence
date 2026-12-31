@@ -7,7 +7,7 @@
         --baseline F   compare with this file (default docs/progression-rework/qa/baseline.json)
         --progress     a build half way: exit 0 when only things fail that failed in the baseline too
         --model        test the plan, not the build: applies the agreed gate changes to the recipe graph (gates only)
-        --only a,b     ids gates loops conflicts chances rulings quests route decisions ("decisions" alone needs no build and takes a second)
+        --only a,b     ids gates loops conflicts chances rulings quests book route decisions ("decisions" alone needs no build and takes a second)
         --index        also write decisions/INDEX.md from everyone's log; for the lead, after a merge
 
 Finds the mods folder and Prism's data folder itself; PACK_MODS and PRISM_DATA overrule that. Exit 0: everything passed. 1: something failed. 2: a check could not run.
@@ -18,7 +18,7 @@ import argparse, collections, contextlib, glob, hashlib, io, json, os, re, shuti
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 SRC = os.path.join(ROOT, "convergence-src")
-CHECKS = ["ids", "gates", "loops", "conflicts", "chances", "rulings", "quests", "route", "decisions"]
+CHECKS = ["ids", "gates", "loops", "conflicts", "chances", "rulings", "quests", "book", "route", "decisions"]
 LEAST_FREE = 1.2e9   # bytes; no further job starts below this
 PEAK = 0.55e9        # what one job takes at most (measured: 520 MB)
 
@@ -385,7 +385,7 @@ def sandbox(work, name, build, art):
     skip = shutil.ignore_patterns("classes", "*.jar", "src", "res", "__pycache__", ".cache", "build-data", "supergear-design", *([] if art else ["*.png"]))
     shutil.copytree(SRC, os.path.join(d, "convergence-src"), ignore=skip)
     os.makedirs(os.path.join(d, "convergence-src", "combine", "res"))   # the chapter reads the list of weapons that the mod reads too
-    shutil.copy(os.path.join(SRC, "combine", "res", "combine_fusions.json"), os.path.join(d, "convergence-src", "combine", "res"))
+    for x in ("combine_fusions.json", "gun_modifiers.json"): shutil.copy(os.path.join(SRC, "combine", "res", x), os.path.join(d, "convergence-src", "combine", "res"))
     bd = os.path.join(d, "convergence-src", "build-data"); os.makedirs(bd)
     if art:
         # the quest pictures are drawn again; copying them would only cost time
@@ -482,7 +482,7 @@ def main():
     def ids():
         import expected
         src = sandbox(work, "b", build, True); bad = {}; q = None; unused = [0]
-        if "quests" in want or "ids" in want:
+        if {"quests", "ids", "book"} & set(want):
             r = jobs.run("flow", os.path.join(src, "tools", "quest_flow.py"), cwd=src)
             if r["exit"] != 0: fail("quest_flow", r)
             else:
@@ -499,6 +499,18 @@ def main():
             r = jobs.run("book_made", os.path.join(src, "gen_quests.py"), out, refs, cwd=src)
             if r["exit"] != 0 or not os.path.exists(refs): fail("gen_quests", r)
             else: q = refs
+        if "book" in want and q:                         # the finished book against the pack; quest_audit.py says what it looks at
+            to = os.path.join(work, "book.json")
+            r = jobs.run("quest_audit", os.path.join(HERE, "quest_audit.py"), build, out, "--json", to)
+            if r["exit"] != 0 or not os.path.exists(to): fail("quest_audit", r)
+            else:
+                b = json.load(open(to, encoding="utf-8"))
+                res["book"] = {"bad": {f"{i} {what}": f"{name} ({i}): {what}: {why}" for i, name, what, why, _ in b["found"]}, "note": b["note"], "seconds": r["seconds"]}
+                to = os.path.join(work, "paths.json")    # asked twice, rewards that skip a step, chapters cut off
+                r = jobs.run("quest_paths", os.path.join(HERE, "quest_paths.py"), build, out, "--json", to)
+                if r["exit"] != 0 or not os.path.exists(to): fail("quest_paths", r)
+                else:
+                    b = json.load(open(to, encoding="utf-8")); res["book"]["bad"].update({f"{k} {name} {what}": f"{name}: {k}: {what}" for k, name, what in b["found"]}); res["book"]["note"] += "; " + b["note"]
         if "ids" in want:
             r = jobs.run("validate", os.path.join(src, "validate.py"), build, *([q] if q else []), cwd=src)
             if r["exit"] not in (0, 1) or "registry:" not in r["text"]: return fail("validate", r)
@@ -507,7 +519,7 @@ def main():
     todo = []
     if {"gates", "conflicts", "chances", "rulings", "quests", "route"} & set(want): todo.append(model)
     if "loops" in want: todo += [lambda: loops(False), lambda: loops(True)]
-    if {"ids", "quests"} & set(want): todo.append(ids)
+    if {"ids", "quests", "book"} & set(want): todo.append(ids)
 
     def guard(f):
         try: f()

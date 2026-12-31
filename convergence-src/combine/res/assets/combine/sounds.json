@@ -604,16 +604,24 @@
   "subtitle": "subtitles.combine.shot",
   "sounds": [
    {
-    "name": "combine:shot/fusillade1"
+    "name": "combine:shot/fusillade1",
+    "volume": 0.72
    },
    {
-    "name": "combine:shot/fusillade2"
+    "name": "combine:shot/fusillade2",
+    "volume": 0.72
    },
    {
-    "name": "combine:shot/fusillade3"
+    "name": "combine:shot/fusillade3",
+    "volume": 0.72
    },
    {
-    "name": "combine:shot/fusillade4"
+    "name": "combine:shot/fusillade4",
+    "volume": 0.72
+   },
+   {
+    "name": "combine:shot/fusillade5",
+    "volume": 0.72
    }
   ]
  },
@@ -621,16 +629,24 @@
   "subtitle": "subtitles.combine.shot",
   "sounds": [
    {
-    "name": "combine:shot/doomspeaker1"
+    "name": "combine:shot/doomspeaker1",
+    "volume": 0.85
    },
    {
-    "name": "combine:shot/doomspeaker2"
+    "name": "combine:shot/doomspeaker2",
+    "volume": 0.85
    },
    {
-    "name": "combine:shot/doomspeaker3"
+    "name": "combine:shot/doomspeaker3",
+    "volume": 0.85
    },
    {
-    "name": "combine:shot/doomspeaker4"
+    "name": "combine:shot/doomspeaker4",
+    "volume": 0.85
+   },
+   {
+    "name": "combine:shot/doomspeaker5",
+    "volume": 0.85
    }
   ]
  },
@@ -638,16 +654,45 @@
   "subtitle": "subtitles.combine.shot",
   "sounds": [
    {
-    "name": "combine:shot/horizon1"
+    "name": "combine:shot/horizon1",
+    "volume": 0.75
    },
    {
-    "name": "combine:shot/horizon2"
+    "name": "combine:shot/horizon2",
+    "volume": 0.75
    },
    {
-    "name": "combine:shot/horizon3"
+    "name": "combine:shot/horizon3",
+    "volume": 0.75
    },
    {
-    "name": "combine:shot/horizon4"
+    "name": "combine:shot/horizon4",
+    "volume": 0.75
+   },
+   {
+    "name": "combine:shot/horizon5",
+    "volume": 0.75
+   }
+  ]
+ },
+ "shot.quiet": {
+  "subtitle": "subtitles.combine.shot",
+  "sounds": [
+   {
+    "name": "combine:shot/quiet1",
+    "volume": 0.8
+   },
+   {
+    "name": "combine:shot/quiet2",
+    "volume": 0.8
+   },
+   {
+    "name": "combine:shot/quiet3",
+    "volume": 0.8
+   },
+   {
+    "name": "combine:shot/quiet4",
+    "volume": 0.8
    }
   ]
  },

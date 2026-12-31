@@ -90,7 +90,9 @@ chapter("thaum", "&bThaumaturge", "thaumaturge:thaumonomicon", "magic", "Aspects
       "Too much of anything turns into flux, so go slowly.", "th.meter", 6, 1.5, size=1.25),
     Q("th.brass", "item:create:brass_ingot", "Alchemical Brass", "Copper in the &6Crucible&r with some Instrumentum turns into brass. It is the same brass that Create mixes from copper and zinc, so every machine takes it.", "th.crucible", 8, 3),
     Q("th.thaumium", "item:thaumaturge:ingot_thaumium", None, "Study &eMetallurgy&r in your book. Then boil the right aspects in the crucible and throw in an iron ingot. It is harder than iron and loves enchantments.", "th.crucible", 8, 1.5, size=1.25, sh="hexagon", xp=70),
-    Q("th.void", "item:thaumaturge:ingot_void", None, "Throw a Void Seed into the crucible with the right aspects. The metal mends itself, but it comes from a bad place and it &cwarps&r your mind. The &5Void Eye&r takes two ingots.", "th.thaumium", 10, 1.5, sh="hexagon"),
+    Q("th.void", "item:thaumaturge:ingot_void", None, "The metal mends itself, but it comes from a bad place and it &cwarps&r your mind. The &5Void Eye&r takes two ingots.\n"
+      "---\nThe crucible makes &cno ingot&r before your Thaumonomicon knows how. The way there: read the book the Crimson cultists carry, learn &eDiscovering Auromancy&r and &eAlchemical Metallurgy&r, and look at a Void Seed through your &eThaumometer&r. That opens &5Delving into the Eldritch&r and then &5Void Seeds&r.\n"
+      "Now boil 10 Metallum and 5 Vitium and throw in the seed.", "th.thaumium", 10, 1.5, sh="hexagon"),
     Q("th.armor", "item:thaumaturge:thaumium_chest", "Thaumium armor", "Eight thaumium in the Mechanical Crafter. Better than iron, and it takes strong enchantments well.", "th.thaumium", 10, 3),
     Q("th.tube", "item:thaumaturge:tube", None, "Lay these between alembics and jars. They carry aspects as pipes carry water.", "th.crucible", 8, 0, opt=True),
     Q("th.jar", "item:thaumaturge:jar_normal", None, "Keeps one kind of aspect. Put a label on it so nothing else gets in.", "th.tube", 10, -0.5, opt=True),
@@ -214,9 +216,11 @@ chapter("artifice", "&6Iron's Artifice", "irons_artifice:mechanical_components",
     Q("ia.six", "item:irons_artifice:six_shooter", None, "Six quick shots before you reload. It is best up close.", "ia.mech", 4, 3),
     Q("ia.blunder", "item:irons_artifice:blunderbuss", None, "Fires a cloud of shot. Let them come near, then pull the trigger.", "ia.musket", 6, 1.5, opt=True),
     Q("ia.mech", "item:irons_artifice:mechanical_components", None, "A block of iron, chains and redstone around your first parts. The fast guns need this.", "ia.flint", 6, 3, size=1.25),
-    Q("ia.rifle", "item:irons_artifice:clockwork_rifle", None, "Netherite, steel and Clockwork Components in the Mechanical Crafter. It fires again and again, far and hard: the best gun of this chapter.", ["ia.mech", "e.cap"], 8, 3, size=1.5, sh="gear", xp=100),
+    Q("ia.rifle", "item:irons_artifice:clockwork_rifle", None, "Netherite, steel and Clockwork Components in the Mechanical Crafter. It fires again and again, far and hard: the best gun of this chapter.", ["ia.mech", "e.cap", "ie.steel"], 8, 3, size=1.5, sh="gear", xp=100),
     Q("ia.lead", "item:irons_artifice:lead_core_modifier", None, "Hold a gun and press &eAlt + X&r to fit it. Lead hits harder. There are more to find and make: steel core, voltaic core, soulfire coin and fairy dust.", "ia.bullet", 6, -3, opt=True),
     Q("ia.hat", "item:irons_artifice:cowboy_hat", None, "Two bullets on a leather cap. There is a tricorne as well. Yee.", "ia.bullet", 0, 3, opt=True),
-    Q("ia.gunslinger", "kill:irons_artifice:gunslinger", None, "They hunt in groups. Take cover, wait until they reload and strike then. They carry powder and gun parts.", "ia.musket", 8, 0, opt=True),
-    Q("ia.illificer", "kill:irons_artifice:illificer", None, "An illager with a gun and no patience. Bring a shield and get close fast.", "ia.gunslinger", 10, 0, size=1.25, hvis=True),
+    # not the Gunslinger: that creature is in the mod, but nothing ever brings it into a world
+    Q("ia.gunslinger", "kill:minecraft:drowned~{DeathLootTable:'irons_artifice:entities/drowned_pirate'}", "Drowned Pirates", "Some treasure is still guarded. Open a chest of &6buried treasure&r, the treasure chest of a &6shipwreck&r or the chest of a big &6ocean ruin&r, and one time in four its dead crew comes back for it, guns in hand.\n"
+      "Take cover, wait until they reload and strike then. They carry powder, emeralds, gold and now and then a diamond.", "ia.musket", 8, 0, opt=True, icon="irons_artifice:tricorne"),
+    Q("ia.illificer", "kill:irons_artifice:illificer", None, "An illager with a gun and no patience. He leads about every second &6illager patrol&r and comes along on raids. Bring a shield and get close fast.", "ia.gunslinger", 10, 0, size=1.25, hvis=True),
 ], xp=40, accent=(200, 150, 90), icons=["irons_artifice:clockwork_rifle", "irons_artifice:flintlock"])

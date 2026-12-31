@@ -506,7 +506,7 @@
   "effect.legendary_monsters.chorus_infection.description": "Marks you as infected by chorus; no effect of its own in this version.",
   "effect.legendary_monsters.freeze.description": "Marks you as frozen; no effect of its own in this version.",
   "effect.legendary_monsters.soul_fracture.description": "Lowers your maximum health by 20%% per level.",
-  "effect.legendary_monsters.bleeding.description": "Marks you as bleeding; no effect of its own in this version.",
+  "effect.legendary_monsters.bleeding.description": "Lose 0.5 health a second per level, through armor. Claws hurt you more.",
   "effect.legendary_monsters.soul_rage.description": "+6 armor, +1 armor toughness and +0.5 attack speed per level.",
   "effect.legendary_monsters.stun.description": "You cannot walk or jump, and attacks recover more slowly. Stunned mobs cannot attack.",
   "effect.legendary_monsters.fear.description": "Marks you as afraid; no effect of its own.",

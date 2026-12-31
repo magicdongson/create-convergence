@@ -25,7 +25,7 @@ chapter("castforge", "&6Cast and Forge", W + "iron_pickaxe_head", "tech", "Creat
     Q("cw.shape", f"item:{W}pickaxe_head_pattern", "Head Patterns", "Cut a Blank Pattern in a &6Stonecutter&r: sword, pickaxe, axe, shovel, hoe, katana, glaive, mace, hammer or ingot. "
       "The cast takes the place of the pattern, so each head uses one.", "cw.pattern", 4, 2),
     Q("cw.molten", f"item:{W}molten_iron_bucket", "Molten Metal", "Melt ingots in a &6Mechanical Mixer&r: one ingot gives 100 mB. "
-      "A hot &6Firebox&r under the Basin melts copper, zinc, iron, gold, silver and bronze. Brass and steel need a &6heated&r Blaze Burner; &cnetherite needs a superheated one&r.\n@img:st_firebox",
+      "A hot &6Firebox&r or any &6Blaze Burner&r under the Basin melts copper, zinc, iron, gold, silver and bronze. Brass and steel need a &6fed&r Blaze Burner; &cnetherite needs a superheated one&r.\n@img:st_firebox",
       ["cw.intro", "b.mixer", "b.firebox"], 2, 4, size=1.25, sh="hexagon", xp=60),
     Q("cw.ingot", f"item:{W}ingot_pattern", "Ingot Casts", "Fill an Ingot pattern to turn spare molten metal back into ingots.", ["cw.molten", "cw.shape"], 2, 6, opt=True, hide=True),
     Q("cw.head", f"item:{W}iron_pickaxe_head", "Casting a Head", "Put a pattern under a &6Spout&r on a Depot or belt and pipe in molten metal. Pickaxe, axe, katana, glaive, mace and hammer heads take 300 mB, "
@@ -102,6 +102,10 @@ chapter("metals", "&7Lead, Silver and Alloys", OG + "silver_mirror", "world", "O
     Q("al.casing", f"item:{AL}bronze_casing", None, "Bronze on a stripped log, like Create's own casings. Shafts and cogwheels can be encased in bronze or steel.", "al.bronze", -4.5, -4, opt=True),
     Q("al.steel", "check", "Steel Building Kit", "Steel makes tools, armor, a knife, a fishing rod, horse armor, and blocks like catwalks, bars, mesh fences, scaffolding, ladders and doors. "
       "A redstone torch on a steel door makes a Locked Steel Door. EMI shows which steel recipes this pack allows.", "al.forge", -4.5, 2, icon=AL + "steel_bars", opt=True, xp=30),
+    Q("al.bear", "item:beararmor:steel_bear_armor", None, "Work four steel ingots around &6Iron Bear Armor&r in the Alloy Forge. 10 armor, 1 toughness and 560 points before it breaks. A steel plate on the bear mends a quarter.\n"
+      "@card:beararmor:steel_bear_armor", ["al.forge", "ie.steel", "an.bearhide"], -2.5, 2, xp=80),
+    Q("al.bearnether", "item:beararmor:netherite_bear_armor", None, "Put an upgrade template, the Steel Bear Armor and a netherite ingot in a Smithing Table. 13 armor, 3 toughness, 900 points, and blows push your bear back less. A netherite ingot mends a quarter.\n"
+      "@card:beararmor:netherite_bear_armor", ["al.bear", "e.netherite"], -2.5, 4, size=1.25, xp=120),
 ], xp=30, accent=(170, 175, 200), icons=[OG + "silver_mirror", AL + "bronze_bell"])
 
 # ================================================================== LEGENDARY MONSTERS

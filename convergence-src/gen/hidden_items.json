@@ -324,5 +324,11 @@
 "throwback:whisperwood_planks": "for a dungeon that the mod does not have yet, no source",
 "throwback:bandage": "Legendary Survival Overhaul's bandage takes its place",
 "throwback:reptile_meat": "Flavor Buffs' raw reptile meat takes its place",
-"throwback:cooked_reptile_meat": "Flavor Buffs' cooked reptile meat takes its place"
+"throwback:cooked_reptile_meat": "Flavor Buffs' cooked reptile meat takes its place",
+"throwback:musket": "retired, Iron's Artifice's Clockwork Rifle takes its place",
+"throwback:big_iron": "retired, Iron's Artifice's Six Shooter takes its place",
+"throwback:scattergun": "retired, Iron's Artifice's Blunderbuss takes its place",
+"throwback:musket_balls": "retired, only for the retired guns",
+"throwback:diamond_bullets": "retired, only for the retired guns",
+"throwback:ap_rounds": "retired, only for the retired guns"
 }

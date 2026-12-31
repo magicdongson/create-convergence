@@ -675,9 +675,10 @@
 			size: 1.25d
 			tasks: [
 				{
+					count: 2L
 					id: "7D2613A609B6EBBF"
 					item: {
-						count: 2
+						count: 1
 						id: "create:crushing_wheel"
 					}
 					type: "item"
@@ -917,9 +918,10 @@
 			shape: "diamond"
 			tasks: [
 				{
+					count: 64L
 					id: "3FD18A08ADEBB9B4"
 					item: {
-						count: 64
+						count: 1
 						id: "minecraft:deepslate"
 					}
 					type: "item"

@@ -103,9 +103,10 @@
 			]
 			tasks: [
 				{
+					count: 2L
 					id: "05BFC25EE6970BF6"
 					item: {
-						count: 2
+						count: 1
 						id: "minecraft:string"
 					}
 					type: "item"
@@ -147,9 +148,10 @@
 			shape: "diamond"
 			tasks: [
 				{
+					count: 5L
 					id: "38576BD50316589E"
 					item: {
-						count: 5
+						count: 1
 						id: "minecraft:nether_wart"
 					}
 					type: "item"
@@ -279,9 +281,10 @@
 			]
 			tasks: [
 				{
+					count: 2L
 					id: "5528E770341D0F6C"
 					item: {
-						count: 2
+						count: 1
 						id: "minecraft:stone_slab"
 					}
 					type: "item"
@@ -366,9 +369,10 @@
 			shape: "diamond"
 			tasks: [
 				{
+					count: 4L
 					id: "622A3E9581137C8D"
 					item: {
-						count: 4
+						count: 1
 						id: "minecraft:pointed_dripstone"
 					}
 					type: "item"

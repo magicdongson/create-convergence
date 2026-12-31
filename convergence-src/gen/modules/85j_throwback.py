@@ -44,6 +44,14 @@ def build(g):
             if m and set(values) & set(gone):
                 g.untag("item", f"{m[1]}:{m[2]}", sorted(set(values) & set(gone)))
 
+    # Create makes cutting recipes for every wood by its names while the game starts. Nature's Spirit's mahogany gets the same
+    # ones, so Throwback's go. Mod data lies above Create's own pack of them. A file and not g.disable: they are in no jar
+    m, sm, p = "mahogany_", "stripped_mahogany_", "mahogany_planks_to_mahogany_"
+    for n in [f"{m}{x}_to_{sm}{x}" for x in ("log", "wood")] + [f"{sm}{x}_to_{m}planks" for x in ("log", "wood")] + \
+             [p + x for x in "stairs slab fence fence_gate button pressure_plate".split()]:
+        g.file(f"data/create/recipe/cutting/runtime_generated/compat/throwback/{n}.json", {"neoforge:conditions": [{"type": "neoforge:false"}],
+               "type": "minecraft:crafting_shapeless", "ingredients": [{"item": "minecraft:barrier"}], "result": {"id": "minecraft:barrier"}})
+
     def swap(r):
         """The pack's own materials in a recipe of Throwback."""
         return json.loads(re.sub(r'"(throwback:[a-z_0-9]+)"', lambda m: f'"{gone.get(m[1], m[1])}"', json.dumps(r)))
@@ -112,18 +120,10 @@ def build(g):
         r["key"][next(k for k, v in r["key"].items() if v.get("item") == MC + "gold_ingot")] = {"item": "irons_spellbooks:arcane_ingot"}
         edit("mana_crystal_crafting", g.mechify(r))
 
-    # ammunition: by hand a few, by machine the full count
-    for n, needs, count, hand, heat in (("musket_balls", [MC + "iron_ingot"] * 2 + [MC + "gunpowder"], 16, 8, None),
-                                        ("diamond_bullets", [MC + "diamond", MC + "iron_ingot", MC + "gunpowder"], 16, 0, None),
-                                        ("ap_rounds", [MC + "netherite_scrap", MC + "quartz", MC + "gunpowder"], 16, 0, "heated")):
-        press(n, needs, T + n, count, heat)
-        if hand:
-            r = g.orig(f"{T}{n}_craft")
-            r["result"]["count"] = hand
-            edit(n + "_craft", r)
-        else:
-            g.disable(f"{T}{n}_craft")
-            done.add(f"{T}{n}_craft")
+    # its three guns are retired (throwbackfit/Retired.java), and nothing else shoots their bullets
+    for n in ("musket_balls", "diamond_bullets", "ap_rounds"):
+        g.disable(f"{T}{n}_craft")
+        done.add(f"{T}{n}_craft")
     g.write(C + "frostbite_arrow", g.shaped(["I", "S", "F"], {"I": T + "ice_shard", "S": MC + "stick", "F": MC + "feather"}, T + "frostbite_arrow_item", 4))  # it had no recipe
     r = g.orig(T + "pauldron_craft")
     r["key"] = {k: g.I("create:iron_sheet") for k in r["key"]}

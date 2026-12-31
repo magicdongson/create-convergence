@@ -252,7 +252,7 @@ final class Terminals {
         sleep(900);
         check("EMI's plus fills from storage: " + sat(c), sat(c).is(Items.STICK));
         quick(c); sleep(600);
-        check("shift-click on the result crafts: " + has(Items.STICK), has(Items.STICK) > 4);
+        check("shift-click on the result makes what lies in the grid, no more: " + has(Items.STICK), has(Items.STICK) == 4 && sat(c).isEmpty());
         check("same on both sides: " + desync(), desync().isEmpty());
         close();
         use(term);

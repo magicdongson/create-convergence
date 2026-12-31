@@ -1,0 +1,9 @@
+{
+  "item.beararmor.hide_bear_armor": "Hide Bear Armor",
+  "item.beararmor.iron_bear_armor": "Iron Bear Armor",
+  "item.beararmor.steel_bear_armor": "Steel Bear Armor",
+  "item.beararmor.netherite_bear_armor": "Netherite Bear Armor",
+  "beararmor.worn_by": "For a grown bear you have tamed",
+  "beararmor.not_yours": "Only a grown bear that you have tamed wears this",
+  "tag.item.beararmor.repairs_hide": "Repairs Hide Bear Armor"
+}

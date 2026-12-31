@@ -12,9 +12,9 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
-/** Throwback's bows, slingshots and guns do nothing until a key has chosen what to shoot, and again when that runs out. Now a shot chooses by itself; the key still changes it. */
+/** Throwback's bows and slingshots do nothing until a key has chosen what to shoot, and again when that runs out. Now a shot chooses by itself; the key still changes it. */
 final class Ammunition {
-    private static final TagKey<Item> SLINGSHOTS = tag("slingshots"), BOWS = tag("bows"), GUNS = tag("guns");
+    private static final TagKey<Item> SLINGSHOTS = tag("slingshots"), BOWS = tag("bows");
 
     private Ammunition() {}
 
@@ -25,7 +25,7 @@ final class Ammunition {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.getHand() != InteractionHand.MAIN_HAND) return;
         ItemStack held = e.getItemStack();
         var v = p.getData(ThrowbackModVariables.PLAYER_VARIABLES);
-        ItemStack now = held.is(SLINGSHOTS) ? v.ammoSlingshot : held.is(BOWS) ? v.ammoBow : held.is(GUNS) ? v.ammoGun : null;
+        ItemStack now = held.is(SLINGSHOTS) ? v.ammoSlingshot : held.is(BOWS) ? v.ammoBow : null;
         if (now == null || p.getCooldowns().isOnCooldown(held.getItem())) return;
         if (now.isEmpty() || !p.getInventory().contains(s -> ItemStack.isSameItemSameComponents(s, now))) AmmoSwitchOnKeyPressedProcedure.execute(p.level(), p);
     }

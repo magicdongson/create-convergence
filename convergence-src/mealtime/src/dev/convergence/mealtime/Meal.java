@@ -90,7 +90,7 @@ public final class Meal {
         base.set(ps.last().pose());
         float c = Mth.clamp((t - 0.1F) / 0.82F, 0, 0.9999F) * bites, f = c - (int) c;
         float near = ease(1 - Math.abs(f - 0.5F) * 2.4F);            // 1 when it is at the mouth
-        float eaten = boxed ? 0 : ((int) c + ease((f - 0.42F) / 0.12F)) / bites;
+        float eaten = ((int) c + ease((f - 0.42F) / 0.12F)) / bites; // of a vessel only its content, see Food.body
         switch (kind) {
             case BITE -> {
                 boolean both = food.solid() || food.share() > 0.42F && !food.flip;
@@ -132,7 +132,7 @@ public final class Meal {
             }
             case SIP -> {
                 place(0, Mth.lerp(near, -0.32F, -0.24F), Mth.lerp(near, -0.72F, -0.46F), 5 + (20 + 20 * t) * near, 0, 0, 0.42F);
-                hold(0, true, false);
+                hold(eaten, true, false);
                 Vector3f a = at(0.36F, -0.18F), b = at(-0.36F, -0.18F);
                 ps.popPose();
                 arm(side, a, 0.45F, -1.0F);
@@ -141,7 +141,7 @@ public final class Meal {
             case GULP -> {
                 float tip = ease((t - 0.1F) / 0.25F), gulp = Mth.sin(c * Mth.TWO_PI) * 0.012F * tip;
                 place(Mth.lerp(tip, 0.14F, 0.03F), Mth.lerp(tip, -0.32F, -0.2F) + gulp, Mth.lerp(tip, -0.74F, -0.5F), 5 + tip * (18 + 26 * t), -8 * (1 - tip), 8 + 14 * tip, 0.42F);
-                hold(0, true, false);
+                hold(eaten, true, false);
                 Vector3f a = at(0.2F, -0.2F);
                 ps.popPose();
                 arm(side, a, 0.5F, -1.0F);

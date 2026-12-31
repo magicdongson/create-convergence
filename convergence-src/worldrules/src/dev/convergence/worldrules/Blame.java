@@ -64,6 +64,9 @@ public final class Blame {
         return depth++;
     }
 
+    /** The entity whose turn it is, or null. An effect that has its turn is nobody's here. */
+    static Entity turn() { return depth > 0 && actors[depth - 1] instanceof Entity e ? e : null; }
+
     /** An effect acts on who has it. */
     public static void act(MobEffectInstance e, LivingEntity on, Runnable what) {
         if (!here(on)) { what.run(); return; }

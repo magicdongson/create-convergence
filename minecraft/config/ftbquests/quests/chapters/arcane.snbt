@@ -830,9 +830,10 @@
 			shape: "diamond"
 			tasks: [
 				{
+					count: 64L
 					id: "3004A3BBA1F0976C"
 					item: {
-						count: 64
+						count: 1
 						id: "ars_nouveau:sourcestone"
 					}
 					type: "item"

@@ -134,7 +134,7 @@
 					id: "22B685C4E0E2E2CA"
 					item: {
 						count: 1
-						id: "minecraft:lantern"
+						id: "minecraft:jack_o_lantern"
 					}
 					type: "item"
 				}
@@ -177,7 +177,7 @@
 					id: "2B658F882E2C5FC8"
 					item: {
 						count: 1
-						id: "minecraft:lantern"
+						id: "minecraft:jack_o_lantern"
 					}
 					type: "item"
 				}
@@ -276,7 +276,7 @@
 					id: "488C77B4CE485130"
 					item: {
 						count: 1
-						id: "minecraft:lantern"
+						id: "minecraft:jack_o_lantern"
 					}
 					type: "item"
 				}

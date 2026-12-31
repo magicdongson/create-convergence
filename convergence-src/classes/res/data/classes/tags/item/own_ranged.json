@@ -37,18 +37,6 @@
       "required": false
     },
     {
-      "id": "throwback:big_iron",
-      "required": false
-    },
-    {
-      "id": "throwback:musket",
-      "required": false
-    },
-    {
-      "id": "throwback:scattergun",
-      "required": false
-    },
-    {
       "id": "throwback:wooden_wand",
       "required": false
     },

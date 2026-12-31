@@ -21,10 +21,22 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.model.BakedModelWrapper;
 
 /** Weather Glass on framed glass. Only loaded when that mod is there. */
 public final class Films {
     private static RenderMaterial material;
+
+    /** Create puts the model that joins its glass around that of Weather Glass, whose films then were never drawn: once more around the whole. */
+    static void outermost(ModelEvent.ModifyBakingResult e) {
+        e.getModels().replaceAll((id, m) -> {
+            if (m instanceof FrapiGlassModel) return m;
+            for (BakedModel in = m; in instanceof BakedModelWrapper<?>; in = ((WeatherWrappedAccessor) in).links$original())
+                if (in instanceof FrapiGlassModel w) return new FrapiGlassModel(m, ((WeatherFilmsAccessor) (Object) w).links$films());
+            return m;
+        });
+    }
 
     /** The model of the glass without the weather on it, which would also draw the glass itself a second time. */
     static BakedModel bare(BakedModel m) { return m instanceof FrapiGlassModel w ? ((WeatherWrappedAccessor) (Object) w).links$original() : m; }

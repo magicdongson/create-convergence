@@ -134,6 +134,26 @@
    "url": "https://codeload.github.com/Merlin1809/Eclipse-Shader/zip/e89e6c6eda248ae946480bd131db1b2a0a0f5c9e",
    "licence": "LICENSE.md in the zip: (c) 2020 Chocapic13, all rights reserved"
   },
+  "complementary_unbound": {
+   "name": "Complementary Shaders - Unbound",
+   "page": "https://modrinth.com/shader/complementary-unbound/version/r5.10.1",
+   "version": "r5.10.1",
+   "file": "ComplementaryUnbound_r5.10.1.zip",
+   "size": 567670,
+   "sha1": "25b3b06a6101c1e401e1d4074beaa9b23fe77cc5",
+   "url": "https://cdn.modrinth.com/data/R6NEzAwj/versions/6R8q1g3h/ComplementaryUnbound_r5.10.1.zip",
+   "licence": "Complementary License Agreement 1.8: in a modpack only unchanged, from Modrinth or CurseForge, with credit"
+  },
+  "complementary_reimagined": {
+   "name": "Complementary Shaders - Reimagined",
+   "page": "https://modrinth.com/shader/complementary-reimagined/version/r5.10.1",
+   "version": "r5.10.1",
+   "file": "ComplementaryReimagined_r5.10.1.zip",
+   "size": 567666,
+   "sha1": "7fc947d1e7032616e39d6adf8a7c5e6fc171b807",
+   "url": "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip",
+   "licence": "Complementary License Agreement 1.8: in a modpack only unchanged, from Modrinth or CurseForge, with credit"
+  },
   "minecraft": {
    "name": "Minecraft 1.21.1",
    "page": "https://www.minecraft.net",
@@ -155,6 +175,14 @@
    ],
    "root": "Eclipse-Shader-Unstable/",
    "own": "^(Eclipse-Shader-Unstable/)?shaders/lib/convergence_eclipse\\.glsl$"
+  },
+  {
+   "file": "minecraft/shaderpacks/ComplementaryUnbound_r5.10.1.zip",
+   "original": "complementary_unbound"
+  },
+  {
+   "file": "minecraft/shaderpacks/ComplementaryReimagined_r5.10.1.zip",
+   "original": "complementary_reimagined"
   },
   {
    "file": "minecraft/resourcepacks/Ashen Bundle (dino magic).zip",

@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "dev.convergence.heralds.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": ["RadarMixin"],
+  "injectors": {"defaultRequire": 0}
+}

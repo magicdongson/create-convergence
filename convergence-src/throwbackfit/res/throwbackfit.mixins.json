@@ -2,6 +2,6 @@
   "required": true,
   "package": "dev.convergence.throwbackfit.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["LifeCrystalMixin", "ManaTickMixin", "BagGlowTickMixin", "WormTickMixin", "ZombieHandsMixin", "SkeletonHandsMixin", "HandDropsMixin"],
+  "mixins": ["LifeCrystalMixin", "ManaTickMixin", "BagGlowTickMixin", "WormTickMixin", "ZombieHandsMixin", "SkeletonHandsMixin", "HandDropsMixin", "SporeMixin"],
   "injectors": {"defaultRequire": 1}
 }

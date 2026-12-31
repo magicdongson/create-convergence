@@ -1,0 +1,6 @@
+{
+  "death.attack.classes.bleeding": "%1$s bled to death",
+  "death.attack.classes.bleeding.player": "%1$s bled to death while fighting %2$s",
+  "tooltip.classes.claws.chance": "Claws: %s%% chance to make a foe bleed for %s seconds, up to %s",
+  "tooltip.classes.claws.bonus": "+%s%% damage against bleeding foes"
+}

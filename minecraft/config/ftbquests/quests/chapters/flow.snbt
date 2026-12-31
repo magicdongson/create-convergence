@@ -13,15 +13,15 @@
 			image: "convergence:textures/quests/bn_flow.png"
 			rotation: 0.0d
 			width: 9.625d
-			x: 52.25d
+			x: 55.0d
 			y: -2.427d
 		}
 		{
 			height: 370.506d
 			image: "convergence:textures/quests/flowchart.png"
 			rotation: 0.0d
-			width: 124.25d
-			x: 52.25d
+			width: 130.667d
+			x: 55.0d
 			y: 157.788d
 		}
 	]
@@ -32,7 +32,7 @@
 			hide_dependency_lines: true
 			id: "61533B4BB17C1091"
 			linked_quest: "4C8B593C2AC9F143"
-			x: 51.5d
+			x: 54.25d
 			y: 6.75d
 			shape: "gear"
 			size: 1.5d
@@ -41,7 +41,7 @@
 			hide_dependency_lines: true
 			id: "65EFD5BAF89DE3AD"
 			linked_quest: "70F388AC2C89E12B"
-			x: 49.5d
+			x: 52.25d
 			y: 10.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -50,7 +50,7 @@
 			hide_dependency_lines: true
 			id: "37F45C910A95BCD8"
 			linked_quest: "7A1292E2A80E3E10"
-			x: 47.75d
+			x: 50.5d
 			y: 13.25d
 			shape: "gear"
 			size: 1.0d
@@ -59,7 +59,7 @@
 			hide_dependency_lines: true
 			id: "53ED26344AE0621D"
 			linked_quest: "6F65DCEBE64D4BCB"
-			x: 53.5d
+			x: 56.5d
 			y: 10.5d
 			shape: "gear"
 			size: 1.0d
@@ -68,7 +68,7 @@
 			hide_dependency_lines: true
 			id: "48DCF3D743A59618"
 			linked_quest: "119F382799E4BB4A"
-			x: 57.5d
+			x: 60.25d
 			y: 10.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -77,7 +77,7 @@
 			hide_dependency_lines: true
 			id: "580B2F48A4D26D2B"
 			linked_quest: "08C335993635BEB9"
-			x: 57.75d
+			x: 60.5d
 			y: 13.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -86,7 +86,7 @@
 			hide_dependency_lines: true
 			id: "5C6E8366B55DA30C"
 			linked_quest: "5E3A004D0BD984FF"
-			x: 57.5d
+			x: 60.25d
 			y: 6.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -95,7 +95,7 @@
 			hide_dependency_lines: true
 			id: "088B4074550D2D04"
 			linked_quest: "1AA3AFCD705170E5"
-			x: 51.0d
+			x: 54.0d
 			y: 13.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -104,7 +104,7 @@
 			hide_dependency_lines: true
 			id: "208CFAE72430D44D"
 			linked_quest: "07D66BC2E060A31B"
-			x: 46.75d
+			x: 49.5d
 			y: 16.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -113,7 +113,7 @@
 			hide_dependency_lines: true
 			id: "0E2CE825E8C79E54"
 			linked_quest: "690EFC4E9B1BF8BD"
-			x: 50.0d
+			x: 52.75d
 			y: 16.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -122,7 +122,7 @@
 			hide_dependency_lines: true
 			id: "71FA353011C07280"
 			linked_quest: "573A45A379CC504A"
-			x: 48.25d
+			x: 51.0d
 			y: 19.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -131,7 +131,7 @@
 			hide_dependency_lines: true
 			id: "05119C0B9C17C3A2"
 			linked_quest: "129897151367A9CD"
-			x: 48.25d
+			x: 51.0d
 			y: 22.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -140,7 +140,7 @@
 			hide_dependency_lines: true
 			id: "0222CC5DBE27851B"
 			linked_quest: "1C59219F03421FF8"
-			x: 53.5d
+			x: 56.25d
 			y: 16.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -149,7 +149,7 @@
 			hide_dependency_lines: true
 			id: "0A6F31A471ED2C83"
 			linked_quest: "30F8C7C4A9A87BE2"
-			x: 53.25d
+			x: 56.0d
 			y: 19.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -158,7 +158,7 @@
 			hide_dependency_lines: true
 			id: "5D10A1F4FE794A9D"
 			linked_quest: "428355192EA59B3E"
-			x: 54.5d
+			x: 57.25d
 			y: 13.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -167,7 +167,7 @@
 			hide_dependency_lines: true
 			id: "516642F632EBA13A"
 			linked_quest: "0D11BE5C8300F054"
-			x: 56.75d
+			x: 59.5d
 			y: 16.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -176,7 +176,7 @@
 			hide_dependency_lines: true
 			id: "70F2D6B5591D4ECF"
 			linked_quest: "351D1A2029983DE3"
-			x: 56.75d
+			x: 59.5d
 			y: 19.0d
 			shape: "hexagon"
 			size: 1.0d
@@ -185,7 +185,7 @@
 			hide_dependency_lines: true
 			id: "75C8A7C4AD661AC7"
 			linked_quest: "1CBB110D23B01656"
-			x: 20.5d
+			x: 21.5d
 			y: 6.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -194,7 +194,7 @@
 			hide_dependency_lines: true
 			id: "28785B0E7F1CFE27"
 			linked_quest: "29044AC05E12EB22"
-			x: 15.25d
+			x: 16.25d
 			y: 9.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -203,7 +203,7 @@
 			hide_dependency_lines: true
 			id: "539C39B83ACC9B03"
 			linked_quest: "080D8BEB2D487DB5"
-			x: 13.0d
+			x: 13.75d
 			y: 12.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -212,7 +212,7 @@
 			hide_dependency_lines: true
 			id: "4A149D4D52B12211"
 			linked_quest: "2595DEAEAFF2A21B"
-			x: 7.75d
+			x: 8.5d
 			y: 15.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -221,7 +221,7 @@
 			hide_dependency_lines: true
 			id: "798B96FC52778619"
 			linked_quest: "410B223CD3E05D16"
-			x: 7.75d
+			x: 8.75d
 			y: 18.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -230,7 +230,7 @@
 			hide_dependency_lines: true
 			id: "3BF5662A1C34B94E"
 			linked_quest: "2BF1FA99F86FADF1"
-			x: 18.5d
+			x: 19.5d
 			y: 9.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -239,7 +239,7 @@
 			hide_dependency_lines: true
 			id: "1BAF8AF06B08028C"
 			linked_quest: "294865EE050D26C8"
-			x: 16.25d
+			x: 17.25d
 			y: 12.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -248,7 +248,7 @@
 			hide_dependency_lines: true
 			id: "2C585CC7244C2466"
 			linked_quest: "48E5F85150E306FE"
-			x: 19.5d
+			x: 20.5d
 			y: 12.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -257,7 +257,7 @@
 			hide_dependency_lines: true
 			id: "083C0532F44094BE"
 			linked_quest: "32F494B6CEF8E315"
-			x: 17.5d
+			x: 18.5d
 			y: 15.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -266,7 +266,7 @@
 			hide_dependency_lines: true
 			id: "44B82295F834FC73"
 			linked_quest: "291092638AC69009"
-			x: 14.25d
+			x: 15.25d
 			y: 15.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -275,7 +275,7 @@
 			hide_dependency_lines: true
 			id: "5134EBB4291FA06E"
 			linked_quest: "5C9D5006FA6E7547"
-			x: 11.0d
+			x: 11.75d
 			y: 15.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -284,7 +284,7 @@
 			hide_dependency_lines: true
 			id: "75998BC6533D4F00"
 			linked_quest: "76B448F63B49F112"
-			x: 11.0d
+			x: 12.0d
 			y: 18.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -293,7 +293,7 @@
 			hide_dependency_lines: true
 			id: "79087A66D20626CE"
 			linked_quest: "08B6E9A30736B175"
-			x: 22.0d
+			x: 22.75d
 			y: 9.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -302,7 +302,7 @@
 			hide_dependency_lines: true
 			id: "191963691A5D47EC"
 			linked_quest: "5BBE0BB8FCB3B21C"
-			x: 22.75d
+			x: 23.75d
 			y: 12.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -311,7 +311,7 @@
 			hide_dependency_lines: true
 			id: "7C4014AFDD453DF5"
 			linked_quest: "29F07714720CE493"
-			x: 25.25d
+			x: 26.25d
 			y: 9.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -320,7 +320,7 @@
 			hide_dependency_lines: true
 			id: "3EEA83A695BA593D"
 			linked_quest: "04AF98BC5E2CBE85"
-			x: 26.25d
+			x: 27.0d
 			y: 12.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -329,7 +329,7 @@
 			hide_dependency_lines: true
 			id: "78B5D9A2D69025F0"
 			linked_quest: "057D872EB7A79DD5"
-			x: 92.75d
+			x: 97.5d
 			y: 6.5d
 			shape: "gear"
 			size: 1.0d
@@ -338,7 +338,7 @@
 			hide_dependency_lines: true
 			id: "1DD463B942D4F3BD"
 			linked_quest: "404495C1566651DA"
-			x: 91.0d
+			x: 95.5d
 			y: 9.5d
 			shape: "hexagon"
 			size: 1.0d
@@ -347,7 +347,7 @@
 			hide_dependency_lines: true
 			id: "66F375F9392CD2E1"
 			linked_quest: "1D6E5D1315F09A3D"
-			x: 91.0d
+			x: 95.75d
 			y: 12.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -356,7 +356,7 @@
 			hide_dependency_lines: true
 			id: "1C458EADACA222BD"
 			linked_quest: "629A81A96D2EC30A"
-			x: 94.25d
+			x: 98.75d
 			y: 9.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -365,7 +365,7 @@
 			hide_dependency_lines: true
 			id: "597EFF64C19E67AC"
 			linked_quest: "7F2D78FC593D45CB"
-			x: 84.75d
+			x: 89.25d
 			y: 6.5d
 			shape: "gear"
 			size: 1.0d
@@ -374,7 +374,7 @@
 			hide_dependency_lines: true
 			id: "2D65C1D797A270F4"
 			linked_quest: "173F2E704A149705"
-			x: 84.25d
+			x: 89.0d
 			y: 9.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -383,7 +383,7 @@
 			hide_dependency_lines: true
 			id: "029E061D1644BB13"
 			linked_quest: "23C8CC244C7A4CF6"
-			x: 87.5d
+			x: 92.25d
 			y: 9.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -392,7 +392,7 @@
 			hide_dependency_lines: true
 			id: "45021F0B3CEBAF02"
 			linked_quest: "06C9C611EE01737D"
-			x: 81.0d
+			x: 85.5d
 			y: 9.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -401,7 +401,7 @@
 			hide_dependency_lines: true
 			id: "172549C7C1D0480F"
 			linked_quest: "2E4CDC196B65D181"
-			x: 81.25d
+			x: 85.75d
 			y: 12.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -410,7 +410,7 @@
 			hide_dependency_lines: true
 			id: "76B4BC2F3C47E6CE"
 			linked_quest: "00344EA054EB0B15"
-			x: 89.25d
+			x: 93.75d
 			y: 19.5d
 			shape: "gear"
 			size: 1.0d
@@ -419,7 +419,7 @@
 			hide_dependency_lines: true
 			id: "5541A2366336787C"
 			linked_quest: "332DD8E97C8D5F74"
-			x: 88.5d
+			x: 93.25d
 			y: 22.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -428,7 +428,7 @@
 			hide_dependency_lines: true
 			id: "039518413F3A6F70"
 			linked_quest: "621DF2FD4A0254D5"
-			x: 90.0d
+			x: 94.5d
 			y: 25.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -437,7 +437,7 @@
 			hide_dependency_lines: true
 			id: "57FAC26DD6C21B84"
 			linked_quest: "7F05BD38FEE2FA1A"
-			x: 82.0d
+			x: 86.5d
 			y: 22.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -446,7 +446,7 @@
 			hide_dependency_lines: true
 			id: "46CEEE8D3050E8D8"
 			linked_quest: "587B51FBF16B2A68"
-			x: 80.0d
+			x: 84.75d
 			y: 25.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -455,7 +455,7 @@
 			hide_dependency_lines: true
 			id: "5DF287B3A00EA8B3"
 			linked_quest: "2F73BD20B90BF920"
-			x: 83.5d
+			x: 88.0d
 			y: 25.5d
 			shape: "hexagon"
 			size: 1.0d
@@ -464,7 +464,7 @@
 			hide_dependency_lines: true
 			id: "4803FC950B171C1D"
 			linked_quest: "2E7F766B7E749071"
-			x: 85.25d
+			x: 89.75d
 			y: 22.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -473,7 +473,7 @@
 			hide_dependency_lines: true
 			id: "0BFEF4DEA4EA43FF"
 			linked_quest: "2211B994CD731CF3"
-			x: 86.75d
+			x: 91.25d
 			y: 25.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -482,7 +482,7 @@
 			hide_dependency_lines: true
 			id: "71F91461F3091916"
 			linked_quest: "7D76F9839F8DC6D9"
-			x: 87.0d
+			x: 91.75d
 			y: 28.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -491,7 +491,7 @@
 			hide_dependency_lines: true
 			id: "73622903857F2E86"
 			linked_quest: "6911C06ED23EE8C5"
-			x: 91.75d
+			x: 96.5d
 			y: 22.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -500,7 +500,7 @@
 			hide_dependency_lines: true
 			id: "0AF20F682D39F06F"
 			linked_quest: "138F61743D2BBEB0"
-			x: 95.25d
+			x: 99.75d
 			y: 22.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -518,7 +518,7 @@
 			hide_dependency_lines: true
 			id: "75BAA780BE3AC588"
 			linked_quest: "15FBA17528C44BA2"
-			x: 9.75d
+			x: 10.0d
 			y: 42.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -536,7 +536,7 @@
 			hide_dependency_lines: true
 			id: "231BC05C8BBC6D4F"
 			linked_quest: "3B0229F7CF3337D5"
-			x: 13.0d
+			x: 13.25d
 			y: 42.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -545,7 +545,7 @@
 			hide_dependency_lines: true
 			id: "16B866641BBEC00C"
 			linked_quest: "172A7F4ED221BC39"
-			x: 13.75d
+			x: 13.5d
 			y: 45.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -572,7 +572,7 @@
 			hide_dependency_lines: true
 			id: "4BFEB0893BECE748"
 			linked_quest: "01C297EA10F39949"
-			x: 17.0d
+			x: 16.75d
 			y: 45.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -590,7 +590,7 @@
 			hide_dependency_lines: true
 			id: "2BB31C29D4B3F826"
 			linked_quest: "3CECCD607A7B079F"
-			x: 10.5d
+			x: 10.25d
 			y: 45.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -608,7 +608,7 @@
 			hide_dependency_lines: true
 			id: "6539A4A92E64042C"
 			linked_quest: "1CE218CF107E63ED"
-			x: 5.0d
+			x: 4.75d
 			y: 48.25d
 			shape: "octagon"
 			size: 1.0d
@@ -617,8 +617,8 @@
 			hide_dependency_lines: true
 			id: "63B430374FC4085C"
 			linked_quest: "5EBBA2A05BD06C00"
-			x: 27.75d
-			y: 39.5d
+			x: 15.5d
+			y: 48.25d
 			shape: "rsquare"
 			size: 1.0d
 		}
@@ -626,8 +626,8 @@
 			hide_dependency_lines: true
 			id: "3327F9F4A7014B0E"
 			linked_quest: "6C9CCAD3EFF1CA4D"
-			x: 31.0d
-			y: 39.5d
+			x: 18.75d
+			y: 48.25d
 			shape: "octagon"
 			size: 1.0d
 		}
@@ -644,7 +644,7 @@
 			hide_dependency_lines: true
 			id: "44AFADE4314356CA"
 			linked_quest: "449B9A75C4E39244"
-			x: 27.75d
+			x: 29.75d
 			y: 48.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -653,7 +653,7 @@
 			hide_dependency_lines: true
 			id: "6671A8A5F070C6A0"
 			linked_quest: "73C971FF2DC0EF66"
-			x: 31.0d
+			x: 33.0d
 			y: 48.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -671,8 +671,8 @@
 			hide_dependency_lines: true
 			id: "78679CAB1A7846A9"
 			linked_quest: "59F385FC5DF05B59"
-			x: 24.5d
-			y: 48.25d
+			x: 27.75d
+			y: 51.25d
 			shape: "rsquare"
 			size: 1.0d
 		}
@@ -680,7 +680,7 @@
 			hide_dependency_lines: true
 			id: "2603370A4E5B5F30"
 			linked_quest: "53D86D3344753DA7"
-			x: 52.5d
+			x: 55.25d
 			y: 39.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -689,7 +689,7 @@
 			hide_dependency_lines: true
 			id: "7F73B3BF99774E48"
 			linked_quest: "5D9737E8BF3AF2C6"
-			x: 50.0d
+			x: 52.75d
 			y: 54.0d
 			shape: "hexagon"
 			size: 1.0d
@@ -698,7 +698,7 @@
 			hide_dependency_lines: true
 			id: "43B9C374750694BB"
 			linked_quest: "4F8A08223D96EF1E"
-			x: 54.0d
+			x: 56.75d
 			y: 42.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -707,7 +707,7 @@
 			hide_dependency_lines: true
 			id: "2C185767DE45B1B4"
 			linked_quest: "172F9B1FCC60B647"
-			x: 50.75d
+			x: 53.5d
 			y: 42.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -716,7 +716,7 @@
 			hide_dependency_lines: true
 			id: "33CD6197349D319C"
 			linked_quest: "157111DD62180DC8"
-			x: 53.5d
+			x: 56.25d
 			y: 45.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -725,7 +725,7 @@
 			hide_dependency_lines: true
 			id: "132803D856E4DA55"
 			linked_quest: "3EFC042F7D90033E"
-			x: 52.25d
+			x: 55.0d
 			y: 48.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -734,7 +734,7 @@
 			hide_dependency_lines: true
 			id: "323217E730B1FDF5"
 			linked_quest: "4946A7A58B3D0CF2"
-			x: 50.25d
+			x: 53.0d
 			y: 51.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -743,7 +743,7 @@
 			hide_dependency_lines: true
 			id: "6956C51DC577E260"
 			linked_quest: "7C094ACA02699496"
-			x: 49.0d
+			x: 51.75d
 			y: 48.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -752,7 +752,7 @@
 			hide_dependency_lines: true
 			id: "3E76F5C29B129AA3"
 			linked_quest: "49879773410EA0CA"
-			x: 49.5d
+			x: 52.25d
 			y: 57.0d
 			shape: "hexagon"
 			size: 1.0d
@@ -761,7 +761,7 @@
 			hide_dependency_lines: true
 			id: "27822E02D326D77A"
 			linked_quest: "151CF5FB826B866A"
-			x: 55.5d
+			x: 58.25d
 			y: 48.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -770,7 +770,7 @@
 			hide_dependency_lines: true
 			id: "78CD2A41EDB55539"
 			linked_quest: "6CE28C7AA7D3941B"
-			x: 56.75d
+			x: 59.5d
 			y: 51.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -779,7 +779,7 @@
 			hide_dependency_lines: true
 			id: "4A8CC3230325DB21"
 			linked_quest: "5825D9A3D05CED6F"
-			x: 58.75d
+			x: 61.5d
 			y: 48.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -788,7 +788,7 @@
 			hide_dependency_lines: true
 			id: "203D470D3192106D"
 			linked_quest: "0916C56C20DA2939"
-			x: 48.25d
+			x: 51.0d
 			y: 45.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -797,7 +797,7 @@
 			hide_dependency_lines: true
 			id: "08D4CA650B8A38B7"
 			linked_quest: "28085EAF0CD8990E"
-			x: 45.75d
+			x: 48.5d
 			y: 48.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -806,7 +806,7 @@
 			hide_dependency_lines: true
 			id: "4DBE3452E1933051"
 			linked_quest: "24504A000ECB754D"
-			x: 48.5d
+			x: 51.25d
 			y: 60.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -815,7 +815,7 @@
 			hide_dependency_lines: true
 			id: "346C626DF70E3F29"
 			linked_quest: "4B76E2D62B219686"
-			x: 53.5d
+			x: 56.25d
 			y: 51.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -824,7 +824,7 @@
 			hide_dependency_lines: true
 			id: "24572D78ED8ECF60"
 			linked_quest: "5E1E272A611E5D34"
-			x: 56.5d
+			x: 59.25d
 			y: 54.0d
 			shape: "gear"
 			size: 1.0d
@@ -833,7 +833,7 @@
 			hide_dependency_lines: true
 			id: "0FCE657CB978FDE9"
 			linked_quest: "371E26C977A1DAA8"
-			x: 53.25d
+			x: 56.0d
 			y: 54.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -842,7 +842,7 @@
 			hide_dependency_lines: true
 			id: "4E8EA52C09A72E85"
 			linked_quest: "67D8665B4B363A73"
-			x: 57.0d
+			x: 59.75d
 			y: 57.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -851,7 +851,7 @@
 			hide_dependency_lines: true
 			id: "2D728BCC93C7FC0C"
 			linked_quest: "6544B10B864DDD22"
-			x: 57.5d
+			x: 60.25d
 			y: 60.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -860,7 +860,7 @@
 			hide_dependency_lines: true
 			id: "41413309FBA47C53"
 			linked_quest: "5EDAD2A8EEECFE35"
-			x: 57.5d
+			x: 60.25d
 			y: 63.25d
 			shape: "gear"
 			size: 1.75d
@@ -869,7 +869,7 @@
 			hide_dependency_lines: true
 			id: "328031DD04903558"
 			linked_quest: "43AAB140AF110519"
-			x: 89.0d
+			x: 93.75d
 			y: 39.5d
 			shape: "gear"
 			size: 1.0d
@@ -878,7 +878,7 @@
 			hide_dependency_lines: true
 			id: "5B51342A3113B119"
 			linked_quest: "2861DA1F101BC816"
-			x: 90.75d
+			x: 95.25d
 			y: 42.5d
 			shape: "octagon"
 			size: 1.0d
@@ -887,7 +887,7 @@
 			hide_dependency_lines: true
 			id: "7C220BCD76D15CF0"
 			linked_quest: "7241BCEE470B97BF"
-			x: 87.25d
+			x: 92.0d
 			y: 42.5d
 			shape: "octagon"
 			size: 1.0d
@@ -896,7 +896,7 @@
 			hide_dependency_lines: true
 			id: "3E9D75C055A32EF6"
 			linked_quest: "34B92D801561F4A6"
-			x: 86.5d
+			x: 91.0d
 			y: 45.5d
 			shape: "hexagon"
 			size: 1.0d
@@ -905,7 +905,7 @@
 			hide_dependency_lines: true
 			id: "28199E3A8F241557"
 			linked_quest: "4C13992AE319C33F"
-			x: 84.25d
+			x: 88.75d
 			y: 48.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -914,7 +914,7 @@
 			hide_dependency_lines: true
 			id: "073D30AFFD4487E8"
 			linked_quest: "70495E6176CB7400"
-			x: 84.5d
+			x: 89.25d
 			y: 51.25d
 			shape: "hexagon"
 			size: 1.0d
@@ -923,7 +923,7 @@
 			hide_dependency_lines: true
 			id: "730471185FE47DDD"
 			linked_quest: "0B3099B0342E7F1F"
-			x: 84.75d
+			x: 89.5d
 			y: 54.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -932,7 +932,7 @@
 			hide_dependency_lines: true
 			id: "43252FDDA13DC9D6"
 			linked_quest: "6B620EC0DCDC158C"
-			x: 84.75d
+			x: 89.5d
 			y: 57.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -941,7 +941,7 @@
 			hide_dependency_lines: true
 			id: "2F34E789BCDEF1B8"
 			linked_quest: "4456DEF2CFD4AC71"
-			x: 89.75d
+			x: 94.25d
 			y: 45.5d
 			shape: "octagon"
 			size: 1.0d
@@ -950,7 +950,7 @@
 			hide_dependency_lines: true
 			id: "4999BFCFD027E65C"
 			linked_quest: "3E251123B756A20D"
-			x: 90.75d
+			x: 95.5d
 			y: 48.25d
 			shape: "octagon"
 			size: 1.0d
@@ -959,7 +959,7 @@
 			hide_dependency_lines: true
 			id: "53945A4BA1E500D9"
 			linked_quest: "2D7767D5E55DE74A"
-			x: 91.0d
+			x: 95.5d
 			y: 51.25d
 			shape: "octagon"
 			size: 1.0d
@@ -968,7 +968,7 @@
 			hide_dependency_lines: true
 			id: "208C96AFFDA7CC76"
 			linked_quest: "34168CFA153DE3C7"
-			x: 91.0d
+			x: 95.75d
 			y: 54.0d
 			shape: "gear"
 			size: 1.0d
@@ -977,7 +977,7 @@
 			hide_dependency_lines: true
 			id: "7482B00159869630"
 			linked_quest: "5B90291E66A43DBC"
-			x: 87.5d
+			x: 92.0d
 			y: 48.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -986,7 +986,7 @@
 			hide_dependency_lines: true
 			id: "2D712AD40B852B42"
 			linked_quest: "31D90437FD8A91C1"
-			x: 26.25d
+			x: 27.25d
 			y: 152.0d
 			shape: "gear"
 			size: 1.0d
@@ -995,7 +995,7 @@
 			hide_dependency_lines: true
 			id: "40E4AA1BDBAE04F0"
 			linked_quest: "24215BD2019C8B06"
-			x: 27.5d
+			x: 28.5d
 			y: 154.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -1004,7 +1004,7 @@
 			hide_dependency_lines: true
 			id: "00C5EB1F5F5B7D77"
 			linked_quest: "7C4803DCD118F9BD"
-			x: 28.0d
+			x: 28.75d
 			y: 157.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -1013,7 +1013,7 @@
 			hide_dependency_lines: true
 			id: "0A79110ABE8DC2D1"
 			linked_quest: "09B98DBF1EEE6CCC"
-			x: 24.25d
+			x: 25.25d
 			y: 154.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -1022,7 +1022,7 @@
 			hide_dependency_lines: true
 			id: "101798E71040C549"
 			linked_quest: "4FBA2E581527DED4"
-			x: 24.75d
+			x: 25.5d
 			y: 157.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -1031,7 +1031,7 @@
 			hide_dependency_lines: true
 			id: "7916DBFB7CE35BCA"
 			linked_quest: "4D8C389C3462EE27"
-			x: 21.25d
+			x: 22.25d
 			y: 157.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -1040,7 +1040,7 @@
 			hide_dependency_lines: true
 			id: "2EEFE95E7CEBFBB5"
 			linked_quest: "4C4B2059D2B8C586"
-			x: 21.5d
+			x: 22.5d
 			y: 160.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1049,7 +1049,7 @@
 			hide_dependency_lines: true
 			id: "4C50F42D986D6D1A"
 			linked_quest: "63FA26ED0BDA0B43"
-			x: 30.75d
+			x: 31.75d
 			y: 152.0d
 			shape: "hexagon"
 			size: 1.0d
@@ -1058,7 +1058,7 @@
 			hide_dependency_lines: true
 			id: "2199AE0578C0656D"
 			linked_quest: "2B8C3677E8F8B8F4"
-			x: 30.75d
+			x: 31.75d
 			y: 154.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -1067,7 +1067,7 @@
 			hide_dependency_lines: true
 			id: "647795472C4EC22C"
 			linked_quest: "2CEDA2B9D890B21A"
-			x: 18.25d
+			x: 19.25d
 			y: 160.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1076,7 +1076,7 @@
 			hide_dependency_lines: true
 			id: "57E68DEB03D0384D"
 			linked_quest: "0FCBD6E1753A8898"
-			x: 20.5d
+			x: 21.5d
 			y: 163.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1085,7 +1085,7 @@
 			hide_dependency_lines: true
 			id: "0922C81D415655B5"
 			linked_quest: "1C514FFD6FCC8FBB"
-			x: 13.0d
+			x: 14.0d
 			y: 163.5d
 			shape: "hexagon"
 			size: 1.0d
@@ -1094,7 +1094,7 @@
 			hide_dependency_lines: true
 			id: "1855E3AB1C77F702"
 			linked_quest: "2837CD6FF6BA2B79"
-			x: 13.0d
+			x: 13.75d
 			y: 166.5d
 			shape: "hexagon"
 			size: 1.0d
@@ -1103,7 +1103,7 @@
 			hide_dependency_lines: true
 			id: "3E63B09D8637F498"
 			linked_quest: "4D4026BBC60BD679"
-			x: 16.25d
+			x: 17.0d
 			y: 166.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1112,7 +1112,7 @@
 			hide_dependency_lines: true
 			id: "6204739955D2DC51"
 			linked_quest: "7D3D332E1FE17E69"
-			x: 9.5d
+			x: 10.5d
 			y: 166.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1121,7 +1121,7 @@
 			hide_dependency_lines: true
 			id: "75486727DDF402EB"
 			linked_quest: "72C689407DE3184E"
-			x: 11.75d
+			x: 12.5d
 			y: 169.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1130,7 +1130,7 @@
 			hide_dependency_lines: true
 			id: "70770E4D5724389C"
 			linked_quest: "4D77A6B3CCFD103A"
-			x: 8.5d
+			x: 9.25d
 			y: 169.25d
 			shape: "octagon"
 			size: 1.0d
@@ -1139,7 +1139,7 @@
 			hide_dependency_lines: true
 			id: "53BD4831C20DDCE6"
 			linked_quest: "43170CAE236060C6"
-			x: 6.25d
+			x: 7.25d
 			y: 166.5d
 			shape: "hexagon"
 			size: 1.0d
@@ -1148,7 +1148,7 @@
 			hide_dependency_lines: true
 			id: "4B86ABADD1F59DB7"
 			linked_quest: "3F9FF894C307C6C4"
-			x: 5.0d
+			x: 6.0d
 			y: 169.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1157,7 +1157,7 @@
 			hide_dependency_lines: true
 			id: "623615EC2E4739EB"
 			linked_quest: "67E128B39C706D81"
-			x: 6.25d
+			x: 7.25d
 			y: 172.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1166,7 +1166,7 @@
 			hide_dependency_lines: true
 			id: "775A169CC42536F1"
 			linked_quest: "0942183D2EDA4CED"
-			x: 3.0d
+			x: 4.0d
 			y: 172.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1175,7 +1175,7 @@
 			hide_dependency_lines: true
 			id: "2C23BD69FA44DA32"
 			linked_quest: "1B9CD706FE05DA42"
-			x: 4.25d
+			x: 5.25d
 			y: 175.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -1184,7 +1184,7 @@
 			hide_dependency_lines: true
 			id: "7BD58A649BA3E1C2"
 			linked_quest: "73550AB828DF088B"
-			x: 3.0d
+			x: 3.75d
 			y: 178.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -1193,7 +1193,7 @@
 			hide_dependency_lines: true
 			id: "47A351DE8991980C"
 			linked_quest: "402A87B1407E9EA1"
-			x: 6.25d
+			x: 7.0d
 			y: 178.0d
 			shape: "gear"
 			size: 1.0d
@@ -1202,7 +1202,7 @@
 			hide_dependency_lines: true
 			id: "37BAD7DB37FA038E"
 			linked_quest: "1B13D87A9B93E2D6"
-			x: 17.25d
+			x: 18.0d
 			y: 163.5d
 			shape: "hexagon"
 			size: 1.0d
@@ -1211,7 +1211,7 @@
 			hide_dependency_lines: true
 			id: "66AFC560FCE16188"
 			linked_quest: "214332398D092753"
-			x: 19.5d
+			x: 20.5d
 			y: 166.5d
 			shape: "hexagon"
 			size: 1.0d
@@ -1220,7 +1220,7 @@
 			hide_dependency_lines: true
 			id: "76694A30C2B13E04"
 			linked_quest: "06DA636815DA29B4"
-			x: 9.5d
+			x: 10.5d
 			y: 172.25d
 			shape: "hexagon"
 			size: 1.0d
@@ -1229,7 +1229,7 @@
 			hide_dependency_lines: true
 			id: "50F001462404403C"
 			linked_quest: "63913A9D0E460C9C"
-			x: 58.75d
+			x: 61.5d
 			y: 79.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1238,7 +1238,7 @@
 			hide_dependency_lines: true
 			id: "50CBFF8F79C26105"
 			linked_quest: "2F6275CF8A5ED7CF"
-			x: 57.25d
+			x: 60.0d
 			y: 82.5d
 			shape: "hexagon"
 			size: 1.0d
@@ -1247,7 +1247,7 @@
 			hide_dependency_lines: true
 			id: "742793CDDA1BAD53"
 			linked_quest: "59817503450717FC"
-			x: 57.75d
+			x: 60.5d
 			y: 86.25d
 			shape: "hexagon"
 			size: 1.0d
@@ -1256,7 +1256,7 @@
 			hide_dependency_lines: true
 			id: "3EEF571F61351FC0"
 			linked_quest: "6D577AB12CA5F25B"
-			x: 50.75d
+			x: 53.5d
 			y: 75.5d
 			shape: "gear"
 			size: 1.5d
@@ -1265,7 +1265,7 @@
 			hide_dependency_lines: true
 			id: "72856B97EFA24622"
 			linked_quest: "76BFF81E1592C807"
-			x: 55.5d
+			x: 58.25d
 			y: 79.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1274,7 +1274,7 @@
 			hide_dependency_lines: true
 			id: "37F7B6E169D2AD0A"
 			linked_quest: "09D6189A49791EE2"
-			x: 45.5d
+			x: 48.25d
 			y: 79.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1283,7 +1283,7 @@
 			hide_dependency_lines: true
 			id: "4B32D0D249F6AB37"
 			linked_quest: "6B09046C00819CF9"
-			x: 48.75d
+			x: 51.5d
 			y: 79.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1292,7 +1292,7 @@
 			hide_dependency_lines: true
 			id: "0215E8CB232832A8"
 			linked_quest: "2116086C4DF4D52D"
-			x: 59.0d
+			x: 61.75d
 			y: 75.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1301,7 +1301,7 @@
 			hide_dependency_lines: true
 			id: "22EC99F4E8F2ECEB"
 			linked_quest: "6D2CB4BD44D77D43"
-			x: 50.5d
+			x: 53.25d
 			y: 82.5d
 			shape: "gear"
 			size: 1.75d
@@ -1310,7 +1310,7 @@
 			hide_dependency_lines: true
 			id: "7A536428AFB6F434"
 			linked_quest: "570E53499C855CD5"
-			x: 51.0d
+			x: 53.75d
 			y: 86.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1319,7 +1319,7 @@
 			hide_dependency_lines: true
 			id: "1E6A273C9820D717"
 			linked_quest: "17BFC59148D34EB5"
-			x: 46.75d
+			x: 49.75d
 			y: 82.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1328,7 +1328,7 @@
 			hide_dependency_lines: true
 			id: "0C4DFAB64E517405"
 			linked_quest: "4D2EAC1D6297D46A"
-			x: 43.5d
+			x: 46.25d
 			y: 82.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1337,7 +1337,7 @@
 			hide_dependency_lines: true
 			id: "490D09DCEE7CA7BC"
 			linked_quest: "724CA22E0FCD7929"
-			x: 43.75d
+			x: 46.5d
 			y: 86.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1346,7 +1346,7 @@
 			hide_dependency_lines: true
 			id: "4D8FBAFC4D52BB27"
 			linked_quest: "053EC8E2846F6202"
-			x: 61.0d
+			x: 63.75d
 			y: 86.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1355,7 +1355,7 @@
 			hide_dependency_lines: true
 			id: "0D23831317262A74"
 			linked_quest: "4399914716927ACA"
-			x: 54.25d
+			x: 57.0d
 			y: 86.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1364,7 +1364,7 @@
 			hide_dependency_lines: true
 			id: "6E4E9922A3A15895"
 			linked_quest: "22CAC358C7949E9E"
-			x: 52.25d
+			x: 55.0d
 			y: 79.25d
 			shape: "hexagon"
 			size: 1.0d
@@ -1373,7 +1373,7 @@
 			hide_dependency_lines: true
 			id: "196FCA01D78676EC"
 			linked_quest: "2CD4EBA0FE712617"
-			x: 95.5d
+			x: 100.0d
 			y: 152.0d
 			shape: "hexagon"
 			size: 1.0d
@@ -1382,7 +1382,7 @@
 			hide_dependency_lines: true
 			id: "65AF22CABCBD9D00"
 			linked_quest: "2D13A153809873E8"
-			x: 93.25d
+			x: 97.75d
 			y: 154.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -1391,7 +1391,7 @@
 			hide_dependency_lines: true
 			id: "1BFCCA6965D5383A"
 			linked_quest: "0FD9AC5970AF9B72"
-			x: 97.0d
+			x: 101.5d
 			y: 154.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -1400,7 +1400,7 @@
 			hide_dependency_lines: true
 			id: "53AB8CE0EFCF2818"
 			linked_quest: "37D9789F448F31B4"
-			x: 97.5d
+			x: 102.25d
 			y: 157.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -1409,7 +1409,7 @@
 			hide_dependency_lines: true
 			id: "7CDCB3E49468702F"
 			linked_quest: "584CC7DD29F2C4A8"
-			x: 90.5d
+			x: 95.25d
 			y: 157.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -1418,7 +1418,7 @@
 			hide_dependency_lines: true
 			id: "389FCCDC28C194E5"
 			linked_quest: "59DD2996A19ADBBC"
-			x: 94.25d
+			x: 99.0d
 			y: 157.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -1427,7 +1427,7 @@
 			hide_dependency_lines: true
 			id: "2B6DDC84050CC7CD"
 			linked_quest: "4F78323FF8E4D730"
-			x: 96.0d
+			x: 100.5d
 			y: 160.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1436,7 +1436,7 @@
 			hide_dependency_lines: true
 			id: "452E391477ED42B7"
 			linked_quest: "3610177CE80DE3DB"
-			x: 86.0d
+			x: 90.75d
 			y: 160.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1445,7 +1445,7 @@
 			hide_dependency_lines: true
 			id: "016085C031821F49"
 			linked_quest: "3D8CA3DFB9FC1AC3"
-			x: 90.5d
+			x: 95.0d
 			y: 163.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1454,7 +1454,7 @@
 			hide_dependency_lines: true
 			id: "4049F20B150586D7"
 			linked_quest: "243EB4D1A7F1B21F"
-			x: 93.25d
+			x: 98.0d
 			y: 166.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1463,7 +1463,7 @@
 			hide_dependency_lines: true
 			id: "407CB9BAF9E17C75"
 			linked_quest: "094793F48DBB5B72"
-			x: 83.75d
+			x: 88.5d
 			y: 163.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1472,7 +1472,7 @@
 			hide_dependency_lines: true
 			id: "1D4B3F65F5F8DE19"
 			linked_quest: "5758A92019C85E2A"
-			x: 86.25d
+			x: 90.75d
 			y: 169.25d
 			shape: "hexagon"
 			size: 1.0d
@@ -1481,7 +1481,7 @@
 			hide_dependency_lines: true
 			id: "5F54C007FF4B8C28"
 			linked_quest: "35AA2906FB6D2ACD"
-			x: 80.5d
+			x: 85.0d
 			y: 163.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1490,7 +1490,7 @@
 			hide_dependency_lines: true
 			id: "1398E054E293E86D"
 			linked_quest: "3F1E0386DCB8FD55"
-			x: 76.75d
+			x: 81.5d
 			y: 166.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1499,7 +1499,7 @@
 			hide_dependency_lines: true
 			id: "5FAF58837E66CB4C"
 			linked_quest: "3257D7A93F6F62EB"
-			x: 80.0d
+			x: 84.75d
 			y: 166.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1508,7 +1508,7 @@
 			hide_dependency_lines: true
 			id: "4D0FD0B029FBE209"
 			linked_quest: "31792DDFF15CDBB7"
-			x: 83.5d
+			x: 88.0d
 			y: 166.5d
 			shape: "hexagon"
 			size: 1.0d
@@ -1517,7 +1517,7 @@
 			hide_dependency_lines: true
 			id: "1FA4B6028C8F6EAB"
 			linked_quest: "2FA6A7CD8EFE695D"
-			x: 87.0d
+			x: 91.75d
 			y: 163.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1526,7 +1526,7 @@
 			hide_dependency_lines: true
 			id: "13E7A24276F81CD9"
 			linked_quest: "1BD687F8C6C0A90F"
-			x: 89.5d
+			x: 94.0d
 			y: 169.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1535,7 +1535,7 @@
 			hide_dependency_lines: true
 			id: "438B6FA08226F02F"
 			linked_quest: "63B3272DFE767DE2"
-			x: 92.75d
+			x: 97.25d
 			y: 160.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1544,7 +1544,7 @@
 			hide_dependency_lines: true
 			id: "73643382A798A6E0"
 			linked_quest: "586385B9117F644E"
-			x: 89.5d
+			x: 94.0d
 			y: 160.5d
 			shape: "diamond"
 			size: 1.0d
@@ -1553,7 +1553,7 @@
 			hide_dependency_lines: true
 			id: "1152D72C0C022D44"
 			linked_quest: "08756B6E9F0EB037"
-			x: 93.75d
+			x: 98.25d
 			y: 163.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1562,7 +1562,7 @@
 			hide_dependency_lines: true
 			id: "593CAEA3E2F31376"
 			linked_quest: "2D5A232E635CAEB0"
-			x: 86.75d
+			x: 91.25d
 			y: 166.5d
 			shape: "octagon"
 			size: 1.0d
@@ -1571,7 +1571,7 @@
 			hide_dependency_lines: true
 			id: "276E18F018A3B110"
 			linked_quest: "3E47C85057E5C8CD"
-			x: 20.5d
+			x: 21.25d
 			y: 192.75d
 			shape: "gear"
 			size: 1.0d
@@ -1580,7 +1580,7 @@
 			hide_dependency_lines: true
 			id: "6158A1ED66A23096"
 			linked_quest: "6DE0222BE0AAE2A3"
-			x: 17.25d
+			x: 18.25d
 			y: 195.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1589,7 +1589,7 @@
 			hide_dependency_lines: true
 			id: "285C469EDA61F9B7"
 			linked_quest: "059841E3F2717C30"
-			x: 20.75d
+			x: 21.5d
 			y: 195.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1598,7 +1598,7 @@
 			hide_dependency_lines: true
 			id: "66A49F36E0026377"
 			linked_quest: "0E17A797A7F02C8C"
-			x: 24.0d
+			x: 24.75d
 			y: 195.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1607,7 +1607,7 @@
 			hide_dependency_lines: true
 			id: "440124B76D543DC4"
 			linked_quest: "545784C108D9100F"
-			x: 12.5d
+			x: 13.5d
 			y: 192.75d
 			shape: "hexagon"
 			size: 1.0d
@@ -1616,7 +1616,7 @@
 			hide_dependency_lines: true
 			id: "301B767A15516B77"
 			linked_quest: "035C7566DA577359"
-			x: 9.75d
+			x: 10.75d
 			y: 195.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1625,7 +1625,7 @@
 			hide_dependency_lines: true
 			id: "2A0893F772412FAE"
 			linked_quest: "2DF1C4B6400C331E"
-			x: 13.25d
+			x: 14.0d
 			y: 195.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1634,7 +1634,7 @@
 			hide_dependency_lines: true
 			id: "441F92D842D1943D"
 			linked_quest: "5A9DC93927F0472D"
-			x: 10.25d
+			x: 11.0d
 			y: 198.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1643,7 +1643,7 @@
 			hide_dependency_lines: true
 			id: "55CEA11CB0BD92DE"
 			linked_quest: "015209C67A1B596F"
-			x: 13.5d
+			x: 14.5d
 			y: 198.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1652,7 +1652,7 @@
 			hide_dependency_lines: true
 			id: "1154856BB633D45F"
 			linked_quest: "3C440587D1D1D993"
-			x: 16.75d
+			x: 17.75d
 			y: 198.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1661,7 +1661,7 @@
 			hide_dependency_lines: true
 			id: "2FFAAA19EB8D1D45"
 			linked_quest: "58BE1FA0C1AF755B"
-			x: 20.0d
+			x: 21.0d
 			y: 198.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1670,7 +1670,7 @@
 			hide_dependency_lines: true
 			id: "262EB3449A5FA969"
 			linked_quest: "552B4829487AB4FE"
-			x: 49.25d
+			x: 52.0d
 			y: 101.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1679,7 +1679,7 @@
 			hide_dependency_lines: true
 			id: "65F3348BED4F6BFE"
 			linked_quest: "7524EC9208A970A8"
-			x: 46.0d
+			x: 48.75d
 			y: 104.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1688,7 +1688,7 @@
 			hide_dependency_lines: true
 			id: "15F9ADC1601F5908"
 			linked_quest: "6B5271BF38DD83DC"
-			x: 46.75d
+			x: 49.5d
 			y: 107.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1697,7 +1697,7 @@
 			hide_dependency_lines: true
 			id: "7FA3DF98ADFF7FF4"
 			linked_quest: "1CEE7CAF72CFB484"
-			x: 49.25d
+			x: 52.0d
 			y: 104.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1706,7 +1706,7 @@
 			hide_dependency_lines: true
 			id: "50FCE8B82648B513"
 			linked_quest: "24D92FA1527C4911"
-			x: 52.75d
+			x: 55.5d
 			y: 104.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1715,7 +1715,7 @@
 			hide_dependency_lines: true
 			id: "5FD1B4D84769A8C4"
 			linked_quest: "325DCD22006ACC67"
-			x: 47.75d
+			x: 50.5d
 			y: 110.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -1724,7 +1724,7 @@
 			hide_dependency_lines: true
 			id: "38E71C95C1C95F72"
 			linked_quest: "550E447EED17D724"
-			x: 46.25d
+			x: 49.0d
 			y: 113.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -1733,7 +1733,7 @@
 			hide_dependency_lines: true
 			id: "7717A84FB078EC9E"
 			linked_quest: "4336E19ADA7883F8"
-			x: 49.5d
+			x: 52.25d
 			y: 116.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -1742,7 +1742,7 @@
 			hide_dependency_lines: true
 			id: "2CBB3D3EF9D04F4B"
 			linked_quest: "2D4183B49C51EC3B"
-			x: 50.5d
+			x: 53.25d
 			y: 119.0d
 			shape: "hexagon"
 			size: 1.25d
@@ -1751,7 +1751,7 @@
 			hide_dependency_lines: true
 			id: "0EA8070769EAB6FF"
 			linked_quest: "7147684407294A70"
-			x: 51.75d
+			x: 54.5d
 			y: 122.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -1760,7 +1760,7 @@
 			hide_dependency_lines: true
 			id: "1E9DF5B2B5A1571B"
 			linked_quest: "24C54E224D7ADD67"
-			x: 50.5d
+			x: 53.25d
 			y: 129.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -1769,7 +1769,7 @@
 			hide_dependency_lines: true
 			id: "6341710D986D1F8F"
 			linked_quest: "4D3A14E0FB018D7D"
-			x: 54.0d
+			x: 56.75d
 			y: 125.25d
 			shape: "gear"
 			size: 1.75d
@@ -1778,7 +1778,7 @@
 			hide_dependency_lines: true
 			id: "0510EBA641E1ADD0"
 			linked_quest: "4E8B69B68432C90F"
-			x: 49.5d
+			x: 52.25d
 			y: 113.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -1787,7 +1787,7 @@
 			hide_dependency_lines: true
 			id: "4A5450959B5DCEDB"
 			linked_quest: "5603BDD7BF9F45D9"
-			x: 50.25d
+			x: 53.25d
 			y: 125.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1796,7 +1796,7 @@
 			hide_dependency_lines: true
 			id: "6DC8C28AE4F5C539"
 			linked_quest: "2DA03CC23B2D2120"
-			x: 55.25d
+			x: 58.0d
 			y: 101.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -1805,7 +1805,7 @@
 			hide_dependency_lines: true
 			id: "4B135E785E2BFD51"
 			linked_quest: "0C991733B0DC8EA6"
-			x: 54.0d
+			x: 56.75d
 			y: 129.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -1814,7 +1814,7 @@
 			hide_dependency_lines: true
 			id: "776B806C972659F0"
 			linked_quest: "7F6AC7996178BEE3"
-			x: 58.5d
+			x: 61.25d
 			y: 101.5d
 			shape: "hexagon"
 			size: 1.0d
@@ -1823,7 +1823,7 @@
 			hide_dependency_lines: true
 			id: "3A7A19FD990B5C03"
 			linked_quest: "702D137B3BC06221"
-			x: 58.5d
+			x: 61.25d
 			y: 104.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1832,7 +1832,7 @@
 			hide_dependency_lines: true
 			id: "4EC670245A5B256F"
 			linked_quest: "2631D79ED13EB5A8"
-			x: 84.75d
+			x: 89.25d
 			y: 101.5d
 			shape: "gear"
 			size: 1.0d
@@ -1841,7 +1841,7 @@
 			hide_dependency_lines: true
 			id: "69B80E86E60851F2"
 			linked_quest: "1801FBB56B1ECD03"
-			x: 80.0d
+			x: 84.5d
 			y: 104.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1850,7 +1850,7 @@
 			hide_dependency_lines: true
 			id: "77947222F56BE071"
 			linked_quest: "6811B8DC03714528"
-			x: 81.0d
+			x: 85.5d
 			y: 107.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1859,7 +1859,7 @@
 			hide_dependency_lines: true
 			id: "1C0FE3FB507C0DC5"
 			linked_quest: "54F49A5CF07C21A6"
-			x: 80.0d
+			x: 84.5d
 			y: 110.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -1868,7 +1868,7 @@
 			hide_dependency_lines: true
 			id: "44B2D3236B7AEA25"
 			linked_quest: "0728A221E63BA03D"
-			x: 83.25d
+			x: 88.0d
 			y: 110.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -1877,7 +1877,7 @@
 			hide_dependency_lines: true
 			id: "62F5957CBE3FB7A6"
 			linked_quest: "36799B89BF897968"
-			x: 84.5d
+			x: 89.0d
 			y: 113.25d
 			shape: "gear"
 			size: 1.5d
@@ -1886,7 +1886,7 @@
 			hide_dependency_lines: true
 			id: "37767F1975147895"
 			linked_quest: "5532C51EDC7FB19D"
-			x: 83.25d
+			x: 87.75d
 			y: 104.25d
 			shape: "hexagon"
 			size: 1.0d
@@ -1895,7 +1895,7 @@
 			hide_dependency_lines: true
 			id: "3C91477EBC51B280"
 			linked_quest: "5A435D73E2266E3B"
-			x: 81.0d
+			x: 85.5d
 			y: 113.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1904,7 +1904,7 @@
 			hide_dependency_lines: true
 			id: "2993E8BBAAF40854"
 			linked_quest: "0601BEBB00C06D29"
-			x: 86.5d
+			x: 91.0d
 			y: 104.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1913,7 +1913,7 @@
 			hide_dependency_lines: true
 			id: "15938332307D7A1F"
 			linked_quest: "69A67EA8640DF2D8"
-			x: 86.75d
+			x: 91.25d
 			y: 107.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1922,7 +1922,7 @@
 			hide_dependency_lines: true
 			id: "20C066DD2B2AEAE1"
 			linked_quest: "0AD97DC308856787"
-			x: 84.5d
+			x: 89.25d
 			y: 117.0d
 			shape: "hexagon"
 			size: 1.0d
@@ -1931,7 +1931,7 @@
 			hide_dependency_lines: true
 			id: "36E2E0A5DC624804"
 			linked_quest: "5F9C6AB6D1987EE9"
-			x: 89.75d
+			x: 94.5d
 			y: 104.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -1940,7 +1940,7 @@
 			hide_dependency_lines: true
 			id: "58BBC3C50BCB6CAF"
 			linked_quest: "43852FAEB8F11E31"
-			x: 79.75d
+			x: 84.5d
 			y: 119.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -1949,7 +1949,7 @@
 			hide_dependency_lines: true
 			id: "61DFDD4680AB8C27"
 			linked_quest: "686AB22484FA37EE"
-			x: 88.75d
+			x: 93.5d
 			y: 117.0d
 			shape: "gear"
 			size: 1.0d
@@ -1958,7 +1958,7 @@
 			hide_dependency_lines: true
 			id: "7CF233E5D9B802E1"
 			linked_quest: "572E88B5DD0B8655"
-			x: 84.0d
+			x: 88.5d
 			y: 119.75d
 			shape: "gear"
 			size: 1.0d
@@ -1967,7 +1967,7 @@
 			hide_dependency_lines: true
 			id: "08D6160E7E0A1B6F"
 			linked_quest: "33F33EE1BD0E8C99"
-			x: 94.0d
+			x: 98.5d
 			y: 119.75d
 			shape: "hexagon"
 			size: 1.0d
@@ -1976,7 +1976,7 @@
 			hide_dependency_lines: true
 			id: "1A84E28CE5A28B89"
 			linked_quest: "2AE3276957A01435"
-			x: 92.25d
+			x: 96.75d
 			y: 122.75d
 			shape: "gear"
 			size: 1.0d
@@ -1985,7 +1985,7 @@
 			hide_dependency_lines: true
 			id: "0630B87354C71CC8"
 			linked_quest: "2A64F6CC89B294F7"
-			x: 90.5d
+			x: 95.25d
 			y: 119.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -1994,7 +1994,7 @@
 			hide_dependency_lines: true
 			id: "51263B395B5A02C1"
 			linked_quest: "396142507B73E4AE"
-			x: 86.25d
+			x: 90.75d
 			y: 122.75d
 			shape: "gear"
 			size: 1.0d
@@ -2003,7 +2003,7 @@
 			hide_dependency_lines: true
 			id: "3EA868F7CB90BC8B"
 			linked_quest: "57ECAED0D2C0D75D"
-			x: 95.5d
+			x: 100.0d
 			y: 122.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -2012,7 +2012,7 @@
 			hide_dependency_lines: true
 			id: "5A8E701D3E6D46E4"
 			linked_quest: "7AA69FEF798D89DC"
-			x: 87.25d
+			x: 92.0d
 			y: 119.75d
 			shape: "gear"
 			size: 1.0d
@@ -2021,7 +2021,7 @@
 			hide_dependency_lines: true
 			id: "01446EFDE3414F5B"
 			linked_quest: "238BCF3A89F829B5"
-			x: 87.0d
+			x: 91.5d
 			y: 176.75d
 			shape: "gear"
 			size: 1.0d
@@ -2030,7 +2030,7 @@
 			hide_dependency_lines: true
 			id: "2C29B4E86FCC0774"
 			linked_quest: "19DA6FEDE3261222"
-			x: 87.0d
+			x: 91.75d
 			y: 179.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -2039,7 +2039,7 @@
 			hide_dependency_lines: true
 			id: "691098C10C32E3FD"
 			linked_quest: "10927497528B440C"
-			x: 87.5d
+			x: 92.0d
 			y: 182.5d
 			shape: "hexagon"
 			size: 1.0d
@@ -2048,7 +2048,7 @@
 			hide_dependency_lines: true
 			id: "1E9CD128698EE2B1"
 			linked_quest: "28D2654D6929E1FB"
-			x: 82.75d
+			x: 87.25d
 			y: 185.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2057,7 +2057,7 @@
 			hide_dependency_lines: true
 			id: "765034E868A71092"
 			linked_quest: "7E736E8769B36843"
-			x: 84.25d
+			x: 89.0d
 			y: 188.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2066,7 +2066,7 @@
 			hide_dependency_lines: true
 			id: "4599B6C2D86BB02A"
 			linked_quest: "4ADF4D23BF2E908C"
-			x: 86.0d
+			x: 90.5d
 			y: 185.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2075,7 +2075,7 @@
 			hide_dependency_lines: true
 			id: "7B114D7C60E3A326"
 			linked_quest: "7A0AE32BD45B220B"
-			x: 89.25d
+			x: 93.75d
 			y: 185.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2084,7 +2084,7 @@
 			hide_dependency_lines: true
 			id: "53266878DBC15D37"
 			linked_quest: "1D51BA1C2C455447"
-			x: 86.5d
+			x: 91.25d
 			y: 191.25d
 			shape: "gear"
 			size: 1.0d
@@ -2093,7 +2093,7 @@
 			hide_dependency_lines: true
 			id: "56AC09F560CCC28F"
 			linked_quest: "349A3A87FF208007"
-			x: 92.5d
+			x: 97.25d
 			y: 185.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2102,7 +2102,7 @@
 			hide_dependency_lines: true
 			id: "3B2B286ABD043237"
 			linked_quest: "4591ECBFE77080BE"
-			x: 91.0d
+			x: 95.75d
 			y: 188.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2111,7 +2111,7 @@
 			hide_dependency_lines: true
 			id: "1452F561528FAC2C"
 			linked_quest: "715365E0561AE489"
-			x: 89.25d
+			x: 93.75d
 			y: 194.0d
 			shape: "hexagon"
 			size: 1.0d
@@ -2120,7 +2120,7 @@
 			hide_dependency_lines: true
 			id: "4921048203103D10"
 			linked_quest: "2CA75251EB7075A3"
-			x: 89.25d
+			x: 94.0d
 			y: 197.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -2129,7 +2129,7 @@
 			hide_dependency_lines: true
 			id: "409B72759AB04437"
 			linked_quest: "04DA42AB667FA170"
-			x: 89.0d
+			x: 93.75d
 			y: 200.0d
 			shape: "gear"
 			size: 1.25d
@@ -2138,7 +2138,7 @@
 			hide_dependency_lines: true
 			id: "341CB54ABBF7B558"
 			linked_quest: "46DA833F214265DD"
-			x: 85.75d
+			x: 90.5d
 			y: 194.0d
 			shape: "gear"
 			size: 1.0d
@@ -2147,7 +2147,7 @@
 			hide_dependency_lines: true
 			id: "4754BEA2175304AD"
 			linked_quest: "172D01CEADAD4DD5"
-			x: 82.75d
+			x: 87.25d
 			y: 197.0d
 			shape: "gear"
 			size: 1.0d
@@ -2156,7 +2156,7 @@
 			hide_dependency_lines: true
 			id: "407EABB355E87C8B"
 			linked_quest: "53D07E672772C859"
-			x: 85.0d
+			x: 89.75d
 			y: 203.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -2165,7 +2165,7 @@
 			hide_dependency_lines: true
 			id: "674CE333E246219F"
 			linked_quest: "5BA7727BB67F173B"
-			x: 88.25d
+			x: 93.0d
 			y: 203.0d
 			shape: "hexagon"
 			size: 1.0d
@@ -2174,7 +2174,7 @@
 			hide_dependency_lines: true
 			id: "78279A5D8512A963"
 			linked_quest: "2ED654415C3AA020"
-			x: 88.25d
+			x: 93.0d
 			y: 206.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -2183,7 +2183,7 @@
 			hide_dependency_lines: true
 			id: "28C8A0E3055923C1"
 			linked_quest: "2CACCBBDAB1C9978"
-			x: 86.0d
+			x: 90.75d
 			y: 197.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -2192,7 +2192,7 @@
 			hide_dependency_lines: true
 			id: "7F5B51C6F852FEB0"
 			linked_quest: "4A501C95FC4573F7"
-			x: 85.75d
+			x: 90.25d
 			y: 200.0d
 			shape: "hexagon"
 			size: 1.0d
@@ -2201,7 +2201,7 @@
 			hide_dependency_lines: true
 			id: "2D6863B5C1014EEB"
 			linked_quest: "6F7968E8A76EA11F"
-			x: 91.75d
+			x: 96.25d
 			y: 203.0d
 			shape: "gear"
 			size: 1.0d
@@ -2210,7 +2210,7 @@
 			hide_dependency_lines: true
 			id: "3DA02D652618E8B9"
 			linked_quest: "483518FDDB2692AE"
-			x: 91.5d
+			x: 96.25d
 			y: 206.0d
 			shape: "gear"
 			size: 1.0d
@@ -2219,7 +2219,7 @@
 			hide_dependency_lines: true
 			id: "21401A34DFF7FDCB"
 			linked_quest: "08863902D75D75FF"
-			x: 89.5d
+			x: 94.25d
 			y: 240.25d
 			shape: "gear"
 			size: 1.0d
@@ -2228,7 +2228,7 @@
 			hide_dependency_lines: true
 			id: "1D3CBFEC67D8E065"
 			linked_quest: "6D140BBCCF595CA4"
-			x: 84.25d
+			x: 88.75d
 			y: 243.25d
 			shape: "hexagon"
 			size: 1.25d
@@ -2237,7 +2237,7 @@
 			hide_dependency_lines: true
 			id: "649755F83EBD908B"
 			linked_quest: "7CF4939BE12EAE63"
-			x: 79.75d
+			x: 84.25d
 			y: 246.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2246,7 +2246,7 @@
 			hide_dependency_lines: true
 			id: "41EC0556006686C7"
 			linked_quest: "621AF9E2CE0EFF2C"
-			x: 87.5d
+			x: 92.25d
 			y: 243.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2255,7 +2255,7 @@
 			hide_dependency_lines: true
 			id: "63C5A431AE132B76"
 			linked_quest: "2CE9C04FC11A6906"
-			x: 94.25d
+			x: 98.75d
 			y: 243.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2264,7 +2264,7 @@
 			hide_dependency_lines: true
 			id: "7176AA1232F5CE4D"
 			linked_quest: "5FFCD19446120EF1"
-			x: 83.0d
+			x: 87.75d
 			y: 246.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2273,7 +2273,7 @@
 			hide_dependency_lines: true
 			id: "1A4F0441B58702B2"
 			linked_quest: "139E12B0AA4703EB"
-			x: 91.0d
+			x: 95.5d
 			y: 243.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2282,7 +2282,7 @@
 			hide_dependency_lines: true
 			id: "2834983DB6FADB22"
 			linked_quest: "48B1B365FBD6AC4A"
-			x: 87.25d
+			x: 91.75d
 			y: 246.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2291,7 +2291,7 @@
 			hide_dependency_lines: true
 			id: "681F71E7ABBAF158"
 			linked_quest: "3E5A97C73BEE2407"
-			x: 90.5d
+			x: 95.25d
 			y: 246.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2300,7 +2300,7 @@
 			hide_dependency_lines: true
 			id: "77A012F2A33B5CC2"
 			linked_quest: "1EE55642DD27177A"
-			x: 95.5d
+			x: 100.0d
 			y: 249.25d
 			shape: "gear"
 			size: 1.0d
@@ -2309,7 +2309,7 @@
 			hide_dependency_lines: true
 			id: "35B4E8677AB7F71F"
 			linked_quest: "61C845C730484388"
-			x: 94.75d
+			x: 99.25d
 			y: 246.25d
 			shape: "hexagon"
 			size: 1.0d
@@ -2318,7 +2318,7 @@
 			hide_dependency_lines: true
 			id: "16CEAC9363F0B413"
 			linked_quest: "2276DFF6AB5D8274"
-			x: 92.25d
+			x: 96.75d
 			y: 249.25d
 			shape: "gear"
 			size: 1.0d
@@ -2327,7 +2327,7 @@
 			hide_dependency_lines: true
 			id: "7E3EEF886C5EDEA5"
 			linked_quest: "7DB7A2D777C3D6E8"
-			x: 82.0d
+			x: 86.5d
 			y: 249.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2336,7 +2336,7 @@
 			hide_dependency_lines: true
 			id: "4734A457232A1DEA"
 			linked_quest: "5F25466FDC3B1EB3"
-			x: 85.25d
+			x: 90.0d
 			y: 249.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2345,7 +2345,7 @@
 			hide_dependency_lines: true
 			id: "32A8B7F656CD7C13"
 			linked_quest: "5CAA0AE27C283AC8"
-			x: 88.5d
+			x: 93.25d
 			y: 249.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2354,7 +2354,7 @@
 			hide_dependency_lines: true
 			id: "32C5E48F09735C71"
 			linked_quest: "0E591C87CAE296E4"
-			x: 18.0d
+			x: 19.0d
 			y: 120.25d
 			shape: "gear"
 			size: 1.0d
@@ -2363,7 +2363,7 @@
 			hide_dependency_lines: true
 			id: "5C7D7EC5987CAF47"
 			linked_quest: "68D1EC7F91AC7F13"
-			x: 14.0d
+			x: 15.0d
 			y: 123.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2372,7 +2372,7 @@
 			hide_dependency_lines: true
 			id: "2747EE20155BE96A"
 			linked_quest: "7BD038291EFE0275"
-			x: 14.75d
+			x: 15.75d
 			y: 126.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -2381,7 +2381,7 @@
 			hide_dependency_lines: true
 			id: "4F07127340AFC29D"
 			linked_quest: "2789542CB6BE16E2"
-			x: 10.75d
+			x: 11.75d
 			y: 123.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2390,7 +2390,7 @@
 			hide_dependency_lines: true
 			id: "664CBAC80C6130E7"
 			linked_quest: "37113B032874875A"
-			x: 11.5d
+			x: 12.5d
 			y: 126.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -2399,7 +2399,7 @@
 			hide_dependency_lines: true
 			id: "7C1FFF302892EA63"
 			linked_quest: "04D25559C0A9935D"
-			x: 12.75d
+			x: 13.75d
 			y: 129.0d
 			shape: "hexagon"
 			size: 1.0d
@@ -2408,7 +2408,7 @@
 			hide_dependency_lines: true
 			id: "19C3D7BB5C5D5356"
 			linked_quest: "50108F0402EE6243"
-			x: 11.0d
+			x: 12.0d
 			y: 132.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -2417,7 +2417,7 @@
 			hide_dependency_lines: true
 			id: "4C9FFBD27538EE3B"
 			linked_quest: "6C1A17B75214666B"
-			x: 14.25d
+			x: 15.25d
 			y: 132.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -2426,7 +2426,7 @@
 			hide_dependency_lines: true
 			id: "5223BC12D27F22A5"
 			linked_quest: "66B24C784EE342B2"
-			x: 13.0d
+			x: 14.0d
 			y: 134.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -2435,7 +2435,7 @@
 			hide_dependency_lines: true
 			id: "208283141B581514"
 			linked_quest: "0A7B61D30D02FEA7"
-			x: 17.5d
+			x: 18.25d
 			y: 123.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2444,7 +2444,7 @@
 			hide_dependency_lines: true
 			id: "428CF1A1D1F3B568"
 			linked_quest: "03488AA7BE159D56"
-			x: 18.0d
+			x: 19.0d
 			y: 126.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -2453,7 +2453,7 @@
 			hide_dependency_lines: true
 			id: "4D29DA4140A28A48"
 			linked_quest: "20439C3A2E025D8A"
-			x: 9.75d
+			x: 10.75d
 			y: 134.75d
 			shape: "gear"
 			size: 1.0d
@@ -2462,7 +2462,7 @@
 			hide_dependency_lines: true
 			id: "4D554A0BEAD6DDB0"
 			linked_quest: "6C64A7D596139E69"
-			x: 20.75d
+			x: 21.75d
 			y: 123.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2471,7 +2471,7 @@
 			hide_dependency_lines: true
 			id: "2E57CDE0D93A4AF6"
 			linked_quest: "2E7E5B3FA07BD635"
-			x: 24.0d
+			x: 25.0d
 			y: 123.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2480,7 +2480,7 @@
 			hide_dependency_lines: true
 			id: "5EA5F6B0D3CCAE1D"
 			linked_quest: "4204CDC65A27D82B"
-			x: 11.0d
+			x: 11.75d
 			y: 137.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -2489,7 +2489,7 @@
 			hide_dependency_lines: true
 			id: "111BCA6081555C0D"
 			linked_quest: "5E02FA9879E00504"
-			x: 11.25d
+			x: 12.25d
 			y: 140.5d
 			shape: "gear"
 			size: 1.0d
@@ -2498,7 +2498,7 @@
 			hide_dependency_lines: true
 			id: "0E0A7A0197B55156"
 			linked_quest: "0C5244B9A9A31DF3"
-			x: 14.25d
+			x: 15.0d
 			y: 75.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2507,7 +2507,7 @@
 			hide_dependency_lines: true
 			id: "004F9A03C5AD3A1F"
 			linked_quest: "3772BF3CF14C3100"
-			x: 8.75d
+			x: 9.5d
 			y: 78.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2516,7 +2516,7 @@
 			hide_dependency_lines: true
 			id: "0B35B4AC69B902D5"
 			linked_quest: "74063FBB39FA5E5D"
-			x: 15.25d
+			x: 16.25d
 			y: 78.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2525,7 +2525,7 @@
 			hide_dependency_lines: true
 			id: "638C763D9D150FBB"
 			linked_quest: "285A88F7457B52A8"
-			x: 25.0d
+			x: 26.0d
 			y: 75.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2534,7 +2534,7 @@
 			hide_dependency_lines: true
 			id: "0D88DD432412D403"
 			linked_quest: "308AB6474AEA6EA6"
-			x: 9.0d
+			x: 9.75d
 			y: 81.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2543,7 +2543,7 @@
 			hide_dependency_lines: true
 			id: "5967C15A2BBB18A2"
 			linked_quest: "166422862C6F7587"
-			x: 18.5d
+			x: 19.5d
 			y: 78.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2552,7 +2552,7 @@
 			hide_dependency_lines: true
 			id: "788C16133A537804"
 			linked_quest: "28CA23FE1CAE608A"
-			x: 12.0d
+			x: 13.0d
 			y: 78.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2561,7 +2561,7 @@
 			hide_dependency_lines: true
 			id: "6A94D1D8E4CACF10"
 			linked_quest: "6756E16A63A90E7B"
-			x: 12.25d
+			x: 13.25d
 			y: 81.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2570,7 +2570,7 @@
 			hide_dependency_lines: true
 			id: "66E52C15B7E78E42"
 			linked_quest: "2641DBC8E9950A30"
-			x: 21.75d
+			x: 22.75d
 			y: 75.25d
 			shape: "gear"
 			size: 1.0d
@@ -2579,7 +2579,7 @@
 			hide_dependency_lines: true
 			id: "4645A983610ADC6F"
 			linked_quest: "5B344697FA1331D1"
-			x: 21.75d
+			x: 22.75d
 			y: 78.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2588,7 +2588,7 @@
 			hide_dependency_lines: true
 			id: "1955DBFE0199B1EC"
 			linked_quest: "5C39981404C8EE52"
-			x: 22.0d
+			x: 22.75d
 			y: 81.25d
 			shape: "gear"
 			size: 1.0d
@@ -2597,7 +2597,7 @@
 			hide_dependency_lines: true
 			id: "272C7748ACF89B6C"
 			linked_quest: "5E4B4E7FFF5DE99F"
-			x: 20.25d
+			x: 21.25d
 			y: 84.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -2606,7 +2606,7 @@
 			hide_dependency_lines: true
 			id: "60D3215D19CA67B2"
 			linked_quest: "0B06AF67E3C23D55"
-			x: 23.5d
+			x: 24.5d
 			y: 84.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -2615,7 +2615,7 @@
 			hide_dependency_lines: true
 			id: "4D9706065019186B"
 			linked_quest: "36F6603B97BE7921"
-			x: 53.25d
+			x: 56.0d
 			y: 191.5d
 			shape: "gear"
 			size: 1.0d
@@ -2624,7 +2624,7 @@
 			hide_dependency_lines: true
 			id: "103C4EE2F7C24BDD"
 			linked_quest: "2A9A4010BB04FDB0"
-			x: 50.5d
+			x: 53.25d
 			y: 194.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2633,7 +2633,7 @@
 			hide_dependency_lines: true
 			id: "58187C5D7AB52365"
 			linked_quest: "77255F96ED54DBFD"
-			x: 47.75d
+			x: 50.5d
 			y: 197.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2642,7 +2642,7 @@
 			hide_dependency_lines: true
 			id: "1150DC2960C038CB"
 			linked_quest: "08B82FC75421562E"
-			x: 51.0d
+			x: 53.75d
 			y: 197.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2651,7 +2651,7 @@
 			hide_dependency_lines: true
 			id: "05C73F1BAD618056"
 			linked_quest: "794FDFDC66158AE0"
-			x: 44.5d
+			x: 47.25d
 			y: 197.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2660,7 +2660,7 @@
 			hide_dependency_lines: true
 			id: "6907FCFC5D3BF023"
 			linked_quest: "396B1A73ACE03064"
-			x: 45.75d
+			x: 48.5d
 			y: 200.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2669,7 +2669,7 @@
 			hide_dependency_lines: true
 			id: "1750E2137D8F5EEF"
 			linked_quest: "20E86DF0EF85E2FA"
-			x: 42.5d
+			x: 45.25d
 			y: 200.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2678,7 +2678,7 @@
 			hide_dependency_lines: true
 			id: "1B2D70727E5F95E0"
 			linked_quest: "7BD491416DAC9CDE"
-			x: 42.75d
+			x: 45.5d
 			y: 203.0d
 			shape: "gear"
 			size: 1.0d
@@ -2687,7 +2687,7 @@
 			hide_dependency_lines: true
 			id: "108EE6DF41F4D7BB"
 			linked_quest: "24AB97A1B0F28634"
-			x: 54.5d
+			x: 57.25d
 			y: 197.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2696,7 +2696,7 @@
 			hide_dependency_lines: true
 			id: "1F231C2DBDE2B834"
 			linked_quest: "04DF742E3F63B2E7"
-			x: 55.75d
+			x: 58.5d
 			y: 194.25d
 			shape: "hexagon"
 			size: 1.0d
@@ -2705,7 +2705,7 @@
 			hide_dependency_lines: true
 			id: "09080D0B4B118A71"
 			linked_quest: "7576992BB1628D68"
-			x: 57.75d
+			x: 60.5d
 			y: 197.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2714,7 +2714,7 @@
 			hide_dependency_lines: true
 			id: "325006FFED401B7D"
 			linked_quest: "17852BFB6157C06F"
-			x: 56.5d
+			x: 59.25d
 			y: 200.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2723,7 +2723,7 @@
 			hide_dependency_lines: true
 			id: "2A1027A51577BA3A"
 			linked_quest: "507D2278558F57A2"
-			x: 55.5d
+			x: 58.25d
 			y: 203.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -2732,7 +2732,7 @@
 			hide_dependency_lines: true
 			id: "01936578C417C725"
 			linked_quest: "654FB883C233E77D"
-			x: 55.5d
+			x: 58.25d
 			y: 206.0d
 			shape: "hexagon"
 			size: 1.0d
@@ -2741,7 +2741,7 @@
 			hide_dependency_lines: true
 			id: "2B9FD8D127D3442E"
 			linked_quest: "562EFE4E5BB96476"
-			x: 59.75d
+			x: 62.5d
 			y: 200.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2750,7 +2750,7 @@
 			hide_dependency_lines: true
 			id: "543CF72E97DC24D0"
 			linked_quest: "4FD5AC5802260157"
-			x: 58.75d
+			x: 61.5d
 			y: 203.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -2759,7 +2759,7 @@
 			hide_dependency_lines: true
 			id: "7DA53C098D5FE380"
 			linked_quest: "65EEFA30267D138B"
-			x: 62.0d
+			x: 64.75d
 			y: 203.0d
 			shape: "gear"
 			size: 1.0d
@@ -2768,7 +2768,7 @@
 			hide_dependency_lines: true
 			id: "1E3CC4D25D526392"
 			linked_quest: "0044B8AD65BAA68C"
-			x: 50.25d
+			x: 53.0d
 			y: 172.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -2777,7 +2777,7 @@
 			hide_dependency_lines: true
 			id: "5180901D872D9B02"
 			linked_quest: "6CB2431ECF68A4EE"
-			x: 52.0d
+			x: 54.75d
 			y: 175.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -2786,7 +2786,7 @@
 			hide_dependency_lines: true
 			id: "7FD2A0737EC045BD"
 			linked_quest: "57F92CC5E1EDF296"
-			x: 48.75d
+			x: 51.5d
 			y: 175.5d
 			shape: "hexagon"
 			size: 1.0d
@@ -2795,7 +2795,7 @@
 			hide_dependency_lines: true
 			id: "4C66849A0CF69B50"
 			linked_quest: "12BC2BB9912EB58F"
-			x: 48.75d
+			x: 51.5d
 			y: 178.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2804,7 +2804,7 @@
 			hide_dependency_lines: true
 			id: "41BC224C42F0A327"
 			linked_quest: "3A4DFBE0CEB7D002"
-			x: 52.25d
+			x: 55.0d
 			y: 181.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2813,7 +2813,7 @@
 			hide_dependency_lines: true
 			id: "3806155E1FD9098D"
 			linked_quest: "4341C0151607CB12"
-			x: 45.75d
+			x: 48.5d
 			y: 181.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2822,7 +2822,7 @@
 			hide_dependency_lines: true
 			id: "18620B77CA73E7DD"
 			linked_quest: "4C4DA255B43CA750"
-			x: 49.0d
+			x: 51.75d
 			y: 181.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2831,7 +2831,7 @@
 			hide_dependency_lines: true
 			id: "5DCF7574507FD7ED"
 			linked_quest: "6EF5DBED7B850783"
-			x: 57.0d
+			x: 59.75d
 			y: 172.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -2840,7 +2840,7 @@
 			hide_dependency_lines: true
 			id: "3E82A7DD13BB1A1E"
 			linked_quest: "0EC648EDBB98054E"
-			x: 57.0d
+			x: 59.75d
 			y: 175.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -2849,7 +2849,7 @@
 			hide_dependency_lines: true
 			id: "368FDB018FA2C1A3"
 			linked_quest: "36BE51FD748FD0ED"
-			x: 57.0d
+			x: 59.75d
 			y: 178.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2858,7 +2858,7 @@
 			hide_dependency_lines: true
 			id: "77F5E844A4B0DC71"
 			linked_quest: "17BA77D61D72BED8"
-			x: 58.75d
+			x: 61.5d
 			y: 181.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2867,7 +2867,7 @@
 			hide_dependency_lines: true
 			id: "21932E084E25E570"
 			linked_quest: "662A51D1CD8A3D6A"
-			x: 55.5d
+			x: 58.25d
 			y: 181.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2876,7 +2876,7 @@
 			hide_dependency_lines: true
 			id: "53E0DD31BA183F8A"
 			linked_quest: "27EE72F68E184A1B"
-			x: 54.0d
+			x: 56.75d
 			y: 184.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2885,7 +2885,7 @@
 			hide_dependency_lines: true
 			id: "0AD6A6C9EDFD3800"
 			linked_quest: "395D645A3E5B49B2"
-			x: 57.25d
+			x: 60.0d
 			y: 184.25d
 			shape: "gear"
 			size: 1.0d
@@ -2894,7 +2894,7 @@
 			hide_dependency_lines: true
 			id: "5F5DADE56A0484D2"
 			linked_quest: "160288286B75F286"
-			x: 47.75d
+			x: 50.5d
 			y: 217.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -2903,7 +2903,7 @@
 			hide_dependency_lines: true
 			id: "4140024A4F153F69"
 			linked_quest: "29987CE0DE13DBB0"
-			x: 44.5d
+			x: 47.25d
 			y: 220.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -2912,7 +2912,7 @@
 			hide_dependency_lines: true
 			id: "4B06A6ED9A1F2482"
 			linked_quest: "16862C34C0E09D1E"
-			x: 44.5d
+			x: 47.25d
 			y: 223.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -2921,7 +2921,7 @@
 			hide_dependency_lines: true
 			id: "7EDA3D3C011CA0F1"
 			linked_quest: "1215FFF100A08EDD"
-			x: 41.0d
+			x: 44.0d
 			y: 220.5d
 			shape: "gear"
 			size: 1.0d
@@ -2930,7 +2930,7 @@
 			hide_dependency_lines: true
 			id: "13E10CD107FCEB45"
 			linked_quest: "21D86CC9146A3995"
-			x: 49.75d
+			x: 52.5d
 			y: 223.5d
 			shape: "hexagon"
 			size: 1.25d
@@ -2939,7 +2939,7 @@
 			hide_dependency_lines: true
 			id: "59C41A3A69C8FC07"
 			linked_quest: "6F1F99C3B7B9A126"
-			x: 48.75d
+			x: 51.5d
 			y: 226.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -2948,7 +2948,7 @@
 			hide_dependency_lines: true
 			id: "2A7180A33CC08914"
 			linked_quest: "6D224BE777FC2641"
-			x: 49.0d
+			x: 51.75d
 			y: 229.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -2957,7 +2957,7 @@
 			hide_dependency_lines: true
 			id: "030C72186B168C7D"
 			linked_quest: "1AD2606BDDA9CADE"
-			x: 47.75d
+			x: 50.5d
 			y: 220.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -2966,7 +2966,7 @@
 			hide_dependency_lines: true
 			id: "10E4C41C17D1C422"
 			linked_quest: "4821418CCA14B269"
-			x: 51.0d
+			x: 53.75d
 			y: 220.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -2975,7 +2975,7 @@
 			hide_dependency_lines: true
 			id: "3AF2B00A4AABE677"
 			linked_quest: "7495D14D8863DBCA"
-			x: 53.25d
+			x: 56.0d
 			y: 223.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -2984,7 +2984,7 @@
 			hide_dependency_lines: true
 			id: "14F6E2094FF17634"
 			linked_quest: "6B518875182B45F9"
-			x: 61.75d
+			x: 64.5d
 			y: 217.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -2993,7 +2993,7 @@
 			hide_dependency_lines: true
 			id: "77A2E70F1A1B9871"
 			linked_quest: "5035FDAF10312CCE"
-			x: 60.0d
+			x: 62.75d
 			y: 223.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -3002,7 +3002,7 @@
 			hide_dependency_lines: true
 			id: "4943891F913EAAE7"
 			linked_quest: "439D760FDFB10897"
-			x: 63.5d
+			x: 66.25d
 			y: 223.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -3011,7 +3011,7 @@
 			hide_dependency_lines: true
 			id: "59B22575FFE48EDE"
 			linked_quest: "172BA8AC50F549E1"
-			x: 42.0d
+			x: 44.75d
 			y: 226.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -3020,7 +3020,7 @@
 			hide_dependency_lines: true
 			id: "7CF1B2187BCE2DA3"
 			linked_quest: "6D9412D24307F4C3"
-			x: 55.0d
+			x: 57.75d
 			y: 217.5d
 			shape: "hexagon"
 			size: 1.0d
@@ -3029,7 +3029,7 @@
 			hide_dependency_lines: true
 			id: "487BAFCC25D4C8DD"
 			linked_quest: "302381D31118380A"
-			x: 55.25d
+			x: 58.0d
 			y: 220.5d
 			shape: "octagon"
 			size: 1.0d
@@ -3038,7 +3038,7 @@
 			hide_dependency_lines: true
 			id: "771A1EF8B8B8E44D"
 			linked_quest: "1B45AB533D87EAE4"
-			x: 58.25d
+			x: 61.0d
 			y: 217.5d
 			shape: "octagon"
 			size: 1.25d
@@ -3047,7 +3047,7 @@
 			hide_dependency_lines: true
 			id: "4AA27CF21C885140"
 			linked_quest: "6C94015CA18F6178"
-			x: 53.25d
+			x: 56.25d
 			y: 226.5d
 			shape: "hexagon"
 			size: 1.0d
@@ -3056,7 +3056,7 @@
 			hide_dependency_lines: true
 			id: "6C7EA871C31E676E"
 			linked_quest: "21D893A7F541CEC7"
-			x: 54.0d
+			x: 56.75d
 			y: 229.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -3065,7 +3065,7 @@
 			hide_dependency_lines: true
 			id: "7302856700C5E995"
 			linked_quest: "4A97EDF9FD5E73B3"
-			x: 54.25d
+			x: 57.0d
 			y: 232.5d
 			shape: "gear"
 			size: 1.75d
@@ -3074,7 +3074,7 @@
 			hide_dependency_lines: true
 			id: "1A571313DEFCFE6E"
 			linked_quest: "7509A2F22FD0AEF6"
-			x: 86.75d
+			x: 91.25d
 			y: 75.25d
 			shape: "hexagon"
 			size: 1.0d
@@ -3083,7 +3083,7 @@
 			hide_dependency_lines: true
 			id: "687C5C388892A11D"
 			linked_quest: "6C07BE56EB389472"
-			x: 86.5d
+			x: 91.0d
 			y: 78.25d
 			shape: "gear"
 			size: 1.0d
@@ -3092,7 +3092,7 @@
 			hide_dependency_lines: true
 			id: "2073B6074F6CAC59"
 			linked_quest: "24AAE4E25D80EF46"
-			x: 83.0d
+			x: 87.5d
 			y: 81.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -3101,7 +3101,7 @@
 			hide_dependency_lines: true
 			id: "72BA8E2D733EFCD6"
 			linked_quest: "255CE96B20A2F76F"
-			x: 83.0d
+			x: 87.75d
 			y: 84.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -3110,7 +3110,7 @@
 			hide_dependency_lines: true
 			id: "34ED8D4D8A780EF0"
 			linked_quest: "09074E38E5E820B5"
-			x: 89.5d
+			x: 94.25d
 			y: 81.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -3119,7 +3119,7 @@
 			hide_dependency_lines: true
 			id: "3662968AD7273680"
 			linked_quest: "3EDFE80013F43BC8"
-			x: 86.25d
+			x: 90.75d
 			y: 81.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -3128,7 +3128,7 @@
 			hide_dependency_lines: true
 			id: "1260A7C85E8EA77E"
 			linked_quest: "6EB4B89B1C5D4D32"
-			x: 92.25d
+			x: 97.0d
 			y: 75.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -3137,7 +3137,7 @@
 			hide_dependency_lines: true
 			id: "3E08DB0AEB548E10"
 			linked_quest: "26A47D27F61A7C9B"
-			x: 89.25d
+			x: 94.0d
 			y: 84.25d
 			shape: "gear"
 			size: 1.25d
@@ -3146,7 +3146,7 @@
 			hide_dependency_lines: true
 			id: "469C46AC09BFD19D"
 			linked_quest: "3FB7E8C032DFC950"
-			x: 89.75d
+			x: 94.25d
 			y: 87.25d
 			shape: "hexagon"
 			size: 1.0d
@@ -3155,7 +3155,7 @@
 			hide_dependency_lines: true
 			id: "1A453EEA5B6DAB49"
 			linked_quest: "141C00CF2B54393F"
-			x: 89.75d
+			x: 94.25d
 			y: 90.0d
 			shape: "gear"
 			size: 1.0d
@@ -3164,7 +3164,7 @@
 			hide_dependency_lines: true
 			id: "0A76A6D1718D6989"
 			linked_quest: "40B8ECEFB9323869"
-			x: 20.75d
+			x: 21.5d
 			y: 101.5d
 			shape: "gear"
 			size: 1.0d
@@ -3173,7 +3173,7 @@
 			hide_dependency_lines: true
 			id: "1BDC15A4B6396A35"
 			linked_quest: "4DECD8569AF35FBA"
-			x: 15.5d
+			x: 16.5d
 			y: 104.25d
 			shape: "hexagon"
 			size: 1.0d
@@ -3182,7 +3182,7 @@
 			hide_dependency_lines: true
 			id: "1F2F6CA8A57A22F7"
 			linked_quest: "4FA44E235839C2C6"
-			x: 14.0d
+			x: 15.0d
 			y: 107.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -3191,7 +3191,7 @@
 			hide_dependency_lines: true
 			id: "70106B5FFE992795"
 			linked_quest: "2BEB05366CFC0CFB"
-			x: 8.25d
+			x: 9.25d
 			y: 110.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -3200,7 +3200,7 @@
 			hide_dependency_lines: true
 			id: "376D294A65E211FA"
 			linked_quest: "34CDD784351AF7E9"
-			x: 11.75d
+			x: 12.5d
 			y: 110.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -3209,7 +3209,7 @@
 			hide_dependency_lines: true
 			id: "35C45268AC536571"
 			linked_quest: "46468A233042B191"
-			x: 15.0d
+			x: 16.0d
 			y: 110.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -3218,7 +3218,7 @@
 			hide_dependency_lines: true
 			id: "581789D2CFB24847"
 			linked_quest: "513A3CF1B917585F"
-			x: 18.25d
+			x: 19.25d
 			y: 110.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -3227,7 +3227,7 @@
 			hide_dependency_lines: true
 			id: "7ABDC59AA68E66F1"
 			linked_quest: "7469DE99C92669B9"
-			x: 17.5d
+			x: 18.5d
 			y: 107.25d
 			shape: "hexagon"
 			size: 1.0d
@@ -3236,7 +3236,7 @@
 			hide_dependency_lines: true
 			id: "2B761194EC28AA41"
 			linked_quest: "51B70D6CC4D3A43A"
-			x: 21.5d
+			x: 22.5d
 			y: 110.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -3245,7 +3245,7 @@
 			hide_dependency_lines: true
 			id: "496734BDBFA1ED14"
 			linked_quest: "38E2F42AF05730EB"
-			x: 18.75d
+			x: 19.75d
 			y: 104.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -3254,7 +3254,7 @@
 			hide_dependency_lines: true
 			id: "41DACB3389B8F1C3"
 			linked_quest: "0DCC86363B5F8970"
-			x: 20.75d
+			x: 21.75d
 			y: 107.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -3263,7 +3263,7 @@
 			hide_dependency_lines: true
 			id: "10B632CB20EDB213"
 			linked_quest: "59D0079FB0F48CAF"
-			x: 22.75d
+			x: 23.75d
 			y: 113.0d
 			shape: "gear"
 			size: 1.0d
@@ -3272,7 +3272,7 @@
 			hide_dependency_lines: true
 			id: "4B0435B010B603AE"
 			linked_quest: "52AF09987077565F"
-			x: 22.0d
+			x: 23.0d
 			y: 104.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -3281,7 +3281,7 @@
 			hide_dependency_lines: true
 			id: "2DC1683E6363E6FB"
 			linked_quest: "41BF25AB6995E2F2"
-			x: 24.0d
+			x: 25.0d
 			y: 107.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -3290,7 +3290,7 @@
 			hide_dependency_lines: true
 			id: "058AAD8F6981F310"
 			linked_quest: "2A822E864140E4BF"
-			x: 25.5d
+			x: 26.25d
 			y: 104.25d
 			shape: "octagon"
 			size: 1.0d
@@ -3299,7 +3299,7 @@
 			hide_dependency_lines: true
 			id: "797BE3AE2CF17D5B"
 			linked_quest: "0FCDFD097B46F107"
-			x: 53.0d
+			x: 55.75d
 			y: 261.0d
 			shape: "octagon"
 			size: 1.75d
@@ -3308,7 +3308,7 @@
 			hide_dependency_lines: true
 			id: "5A324DD948867AD4"
 			linked_quest: "2CE189831C64C7FD"
-			x: 50.5d
+			x: 53.25d
 			y: 279.25d
 			shape: "octagon"
 			size: 1.0d
@@ -3317,7 +3317,7 @@
 			hide_dependency_lines: true
 			id: "3666A994FF57B4F6"
 			linked_quest: "3881A7F23416C082"
-			x: 52.75d
+			x: 55.5d
 			y: 267.5d
 			shape: "octagon"
 			size: 1.0d
@@ -3326,7 +3326,7 @@
 			hide_dependency_lines: true
 			id: "7AAADD92CDB9394C"
 			linked_quest: "6D4B4CDA68228254"
-			x: 53.0d
+			x: 55.75d
 			y: 264.75d
 			shape: "octagon"
 			size: 1.0d
@@ -3335,7 +3335,7 @@
 			hide_dependency_lines: true
 			id: "3D996D669A19E73E"
 			linked_quest: "53FCE9D4E524CFC2"
-			x: 52.25d
+			x: 55.0d
 			y: 273.5d
 			shape: "octagon"
 			size: 1.0d
@@ -3344,7 +3344,7 @@
 			hide_dependency_lines: true
 			id: "116E9EC10591ED1E"
 			linked_quest: "4CE08654E1AE6C91"
-			x: 51.0d
+			x: 53.75d
 			y: 270.5d
 			shape: "octagon"
 			size: 1.0d
@@ -3353,7 +3353,7 @@
 			hide_dependency_lines: true
 			id: "06BC842EBAEB78F1"
 			linked_quest: "710BCD3AE9693621"
-			x: 54.25d
+			x: 57.0d
 			y: 270.5d
 			shape: "octagon"
 			size: 1.0d
@@ -3362,7 +3362,7 @@
 			hide_dependency_lines: true
 			id: "6A3C41BA72920B6B"
 			linked_quest: "77619181B6CF1C65"
-			x: 50.5d
+			x: 53.25d
 			y: 282.25d
 			shape: "octagon"
 			size: 1.5d
@@ -3371,7 +3371,7 @@
 			hide_dependency_lines: true
 			id: "5D4CBA31573825DE"
 			linked_quest: "0BDEBAA10D9FF828"
-			x: 50.25d
+			x: 53.0d
 			y: 276.25d
 			shape: "octagon"
 			size: 1.0d
@@ -3380,7 +3380,7 @@
 			hide_dependency_lines: true
 			id: "318B31865E2F14AA"
 			linked_quest: "50322B861B4D2A8D"
-			x: 53.5d
+			x: 56.25d
 			y: 276.25d
 			shape: "octagon"
 			size: 1.0d
@@ -3389,7 +3389,7 @@
 			hide_dependency_lines: true
 			id: "30F6066C1BC05323"
 			linked_quest: "297DB299F9D89536"
-			x: 54.5d
+			x: 57.25d
 			y: 152.0d
 			shape: "hexagon"
 			size: 1.25d
@@ -3398,7 +3398,7 @@
 			hide_dependency_lines: true
 			id: "58549E88D5C7DF3E"
 			linked_quest: "60AA154D81B6B011"
-			x: 54.5d
+			x: 57.25d
 			y: 155.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -3407,7 +3407,7 @@
 			hide_dependency_lines: true
 			id: "114F2B20A7FC79AA"
 			linked_quest: "6D5C5742C4D89DE7"
-			x: 55.75d
+			x: 58.5d
 			y: 158.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -3416,7 +3416,7 @@
 			hide_dependency_lines: true
 			id: "0B3CCE0C551D6444"
 			linked_quest: "5CBFD5B6D4020BB5"
-			x: 57.75d
+			x: 60.5d
 			y: 155.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -3425,7 +3425,7 @@
 			hide_dependency_lines: true
 			id: "4751A61B910117EC"
 			linked_quest: "16CFB14C03316BB0"
-			x: 51.0d
+			x: 53.75d
 			y: 155.25d
 			shape: "hexagon"
 			size: 1.25d
@@ -3434,7 +3434,7 @@
 			hide_dependency_lines: true
 			id: "348BD4EDECFDEA92"
 			linked_quest: "6561233A630DDBD8"
-			x: 51.75d
+			x: 54.5d
 			y: 158.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -3443,7 +3443,7 @@
 			hide_dependency_lines: true
 			id: "65132F7CAD6531BC"
 			linked_quest: "7B90B2FBE6D4B56A"
-			x: 46.75d
+			x: 49.5d
 			y: 161.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -3452,7 +3452,7 @@
 			hide_dependency_lines: true
 			id: "1C249D7E8A78188E"
 			linked_quest: "0FAFCB258157885B"
-			x: 50.0d
+			x: 52.75d
 			y: 161.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -3461,7 +3461,7 @@
 			hide_dependency_lines: true
 			id: "5BAA21DD00FAB9B4"
 			linked_quest: "077905B592676E7F"
-			x: 53.25d
+			x: 56.0d
 			y: 161.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -3470,7 +3470,7 @@
 			hide_dependency_lines: true
 			id: "5F17BF7FDBB6CEA6"
 			linked_quest: "1A48625C5C436191"
-			x: 56.75d
+			x: 59.5d
 			y: 161.0d
 			shape: "octagon"
 			size: 1.0d
@@ -3479,7 +3479,7 @@
 			hide_dependency_lines: true
 			id: "67046D891B911B7E"
 			linked_quest: "53FF22A7950A8E13"
-			x: 46.75d
+			x: 49.5d
 			y: 164.5d
 			shape: "gear"
 			size: 1.75d
@@ -3488,7 +3488,7 @@
 			hide_dependency_lines: true
 			id: "0E3FBDB5CB757AEC"
 			linked_quest: "65201CF1B15235C1"
-			x: 81.0d
+			x: 85.5d
 			y: 260.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -3497,7 +3497,7 @@
 			hide_dependency_lines: true
 			id: "57F5A828DD5B5941"
 			linked_quest: "47F633D743ECE3F1"
-			x: 87.5d
+			x: 92.25d
 			y: 260.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -3506,7 +3506,7 @@
 			hide_dependency_lines: true
 			id: "2AB7FF7F1A35024C"
 			linked_quest: "70323B9CAA67A395"
-			x: 91.0d
+			x: 95.5d
 			y: 260.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -3515,7 +3515,7 @@
 			hide_dependency_lines: true
 			id: "18E54C96C942CC37"
 			linked_quest: "0013639E611052ED"
-			x: 94.25d
+			x: 98.75d
 			y: 260.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -3524,7 +3524,7 @@
 			hide_dependency_lines: true
 			id: "3B528A8D3A16918E"
 			linked_quest: "0318A22C36972B7B"
-			x: 81.0d
+			x: 85.5d
 			y: 263.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -3533,7 +3533,7 @@
 			hide_dependency_lines: true
 			id: "43206BB65D808630"
 			linked_quest: "528C8234B36592F7"
-			x: 88.25d
+			x: 93.0d
 			y: 263.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -3542,7 +3542,7 @@
 			hide_dependency_lines: true
 			id: "616AC7E122A3D581"
 			linked_quest: "3D2EAFA837BF180F"
-			x: 84.25d
+			x: 89.0d
 			y: 260.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -3551,7 +3551,7 @@
 			hide_dependency_lines: true
 			id: "66DF35783CE4B2F1"
 			linked_quest: "0CD85A226C73B79B"
-			x: 85.0d
+			x: 89.5d
 			y: 263.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -3560,7 +3560,7 @@
 			hide_dependency_lines: true
 			id: "75042355585F38C4"
 			linked_quest: "49DB5061F90D6D47"
-			x: 14.75d
+			x: 15.5d
 			y: 260.5d
 			shape: "gear"
 			size: 1.0d
@@ -3569,7 +3569,7 @@
 			hide_dependency_lines: true
 			id: "586FEFDB0AD4559B"
 			linked_quest: "23866190FAA54A6F"
-			x: 10.25d
+			x: 11.25d
 			y: 263.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -3578,7 +3578,7 @@
 			hide_dependency_lines: true
 			id: "785AABB4FC8CF084"
 			linked_quest: "7A004012884CCE54"
-			x: 3.5d
+			x: 4.5d
 			y: 266.25d
 			shape: "octagon"
 			size: 1.0d
@@ -3587,7 +3587,7 @@
 			hide_dependency_lines: true
 			id: "78627EF0DB66ABEB"
 			linked_quest: "39A688377D19D972"
-			x: 7.0d
+			x: 7.75d
 			y: 266.25d
 			shape: "octagon"
 			size: 1.0d
@@ -3596,7 +3596,7 @@
 			hide_dependency_lines: true
 			id: "4EA2E8F6331A1212"
 			linked_quest: "52293BB1F97A2C6E"
-			x: 10.25d
+			x: 11.0d
 			y: 266.25d
 			shape: "octagon"
 			size: 1.0d
@@ -3605,7 +3605,7 @@
 			hide_dependency_lines: true
 			id: "435601B34A109AE8"
 			linked_quest: "3440481E036FAC87"
-			x: 13.5d
+			x: 14.5d
 			y: 266.25d
 			shape: "octagon"
 			size: 1.0d
@@ -3614,7 +3614,7 @@
 			hide_dependency_lines: true
 			id: "5D4CDCBDFF325C8E"
 			linked_quest: "57FB569AB41F5194"
-			x: 9.0d
+			x: 10.0d
 			y: 269.25d
 			shape: "octagon"
 			size: 1.0d
@@ -3623,7 +3623,7 @@
 			hide_dependency_lines: true
 			id: "142579712C6B9FB3"
 			linked_quest: "26509D9A80EE6F35"
-			x: 12.25d
+			x: 13.25d
 			y: 269.25d
 			shape: "octagon"
 			size: 1.0d
@@ -3632,7 +3632,7 @@
 			hide_dependency_lines: true
 			id: "2633A0585943C016"
 			linked_quest: "20E7AD0B231C6D29"
-			x: 16.25d
+			x: 17.0d
 			y: 263.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -3641,7 +3641,7 @@
 			hide_dependency_lines: true
 			id: "4FDC1028027122C5"
 			linked_quest: "107BCAB9473AE3FC"
-			x: 15.75d
+			x: 16.5d
 			y: 269.25d
 			shape: "octagon"
 			size: 1.0d
@@ -3650,7 +3650,7 @@
 			hide_dependency_lines: true
 			id: "0D63756D4D69AB39"
 			linked_quest: "76BED9BFEE226A1B"
-			x: 19.0d
+			x: 19.75d
 			y: 269.25d
 			shape: "octagon"
 			size: 1.0d
@@ -3659,7 +3659,7 @@
 			hide_dependency_lines: true
 			id: "2E38C2EA3F3390D0"
 			linked_quest: "7D1EB470F42C3082"
-			x: 22.25d
+			x: 23.25d
 			y: 269.25d
 			shape: "octagon"
 			size: 1.0d
@@ -3668,7 +3668,7 @@
 			hide_dependency_lines: true
 			id: "73815EAB62A3FE79"
 			linked_quest: "24F64588B713CDCE"
-			x: 20.25d
+			x: 21.25d
 			y: 272.25d
 			shape: "octagon"
 			size: 1.0d
@@ -3677,7 +3677,7 @@
 			hide_dependency_lines: true
 			id: "4AB8B4D09AE26407"
 			linked_quest: "6CED174F319285AC"
-			x: 19.5d
+			x: 20.25d
 			y: 263.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -3686,7 +3686,7 @@
 			hide_dependency_lines: true
 			id: "57273A4B420D88C0"
 			linked_quest: "6CD553F855BB1CC9"
-			x: 26.75d
+			x: 27.75d
 			y: 272.25d
 			shape: "octagon"
 			size: 1.0d
@@ -3695,7 +3695,7 @@
 			hide_dependency_lines: true
 			id: "6476CDFE725219EB"
 			linked_quest: "0FCBAAC52EA2FEE1"
-			x: 30.25d
+			x: 31.0d
 			y: 272.25d
 			shape: "octagon"
 			size: 1.0d
@@ -3704,7 +3704,7 @@
 			hide_dependency_lines: true
 			id: "7E72D69B42620FA6"
 			linked_quest: "234C964128AB7FC3"
-			x: 21.0d
+			x: 22.0d
 			y: 266.25d
 			shape: "octagon"
 			size: 1.0d
@@ -3713,7 +3713,7 @@
 			hide_dependency_lines: true
 			id: "1A7FFAB7C6B3540F"
 			linked_quest: "3612199D909B8612"
-			x: 23.5d
+			x: 24.5d
 			y: 272.25d
 			shape: "gear"
 			size: 1.0d
@@ -3722,7 +3722,7 @@
 			hide_dependency_lines: true
 			id: "3461E0CACC16CF01"
 			linked_quest: "1B8701E0BB0227C7"
-			x: 86.0d
+			x: 90.5d
 			y: 294.5d
 			shape: "rsquare"
 			size: 1.0d
@@ -3731,7 +3731,7 @@
 			hide_dependency_lines: true
 			id: "009F8704803BDDAD"
 			linked_quest: "53DFCAE457FAA3AD"
-			x: 89.25d
+			x: 93.75d
 			y: 294.5d
 			shape: "octagon"
 			size: 1.0d
@@ -3740,7 +3740,7 @@
 			hide_dependency_lines: true
 			id: "0A8F251DE1569656"
 			linked_quest: "381F9138DBD6D69E"
-			x: 86.0d
+			x: 90.75d
 			y: 297.25d
 			shape: "gear"
 			size: 1.0d
@@ -3749,7 +3749,7 @@
 			hide_dependency_lines: true
 			id: "52C3088ECC6B0006"
 			linked_quest: "738DAFB2ED0ABB03"
-			x: 86.0d
+			x: 90.75d
 			y: 300.25d
 			shape: "gear"
 			size: 1.0d
@@ -3758,7 +3758,7 @@
 			hide_dependency_lines: true
 			id: "0C8A5ABC82C1A7AB"
 			linked_quest: "0BA9513AC5E2281B"
-			x: 86.0d
+			x: 90.75d
 			y: 303.0d
 			shape: "gear"
 			size: 1.0d
@@ -3767,7 +3767,7 @@
 			hide_dependency_lines: true
 			id: "3E7E0EE804F579B5"
 			linked_quest: "344CC54F70CCB10E"
-			x: 86.25d
+			x: 90.75d
 			y: 306.0d
 			shape: "gear"
 			size: 1.0d
@@ -3776,7 +3776,7 @@
 			hide_dependency_lines: true
 			id: "292F8678B033B6C4"
 			linked_quest: "6AA55B08F461EFF7"
-			x: 86.25d
+			x: 90.75d
 			y: 309.0d
 			shape: "gear"
 			size: 1.0d
@@ -3785,7 +3785,7 @@
 			hide_dependency_lines: true
 			id: "096A48AD002A6730"
 			linked_quest: "645597D6E3522218"
-			x: 86.25d
+			x: 90.75d
 			y: 311.75d
 			shape: "gear"
 			size: 1.0d
@@ -3794,7 +3794,7 @@
 			hide_dependency_lines: true
 			id: "4D315586B90516D4"
 			linked_quest: "696545133FDB8076"
-			x: 17.75d
+			x: 18.5d
 			y: 217.25d
 			shape: "gear"
 			size: 1.0d
@@ -3803,7 +3803,7 @@
 			hide_dependency_lines: true
 			id: "488515A8A5EF5C12"
 			linked_quest: "0832112BE6C886AB"
-			x: 10.75d
+			x: 11.75d
 			y: 220.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -3812,7 +3812,7 @@
 			hide_dependency_lines: true
 			id: "4AEFF3AD51CE48F0"
 			linked_quest: "534C7C0B5BEE5766"
-			x: 12.5d
+			x: 13.5d
 			y: 223.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -3821,7 +3821,7 @@
 			hide_dependency_lines: true
 			id: "44D70C6814B77959"
 			linked_quest: "44C76FCCF4D0285D"
-			x: 14.0d
+			x: 15.0d
 			y: 220.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -3830,7 +3830,7 @@
 			hide_dependency_lines: true
 			id: "72606D71A0539AF1"
 			linked_quest: "7A88057CCF10370F"
-			x: 11.5d
+			x: 12.5d
 			y: 226.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -3839,7 +3839,7 @@
 			hide_dependency_lines: true
 			id: "386D31DF82B8D7E6"
 			linked_quest: "1200283F20F961AE"
-			x: 14.75d
+			x: 15.75d
 			y: 226.0d
 			shape: "hexagon"
 			size: 1.0d
@@ -3848,7 +3848,7 @@
 			hide_dependency_lines: true
 			id: "2871A4E2EE959EA6"
 			linked_quest: "52EF5CB68497B0DC"
-			x: 10.25d
+			x: 11.25d
 			y: 228.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -3857,7 +3857,7 @@
 			hide_dependency_lines: true
 			id: "7CB76502C8C6CCF8"
 			linked_quest: "59CAA1AF50F86D05"
-			x: 16.75d
+			x: 17.75d
 			y: 228.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -3866,7 +3866,7 @@
 			hide_dependency_lines: true
 			id: "0A4AA1A3596668EC"
 			linked_quest: "444E9242293C2940"
-			x: 13.5d
+			x: 14.5d
 			y: 228.75d
 			shape: "gear"
 			size: 1.0d
@@ -3875,7 +3875,7 @@
 			hide_dependency_lines: true
 			id: "1D5A08EA51151D26"
 			linked_quest: "25BEE30D09155277"
-			x: 12.25d
+			x: 13.0d
 			y: 231.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -3884,7 +3884,7 @@
 			hide_dependency_lines: true
 			id: "0B86471FD8A8B473"
 			linked_quest: "4E51F5131222D4E3"
-			x: 9.75d
+			x: 10.75d
 			y: 234.75d
 			shape: "gear"
 			size: 1.0d
@@ -3893,7 +3893,7 @@
 			hide_dependency_lines: true
 			id: "618CEAE02E093D57"
 			linked_quest: "56707C2817DD701A"
-			x: 13.0d
+			x: 14.0d
 			y: 234.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -3902,7 +3902,7 @@
 			hide_dependency_lines: true
 			id: "6DF8E74BD882BD3A"
 			linked_quest: "0457B637E183C97F"
-			x: 17.5d
+			x: 18.25d
 			y: 220.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -3911,7 +3911,7 @@
 			hide_dependency_lines: true
 			id: "479A2EA45AB22D2B"
 			linked_quest: "717138BB580A6CFB"
-			x: 18.0d
+			x: 19.0d
 			y: 223.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -3920,7 +3920,7 @@
 			hide_dependency_lines: true
 			id: "30A45C9CAB45303E"
 			linked_quest: "1285862BE76F9E45"
-			x: 19.5d
+			x: 20.5d
 			y: 226.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -3929,7 +3929,7 @@
 			hide_dependency_lines: true
 			id: "035695A5FEB55FEC"
 			linked_quest: "22EBD4C257844D7E"
-			x: 15.5d
+			x: 16.5d
 			y: 231.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -3938,7 +3938,7 @@
 			hide_dependency_lines: true
 			id: "758989D36BCECEEE"
 			linked_quest: "3C1A6366041AF7B2"
-			x: 16.25d
+			x: 17.25d
 			y: 234.75d
 			shape: "gear"
 			size: 1.0d
@@ -3947,7 +3947,7 @@
 			hide_dependency_lines: true
 			id: "206CFEDE659EC277"
 			linked_quest: "5257BFEB431C80C9"
-			x: 21.0d
+			x: 22.0d
 			y: 228.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -3956,7 +3956,7 @@
 			hide_dependency_lines: true
 			id: "3C2BCD7A011922DB"
 			linked_quest: "075FE3A8D3053882"
-			x: 21.25d
+			x: 22.0d
 			y: 231.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -3965,7 +3965,7 @@
 			hide_dependency_lines: true
 			id: "0C34357CA717641A"
 			linked_quest: "37FE379EC6C82EC9"
-			x: 20.75d
+			x: 21.75d
 			y: 220.25d
 			shape: "octagon"
 			size: 1.0d
@@ -3974,7 +3974,7 @@
 			hide_dependency_lines: true
 			id: "394D431348A9043F"
 			linked_quest: "0C635276B886EE89"
-			x: 21.5d
+			x: 22.25d
 			y: 223.0d
 			shape: "octagon"
 			size: 1.0d
@@ -3983,7 +3983,7 @@
 			hide_dependency_lines: true
 			id: "0B6724F5535971BC"
 			linked_quest: "0B09D30D74167BCA"
-			x: 24.0d
+			x: 25.0d
 			y: 220.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -3992,7 +3992,7 @@
 			hide_dependency_lines: true
 			id: "501CA60E5EF32764"
 			linked_quest: "369ADDFED79DC092"
-			x: 52.25d
+			x: 55.0d
 			y: 295.5d
 			shape: "gear"
 			size: 3.0d
@@ -4001,7 +4001,7 @@
 			hide_dependency_lines: true
 			id: "2FA5260E90E28EAC"
 			linked_quest: "753D5D4E2AE27C77"
-			x: 47.25d
+			x: 50.0d
 			y: 299.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -4010,7 +4010,7 @@
 			hide_dependency_lines: true
 			id: "32916454F53B222B"
 			linked_quest: "65E18D50BEC0CBCB"
-			x: 50.5d
+			x: 53.25d
 			y: 299.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -4019,7 +4019,7 @@
 			hide_dependency_lines: true
 			id: "638F40CC4E27CC64"
 			linked_quest: "1CE04644AA95F4A3"
-			x: 54.0d
+			x: 56.75d
 			y: 299.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -4028,7 +4028,7 @@
 			hide_dependency_lines: true
 			id: "32E18EFFAD752D14"
 			linked_quest: "3C55FFE8D69E4C13"
-			x: 57.25d
+			x: 60.0d
 			y: 299.75d
 			shape: "rsquare"
 			size: 1.0d
@@ -4037,7 +4037,7 @@
 			hide_dependency_lines: true
 			id: "594EF99033C0D168"
 			linked_quest: "0E1C2953255FC04E"
-			x: 52.25d
+			x: 55.0d
 			y: 303.0d
 			shape: "gear"
 			size: 1.75d
@@ -4046,7 +4046,7 @@
 			hide_dependency_lines: true
 			id: "680ACC16DD5F2321"
 			linked_quest: "666C0303D396804D"
-			x: 96.75d
+			x: 101.5d
 			y: 217.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -4055,7 +4055,7 @@
 			hide_dependency_lines: true
 			id: "1028344AB4BDF54F"
 			linked_quest: "1B01EAEF624D01D4"
-			x: 88.5d
+			x: 93.25d
 			y: 217.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -4064,7 +4064,7 @@
 			hide_dependency_lines: true
 			id: "15250D378E3CC8EC"
 			linked_quest: "7D580D9F77E9060E"
-			x: 93.5d
+			x: 98.25d
 			y: 217.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -4073,7 +4073,7 @@
 			hide_dependency_lines: true
 			id: "00EFFDFCEE957FC9"
 			linked_quest: "3E6A9E9172576F43"
-			x: 95.0d
+			x: 99.75d
 			y: 220.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -4082,7 +4082,7 @@
 			hide_dependency_lines: true
 			id: "018307280B42A71D"
 			linked_quest: "4D6934AC886FE694"
-			x: 91.75d
+			x: 96.5d
 			y: 220.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -4091,7 +4091,7 @@
 			hide_dependency_lines: true
 			id: "7DFCDAD96B7B9001"
 			linked_quest: "356F190E99EC4793"
-			x: 91.75d
+			x: 96.5d
 			y: 223.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -4100,7 +4100,7 @@
 			hide_dependency_lines: true
 			id: "55AC576478C0803C"
 			linked_quest: "16DF6D2CA092380A"
-			x: 84.0d
+			x: 88.5d
 			y: 217.25d
 			shape: "hexagon"
 			size: 1.0d
@@ -4109,7 +4109,7 @@
 			hide_dependency_lines: true
 			id: "32EE8A28C42C3F37"
 			linked_quest: "4CB1BD4414C8D9A9"
-			x: 88.5d
+			x: 93.0d
 			y: 220.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -4118,7 +4118,7 @@
 			hide_dependency_lines: true
 			id: "28D328B4491A539B"
 			linked_quest: "0D859B6324899D20"
-			x: 87.5d
+			x: 92.0d
 			y: 223.0d
 			shape: "gear"
 			size: 1.0d
@@ -4127,7 +4127,7 @@
 			hide_dependency_lines: true
 			id: "0C6826952B60F391"
 			linked_quest: "5DD30C7EC4A30F63"
-			x: 84.25d
+			x: 89.0d
 			y: 220.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -4136,7 +4136,7 @@
 			hide_dependency_lines: true
 			id: "15AD998C09375158"
 			linked_quest: "040CCA2FAA810C63"
-			x: 84.25d
+			x: 88.75d
 			y: 223.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -4145,7 +4145,7 @@
 			hide_dependency_lines: true
 			id: "3594C03FD5D14C29"
 			linked_quest: "474EC0C8140D13AB"
-			x: 81.0d
+			x: 85.5d
 			y: 220.25d
 			shape: "rsquare"
 			size: 1.0d
@@ -4154,7 +4154,7 @@
 			hide_dependency_lines: true
 			id: "3811FC19DCD5A9E4"
 			linked_quest: "3FB1E7E12812F617"
-			x: 81.0d
+			x: 85.5d
 			y: 223.0d
 			shape: "hexagon"
 			size: 1.0d
@@ -4163,7 +4163,7 @@
 			hide_dependency_lines: true
 			id: "2FB2F07F7D57DD40"
 			linked_quest: "4AD499317B6BE8A6"
-			x: 85.0d
+			x: 89.5d
 			y: 226.0d
 			shape: "gear"
 			size: 1.0d
@@ -4172,7 +4172,7 @@
 			hide_dependency_lines: true
 			id: "3068C557A3A3D968"
 			linked_quest: "189B671495A0535D"
-			x: 81.75d
+			x: 86.25d
 			y: 226.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -4181,7 +4181,7 @@
 			hide_dependency_lines: true
 			id: "56B5C1B24094F3D6"
 			linked_quest: "2D5EBDE9E96DCA76"
-			x: 78.5d
+			x: 83.0d
 			y: 226.0d
 			shape: "rsquare"
 			size: 1.0d
@@ -4190,7 +4190,7 @@
 			hide_dependency_lines: true
 			id: "14D736E3704C3403"
 			linked_quest: "5AB81E181C9CC905"
-			x: 78.5d
+			x: 83.25d
 			y: 229.25d
 			shape: "gear"
 			size: 1.75d
@@ -4199,7 +4199,7 @@
 			hide_dependency_lines: true
 			id: "541F63F31801FDF6"
 			linked_quest: "1BEF3037AEB78C7C"
-			x: 78.75d
+			x: 83.25d
 			y: 233.0d
 			shape: "rsquare"
 			size: 1.0d

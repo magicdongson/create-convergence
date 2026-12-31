@@ -23,7 +23,7 @@ import net.minecraft.world.level.GameType;
 final class QuestsMeals {
 
     // By name, so that this folder still builds where the mod is not installed.
-    private static Object call(String type, Object on, String method, Object... a) {
+    static Object call(String type, Object on, String method, Object... a) {
         try {
             Class<?> c = Class.forName("dev.convergence.mealtime." + type);
             for (var m : c.getMethods()) if (m.getName().equals(method) && m.getParameterCount() == a.length) return m.invoke(on, a);
@@ -38,7 +38,7 @@ final class QuestsMeals {
     private static boolean original() { Object m = call("Meal", null, "current"); return m != null && (boolean) call("Meal", m, "original"); }
 
     /** Anything that is food or is eaten or drunk, by a rule that does not ask the mod. */
-    private static List<ItemStack> edibles() {
+    static List<ItemStack> edibles() {
         List<ItemStack> l = new ArrayList<>();
         for (Item i : BuiltInRegistries.ITEM) {
             ItemStack s = i.getDefaultInstance();

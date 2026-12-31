@@ -1,0 +1,35 @@
+{
+ "guns": {
+  "fusillade": {"slots": 3, "kick": {"up": 0.60, "side": 0.42, "roll": 0.35, "settle": 0.62, "hand": 0.8}},
+  "doomspeaker": {"slots": 4, "kick": {"up": 0.95, "side": 0.22, "roll": 0.80, "settle": 0.74, "hand": 1.25}},
+  "horizon": {"slots": 5, "kick": {"up": 0.45, "side": 0.05, "roll": 0.10, "settle": 0.84, "hand": 0.55}}
+ },
+ "caps": {"rate": 0.30, "power": 0.30, "heat": 0.50, "cool": 0.20},
+ "modifiers": [
+  {"id": "irons_artifice:overcharged_powder_modifier", "group": "powder", "guns": ["fusillade", "doomspeaker", "horizon"], "damage": 0.15, "speed": 0.25, "recoil": 0.2, "text": "+15% damage, faster shots, more recoil"},
+  {"id": "irons_artifice:seeking_powder_modifier", "group": "powder", "guns": ["fusillade", "doomspeaker"], "homing": 0.10, "text": "shots turn after foes"},
+  {"id": "irons_artifice:blackpowder_charge_modifier", "group": "powder", "guns": ["doomspeaker", "horizon"], "burst_every": 5, "burst": 1.8, "recoil": 0.1, "text": "every fifth shot explodes and hurts foes around it"},
+  {"id": "irons_artifice:steel_core_modifier", "group": "core", "guns": ["fusillade", "doomspeaker", "horizon"], "pierce": 1, "text": "shots pass through one more foe"},
+  {"id": "irons_artifice:lead_core_modifier", "group": "core", "guns": ["fusillade", "doomspeaker", "horizon"], "push_every": 4, "push": 0.55, "speed": -0.1, "text": "every fourth shot pushes the foe back"},
+  {"id": "irons_artifice:voltaic_core_modifier", "group": "core", "guns": ["fusillade", "doomspeaker", "horizon"], "chain_every": 5, "chain": 2, "chain_power": 0.5, "text": "every fifth shot jumps to two more foes for half its damage"},
+  {"id": "irons_artifice:singularity_charge_modifier", "group": "core", "guns": ["doomspeaker", "horizon"], "well_every": 8, "well": 4, "text": "every eighth shot pulls the foes within 4 blocks together"},
+  {"id": "irons_artifice:incendiary_tip_modifier", "group": "tip", "guns": ["fusillade", "doomspeaker", "horizon"], "tip": "fire", "tip_every": 4, "text": "every fourth shot sets the foe on fire"},
+  {"id": "irons_artifice:frozen_jacket_modifier", "group": "tip", "guns": ["fusillade", "doomspeaker", "horizon"], "tip": "frost", "tip_every": 6, "text": "every sixth shot chills and slows the foe"},
+  {"id": "irons_artifice:venom_capsule_modifier", "group": "tip", "guns": ["fusillade", "doomspeaker", "horizon"], "tip": "venom", "tip_every": 6, "text": "every sixth shot poisons the foe"},
+  {"id": "irons_artifice:trick_bullet_modifier", "group": "tip", "guns": ["fusillade", "doomspeaker"], "bounce": 1, "text": "shots bounce off walls once"},
+  {"id": "irons_artifice:hair_trigger_modifier", "group": "trigger", "guns": ["fusillade", "doomspeaker", "horizon"], "rate": 0.2, "recoil": 0.1, "text": "20% faster fire"},
+  {"id": "irons_artifice:mechanical_accelerator_modifier", "group": "trigger", "guns": ["fusillade", "doomspeaker", "horizon"], "spin": 0.3, "text": "fires faster the longer you hold, up to 30% after 5 seconds"},
+  {"id": "cgs:launcher_auto", "group": "trigger", "guns": ["doomspeaker"], "special": 7, "text": "a rocket every seventh shot instead of every tenth"},
+  {"id": "irons_artifice:gas_vent_modifier", "group": "feed", "guns": ["fusillade", "doomspeaker", "horizon"], "heat": 0.2, "recoil": -0.25, "text": "20% more shots before it is hot, less recoil"},
+  {"id": "cgs:shotgun_drum", "group": "feed", "guns": ["fusillade"], "heat": 0.4, "recoil": 0.1, "text": "40% more shots before it is hot"},
+  {"id": "cgs:gatling_drum", "group": "feed", "guns": ["doomspeaker", "horizon"], "heat": 0.4, "recoil": 0.1, "text": "40% more shots before it is hot"},
+  {"id": "irons_artifice:gun_oil_modifier", "group": "oil", "guns": ["fusillade", "doomspeaker", "horizon"], "cool": 0.20, "text": "cools 20% faster when it was too hot"},
+  {"id": "irons_artifice:enchanted_bullet_modifier", "group": "oil", "guns": ["fusillade", "doomspeaker", "horizon"], "free_every": 8, "text": "every eighth shot makes no heat"},
+  {"id": "irons_artifice:buffer_spring_modifier", "group": "stock", "guns": ["fusillade", "doomspeaker", "horizon"], "recoil": -0.6, "text": "60% less recoil"},
+  {"id": "cgs:stock", "group": "stock", "guns": ["fusillade", "doomspeaker", "horizon"], "recoil": -0.4, "spread": -0.5, "text": "40% less recoil, straighter shots"},
+  {"id": "irons_artifice:scope_attachment_modifier", "group": "sight", "guns": ["fusillade", "doomspeaker", "horizon"], "zoom": 0.4, "spread": -0.5, "text": "sneak to look through the scope"},
+  {"id": "cgs:scope", "group": "sight", "guns": ["fusillade", "doomspeaker", "horizon"], "zoom": 0.4, "spread": -0.5, "text": "sneak to look through the scope"},
+  {"id": "irons_artifice:suppressor_attachment_modifier", "group": "muzzle", "guns": ["fusillade", "doomspeaker", "horizon"], "quiet": true, "text": "quiet shots without a flash"},
+  {"id": "cgs:shotgun_spread_barrel", "group": "muzzle", "guns": ["fusillade"], "pellets": 2, "spread": 0.3, "text": "two more pellets in every scatter blast"}
+ ]
+}

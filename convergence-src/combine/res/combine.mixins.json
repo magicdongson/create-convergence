@@ -1,7 +1,9 @@
 {
   "required": true,
   "package": "dev.convergence.combine.mixin",
+  "plugin": "dev.convergence.combine.mixin.Plugin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["CrafterMixin", "GroupedItemsAccessor", "CurioInventoryMixin", "ArsCuriosMixin", "OccultismCuriosMixin", "TrailMixin"],
+  "mixins": ["CrafterMixin", "GroupedItemsAccessor", "CurioInventoryMixin", "ArsCuriosMixin", "OccultismCuriosMixin", "TrailMixin", "GunContainerMixin", "GunMenuPacketMixin", "NtglBlastMixin", "NtglBlastRangeMixin", "NtglOrderMixin"],
+  "client": ["GunMenuKeyMixin"],
   "injectors": {"defaultRequire": 1}
 }

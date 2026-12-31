@@ -1,0 +1,20 @@
+{
+  "heralds.boss.came": "has entered the world",
+  "heralds.boss.awoke": "has awakened",
+  "heralds.boss.waits": "stirs within the arena",
+  "heralds.miniboss.came": "prowls near by",
+  "heralds.miniboss.awoke": "has been called",
+  "heralds.miniboss.waits": "waits near by",
+  "heralds.where": "%s, %s blocks",
+  "heralds.here": "right here",
+  "heralds.above": "above you",
+  "heralds.below": "below you",
+  "heralds.point.north": "North",
+  "heralds.point.north_east": "North-East",
+  "heralds.point.east": "East",
+  "heralds.point.south_east": "South-East",
+  "heralds.point.south": "South",
+  "heralds.point.south_west": "South-West",
+  "heralds.point.west": "West",
+  "heralds.point.north_west": "North-West"
+}

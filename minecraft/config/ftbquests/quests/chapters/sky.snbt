@@ -862,9 +862,10 @@
 			size: 1.5d
 			tasks: [
 				{
+					count: 12L
 					id: "7A66AC40D11A2001"
 					item: {
-						count: 12
+						count: 1
 						id: "minecraft:ender_eye"
 					}
 					type: "item"
@@ -1165,9 +1166,10 @@
 			shape: "diamond"
 			tasks: [
 				{
+					count: 36L
 					id: "517487E469C3ABB7"
 					item: {
-						count: 36
+						count: 1
 						id: "farmersdelight:tree_bark"
 					}
 					type: "item"

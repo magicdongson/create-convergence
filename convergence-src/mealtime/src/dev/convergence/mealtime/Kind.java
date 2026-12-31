@@ -37,7 +37,7 @@ public enum Kind {
     private static boolean any(String[] words, Set<String> of) { for (String w : words) if (of.contains(w)) return true; return false; }
 
     static boolean stick(ItemStack s) { return s.getUseAnimation() != UseAnim.DRINK && (any(words(s), STICK) || left(s) == Items.STICK); }
-    private static String[] words(ItemStack s) { return BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().split("[_/.]"); }
+    static String[] words(ItemStack s) { return BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().split("[_/.]"); }
 
     public static Kind of(ItemStack s) {
         String[] w = words(s);

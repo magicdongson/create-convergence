@@ -72,7 +72,7 @@ public final class Combat {
         if (source.getEntity() instanceof Player p && p != hit) {
             // the beams of two swords are laid along the view and do not ask for walls
             if (source.is(DamageTypes.GENERIC) && source.getDirectEntity() == p && !p.hasLineOfSight(hit)) { e.setCanceled(true); return; }
-            amount *= classed(source, p);
+            amount *= classed(source, p) * Claws.bonus(source, hit);
             if (amount > 0 && p.getRandom().nextDouble() < Math.min(CHANCE, Classes.value(p, ThrowbackModAttributes.CRITICAL_STRIKE_CHANCE, 0))) {
                 amount *= Mth.clamp(Classes.value(p, ThrowbackModAttributes.CRITICAL_STRIKE_MULTIPLIER, 1), 1, CRITICAL);
                 show(p, hit);

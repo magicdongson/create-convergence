@@ -292,7 +292,7 @@ final class Furnished {
 
     private static void names() {
         String[][] want = {{"throwback:wizard_set_helmet", "Shabby Wizard's Hat"}, {"throwback:wizard_set_chestplate", "Shabby Wizard's Robe"}, {"throwback:wizard_set_leggings", "Shabby Wizard's Leggings"}, {"throwback:wizard_set_boots", "Shabby Wizard's Boots"},
-                {"legendary_monsters:void_sword", "Void Greatsword"}, {"throwback:ice_staff", "Ricochet Ice Staff"}, {"throwback:musket", "Bastion Musket"}, {"throwback:blood_gold_repeater", "Blood Gold Repeater"}, {"throwback:extendo_grip", "Extendo Glove"},
+                {"legendary_monsters:void_sword", "Void Greatsword"}, {"throwback:ice_staff", "Ricochet Ice Staff"}, {"throwback:blood_gold_repeater", "Blood Gold Repeater"}, {"throwback:extendo_grip", "Extendo Glove"},
                 {"throwback:treasure_bag", "Redstone Golem Treasure Bag"}, {"throwback:treasure_bag_frightener", "Frightener Treasure Bag"}, {"throwback:treasure_bag_hellmuncher", "Hellmuncher Treasure Bag"}, {"throwback:seed_bag", "Bag of Random Seeds"},
                 {"irons_artifice:cowboy_hat", "Gunslinger's Hat"}, {"oreganized:thermometer", "Lead Thermometer"}, {"oreganized:speedometer", "Electrum Speedometer"}, {"ars_n_spells:blank_scroll", "Blank Spell Scroll"}, {"waystones:blank_scroll", "Blank Waystone Scroll"},
                 {"waystones:warp_scroll", "Waystone Warp Scroll"}, {"aeronauticswinds:anemometer", "Kinetic Anemometer"}, {"aeronauticswinds:wind_vane", "Kinetic Wind Vane"}, {"kaleidoscope_cookery:millstone", "Animal Millstone"}, {"kaleidoscope_cookery:straw_block", "Rice Straw Bale"},
