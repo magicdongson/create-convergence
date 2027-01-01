@@ -12,10 +12,6 @@ Armor you already have changes with it. Numbers are for a full set.
 - **Weaker than before:** the Wizard robes, the eight school robes and the Gluttonous Chef, which are made at the very start and beat Convergence Armor in their own school. They now give 400 mana (was 500) and 16% spell power (was 20%), and the school sets 28% in their school (was 40%). The Chef's clothes protect like the other robes, 15 armor instead of 20.
 - **Convergence Armor gives 1,000 mana instead of 1,600.** Iron's Spells and Ars Nouveau share one mana bar, and it counted for both.
 
-### Clouds
-
-- **Create: Atmospherics makes all clouds now, with Complementary too,** so they follow the weather and the wind. They go on over the far land to the horizon instead of ending above your head. The Eclipse shaders keep their own clouds.
-
 ## 31 December 2026, evening: structures sit in the land
 
 **Everybody has to update before joining the server: close the game and run the install command again.** There is one new mod from others, StructBlend.
