@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "irons_spellbooks:mithril_ore",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:deepslate_mithril_ore",
+      "required": false
+    }
+  ]
+}

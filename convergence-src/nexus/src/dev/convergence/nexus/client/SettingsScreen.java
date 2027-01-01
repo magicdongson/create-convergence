@@ -78,6 +78,7 @@ public final class SettingsScreen extends Screen {
         switch (PARTS[part]) {
             case "look" -> {
                 choice(l, "theme", ClientConfig.THEME);
+                bool(l, "stations", ClientConfig.STATIONS);
                 bool(l, "model", ClientConfig.MODEL);
                 bool(l, "effects", ClientConfig.EFFECTS);
                 choice(l, "preview", ClientConfig.PREVIEW);

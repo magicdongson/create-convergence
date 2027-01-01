@@ -3,8 +3,8 @@
   "package": "dev.convergence.worldrules.mixin",
   "plugin": "dev.convergence.worldrules.mixin.Plugin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["AlloyedArmorRepairMixin", "AlloyedRepairMixin", "FernBrewingMixin", "WalkerChestMixin", "PackRepositoryMixin", "ManaSiphonMixin", "LocalRainMixin", "ShadeMixin", "SewingTableMixin", "GraveDeathMixin", "GravePlacedMixin", "GraveRecords", "SteedSpellMixin", "LongClimbMixin", "ClosedWorldMixin", "MobFireMixin", "ReservoirCreakMixin",
+  "mixins": ["AlloyedArmorRepairMixin", "AlloyedRepairMixin", "FernBrewingMixin", "WalkerChestMixin", "PackRepositoryMixin", "ManaSiphonMixin", "LocalRainMixin", "ShadeMixin", "SewingTableMixin", "GraveDeathMixin", "GravePlacedMixin", "GraveRecords", "SteedSpellMixin", "LongClimbMixin", "ClosedWorldMixin", "MobFireMixin", "ReservoirCreakMixin", "SeedPrintMixin",
     "BlameCredit", "BlameEffect", "BlameEffectMixin", "BlameEntityMixin", "BlameLivingMixin", "BlameTurnMixin", "BlamePlayerMixin", "BlameUseMixin", "BlameOwnTurnMixin"],
-  "client": ["client.GuiHeartsMixin", "client.BrokenHeartsMixin", "client.LanternLightMixin", "client.LanternHeldMixin", "client.LanternDrawnMixin"],
+  "client": ["client.GuiHeartsMixin", "client.BrokenHeartsMixin", "client.LanternLightMixin", "client.LanternHeldMixin", "client.LanternDrawnMixin", "client.SeedWorldMixin"],
   "injectors": {"defaultRequire": 1}
 }

@@ -109,7 +109,7 @@ def index(all_, path):
         return re.split(r"[:;]|\. ", t)[0].strip(" .") or "?"
 
     def date(d): return d.get("Date, status", [""])[0].partition(",")[0].strip()
-    rows = sorted(all_, key=lambda e: (date(e[2]), e[4], int(e[0].split("-")[1]), e[0]), reverse=True)
+    rows = sorted(all_, key=lambda e: (date(e[2]), e[4], int(e[0].split("-")[-1]), e[0]), reverse=True)
     n = {}
     for e in rows: k = status(e[2]).split(" by ")[0]; n[k] = n.get(k, 0) + 1
     text = ["# All decisions", "", "Made by `tools/decisions.py --index` from the logs in this folder. Do not edit it: change the log.", "",

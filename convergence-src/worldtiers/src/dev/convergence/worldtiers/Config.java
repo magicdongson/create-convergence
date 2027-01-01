@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 final class Config {
     static final ModConfigSpec SPEC;
     static final ModConfigSpec.BooleanValue DEEDS, GATE, LIGHT, GUESTS, TITLE, ELITES, TRIAL, DOORS;
-    static final ModConfigSpec.IntValue WITNESS;
+    static final ModConfigSpec.IntValue WITNESS, MOUNDS;
     static final ModConfigSpec.DoubleValue ELITE_CHANCE;
 
     static {
@@ -20,6 +20,7 @@ final class Config {
         TRIAL = b.comment("Also those elites that are still on trial. /worldtiers elite calls them in any case.").define("trial_elites", false);
         ELITE_CHANCE = b.comment("Multiplies the chance of every elite. The limits (light, beds, distance, ten minutes) stay.").defineInRange("elite_chance", 1.0, 0.0, 100.0);
         DOORS = b.comment("Undead Revamped gives 13 kinds of its mobs the wish to break doors, on every difficulty. Off: none of them does. Takes effect when a mob is loaded.").define("undead_break_doors", false);
+        MOUNDS = b.comment("Cloggers hide in the ground and used to come only with new land. One digs itself in on land that is already there about once in this many minutes of play, near a player in the Overworld. 0: never.").defineInRange("clogger_minutes", 60, 0, 100000);
         SPEC = b.build();
     }
 

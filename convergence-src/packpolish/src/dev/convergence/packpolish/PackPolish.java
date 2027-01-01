@@ -8,7 +8,7 @@ import net.neoforged.fml.common.Mod;
 @Mod("packpolish")
 public final class PackPolish {
     public PackPolish(IEventBus bus, Dist dist) {
-        if (loaded("backpacked") && loaded("augmented")) Augments.init();
+        if (loaded("backpacked") && loaded("augmented")) { Augments.init(); MoreAugments.init(); }
         if (loaded("handcrafted")) Furniture.init(bus);
         if (dist.isClient()) {
             if (loaded("fabric_renderer_api_v1")) OreGlow.init(bus);

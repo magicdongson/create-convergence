@@ -15,6 +15,7 @@ public final class Plugin implements IMixinConfigPlugin {
         if (mixin.contains(".Thaumaturge")) return LoadingModList.get().getModFileById("thaumaturge") != null;
         if (mixin.contains(".Sorted")) return LoadingModList.get().getModFileById("sorted") != null;
         if (mixin.contains(".Ars")) return LoadingModList.get().getModFileById("ars_nouveau") != null;
+        if (mixin.contains(".SeedGen")) return LoadingModList.get().getModFileById("voxyseedgen") != null;
         if (mixin.contains(".Voxy")) return LoadingModList.get().getModFileById("voxy") != null;
         if (mixin.contains(".Horizons")) return LoadingModList.get().getModFileById("livinghorizons") != null;
         if (mixin.endsWith("BclibAutoFixMixin")) return LoadingModList.get().getModFileById("bclib") != null;
@@ -24,7 +25,7 @@ public final class Plugin implements IMixinConfigPlugin {
         if (mixin.endsWith("FastModelsEmfMixin")) return LoadingModList.get().getModFileById("entity_model_features") != null;
         if (mixin.contains(".Diorama")) return LoadingModList.get().getModFileById("diorama") != null;
         if (mixin.endsWith("FastModelsBufferMixin")) return iris && LoadingModList.get().getModFileById("sodium") != null;
-        if (!iris && (mixin.endsWith("IrisLightShapesMixin") || mixin.endsWith("LateDrawsMixin") || mixin.endsWith("IrisEclipseUniformMixin") || mixin.endsWith("AtmosphericsEclipseMixin") || mixin.endsWith("AtmosphericsPackTypeMixin") || mixin.endsWith("AtmosphericsMistMixin") || mixin.endsWith("AtmosphericsRealShadersMixin"))) return false;
+        if (!iris && (mixin.endsWith("IrisLightShapesMixin") || mixin.endsWith("LateDrawsMixin") || mixin.endsWith("IrisEclipseUniformMixin") || mixin.endsWith("AtmosphericsEclipseMixin") || mixin.endsWith("AtmosphericsPackTypeMixin") || mixin.endsWith("AtmosphericsMistMixin") || mixin.endsWith("AtmosphericsRealShadersMixin") || mixin.endsWith("AtmosphericsLateSkyMixin"))) return false;
         if (mixin.contains(".Irons")) return LoadingModList.get().getModFileById("irons_spellbooks") != null;
         if (mixin.contains(".Ntgl")) return LoadingModList.get().getModFileById("ntgl") != null;
         if (mixin.endsWith("CopyIrisDepthMixin")) return iris;

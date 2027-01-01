@@ -2,10 +2,116 @@
 
 Made by `tools/decisions.py --index` from the logs in this folder. Do not edit it: change the log.
 
-625 decisions: 575 active, 14 proposed, 35 replaced, 1 undone. Newest first.
+731 decisions: 680 active, 14 proposed, 36 replaced, 1 undone. Newest first.
 
 | No. | Date | Decision | Decided by | Status |
 |---|---|---|---|---|
+| [FIFTH-019](v7-fifth.md) | 2026-12-31 | The server shares its seed for the far land | Christopher | Active |
+| [FIFTH-018](v7-fifth.md) | 2026-12-31 | Missing blast pictures are drawn by us | this agent | Active |
+| [FIFTH-017](v7-fifth.md) | 2026-12-31 | The server keeps its seed to itself | this agent | Replaced by FIFTH-019 |
+| [FIFTH-016](v7-fifth.md) | 2026-12-31 | Voxy SeedGen draws only what lies beyond | this agent | Active |
+| [FIFTH-015](v7-fifth.md) | 2026-12-31 | Weather with other shader packs is drawn over the finished picture | this agent | Active |
+| [FIFTH-014](v7-fifth.md) | 2026-12-31 | The 3D pack is made with the same boxes | this agent | Active |
+| [FIFTH-013](v7-fifth.md) | 2026-12-31 | Food is a few plain boxes | this agent | Active |
+| [FIFTH-012](v7-fifth.md) | 2026-12-31 | Alloying is a mixing recipe the Basin does alone | this agent | Active |
+| [FIFTH-011](v7-fifth.md) | 2026-12-31 | Mining power is a number from 1 to 5 | this agent | Active |
+| [FIFTH-010](v7-fifth.md) | 2026-12-31 | Wolfram mines mithril by one block tag | this agent | Active |
+| [FIFTH-009](v7-fifth.md) | 2026-12-31 | Boss waypoints are kept by the server | this agent | Active |
+| [FIFTH-008](v7-fifth.md) | 2026-12-31 | Cloggers dig themselves in | this agent | Active |
+| [FIFTH-007](v7-fifth.md) | 2026-12-31 | Pets are spared by spells only | this agent | Active |
+| [FIFTH-006](v7-fifth.md) | 2026-12-31 | The transmogrification table keeps its own look | this agent | Active |
+| [FIFTH-005](v7-fifth.md) | 2026-12-31 | Workstations are painted, not rebuilt | this agent | Active |
+| [FIFTH-004](v7-fifth.md) | 2026-12-31 | Iron's bar follows Jade's box | this agent | Active |
+| [FIFTH-003](v7-fifth.md) | 2026-12-31 | The chain is only a picture | this agent | Active |
+| [FIFTH-002](v7-fifth.md) | 2026-12-31 | What an augment gives grows with the open bays | this agent | Active |
+| [FIFTH-001](v7-fifth.md) | 2026-12-31 | Six augments get a new job, fourteen stay | this agent | Active |
+| [V6-QUESTS-014](v6-quests.md) | 2026-12-31 | Two quests that look into the gun | this agent, asked by the lead for these quests | Active |
+| [BLADES-010](v6-blades.md) | 2026-12-31 | No recipe for a merged Throwback thing | the lead | Active |
+| [WEATHER-013](v6-weather.md) | 2026-12-31 | No drops before the eye, no rainbow in a storm, night storms not black | this agent | Active |
+| [WEATHER-012](v6-weather.md) | 2026-12-31 | Rain gets the normal depth test back after Voxy | this agent | Active |
+| [MODELS-009](v6-models.md) | 2026-12-31 | The End's map opens on the surface | this agent | Active |
+| [MODELS-008](v6-models.md) | 2026-12-31 | Diorama and Voxy meet in the save, not in code | this agent, after reading both mods and measuring | Active |
+| [LIGHT-012](v6-light.md) | 2026-12-31 | At 48 blocks an ore needs 0.55 of its near contrast | the coordinator, after looking at the whole-pack pictures | Active |
+| [FIND-007](v6-find.md) | 2026-12-31 | Sources in code are told in EMI | this agent | Active |
+| [FIND-006](v6-find.md) | 2026-12-31 | Mobs held back on purpose stay held back | this agent | Active |
+| [FIND-005](v6-find.md) | 2026-12-31 | Five mobs whose rule can never hold may spawn | this agent | Active |
+| [FIND-004](v6-find.md) | 2026-12-31 | A word that means something no longer matches inside other words | this agent | Active |
+| [WEATHER-011](v6-weather.md) | 2026-12-31 | A shader that does not compile fails the test | this agent | Active |
+| [WEATHER-010](v6-weather.md) | 2026-12-31 | A player does not see his own breath in first person | this agent | Active |
+| [GUNS-010](v6-guns.md) | 2026-12-31 | Guns start in the mode their author put first | this agent | Active |
+| [GUNS-009](v6-guns.md) | 2026-12-31 | A gun with modifiers is no repair material | this agent | Active |
+| [V6-QUESTS-013](v6-quests.md) | 2026-12-30 | Bear armor and the lantern on the belt | this agent, asked by the lead for these quests | Active |
+| [LIGHT-011](v6-light.md) | 2026-12-30 | Living Horizons' light options stay off | this agent | Active |
+| [LIGHT-010](v6-light.md) | 2026-12-30 | Sunbathing is left out | this agent | Active |
+| [LIGHT-009](v6-light.md) | 2026-12-30 | Visual Effects+ is left out | this agent | Active |
+| [BLADES-009](v6-blades.md) | 2026-12-30 | Anyone can pick up a thrown spear | this agent | Active |
+| [LIGHT-008](v6-light.md) | 2026-12-30 | A server shares all land it has on Diorama's map | this agent | Active |
+| [LIGHT-007](v6-light.md) | 2026-12-30 | Shine is left out | this agent | Active |
+| [LIGHT-006](v6-light.md) | 2026-12-30 | Both Complementary packs are choices beside Eclipse | user | Active |
+| [LIGHT-005](v6-light.md) | 2026-12-30 | The line in the deep sea where Voxy begins stays | this agent | Active |
+| [LIGHT-004](v6-light.md) | 2026-12-30 | Without a shader pack, water has one colour above and below | this agent | Active |
+| [LIGHT-003](v6-light.md) | 2026-12-30 | Our glow layer covers the ores that Complementary leaves dark | this agent | Active |
+| [LIGHT-002](v6-light.md) | 2026-12-30 | With Eclipse, night vision works on the haze before an ore and not on the ore's own light | this agent | Active |
+| [LIGHT-001](v6-light.md) | 2026-12-30 | The ore glow has no dark side and no dark corner, and keeps its ore in small pictures | this agent | Active |
+| [BLADES-008](v6-blades.md) | 2026-12-30 | The spear's look is one rule at the item's drawing | this agent | Active |
+| [V6-QUESTS-012](v6-quests.md) | 2026-12-30 | Two missing arrows, and a check for what is asked twice, skipped or cut off | this agent, asked by the lead to look for these three | Active |
+| [MOBS-012](v6-mobs.md) | 2026-12-30 | The colour of a neutral mob follows what it does | this agent | Active |
+| [WEATHER-009](v6-weather.md) | 2026-12-30 | Weather stays where it is | this agent | Active |
+| [WEATHER-008](v6-weather.md) | 2026-12-30 | A storm at noon is grey, not blue | this agent | Active |
+| [WEATHER-007](v6-weather.md) | 2026-12-30 | Heat, bitter cold and grey skies get a look of their own | this agent | Active |
+| [WEATHER-006](v6-weather.md) | 2026-12-30 | The shader draws the haze of the weather mod | this agent | Active |
+| [WEATHER-005](v6-weather.md) | 2026-12-30 | No weather particles in rooms | this agent | Active |
+| [WEATHER-004](v6-weather.md) | 2026-12-30 | Ice that hangs in the air is off | this agent | Active |
+| [WEATHER-003](v6-weather.md) | 2026-12-30 | Weather shows on the glass of other mods too | this agent | Active |
+| [WEATHER-002](v6-weather.md) | 2026-12-30 | Glass sees its weather across chunk borders | this agent | Active |
+| [WEATHER-001](v6-weather.md) | 2026-12-30 | Weather on glass lies in front of the pane | this agent | Active |
+| [MOBS-011](v6-mobs.md) | 2026-12-30 | With a shader, lanterns on the belt are passed off as lanterns it knows | this agent | Active |
+| [V6-QUESTS-011](v6-quests.md) | 2026-12-30 | No new quests for six mods without one | this agent, on its own | Active |
+| [FIND-003](v6-find.md) | 2026-12-30 | Drops EMI Loot cannot see are shown, not changed | this agent | Active |
+| [FIND-002](v6-find.md) | 2026-12-30 | Rules, not lists | this agent | Active |
+| [FIND-001](v6-find.md) | 2026-12-30 | The search understands words; the item list keeps its order | this agent | Active |
+| [BLADES-007](v6-blades.md) | 2026-12-30 | An old gun changes when it is used | this agent | Active |
+| [BLADES-006](v6-blades.md) | 2026-12-30 | Throwback's three guns are retired | this agent | Active |
+| [BLADES-005](v6-blades.md) | 2026-12-30 | The Sporecaster shoots jungle spores | this agent | Active |
+| [BLADES-004](v6-blades.md) | 2026-12-30 | The Blood Gold Spear is thrown again | this agent | Active |
+| [BLADES-003](v6-blades.md) | 2026-12-30 | Marrowmaw and Worldbreaker give the same bleeding | this agent | Active |
+| [BLADES-002](v6-blades.md) | 2026-12-30 | Which weapons are claws, and their numbers | this agent | Active |
+| [BLADES-001](v6-blades.md) | 2026-12-30 | One bleeding for the whole pack | this agent | Active |
+| [MODELS-007](v6-models.md) | 2026-12-30 | Only the nearest food lying about gets a body | this agent, after measuring | Active |
+| [MOBS-010](v6-mobs.md) | 2026-12-30 | World Rules starts without TreeChop | this agent | Active |
+| [MOBS-009](v6-mobs.md) | 2026-12-30 | Which lanterns of other mods go on the belt | this agent | Active |
+| [MOBS-008](v6-mobs.md) | 2026-12-30 | Mobs without a face are photographed for the map | this agent | Active |
+| [MODELS-006](v6-models.md) | 2026-12-30 | The voxel pack is a list, not pictures | this agent | Active |
+| [MODELS-005](v6-models.md) | 2026-12-30 | Settings: bodies and bites on, the eating animations as they were | brief, this agent | Active |
+| [MODELS-004](v6-models.md) | 2026-12-30 | What is bitten off is never stored | this agent | Active |
+| [MODELS-003](v6-models.md) | 2026-12-30 | Food bodies are made in the player's game | this agent | Active |
+| [MODELS-002](v6-models.md) | 2026-12-30 | The open tomes have a mesh of their own | this agent | Active |
+| [MODELS-001](v6-models.md) | 2026-12-30 | Bodies stay solid in the shoulder view | this agent | Active |
+| [GUNS-008](v6-guns.md) | 2026-12-30 | A heavier voice reaches further | this agent | Active |
+| [GUNS-007](v6-guns.md) | 2026-12-30 | Rockets show the blast of their radius | this agent | Active |
+| [GUNS-006](v6-guns.md) | 2026-12-30 | Recoil moves the picture, not the aim | this agent | Active |
+| [GUNS-005](v6-guns.md) | 2026-12-30 | Joining guns loses no modifier | this agent | Active |
+| [GUNS-004](v6-guns.md) | 2026-12-30 | What does not fit | this agent | Active |
+| [GUNS-003](v6-guns.md) | 2026-12-30 | Own numbers and firm limits | this agent | Active |
+| [GUNS-002](v6-guns.md) | 2026-12-30 | 3, 4 and 5 slots, one modifier of each group | this agent | Active |
+| [GUNS-001](v6-guns.md) | 2026-12-30 | The guns use Iron's Artifice's modifier menu | this agent | Active |
+| [V6-QUESTS-010](v6-quests.md) | 2026-12-30 | The Void Metal text names the research | this agent, on its own | Active |
+| [V6-QUESTS-009](v6-quests.md) | 2026-12-30 | Power Trip asks for the hand crank and the alternator | this agent, on its own | Active |
+| [V6-QUESTS-008](v6-quests.md) | 2026-12-30 | Drowned Pirates in place of the Gunslinger | this agent, on its own | Active |
+| [V6-QUESTS-007](v6-quests.md) | 2026-12-30 | A quest that asks for a number of things gets that number | this agent, on its own | Active |
+| [V6-QUESTS-006](v6-quests.md) | 2026-12-30 | The Firebox stays | this agent, on its own | Active |
+| [V6-QUESTS-005](v6-quests.md) | 2026-12-30 | A burner with a blaze in it counts as a hot Firebox | this agent, on its own | Active |
+| [V6-QUESTS-004](v6-quests.md) | 2026-12-30 | A shift-click in the Crafting Terminal uses the grid and nothing else | this agent, on its own | Active |
+| [V6-QUESTS-003](v6-quests.md) | 2026-12-30 | Red sand, soul sand, tuff, the crushing wheels and haunting stay | this agent, on its own | Active |
+| [V6-QUESTS-002](v6-quests.md) | 2026-12-30 | The five metals without a second result get one | this agent, on its own | Active |
+| [V6-QUESTS-001](v6-quests.md) | 2026-12-30 | Washing gravel pays twice as much iron, and one time in 200 a whole ore | this agent, on its own | Active |
+| [MOBS-007](v6-mobs.md) | 2026-12-30 | The lantern on the belt is Immersive Lanterns, the light is ours | lead, this agent | Active |
+| [MOBS-006](v6-mobs.md) | 2026-12-30 | Bear armor in four tiers, wears out | this agent | Active |
+| [MOBS-005](v6-mobs.md) | 2026-12-30 | Marks on the map by shape as well as colour | this agent | Active |
+| [MOBS-004](v6-mobs.md) | 2026-12-30 | The message is a plate below the boss bars | this agent | Active |
+| [MOBS-003](v6-mobs.md) | 2026-12-30 | One message in a creature's life | this agent | Active |
+| [MOBS-002](v6-mobs.md) | 2026-12-30 | Who counts as boss and who as miniboss | this agent | Active |
+| [MOBS-001](v6-mobs.md) | 2026-12-30 | Mob fire is stopped where a fire block enters the world | this agent | Active |
 | [FIGHT-008](fight.md) | 2026-12-30 | Aiming over the shoulder works on ships | lead | Active |
 | [LEAD-074](lead.md) | 2026-12-30 | A closed world ignores late chunk work | lead | Active |
 | [LEAD-073](lead.md) | 2026-12-30 | Java keeps its garbage collector | lead | Active |

@@ -17,9 +17,14 @@ public final class ShaderFixes {
         if (ModList.get().isLoaded("create_wizardry")) bus.addListener(EventPriority.HIGHEST, ShaderFixes::wizardryModels);
         bus.addListener(EventPriority.HIGHEST, RecipeKinds::register);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, WaterFog::color);
+        if (ModList.get().isLoaded("iris") && ModList.get().isLoaded("aeronauticswinds")) { // first what is far away
+            NeoForge.EVENT_BUS.addListener(LateDraws::onSky);
+            NeoForge.EVENT_BUS.addListener(LateHaze::onStage);
+        }
         NeoForge.EVENT_BUS.addListener(LateSunBeams::onStage);
         if (ModList.get().isLoaded("iris")) {
             NeoForge.EVENT_BUS.addListener(LateDraws::onStage);
+            NeoForge.EVENT_BUS.addListener(LateDraws::onMoon); // after every other late drawing
             NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre e) -> LateDepth.frameDone());
         }
         if (ModList.get().isLoaded("aeronauticswinds")) bus.addListener(PuddleModel::replace);

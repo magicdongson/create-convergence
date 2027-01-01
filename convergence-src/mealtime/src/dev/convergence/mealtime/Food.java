@@ -159,8 +159,8 @@ public final class Food {
     /** The faces of its body with so much eaten. Where a bowl or bottle is left over, its content sinks and the empty one shows; else bites are taken off. */
     void body(Forms.Look look, float eaten, boolean straight, java.util.function.ObjIntConsumer<BakedQuad> to) {
         int[][] on = seen(); boolean[][] gone = null; Food v = eaten > 0 ? vessel() : null; Onto onto = null; int[] a = edges(on);
-        if (v != null) {
-            int[][] under = v.seen(); int[] b = edges(under); boolean dish = look.form() == Shape.Form.DISH;
+        if (v != null && (!look.form().boxes() || look.form() == Shape.Form.BOTTLE)) {
+            int[][] under = v.seen(); int[] b = edges(under); boolean dish = look.form().dish();
             float kx = (b[2] - b[0]) / (float) (a[2] - a[0]), ky = dish ? kx : (b[3] - b[1]) / (float) (a[3] - a[1]);
             onto = new Onto(kx, ky, a[0], a[3], b[0], b[3], v.n);
             float level = a[1] + eaten * (a[3] - a[1]);
@@ -169,7 +169,7 @@ public final class Food {
                 if (dish && uy < b[1]) on[y][x] = -1;
                 else if (ux >= 0 && uy >= 0 && ux < v.n && uy < v.n && under[uy][ux] >= 0) on[y][x] = layers.size() + under[uy][ux];
             }
-        } else if (eaten > 0 && box.isEmpty()) {
+        } else if (eaten > 0 && box.isEmpty() && !look.form().boxes()) {
             for (float e = eaten; ; e -= 0.04F) { // the last bite stays until the game says it is eaten
                 gone = new boolean[n][n]; int still = 0;
                 for (int y = 0; y < n; y++) for (int x = 0; x < n; x++) if (any[y][x] && !(gone[y][x] = !there(any, x, y, e, straight))) still++;
@@ -178,10 +178,28 @@ public final class Food {
         } else if (eaten > 0 && look.form() == Shape.Form.DISH) { // the plate has a model of its own: the food on it goes down
             for (int y = 0; y < a[1] + eaten * (a[3] - a[1]) * 0.5F; y++) java.util.Arrays.fill(on[y], -1);
         }
+        if (look.form().boxes()) {
+            int[][] rgb = colours(on, v);
+            // what is not in a vessel gets smaller by its plan, not by the marks of teeth
+            for (Shape.Face f : Boxes.of(on, rgb, look.form(), look.form() == Shape.Form.BOTTLE ? 0 : eaten)) {
+                boolean mine = f.layer() < layers.size(); Layer l = mine ? layers.get(f.layer()) : v.layers.get(f.layer() - layers.size());
+                to.accept(bake(f, l, mine ? null : onto), f.dir());
+            }
+            return;
+        }
         for (Shape.Face f : Shape.of(on, gone, look.form(), look.most() * n / 16)) {
             boolean mine = f.layer() < layers.size(); Layer l = mine ? layers.get(f.layer()) : v.layers.get(f.layer() - layers.size());
             to.accept(bake(f, l, mine ? null : onto), f.dir());
         }
+    }
+    /** The colour of each pixel, for choosing pieces of the picture. */
+    private int[][] colours(int[][] on, Food v) {
+        int[][] c = new int[n][n];
+        for (int y = 0; y < n; y++) for (int x = 0; x < n; x++) if (on[y][x] >= 0 && on[y][x] < layers.size()) {
+            var t = layers.get(on[y][x]).sprite; int w = t.contents().width(), h = t.contents().height(), p = t.getPixelRGBA(0, (int) ((x + 0.5F) * w / n), (int) ((y + 0.5F) * h / n));
+            c[y][x] = (p & 255) << 16 | p & 0xFF00 | p >> 16 & 255;
+        }
+        return c;
     }
     private static final Direction[] SIDES = {Direction.WEST, Direction.EAST, Direction.DOWN, Direction.UP, Direction.NORTH, Direction.SOUTH};
     private BakedQuad bake(Shape.Face f, Layer l, Onto onto) {

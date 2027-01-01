@@ -1,0 +1,109 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "create_wt:molten_copper",
+      "required": false
+    },
+    {
+      "id": "create_wt:molten_zinc",
+      "required": false
+    },
+    {
+      "id": "create_wt:molten_brass",
+      "required": false
+    },
+    {
+      "id": "create_wt:molten_gold",
+      "required": false
+    },
+    {
+      "id": "create_wt:molten_iron",
+      "required": false
+    },
+    {
+      "id": "create_wt:molten_netherite",
+      "required": false
+    },
+    {
+      "id": "create_wt:molten_steel",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_aeternium",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_black_steel",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_bostrox",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_bronze",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_cincinnasite",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_constantan",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_electrum",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_levitite",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_netherite_diamond",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_netherite_emerald",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_netherite_gold",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_netherite_iron",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_nimbusite",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_silver",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_terminite",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_thallasium",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_thaumium",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_void_metal",
+      "required": false
+    },
+    {
+      "id": "alloygear:molten_wolfram",
+      "required": false
+    }
+  ]
+}

@@ -1,5 +1,48 @@
 # Changelog
 
+## Next update (not out yet)
+
+**Everybody has to update before joining the server: close the game and run the install command again.** There is one new mod from others, Voxy SeedGen.
+
+### Backpacks
+
+- **Six augments are new or do more, and all of them have colored icons:**
+  - **Ballast** (was Giant): for each open augment bay 10% knockback resistance and half a point of armor toughness, but 2% less speed.
+  - **Wellspring** (was Savestate): keeps spare mana, 50 for each open bay, and gives it back when you run low.
+  - **Cinderbin** (was Wastebin): burns the items you list. 64 of them leave one charcoal. It never burns what is enchanted or has a name.
+  - **Switchup** picks the best tool for the block and gives your hand back what it held, three seconds after you stop.
+  - **Farmhand** harvests and replants 3 by 3 ripe crops when you hold a hoe. Sneak for only one.
+  - **Gutquench** eats what fits and leaves golden apples, rare food and bad food alone.
+- **Locked backpack slots and bays are chained up.** Open one and the chain shakes, breaks and falls off the screen.
+
+### Windows
+
+- **Furnaces, anvils, brewing stands, looms, the Cooking Pot and other workstations have the look of the Nexus window.** Slots and buttons are where they were. Turn it off in the Nexus settings.
+- **Pull recipe lists with the mouse,** in the recipe book and in the search. The wheel works as before.
+- **The bar of your summons from Iron's Spells stands right below Jade's box** and no longer lies over it.
+- **Pickaxes tell their mining power, and Jade tells what a block needs.** The Wolfram Pickaxe also names what it mines beyond that.
+
+### Fighting and mobs
+
+- **Your spells no longer hurt your own pets and summons.** Those of other players still do, and so does your sword.
+- **A boss that comes has a waypoint and its coordinates in the chat.** The waypoint goes away when it is dead or gone.
+- **Cloggers now also turn up in land you have already explored,** about one in an hour of play, away from your buildings.
+
+### Making things
+
+- **Two molten metals in a heated Basin turn into their alloy by themselves,** no matter which you pour in first: brass, bronze, electrum, aeternium and the netherite alloys.
+- **Wolfram tools mine mithril ore.** Nothing else that needs netherite.
+- **The Everfull Urn fills canteens** with purified water, up to the brim, also with Reservoir.
+- **The quest for the Wolfram Nugget shows the lava** its recipe needs.
+
+### Looks
+
+- **Food has plainer 3D models:** a bowl is a bowl with something in it, a plate has pieces on it, a bottle has a neck and a cork. In slots food is flat again; Options, Accessibility has the setting.
+- **The resource pack Convergence Voxel Items is made anew:** ingots, gems, buckets, books and bottles have shapes of their own, tools have a clean, even thickness.
+- **Weather shows with the Complementary shaders too:** fog, sandstorms, cold and heat have their haze, an eclipse makes it dark, and geomagnetic storms and night clouds are in the sky.
+- **Blasts of the Annihilation Pursuer and two others no longer show purple and black squares.**
+- **You see much more far land right away.** Voxy SeedGen draws it from the world's seed, in your own worlds and in the Overworld of the server. For that the server gives your game its seed.
+
 ## 31 December 2026, morning: Source from aura nodes, and liquid mana from Source
 
 **Everybody has to update before joining the server: close the game and run the install command again.** There is one new small mod of our own with two blocks.

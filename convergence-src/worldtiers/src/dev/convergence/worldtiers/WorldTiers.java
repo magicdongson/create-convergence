@@ -23,6 +23,7 @@ public final class WorldTiers {
         NeoForge.EVENT_BUS.register(Deeds.class);
         NeoForge.EVENT_BUS.register(SpawnGate.class);
         NeoForge.EVENT_BUS.register(Elites.class);
+        NeoForge.EVENT_BUS.register(Mounds.class);
         modBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, SpawnFix::placements);
         NeoForge.EVENT_BUS.addListener(SpawnFix::position);
         NeoForge.EVENT_BUS.addListener(TierCommand::register);

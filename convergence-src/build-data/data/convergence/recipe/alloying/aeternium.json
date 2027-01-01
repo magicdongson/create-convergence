@@ -1,0 +1,36 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "fluid_stack",
+      "fluid": "alloygear:molten_terminite",
+      "amount": 100
+    },
+    {
+      "type": "fluid_stack",
+      "fluid": "create_wt:molten_netherite",
+      "amount": 100
+    }
+  ],
+  "results": [
+    {
+      "id": "alloygear:molten_aeternium",
+      "amount": 100
+    }
+  ],
+  "heat_requirement": "superheated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloygear"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_wt"
+    }
+  ]
+}

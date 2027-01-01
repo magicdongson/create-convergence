@@ -46,7 +46,7 @@ final class Watch {
         Seen(LivingEntity who, boolean fresh) { this.who = who; this.fresh = fresh; }
     }
 
-    private record Said(EntityType<?> type, ResourceKey<Level> where, Vec3 at, long time) {}
+    private record Said(EntityType<?> type, ResourceKey<Level> where, Vec3 at, long time, int hunt) {}
 
     private static final Map<Entity, Seen> OPEN = new IdentityHashMap<>();
     private static final List<LivingEntity> RANKED = new ArrayList<>();
@@ -125,11 +125,13 @@ final class Watch {
         told(s.who, true);
         long now = level.getGameTime();
         LATELY.removeIf(x -> now - x.time > GROUP_TIME || now < x.time);
-        for (Said x : LATELY) if (x.type == s.who.getType() && x.where == level.dimension() && x.at.distanceToSqr(s.who.position()) < GROUP * GROUP) return true;
-        LATELY.add(new Said(s.who.getType(), level.dimension(), s.who.position(), now));
+        for (Said x : LATELY) if (x.type == s.who.getType() && x.where == level.dimension() && x.at.distanceToSqr(s.who.position()) < GROUP * GROUP) { Hunt.joins(s.who, x.hunt); return true; }
         Way way = !comes ? Way.WAITS : wild(s.who) ? Way.CAME : Way.AWOKE;
         var n = new Net.Notice(s.who.getId(), s.who.getDisplayName().plainCopy().withStyle(net.minecraft.network.chat.Style.EMPTY), rank, way, (float) s.who.getX(), (float) s.who.getY(), (float) s.who.getZ());
         for (ServerPlayer p : near) if (p.connection.hasChannel(Net.Notice.TYPE)) PacketDistributor.sendToPlayer(p, n);
+        // one that waits in its arena has not come: it gets a message, but no place on the map
+        int hunt = way == Way.WAITS ? 0 : Hunt.begins(s.who, rank, near);
+        LATELY.add(new Said(s.who.getType(), level.dimension(), s.who.position(), now, hunt));
         Heralds.LOG.info("{} {} {} at {} {}, {} told", rank, BuiltInRegistries.ENTITY_TYPE.getKey(s.who.getType()), way, s.who.blockPosition().toShortString(), level.dimension().location(), near.size());
         return true;
     }

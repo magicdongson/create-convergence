@@ -16,7 +16,6 @@ import com.mrcrayfish.backpacked.common.augment.Augments;
 import com.mrcrayfish.backpacked.common.augment.impl.RecallAugment;
 import com.mrcrayfish.backpacked.common.backpack.BackpackManager;
 import com.mrcrayfish.backpacked.common.backpack.CosmeticProperties;
-import com.mrcrayfish.backpacked.core.ModAugmentTypes;
 import com.mrcrayfish.backpacked.core.ModDataComponents;
 import com.mrcrayfish.backpacked.network.Network;
 import com.mrcrayfish.backpacked.network.message.MessageBackpackCosmetics;
@@ -33,7 +32,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.events.ContainerEventHandler;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
@@ -121,10 +119,9 @@ final class PackPane implements PackUi.Pane, PopupMenuHandler {
     private int gridRows() { return Math.max(1, (y + h - 8 - top()) / CELL); }
 
     private List<AugmentType<?>> choices() {
-        boolean hidden = Screen.hasShiftDown() && Screen.hasControlDown() && Screen.hasAltDown();
         List<AugmentType<?>> l = new ArrayList<>();
         AugmentType.stream().sorted().forEach(a -> {
-            if (!Config.getDisabledAugments().contains(a.id()) && (hidden || a != ModAugmentTypes.GIANT.get())) l.add(a);
+            if (!Config.getDisabledAugments().contains(a.id())) l.add(a);
         });
         return l;
     }
@@ -145,9 +142,11 @@ final class PackPane implements PackUi.Pane, PopupMenuHandler {
             int ry = top() + i * rh;
             boolean open = bays.isSlotUnlocked(i), hover = Ui.in(mx, my, x + 7, ry, 18, 18);
             Ui.sprite(g, open ? "slot" : "slot_closed", x + 7, ry, 18, 18);
+            dev.convergence.nexus.client.Chains.track("bay" + index + "." + i, !open, x + 8, ry + 1);
             if (!open) {
                 boolean can = bays.canAffordNextSlot(menu.player, 1);
-                Ui.icon(g, "lock", x + 8, ry + 1, hover && can ? Ui.accent() : Ui.dim());
+                dev.convergence.nexus.client.Chains.draw(g, x + 8, ry + 1, 1f);
+                if (hover) g.fill(x + 8, ry + 1, x + 24, ry + 17, can ? 0x30FFFFFF : 0x18FFFFFF);
                 Ui.label(g, t("nexus.pack.bay_locked"), x + 28, ry + 5, w - 36, Ui.dim());
                 if (hover) tip.lines = List.of(t("nexus.pack.bay"),
                         t(bays.getCostModel().getPaymentType() == PaymentType.EXPERIENCE ? "nexus.pack.cost.levels" : "nexus.pack.cost.items", bays.getNextUnlockCost(1))
@@ -401,6 +400,12 @@ final class PackPane implements PackUi.Pane, PopupMenuHandler {
             return true;
         }
         return false;
+    }
+
+    @Override
+    public boolean pullable(double mx, double my) {
+        int over = looks ? lookOver() : picking >= 0 ? (choices().size() + COLS - 1) / COLS - gridRows() : 0;
+        return over > 0 && Ui.in(mx, my, x + 6, top(), w - 12, (looks ? lookRows() : gridRows()) * CELL);
     }
 
     @Override

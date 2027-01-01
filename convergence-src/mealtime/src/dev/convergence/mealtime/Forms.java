@@ -48,7 +48,7 @@ public final class Forms {
         try (var in = r.openAsReader()) { to.accept(JsonParser.parseReader(in).getAsJsonObject()); }
         catch (Exception x) { org.slf4j.LoggerFactory.getLogger("mealtime").error("Cannot read a list of forms from " + r.sourcePackId(), x); }
     }
-    /** "puff 2.5", "dish", "flat" */
+    /** "step 1.5", "bowl", "flat" */
     private static Look look(String s) {
         String[] p = s.toLowerCase(Locale.ROOT).split(" ");
         return p[0].equals("flat") ? FLAT : new Look(Shape.Form.valueOf(p[0].toUpperCase(Locale.ROOT)), p.length > 1 ? Float.parseFloat(p[1]) : 3);
@@ -65,14 +65,20 @@ public final class Forms {
         if (named != null) return named;
         Kind k = Kind.of(s);
         String box = BuiltInRegistries.ITEM.getKey(Kind.left(s)).getPath();
-        if (k == Kind.SIP || k == Kind.GULP || box.contains("bottle") || box.contains("jar") || box.contains("glass") || box.contains("bucket")) return new Look(Shape.Form.ROUND, 8);
-        if (k.dish()) return new Look(Shape.Form.DISH, 8);
-        if (k == Kind.SKEWER) return new Look(Shape.Form.PUFF, 3);
         String[] w = Kind.words(s);
-        for (String x : w) if (THIN.contains(x)) return new Look(Shape.Form.SLAB, 1.5F);
-        if (MEAT.contains(w[w.length - 1])) return new Look(Shape.Form.PUFF, 2.5F);
-        return f.lean() < 0.8F ? new Look(Shape.Form.ROUND, 8) : new Look(Shape.Form.PUFF, 3);
+        String last = w[w.length - 1];
+        if (box.contains("bucket")) return of(Shape.Form.BUCKET);
+        if (box.contains("bottle") || box.contains("jar") || k == Kind.GULP) return of(Shape.Form.BOTTLE);
+        if (k == Kind.SIP) return of(box.contains("bowl") ? Shape.Form.BOWL : Shape.Form.CUP);
+        if (box.contains("glass")) return of(Shape.Form.BOTTLE);
+        if (k.dish()) return of(box.contains("plate") || !box.contains("bowl") && k == Kind.FORK || Kind.plate(s) ? Shape.Form.PLATE : Shape.Form.BOWL);
+        if (k == Kind.SKEWER) return new Look(Shape.Form.STEP, 1.5F);
+        for (String x : w) if (THIN.contains(x)) return new Look(Shape.Form.STEP, 1);
+        if (last.equals("bread") || last.equals("baguette") || last.equals("loaf")) return of(Shape.Form.LOAF);
+        if (MEAT.contains(last)) return new Look(Shape.Form.STEP, 1.5F);
+        return f.lean() < 0.8F && f.share() > 0.2F ? of(Shape.Form.LUMP) : new Look(Shape.Form.STEP, 1.5F);
     }
+    private static Look of(Shape.Form f) { return new Look(f, 8); }
 
     static boolean voxelPack() { return voxelFrom != null; }
     /** The body of anything else while the voxel pack is on, or null. */

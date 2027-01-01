@@ -36,6 +36,8 @@ public enum Kind {
     }
     private static boolean any(String[] words, Set<String> of) { for (String w : words) if (of.contains(w)) return true; return false; }
 
+    /** Comes on a plate, by its name. */
+    static boolean plate(ItemStack s) { String[] w = words(s); return any(w, PLATE) && !any(w, SOUP); }
     static boolean stick(ItemStack s) { return s.getUseAnimation() != UseAnim.DRINK && (any(words(s), STICK) || left(s) == Items.STICK); }
     static String[] words(ItemStack s) { return BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().split("[_/.]"); }
 

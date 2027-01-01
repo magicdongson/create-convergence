@@ -13,14 +13,14 @@ public final class ClientConfig {
             "survival", "storage", "quests", "travel", "reference");
 
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue REPLACE, BACKPACKED, OTHERS, MOUNTS, STORAGE, TERMINALS, CAPACITY, PANE_ADDS, DESCRIPTIONS, RETURN, MODEL, EFFECTS, ACCESSORIES_PANE, PACK_TABS, SEARCH_DIM, SEARCH_TOOLTIPS,
+    public static final ModConfigSpec.BooleanValue REPLACE, STATIONS, BACKPACKED, OTHERS, MOUNTS, STORAGE, TERMINALS, CAPACITY, PANE_ADDS, DESCRIPTIONS, RETURN, MODEL, EFFECTS, ACCESSORIES_PANE, PACK_TABS, SEARCH_DIM, SEARCH_TOOLTIPS,
             SEARCH_FOCUS, SEARCH_CLEAR, PROTECT_LOCKED, TOOL_LINES, TOOL_OVERLAYS, OVERLAYS, BELT_SCROLL, BELT_PICK, CONFIRM_SKILLS;
     public static final ModConfigSpec.EnumValue<Theme> THEME;
     public static final ModConfigSpec.EnumValue<Preview> PREVIEW;
     public static final ModConfigSpec.IntValue PANES, SCALE, ROWS, OFFSET_X, OFFSET_Y;
     /** Page Nexus opens on: a tab id, or "last". */
     public static final ModConfigSpec.ConfigValue<String> START;
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> ORDER, HIDDEN, OFF, OVERLAYS_OFF, LANDING;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> ORDER, HIDDEN, OFF, OVERLAYS_OFF, LANDING, STATION_SCREENS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -41,6 +41,22 @@ public final class ClientConfig {
         ROWS = b.comment("Rows of the upper page. Fewer are used when the window is too low.").defineInRange("pageRows", 5, 4, 9);
         OFFSET_X = b.comment("Move the screen sideways, in GUI pixels.").defineInRange("offsetX", 0, -400, 400);
         OFFSET_Y = b.comment("Move the screen up or down, in GUI pixels.").defineInRange("offsetY", 0, -200, 200);
+        STATIONS = b.comment("Show furnaces, anvils and other workstations in the look of Nexus. Each keeps its own screen and all it does.").define("stationsInThisLook", true);
+        STATION_SCREENS = b.comment("Which screens are meant: their classes. Those of the game itself by their short name.")
+                .defineListAllowEmpty("stationScreens", List.of("FurnaceScreen", "BlastFurnaceScreen", "SmokerScreen", "AnvilScreen", "SmithingScreen", "GrindstoneScreen", "StonecutterScreen", "CartographyTableScreen", "LoomScreen", "EnchantmentScreen", "BrewingStandScreen", "CraftingScreen", "CrafterScreen", "org.betterx.betterend.client.gui.EndStoneSmelterScreen",
+                        "vectorwing.farmersdelight.client.gui.CookingPotScreen",
+                        "com.molybdenum.alloyed.client.screen.ForgeScreen",
+                        "io.redspace.ironsspellbooks.gui.arcane_anvil.ArcaneAnvilScreen",
+                        "io.redspace.ironsspellbooks.gui.inscription_table.InscriptionTableScreen",
+                        "io.redspace.ironsspellbooks.gui.scroll_forge.ScrollForgeScreen",
+                        "sfiomn.legendarysurvivaloverhaul.client.screens.SewingTableScreen",
+                        "xfacthd.framedblocks.client.screen.FramingSawScreen",
+                        "xfacthd.framedblocks.client.screen.PoweredFramingSawScreen",
+                        "com.enzonic.aeronauticswinds.client.loft.SailLoftScreen",
+                        "blusunrize.immersiveengineering.client.gui.AlloySmelterScreen",
+                        "blusunrize.immersiveengineering.client.gui.CokeOvenScreen",
+                        "blusunrize.immersiveengineering.client.gui.BlastFurnaceScreen",
+                        "sfiomn.legendarysurvivaloverhaul.client.screens.ThermalScreen"), () -> "", o -> o instanceof String);
         MODEL = b.comment("Show the character.").define("characterModel", true);
         EFFECTS = b.comment("Show active effects under the character.").define("effects", true);
         ACCESSORIES_PANE = b.comment("Offer the accessory slots in the left pane too.").define("accessoriesPane", true);

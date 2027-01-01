@@ -18,6 +18,7 @@ public final class Heralds {
         mod.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
         bus.addListener(Net::register);
         NeoForge.EVENT_BUS.register(Watch.class);
+        NeoForge.EVENT_BUS.register(Hunt.class);
         if (FMLEnvironment.dist.isClient()) dev.convergence.heralds.client.Client.init(bus, mod);
     }
 }

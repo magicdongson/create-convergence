@@ -12,6 +12,8 @@ public final class PackUi {
     private PackUi() {}
 
     public static List<Component> unlockTip(Slot s) { return ON ? Impl.unlockTip(s) : null; }
+    /** Whether this is a slot that has to be bought, and is not yet: 0 no such slot, 1 open, 2 locked. */
+    public static int lock(Slot s) { return ON ? Impl.lock(s) : 0; }
     public static boolean unlock(Slot s) { return ON && Impl.unlock(s); }
     public static void openOriginal(int index) { if (ON) Impl.openOriginal(index); }
 
@@ -23,6 +25,8 @@ public final class PackUi {
         void draw(net.minecraft.client.gui.GuiGraphics g, int mx, int my, float partial, dev.convergence.nexus.client.page.PageBuilder.Tip tip);
         boolean click(double mx, double my, int button);
         void scroll(double dy);
+        /** Whether a list lies here that is longer than its place. */
+        boolean pullable(double mx, double my);
         boolean key(int key, int scan, int mods);
         boolean type(char c, int mods);
         void commit();
@@ -48,6 +52,8 @@ public final class PackUi {
         static boolean isOpenKey(int key, int scan) { return com.mrcrayfish.backpacked.client.Keys.KEY_BACKPACK.matches(key, scan); }
 
         static net.minecraft.world.entity.player.Player player() { return net.minecraft.client.Minecraft.getInstance().player; }
+
+        static int lock(Slot s) { return s instanceof com.mrcrayfish.backpacked.inventory.container.slot.UnlockableSlot u ? u.isUnlocked() ? 1 : 2 : 0; }
 
         static List<Component> unlockTip(Slot s) {
             if (!(s instanceof com.mrcrayfish.backpacked.inventory.container.slot.UnlockableSlot u)) return null;

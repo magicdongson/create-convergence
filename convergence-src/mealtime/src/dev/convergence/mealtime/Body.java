@@ -99,7 +99,7 @@ public final class Body implements BakedModel {
 
     private Body(BakedModel m, Food f, Forms.Look l, boolean edible, Body whole, float eaten, boolean straight) {
         flat = m; food = f; look = l; this.edible = edible; this.whole = whole == null ? this : whole;
-        front = l.form() == Shape.Form.PUFF || l.form() == Shape.Form.SLAB;
+        front = !l.form().stands();
         List<BakedQuad> seen = new ArrayList<>();
         if (!f.solid()) f.body(l, eaten, straight, (q, side) -> { all.add(q); if (side == Shape.FRONT || side == Shape.UP || side == Shape.EAST) seen.add(front ? q : Food.slot(q)); });
         gui = new Gui(seen);
@@ -119,17 +119,17 @@ public final class Body implements BakedModel {
     /** For the test: the form, and whether some of it is gone. */
     public String form() { return look.form() + " " + look.most(); }
     public boolean bitten() { return whole != this; }
-    public boolean empties() { return look.form() == Shape.Form.DISH || food.empties(); }
+    public boolean empties() { return look.form().dish() || food.empties(); }
     public int seen() { return gui.seen.size(); }
 
     private static ItemTransform t(float rx, float ry, float rz, float x, float y, float z, float s) { return new ItemTransform(new Vector3f(rx, ry, rz), new Vector3f(x / 16, y / 16, z / 16), new Vector3f(s, s, s)); }
     /** A thing that stands upright, such as a bowl, is held upright. The others stay where the picture was held. In a slot both turn a little, so that their depth can be seen. */
     private ItemTransforms transforms(ItemTransforms o) {
         boolean thin = look.most() <= 0.5F, still = !o.gui.rotation.equals(0, 0, 0);
-        ItemTransform slot = thin || still ? o.gui : front ? turn(o.gui, 10, -20, 0.95F) : look.form() == Shape.Form.DISH ? turn(o.gui, 20, -20, 0.95F) : turn(o.gui, 12, -20, 0.95F);
+        ItemTransform slot = thin || still ? o.gui : front ? turn(o.gui, 10, -20, 0.95F) : look.form().dish() || look.form().boxes() ? turn(o.gui, 22, -28, 0.95F) : turn(o.gui, 12, -20, 0.95F);
         if (front) return new ItemTransforms(o.thirdPersonLeftHand, o.thirdPersonRightHand, o.firstPersonLeftHand, o.firstPersonRightHand, o.head, slot, o.ground, out(o.fixed), o.moddedTransforms);
-        ItemTransform hand = t(75, 45, 0, 0, 2.5F, 0.5F, 0.45F), eye = t(4, 40, 0, 1.13F, 2.6F, 1.13F, 0.55F);
-        return new ItemTransforms(hand, hand, eye, eye, o.head, slot, o.ground, out(turn(o.fixed, 25, 0, 0.9F)), o.moddedTransforms);
+        ItemTransform hand = t(75, 45, 0, 0, 2.5F, 0.5F, 0.45F), eye = t(4, 40, 0, 1.13F, 3.4F, 0.6F, 0.42F);
+        return new ItemTransforms(hand, hand, eye, eye, o.head, slot, turn(o.ground, 0, 0, 0.8F), out(turn(o.fixed, 25, 0, 0.9F)), o.moddedTransforms);
     }
     /** The own hand in first person, drawn by a mod as if a body held it (Punchy does): the arm points forward there and does not hang, so what stands upright has to be turned back. */
     private static final ItemTransform AHEAD = t(8, 40, 0, 0, 3, 0.5F, 0.4F);
@@ -147,7 +147,7 @@ public final class Body implements BakedModel {
     }
 
     @Override public BakedModel applyTransform(ItemDisplayContext c, PoseStack pose, boolean left) {
-        if (c == ItemDisplayContext.GUI && edible && Mealtime.foods() != Foods.ALL) return flat.applyTransform(c, pose, left);
+        if (c == ItemDisplayContext.GUI && (!edible || Mealtime.foods() != Foods.ALL)) return flat.applyTransform(c, pose, left);
         if (Crowd.flat(c, pose, all.size())) return flat.applyTransform(c, pose, left);
         (ahead(c) ? AHEAD : transforms.getTransform(c)).apply(left, pose);
         return c == ItemDisplayContext.GUI ? whole.gui : this; // in a slot it is always whole: the stack is not smaller yet

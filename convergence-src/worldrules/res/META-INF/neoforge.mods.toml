@@ -60,3 +60,17 @@ type="optional"
 versionRange="[0,)"
 ordering="AFTER"
 side="BOTH"
+
+[[dependencies.worldrules]]
+modId="legendarysurvivaloverhaul"
+type="optional"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.worldrules]]
+modId="jade"
+type="optional"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"

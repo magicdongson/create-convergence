@@ -53,7 +53,8 @@ final class RecipeBook {
     private final NexusMenu menu;
     private EditBox box;
     private List<Entry> shown = List.of();
-    private int x, y, h, scroll, at = -1, signature, built;
+    private final Glide glide = new Glide(18);
+    private int x, y, h, at = -1, signature, built;
     private boolean large, scanned;
     private RecipeHolder<CraftingRecipe> ghost;
     /** The grid is being emptied for the ghost: until then its items do not end it. */
@@ -72,7 +73,7 @@ final class RecipeBook {
         box.setMaxLength(80);
         box.setHint(t("nexus.search").copy().withStyle(ChatFormatting.DARK_GRAY));
         box.setValue(query);
-        box.setResponder(q -> { query = q; scroll = 0; list(); });
+        box.setResponder(q -> { query = q; glide.jump(0); list(); });
         return box;
     }
 
@@ -101,7 +102,12 @@ final class RecipeBook {
     }
 
     private int rows() { return Math.max(1, (h - TOP - 18 - 6) / 18); }
-    private int maxScroll() { return Math.max(0, (shown.size() + COLS - 1) / COLS - rows()); }
+    private int maxScroll() { return Math.max(0, (shown.size() + COLS - 1) / COLS - rows()) * 18; }
+    /** Whether this is a place of the grid: from there it can be dragged. */
+    /** Also when all of them fit: there too a recipe is chosen by a click and not by a pull. */
+    boolean over(double mx, double my) { return Ui.in(mx, my, x + 5, y + TOP + 18, COLS * 18 + 10, rows() * 18); }
+    void drag(double dy) { glide.drag(dy, maxScroll()); }
+    void release() { glide.release(); }
     private int toggleX() { return box.getX() + box.getWidth() + 3; }
 
     // ---- contents ----
@@ -176,7 +182,6 @@ final class RecipeBook {
         }
         l.addAll(rest);
         shown = l;
-        scroll = Math.clamp(scroll, 0, maxScroll());
     }
 
     // ---- drawing ----
@@ -198,8 +203,11 @@ final class RecipeBook {
             if (scanned) g.drawWordWrap(Minecraft.getInstance().font, t(query.isBlank() ? "nexus.book.none" : "nexus.search.none"), x + 8, top + 3, 86, Ui.dim());
             return;
         }
-        for (int i = scroll * COLS; i < Math.min(shown.size(), (scroll + rows()) * COLS); i++) {
-            int n = i - scroll * COLS, sx = x + 5 + n % COLS * 18, sy = top + n / COLS * 18;
+        int max = maxScroll(), off = (int) Math.round(glide.now(max)), first = off / 18, low = top + rows() * 18;
+        boolean inside = my >= top && my < low;
+        g.enableScissor(x, top, x + 5 + COLS * 18 + 1, low);
+        for (int i = first * COLS; i < Math.min(shown.size(), (first + rows() + 1) * COLS); i++) {
+            int n = i - first * COLS, sx = x + 5 + n % COLS * 18, sy = top + n / COLS * 18 - off % 18;
             Entry e = shown.get(i);
             Ui.sprite(g, e.ready == null ? "slot_closed" : "slot", sx, sy, 18, 18);
             g.renderItem(e.out, sx + 1, sy + 1);
@@ -210,7 +218,7 @@ final class RecipeBook {
                 g.pose().popPose();
             }
             if (e.out.getCount() > 1) Ui.corner(g, Integer.toString(e.out.getCount()), sx + 17, sy + 17, 0xFFFFFFFF);
-            if (!Ui.in(mx, my, sx, sy, 18, 18)) continue;
+            if (!inside || !Ui.in(mx, my, sx, sy, 18, 18)) continue;
             g.pose().pushPose();
             g.pose().translate(0, 0, 200);
             g.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0x40FFFFFF);
@@ -227,10 +235,10 @@ final class RecipeBook {
             if (ModList.get().isLoaded("emi")) l.add(t(e.recipes.size() > 1 ? "nexus.book.recipes" : "nexus.book.recipe", e.recipes.size()).copy().withStyle(ChatFormatting.GRAY));
             tip.lines = l;
         }
-        int max = maxScroll();
+        g.disableScissor();
         if (max > 0) {
-            int hh = rows() * 18, len = Math.max(10, hh * rows() / (rows() + max));
-            Ui.sprite(g, "thumb", x + 96, top + (hh - len) * scroll / max, 4, len);
+            int hh = rows() * 18, len = Math.max(10, hh * hh / (hh + max));
+            Ui.sprite(g, "thumb", x + 96, top + (hh - len) * off / max, 4, len);
         }
     }
 
@@ -269,14 +277,14 @@ final class RecipeBook {
         if (clickCycle(mx, my, button)) return true;
         if (button == 0 && Ui.in(mx, my, toggleX(), y + TOP - 1, 16, 16)) {
             onlyReady = !onlyReady;
-            scroll = 0;
+            glide.jump(0);
             list();
             Ui.click();
             return true;
         }
-        int top = y + TOP + 18, col = (int) Math.floor((mx - x - 5) / 18), row = (int) Math.floor((my - top) / 18);
-        if (col < 0 || col >= COLS || row < 0 || row >= rows() || button > 1) return false;
-        int i = (scroll + row) * COLS + col;
+        int top = y + TOP + 18, col = (int) Math.floor((mx - x - 5) / 18), row = (int) Math.floor((my - top + Math.round(glide.now(maxScroll()))) / 18);
+        if (col < 0 || col >= COLS || my < top || my >= top + rows() * 18 || button > 1) return false;
+        int i = row * COLS + col;
         if (i >= shown.size() || !menu.getCarried().isEmpty()) return false;
         Entry e = shown.get(i);
         Ui.click();
@@ -421,7 +429,10 @@ final class RecipeBook {
         return true;
     }
 
-    void scroll(double dy) { scroll = Math.clamp(scroll - (long) Math.signum(dy), 0, maxScroll()); }
+    void scroll(double dy) { glide.wheel(dy, maxScroll()); }
+    /** For tests: the pixels it is scrolled. */
+    int[] place() { return new int[]{x + 5, y + TOP + 18}; }
+    int scrolled() { return (int) Math.round(glide.now(maxScroll())); }
     void hidden() { ghost = null; }
 
     private static final class Emi {

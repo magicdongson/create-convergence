@@ -34,12 +34,24 @@ public final class Banner {
 
     public static void add(Net.Notice n) {
         boolean boss = n.rank() == Rank.BOSS;
+        say(n);
         if (!(boss ? ClientConfig.BOSSES : ClientConfig.MINIBOSSES).get()) return;
         level = Minecraft.getInstance().level;
         int at = WAITING.size();
         if (boss) for (at = 0; at < WAITING.size() && WAITING.get(at).rank() == Rank.BOSS; at++) ;
         WAITING.add(at, n);
         if (WAITING.size() > MOST) WAITING.removeLast();
+    }
+
+    /** The line in the chat. It stays readable when the plate is gone. */
+    private static void say(Net.Notice n) {
+        Minecraft mc = Minecraft.getInstance();
+        if (!ClientConfig.CHAT.get() || mc.player == null) return;
+        boolean boss = n.rank() == Rank.BOSS;
+        int x = Mth.floor(n.x()), y = Mth.floor(n.y()), z = Mth.floor(n.z());
+        mc.gui.getChat().addMessage(Component.translatable("heralds.chat", n.name().copy().withColor(boss ? BOSS : MINIBOSS),
+                Component.translatable("heralds." + (boss ? "boss." : "miniboss.") + n.way().name().toLowerCase(java.util.Locale.ROOT)),
+                Component.literal(x + ", " + y + ", " + z).withStyle(net.minecraft.ChatFormatting.AQUA)).withStyle(net.minecraft.ChatFormatting.GRAY));
     }
 
     /** What is on the screen, for the test. */
@@ -94,6 +106,7 @@ public final class Banner {
 
         float scale = ClientConfig.SCALE.get() / 100F * Math.min(1, (g.guiWidth() - 12F) / w);
         int top = net.minecraft.Util.getMillis() - barsAt < 250 ? Math.max(TOP, bars + 4) : TOP;
+        top = Math.max(top, SummonBar.bottom() + 4);
         var pose = g.pose();
         pose.pushPose();
         pose.translate(g.guiWidth() / 2F, top - (1 - a) * 6, 0);

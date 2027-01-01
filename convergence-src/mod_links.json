@@ -396,7 +396,7 @@
 ]
 ],
 "alloygear create": [
-108,
+113,
 [
 "alloygear:brass_boots",
 "alloygear:brass_chestplate",
@@ -431,6 +431,12 @@
 "alloygear:constantan_axe_head",
 "alloygear:constantan_boots",
 "alloygear:constantan_chestplate"
+]
+],
+"alloygear irons_spellbooks": [
+1,
+[
+"alloygear:molten_netherite_gold"
 ]
 ],
 "alloygear oreganized": [
@@ -1488,7 +1494,7 @@
 ]
 ],
 "create create_wt": [
-191,
+192,
 [
 "create_wt:brass_axe_head",
 "create_wt:brass_hoe_head",
@@ -1595,7 +1601,7 @@
 ]
 ],
 "create irons_spellbooks": [
-293,
+294,
 [
 "cataclysm:cursed_eye",
 "cataclysm:flame_eye",

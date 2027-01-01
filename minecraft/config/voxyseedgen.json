@@ -1,0 +1,16 @@
+{
+  "structures": true,
+  "trees": true,
+  "waterFeatures": true,
+  "foliage": true,
+  "detailByDistance": true,
+  "continuous": true,
+  "debug": false,
+  "serverGeneration": true,
+  "serverSeeds": {},
+  "realChunks": false,
+  "realChunkRadius": 32,
+  "renderDistance": 0,
+  "extendedDistance": false,
+  "fillRadius": 256
+}

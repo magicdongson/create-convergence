@@ -50,8 +50,11 @@ public final class WorldRules {
         NeoForge.EVENT_BUS.register(this);
         NeoForge.EVENT_BUS.register(Blame.class);
         NeoForge.EVENT_BUS.register(MobFire.class);
+        NeoForge.EVENT_BUS.register(OwnSpells.class);
+        MiningPower.register(modBus);
         NeoForge.EVENT_BUS.addListener(LimitedUses::tooltip);
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOW, MiningPower::tooltip);
             modBus.addListener(dev.convergence.worldrules.client.UseBar::register);
             container.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, dev.convergence.worldrules.client.LanternLight.SPEC);
         }
@@ -61,6 +64,7 @@ public final class WorldRules {
         if (ModList.get().isLoaded("treechop")) BareBranches.register(modBus);
         if (ModList.get().isLoaded("irons_spellbooks") && ModList.get().isLoaded("icys_better_horses")) Steeds.register(modBus);
         if (ModList.get().isLoaded("thaumaturge")) Reservoirs.register(modBus);
+        if (ModList.get().isLoaded("thaumaturge") && ModList.get().isLoaded("legendarysurvivaloverhaul")) UrnCanteens.register();
     }
 
     public static final String TOP_PACK = "mod/worldrules_convergence_top";

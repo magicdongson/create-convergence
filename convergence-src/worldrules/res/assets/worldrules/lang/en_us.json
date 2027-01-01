@@ -1,3 +1,14 @@
 {
-  "entity.worldrules.summoned_steed": "Spectral Steed"
+  "entity.worldrules.summoned_steed": "Spectral Steed",
+  "worldrules.mining.power": "Mining Power: %s (%s)",
+  "worldrules.mining.also": "Also mines %s",
+  "worldrules.mining.also_more": "Also mines %s and %s more",
+  "worldrules.mining.needs": "Needs Mining Power %s (%s)",
+  "config.jade.plugin_worldrules.mining_power": "Mining Power",
+  "worldrules.mining.level.1": "Wood",
+  "worldrules.mining.level.2": "Stone",
+  "worldrules.mining.level.3": "Iron",
+  "worldrules.mining.level.4": "Diamond",
+  "worldrules.mining.level.5": "Netherite",
+  "worldrules.mining.level.6": "Beyond Netherite"
 }

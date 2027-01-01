@@ -57,7 +57,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     private final List<Page> pages = new ArrayList<>();
     private Page page;
     private EditBox search;
-    private int rows, head, pageH, invY, hotY, tabScroll, searchScroll, wornScroll, buffScroll, builtRevision = -1, age;
+    private int rows, head, pageH, invY, hotY, tabScroll, wornScroll, buffScroll, builtRevision = -1, age;
     /** The panes the player opened, and those of them that are shown now: some need a certain page, or more room. */
     private final List<Pane> open = new ArrayList<>();
     private List<Pane> shown = List.of(Pane.MODEL);
@@ -158,7 +158,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         search.setMaxLength(80);
         search.setHint(Component.translatable("nexus.search").withStyle(ChatFormatting.DARK_GRAY));
         search.setValue(query);
-        search.setResponder(q -> { query = q; searchScroll = 0; findItems(); });
+        search.setResponder(q -> { query = q; foundGlide.jump(0); findItems(); });
         addRenderableWidget(search);
         bookSearch = addRenderableWidget(book.init(leftPos, topPos + BODY, LEFT_W, paneH()));
         terminalSearch = null;
@@ -216,6 +216,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
 
     @Override
     public void removed() {
+        letGo();
         if (packPane != null) packPane.commit();
         NexusClient.record(menu);
         super.removed();
@@ -536,6 +537,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
             g.fill(x + 1, y + 1, x + 6, y + 6, Ui.in(mx, my, x, y, 7, 7) ? 0xFFFFFFFF : t.on() ? 0xFF7FC27A : 0xFF8A4A42);
         }
         g.pose().popPose();
+        Chains.drawFalls(g);
         drawTooltips(g, mx, my);
     }
 
@@ -556,6 +558,10 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
             if (s.x < -1000) continue;
             boolean closed = !s.isActive() || s.index >= NexusMenu.CRAFT && s.index < NexusMenu.ARMOR && !menu.craftCellOpen(s.index - NexusMenu.CRAFT);
             Ui.sprite(g, closed ? "slot_closed" : "slot", leftPos + s.x - 1, topPos + s.y - 1, 18, 18);
+            int lock = dev.convergence.nexus.client.adapter.PackUi.lock(s);
+            if (lock == 0) continue;
+            Chains.track(s.index, lock == 2, leftPos + s.x, topPos + s.y);
+            if (lock == 2) Chains.draw(g, leftPos + s.x, topPos + s.y, 1f);
         }
         page.draw(this, g, mx, my, tip);
         page.drawScrollbar(this, g);
@@ -842,24 +848,30 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     private static final int FOUND_COLS = 4;
 
     private int foundRows() { return (paneH() - 34) / 20; }
+    private final Glide foundGlide = new Glide(20);
+    private int foundMax() { return Math.max(0, (found.size() + FOUND_COLS - 1) / FOUND_COLS - foundRows()) * 20; }
 
     private void drawSearch(GuiGraphics g, int x, int y, int h, int mx, int my) {
         if (found.isEmpty()) {
             g.drawWordWrap(font, Component.translatable(query.isBlank() ? "nexus.search.help" : "nexus.search.none"), x + 8, y + 30, LEFT_W - 16, Ui.dim());
             return;
         }
-        for (int i = searchScroll * FOUND_COLS; i < Math.min(found.size(), (searchScroll + foundRows()) * FOUND_COLS); i++) {
-            int n = i - searchScroll * FOUND_COLS, sx = x + 10 + n % FOUND_COLS * 21, sy = y + 28 + n / FOUND_COLS * 20;
+        int off = (int) Math.round(foundGlide.now(foundMax())), first = off / 20, low = y + 28 + foundRows() * 20 - 1;
+        boolean inside = my >= y + 28 && my < low;
+        g.enableScissor(x, y + 28, x + LEFT_W, low);
+        for (int i = first * FOUND_COLS; i < Math.min(found.size(), (first + foundRows() + 1) * FOUND_COLS); i++) {
+            int n = i - first * FOUND_COLS, sx = x + 10 + n % FOUND_COLS * 21, sy = y + 28 + n / FOUND_COLS * 20 - off % 20;
             ItemStack s = found.get(i);
             Ui.slot(g, sx, sy);
             g.renderItem(s, sx + 1, sy + 1);
             if (s.getCount() > 1) Ui.corner(g, Ui.shortCount(s.getCount()), sx + 17, sy + 17, 0xFFFFFFFF);
-            if (Ui.in(mx, my, sx, sy, 18, 18)) {
+            if (inside && Ui.in(mx, my, sx, sy, 18, 18)) {
                 g.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0x40FFFFFF);
                 tip.item = s;
                 tip.lines = List.of(Component.translatable("nexus.search.show").withStyle(ChatFormatting.GOLD));
             }
         }
+        g.disableScissor();
     }
 
     /** Text without an item. The variant for items announces an empty item here, on which Obscure Tooltips 4.2.5 crashes. */
@@ -912,6 +924,13 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         if (popup() != null) { popup().mouseClicked(mx, my, button); swallowRelease = popup() == null; return true; }
+        letGo();
+        if (button == 0 && menu.getCarried().isEmpty() && (pulled = pullAt(mx, my)) != null) {
+            // it is a click only when the mouse has not moved until it is let go
+            pullX = mx; pullY = pullLast = my; pullRest = 0; pulling = false;
+            for (EditBox b : boxes()) if (b.isFocused()) { b.setFocused(false); setFocused(null); }
+            return true;
+        }
         if (handleClick(mx, my, button)) { swallowRelease = true; return true; }
         swallowRelease = false;
         for (EditBox b : boxes()) if (b.isFocused() && !b.isMouseOver(mx, my)) { b.setFocused(false); setFocused(null); }
@@ -925,6 +944,12 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     @Override
     public boolean mouseReleased(double mx, double my, int button) {
         if (popup() != null) { popup().mouseReleased(mx, my, button); return true; }
+        if (pulled != null && button == 0) {
+            boolean click = !pulling;
+            letGo();
+            if (click) handleClick(pullX, pullY, 0);
+            return true;
+        }
         if (swallowRelease) { swallowRelease = false; return true; }
         if (button == 0) {
             if (fromSlot && dev.convergence.nexus.compat.TerminalCompat.ON) dropOnTerminal(mx, my);
@@ -940,8 +965,51 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     @Override
     public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
         if (popup() != null) { popup().mouseDragged(mx, my, button, dx, dy); return true; }
+        if (pulled != null && button == 0) {
+            if (!pulling && Math.abs(my - pullY) < 4) return true;
+            pulling = true;
+            pull(my - pullLast);
+            pullLast = my;
+            return true;
+        }
         return super.mouseDragged(mx, my, button, dx, dy);
     }
+
+    // ---- lists are pulled with the mouse ----
+
+    private enum Pull { RECIPES, FOUND, PACK, PAGE }
+    private Pull pulled;
+    private boolean pulling;
+    private double pullX, pullY, pullLast, pullRest;
+
+    /** The list under the mouse, or null. Lists with real slots are not pulled: there a drag spreads items. */
+    private Pull pullAt(double mx, double my) {
+        if (shows(Pane.CRAFT) && book.over(mx, my)) return Pull.RECIPES;
+        if (shows(Pane.SEARCH) && Ui.in(mx, my, paneX(Pane.SEARCH), topPos + BODY + 28, LEFT_W, foundRows() * 20)) return Pull.FOUND;
+        if (shows(Pane.BACKPACK) && packPane.pullable(mx, my)) return Pull.PACK;
+        return page instanceof dev.convergence.nexus.client.page.InfoPage && page.maxScroll(this) > 0 && Ui.in(mx, my, leftPos + mainX, topPos + BODY, MAIN_W, pageH) ? Pull.PAGE : null;
+    }
+
+    private void pull(double dy) {
+        switch (pulled) {
+            case RECIPES -> book.drag(dy);
+            case FOUND -> foundGlide.drag(dy, foundMax());
+            case PAGE -> pullRest = page.pull(this, dy + pullRest);
+            case PACK -> { pullRest += dy; while (Math.abs(pullRest) >= 21) { packPane.scroll(Math.signum(pullRest)); pullRest -= 21 * Math.signum(pullRest); } }
+        }
+    }
+
+    /** Wherever the mouse is let go, also outside the list or the window. */
+    private void letGo() {
+        if (pulled == Pull.RECIPES) book.release();
+        if (pulled == Pull.FOUND) foundGlide.release();
+        pulled = null;
+    }
+
+    /** For tests: how far the recipes are scrolled. */
+    public int recipesAt() { return book.scrolled(); }
+    /** For tests: the corner of the first recipe. */
+    public int[] recipesPlace() { return book.place(); }
 
     @Override
     public boolean charTyped(char c, int mods) {
@@ -996,9 +1064,9 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
                 return true;
             }
             if (shows(Pane.SEARCH)) {
-                for (int i = searchScroll * FOUND_COLS; i < Math.min(found.size(), (searchScroll + foundRows()) * FOUND_COLS); i++) {
-                    int n = i - searchScroll * FOUND_COLS;
-                    if (pressed(mx, my, paneX(Pane.SEARCH) + 10 + n % FOUND_COLS * 21, topPos + BODY + 28 + n / FOUND_COLS * 20, 18, 18)) { revealItem(found.get(i)); return true; }
+                int off = (int) Math.round(foundGlide.now(foundMax())), top = topPos + BODY + 28;
+                for (int i = 0; i < found.size() && my >= top && my < top + foundRows() * 20; i++) {
+                    if (pressed(mx, my, paneX(Pane.SEARCH) + 10 + i % FOUND_COLS * 21, top + i / FOUND_COLS * 20 - off, 18, 18)) { revealItem(found.get(i)); return true; }
                 }
             }
         }
@@ -1027,7 +1095,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         if (Ui.in(mx, my, leftPos + mainX, topPos + BODY, MAIN_W, pageH) && page.scroll(this, dy)) { placeAll(); return true; }
         for (Pane pane : shown) if (Ui.in(mx, my, paneX(pane), topPos + BODY, LEFT_W, paneH())) {
             if (pane == Pane.SEARCH) {
-                searchScroll = Math.clamp(searchScroll - (long) Math.signum(dy), 0, Math.max(0, (found.size() + FOUND_COLS - 1) / FOUND_COLS - foundRows()));
+                foundGlide.wheel(dy, foundMax());
                 return true;
             }
             if (pane == Pane.MODEL && buffsOpen) { buffScroll -= (int) Math.signum(dy); return true; } // kept in range when it is drawn

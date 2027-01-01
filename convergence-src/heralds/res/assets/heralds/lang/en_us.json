@@ -16,5 +16,6 @@
   "heralds.point.south": "South",
   "heralds.point.south_west": "South-West",
   "heralds.point.west": "West",
-  "heralds.point.north_west": "North-West"
+  "heralds.point.north_west": "North-West",
+  "heralds.chat": "%s %s at %s"
 }

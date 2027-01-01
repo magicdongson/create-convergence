@@ -1,0 +1,43 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "irons_spellbooks:mithril_ingot"
+    },
+    {
+      "type": "fluid_stack",
+      "fluid": "alloygear:molten_netherite_iron",
+      "amount": 100
+    },
+    {
+      "type": "fluid_stack",
+      "fluid": "create_wt:molten_gold",
+      "amount": 300
+    }
+  ],
+  "results": [
+    {
+      "id": "alloygear:molten_netherite_gold",
+      "amount": 100
+    }
+  ],
+  "heat_requirement": "superheated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloygear"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_wt"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ]
+}

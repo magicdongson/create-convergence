@@ -8,8 +8,16 @@ import java.util.List;
  *  Lengths are in pixels of the picture; x to the right, y up, z to the viewer, the middle of the body at z 0. Every face takes its colours from the picture itself. */
 public final class Shape {
     /** ROUND turns the outline around its upright middle: fruit, buns, jars, cups. DISH as well, with the food in it seen from above in the picture and so flattened. PUFF swells from the edge to the middle: roots, meat, skewers.
-     *  SLAB is flat with soft edges: slices, fillets, biscuits. */
-    public enum Form { ROUND, DISH, PUFF, SLAB }
+     *  SLAB is flat with soft edges: slices, fillets, biscuits.
+     *  STEP keeps the outline and has one even thickness, with thin parts and the edge half as thick: meat, roots, skewers, tools.
+     *  The rest are made of a few boxes, see {@link Boxes}. */
+    public enum Form {
+        ROUND, DISH, PUFF, SLAB, STEP, BOWL, PLATE, BOTTLE, CUP, LUMP, LOAF, INGOT, GEM, BUCKET, BOOK;
+        public boolean boxes() { return ordinal() >= BOWL.ordinal(); }
+        /** Stands on its foot and is turned to be seen, instead of looking at the viewer as the picture did. */
+        public boolean stands() { return this == ROUND || this == DISH || boxes(); }
+        public boolean dish() { return this == DISH || this == BOWL || this == PLATE; }
+    }
 
     public static final int WEST = 0, EAST = 1, DOWN = 2, UP = 3, BACK = 4, FRONT = 5;
     /** One face: corners in pixels, texture in pixels of the picture's layer. For WEST and EAST a is z and b is y, for UP and DOWN a is x and b is z, else a is x and b is y. u goes with a, v with b. */
@@ -31,7 +39,7 @@ public final class Shape {
         depth = new float[n][n]; top = new float[n + 1]; middle = new float[n]; left = new int[n]; right = new int[n];
         java.util.Arrays.fill(middle, -1);
         for (int y = 0; y <= n; y++) top[y] = n - y;
-        if (form == Form.ROUND || form == Form.DISH) turn(on, form == Form.DISH); else swell(on, form == Form.SLAB, most);
+        if (form == Form.STEP) step(on, most); else if (form == Form.ROUND || form == Form.DISH) turn(on, form == Form.DISH); else swell(on, form == Form.SLAB, most);
         if (gone != null) for (int y = 0; y < n; y++) for (int x = 0; x < n; x++) if (gone[y][x]) depth[y][x] = 0;
     }
 
@@ -43,6 +51,18 @@ public final class Shape {
     }
 
     private static float half(float v) { return Math.max(0.5F, Math.round(v * 2) / 2F); }
+
+    /** One thickness for all that is broad, half of it for the rim of a broad thing and for what is thin, such as a handle, a bone or a stalk. */
+    private void step(int[][] on, float most) {
+        float[][] d = distance(on); float unit = n / 16F, thin = Math.max(0.5F * unit, half(most / 2));
+        for (int y = 0; y < n; y++) for (int x = 0; x < n; x++) if (on[y][x] >= 0) {
+            float near = 0;   // the thickest spot next to it: a rim belongs to something broad, a handle does not
+            int reach = Math.max(1, Math.round(unit));
+            for (int v = Math.max(0, y - reach); v <= Math.min(n - 1, y + reach); v++) for (int u = Math.max(0, x - reach); u <= Math.min(n - 1, x + reach); u++) near = Math.max(near, d[v][u]);
+            boolean broad = near >= 1.9F * unit;
+            depth[y][x] = broad && d[y][x] > 0.6F * unit ? half(most) : thin;
+        }
+    }
 
     private void swell(int[][] on, boolean slab, float most) {
         float[][] d = distance(on); float widest = 0;

@@ -112,11 +112,12 @@ final class Larder {
         run(() -> mc.options.bobView().set(false)); Bodies.view("first");
         FrameCost.window(1600, 900);
         List<ItemStack> all = client(QuestsMeals::edibles);
-        check("on without a word from the player", client(() -> call("Mealtime", null, "foods").toString().equals("ALL") && (boolean) call("Mealtime", null, "bites")));
+        check("on without a word from the player", client(() -> call("Mealtime", null, "foods").toString().equals("WORLD") && (boolean) call("Mealtime", null, "bites"))); food("ALL");
         check("the eating animations stay off", !client(() -> (boolean) call("Mealtime", null, "on")));
         lists(all);
         food("FLAT"); sheets("slots_flat", all); food("ALL"); sheets("slots_3d", all);
         if (part.equals("sheets")) return;
+        if (part.equals("mv")) { part("meals", Larder::meals); part("voxels", Larder::voxels); check("no picture failed", failed() == 0); return; }
         if (part.equals("eat")) { look(8); toTheEnd(); return; }
         if (part.equals("last")) { part("cost", () -> cost(all)); part("meals", Larder::meals); part("world", () -> world(all)); check("no picture failed", failed() == 0); return; }
         if (part.equals("whole")) { part("cost", () -> cost(all)); part("meals", Larder::meals); part("world", () -> world(all)); part("voxels", Larder::voxels); check("no picture failed", failed() == 0); return; }
@@ -178,8 +179,8 @@ final class Larder {
             ItemStack s = item(n, 1); String name = n.replace(':', '_');
             for (String view : new String[] {"first", "front"}) {
                 Bodies.view(view); hold(s); shot2("eat_" + name + "_" + view + "_0"); int last = Integer.MAX_VALUE, changes = 0;
-                for (float t : new float[] {0.3F, 0.6F, 0.92F}) {
-                    boolean there = eatTo(t); var i = pic(); boolean b = client(() -> bitten(model(mc.player.getMainHandItem(), mc.player))); key(false); run(() -> mc.gameMode.releaseUsingItem(mc.player));
+                for (float t : new float[] {0.3F, 0.6F, 0.85F}) {
+                    boolean there = eatTo(t); boolean b = client(() -> bitten(model(mc.player.getMainHandItem(), mc.player))); var i = pic(); key(false); run(() -> mc.gameMode.releaseUsingItem(mc.player));
                     Bodies.save(i, "food_eat_" + name + "_" + view + "_" + (int) (t * 100)); i.close(); if (there && b) changes++; sleep(500);
                 }
                 check(n + " gets smaller while it is eaten, " + view, changes == 3);
@@ -248,7 +249,7 @@ final class Larder {
     private static void voxels() throws Exception {
         Path from = mc.gameDirectory.toPath().resolve("config/voxelpack"); if (!Files.isDirectory(from)) { log("no voxel pack came along"); return; }
         Path to = mc.getResourcePackDirectory().resolve("Convergence Voxel Items");
-        if (!Files.exists(to)) try (var w = Files.walk(from)) { for (Path p : w.toList()) { Path t = to.resolve(from.relativize(p).toString()); if (Files.isDirectory(p)) Files.createDirectories(t); else Files.copy(p, t); } }
+        try (var w = Files.walk(from)) { for (Path p : w.toList()) { Path t = to.resolve(from.relativize(p).toString()); if (Files.isDirectory(p)) Files.createDirectories(t); else Files.copy(p, t, java.nio.file.StandardCopyOption.REPLACE_EXISTING); } }
         run(() -> mc.getResourcePackRepository().reload());
         check("the pack is offered and off", client(() -> mc.getResourcePackRepository().isAvailable("file/Convergence Voxel Items") && !mc.getResourcePackRepository().getSelectedIds().contains("file/Convergence Voxel Items")));
         List<ItemStack> l = new ArrayList<>(); List<String> flat = new ArrayList<>(); Map<String, List<String>> by = new TreeMap<>();
@@ -267,7 +268,7 @@ final class Larder {
         sheets("voxel_on", show);
         for (int k = 0; k < (ModList.get().isLoaded("iris") ? 2 : 1); k++) {
             if (ModList.get().isLoaded("iris")) shader(k == 1); String on = k == 1 ? "_shader" : "";
-            for (String n : new String[] {"minecraft:iron_sword", "minecraft:diamond_pickaxe", "minecraft:iron_ingot", "create:wrench", "throwback:soul_tome"}) { if (!ModList.get().isLoaded(n.split(":")[0])) continue; for (String v : new String[] {"first", "front"}) { Bodies.view(v); hold(item(n, 1)); shot2("voxel_held_" + n.replace(':', '_') + "_" + v + on); } }
+            for (String n : new String[] {"minecraft:iron_sword", "minecraft:diamond_pickaxe", "minecraft:iron_ingot", "create:wrench", "throwback:soul_tome"}) { if (!ModList.get().isLoaded(n.split(":")[0])) continue; for (String v : new String[] {"first", "front"}) { Bodies.view(v); hold(item(n, 1)); sleep(900); shot2("voxel_held_" + n.replace(':', '_') + "_" + v + on); } }
             Bodies.view("first"); var few = new ArrayList<ItemStack>(); for (String n : new String[] {"minecraft:iron_sword", "minecraft:diamond", "minecraft:iron_ingot", "minecraft:clock", "minecraft:compass", "minecraft:book", "minecraft:string", "minecraft:water_bucket", "minecraft:golden_helmet", "minecraft:oak_door", "minecraft:arrow", "minecraft:music_disc_cat"}) few.add(item(n, 1));
             things(); frames(few, 12, 1); dropped(few, 24, 9); srv(p -> p.teleportTo(p.serverLevel(), o.getX() + .5, o.getY(), o.getZ() + 6.5, 0, 12)); sleep(900); shot2("voxel_world" + on); things(); look(5);
         }

@@ -29,6 +29,8 @@ public final class Firebox {
     public static final TagKey<Item> FUEL = TagKey.create(Registries.ITEM, id("fuel"));
     /** Fluids whose heat-free mixing recipes need a hot Firebox or a Blaze Burner. */
     public static final TagKey<Fluid> MELTS = TagKey.create(Registries.FLUID, id("melts"));
+    /** Molten metals. Two of them in a hot Basin alloy by themselves where there is a recipe for it. */
+    public static final TagKey<Fluid> MOLTEN = TagKey.create(Registries.FLUID, id("molten_metals"));
 
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, ID);
@@ -45,6 +47,8 @@ public final class Firebox {
         ITEMS.register(bus);
         TYPES.register(bus);
         bus.addListener((RegisterCapabilitiesEvent e) -> e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TYPE.get(), (be, side) -> be.fuel));
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.OnDatapackSyncEvent e) -> { if (e.getPlayer() == null) Alloying.forget(); });
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> Alloying.forget());
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey().location().toString().equals("minecraft:functional_blocks")) e.accept(ITEM.get());
         });

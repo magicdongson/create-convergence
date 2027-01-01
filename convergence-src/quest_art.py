@@ -496,6 +496,16 @@ def tag_item(tag):
     return "minecraft:barrier"
 
 
+def bucket(fluid):
+    """The bucket a fluid is shown as: its own one."""
+    own = {"create:honey": "create:honey_bucket", "minecraft:milk": "minecraft:milk_bucket"}.get(fluid, fluid.replace(":flowing_", ":") + "_bucket")
+    ns, p = _split(own)
+    if ns == "minecraft" or _read(f"assets/{ns}/models/item/{p}.json"):
+        return own
+    UNRESOLVED["fluid:" + fluid] = "fluid without a bucket"
+    return "minecraft:water_bucket"
+
+
 def ing(x):
     """Ingredient JSON -> (item id, count) ; fluids become buckets."""
     if isinstance(x, list):
@@ -508,17 +518,17 @@ def ing(x):
     if "id" in x:
         iid = x["id"]
         if "amount" in x or "fluid" in x:
-            b = iid + "_bucket"
-            ns, p = _split(b)
-            return (b if _read(f"assets/{ns}/models/item/{p}.json") else "minecraft:water_bucket", 1)
+            return (bucket(iid), 1)
         return (iid, n)
     if "tag" in x:
         t = x["tag"]
+        if "amount" in x and t.split(":")[-1] in ("lava", "milk", "honey", "experience"):
+            return ({"lava": "minecraft:lava_bucket", "milk": "minecraft:milk_bucket", "honey": "create:honey_bucket"}.get(t.split(":")[-1], "minecraft:experience_bottle"), 1)
         if t.startswith("c:water") or "water" in t:
             return ("minecraft:water_bucket", 1)
         return (tag_item(t), n)
     if "fluid" in x:
-        return ("minecraft:water_bucket", 1)
+        return (bucket(x["fluid"]), 1)
     return ("minecraft:barrier", 1)
 
 

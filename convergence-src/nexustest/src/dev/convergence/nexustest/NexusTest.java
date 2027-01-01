@@ -825,8 +825,7 @@ public final class NexusTest {
         if (!com.mrcrayfish.backpacked.BackpackHelper.getUnlockableAugmentBays(worn()).isUnlocked(0)) inPane(16, 38 + 9);
         check("a bay can be unlocked (levels " + lv + " -> " + server(p -> p.experienceLevel) + ")", com.mrcrayfish.backpacked.BackpackHelper.getUnlockableAugmentBays(worn()).isUnlocked(0) && server(p -> p.experienceLevel) < lv);
         // every augment in turn, with its options popup
-        var types = client(() -> com.mrcrayfish.backpacked.common.augment.AugmentType.stream().sorted().filter(a -> a != com.mrcrayfish.backpacked.core.ModAugmentTypes.GIANT.get()
-                && !com.mrcrayfish.backpacked.Config.getDisabledAugments().contains(a.id())).toList());
+        var types = client(() -> com.mrcrayfish.backpacked.common.augment.AugmentType.stream().sorted().filter(a -> !com.mrcrayfish.backpacked.Config.getDisabledAugments().contains(a.id())).toList());
         int rows = Math.max(1, (h - 8 - 38) / 21);
         for (int i = types.size() - 1; i >= 0; i--) {
             var type = types.get(i);

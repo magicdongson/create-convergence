@@ -41,7 +41,7 @@ public final class Mealtime {
     static {
         var b = new ModConfigSpec.Builder();
         ENABLED = b.comment("Eating animations in first person").define("enabled", false);
-        FOODS = b.comment("Food as a body instead of a flat picture: ALL everywhere, WORLD everywhere but in slots, FLAT nowhere").defineEnum("food_models", Foods.ALL);
+        FOODS = b.comment("Food as a body instead of a flat picture: ALL everywhere, WORLD everywhere but in slots, FLAT nowhere").defineEnum("food_models", Foods.WORLD);
         BITES = b.comment("Food gets smaller while somebody eats it, in every view").define("bites", true);
         SPEC = b.build();
     }

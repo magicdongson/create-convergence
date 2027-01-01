@@ -6,6 +6,7 @@ obscure_tooltips-*.jar
 fragmentum-*.jar
 ftb-library-*.jar
 iris-*.jar
+irons_spellbooks-*.jar
 alloygear.jar
 inside:forgified-fabric-api-*.jar:*render*.jar
 inside:forgified-fabric-api-*.jar:fabric-api-base-*.jar

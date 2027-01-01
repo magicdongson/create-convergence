@@ -7,12 +7,17 @@
   "mixins": [
     "augmented.CookingEventMixin",
     "augmented.StealEventMixin",
+    "augmented.ExperienceEventMixin",
+    "augmented.FeedingEventMixin",
+    "augmented.ToolSwapEventMixin",
+    "augmented.TrashEventMixin",
     "backpacked.AugmentHandlerMixin",
     "backpacked.AugmentTypeMixin",
     "handcrafted.FancyPaintingMixin",
     "minecraft.FilePackResourcesMixin"
   ],
   "client": [
+    "backpacked.AugmentPopupMenuMixin",
     "backpacked.AugmentSettingsFactoriesMixin",
     "ftblibrary.ScreenWrapperMixin",
     "iris.PbrSpriteMixin",

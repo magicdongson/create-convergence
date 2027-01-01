@@ -191,6 +191,8 @@
   "nexus.cfg.panel.tip": "Shown in the %s tab",
   "nexus.cfg.theme": "Theme",
   "nexus.cfg.theme.tip": "Look of the Nexus screens",
+  "nexus.cfg.stations": "Workstations in this look",
+  "nexus.cfg.stations.tip": "Show furnaces, anvils and other workstations in the look chosen above. What they do stays the same.",
   "nexus.cfg.model": "Character model",
   "nexus.cfg.model.tip": "Show your character in the left pane",
   "nexus.cfg.effects": "Active effects",

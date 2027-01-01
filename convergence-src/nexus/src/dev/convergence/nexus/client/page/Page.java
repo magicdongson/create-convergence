@@ -42,6 +42,13 @@ public abstract class Page {
         return true;
     }
 
+    /** Moved by a drag, pixel by pixel. Gives back the part of a pixel that is left over. */
+    public double pull(NexusScreen s, double dy) {
+        int whole = (int) dy;
+        scroll = Math.clamp((long) scroll - whole, 0, maxScroll(s));
+        return dy - whole;
+    }
+
     public void drawScrollbar(NexusScreen s, GuiGraphics g) {
         int max = maxScroll(s);
         if (max <= 0) return;

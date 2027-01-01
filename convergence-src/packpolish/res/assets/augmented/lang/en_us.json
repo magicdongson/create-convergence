@@ -3,5 +3,17 @@
   "augment.augmented.crafting.desc": "When you use up the last item in your hand, the next stack comes out of the backpack.\nWorks for blocks, food and anything else that stacks, in both hands.",
   "augment.augmented.stealing": "Waterskin",
   "augment.augmented.stealing.desc": "Drinks from the backpack when you are thirsty.\nTakes canteens, water bottles and juice, but only if they are clean.",
-  "augment.augmented.recovery.desc": "After you die, a trail leads you to the place.\nIn the first 5 minutes you also run faster on the way back."
+  "augment.augmented.recovery.desc": "After you die, a trail leads you to the place.\nIn the first 5 minutes you also run faster on the way back.",
+  "augment.augmented.swapping.desc": "Takes the best tool for the block out of the backpack as you start to dig.\nWorks for every kind of tool. A sword, a staff or a gun stays in your hand.\nThree seconds after you stop, your hand holds again what it held before.",
+  "augment.augmented.experience": "Wellspring",
+  "augment.augmented.experience.desc": "Keeps spare mana.\nWhile your mana is full, 1 mana a second runs into the backpack.\nWhen you fall below a quarter, it flows back at once.\nHolds 50 mana for each open augment bay of this backpack.",
+  "augment.backpacked.experience.title": "Stored Mana",
+  "augment.augmented.feeding.desc": "Eats from the backpack when you are hungry.\nTakes the food that fits, so nothing is wasted.\nLeaves alone what makes you ill, golden apples and rare food.\nYou choose if hunger or fullness counts.",
+  "augment.augmented.cooking.desc": "Cooks the raw food in the backpack, one of each kind every 30 seconds.\nWith fuel in the backpack it takes 5 seconds and burns one piece each time.",
+  "augment.augmented.trash": "Cinderbin",
+  "augment.augmented.trash.desc": "Burns the items you list, for good.\n64 burned items leave one charcoal in the backpack, which Hotpocket can use.\nNever burns what is enchanted or has a name. Your hotbar is safe.",
+  "augment.backpacked.trash.mode.tooltip": "Where the listed items are burned",
+  "augment.backpacked.trash.mode.backpack.tooltip": "Burns listed items in the backpack",
+  "augment.backpacked.trash.mode.player.tooltip": "Burns listed items in your inventory, but not in the hotbar",
+  "augment.backpacked.trash.mode.both.tooltip": "Burns listed items in the backpack and in your inventory, but not in the hotbar"
 }

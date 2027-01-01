@@ -32,9 +32,27 @@ public final class Net {
         @Override public Type<Mark> type() { return TYPE; }
     }
 
+    /** A boss that is about: where to find it, under a number that stays the same until it is gone. Sent when it comes, when it has moved, and to whoever joins. */
+    public record Spot(int id, Component name, Rank rank, ResourceLocation dimension, int x, int y, int z) implements CustomPacketPayload {
+        public static final Type<Spot> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Heralds.ID, "spot"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Spot> CODEC = StreamCodec.of((b, n) -> {
+            b.writeVarInt(n.id); ComponentSerialization.TRUSTED_STREAM_CODEC.encode(b, n.name); b.writeByte(n.rank.ordinal()); b.writeResourceLocation(n.dimension); b.writeInt(n.x); b.writeInt(n.y); b.writeInt(n.z);
+        }, b -> new Spot(b.readVarInt(), ComponentSerialization.TRUSTED_STREAM_CODEC.decode(b), Rank.ALL[b.readByte()], b.readResourceLocation(), b.readInt(), b.readInt(), b.readInt()));
+        @Override public Type<Spot> type() { return TYPE; }
+    }
+
+    /** That one is dead, or went away. */
+    public record Gone(int id) implements CustomPacketPayload {
+        public static final Type<Gone> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Heralds.ID, "gone"));
+        static final StreamCodec<ByteBuf, Gone> CODEC = ByteBufCodecs.VAR_INT.map(Gone::new, Gone::id);
+        @Override public Type<Gone> type() { return TYPE; }
+    }
+
     static void register(RegisterPayloadHandlersEvent e) {
         var r = e.registrar("1").optional();
         r.playToClient(Notice.TYPE, Notice.CODEC, (n, c) -> { if (FMLEnvironment.dist.isClient()) dev.convergence.heralds.client.Banner.add(n); });
+        r.playToClient(Spot.TYPE, Spot.CODEC, (n, c) -> { if (FMLEnvironment.dist.isClient()) dev.convergence.heralds.client.Spots.set(n); });
+        r.playToClient(Gone.TYPE, Gone.CODEC, (n, c) -> { if (FMLEnvironment.dist.isClient()) dev.convergence.heralds.client.Spots.gone(n.id); });
         r.playToClient(Mark.TYPE, Mark.CODEC, (m, c) -> { if (FMLEnvironment.dist.isClient()) dev.convergence.heralds.client.Marks.set(m.id, Rank.ALL[m.rank]); });
     }
 

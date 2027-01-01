@@ -5,9 +5,9 @@
   "plugin": "dev.convergence.shaderfixes.mixin.Plugin",
   "compatibilityLevel": "JAVA_21",
   "client": ["ThaumaturgeLateQueueMixin", "ThaumaturgeObeliskMixin", "BclibAutoFixMixin", "ExmiUpgradeOrbMixin", "AtmosphericsSunBeamsMixin", "AtmosphericsFoamLightMixin",
-    "AtmosphericsEclipseMixin", "AtmosphericsPackTypeMixin", "AtmosphericsMistMixin", "AtmosphericsCloudHoleMixin", "AtmosphericsRainSlantMixin", "AtmosphericsRainDropMixin", "AtmosphericsRainEdgeMixin", "AtmosphericsRealShadersMixin", "IrisEclipseUniformMixin", "IrisLightShapesMixin", "LateDrawsMixin",
+    "AtmosphericsEclipseMixin", "AtmosphericsPackTypeMixin", "AtmosphericsMistMixin", "AtmosphericsCloudHoleMixin", "AtmosphericsRainSlantMixin", "AtmosphericsRainDropMixin", "AtmosphericsRainEdgeMixin", "AtmosphericsRealShadersMixin", "AtmosphericsLateSkyMixin", "IrisEclipseUniformMixin", "IrisLightShapesMixin", "LateDrawsMixin",
     "SortedLabelMixin", "SortedLabelSinkMixin", "HorizonsFarTintMixin", "HorizonsHangingIceMixin", "RoomParticlesMixin", "NearDropsMixin", "VoxyDepthMixin", "AtmosphericsHangingIceMixin", "WeatherGlassFogMixin", "ArsSecondSkyMixin", "AtmosphericsSecondSkyMixin",
     "CopyIrisDepthMixin", "CopyWeatherGlassMixin", "CopyVeilDepthMixin", "CopySproutDepthMixin", "NtglProjectilesMixin",
-    "CopyWeatherGlassStagingMixin", "CopyForgetMixin", "NexusLibNamesMixin", "NtglListOnceMixin", "IronsCurioOnceMixin", "WaylandCursorMixin", "FastModelsBufferMixin", "FastModelsEmfMixin", "DioramaEndMixin", "DioramaFacesMixin"],
+    "CopyWeatherGlassStagingMixin", "CopyForgetMixin", "NexusLibNamesMixin", "NtglListOnceMixin", "IronsCurioOnceMixin", "WaylandCursorMixin", "FastModelsBufferMixin", "FastModelsEmfMixin", "DioramaEndMixin", "DioramaFacesMixin", "SeedGenNoticeMixin"],
   "injectors": {"defaultRequire": 1}
 }

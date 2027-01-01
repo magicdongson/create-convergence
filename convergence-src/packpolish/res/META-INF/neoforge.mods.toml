@@ -54,3 +54,11 @@ type="optional"
 versionRange="[0,)"
 ordering="AFTER"
 side="BOTH"
+
+# mana for the Wellspring augment
+[[dependencies.packpolish]]
+modId="irons_spellbooks"
+type="optional"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"

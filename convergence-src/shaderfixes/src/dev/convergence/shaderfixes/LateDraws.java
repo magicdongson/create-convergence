@@ -88,6 +88,76 @@ public final class LateDraws {
         return true;
     }
 
+    private record Sky(MeshData mesh, int picture, Matrix4f view, Matrix4f projection) {}
+    private static final List<Sky> skies = new ArrayList<>();
+    /** Light in the sky (position, picture, colour), drawn where the finished picture shows nothing but sky. True: kept for later. */
+    public static boolean holdSky(MeshData mesh) {
+        if (!Iris.isPackInUseQuick() || PackEclipse.drawn()) return false;
+        if (!ShadowRenderingState.areShadowsCurrentlyBeingRendered()) {
+            MeshData copy = copy(mesh, DefaultVertexFormat.POSITION_TEX_COLOR);
+            if (copy == null) return false;
+            skies.add(new Sky(copy, RenderSystem.getShaderTexture(0), new Matrix4f(RenderSystem.getModelViewMatrix()), far(RenderSystem.getProjectionMatrix())));
+            if (SEEN.add("sky")) LoggerFactory.getLogger("shaderfixes").info("The shader pack hides lights in the sky: drawn after it");
+        }
+        mesh.close();
+        return true;
+    }
+    private record Dark(org.joml.Vector3f[] corners, float red, float green, float blue, float show) {}
+    private static final List<Dark> moon = new ArrayList<>();
+    /** A piece of the moon that stands before the sun, around the camera. */
+    public static void moon(org.joml.Vector3f a, org.joml.Vector3f b, org.joml.Vector3f c, org.joml.Vector3f d, float red, float green, float blue, float show) {
+        if (!ShadowRenderingState.areShadowsCurrentlyBeingRendered()) moon.add(new Dark(new org.joml.Vector3f[] {new org.joml.Vector3f(a), new org.joml.Vector3f(b), new org.joml.Vector3f(c), new org.joml.Vector3f(d)}, red, green, blue, show));
+    }
+    /** What the mod chose, moved onto the far end of the depth. */
+    private static Matrix4f far(Matrix4f projection) {
+        Matrix4f far = new Matrix4f(projection);
+        return far.m02(far.m03() * .9999999F).m12(far.m13() * .9999999F).m22(far.m23() * .9999999F).m32(far.m33() * .9999999F);
+    }
+    static void onSky(RenderLevelStageEvent event) {
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL || skies.isEmpty()) return;
+        LateDepth.ready();
+        Matrix4fStack view = RenderSystem.getModelViewStack();
+        RenderSystem.backupProjectionMatrix(); view.pushMatrix();
+        Minecraft.getInstance().getMainRenderTarget().bindWrite(false);
+        RenderSystem.enableBlend(); RenderSystem.blendFuncSeparate(com.mojang.blaze3d.platform.GlStateManager.SourceFactor.SRC_ALPHA, com.mojang.blaze3d.platform.GlStateManager.DestFactor.ONE, com.mojang.blaze3d.platform.GlStateManager.SourceFactor.ZERO, com.mojang.blaze3d.platform.GlStateManager.DestFactor.ONE);
+        RenderSystem.enableDepthTest(); RenderSystem.depthFunc(515); RenderSystem.depthMask(false); RenderSystem.disableCull();
+        try {
+            // these packs' day sky is bright already: light laid over it in full turned the arcs plain white
+            var level = Minecraft.getInstance().level; float day = level == null ? 0 : Math.clamp(net.minecraft.util.Mth.cos(level.getTimeOfDay(1) * net.minecraft.util.Mth.TWO_PI) * 4 + 0.5F, 0, 1) * (1 - Math.clamp(PackEclipse.uniform().z, 0, 1));
+            for (Sky s : skies) {
+                view.set(s.view); RenderSystem.applyModelViewMatrix(); RenderSystem.setProjectionMatrix(s.projection, VertexSorting.DISTANCE_TO_ORIGIN);
+                RenderSystem.setShader(GameRenderer::getPositionTexColorShader); RenderSystem.setShaderTexture(0, s.picture); RenderSystem.setShaderColor(1, 1, 1, 1 - 0.55F * day);
+                BufferUploader.drawWithShader(s.mesh);
+            }
+        } finally {
+            skies.clear(); RenderSystem.setShaderColor(1, 1, 1, 1); view.popMatrix(); RenderSystem.applyModelViewMatrix(); RenderSystem.restoreProjectionMatrix();
+            RenderSystem.enableCull(); RenderSystem.depthMask(true); RenderSystem.defaultBlendFunc(); RenderSystem.disableBlend();
+        }
+    }
+
+    /** The moon before the sun, last of all: the corona and the dusk are drawn late too, and their light lay on the dark disc. */
+    static void onMoon(RenderLevelStageEvent event) {
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL || moon.isEmpty()) return;
+        var level = Minecraft.getInstance().level; float clear = level == null ? 1 : 1 - level.getRainLevel(1);
+        if (SEEN.add("moon")) LoggerFactory.getLogger("shaderfixes").info("The moon of the eclipse is drawn after the shader pack");
+        LateDepth.ready();
+        Matrix4fStack view = RenderSystem.getModelViewStack();
+        RenderSystem.backupProjectionMatrix(); view.pushMatrix();
+        Minecraft.getInstance().getMainRenderTarget().bindWrite(false);
+        RenderSystem.enableBlend(); RenderSystem.enableDepthTest(); RenderSystem.depthFunc(515); RenderSystem.depthMask(false); RenderSystem.disableCull();
+        try {
+            view.set(event.getModelViewMatrix()); RenderSystem.applyModelViewMatrix(); RenderSystem.setProjectionMatrix(far(event.getProjectionMatrix()), VertexSorting.DISTANCE_TO_ORIGIN);
+            var b = com.mojang.blaze3d.vertex.Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+            for (Dark m : moon) for (var c : m.corners) b.addVertex(c.x, c.y, c.z).setColor(m.red, m.green, m.blue, m.show * clear);
+            RenderSystem.setShader(GameRenderer::getPositionColorShader); RenderSystem.setShaderColor(1, 1, 1, 1);
+            RenderSystem.blendFuncSeparate(com.mojang.blaze3d.platform.GlStateManager.SourceFactor.SRC_ALPHA, com.mojang.blaze3d.platform.GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA, com.mojang.blaze3d.platform.GlStateManager.SourceFactor.ZERO, com.mojang.blaze3d.platform.GlStateManager.DestFactor.ONE);
+            BufferUploader.drawWithShader(b.buildOrThrow());
+        } finally {
+            moon.clear(); view.popMatrix(); RenderSystem.applyModelViewMatrix(); RenderSystem.restoreProjectionMatrix();
+            RenderSystem.enableCull(); RenderSystem.depthMask(true); RenderSystem.defaultBlendFunc(); RenderSystem.disableBlend();
+        }
+    }
+
     /** The same vertices in another format. Iris widens some formats while the level is drawn, so parts are found by name. Null if a part is missing. */
     private static MeshData copy(MeshData mesh, VertexFormat to) {
         MeshData.DrawState draw = mesh.drawState();

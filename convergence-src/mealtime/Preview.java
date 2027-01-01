@@ -17,7 +17,9 @@ public final class Preview {
             for (int y = 0; y < n; y++) for (int x = 0; x < n; x++) on[y][x] = t.getRGB(x, y) >>> 24 > 25 ? 0 : -1;
             boolean[][] gone = null; float eaten = p.length > 3 ? Float.parseFloat(p[3]) : 0;
             if (eaten > 0) { gone = new boolean[n][n]; for (int y = 0; y < n; y++) for (int x = 0; x < n; x++) { float cx = (x + .5F) / n, cy = (y + .5F) / n, ac = cx - cy; gone[y][x] = (cx + cy) / 2 + .05F * Math.cos(ac * 17) - .18F * ac * ac <= .1F + eaten * .75F; } }
-            var f = Shape.of(on, gone, Shape.Form.valueOf(p[1]), Float.parseFloat(p[2])); faces += f.size(); most = Math.max(most, f.size());
+            int[][] rgb = new int[n][n]; for (int y = 0; y < n; y++) for (int x = 0; x < n; x++) rgb[y][x] = t.getRGB(x, y) & 0xFFFFFF;
+            Shape.Form form = Shape.Form.valueOf(p[1]);
+            var f = form.boxes() ? dev.convergence.mealtime.Boxes.of(on, rgb, form, eaten) : Shape.of(on, gone, form, Float.parseFloat(p[2])); faces += f.size(); most = Math.max(most, f.size());
             float[] zb = new float[S * S]; Arrays.fill(zb, -1e9F); int ox = i % COLS * S, oy = i / COLS * S;
             for (var q : f) draw(w, zb, ox, oy, q, t, n, yaw, pitch);
             g.setColor(java.awt.Color.YELLOW); g.setFont(g.getFont().deriveFont(9F)); g.drawString(i + (a.length > 4 ? " " + f.size() : ""), ox + 1, oy + S - 1);

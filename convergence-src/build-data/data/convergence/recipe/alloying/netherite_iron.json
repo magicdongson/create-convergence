@@ -1,0 +1,36 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "type": "fluid_stack",
+      "fluid": "create_wt:molten_netherite",
+      "amount": 100
+    },
+    {
+      "type": "fluid_stack",
+      "fluid": "create_wt:molten_iron",
+      "amount": 400
+    }
+  ],
+  "results": [
+    {
+      "id": "alloygear:molten_netherite_iron",
+      "amount": 100
+    }
+  ],
+  "heat_requirement": "superheated",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloygear"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_wt"
+    }
+  ]
+}

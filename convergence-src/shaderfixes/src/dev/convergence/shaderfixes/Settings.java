@@ -15,7 +15,7 @@ public final class Settings {
         var b = new ModConfigSpec.Builder();
         ICE = b.comment("White specks of ice that hang in the air: Create: Atmospherics in Deep Freeze and Ice Storm weather, Living Horizons over sunny snow.", "Off in this pack: with a shader pack they look like white balls. Falling and drifting snow is not affected.")
             .translation("shaderfixes.configuration.hangingIceCrystals").define("hangingIceCrystals", false);
-        HAZE = b.comment("How thick fog, sandstorms, blizzards and heat haze look with the Eclipse shader: 0 is clear air, 1 as the weather mod means it.", "Only your picture: the weather itself stays as it is. Without a shader pack stormHazeStrength in aeronauticswinds-client.toml does the same, and it counts here too.")
+        HAZE = b.comment("How thick fog, sandstorms, blizzards and heat haze look with a shader pack: 0 is clear air, 1 as the weather mod means it.", "Only your picture: the weather itself stays as it is. Without a shader pack stormHazeStrength in aeronauticswinds-client.toml does the same, and it counts here too.")
             .translation("shaderfixes.configuration.weatherHaze").defineInRange("weatherHaze", 1.0, 0, 1.2);
         SPEC = b.build();
     }

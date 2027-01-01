@@ -12,7 +12,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("name"); ap.add_argument("what"); ap.add_argument("--mods"); ap.add_argument("--all", action="store_true")
 ap.add_argument("--without", action="append", default=[]); ap.add_argument("--heap", default="4"); ap.add_argument("--user", default="NexusTester")
 ap.add_argument("--sync", default=""); ap.add_argument("--timeout", type=int, default=900); ap.add_argument("--part", default="")
-ap.add_argument("--only", default=""); ap.add_argument("--jar", action="append", default=[]); ap.add_argument("--packs", action="store_true"); ap.add_argument("--script", default=""); ap.add_argument("--shaders", default=""); ap.add_argument("--server", default="", help="folder of a server that runs beside the game, see server.py"); ap.add_argument("--own-server", action="store_true", help="that folder is only the pattern: a copy of it in the run's folder, with the same few mods as the game and a new normal world, is the one that runs"); ap.add_argument("--jvm", default="", help="options instead of the usual garbage collector, with commas between them: --jvm=-XX:+UseZGC,-XX:+ZGenerational")
+ap.add_argument("--only", default=""); ap.add_argument("--jar", action="append", default=[]); ap.add_argument("--packs", action="store_true"); ap.add_argument("--script", default=""); ap.add_argument("--level-type", default="minecraft:normal"); ap.add_argument("--shaders", default=""); ap.add_argument("--server", default="", help="folder of a server that runs beside the game, see server.py"); ap.add_argument("--own-server", action="store_true", help="that folder is only the pattern: a copy of it in the run's folder, with the same few mods as the game and a new normal world, is the one that runs"); ap.add_argument("--jvm", default="", help="options instead of the usual garbage collector, with commas between them: --jvm=-XX:+UseZGC,-XX:+ZGenerational")
 ap.add_argument("--config", default=""); ap.add_argument("--world", default="")
 a = ap.parse_args()
 inst = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -60,7 +60,7 @@ for j in ("nexus.jar", "nexustest.jar", "questitems.jar"):
 zips = [j for j in a.jar if j.endswith(".zip")]
 shaderzips = [j for j in zips if any(n.startswith("shaders/") or n.split("/")[1:2] == ["shaders"] and not n.startswith("assets/") for n in zipfile.ZipFile(j).namelist())]
 for j in a.jar:
-    if j in zips or j.endswith(".properties"): continue  # a settings file is for the server of --own-server
+    if j in zips or j.endswith((".properties", ".json")): continue  # a settings file is for the server of --own-server
     to = f"{run}/mods/{os.path.basename(j)}"
     if os.path.exists(to): os.unlink(to)  # a hard link: copying onto it would overwrite the installed jar
     shutil.copy(j, to)
@@ -130,9 +130,9 @@ if a.server and a.own_server:
     for j in os.listdir(run + "/mods"):
         if not j.lower().startswith(tuple(c.lower() for c in CLIENT)): shutil.copy(f"{run}/mods/{j}", f"{own}/mods/{j}")
     for j in a.jar:
-        if j.endswith(".properties"): shutil.copy(j, own + "/config/")
+        if j.endswith((".properties", ".json")): shutil.copy(j, own + "/config/")
     f = own + "/server.properties"; t = [l for l in open(f).read().splitlines() if not l.startswith(("level-type=", "level-seed="))]
-    open(f, "w").write("\n".join(t + ["level-type=minecraft\\:normal", "level-seed=1"]) + "\n"); a.server = own
+    open(f, "w").write("\n".join(t + ["level-type=" + a.level_type.replace(":", "\\:"), "level-seed=1"]) + "\n"); a.server = own
 if a.server:
     a.sync = run + "/sync"; os.makedirs(a.sync, exist_ok=True)
     side = subprocess.Popen([sys.executable, os.path.dirname(os.path.abspath(__file__)) + "/server.py", a.server, a.sync, java], stdout=open(run + "/server.txt", "w"), stderr=subprocess.STDOUT)
