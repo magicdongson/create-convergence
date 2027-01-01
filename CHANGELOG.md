@@ -1,5 +1,11 @@
 # Changelog
 
+## 1 January 2027, morning: clouds to the horizon
+
+Only your own game changes, not the server: you can join with or without this update. To get it, close the game and run the install command again. There is no new mod.
+
+- **Create: Atmospherics makes all clouds now, with Complementary too,** so they follow the weather and the wind. They go on over the far land to the horizon instead of ending above your head. The Eclipse shaders keep their own clouds.
+
 ## 1 January 2027: magic armor grows with the stages
 
 **Everybody has to update before joining the server: close the game and run the install command again.** There is no new mod.

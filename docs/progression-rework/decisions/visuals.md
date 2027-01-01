@@ -599,3 +599,12 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 015 were written af
 - Instead of: No night vision at all, which changes every dark place.
 - Where: `tools/packs/eclipse.patch` (composite, composite4, composite11); test `OreStill`
 - To change it: The line with `purkinje *=` in composite11.
+
+### VISUALS-086: Create: Atmospherics alone makes the clouds, out over the far land
+- Date, status: 2027-01-01, Active
+- Decided by: user (the wish), this agent (how)
+- Choice: Atmospherics draws the clouds, with Complementary too, and its deck goes on for 4096 blocks over Voxy's land. Living Horizons' cloud settings are neutral.
+- Why: The user wants one mod in charge. Living Horizons only changes Sodium's own clouds, which Atmospherics switches off, so its 85% opacity never showed; the value is 1.0 now in case that changes.
+- Instead of: Complementary's own clouds (they know nothing of the weather); Distant Horizons, for which the mod's far clouds were made.
+- Where: `config/aeronauticswinds-client.toml` (renderCloudsWithShaders, farCloudBand), `config/livinghorizons.json`, `shaderfixes` (FarClouds, VoxyFarCloudsMixin, AtmosphericsFarBandMixin); test `Clouds`
+- To change it: farCloudBand = false leaves the far clouds out, renderCloudsWithShaders = false gives the shader its own clouds back. The Eclipse packs keep their own clouds either way.

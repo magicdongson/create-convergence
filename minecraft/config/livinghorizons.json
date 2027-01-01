@@ -47,7 +47,7 @@
   "moonGlitter": false,
   "waterCaustics": false,
   "cloudTint": false,
-  "cloudOpacity": 0.85,
+  "cloudOpacity": 1.0,
   "waterRipples": false,
   "rainRipples": false,
   "rippleAmount": 0.6,

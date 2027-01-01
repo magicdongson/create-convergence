@@ -2,10 +2,11 @@
 
 Made by `tools/decisions.py --index` from the logs in this folder. Do not edit it: change the log.
 
-735 decisions: 684 active, 14 proposed, 36 replaced, 1 undone. Newest first.
+736 decisions: 685 active, 14 proposed, 36 replaced, 1 undone. Newest first.
 
 | No. | Date | Decision | Decided by | Status |
 |---|---|---|---|---|
+| [VISUALS-086](visuals.md) | 2027-01-01 | Create: Atmospherics alone makes the clouds, out over the far land | user, this agent | Active |
 | [EQUIPMENT-040](equipment.md) | 2027-01-01 | Convergence Armor gives 1,000 mana | user | Active |
 | [EQUIPMENT-039](equipment.md) | 2027-01-01 | All magic armor on one curve | user, this agent | Active |
 | [EQUIPMENT-038](equipment.md) | 2027-01-01 | Magic armor makes mana come back faster | user, this agent | Active |

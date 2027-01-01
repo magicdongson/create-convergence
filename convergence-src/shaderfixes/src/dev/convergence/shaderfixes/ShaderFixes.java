@@ -19,8 +19,12 @@ public final class ShaderFixes {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, WaterFog::color);
         if (ModList.get().isLoaded("iris") && ModList.get().isLoaded("aeronauticswinds")) { // first what is far away
             NeoForge.EVENT_BUS.addListener(LateDraws::onSky);
-            NeoForge.EVENT_BUS.addListener(LateHaze::onStage);
         }
+        if (ModList.get().isLoaded("voxy") && ModList.get().isLoaded("aeronauticswinds")) {
+            NeoForge.EVENT_BUS.addListener(FarClouds::tick);
+            NeoForge.EVENT_BUS.addListener(FarClouds::onStage);
+        }
+        if (ModList.get().isLoaded("iris") && ModList.get().isLoaded("aeronauticswinds")) NeoForge.EVENT_BUS.addListener(LateHaze::onStage);
         NeoForge.EVENT_BUS.addListener(LateSunBeams::onStage);
         if (ModList.get().isLoaded("iris")) {
             NeoForge.EVENT_BUS.addListener(LateDraws::onStage);
