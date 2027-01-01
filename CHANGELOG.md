@@ -1,6 +1,12 @@
 # Changelog
 
-## Next update (not out yet)
+## 31 December 2026, evening: structures sit in the land
+
+**Everybody has to update before joining the server: close the game and run the install command again.** There is one new mod from others, StructBlend.
+
+- **Towers, temples and outposts sit in the land.** In new land the ground slopes up or down to them, instead of leaving a square block of earth or a cliff. Land that exists already stays as it is.
+
+## 31 December 2026, afternoon: far land, backpacks, chains, workstations and boss waypoints
 
 **Everybody has to update before joining the server: close the game and run the install command again.** There is one new mod from others, Voxy SeedGen.
 

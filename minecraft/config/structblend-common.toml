@@ -1,0 +1,5 @@
+# Structures that keep their ground as it is, by id.
+# Example: excludedStructures = ["minecraft:pillager_outpost"]
+excludedStructures = []
+# How uneven the new slopes are: 0 is smooth, 1 is full variation.
+slopeIrregularity = 1.0

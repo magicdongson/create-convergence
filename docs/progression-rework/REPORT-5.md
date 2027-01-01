@@ -1,13 +1,13 @@
 # Fifth brief: what was done
 
-State of 31 December 2026. The brief is in `BRIEF-5.md`, every choice with its reason in `decisions/v7-fifth.md`, what players read in `CHANGELOG.md`. Nothing is published, no server was restarted, nothing on the PC outside the work folders was changed.
+State of 31 December 2026. The brief is in `BRIEF-5.md`, every choice with its reason in `decisions/v7-fifth.md`, what players read in `CHANGELOG.md`. All but StructBlend was published, put on the PC and on the server on 31 December, 16:33; StructBlend followed the same evening.
 
 **Words used here.** *Tested*: seen or measured in a running game on the test box. *Partly*: some of it. *Not verified*: built, but nobody has seen it work.
 
 | # | Asked for | State |
 |---|---|---|
 | 1 | Voxy SeedGen, with Diorama | Tested in a single-player world and on a server |
-| 2 | StructBlend | **Not done.** The file needs a person to download it |
+| 2 | StructBlend | Done, published in the evening after the rest |
 | 3 | Backpack augments | Tested |
 | 4 | Chains on locked slots | Tested |
 | 5 | Summon bar under Jade | Tested |
@@ -80,7 +80,14 @@ Progress: Ballast and Wellspring grow with the bays, so they are small early and
 - **Memory:** one test, with the server and the game together in 14 GB and no graphics card, ran out of memory with all the far land drawn. With less memory for the game it passed. How much it takes on a PC is not known; `fillRadius` in `config/voxyseedgen.json` makes it less.
 - Tested in the whole pack in a normal new world, without a shader. Not tested: how the far land looks with a shader, the Nether and the End in a single-player world, and how it runs on the PC.
 
-**StructBlend is not in the pack.** It exists only on CurseForge, which asks for a check that a person has to pass. Its page and its code page were read: it fills, cuts and slopes the ground around structures while new land is made, and has a list of structures to leave alone (`config/structblend-common.toml`). Nothing of it was tested. Needed: the file for 1.21.1 NeoForge, downloaded by hand.
+**StructBlend 1.1.1** came in an update of its own, in the evening after the rest. Only a Fabric file for 1.21.1 was found; Connector, already in the pack, runs it.
+
+- **Untreated it stopped all land from being made:** Connector turns two of its method names into one, and Java refuses the double. `worldrules` (`StructBlendNamesMixin`) gets around it; the mod's file stays as it is.
+- **Tested in the whole pack** (`B5Blend`): the same new world with and without it, 12 kinds of structures, pictures of both. Steps of 4 blocks or more around the mountain tower went from 35 to 0, around the pillager outpost from 26 to 9. Villages, the shrine and the digsite did not change; around the oak workshop (250 to 292) and the mossy temple (35 to 43) there were a few more.
+- **Structures stay where they are:** all 47 starts in three pieces of land are the same with it (two runs) and without it. One of two runs without it had five more, so the pack itself is not fully repeatable; the cause was not looked for.
+- It leaves out some small sandstone platforms in water, by its own design.
+- **On a dedicated server** far land, leaving, joining again and the Nether passed (5 of 5) in the second run. In the first the player's game froze right after joining, while it closed Sodium's drawing threads for a new view distance. That part is not StructBlend's; the cause is not known. 384 changes of the view distance without StructBlend and 192 with it brought no second freeze.
+- Not tested: the Nether and the End, and the seam between old and new land in an existing world.
 
 ## 4. Looks
 
@@ -195,11 +202,6 @@ The whole pack starts, makes worlds, and a player can join a server, leave and c
 
 ## 10. Limits and what is open
 
-**Open, needs Christopher**
-
-1. StructBlend: download the 1.21.1 NeoForge file from CurseForge by hand. After that it still has to be set up and tested.
-2. Publishing, updating the server and installing on the PC.
-
 **Not verified**
 
 - Workstations: Sail Loft and the three windows of Immersive Engineering were not opened.
@@ -222,4 +224,4 @@ The whole pack starts, makes worlds, and a player can join a server, leave and c
 
 ## 11. Changelog
 
-`CHANGELOG.md`, first entry, "Next update (not out yet)".
+`CHANGELOG.md`, the two entries of 31 December 2026, afternoon and evening.

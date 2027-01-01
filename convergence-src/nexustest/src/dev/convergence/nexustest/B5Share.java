@@ -9,6 +9,11 @@ final class B5Share {
         hear("hosting");
         connect("joined the dedicated server");
         console("op Guest", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "time set noon", "weather clear 1000000", "gamemode spectator Guest", "tp Guest 0.5 190 0.5 45 18"); sleep(3000); close(); Light.shaders(false);
+        if (System.getProperty("nexustest.part", "").equals("reload")) {  // change the view distance again and again while the far land comes
+            long end = System.currentTimeMillis() + 240000; int n = 0;
+            while (System.currentTimeMillis() < end) { int d = 5 + n % 3; run(() -> { mc.options.renderDistance().set(d); mc.options.broadcastOptions(); }); n++; if (n % 20 == 0) { int x = n * 60; console("tp Guest " + x + ".5 190 0.5 45 18"); log("RELOAD " + n); } sleep(700 + n % 7 * 150); }
+            check("the view distance was changed " + n + " times without a stop", true); return;
+        }
         run(() -> { mc.options.renderDistance().set(6); mc.options.broadcastOptions(); }); sleep(3000);
         for (int t = 1; t <= 4; t++) {
             sleep(10000); run(() -> mc.player.connection.sendCommand("voxyseedgen status")); sleep(500);

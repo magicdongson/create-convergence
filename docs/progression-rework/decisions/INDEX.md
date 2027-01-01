@@ -2,10 +2,11 @@
 
 Made by `tools/decisions.py --index` from the logs in this folder. Do not edit it: change the log.
 
-731 decisions: 680 active, 14 proposed, 36 replaced, 1 undone. Newest first.
+732 decisions: 681 active, 14 proposed, 36 replaced, 1 undone. Newest first.
 
 | No. | Date | Decision | Decided by | Status |
 |---|---|---|---|---|
+| [FIFTH-020](v7-fifth.md) | 2026-12-31 | StructBlend as the Fabric file, for all structures | agent | Active |
 | [FIFTH-019](v7-fifth.md) | 2026-12-31 | The server shares its seed for the far land | Christopher | Active |
 | [FIFTH-018](v7-fifth.md) | 2026-12-31 | Missing blast pictures are drawn by us | this agent | Active |
 | [FIFTH-017](v7-fifth.md) | 2026-12-31 | The server keeps its seed to itself | this agent | Replaced by FIFTH-019 |

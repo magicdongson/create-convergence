@@ -1390,6 +1390,15 @@
   "version": "0.4.0+1.21.1"
  },
  {
+  "file": "structblend-1.1.1-fabric-1.21.1.jar",
+  "sha1": "5fa9c6a7317fbb569002446047600af9a88ce8bd",
+  "size": 380896,
+  "url": "https://mediafilez.forgecdn.net/files/10763/550/structblend-1.1.1-fabric-1.21.1.jar",
+  "page": "https://www.curseforge.com/minecraft/mc-mods/structblend/files/10763550",
+  "name": "StructBlend",
+  "text": "Fills, cuts and slopes the ground around structures in new land, so that they no longer stand on square blocks of earth."
+ },
+ {
   "file": "subterrous-neoforge-1.21.1-1.0.0.jar",
   "sha1": "a9d3e05d5956d18edfe47642dd5fbfdc69171ec2",
   "size": 74080637,

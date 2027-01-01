@@ -157,7 +157,7 @@ public final class NexusTest {
     private static <T> T await(java.util.concurrent.CompletableFuture<T> f) {
         try { return f.get(2, java.util.concurrent.TimeUnit.MINUTES); }
         catch (java.util.concurrent.TimeoutException e) {
-            Thread.getAllStackTraces().forEach((t, s) -> { if (t.getName().equals("Render thread") || t.getName().equals("Server thread")) log("NO ANSWER for 2 minutes. " + t.getName() + " " + t.getState() + ": " + java.util.Arrays.stream(s).limit(25).map(String::valueOf).collect(java.util.stream.Collectors.joining(" < "))); });
+            Thread.getAllStackTraces().forEach((t, s) -> { if (t.getName().equals("Render thread") || t.getName().equals("Server thread") || t.getName().startsWith("Chunk Render") || java.util.Arrays.stream(s).anyMatch(x -> x.getClassName().contains("voxy") || x.getClassName().contains("roxy"))) log("NO ANSWER for 2 minutes. " + t.getName() + " " + t.getState() + ": " + java.util.Arrays.stream(s).limit(25).map(String::valueOf).collect(java.util.stream.Collectors.joining(" < "))); });
         } catch (java.util.concurrent.ExecutionException | InterruptedException e) { /* join tells it the way the tests know */ }
         return f.join();
     }

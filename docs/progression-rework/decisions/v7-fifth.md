@@ -170,3 +170,12 @@
 - Instead of: far land only in single player. A hook in SeedGen's `SeedSharing` on the server: it stopped the server when a player left.
 - Where: `minecraft/config/voxyseedgen-server.json`; `worldrules`: `SeedPrint.java`, `mixin/SeedPrintMixin`, `mixin/client/SeedWorldMixin`
 - To change it: `shareSeedWithClients` in that file on the server
+
+### FIFTH-020: StructBlend as the Fabric file, for all structures
+- Date, status: 2026-12-31, Active
+- Decided by: agent
+- Choice: StructBlend 1.1.1 for Fabric runs through Connector, with no structure left out. `worldrules` mends the one thing that breaks.
+- Why: No NeoForge file for 1.21.1 was found. Structures keep their places, and the ground fits them better.
+- Instead of: leaving it out, or writing our own.
+- Where: `mods.lock.json`, `minecraft/config/structblend-common.toml`, `worldrules`: `mixin/StructBlendNamesMixin`
+- To change it: `excludedStructures` in `structblend-common.toml`, on the server
