@@ -42,9 +42,8 @@ public class ConvergenceArmor extends ArmorItem {
             void add(String id, double n, Operation op) { BuiltInRegistries.ATTRIBUTE.getHolder(ResourceLocation.parse(id)).ifPresent(h -> add(h, n, op)); }
         };
         a.add(Attributes.MAX_HEALTH, 10, Operation.ADD_VALUE);
-        a.add("irons_spellbooks:max_mana", 200, Operation.ADD_VALUE);
+        a.add("irons_spellbooks:max_mana", 250, Operation.ADD_VALUE); // Ars Nouveau shares it, so its own mana on top would count twice
         a.add("irons_spellbooks:spell_power", 0.15, Operation.ADD_MULTIPLIED_BASE);
-        a.add("ars_nouveau:ars_nouveau.perk.max_mana", 200, Operation.ADD_VALUE);
         switch (type) {
             case HELMET -> {
                 a.add(Attributes.SUBMERGED_MINING_SPEED, 0.8, Operation.ADD_VALUE); // as fast as on land

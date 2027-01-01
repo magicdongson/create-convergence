@@ -90,7 +90,7 @@ final class SuperArmor {
         check("health " + attr(Attributes.MAX_HEALTH), attr(Attributes.MAX_HEALTH) == bareHealth + 40);
         check("speed " + attr(Attributes.MOVEMENT_SPEED), attr(Attributes.MOVEMENT_SPEED) > bareSpeed * 1.3);
         check("step height " + attr(Attributes.STEP_HEIGHT), attr(Attributes.STEP_HEIGHT) >= 1);
-        for (String id : List.of("irons_spellbooks:max_mana", "irons_spellbooks:spell_power", "irons_spellbooks:cooldown_reduction", "ars_nouveau:ars_nouveau.perk.max_mana", "legendarysurvivaloverhaul:thermal_resistance")) {
+        for (String id : List.of("irons_spellbooks:max_mana", "irons_spellbooks:spell_power", "irons_spellbooks:cooldown_reduction", "legendarysurvivaloverhaul:thermal_resistance")) {
             var a = BuiltInRegistries.ATTRIBUTE.getHolder(ResourceLocation.parse(id)).orElse(null);
             if (a == null) log("no attribute " + id);
             else check(id + " " + attr(a), server(p -> !p.getAttribute(a).getModifiers().isEmpty()));

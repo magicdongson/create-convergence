@@ -1,5 +1,21 @@
 # Changelog
 
+## 1 January 2027: magic armor grows with the stages
+
+**Everybody has to update before joining the server: close the game and run the install command again.** There is no new mod.
+
+Armor you already have changes with it. Numbers are for a full set.
+
+- **All magic armor is on one curve now.** Each stage gives more mana, more spell power and mana that comes back faster, from the Wandering Magician (160 mana, 4% spell power) over the Wizard (400, 16%), the Netherite Battlemage (600, 36%) and Crystalite (740, 51%) to Convergence Armor (1,000, 80%).
+- **Every one of these sets makes mana come back faster** and says so on its tooltip: 8% for the Wandering Magician, 95% for Convergence Armor.
+- **The three sets of Ars Nouveau differ and grow with their tier.** The light Sorcerer gives the most magic (640 mana, 36% spell power and 64% faster mana at tier 3), the heavy Battlemage the least (480, 20%, 48%). The percentage replaces their fixed mana regeneration. Threads stay as they are.
+- **Weaker than before:** the Wizard robes, the eight school robes and the Gluttonous Chef, which are made at the very start and beat Convergence Armor in their own school. They now give 400 mana (was 500) and 16% spell power (was 20%), and the school sets 28% in their school (was 40%). The Chef's clothes protect like the other robes, 15 armor instead of 20.
+- **Convergence Armor gives 1,000 mana instead of 1,600.** Iron's Spells and Ars Nouveau share one mana bar, and it counted for both.
+
+### Clouds
+
+- **Create: Atmospherics makes all clouds now, with Complementary too,** so they follow the weather and the wind. They go on over the far land to the horizon instead of ending above your head. The Eclipse shaders keep their own clouds.
+
 ## 31 December 2026, evening: structures sit in the land
 
 **Everybody has to update before joining the server: close the game and run the install command again.** There is one new mod from others, StructBlend.

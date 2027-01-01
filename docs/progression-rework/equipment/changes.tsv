@@ -29,6 +29,11 @@ rank	group	target	what	old	new	where	why
 10	skips an age	irons_spellbooks:*_leggings of the nine school sets	armor	6	5	convergence-src/alloygear event	diamond armor from wool and essence in Age 0; the sets keep mana and spell power
 10	skips an age	irons_spellbooks:*_boots of the nine school sets	armor	3	2	convergence-src/alloygear event	diamond armor from wool and essence in Age 0; the sets keep mana and spell power
 10	skips an age	irons_spellbooks:*_helmet of the nine school sets	armor	3	2	convergence-src/alloygear event	diamond armor from wool and essence in Age 0; the sets keep mana and spell power
+10	skips an age	irons_spellbooks:wizard_hat	armor	3	2	convergence-src/alloygear event	a school set like the nine others, or the second hat of the wizard
+10	skips an age	farmers_spell:gluttony_chef_hat	armor	3	2	convergence-src/alloygear event	a school set like the nine others, or the second hat of the wizard
+10	skips an age	farmers_spell:gluttony_chef_apron	armor	8	6	convergence-src/alloygear event	a school set like the nine others, or the second hat of the wizard
+10	skips an age	farmers_spell:gluttony_chef_leggings	armor	6	5	convergence-src/alloygear event	a school set like the nine others, or the second hat of the wizard
+10	skips an age	farmers_spell:gluttony_chef_boots	armor	3	2	convergence-src/alloygear event	a school set like the nine others, or the second hat of the wizard
 11	dead	config:cataclysm-common.toml tools_and_abilities.immolator.tool_config	attack_damage	8.5	12	minecraft/config	Age VI trophies below a levitite sword (10)
 11	dead	config:cataclysm-common.toml tools_and_abilities.annihilator.tool_config	attack_damage	8.5	11	minecraft/config	Age VI trophies below a levitite sword (10)
 11	dead	config:cataclysm-common.toml tools_and_abilities.meat_shredder.tool_config	attack_damage	8.5	12	minecraft/config	Age VI trophies below a levitite sword (10)

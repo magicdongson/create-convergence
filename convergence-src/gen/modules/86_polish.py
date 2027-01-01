@@ -144,7 +144,7 @@ def build(g):
         "subterrous:block.andesite_pillar": "Carved Andesite Pillar",
         "subterrous:block.diorite_pillar": "Carved Diorite Pillar",
         "subterrous:block.granite_pillar": "Carved Granite Pillar",
-        # wizard clothes: Throwback's gives 13 armor and 3% spell damage a piece, Iron's 15 to 16 armor, 125 mana and 5% spell power
+        # wizard clothes: Throwback's gives 13 armor and 3% spell damage a piece, Iron's 15 to 16 armor, 100 mana and 4% spell power
         "throwback:item.wizard_set_helmet": "Shabby Wizard's Hat",
         "throwback:item.wizard_set_chestplate": "Shabby Wizard's Robe",
         "throwback:item.wizard_set_leggings": "Shabby Wizard's Leggings",

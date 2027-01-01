@@ -51,6 +51,11 @@
     "irons_spellbooks:wizard_helmet": {"armor": [3.0, 2.0]},
     "irons_spellbooks:wizard_chestplate": {"armor": [8.0, 6.0]},
     "irons_spellbooks:wizard_leggings": {"armor": [6.0, 5.0]},
-    "irons_spellbooks:wizard_boots": {"armor": [3.0, 2.0]}
+    "irons_spellbooks:wizard_boots": {"armor": [3.0, 2.0]},
+    "irons_spellbooks:wizard_hat": {"armor": [3.0, 2.0]},
+    "farmers_spell:gluttony_chef_hat": {"armor": [3.0, 2.0]},
+    "farmers_spell:gluttony_chef_apron": {"armor": [8.0, 6.0]},
+    "farmers_spell:gluttony_chef_leggings": {"armor": [6.0, 5.0]},
+    "farmers_spell:gluttony_chef_boots": {"armor": [3.0, 2.0]}
   }
 }

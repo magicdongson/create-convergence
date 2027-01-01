@@ -2,10 +2,13 @@
 
 Made by `tools/decisions.py --index` from the logs in this folder. Do not edit it: change the log.
 
-732 decisions: 681 active, 14 proposed, 36 replaced, 1 undone. Newest first.
+735 decisions: 684 active, 14 proposed, 36 replaced, 1 undone. Newest first.
 
 | No. | Date | Decision | Decided by | Status |
 |---|---|---|---|---|
+| [EQUIPMENT-040](equipment.md) | 2027-01-01 | Convergence Armor gives 1,000 mana | user | Active |
+| [EQUIPMENT-039](equipment.md) | 2027-01-01 | All magic armor on one curve | user, this agent | Active |
+| [EQUIPMENT-038](equipment.md) | 2027-01-01 | Magic armor makes mana come back faster | user, this agent | Active |
 | [FIFTH-020](v7-fifth.md) | 2026-12-31 | StructBlend as the Fabric file, for all structures | agent | Active |
 | [FIFTH-019](v7-fifth.md) | 2026-12-31 | The server shares its seed for the far land | Christopher | Active |
 | [FIFTH-018](v7-fifth.md) | 2026-12-31 | Missing blast pictures are drawn by us | this agent | Active |

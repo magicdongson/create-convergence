@@ -390,3 +390,32 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 021 were written af
 - Instead of: Six more places, which would cross the nine and need a screen for their settings.
 - Where: `nexus`: `BodyTools.java`, `BodyToolsMixin`, `BodyToolsServerMixin`; test `ToolBody`
 - To change it: `ORDER` and `BEST` in `BodyTools`.
+
+### EQUIPMENT-038: Magic armor makes mana come back faster
+- Date, status: 2027-01-01, Active
+- Decided by: user (the request), this agent (the numbers)
+- Choice: Every magic armor piece gives percent faster mana regeneration, 2 (wandering magician) to 15 (Convergence Armor, its helmet 50). Ars robes give 8/12/16 (sorcerer), 7/10/14 (arcanist), 6/9/12 (battlemage) by tier, in place of the fixed 1/2/3 of Ars. Threads and enchantments keep their fixed numbers.
+- Why: Iron's gives back 2% of the maximum mana a second. More mana never shortened the time to fill up, and no line told of regeneration. The fixed number of Ars, turned into Iron's, was worth 61% for a tier 1 set and 114% for a tier 3 set, more than Convergence Armor, and less the more mana one had.
+- Instead of: A higher base regeneration for everybody, which armor would not change; a lower `cross_system_regen_multiplier`, which also weakens threads, enchantments and potions.
+- Where: `regen` and `flat_regen` in `alloygear/res/alloygear_magic.json`, `MagicArmor.java`; test `Magic`
+- To change it: The numbers in that file.
+- Left alone: Mana Depletion of Create: Wizardry. Below 5 mana there is no casting, 30% less speed and a quarter of the regeneration, until about 3 seconds after. Its switch is `manaDepletionEnabled`.
+
+### EQUIPMENT-039: All magic armor on one curve
+- Date, status: 2027-01-01, Active
+- Decided by: user ("proper scaling between ALL magic sets"), this agent (the numbers)
+- Choice: Mana, general spell power and regeneration of a whole set. Wandering magician 160, 4%, 8%. Scarecrow and Thaumaturge's robe with goggles 300, 8%, 16%. Shabby Wizard 240, 12.5%, 16%. Wizard 400, 16%, 16%. School robes and Gluttonous Chef 400, 16%, 20%, and 28% in their school. Crimson cult 400, 16%, 20%. Netherite battlemage 600, 36%, 28%. Void robe with traveller boots 675, 44%, 38%. Crystalite 740, 51%, 44%. Convergence Armor 1000, 80%, 95%. Ars by tier, with its own mana: sorcerer 280, 8%, 32% / 400, 20%, 48% / 640, 36%, 64%; arcanist 240, 8%, 28% / 360, 16%, 40% / 560, 28%, 56%; battlemage 200, 4%, 24% / 320, 12%, 36% / 480, 20%, 48%. Single pieces: fortress 125, 5%, 7%; paladin, infernal sorcerer and boots of speed 200, 14%, 12%; tarnished crown 175 and 25% regeneration.
+- Why: Iron's multiplies general and school power. Four school robes from Age 0 came to 1.20 x 1.40 = 1.68 in their school, more than Convergence Armor with 1.60; now 1.48 and 1.80. The wizard's robe is what a school robe is made from, so it may not give more. Of the Ars sets the light one gives the most magic, since the heavy one has 20 armor to its 11.
+- Instead of: Moving the recipes of the school robes to a later age, which takes early mages their clothes.
+- Where: `alloygear_magic.json`, `MagicArmor.java`. A number joins the line the piece already has, so nothing is listed twice; a negative one lowers it. Armor points stay in `alloygear_balance.json`. Thaumaturge's robe and Crystalite also get spell power from `classes_gear.json`.
+- To change it: The numbers in that file.
+- Changes the numbers of EQUIPMENT-033 and EQUIPMENT-034.
+
+### EQUIPMENT-040: Convergence Armor gives 1,000 mana
+- Date, status: 2027-01-01, Active
+- Decided by: user
+- Choice: 250 of Iron's mana a piece. It gave 200 of Iron's and 200 of Ars'.
+- Why: Both share one pool, so the set came to 1,600, more than twice the next best.
+- Instead of: Keeping both lines with smaller numbers, which shows two lines of maximum mana.
+- Where: `ConvergenceArmor.java` in `supergear`; tests `Magic`, `SuperArmor`
+- To change it: The number there.
