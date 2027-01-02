@@ -2,10 +2,12 @@
 
 Made by `tools/decisions.py --index` from the logs in this folder. Do not edit it: change the log.
 
-754 decisions: 703 active, 14 proposed, 36 replaced, 1 undone. Newest first.
+756 decisions: 704 active, 14 proposed, 37 replaced, 1 undone. Newest first.
 
 | No. | Date | Decision | Decided by | Status |
 |---|---|---|---|---|
+| [QA-058](qa.md) | 2027-01-01 | Dropped items burn in lava and fire as in the plain game | the user | Active |
+| [V6-QUESTS-015](v6-quests.md) | 2027-01-01 | Washing gravel: nine nuggets at once, one time in 100, instead of an ore | the user, with these numbers | Active |
 | [QA-057](qa.md) | 2027-01-01 | The Golem Press asks for Create's sheets, and for the right metal | this agent, after a player could not make a brass golem | Active |
 | [QA-056](qa.md) | 2027-01-01 | Two blocks on the grid never crowd each other | this agent, after a player reported that funnels could not be placed | Active |
 | [SIXTH-016](v8-sixth.md) | 2027-01-01 | The cloud deck is at most white | this agent | Active |
@@ -127,7 +129,7 @@ Made by `tools/decisions.py --index` from the logs in this folder. Do not edit i
 | [V6-QUESTS-004](v6-quests.md) | 2026-12-30 | A shift-click in the Crafting Terminal uses the grid and nothing else | this agent, on its own | Active |
 | [V6-QUESTS-003](v6-quests.md) | 2026-12-30 | Red sand, soul sand, tuff, the crushing wheels and haunting stay | this agent, on its own | Active |
 | [V6-QUESTS-002](v6-quests.md) | 2026-12-30 | The five metals without a second result get one | this agent, on its own | Active |
-| [V6-QUESTS-001](v6-quests.md) | 2026-12-30 | Washing gravel pays twice as much iron, and one time in 200 a whole ore | this agent, on its own | Active |
+| [V6-QUESTS-001](v6-quests.md) | 2026-12-30 | Washing gravel pays twice as much iron, and one time in 200 a whole ore | this agent, on its own | Replaced by V6-QUESTS-015 |
 | [MOBS-007](v6-mobs.md) | 2026-12-30 | The lantern on the belt is Immersive Lanterns, the light is ours | lead, this agent | Active |
 | [MOBS-006](v6-mobs.md) | 2026-12-30 | Bear armor in four tiers, wears out | this agent | Active |
 | [MOBS-005](v6-mobs.md) | 2026-12-30 | Marks on the map by shape as well as colour | this agent | Active |

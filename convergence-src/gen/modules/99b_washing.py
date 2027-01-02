@@ -17,13 +17,13 @@ def build(g):
             x["chance"] = chances.get(x["id"].split(":")[1], x.get("chance", 1))
             if x["chance"] == 1: del x["chance"]
         have = {x["id"] for x in r["results"]}
-        assert not have & {x["id"] for x in more} and set(chances) <= {i.split(":")[1] for i in have}, rid
+        assert set(chances) <= {i.split(":")[1] for i in have}, rid
         g.need(*[x["id"] for x in more])
         r["results"] += more
         g.write(rid, r)
 
-    # a whole ore block 50 times rarer than a nugget: crushed and washed it is worth about 16 of them
-    add("create:splashing/gravel", g.res("minecraft:iron_ore", chance=.005), iron_nugget=.25)
+    # nine nuggets at once, an ingot: worldrules' CreateRareStackMixin lets a stack this rare fall whole
+    add("create:splashing/gravel", g.res("minecraft:iron_nugget", 9, chance=.01), iron_nugget=.25)
     add("create:splashing/sand", g.res("create:copper_nugget", chance=.1))
     for metal, (item, chance) in BESIDE.items():
         add(f"create:splashing/immersiveengineering/crushed_raw_{metal}", g.res(item, chance=chance))

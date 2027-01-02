@@ -1,5 +1,12 @@
 # Changelog
 
+## 2 January 2027: burning items and gravel
+
+**Everybody should update: close the game and run the install command again.** There is no new mod from others.
+
+- **Washing gravel gives a rare handful of nuggets instead of an iron ore:** 25 % flint, 25 % an iron nugget, and 1 % nine iron nuggets at once. Before, the rare find was an iron ore at 0.5 %. All in all the iron is about the same.
+- **Dropped items burn in lava and fire as in the plain game.** Before, only wood, food and the like did; now diamonds, metal and stone do too. Netherite and everything else that is fireproof stays, and so do Nether Stars and obsidian.
+
 ## 1 January 2027, late night: brass and iron golems
 
 **Everybody should update: close the game and run the install command again.** There is no new mod from others.

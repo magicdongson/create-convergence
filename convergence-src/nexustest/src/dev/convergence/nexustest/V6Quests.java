@@ -421,7 +421,7 @@ final class V6Quests {
             var got = new TreeMap<String, Integer>(); int runs = 100000;
             for (int i = 0; i < runs; i++) for (ItemStack s : ((ProcessingRecipe<?, ?>) r.value()).rollResults(p.getRandom())) add(got, s);
             log("WASH " + id + " x" + runs + " " + got);
-            if (id.equals("gravel")) check("gravel gives nuggets often and ore rarely", Math.abs(got.get("iron_nugget") - 25000) < 700 && Math.abs(got.get("iron_ore") - 500) < 110 && Math.abs(got.get("flint") - 25000) < 700);
+            if (id.equals("gravel")) check("gravel gives a nugget often and nine rarely", Math.abs(got.get("iron_nugget") - 34000) < 1400 && !got.containsKey("iron_ore") && Math.abs(got.get("flint") - 25000) < 700);
             if (id.equals("sand")) check("sand gives copper", Math.abs(got.get("copper_nugget") - 10000) < 500);
         });
     }

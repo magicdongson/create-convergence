@@ -568,3 +568,12 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 011 and 016 were wr
 - Instead of: Giving the old plates a recipe back (two brass sheets again). Putting them back into the tag (every recipe would show both).
 - Where: `worldrules`: `GolemPlatesMixin`, `GolemPlateMatchMixin`; test `B8Golems` in the whole pack
 - To change it: Take the mixins out of `worldrules.mixins.json`.
+
+### QA-058: Dropped items burn in lava and fire as in the plain game
+- Date, status: 2027-01-01, Active
+- Decided by: the user; the list of exceptions: this agent
+- Choice: ItemPhysic's `burningItems` is turned around (`isWhitelist` false): everything burns but what is on the list. On it are the 604 items of the pack with the game's own fireproof mark, and the four that ItemPhysic never destroys (Nether Star, obsidian, bedrock, barrier)
+- Why: the user asked for it. Fireproof items survive without the list too, but ItemPhysic would hiss and smoke a hundred times a tick for each one lying in lava
+- Instead of: an empty list; a mixin; letting Nether Stars and obsidian burn, which is another setting (`undestroyableItems`) and was not asked for
+- Where: `minecraft/config/itemphysic.json`; test `B10Lava` in the whole pack (part `old`: the settings before)
+- To change it: after adding a mod with fireproof items run `B10Lava`: it logs the list (FIREPROOF) and fails if one is missing

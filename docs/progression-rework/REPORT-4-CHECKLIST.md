@@ -661,9 +661,9 @@ Total: 516 requirements. 434 done, 74 partly, 3 open, 5 not needed.
 
 | No. | Requirement | State | Proof |
 |---|---|---|---|
-| 32.1 | Increase the chance of obtaining an iron nugget from washing gravel | done | `99b_washing.py`: nugget 25 %, ore 0.5 % |
-| 32.2 | Add a small chance of obtaining a complete iron ore block | done | `99b_washing.py`: nugget 25 %, ore 0.5 % |
-| 32.3 | Keep the whole-ore outcome significantly rarer than the nugget outcome | done | `99b_washing.py`: nugget 25 %, ore 0.5 % |
+| 32.1 | Increase the chance of obtaining an iron nugget from washing gravel | done | `99b_washing.py`: nugget 25 %, nine nuggets 1 % (an ore at 0.5 % until 1 January 2027) |
+| 32.2 | Add a small chance of obtaining a complete iron ore block | done | Done on 30 December 2026; on 1 January 2027 the user replaced the ore by nine nuggets at 1 % (V6-QUESTS-015) |
+| 32.3 | Keep the whole-ore outcome significantly rarer than the nugget outcome | done | Done on 30 December 2026; on 1 January 2027 the user replaced the ore by nine nuggets at 1 % (V6-QUESTS-015) |
 | 32.4 | Ensure the expected resource yield remains balanced against mining and other progression methods | done | Notes: compared with Crimsite, Veridium and red sand; `static_check --only loops` finds no growing circle |
 | 32.5 | Broader factory progression: Audit existing factory processing recipes | done | Notes 32, V6-QUESTS-003 |
 | 32.6 | Identify processes that feel unrewarding or do not provide meaningful incentives for automation | done | Notes 32, V6-QUESTS-003 |

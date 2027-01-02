@@ -3,7 +3,7 @@
 Format and rules: `RULES.md`, "Decision log". Numbers and tests: `additions/v6-quests.md`.
 
 ### V6-QUESTS-001: Washing gravel pays twice as much iron, and one time in 200 a whole ore
-- Date, status: 2026-12-30, Active
+- Date, status: 2026-12-30, Replaced by V6-QUESTS-015
 - Decided by: this agent, on its own; the brief says to decide and log
 - Choice: gravel: flint 25 % as before, iron nugget 25 % (was 12.5 %), `minecraft:iron_ore` 0.5 %. Sand: clay 25 % as before and a copper nugget 10 %
 - Why: gravel took 72 pieces for an ingot and was the poorest wash in the pack; it takes 27 now. An ore is 50 times rarer than a nugget and worth about 16 of them, so it is a find and not the income. Sand is one machine further than gravel and gave no metal. Crimsite and Veridium, which start from the same gravel, stay the factories to build
@@ -127,3 +127,12 @@ Format and rules: `RULES.md`, "Decision log". Numbers and tests: `additions/v6-q
 - Instead of: a check in the code of `combine`, which the game's data can do without
 - Where: `qc_combine.py`, `gen/modules/73d_gun_fittings.py`, `quest_rewards.py`
 - To change it: the quests `mix.fit` and `mix.fitall`; the number of slots comes from `combine/res/gun_modifiers.json`
+
+### V6-QUESTS-015: Washing gravel: nine nuggets at once, one time in 100, instead of an ore
+- Date, status: 2027-01-01, Active
+- Decided by: the user, with these numbers; how the nine fall together: this agent
+- Choice: gravel: flint 25 %, one iron nugget 25 %, nine iron nuggets 1 %. Sand stays: clay 25 %, copper nugget 10 %. A Create output of more than one item at 1 % or less falls whole or not at all
+- Why: the user asked for it. Create rolls every item of an output by itself, so "9 at 1 %" would have given single nuggets and never nine. The average is .340 nuggets for a gravel (.329 before), 26.5 gravel for an ingot (27.3 before). Gravel is the only recipe of the pack the rule touches
+- Instead of: an iron ingot at 1 %, which is the same worth but not what was asked; the rule for every output, which would change how other recipes feel
+- Where: `gen/modules/99b_washing.py`; `worldrules`: `CreateRareStackMixin`; test `B9Gravel` in the whole pack
+- To change it: the numbers in the module; above 1 % also the limit in the mixin

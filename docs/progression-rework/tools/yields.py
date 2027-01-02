@@ -1,6 +1,6 @@
 """What a processing chain really gives, by running it many times.  python yields.py <build folder> [runs]
 
-Rolls every result of every run by itself, as Create does (one roll per item of a result, ProcessingOutput.rollOutput), and follows
+Rolls every result of every run by itself, as Create does (one roll per item of a result; at 1 % or less the means are the same), and follows
 crushed ore into the fan. Prints the mean of 20 batches with their spread, the sum the chances promise, and how long one lane takes.
 Times are the installed ones: a fan needs fanProcessingTime (150 ticks) for each started 16 items of a stack; wheels are left out,
 their speed depends on what turns them."""

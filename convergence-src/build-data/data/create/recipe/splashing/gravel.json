@@ -15,8 +15,9 @@
       "id": "minecraft:iron_nugget"
     },
     {
-      "id": "minecraft:iron_ore",
-      "chance": 0.005
+      "id": "minecraft:iron_nugget",
+      "count": 9,
+      "chance": 0.01
     }
   ]
 }

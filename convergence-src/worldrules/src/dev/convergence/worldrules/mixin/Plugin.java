@@ -13,7 +13,7 @@ public final class Plugin implements IMixinConfigPlugin {
 
     @Override public void onLoad(String pkg) {}
     @Override public String getRefMapperConfig() { return null; }
-    @Override public boolean shouldApplyMixin(String target, String mixin) { return mixin.contains(".Offgrid") ? there("offgrid") : mixin.contains(".Reservoir") || mixin.contains(".Golem") ? there("thaumaturge") : !mixin.contains(".Steed") || there("irons_spellbooks") && there("icys_better_horses"); }
+    @Override public boolean shouldApplyMixin(String target, String mixin) { return mixin.contains(".CreateRare") ? there("create") : mixin.contains(".Offgrid") ? there("offgrid") : mixin.contains(".Reservoir") || mixin.contains(".Golem") ? there("thaumaturge") : !mixin.contains(".Steed") || there("irons_spellbooks") && there("icys_better_horses"); }
     @Override public void acceptTargets(Set<String> mine, Set<String> others) {}
     @Override public List<String> getMixins() { return null; }
     @Override public void preApply(String t, ClassNode n, String m, IMixinInfo i) {}
