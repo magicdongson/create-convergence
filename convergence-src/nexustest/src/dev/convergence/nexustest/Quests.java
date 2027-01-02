@@ -148,11 +148,19 @@ final class Quests {
         check("no recipe makes a copy: " + makes, makes.isEmpty());
     }
 
+    /** The page that lists all world tiers, in pictures to look at. */
+    static void tiers() {
+        show("Quiet Nights"); shot("b6_tiers_0");
+        for (int i = 1; i < 4; i++) { for (int k = 0; k < 4; k++) run(() -> mc.screen.mouseScrolled(mc.getWindow().getGuiScaledWidth() / 2.0, mc.getWindow().getGuiScaledHeight() / 2.0, 0, -1)); sleep(500); shot("b6_tiers_" + i); }
+        check("the page of the world tiers opens", client(() -> quest("Quiet Nights")) != null);
+    }
+
     static void main() {
         create();
         srv(p -> p.setInvulnerable(true)); // the full pack's winter kills
         check("the quest book opens", client(() -> ClientQuestFile.openGui() != null));
         sleep(1500);
+        if (System.getProperty("nexustest.part", "").contains("tiers")) { tiers(); return; }
         Quest q = show("Unravelling");
         shot("q0_card");
         List<Widget> pics = widgets("ImageContentsWidget");

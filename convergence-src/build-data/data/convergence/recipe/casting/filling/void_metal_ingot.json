@@ -1,0 +1,36 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "create_wt:ingot_pattern"
+    },
+    {
+      "type": "fluid_stack",
+      "amount": 100,
+      "fluid": "alloygear:molten_void_metal"
+    }
+  ],
+  "results": [
+    {
+      "id": "thaumaturge:ingot_void"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "alloygear"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_wt"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumaturge"
+    }
+  ]
+}

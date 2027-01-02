@@ -14,7 +14,18 @@ public final class PackEclipse {
     /** How far through the running eclipse we are, 0..1; negative without one. */
     public static double phase = -1;
 
+    private static final Vector4f SUN = new Vector4f();
+
     private PackEclipse() {}
+
+    /** One side of the square on which the sun's picture is, and half the width of the sun in it; less than 0 if it is square. */
+    public static Vector4f sun() {
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level == null || phase < 0) return SUN.set(0, 0, 0, 0);
+        var side = dev.convergence.shaderfixes.mixin.AtmosphericsSunAxesAccess.shaderfixes$axes(level, Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false))[0];
+        float half = (float) SunPicture.half();
+        return SUN.set(side.x, side.y, side.z, SunPicture.square() ? -half : half);
+    }
 
     /** Does the pack in use draw the eclipse itself? Then the mod must not. */
     public static boolean drawn() { return Iris.isPackInUseQuick() && Iris.getCurrentPackName().contains("Eclipse Convergence"); }

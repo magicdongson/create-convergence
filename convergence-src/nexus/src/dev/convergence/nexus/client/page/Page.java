@@ -49,6 +49,14 @@ public abstract class Page {
         return dy - whole;
     }
 
+    /** The bar on the right, or null when everything is in view. Pages with slots stop at whole rows, as with the wheel. */
+    public dev.convergence.nexus.client.Bar bar(NexusScreen s) {
+        int max = maxScroll(s);
+        if (max <= 0) return null;
+        int most = this instanceof InfoPage ? max : (max + step() - 1) / step() * step(), row = this instanceof InfoPage ? 1 : step();
+        return new dev.convergence.nexus.client.Bar(x + w + 1, y, h, Math.max(10, h * h / (h + max)), Math.min(1.0, (double) scroll / max), f -> scroll = (int) Math.round(f * most / row) * row);
+    }
+
     public void drawScrollbar(NexusScreen s, GuiGraphics g) {
         int max = maxScroll(s);
         if (max <= 0) return;

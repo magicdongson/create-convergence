@@ -248,7 +248,8 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         SlotPages.Mount mount = menu.group(NexusMenu.G_MOUNT) == null ? null : new SlotPages.Mount(menu);
         SlotPages.Store store = menu.group(NexusMenu.G_STORE) == null ? null : new SlotPages.Store(menu);
         Page terminal = menu.group(NexusMenu.G_TERMINAL) == null || !dev.convergence.nexus.compat.TerminalCompat.ON ? null : new dev.convergence.nexus.client.page.TerminalPage();
-        Page opened = terminal != null ? terminal : store != null ? store : mount;
+        Page station = menu.group(NexusMenu.G_STATION) == null ? null : new dev.convergence.nexus.client.page.StationPage(menu);
+        Page opened = terminal != null ? terminal : station != null ? station : store != null ? store : mount;
         if (opened != null) pages.add(0, opened);
         boolean first = builtRevision < 0;
         if (first) {
@@ -265,7 +266,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     }
 
     /** The page of an animal or a storage that was opened in the world. */
-    private static boolean ofOpened(Page p) { return p instanceof SlotPages.Mount || p instanceof SlotPages.Store || terminal(p) != null; }
+    private static boolean ofOpened(Page p) { return p instanceof SlotPages.Mount || p instanceof SlotPages.Store || p instanceof dev.convergence.nexus.client.page.StationPage || terminal(p) != null; }
     /** The page as a terminal's, or null. The class is not touched without the terminal mod. */
     private static dev.convergence.nexus.client.page.TerminalPage terminal(Page p) {
         return dev.convergence.nexus.compat.TerminalCompat.ON && p instanceof dev.convergence.nexus.client.page.TerminalPage t ? t : null;
@@ -423,7 +424,10 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         return true;
     }
 
-    private static boolean carried(NexusMenu.Group g) { return !g.id().equals(NexusMenu.G_CRAFT) && !g.id().equals(NexusMenu.G_MOUNT) && !g.id().equals(NexusMenu.G_STORE) && !g.id().equals(NexusMenu.G_TERMINAL_CRAFT); }
+    private static boolean carried(NexusMenu.Group g) { return !g.id().equals(NexusMenu.G_CRAFT) && !g.id().equals(NexusMenu.G_MOUNT) && !g.id().equals(NexusMenu.G_STORE) && !g.id().equals(NexusMenu.G_STATION) && !g.id().equals(NexusMenu.G_TERMINAL_CRAFT); }
+
+    /** Items of the same kind side by side. */
+    public static int byType(ItemStack a, ItemStack b) { return ItemOrder.BY_TYPE.compare(a, b); }
 
     /** Everything the player carries, equal items added together. */
     public List<ItemStack> allItems(boolean onlyMatches) {
@@ -527,7 +531,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
                 g.pose().pushPose();
                 g.pose().translate(x + 8.5f, y - 1.5f, 0);
                 g.pose().scale(0.55f, 0.55f, 1f);
-                Ui.icon(g, "lock", 0, 0, 0xFFD9B56A);
+                Ui.icon(g, "lock", 0, 0, Ui.accent());
                 g.pose().popPose();
             }
         }
@@ -925,6 +929,11 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     public boolean mouseClicked(double mx, double my, int button) {
         if (popup() != null) { popup().mouseClicked(mx, my, button); swallowRelease = popup() == null; return true; }
         letGo();
+        if (button == 0 && (taken = barAt(mx, my)) != null) {
+            grip = taken.grip(my);
+            moveBar(my);
+            return true;
+        }
         if (button == 0 && menu.getCarried().isEmpty() && (pulled = pullAt(mx, my)) != null) {
             // it is a click only when the mouse has not moved until it is let go
             pullX = mx; pullY = pullLast = my; pullRest = 0; pulling = false;
@@ -944,6 +953,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     @Override
     public boolean mouseReleased(double mx, double my, int button) {
         if (popup() != null) { popup().mouseReleased(mx, my, button); return true; }
+        if (taken != null && button == 0) { taken = null; return true; }
         if (pulled != null && button == 0) {
             boolean click = !pulling;
             letGo();
@@ -965,6 +975,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     @Override
     public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
         if (popup() != null) { popup().mouseDragged(mx, my, button, dx, dy); return true; }
+        if (taken != null && button == 0) { moveBar(my); return true; }
         if (pulled != null && button == 0) {
             if (!pulling && Math.abs(my - pullY) < 4) return true;
             pulling = true;
@@ -976,6 +987,27 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
     }
 
     // ---- lists are pulled with the mouse ----
+
+    /** The bar that is held, and where on its handle. */
+    private Bar taken;
+    private double grip;
+
+    /** The bar under the mouse, or null. */
+    private Bar barAt(double mx, double my) {
+        for (Bar b : bars()) if (b.over(mx, my)) return b;
+        return null;
+    }
+
+    /** All bars that can be seen right now. Tests use it too. */
+    public List<Bar> bars() {
+        List<Bar> l = new ArrayList<>();
+        if (shows(Pane.CRAFT) && book.bar() instanceof Bar b) l.add(b);
+        if (shows(Pane.BACKPACK) && packPane.bar() instanceof Bar b) l.add(b);
+        if (page.bar(this) instanceof Bar b) l.add(b);
+        return l;
+    }
+
+    private void moveBar(double my) { taken.move(my, grip); placeAll(); }
 
     private enum Pull { RECIPES, FOUND, PACK, PAGE }
     private Pull pulled;
@@ -1004,6 +1036,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
         if (pulled == Pull.RECIPES) book.release();
         if (pulled == Pull.FOUND) foundGlide.release();
         pulled = null;
+        taken = null;
     }
 
     /** For tests: how far the recipes are scrolled. */
@@ -1058,7 +1091,7 @@ public final class NexusScreen extends AbstractContainerScreen<NexusMenu> {
             if (pressed(mx, my, leftPos + railX, topPos - 1, RAIL, RAIL)) { NexusClient.launch(() -> minecraft.setScreen(new SettingsScreen(null))); return true; }
             if (proneFits() && pressed(mx, my, leftPos + railX, proneY(), RAIL, RAIL)) { NexusClient.toggleProne(); return true; }
             if (pressed(mx, my, leftPos + railX, topPos + invY + 54 + 2 * PAD - RAIL, RAIL, RAIL)) {
-                if (page instanceof SlotPages.Store || terminal(page) != null) NexusClient.openStorageScreen(menu.containerId);
+                if (page instanceof SlotPages.Store || page instanceof dev.convergence.nexus.client.page.StationPage || terminal(page) != null) NexusClient.openStorageScreen(menu.containerId);
                 else if (page instanceof SlotPages.Mount) NexusClient.openMountScreen(menu.containerId);
                 else NexusClient.openVanilla();
                 return true;

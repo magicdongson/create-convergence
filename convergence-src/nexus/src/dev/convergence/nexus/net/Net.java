@@ -65,6 +65,13 @@ public final class Net {
         @Override public Type<Layout> type() { return TYPE; }
     }
 
+    /** How far the station is whose page is open: the numbers its own menu keeps. */
+    public record Station(int menuId, int[] data) implements CustomPacketPayload {
+        public static final Type<Station> TYPE = new Type<>(Nexus.rl("station"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Station> CODEC = StreamCodec.ofMember((a, b) -> { b.writeVarInt(a.menuId); b.writeVarIntArray(a.data); }, b -> new Station(b.readVarInt(), b.readVarIntArray(16)));
+        @Override public Type<Station> type() { return TYPE; }
+    }
+
     public record LockSync(long mask) implements CustomPacketPayload {
         public static final Type<LockSync> TYPE = new Type<>(Nexus.rl("locks"));
         public static final StreamCodec<RegistryFriendlyByteBuf, LockSync> CODEC =
@@ -158,6 +165,9 @@ public final class Net {
         });
         r.playToClient(Layout.TYPE, Layout.CODEC, (m, c) -> {
             if (c.player().containerMenu instanceof NexusMenu menu && menu.containerId == m.menuId()) menu.applyLayout(m.layout());
+        });
+        r.playToClient(Station.TYPE, Station.CODEC, (m, c) -> {
+            if (c.player().containerMenu instanceof NexusMenu menu && menu.containerId == m.menuId()) menu.stationData = m.data();
         });
         r.playToClient(Looks.TYPE, Looks.CODEC, (m, c) -> {
             if (c.player().containerMenu instanceof NexusMenu menu && menu.containerId == m.menuId()) menu.looks = m.progress();

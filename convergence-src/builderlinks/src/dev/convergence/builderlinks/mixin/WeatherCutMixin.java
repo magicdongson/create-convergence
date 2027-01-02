@@ -1,5 +1,14 @@
 package dev.convergence.builderlinks.mixin;
 
+import com.duffopuffo.weatherglass.WeatherGlassConfig;
+import com.duffopuffo.weatherglass.client.FilmSprites;
+import dev.convergence.builderlinks.CutFace;
+import java.util.List;
+import net.minecraft.client.Minecraft;
+import org.objectweb.asm.Opcodes;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.Coerce;
 import com.duffopuffo.weatherglass.client.FogBlurRenderer;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -21,6 +30,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /** The fog covers a whole pane; a framed one is moved and cut. */
 @Mixin(value = FogBlurRenderer.class, remap = false)
 abstract class WeatherCutMixin {
+    @Shadow @Final private static List<?> RIMS;
+
     @Inject(method = "fogQuad", at = @At("HEAD"))
     private static void links$fog(BufferBuilder out, BlockPos pos, Direction side, float plane, Vec3 camera, TextureAtlasSprite sprite, int[] light, float[] thick, float u0, float u1, float inset, CallbackInfo ci) { Films.begin(pos, side, camera); }
 
@@ -44,4 +55,14 @@ abstract class WeatherCutMixin {
 
     @Inject(method = "maskQuad", at = @At("RETURN"))
     private static void links$maskEnd(BufferBuilder out, BlockPos pos, Direction side, float plane, Vec3 camera, int strength, float[] thick, float u0, float u1, float v0, float v1, CallbackInfo ci) { Films.endMask(out); }
+
+    /** A cut pane has a frosted edge also where the window goes on all around it. */
+    @WrapOperation(method = "render", at = @At(value = "FIELD", target = "Lcom/duffopuffo/weatherglass/client/FogBlurRenderer$Cached;edges:I", opcode = Opcodes.GETFIELD))
+    private static int links$hasEdge(@Coerce Object face, Operation<Integer> original) { return ((CutFace) face).links$cut() ? 15 : original.call(face); }
+
+    @Inject(method = "fog", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/BufferBuilder;buildOrThrow()Lcom/mojang/blaze3d/vertex/MeshData;"))
+    private static void links$cuts(Minecraft mc, WeatherGlassConfig config, Vec3 camera, CallbackInfo ci, @Local BufferBuilder out) {
+        int pixels = FilmSprites.PIXELS[FilmSprites.res(config.snowPixels)];
+        for (Object face : RIMS) ((CutFace) face).links$draw(out, camera, pixels);
+    }
 }

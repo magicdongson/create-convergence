@@ -36,6 +36,8 @@ for m in "$@"; do
     inside:*) j="${g#inside:}"; (cd "$JIJ" && jar --extract --file "$(echo "$MODS"/${j%%:*})" META-INF/jars META-INF/jarjar); for k in "$JIJW"/META-INF/jar*/${j#*:}; do XCP="$XCP$k$SEP"; done ;;  # a jar inside a mod jar
     *) for j in "$MODS"/$g; do XCP="$XCP$j$SEP"; done ;;
   esac; done < <(tr -d '\r' < "$m/deps")
+  # optional "$m/stubs": classes only to compile against, they do not go into the jar
+  if [ -d "$m/stubs" ]; then ST="$JIJW/stubs-$m"; mkdir -p "$ST"; javac --release 21 -proc:none -nowarn -d "$ST" $(find "$m/stubs" -name '*.java'); XCP="$XCP$ST$SEP"; fi
   { printf -- '-cp "%s"\n' "$XCP$CP"; find "$m/src" -name '*.java' | sed 's/.*/"&"/'; } > "$ARGS"
   javac --release 21 -proc:none -nowarn -encoding UTF-8 -d "$m/classes" "@$(command -v cygpath >/dev/null && cygpath -m "$ARGS" || echo "$ARGS")"
   cp -r "$m/res/." "$m/classes/"

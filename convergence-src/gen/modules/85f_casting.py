@@ -1,7 +1,7 @@
 """Create Weaponry casting for every metal tool, from alloygear/res/alloygear_casting.json (see alloygear/DESIGN.md):
 ingots melt in a Basin (100 mB each; heated or superheated by tier), the Spout fills a head pattern with as many ingots
 as crafting uses (or tops up the lower-tier head for upgrade gear: electrum on diamond, Advanced Netherite and
-nimbusite on netherite, levitite on nimbusite), and the head plus a handle makes the tool. BetterEnd's own head items
+nimbusite on netherite, levitite on nimbusite), or an ingot pattern for the ingot, and the head plus a handle makes the tool. BetterEnd's own head items
 are cast and then assembled the BetterEnd way. Also: Oreganized's silver, lead and electrum trim materials take the
 pack's ingots (Oreganized's own are hidden by 85b_metals)."""
 import glob, io, json, os, zipfile
@@ -28,6 +28,10 @@ def build(g):
         if "melt" in m and "wt_fluid" not in m:
             g.write(f"convergence:casting/melting/{mid}", {"type": "create:mixing", "heat_requirement": m["heat"],
                     "ingredients": [g.I(m["melt"])], "results": [{"id": fluid, "amount": 100}]})
+            # and back: what one ingot gave makes one ingot again, no more and no less, as with Create Weaponry's own metals
+            g.need(m["ingot"])
+            g.write(f"convergence:casting/filling/{mid}_ingot", {"type": "create:filling", "ingredients": [
+                g.I("create_wt:ingot_pattern"), {"type": "fluid_stack", "amount": 100, "fluid": fluid}], "results": [g.res(m["ingot"])]})
         for t in tools:
             heads = m["heads"]
             head = (f"alloygear:{mid}_{t}_head" if heads == "own" else f"create_wt:{mid}_{t}_head" if heads == "wt" else heads[t])

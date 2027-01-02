@@ -107,6 +107,38 @@ public final class Windows {
     }
 
     /**
+     * Whether a window ends here although glass stands next door: the shapes around the two panes leave nothing of them where they would meet. The glass has a border there.
+     * @param edges 1 above, 2 below, 4 clockwise and 8 counter-clockwise of the side
+     */
+    public static int ends(BlockAndTintGetter level, BlockPos pos, Direction side, int edges) {
+        Pane mine = at(level, pos, level.getBlockState(pos));
+        for (int i = 0; i < 4; i++) {
+            if ((edges & 1 << i) != 0) continue;
+            Direction d = i == 0 ? Direction.UP : i == 1 ? Direction.DOWN : i == 2 ? side.getClockWise() : side.getCounterClockWise();
+            BlockPos n = pos.relative(d);
+            Pane other = at(level, n, level.getBlockState(n));
+            if ((mine == null || mine.cells == null) && (other == null || other.cells == null)) continue;
+            boolean here = false, both = false;
+            for (int k = 1; k < 16; k += 2) {
+                float a = k / 16F, x = .5F, y = .5F, z = .5F;
+                if (d.getAxis().isVertical()) { y = d == Direction.UP ? 1 : 0; if (side.getAxis() == Direction.Axis.X) z = a; else x = a; }
+                else { y = a; if (d.getAxis() == Direction.Axis.X) x = d == Direction.EAST ? 1 : 0; else z = d == Direction.SOUTH ? 1 : 0; }
+                if (!leaves(mine, x, y, z)) continue;
+                here = true; both |= leaves(other, x - d.getStepX(), y - d.getStepY(), z - d.getStepZ());
+            }
+            if (here && !both) edges |= 1 << i;
+        }
+        return edges;
+    }
+
+    private static boolean leaves(Pane pane, float x, float y, float z) {
+        if (pane == null || pane.cells == null) return true;
+        float[] v = {x + (float) pane.x, y, z + (float) pane.z};
+        for (List<ThinQuads.Plane> cell : pane.cells) { boolean in = true; for (ThinQuads.Plane p : cell) in &= off(p, v) < .01F; if (in) return true; }
+        return false;
+    }
+
+    /**
      * Cuts a face to what is left of the glass.
      * @param face corners, the first three numbers of each are the place in the block, already moved; the rest is blended
      * @return faces of four corners each

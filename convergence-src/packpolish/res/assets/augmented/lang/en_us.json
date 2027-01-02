@@ -4,7 +4,7 @@
   "augment.augmented.stealing": "Waterskin",
   "augment.augmented.stealing.desc": "Drinks from the backpack when you are thirsty.\nTakes canteens, water bottles and juice, but only if they are clean.",
   "augment.augmented.recovery.desc": "After you die, a trail leads you to the place.\nIn the first 5 minutes you also run faster on the way back.",
-  "augment.augmented.swapping.desc": "Takes the best tool for the block out of the backpack as you start to dig.\nWorks for every kind of tool. A sword, a staff or a gun stays in your hand.\nThree seconds after you stop, your hand holds again what it held before.",
+  "augment.augmented.swapping.desc": "Takes the best tool for the block as you start to dig: out of the backpack, or one of your tool slots.\nWorks for every kind of tool. A sword, a staff or a gun stays in your hand.\nThree seconds after you stop, your hand holds again what it held before.",
   "augment.augmented.experience": "Wellspring",
   "augment.augmented.experience.desc": "Keeps spare mana.\nWhile your mana is full, 1 mana a second runs into the backpack.\nWhen you fall below a quarter, it flows back at once.\nHolds 50 mana for each open augment bay of this backpack.",
   "augment.backpacked.experience.title": "Stored Mana",

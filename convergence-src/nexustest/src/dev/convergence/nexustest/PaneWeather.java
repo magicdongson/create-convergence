@@ -143,7 +143,7 @@ final class PaneWeather {
         same("slabs, frost, inside", view(.5, .8, 0, 180, 0, tag + "frost_in"));
         log("fog faces " + FogBlurRenderer.lastFaces);
         view(.5, .8, -10, 0, 0, tag + "frost_out");
-        view(-2, .8, .5, 90, 0, tag + "frost_stairs"); view(1, .8, 0, 0, 0, tag + "frost_vs");
+        view(-2, .8, .5, 90, 0, tag + "frost_stairs"); view(1, .8, 0, 0, 0, tag + "frost_vs"); view(1, .8, 10, 180, 0, tag + "frost_vs_out"); sky(18000, true); sleep(1500); view(1, .8, 0, 0, 0, tag + "frost_night"); sky(5000, true);
         run(() -> { FogCover.set(0); FilmSprites.setFrost(0); }); biome("minecraft:plains"); sleep(4000); redraw();
         same("slabs, rain, inside", view(.5, .8, 0, 180, 0, tag + "rain_in"));
         run(() -> { FogCover.devHeld = false; mc.options.hideGui = false; });

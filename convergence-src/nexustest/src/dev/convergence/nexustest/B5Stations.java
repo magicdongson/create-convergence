@@ -27,6 +27,7 @@ final class B5Stations {
 
     static void main() {
         create(); close();
+        run(() -> dev.convergence.nexus.client.ClientConfig.set(dev.convergence.nexus.client.ClientConfig.STATIONS_HERE, false)); // as a page: B6Stations
         srv(p -> { p.setGameMode(GameType.SURVIVAL); at = p.blockPosition().offset(2, 0, 0); });
         if (System.getProperty("nexustest.part", "").equals("pull")) { pulls(); return; }
         if (System.getProperty("nexustest.part", "").equals("find")) { finds(); return; }

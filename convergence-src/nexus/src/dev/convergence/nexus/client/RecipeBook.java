@@ -108,6 +108,11 @@ final class RecipeBook {
     boolean over(double mx, double my) { return Ui.in(mx, my, x + 5, y + TOP + 18, COLS * 18 + 10, rows() * 18); }
     void drag(double dy) { glide.drag(dy, maxScroll()); }
     void release() { glide.release(); }
+    /** The bar on the right, or null when everything is in view. */
+    Bar bar() {
+        int max = maxScroll(), hh = rows() * 18;
+        return shown.isEmpty() || max <= 0 ? null : new Bar(x + 96, y + TOP + 18, hh, Math.max(10, hh * hh / (hh + max)), glide.now(max) / max, f -> glide.jump(f * max));
+    }
     private int toggleX() { return box.getX() + box.getWidth() + 3; }
 
     // ---- contents ----

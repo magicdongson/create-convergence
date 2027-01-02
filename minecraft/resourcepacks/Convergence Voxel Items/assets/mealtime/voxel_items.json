@@ -1,6 +1,7 @@
 {
-  "_": "Which flat items the mod Mealtime gives a body in the hand, on the ground and in frames. Slots keep the flat picture. It holds no pictures: the bodies are made from the ones that are installed, Ashen's too. The first line that fits an id counts. Look: made of boxes (ingot, gem, bucket, book, bottle, lump), or step with how far it stands out to either side in sixteenths, or flat. Food has its own setting: Options > Accessibility > 3D Food Models.",
+  "_": "Which flat items the mod Mealtime gives a body in the hand, on the ground and in frames. Slots keep the flat picture. It holds no pictures: the bodies are made from the ones that are installed, Ashen's too. The first line that fits an id counts. Look: made of boxes (ingot, gem, bucket, book, bottle, lump), or step with how far it stands out to either side in sixteenths, or flat. What is a solid block when it is placed, such as a repeater, a hopper or a cauldron, looks like that block in the hand and on the ground; blocks_except names those that keep a body made from the picture. Food has its own setting: Options > Accessibility > 3D Food Models.",
   "mods": "(?!ars_n_spells|ftbquests|modonomicon|framedblocks).*",
+  "blocks_except": "lantern$|(_|:)(torch|candle|lever|button)$",
   "forms": [
     {
       "match": ":(glyph_|.*(_glyph|_icon|_rune_symbol)$)|:(air|filled_map|barrier|light|structure_void|debug_stick|knowledge_book)$",
@@ -47,7 +48,7 @@
       "look": "step 0.75"
     },
     {
-      "match": "(_|:)(sword|dagger|knife|katana|rapier|scimitar|claymore|greatsword|blade|sickle|scythe|spear|trident|glaive|halberd|arrow|bolt|needle|stick|rod|wand|staff)s?$",
+      "match": "(_|:)(sword|dagger|knife|katana|rapier|scimitar|claymore|greatsword|blade|sickle|scythe|spear|trident|glaive|halberd|mace|hammer|arrow|bolt|needle|stick|rod|wand|staff)s?$",
       "look": "step 1"
     },
     {

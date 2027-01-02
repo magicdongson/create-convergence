@@ -55,6 +55,21 @@ GEAR = [
     "Convergence Armor. It is all of it at once.",
 ]
 STEP = 4
+# the whole ladder on one page: which boss, and in a few words where the world changes; the same order as TIERS
+GLANCE = [
+    ("The Clogger or The Dungeon", "nights and caves: the heavy undead"),
+    ("the Possessed Paladin or Cumulonimbus", "the Nether: more soldiers. Crimson patrols by day from day 20"),
+    ("the Withered Abomination", "Cultists at night, more Guardians in the Outer Lands"),
+    ("a maze boss of the Outer Lands, the Wilden Chimera or the Dead King", "the End and the Upfall"),
+    ("The Obliterator or the Fold Warden", "snow, deserts and deep oceans"),
+    ("the Netherite Monstrosity", "nothing new: the last step"),
+]
+
+
+def glance():
+    return ("&6All tiers on one page&r\n&e0 · Quiet Nights&r: how every world starts.\n"
+            + "\n".join(f"&e{n} · {t[0]}&r: beat &c{boss}&r.\n&7Changes: {what}&r" for n, (t, (boss, what)) in enumerate(zip(TIERS, GLANCE), 1))
+            + "\nA tier opens only after the one before it. The next quests tell about each tier in full.")
 
 
 def _table():
@@ -81,6 +96,7 @@ def elites(rows):
 
 qs = [Q("wt.intro", "check", "Quiet Nights", "Your world has a &etier&r, from 0 to 6. It starts at 0 and rises when somebody beats the right boss. It never rises because time passes, and it never falls.\n"
         "A new tier brings new enemies and new places for old ones. Those you know do not get tougher, and blocks, ores and weather stay as they are.\n"
+        "---\n" + glance() + "\n"
         "---\n&cElites&r are rare enemies with a name, a sign you can see from afar and moves of their own. Every big move has a warning of a second or more. They drop parts you would otherwise get from bosses and ruins, but no quest asks you to beat one.\n"
         "---\nThe tier belongs to the world, so one victory counts for everybody in it, also when your golem or a summoned creature strikes last and you are within 64 blocks. Large letters and a line in the chat tell you when it rises. Beat a boss too early and the world remembers it until its turn comes. Bosses you beat before world tiers existed do not count.\n"
         "Most of the newcomers need full darkness: no block light at all. Light your home well and they stay outside. None of the big undead breaks a door here.\n"

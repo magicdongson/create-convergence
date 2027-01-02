@@ -19,6 +19,7 @@ final class B5Sky {
         run(() -> { mc.options.hideGui = true; }); sleep(4000);
         home = client(() -> mc.player.position());
         String part = System.getProperty("nexustest.part", "");
+        if (part.equals("ph")) { phases(); check("B5Sky ran", true); return; }
         if (part.equals("e")) { set(2500, List.of("solar_eclipse")); check("B5Sky ran", true); return; }
         if (part.equals("x")) { set(2500, List.of("rainbow", "sun_halo", "solar_eclipse")); set(17000, List.of("geomagnetic_storm", "noctilucent_clouds", "red_sprites")); check("B5Sky ran", true); return; }
         if (part.equals("w")) { weathers(); check("B5Sky ran", true); return; }
@@ -65,6 +66,23 @@ final class B5Sky {
             if (d > 18) n++;
         }
         return n * 1000 / a.length;
+    }
+
+    /** Brief 6: the moon before the sun, close up, at several moments of the eclipse; first the sun alone. The pictures have to be looked at. */
+    static void phases() {
+        cmd("time set 2500"); cmd("atmospherics weather set clear 1 1200 world"); sleep(3000);
+        int fov = client(() -> mc.options.fov().get()); run(() -> mc.options.fov().set(30));
+        float[] to = client(() -> { try { var m = Class.forName("com.enzonic.aeronauticswinds.client.RareEventRenderer").getDeclaredMethod("sun", net.minecraft.client.multiplayer.ClientLevel.class, float.class); m.setAccessible(true); var v = (org.joml.Vector3f) m.invoke(null, mc.level, 1F);
+            return new float[]{(float) Math.toDegrees(Math.atan2(-v.x, v.z)), (float) -Math.toDegrees(Math.asin(v.y / v.length()))}; } catch (ReflectiveOperationException x) { log("sun: " + x); return new float[]{-90, -30}; } });
+        run(() -> { mc.player.setYRot(to[0]); mc.player.setXRot(to[1]); mc.player.yRotO = to[0]; mc.player.xRotO = to[1]; }); sleep(2500); shot("eclipse_none");
+        for (int k : new int[]{300, 380, 430, 462, 480, 500, 530, 600}) {
+            cmd("atmospherics event clear"); sleep(300); cmd("atmospherics event start solar_eclipse");
+            srv(p -> { var level = p.serverLevel(); var sim = com.enzonic.aeronauticswinds.WindsSim.forLevel(level);
+                for (var a : List.copyOf(sim.events.active())) if (a.type().id().equals("solar_eclipse")) { long age = a.duration() * k / 1000 - 30; sim.events.replace(a, new com.enzonic.aeronauticswinds.weather.event.RareEvent(a.id(), a.type(), home.x, home.z, level.getGameTime() - age, a.duration(), a.radius(), 1, 1, 0, 7L)); if (k == 300) log("an eclipse lasts " + a.duration() + " ticks"); }
+                com.enzonic.aeronauticswinds.weather.event.RareEventManager.sync(level, sim); });
+            sleep(1500); shot("eclipse_" + k);
+        }
+        cmd("atmospherics event clear"); run(() -> mc.options.fov().set(fov));
     }
 
     private static net.minecraft.world.phys.Vec3 home;

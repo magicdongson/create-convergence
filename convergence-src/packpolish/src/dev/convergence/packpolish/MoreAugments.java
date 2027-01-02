@@ -54,6 +54,9 @@ final class MoreAugments {
     /** The tool that came out of the pack, and what lies in its place. */
     private static final class Swap { int slot, pack, at, last; ItemStack tool, before; }
     private static final Map<Player, Swap> SWAPS = new WeakHashMap<>();
+    /** Nexus' tool slots: which was in the hand before Switchup chose (-1 for the hotbar), which it chose, and the last stroke. */
+    private static final class Turn { int was, now, last; }
+    private static final Map<Player, Turn> TURNS = new WeakHashMap<>();
     private static boolean reaping;
 
     static void init() {
@@ -73,6 +76,7 @@ final class MoreAugments {
     private static void tick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.isSpectator() || !p.isAlive()) return;
         if (SWAPS.get(p) instanceof Swap s && p.tickCount - s.last > REST) { SWAPS.remove(p); back(p, s); }
+        if (TURNS.get(p) instanceof Turn t && p.tickCount - t.last > REST) { TURNS.remove(p); if (ToolSlots.selected(p) == t.now) ToolSlots.select(p, t.was); } // unless the player has chosen since
         if (p.tickCount % 20 != 7) return;
         ballast(p);
         burn(p);
@@ -168,6 +172,7 @@ final class MoreAugments {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.getAbilities().instabuild) return;
         Swap s = SWAPS.get(p);
         if (s != null) s.last = p.tickCount;
+        if (TURNS.get(p) instanceof Turn t) t.last = p.tickCount;
         if (e.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START) return;
         BlockState b = p.level().getBlockState(e.getPos());
         ItemStack hand = p.getMainHandItem();
@@ -184,6 +189,19 @@ final class MoreAugments {
             if (t.isEmpty() || t.getCount() != 1 || !t.has(DataComponents.TOOL) || t.is(ItemTags.SWORDS)) continue;
             float w = worth(t, b);
             if (w > best) { best = w; from = packs.get(k); at = i; pack = k; }
+        }
+        if (PackPolish.loaded("nexus") && !packs.isEmpty()) {
+            // a tool in one of Nexus' slots stays there and is only selected. It comes before an equal one in the backpack: nothing has to move
+            int slot = ToolSlots.best(p, b, from == null ? best : best - 0.001F);
+            if (slot >= 0) {
+                if (s != null) { SWAPS.remove(p); back(p, s); }
+                turn(p, slot);
+                return;
+            }
+            if (from != null && ToolSlots.selected(p) >= 0) { // the tool from the backpack goes to the hotbar, never into a slot made for another kind
+                turn(p, -1);
+                hand = p.getMainHandItem();
+            }
         }
         if (from == null) return;
         ItemStack tool = from.getItem(at), before = hand.copy();
@@ -210,6 +228,31 @@ final class MoreAugments {
         from.setChanged();
         if (home) SWAPS.remove(p);
         p.setItemInHand(InteractionHand.MAIN_HAND, tool);
+    }
+
+    private static void turn(ServerPlayer p, int to) {
+        Turn t = TURNS.computeIfAbsent(p, x -> { Turn n = new Turn(); n.was = ToolSlots.selected(p); return n; });
+        t.now = to;
+        t.last = p.tickCount;
+        ToolSlots.select(p, to);
+    }
+
+    /** All that names Nexus. */
+    private static final class ToolSlots {
+        private static final boolean ON = PackPolish.loaded("nexus");
+        static int selected(Player p) { return ON ? dev.convergence.nexus.Belt.selected(p) : -1; }
+        static void select(Player p, int n) { if (ON) dev.convergence.nexus.Belt.select(p, n); }
+
+        static int best(Player p, BlockState b, float over) {
+            int at = -1;
+            for (var k : dev.convergence.nexus.Belt.Kind.values()) {
+                ItemStack t = dev.convergence.nexus.Belt.get(p, k.ordinal());
+                if (t.isEmpty() || !t.has(DataComponents.TOOL) || t.is(ItemTags.SWORDS) || k.ordinal() == selected(p)) continue;
+                float w = worth(t, b);
+                if (w > over) { over = w; at = k.ordinal(); }
+            }
+            return at;
+        }
     }
 
     /** What a tool is worth on this block: its speed, and little if nothing drops. */

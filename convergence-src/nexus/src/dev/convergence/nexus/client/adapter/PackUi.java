@@ -24,6 +24,8 @@ public final class PackUi {
         void place(int index, int x, int y, int w, int h);
         void draw(net.minecraft.client.gui.GuiGraphics g, int mx, int my, float partial, dev.convergence.nexus.client.page.PageBuilder.Tip tip);
         boolean click(double mx, double my, int button);
+        /** The bar beside its list, or null. */
+        dev.convergence.nexus.client.Bar bar();
         void scroll(double dy);
         /** Whether a list lies here that is longer than its place. */
         boolean pullable(double mx, double my);

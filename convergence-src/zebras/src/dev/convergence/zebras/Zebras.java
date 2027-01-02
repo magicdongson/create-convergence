@@ -36,6 +36,8 @@ import org.slf4j.LoggerFactory;
 @Mod(Zebras.ID)
 public final class Zebras {
     public static final String ID = "zebras", BH = "icys-better-horses";
+    /** Patterns of stripes drawn for each coat; art.py has the same number. */
+    static final int VARIANTS = 24;
     static final Logger LOG = LoggerFactory.getLogger(ID);
 
     private static final DeferredRegister<EntityType<?>> TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, BH);

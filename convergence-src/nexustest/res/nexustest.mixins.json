@@ -1,0 +1,1 @@
+{"required": false, "package": "dev.convergence.nexustest.mixin", "compatibilityLevel": "JAVA_21", "client": ["DrawTraceMixin"], "injectors": {"defaultRequire": 1}}

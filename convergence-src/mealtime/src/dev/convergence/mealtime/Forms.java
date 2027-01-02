@@ -33,15 +33,16 @@ public final class Forms {
 
     private static final Map<String, Look> NAMED = new HashMap<>();
     private static final List<Rule> VOXEL = new ArrayList<>();
-    private static Pattern voxelFrom;
+    private static Pattern voxelFrom, notBlock;
     private static final Map<Item, Look> KNOWN = new IdentityHashMap<>(), ITEMS = new IdentityHashMap<>();
 
     static void load(ResourceManager m) {
-        NAMED.clear(); VOXEL.clear(); voxelFrom = null; KNOWN.clear(); ITEMS.clear();
+        NAMED.clear(); VOXEL.clear(); voxelFrom = notBlock = null; KNOWN.clear(); ITEMS.clear();
         for (Resource r : m.getResourceStack(Mealtime.id("food_forms.json"))) read(r, j -> j.entrySet().forEach(e -> { if (!e.getKey().startsWith("_")) NAMED.put(e.getKey(), look(e.getValue().getAsString())); }));
         m.getResource(Mealtime.id("voxel_items.json")).ifPresent(r -> read(r, j -> {
             j.getAsJsonArray("forms").forEach(e -> { var o = e.getAsJsonObject(); VOXEL.add(new Rule(Pattern.compile(o.get("match").getAsString()), look(o.get("look").getAsString()))); });
             voxelFrom = Pattern.compile(j.get("mods").getAsString());
+            if (j.has("blocks_except")) notBlock = Pattern.compile(j.get("blocks_except").getAsString());
         }));
     }
     private static void read(Resource r, java.util.function.Consumer<JsonObject> to) {
@@ -81,6 +82,12 @@ public final class Forms {
     private static Look of(Shape.Form f) { return new Look(f, 8); }
 
     static boolean voxelPack() { return voxelFrom != null; }
+    /** Whether the pack wants it drawn as its block, if that has a body. */
+    static boolean block(Item i) {
+        if (notBlock == null) return false;
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(i);
+        return voxelFrom.matcher(id.getNamespace()).matches() && !notBlock.matcher(id.toString()).find();
+    }
     /** The body of anything else while the voxel pack is on, or null. */
     static Look voxel(Item i) {
         if (voxelFrom == null) return null;

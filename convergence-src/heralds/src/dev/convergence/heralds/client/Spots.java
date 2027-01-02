@@ -29,7 +29,7 @@ public final class Spots {
         private static WaypointStore of;
 
         static void show(Net.Spot s) {
-            if (!(s.rank() == Rank.BOSS ? ClientConfig.BOSS_SPOTS : ClientConfig.MINIBOSS_SPOTS).get()) { hide(s.id()); return; }
+            if (!(s.rank() == Rank.BOSS ? ClientConfig.BOSS_SPOTS : ClientConfig.MINIBOSS_SPOTS).get() || far(s)) { hide(s.id()); return; }
             WaypointStore store = WaypointStore.get();
             if (store == null) return;
             if (store != of) { PINS.clear(); of = store; }
@@ -48,6 +48,14 @@ public final class Spots {
                 w.dimension = dimension;
                 store.changed();
             }
+        }
+
+        /** Only what is drawn: the place itself stays in KNOWN. */
+        private static boolean far(Net.Spot s) {
+            int most = ClientConfig.SPOT_DISTANCE.get();
+            var p = net.minecraft.client.Minecraft.getInstance().player;
+            if (most == 0 || p == null) return false;
+            return !p.level().dimension().location().equals(s.dimension()) || p.distanceToSqr(s.x() + 0.5, s.y(), s.z() + 0.5) > (double) most * most;
         }
 
         static void hide(int id) {

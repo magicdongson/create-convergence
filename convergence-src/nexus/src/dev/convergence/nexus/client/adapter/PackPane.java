@@ -408,6 +408,13 @@ final class PackPane implements PackUi.Pane, PopupMenuHandler {
         return over > 0 && Ui.in(mx, my, x + 6, top(), w - 12, (looks ? lookRows() : gridRows()) * CELL);
     }
 
+    /** The bar beside the looks, or null. */
+    @Override
+    public dev.convergence.nexus.client.Bar bar() {
+        int over = looks ? lookOver() : 0, hh = lookRows() * CELL;
+        return over <= 0 ? null : new dev.convergence.nexus.client.Bar(x + w - 9, top(), hh, Math.max(10, hh * lookRows() / (lookRows() + over)), (double) scroll / over, f -> scroll = (int) Math.round(f * over));
+    }
+
     @Override
     public void scroll(double dy) {
         if (looks) scroll = Math.clamp(scroll - (long) Math.signum(dy), 0, lookOver());

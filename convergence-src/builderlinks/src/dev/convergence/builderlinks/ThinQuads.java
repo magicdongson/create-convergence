@@ -237,6 +237,40 @@ public final class ThinQuads {
         for (int i = from; i < out.size(); i++) for (int k = 7; k < 32; k += 8) out.get(i).getVertices()[k] |= RIM_MARK;
     }
 
+    /** The rims of all panes in this block, without the model of the block. */
+    static List<Rim> rims(BlockAndTintGetter level, BlockPos pos, BlockState here, RandomSource rand) {
+        List<Rim> out = new ArrayList<>();
+        if (!Windows.framed(here)) {
+            SlabPanes.Slot slot = Thin.SLOTS ? SlabPanes.at(level, pos) : null;
+            if (slot == null) return out;
+            Look look = look(level, pos, slot, model(slot.state()).getModelData(level, pos, slot.state(), ModelData.EMPTY));
+            return rims(quads(look, 0, 0, List.of(), slot.boxes(), false, Thin.arms(look.mask).toAabbs(), rand, null));
+        }
+        var parts = Thin.parts(Thin.at(level, pos));
+        if (parts != null) for (var p : parts) if (p.thin()) {
+            Look look = look(level, pos, p.shape(), p.pane());
+            if (look != null) out.addAll(rims(quads(look, p.shape(), Windows.PLANES.getOrDefault(p.shape(), List.of()), rand, null)));
+        }
+        return out;
+    }
+
+    /** A rim: the side of the glass it is on, and its corners: the place in the block and how far from the cut. */
+    record Rim(Direction side, float[][] corners) {}
+
+    static List<Rim> rims(List<BakedQuad> quads) {
+        List<Rim> out = new ArrayList<>();
+        for (BakedQuad q : quads) {
+            if (!isRim(q)) continue;
+            TextureAtlasSprite s = q.getSprite();
+            int[] d = q.getVertices();
+            int n = d.length / 4;
+            float[][] c = new float[4][];
+            for (int i = 0; i < 4; i++) c[i] = new float[] {f(d[i * n]), f(d[i * n + 1]), f(d[i * n + 2]), (f(d[i * n + 4]) - s.getU0()) / (s.getU1() - s.getU0())};
+            out.add(new Rim(q.getDirection(), c));
+        }
+        return out;
+    }
+
     /** Whether this face lies on the side of the block that it looks at. */
     private static boolean at(List<V> v, Direction d) {
         double k = d.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1 : 0;

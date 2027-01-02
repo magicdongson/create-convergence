@@ -15,6 +15,7 @@ public abstract class IrisEclipseUniformMixin {
     @Inject(method = "addIrisExclusiveUniforms", at = @At("TAIL"), remap = false)
     private static void shaderfixes$eclipse(UniformHolder uniforms, CallbackInfo ci) {
         uniforms.uniform4f(UniformUpdateFrequency.PER_FRAME, "convergenceEclipse", PackEclipse::uniform);
+        uniforms.uniform4f(UniformUpdateFrequency.PER_FRAME, "convergenceSun", PackEclipse::sun);
         uniforms.uniform4f(UniformUpdateFrequency.PER_FRAME, "convergenceHaze", PackWeather::haze);
         uniforms.uniform4f(UniformUpdateFrequency.PER_FRAME, "convergenceAir", PackWeather::air);
         uniforms.uniform1f(UniformUpdateFrequency.PER_FRAME, "convergenceNight", PackWeather::night);

@@ -19,7 +19,17 @@
 	]
 	order_index: 0
 	progression_mode: "flexible"
-	quest_links: [ ]
+	quest_links: [
+		{
+			hide_dependency_lines: true
+			id: "6DE5ABACC6FCB310"
+			linked_quest: "1B8701E0BB0227C7"
+			x: 7.5d
+			y: 2.0d
+			shape: "gear"
+			size: 1.25d
+		}
+	]
 	quests: [
 		{
 			icon: {

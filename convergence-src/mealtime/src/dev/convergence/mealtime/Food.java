@@ -61,7 +61,7 @@ public final class Food {
     private Food boxed;              // its picture, if it is the same vessel
     private boolean asked;
 
-    private Food(BakedModel own, ItemStack s) {
+    Food(BakedModel own, ItemStack s) {
         model = own; box = new ItemStack(Kind.left(s));
         BakedModel m = own.applyTransform(ItemDisplayContext.GUI, new PoseStack(), false);
         Map<TextureAtlasSprite, Integer> seen = new LinkedHashMap<>();

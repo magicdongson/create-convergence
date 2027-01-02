@@ -10,3 +10,4 @@ irons_spellbooks-*.jar
 alloygear.jar
 inside:forgified-fabric-api-*.jar:*render*.jar
 inside:forgified-fabric-api-*.jar:fabric-api-base-*.jar
+nexus.jar

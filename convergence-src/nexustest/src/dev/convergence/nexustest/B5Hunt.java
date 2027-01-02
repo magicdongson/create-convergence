@@ -39,8 +39,24 @@ final class B5Hunt {
     }
     static Entity find(net.minecraft.server.level.ServerPlayer p, java.util.UUID id) { for (var l : p.server.getAllLevels()) { var e = l.getEntity(id); if (e != null) return e; } return null; }
 
+    static net.minecraft.core.BlockPos home;
+
+    /** Two hundred blocks: nearer is shown, farther not, and it comes back. */
+    static void far(java.util.UUID w) {
+        srv(p -> { var e = find(p, w); var c = new net.minecraft.world.level.ChunkPos(e.blockPosition()); p.serverLevel().setChunkForced(c.x, c.z, true); });
+        int n = chat().size();
+        for (int d : new int[]{195, 215, 190, 400}) {
+            srv(p -> { var e = find(p, w); p.getAbilities().mayfly = p.getAbilities().flying = true; p.onUpdateAbilities(); p.teleportTo(p.serverLevel(), e.getX(), e.getY(), e.getZ() + d, 0, 0); }); sleep(2500);
+            var at = server(p -> find(p, w).position()); boolean want = d < 200;
+            check(d + " blocks away it is " + (want ? "shown" : "not shown") + ": " + text(), until(() -> pins().stream().anyMatch(x -> Math.abs(x.x - at.x) < 3 && Math.abs(x.z - at.z) < 3) == want, 8000));
+        }
+        check("the chat still has the place: ", chat().stream().anyMatch(s -> s.contains("Wither")));
+        srv(p -> p.teleportTo(p.serverLevel(), home.getX(), home.getY(), home.getZ(), 0, 0)); sleep(2500);
+    }
+
     static void main() {
-        create(); close();
+        if (mc.player == null) create(); close();
+        home = server(p -> p.blockPosition());
         srv(p -> { p.setInvulnerable(true); p.server.setDifficulty(Difficulty.NORMAL, true); });
         check("none at first: " + text(), count(0));
         var a = call("minecraft:warden", 12, 12); boolean one = count(1); log(text());
@@ -51,6 +67,7 @@ final class B5Hunt {
         shot("b5_boss_chat");
         srv(p -> find(p, w).teleportTo(p.getX() + 60, p.getY() + 3, p.getZ())); check("it moved, the waypoint too: " + text(), until(() -> { var l = pins(); return l.size() == 1 && Math.abs(l.get(0).x - mc.player.getX() - 60) < 3; }, 9000));
         var x = call("cataclysm:ignis", -16, 8); check("a second boss, two waypoints: " + text(), count(2));
+        far(w);
         // leaving and coming back
         run(() -> { mc.level.disconnect(); mc.disconnect(new GenericMessageScreen(Component.empty())); mc.setScreen(new TitleScreen()); }); sleep(4000);
         run(() -> mc.createWorldOpenFlows().openWorld(WORLD, () -> {})); inWorld("back in the world"); close();
@@ -58,7 +75,9 @@ final class B5Hunt {
         srv(p -> { var e = (LivingEntity) find(p, w); e.kill(); }); check("the dead one is off the map: " + text(), count(1));
         srv(p -> { var e = find(p, x); var n = p.server.getLevel(net.minecraft.world.level.Level.NETHER); e.changeDimension(new net.minecraft.world.level.portal.DimensionTransition(n, new net.minecraft.world.phys.Vec3(8, 200, 8), net.minecraft.world.phys.Vec3.ZERO, 0, 0, net.minecraft.world.level.portal.DimensionTransition.DO_NOTHING));
             n.setChunkForced(0, 0, true); });
-        check("it went to the Nether, the waypoint too: " + text(), until(() -> { var l = pins(); return l.size() == 1 && l.get(0).dimension.contains("nether"); }, 12000));
+        check("it went to the Nether, so nothing is shown here: " + text(), count(0));
+        srv(p -> p.teleportTo(p.server.getLevel(net.minecraft.world.level.Level.NETHER), 30, 200, 8, 0, 0)); check("in the Nether its waypoint is there: " + text(), until(() -> { var l = pins(); return l.size() == 1 && l.get(0).dimension.contains("nether"); }, 15000)); close();
+        srv(p -> p.teleportTo(p.server.overworld(), home.getX(), home.getY(), home.getZ(), 0, 0)); check("and back it is not: " + text(), count(0));
         srv(p -> { for (var l : p.server.getAllLevels()) for (var e : l.getAllEntities()) if (e != p && e instanceof LivingEntity) e.discard(); }); check("all gone: " + text(), count(0));
         bar();
     }

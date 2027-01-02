@@ -38,4 +38,14 @@ def build(g):
         heat = r.get("heat_requirement")
         if heat: out["heat_requirement"] = heat
         g.write(f"convergence:alloying/{name}", out)
+    # every metal that can be molten can become an ingot again
+    poured = set()
+    for rid in set(g.orig_index) | set(g.written):
+        if "filling/" not in rid or "ingot" not in rid: continue
+        r = g.written.get(rid) or g.orig(rid)
+        if not r or not any("ingot_pattern" in str(i.get("item")) for i in r.get("ingredients", [])): continue
+        mods = [c["modid"] for c in r.get("neoforge:conditions", []) if c.get("type") == "neoforge:mod_loaded"]
+        if all(x == "minecraft" or g.has(x) for x in mods): poured |= {i["fluid"] for i in r["ingredients"] if "fluid" in i}
+    lost = sorted(set(METALS) - poured)
+    if lost: raise SystemExit(f"alloying: no ingot is cast from {', '.join(lost)}")
     print(f"  alloying: {len(ALLOYS)} alloys from molten metals")

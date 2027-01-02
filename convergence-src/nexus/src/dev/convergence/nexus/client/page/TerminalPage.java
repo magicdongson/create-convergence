@@ -53,6 +53,12 @@ public final class TerminalPage extends Page {
     }
 
     @Override
+    public dev.convergence.nexus.client.Bar bar(NexusScreen s) {
+        int max = total() - rows(), hh = rows() * 18;
+        return max <= 0 ? null : new dev.convergence.nexus.client.Bar(x + w + 1, y + HEAD, hh, Math.max(10, hh * rows() / total()), (double) first / max, f -> first = (int) Math.round(f * max));
+    }
+
+    @Override
     public void drawScrollbar(NexusScreen s, GuiGraphics g) {
         int max = total() - rows(), hh = rows() * 18;
         if (max <= 0) return;

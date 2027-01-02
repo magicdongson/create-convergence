@@ -1,6 +1,5 @@
 package dev.convergence.nexus.client;
 
-import dev.convergence.nexus.Nexus;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -18,7 +17,7 @@ import net.minecraft.util.RandomSource;
 
 /**
  * The crossed chains and the padlock over a slot that is not bought yet, and how they shake, break and fall when it is. Only a picture: the slot can be used from the
- * moment it opens. The fall starts when a slot that was just seen locked on this very screen is open, so opening a screen shows nothing.
+ * moment it opens. Each theme has its own metal. The fall starts when a slot that was just seen locked on this very screen is open, so opening a screen shows nothing.
  */
 public final class Chains {
     private static final long SHAKE = 320, LIFE = 2600, FRESH = 1000;
@@ -37,7 +36,7 @@ public final class Chains {
     public static void draw(GuiGraphics g, int x, int y, float alpha) {
         com.mojang.blaze3d.systems.RenderSystem.enableBlend();
         g.setColor(1f, 1f, 1f, alpha);
-        g.blitSprite(Nexus.rl("lock/slot"), x, y, 16, 16);
+        Ui.sprite(g, "lock/slot", x, y, 16, 16);
         g.setColor(1f, 1f, 1f, 1f);
     }
 
@@ -84,7 +83,7 @@ public final class Chains {
                     g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(p.sprite.equals("body") || p.sprite.equals("shackle") ? -wiggle * 1.4f : wiggle));
                     g.pose().translate(p.cx - 8, p.cy - 8, 0);
                 }
-                g.blitSprite(Nexus.rl("lock/" + p.sprite), Math.round(-p.cx), Math.round(-p.cy), 16, 16);
+                Ui.sprite(g, "lock/" + p.sprite, Math.round(-p.cx), Math.round(-p.cy), 16, 16);
                 g.pose().popPose();
             }
         }

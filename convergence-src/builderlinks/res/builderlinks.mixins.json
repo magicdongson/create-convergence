@@ -29,6 +29,7 @@
     "SlabPaneSkipMixin",
     "ThinModelMixin",
     "WeatherCutMixin",
+    "WeatherEdgesMixin",
     "WeatherFilmsAccessor",
     "WeatherLooksMixin",
     "WeatherSeesMixin",

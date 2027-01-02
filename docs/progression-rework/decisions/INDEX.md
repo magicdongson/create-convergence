@@ -2,10 +2,26 @@
 
 Made by `tools/decisions.py --index` from the logs in this folder. Do not edit it: change the log.
 
-736 decisions: 685 active, 14 proposed, 36 replaced, 1 undone. Newest first.
+752 decisions: 701 active, 14 proposed, 36 replaced, 1 undone. Newest first.
 
 | No. | Date | Decision | Decided by | Status |
 |---|---|---|---|---|
+| [SIXTH-016](v8-sixth.md) | 2027-01-01 | The cloud deck is at most white | this agent | Active |
+| [SIXTH-015](v8-sixth.md) | 2027-01-01 | Voxy saves a piece of land before it puts it away | this agent | Active |
+| [SIXTH-014](v8-sixth.md) | 2027-01-01 | Frost also grows along the cut edge of a pane | this agent | Active |
+| [SIXTH-013](v8-sixth.md) | 2027-01-01 | AstemirLib asks for the depth format every time | this agent | Active |
+| [SIXTH-012](v8-sixth.md) | 2027-01-01 | Far land trusts the real land | this agent | Active |
+| [SIXTH-011](v8-sixth.md) | 2027-01-01 | Every molten metal becomes an ingot again | this agent | Active |
+| [SIXTH-010](v8-sixth.md) | 2027-01-01 | Switchup selects a tool slot instead of emptying it | this agent | Active |
+| [SIXTH-009](v8-sixth.md) | 2027-01-01 | Locks wear the theme of Nexus | this agent | Active |
+| [SIXTH-008](v8-sixth.md) | 2027-01-01 | The bar next to the recipe window can be dragged | this agent | Active |
+| [SIXTH-007](v8-sixth.md) | 2027-01-01 | Boss waypoints hide beyond 200 blocks | this agent | Active |
+| [SIXTH-006](v8-sixth.md) | 2027-01-01 | A zebra's stripes come from its own number | this agent | Active |
+| [SIXTH-005](v8-sixth.md) | 2027-01-01 | One text for each enchantment | this agent | Active |
+| [SIXTH-004](v8-sixth.md) | 2027-01-01 | Furnaces are a page of Nexus, with their own menu behind it | this agent | Active |
+| [SIXTH-003](v8-sixth.md) | 2027-01-01 | The moon of an eclipse is measured from the sun that is on screen | this agent | Active |
+| [SIXTH-002](v8-sixth.md) | 2027-01-01 | What is worn on the head keeps its own model | this agent | Active |
+| [SIXTH-001](v8-sixth.md) | 2027-01-01 | Long weapons are held as their own mod holds them | this agent | Active |
 | [VISUALS-086](visuals.md) | 2027-01-01 | Create: Atmospherics alone makes the clouds, out over the far land | user, this agent | Active |
 | [EQUIPMENT-040](equipment.md) | 2027-01-01 | Convergence Armor gives 1,000 mana | user | Active |
 | [EQUIPMENT-039](equipment.md) | 2027-01-01 | All magic armor on one curve | user, this agent | Active |

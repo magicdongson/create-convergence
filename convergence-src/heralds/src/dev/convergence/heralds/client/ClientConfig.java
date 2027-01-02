@@ -6,7 +6,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class ClientConfig {
     static final ModConfigSpec SPEC;
     public static final ModConfigSpec.BooleanValue BOSSES, MINIBOSSES, SOUND, MAP, EDGE, PORTRAITS, CHAT, BOSS_SPOTS, MINIBOSS_SPOTS, BAR;
-    public static final ModConfigSpec.IntValue BOSS_SECONDS, MINIBOSS_SECONDS, SCALE;
+    public static final ModConfigSpec.IntValue BOSS_SECONDS, MINIBOSS_SECONDS, SCALE, SPOT_DISTANCE;
 
     static {
         var b = new ModConfigSpec.Builder();
@@ -21,6 +21,7 @@ public final class ClientConfig {
         b.pop().push("map");
         BOSS_SPOTS = b.comment("A boss that has come has a waypoint until it is dead or gone. Needs Diorama. It is never saved.").define("bossWaypoints", true);
         MINIBOSS_SPOTS = b.comment("The same for minibosses.").define("minibossWaypoints", true);
+        SPOT_DISTANCE = b.comment("A waypoint of a boss or miniboss is hidden while you are more than this many blocks away from it, or in another dimension. It comes back when you come back.", "The coordinates stay in the chat. 0: always shown.").defineInRange("waypointDistance", 200, 0, 100000);
         MAP = b.comment("Bosses and minibosses have a frame of their own on Diorama's map.").define("frames", true);
         EDGE = b.comment("A boss just outside the small map is shown at its edge.").define("bossAtTheEdge", true);
         PORTRAITS = b.comment("Mobs for which Diorama has neither an icon nor a face are shown with a small picture of themselves instead of a dot.").define("portraits", true);

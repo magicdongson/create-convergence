@@ -47,7 +47,7 @@ public final class NexusMenu extends AbstractContainerMenu {
     public static final int RESULT = 0, CRAFT = 1, ARMOR = 10, OFFHAND = 14, MAIN = 15, HOTBAR = 42, TRASH = 51, MODULES = 52;
     public static final String G_MAIN = "main", G_HOTBAR = "hotbar", G_CRAFT = "craft", G_ARMOR = "armor", G_OFFHAND = "offhand";
     public static final String G_CURIOS = "curios", G_TOOLS = "tools", G_BELT = "belt", G_BOOKS = "books", G_TABLE = "crafting_table", G_CURIOS_COSMETIC = "curios_cosmetic", G_COSMETIC = "cosmetic_armor";
-    public static final String G_PACK_EQUIP = "backpack_equip", G_PACK = "backpack/", G_MOUNT = "mount", G_STORE = "store";
+    public static final String G_PACK_EQUIP = "backpack_equip", G_PACK = "backpack/", G_MOUNT = "mount", G_STORE = "store", G_STATION = "station";
     /** The terminal whose page is open, an empty group, and the ten slots of a Crafting Terminal: result, then grid. */
     public static final String G_TERMINAL = "terminal", G_TERMINAL_CRAFT = "terminal_craft";
     public static final EquipmentSlot[] ARMOR_SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
@@ -75,6 +75,10 @@ public final class NexusMenu extends AbstractContainerMenu {
     public int mount = -1, mountGear;
     /** Container id of the chest or other storage whose slots are shown, or -1, and how many stand in a row. */
     public int store = -1, storeCols = 9;
+    /** Container id of the furnace or other station that is shown, or -1, what it is, and client: how far it is. */
+    public int station = -1;
+    public dev.convergence.nexus.module.StationModule.Kind stationKind;
+    public int[] stationData = {};
     /** Container id of the terminal that is shown, or -1. */
     public int terminal = -1;
     /** Where the storage stands, or null. */
@@ -155,6 +159,7 @@ public final class NexusMenu extends AbstractContainerMenu {
         mountGear = 0;
         store = -1;
         terminal = -1;
+        station = -1;
         incomplete = false;
     }
 
@@ -416,7 +421,7 @@ public final class NexusMenu extends AbstractContainerMenu {
             if (!taken.isEmpty()) p.drop(taken, false);
             return ItemStack.EMPTY;
         }
-        if (fromInventory && !view.startsWith(G_PACK) && !view.equals(G_STORE) && !view.equals(G_TERMINAL) && stack.is(TABLES) && slotsOf(G_TABLE).stream().noneMatch(Slot::hasItem) && moveTo(stack, G_TABLE)) {
+        if (fromInventory && !view.startsWith(G_PACK) && !view.equals(G_STORE) && !view.equals(G_TERMINAL) && !view.equals(G_STATION) && stack.is(TABLES) && slotsOf(G_TABLE).stream().noneMatch(Slot::hasItem) && moveTo(stack, G_TABLE)) {
             if (stack.isEmpty()) slot.setByPlayer(ItemStack.EMPTY, before); else slot.setChanged();
             return ItemStack.EMPTY; // one is enough: a stack's other tables stay where they are
         }
@@ -425,6 +430,7 @@ public final class NexusMenu extends AbstractContainerMenu {
             slot.onQuickCraft(stack, before);
         } else if (!fromInventory) {
             if (!toInventory(stack, false)) return ItemStack.EMPTY;
+            if (groups.get(G_STATION) instanceof Group g && g.has(index)) slot.onQuickCraft(stack, before); // what a furnace made counts as made
         } else if (!moveFromInventory(p, index, stack)) {
             return ItemStack.EMPTY;
         }
@@ -439,9 +445,9 @@ public final class NexusMenu extends AbstractContainerMenu {
         // an open page acts like an open chest: it comes first
         if (view.startsWith(G_PACK) && moveTo(stack, view)) return true;
         if (view.equals(G_STORE) && moveTo(stack, G_STORE)) return true;
-        if (view.equals(G_TERMINAL)) {
+        if (view.equals(G_TERMINAL) || view.equals(G_STATION)) {
             if (!(p instanceof ServerPlayer sp)) return false; // only the server knows what still fits
-            int left = Modules.byId("terminal").put(sp, stack).getCount();
+            int left = Modules.byId(view.equals(G_STATION) ? "stations" : "terminal").put(sp, stack).getCount();
             boolean moved = left < stack.getCount();
             stack.setCount(left);
             if (moved) return true;
@@ -477,7 +483,7 @@ public final class NexusMenu extends AbstractContainerMenu {
 
     /** Client: slots the scroll wheel may fill or empty besides the inventory: the open backpack, storage or animal. */
     public boolean inOpenPage(int slot) {
-        Group g = inOpenPack(slot) ? groups.get(view) : view.equals(G_MOUNT) ? groups.get(G_MOUNT) : null;
+        Group g = inOpenPack(slot) ? groups.get(view) : view.equals(G_MOUNT) || view.equals(G_STATION) ? groups.get(view) : null;
         return g != null && g.has(slot);
     }
 
@@ -495,6 +501,32 @@ public final class NexusMenu extends AbstractContainerMenu {
             default -> Nexus.LOG.debug("Nexus: unknown action {}", kind);
         }
         broadcastChanges();
+    }
+
+    /** Puts one item, or as many as fit, that this takes into the first slot of the station. What lies there and is something else goes back first. */
+    public void fillStation(net.minecraft.world.item.crafting.Ingredient in, boolean most) {
+        Group g = groups.get(G_STATION);
+        if (g == null || g.size() == 0) return;
+        Slot to = slots.get(g.start());
+        if (to.hasItem() && !in.test(to.getItem())) {
+            ItemStack old = to.getItem();
+            toInventory(old, false);
+            to.setChanged();
+            if (!old.isEmpty()) return;
+            to.set(ItemStack.EMPTY);
+        }
+        for (int i = MAIN; i < HOTBAR + 9; i++) {
+            Slot from = slots.get(i);
+            ItemStack s = from.getItem(), has = to.getItem();
+            if (s.isEmpty() || !from.mayPickup(player) || !in.test(s) || !to.mayPlace(s) || !has.isEmpty() && !ItemStack.isSameItemSameComponents(has, s)) continue;
+            int n = Math.min(most ? s.getCount() : 1, Math.min(to.getMaxStackSize(s), s.getMaxStackSize()) - has.getCount());
+            if (n <= 0) return;
+            ItemStack moved = s.copyWithCount(has.getCount() + n);
+            from.remove(n);
+            from.setChanged();
+            to.setByPlayer(moved);
+            if (!most) return;
+        }
     }
 
     public void moduleAction(ServerPlayer p, String kind, String group, CompoundTag data) {

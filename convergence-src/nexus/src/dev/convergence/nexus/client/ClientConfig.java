@@ -13,7 +13,7 @@ public final class ClientConfig {
             "survival", "storage", "quests", "travel", "reference");
 
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue REPLACE, STATIONS, BACKPACKED, OTHERS, MOUNTS, STORAGE, TERMINALS, CAPACITY, PANE_ADDS, DESCRIPTIONS, RETURN, MODEL, EFFECTS, ACCESSORIES_PANE, PACK_TABS, SEARCH_DIM, SEARCH_TOOLTIPS,
+    public static final ModConfigSpec.BooleanValue REPLACE, STATIONS, STATIONS_HERE, BACKPACKED, OTHERS, MOUNTS, STORAGE, TERMINALS, CAPACITY, PANE_ADDS, DESCRIPTIONS, RETURN, MODEL, EFFECTS, ACCESSORIES_PANE, PACK_TABS, SEARCH_DIM, SEARCH_TOOLTIPS,
             SEARCH_FOCUS, SEARCH_CLEAR, PROTECT_LOCKED, TOOL_LINES, TOOL_OVERLAYS, OVERLAYS, BELT_SCROLL, BELT_PICK, CONFIRM_SKILLS;
     public static final ModConfigSpec.EnumValue<Theme> THEME;
     public static final ModConfigSpec.EnumValue<Preview> PREVIEW;
@@ -31,6 +31,7 @@ public final class ClientConfig {
         OTHERS = b.comment("Open the skill tree and the body screen as Nexus pages, also with those mods' own keys.").define("openSkillsAndBodyHere", true);
         MOUNTS = b.comment("Open the inventories of horses, llamas, elephants and other animals as a Nexus page.").define("openMountsHere", true);
         STORAGE = b.comment("Open chests, barrels, shulker boxes, hoppers and other plain storage as a Nexus page.").define("openStorageHere", true);
+        STATIONS_HERE = b.comment("Open furnaces, smokers, smelters, brewing stands and cooking pots as a Nexus page.").define("openStationsHere", true);
         TERMINALS = b.comment("Open Storage Terminals and Crafting Terminals as a Nexus page.").define("openTerminalsHere", true);
         CAPACITY = b.comment("Show how full the storage is, as a bar above the items of a terminal.").define("storageCapacityBar", true);
         CONFIRM_SKILLS = b.comment("Ask before a skill of Tyz's Skills is bought or refunded, in its own screen too.").define("confirmSkills", true);

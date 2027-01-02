@@ -111,6 +111,8 @@ public final class Glass {
             if (ClientLinks.WEATHER) for (Part p : parts) if (p.glass) {
                 if (ClientLinks.IRIS) ShaderGlass.name(ctx, p.camo);
                 Films.emit(level, pos, p.shape, p.camo, ctx);
+                ThinQuads.Look thin = p.data.get(ThinQuads.LOOK);
+                if (thin != null) Films.edges(level, pos, Windows.pane(p.shape, p.camo), ctx, () -> ThinQuads.quads(thin, p.shape, Windows.PLANES.getOrDefault(p.shape, List.of()), rand.get(), null));
             }
         } finally { if (ClientLinks.IRIS) ShaderGlass.name(ctx, null); }
     }
@@ -140,7 +142,10 @@ public final class Glass {
             if (ClientLinks.IRIS) ShaderGlass.name(ctx, state);
             join.more.outputTo(ctx.getEmitter());
             join.more.reset();
-            if (ClientLinks.WEATHER) Films.emit(level, pos, Windows.pane(slot), ctx);
+            if (ClientLinks.WEATHER) {
+                Films.emit(level, pos, Windows.pane(slot), ctx);
+                Films.edges(level, pos, Windows.pane(slot), ctx, () -> ThinQuads.quads(look, 0, 0, List.of(), slot.boxes(), false, Thin.arms(look.mask()).toAabbs(), rand.get(), null));
+            }
         } finally { if (ClientLinks.IRIS) ShaderGlass.name(ctx, null); }
     }
 

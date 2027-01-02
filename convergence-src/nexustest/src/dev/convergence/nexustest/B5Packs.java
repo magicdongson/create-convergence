@@ -102,8 +102,26 @@ final class B5Packs {
         srv(p -> p.setItemInHand(InteractionHand.MAIN_HAND, item("minecraft:iron_sword", 1))); strike(stone); check("a sword stays: " + held(), held().contains("iron_sword"));
         srv(p -> p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY)); strike(stone); check("an empty hand gets one too: " + held(), held().contains("diamond_pickaxe"));
         sleep(4500); check("and is empty again: " + held(), server(p -> p.getMainHandItem().isEmpty()) && Polished.inPack("minecraft:diamond_pickaxe") == 1);
+        // Nexus' tool slots: chosen, not moved
+        srv(p -> { for (var k : dev.convergence.nexus.Belt.Kind.values()) { String t = switch (k) { case PICKAXE -> "netherite_pickaxe"; case SHOVEL -> "iron_shovel"; case SWORD -> "iron_sword"; default -> ""; };
+            dev.convergence.nexus.Belt.put(p, k.ordinal()); dev.convergence.nexus.Belt.setHeld(p, t.isEmpty() ? ItemStack.EMPTY : item("minecraft:" + t, 1)); } dev.convergence.nexus.Belt.put(p, -1); p.setItemInHand(InteractionHand.MAIN_HAND, item("minecraft:torch", 5)); });
+        sleep(400);
+        strike(stone); check("the better pickaxe in the tool slot is chosen: " + held() + " slot " + belt(), held().contains("netherite_pickaxe") && belt() == 0 && Polished.inPack("minecraft:diamond_pickaxe") == 1);
+        check("the client knows: " + client(() -> dev.convergence.nexus.Belt.selected(mc.player)), until(() -> dev.convergence.nexus.Belt.selected(mc.player) == 0, 2000));
+        strike(log); check("no axe there, so the one from the backpack, in the hotbar: " + held() + " slot " + belt(), held().contains("iron_axe") && belt() == -1 && inBelt(0).contains("netherite_pickaxe"));
+        strike(dirt); check("then the shovel of the tool slot, and the torches are home: " + held() + " slot " + belt(), held().contains("iron_shovel") && belt() == 1 && Polished.inPack("minecraft:iron_axe") == 1 && Polished.inPack("minecraft:torch") == 0);
+        sleep(4500); check("in the end the torches again: " + held() + " slot " + belt(), held().contains("torch") && belt() == -1 && inBelt(1).contains("iron_shovel") && inBelt(0).contains("netherite_pickaxe"));
+        srv(p -> dev.convergence.nexus.Belt.select(p, 1)); strike(log); check("from a tool slot to the backpack: " + held() + " slot " + belt(), held().contains("iron_axe") && belt() == -1 && inBelt(1).contains("iron_shovel"));
+        sleep(4500); check("and back to that tool slot: " + held() + " slot " + belt(), belt() == 1 && held().contains("iron_shovel") && Polished.inPack("minecraft:iron_axe") == 1 && Polished.inPack("minecraft:torch") == 0);
+        strike(stone); srv(p -> dev.convergence.nexus.Belt.select(p, 2)); sleep(4500); check("what the player chose since stays: slot " + belt(), belt() == 2);
+        strike(stone); check("the sword stays too: " + held(), held().contains("iron_sword"));
+        check("nothing lost, nothing twice: " + server(p -> { int n = 0; for (ItemStack s : p.getInventory().items) n += s.getCount(); return n; }), server(p -> { int n = 0; for (ItemStack s : p.getInventory().items) n += s.getCount(); return n; }) == 5 && Polished.inPack("minecraft:diamond_pickaxe") == 1 && Polished.inPack("minecraft:stone_pickaxe") == 1);
+        srv(p -> { for (int k = 0; k < 3; k++) { dev.convergence.nexus.Belt.put(p, k); dev.convergence.nexus.Belt.setHeld(p, ItemStack.EMPTY); } dev.convergence.nexus.Belt.select(p, -1); p.getInventory().clearContent(); });
         srv(p -> { for (BlockPos b : List.of(stone, log, dirt)) p.serverLevel().setBlock(b, Blocks.AIR.defaultBlockState(), 3); });
     }
+
+    static int belt() { return server(p -> dev.convergence.nexus.Belt.selected(p)); }
+    static String inBelt(int n) { return server(p -> dev.convergence.nexus.Belt.get(p, n).toString()); }
 
     static void farmhand() {
         BlockPos c = server(p -> p.blockPosition().offset(0, 0, 3));
@@ -123,6 +141,8 @@ final class B5Packs {
         check("Nexus opens", open()); check("the backpack's page", tab("backpack/0"));
         sleep(600); check("opening it breaks nothing: " + client(Chains::falling), client(Chains::falling) == 0);
         shot("b5_locks");
+        for (var t : dev.convergence.nexus.client.ClientConfig.Theme.values()) { run(() -> dev.convergence.nexus.client.ClientConfig.set(dev.convergence.nexus.client.ClientConfig.THEME, t)); sleep(400); shot("b6_locks_" + t.name().toLowerCase()); }
+        run(() -> dev.convergence.nexus.client.ClientConfig.set(dev.convergence.nexus.client.ClientConfig.THEME, dev.convergence.nexus.client.ClientConfig.Theme.DARK));
         int i = client(() -> { for (var s : menu().slotsOf(NexusMenu.G_PACK + 0)) if (s.x > -1000 && s instanceof UnlockableSlot u && !u.isUnlocked()) return s.index; for (var s : menu().slots) if (s.x > -1000 && s instanceof UnlockableSlot u && !u.isUnlocked()) return s.index; return -1; });
         check("there is a locked slot", i >= 0); if (i < 0) return;
         double[] at = client(() -> { var s = menu().slots.get(i); return new double[]{nexus().getGuiLeft() + s.x + 8, nexus().getGuiTop() + s.y + 8}; });

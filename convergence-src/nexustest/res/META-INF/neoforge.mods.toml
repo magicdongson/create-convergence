@@ -1,6 +1,8 @@
 modLoader="javafml"
 loaderVersion="[4,)"
 license="MIT"
+[[mixins]]
+config="nexustest.mixins.json"
 [[mods]]
 modId="nexustest"
 version="1.0.0"

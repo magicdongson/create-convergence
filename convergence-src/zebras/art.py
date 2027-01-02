@@ -2,7 +2,7 @@
 The stripes are worked out in the space of the model and then put on the texture, so they run on over the edges of the boxes.
 BOXES are the sizes and texture corners of the shapes Better Horses uses for its Przewalski's horse and its small foals:
 part: (parent, pivot, [(texture corner, from, size)]). A second box over the first one carries spots or socks and stays empty here."""
-import math, os
+import math, os, random
 from PIL import Image
 
 ADULT = {
@@ -42,6 +42,22 @@ COATS = {
     "grevy": dict(step=2.9, white=(236, 231, 222), black=(44, 36, 34), shadow=None, belly=True, legs=1.0),
 }
 
+VARIANTS = 24  # of every coat; Zebras.VARIANTS has the same number
+
+
+def variant(c, i):
+    """One zebra's own stripes. Number 0 is the coat as it was drawn first. What makes the kind (white belly, width of the stripes, brown between them) moves only a little,
+    so that a mountain zebra stays one; where the stripes lie, how they bend, fork and break off is each animal's own."""
+    c = dict(dict(seed=3, bend=.16, lean=1.4, phase=0, neck=.15, face=0, broken=0, fork=0, sock=0, grey=0), **c)
+    if i == 0: return c
+    r = random.Random(f"{c['step']} {i}")
+    c.update(seed=100 + i * 7, step=c["step"] * r.uniform(.86, 1.16), bend=r.uniform(.12, .34), lean=r.uniform(.9, 2.1), phase=r.random(), neck=r.random(), face=r.random(),
+             broken=r.choice((0, 0, .35, .6)), fork=r.choice((0, .3, .55)), legs=c["legs"] * r.uniform(.72, 1.25), sock=r.choice((0, 0, .5)), grey=r.uniform(-9, 9))
+    warm = r.uniform(-6, 6); c["white"] = tuple(round(v + c["grey"] * .6 + w) for v, w in zip(c["white"], (warm * .3, 0, -warm)))
+    c["black"] = tuple(round(v + max(0, c["grey"]) * .8 + w) for v, w in zip(c["black"], (abs(warm) * .6, 0, 0)))
+    if c["shadow"] and r.random() < .35: c["shadow"] = None
+    return c
+
 
 def noise(x, y, z, seed=0):
     def h(i, j, k):
@@ -80,26 +96,28 @@ def draw(shape, size, c, small):
     im = Image.new("RGBA", (size, size)); k = .62 if small else 1.0
     body = shape["body"][2][0]; top = body[1][1]; tall = body[2][1]; back = body[1][2] + body[2][2]; long = body[2][2]
     for (x, y), part, face, q, m, (s, t, a, b) in texels(shape):
-        step = c["step"] * k; wob = noise(m[0] * .33 / k, m[1] * .33 / k, m[2] * .33 / k, 3) * .16
+        step = c["step"] * k; wob = noise(m[0] * .33 / k, m[1] * .33 / k, m[2] * .33 / k, c["seed"]) * c["bend"]
+        # a slow second wave pushes a stripe over by up to half of its width: there it forks
+        wob += c["fork"] * max(0, noise(m[0] * .14 / k, m[1] * .2 / k, m[2] * .14 / k, c["seed"] + 1) - .15)
         dark, base = None, c["white"]
         low = (q[1] - top) / tall  # 0 on the back, 1 under the belly
         if part == "body":
             # upright on the shoulder, leaning over more and more towards the rump until they lie flat on the thigh
-            r = max(0, (q[2] - (back - long * .5)) / (long * .5)); lean = r ** 1.4
-            f = (q[2] * (1 - .55 * lean) + (q[1] - top) * 1.15 * lean) / step + wob
-            dark = wave(f) - .02
+            r = max(0, (q[2] - (back - long * .5)) / (long * .5)); lean = r ** c["lean"]
+            f = (q[2] * (1 - .55 * lean) + (q[1] - top) * 1.15 * lean) / step + wob + c["phase"]
+            dark = wave(f) - .02 - c["broken"] * max(0, noise(m[0] * .4 / k, m[1] * .4 / k, m[2] * .4 / k, c["seed"] + 2) - .1) * 1.6
             if face == "top" and abs(q[0]) < .9 * max(k, .7): dark = 1  # the line along the back
             if face == "bottom": dark = -1 if c["belly"] or abs(q[0]) > 1 * k else .4
             elif c["belly"] and low > .8: dark = -1
             if c["step"] < 3.5 and low > .66 and face != "top": dark = -1
-        elif part == "neck": dark = wave(q[1] / (step * .92) + wob + .15)
+        elif part == "neck": dark = wave(q[1] / (step * .92) + wob + c["neck"])
         elif part == "mane" or part == "mane_top":
             f = q[1] + (0 if part == "mane" else -6 * k)
-            dark = wave(f / (step * .92) + .15) + .1
+            dark = wave(f / (step * .92) + c["neck"]) + .1
             if face == "back" and small or not small and q[2] > 4.6: dark = 1  # dark tips
         elif part == "head":
             side = face in ("right", "left")
-            dark = wave((q[2] * .75 + q[1] * .8) / (step * .74) + wob) if side else wave(q[0] / (step * .56) + .5) if face in ("front", "top") else wave(q[1] / (step * .7))
+            dark = wave((q[2] * .75 + q[1] * .8) / (step * .74) + wob + c["face"]) if side else wave(q[0] / (step * .56) + .5) if face in ("front", "top") else wave(q[1] / (step * .7))
             if face == "bottom": dark = -1
         elif part == "snout":
             near = -q[2] / (5 * k)  # 1 at the nose
@@ -114,7 +132,7 @@ def draw(shape, size, c, small):
         else:  # legs, with the hoof at the bottom
             hoof = q[1] > (-1.0 if not small else -.5)
             if hoof or face == "bottom": im.putpixel((x, y), (*shade((56, 50, 50), x, y, 5), 255)); continue
-            dark = wave(q[1] / (step * .74) + wob * .7) - (.1 if abs(m[0]) > 3 * k else .35)
+            dark = wave(q[1] / (step * .74) + wob * .7 + c["phase"]) - (.1 if abs(m[0]) > 3 * k else .35) - (1 - c["legs"]) * 1.2 - c["sock"] * max(0, 1 + q[1] / (7 * k))
             if q[1] > -3 * k: dark = max(dark, .3)
         col = c["black"] if dark > .12 else mix(c["black"], base, .52) if dark > -.12 else base
         if c["shadow"] and part == "body" and dark < -.78 and .1 < low < .8 and q[2] > back - long * .55: col = c["shadow"]
@@ -181,7 +199,9 @@ def main():
     here = os.path.dirname(os.path.abspath(__file__)); skins = here + "/res/assets/zebras/textures/entity/horse/zebra"
     for d in (skins + "/baby", here + "/res/assets/zebras/textures/item", here + "/res/assets/icys-better-horses/textures/gui/stable_handbook/portraits"): os.makedirs(d, exist_ok=True)
     for name, c in COATS.items():
-        draw(ADULT, 128, c, False).save(f"{skins}/{name}.png"); draw(FOAL, 64, c, True).save(f"{skins}/baby/{name}.png")
+        for i in range(VARIANTS):
+            own = variant(c, i); n = f"{name}_{i}" if i else name
+            draw(ADULT, 128, own, False).save(f"{skins}/{n}.png", optimize=True); draw(FOAL, 64, own, True).save(f"{skins}/baby/{n}.png", optimize=True)
     icon(16).save(here + "/res/assets/zebras/textures/item/zebra_horse_spawn_egg.png")
     icon(17).save(here + "/res/assets/icys-better-horses/textures/gui/stable_handbook/portraits/zebra.png")
 

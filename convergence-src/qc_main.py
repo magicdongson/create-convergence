@@ -55,7 +55,8 @@ chapter("welcome", "&6Welcome to Convergence", "create:creative_blaze_cake", "gu
       "&aSurvival&r: thirst and heat, backpacks, animals, fossils, caves, kitchens, the undead, monster lairs, the Deep Nether, the Far End and the Upfall.\n"
       "&bEngineering&r: Immersive Engineering, storage, trains, steam armor, guns, enchanting, better gear and decoration.", sub="Chapter index", deps="w.start", x=2.5, y=4.5,
       icon="minecraft:filled_map", xp=10, nxt="fs.wood"),
-], xp=10, accent=art.BRASS_L, icons=["create:creative_blaze_cake", "create:precision_mechanism"])
+], xp=10, accent=art.BRASS_L, icons=["create:creative_blaze_cake", "create:precision_mechanism"],
+   links=[("wt.intro", 7.5, 2, {"shape": "gear", "size": 1.25})])
 
 # ================================================================== FIRST STEPS
 SKY = (150, 205, 150)

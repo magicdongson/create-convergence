@@ -12,6 +12,7 @@ import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(value = "shaderfixes", dist = Dist.CLIENT)
 public final class ShaderFixes {
+    static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("shaderfixes");
     public ShaderFixes(IEventBus bus, ModContainer mod) {
         Settings.init(mod);
         if (ModList.get().isLoaded("create_wizardry")) bus.addListener(EventPriority.HIGHEST, ShaderFixes::wizardryModels);
@@ -24,6 +25,7 @@ public final class ShaderFixes {
             NeoForge.EVENT_BUS.addListener(FarClouds::tick);
             NeoForge.EVENT_BUS.addListener(FarClouds::onStage);
         }
+        if (ModList.get().isLoaded("voxy") && ModList.get().isLoaded("voxyseedgen")) NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> FarAir.tick());
         if (ModList.get().isLoaded("iris") && ModList.get().isLoaded("aeronauticswinds")) NeoForge.EVENT_BUS.addListener(LateHaze::onStage);
         NeoForge.EVENT_BUS.addListener(LateSunBeams::onStage);
         if (ModList.get().isLoaded("iris")) {

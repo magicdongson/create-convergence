@@ -38,11 +38,19 @@
 ]
 ],
 "advancednetherite create": [
-13,
+17,
 [
-"alloygear:molten_netherite_diamond",
-"alloygear:molten_netherite_emerald",
-"alloygear:molten_netherite_gold"
+"advancednetherite:netherite_diamond_ingot",
+"advancednetherite:netherite_emerald_ingot",
+"advancednetherite:netherite_gold_ingot"
+]
+],
+"advancednetherite create_wt": [
+4,
+[
+"advancednetherite:netherite_diamond_ingot",
+"advancednetherite:netherite_emerald_ingot",
+"advancednetherite:netherite_gold_ingot"
 ]
 ],
 "advancednetherite ec_ad": [
@@ -262,15 +270,15 @@
 ]
 ],
 "alloyed create": [
-36,
+37,
 [
 "alloyed:bronze_ingot",
 "alloyed:bronze_ingot",
-"alloygear:molten_bronze"
+"alloyed:bronze_ingot"
 ]
 ],
 "alloyed create_wt": [
-10,
+11,
 [
 "alloygear:bronze_axe_head",
 "alloygear:bronze_hoe_head",
@@ -841,19 +849,19 @@
 ]
 ],
 "betterend create": [
-74,
+77,
 [
 "betterend:aeternium_axe_head",
 "betterend:aeternium_hoe_head",
-"betterend:aeternium_pickaxe_head"
+"betterend:aeternium_ingot"
 ]
 ],
 "betterend create_wt": [
-15,
+18,
 [
 "betterend:aeternium_axe_head",
 "betterend:aeternium_hoe_head",
-"betterend:aeternium_pickaxe_head"
+"betterend:aeternium_ingot"
 ]
 ],
 "betterend ec_ad": [
@@ -970,11 +978,17 @@
 ]
 ],
 "betternether create": [
-46,
+47,
 [
 "cataclysm:flame_eye",
-"alloygear:molten_cincinnasite",
-"betternether:cincinnasite"
+"betternether:cincinnasite_ingot",
+"alloygear:molten_cincinnasite"
+]
+],
+"betternether create_wt": [
+1,
+[
+"betternether:cincinnasite_ingot"
 ]
 ],
 "betternether createaddition": [
@@ -1148,7 +1162,7 @@
 ]
 ],
 "cataclysm create": [
-66,
+67,
 [
 "cataclysm:abyss_eye",
 "cataclysm:ancient_spear",
@@ -1172,6 +1186,12 @@
 1,
 [
 "combine:bloodrite"
+]
+],
+"cataclysm create_wt": [
+1,
+[
+"cataclysm:black_steel_ingot"
 ]
 ],
 "cataclysm createaddition": [
@@ -1494,7 +1514,7 @@
 ]
 ],
 "create create_wt": [
-192,
+211,
 [
 "create_wt:brass_axe_head",
 "create_wt:brass_hoe_head",
@@ -1502,7 +1522,7 @@
 ]
 ],
 "create createaddition": [
-80,
+81,
 [
 "ars_nouveau:enchanting_apparatus",
 "cataclysm:desert_eye",
@@ -1585,7 +1605,7 @@
 ]
 ],
 "create immersiveengineering": [
-237,
+239,
 [
 "aeronauticswinds:thermometer",
 "cataclysm:laser_gatling",
@@ -1743,11 +1763,11 @@
 ]
 ],
 "create subterrous": [
-56,
+57,
 [
 "cataclysm:mech_eye",
 "create:precision_mechanism",
-"alloygear:molten_wolfram"
+"subterrous:wolfram_ingot"
 ]
 ],
 "create supergear": [
@@ -1759,11 +1779,11 @@
 ]
 ],
 "create thaumaturge": [
-198,
+200,
 [
 "cataclysm:void_eye",
-"alloygear:molten_thaumium",
-"alloygear:molten_void_metal"
+"thaumaturge:ingot_thaumium",
+"thaumaturge:ingot_void"
 ]
 ],
 "create throwback": [
@@ -1781,19 +1801,19 @@
 ]
 ],
 "create undead_revamp2": [
-20,
+21,
 [
+"undead_revamp2:bostroxingot",
 "alloygear:molten_bostrox",
-"combine:marrowmaw",
-"minecraft:bone"
+"combine:marrowmaw"
 ]
 ],
 "create upfall": [
-41,
+43,
 [
-"alloygear:molten_levitite",
-"alloygear:molten_nimbusite",
-"alloygear:levitite_axe_head"
+"upfall:levitite_ingot",
+"upfall:nimbusite_ingot",
+"alloygear:molten_levitite"
 ]
 ],
 "create wan_ancient_beasts": [
@@ -1930,6 +1950,12 @@
 "simulated:gimbal_sensor"
 ]
 ],
+"create_wt createaddition": [
+1,
+[
+"createaddition:electrum_ingot"
+]
+],
 "create_wt fight_club": [
 4,
 [
@@ -1939,7 +1965,7 @@
 ]
 ],
 "create_wt immersiveengineering": [
-13,
+15,
 [
 "alloygear:constantan_axe_head",
 "alloygear:constantan_hoe_head",
@@ -1954,12 +1980,31 @@
 "alloygear:electrum_pickaxe_head"
 ]
 ],
-"create_wt upfall": [
-5,
+"create_wt subterrous": [
+1,
 [
-"alloygear:nimbusite_axe_head",
-"alloygear:nimbusite_hoe_head",
-"alloygear:nimbusite_pickaxe_head"
+"subterrous:wolfram_ingot"
+]
+],
+"create_wt thaumaturge": [
+2,
+[
+"thaumaturge:ingot_thaumium",
+"thaumaturge:ingot_void"
+]
+],
+"create_wt undead_revamp2": [
+1,
+[
+"undead_revamp2:bostroxingot"
+]
+],
+"create_wt upfall": [
+7,
+[
+"upfall:levitite_ingot",
+"upfall:nimbusite_ingot",
+"alloygear:nimbusite_axe_head"
 ]
 ],
 "createaddition immersiveengineering": [

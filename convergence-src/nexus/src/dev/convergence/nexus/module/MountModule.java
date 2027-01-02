@@ -215,6 +215,7 @@ public final class MountModule implements SlotModule {
         @Override public void setChanged() { of.setChanged(); }
         @Override public ItemStack remove(int n) { return of.remove(n); }
         @Override public void onTake(Player p, ItemStack s) { of.onTake(p, s); }
+        @Override public void onQuickCraft(ItemStack now, ItemStack old) { of.onQuickCraft(now, old); }
         @Override public boolean mayPlace(ItemStack s) { return of.isActive() && of.mayPlace(s); }
         @Override public boolean mayPickup(Player p) { return of.isActive() && of.mayPickup(p); }
         @Override public int getMaxStackSize() { return of.getMaxStackSize(); }

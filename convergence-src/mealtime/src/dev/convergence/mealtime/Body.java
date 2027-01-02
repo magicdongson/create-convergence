@@ -29,6 +29,8 @@ public final class Body implements BakedModel {
     /** Steps a meal is drawn in. */
     static final int STEPS = 12;
     private static final Map<BakedModel, Body> FOODS = new IdentityHashMap<>(), FLATS = new IdentityHashMap<>(), ITEMS = new IdentityHashMap<>();
+    /** Things that are drawn as their block, and those that have none: an empty place. */
+    private static final Map<BakedModel, java.util.Optional<Stand>> STANDS = new IdentityHashMap<>();
     /** Bodies made and faces in them so far, for the test. */
     public static int made; public static long faces;
     /** Pictures no body could be made of. They stay flat; the game goes on. */
@@ -37,11 +39,11 @@ public final class Body implements BakedModel {
     /** Who holds what is drawn next, see applyTransform. */
     private static LivingEntity holder;
 
-    static void forget() { FOODS.clear(); FLATS.clear(); ITEMS.clear(); BROKEN.clear(); }
+    static void forget() { FOODS.clear(); FLATS.clear(); ITEMS.clear(); STANDS.clear(); BROKEN.clear(); }
 
     /** The model the game should draw instead of its own: called for every item it draws. */
     public static BakedModel instead(ItemStack s, BakedModel m, LivingEntity who) {
-        if (s.isEmpty() || m instanceof Body || m.isCustomRenderer() || m.isGui3d() || BROKEN.contains(m)) return m;
+        if (s.isEmpty() || m instanceof Body || m instanceof Stand || m.isCustomRenderer() || m.isGui3d() || BROKEN.contains(m)) return m;
         holder = who;
         try { return choose(s, m, who); }
         catch (RuntimeException x) { failed++; BROKEN.add(m); org.slf4j.LoggerFactory.getLogger("mealtime").error("No body for " + s.getItem(), x); return m; }
@@ -49,6 +51,11 @@ public final class Body implements BakedModel {
     private static BakedModel choose(ItemStack s, BakedModel m, LivingEntity who) {
         Foods f = Mealtime.foods(); boolean food = Kind.edible(s);
         if (!food) {
+            if (Forms.block(s.getItem())) {
+                var block = STANDS.get(m);
+                if (block == null) STANDS.put(m, block = java.util.Optional.ofNullable(Stand.of(s.getItem(), m)));
+                if (block.isPresent()) return block.get();
+            }
             Forms.Look l = Forms.voxel(s.getItem());
             return l == null ? m : keep(ITEMS, m, s, l, false);
         }
@@ -61,7 +68,7 @@ public final class Body implements BakedModel {
     }
     private static Body keep(Map<BakedModel, Body> in, BakedModel m, ItemStack s, Forms.Look l, boolean food) {
         Body b = in.get(m);
-        if (b == null) in.put(m, b = new Body(m, Food.of(s, m), l, food, null, 0, false));
+        if (b == null) in.put(m, b = new Body(m, Food.of(s, m), l, food, null, 0, false, s.copyWithCount(1)));
         return b;
     }
 
@@ -96,8 +103,16 @@ public final class Body implements BakedModel {
     private final List<BakedQuad> all = new ArrayList<>();
     private final Gui gui;
     private final ItemTransforms transforms;
+    private final ItemStack item;
+    private final float eaten;
+    private final boolean straight;
+    /** For each way to be shown the model the item itself would take for it. Most have one for all. Others show one thing in a slot and another in the hand or on the head, and
+     *  how it is held belongs to that one: Create's goggles on the head, the long weapons of Weaponry Tinkering in the hand. */
+    private final BakedModel[] own = new BakedModel[ItemDisplayContext.values().length];
+    private final Body[] others = new Body[own.length];
 
-    private Body(BakedModel m, Food f, Forms.Look l, boolean edible, Body whole, float eaten, boolean straight) {
+    private Body(BakedModel m, Food f, Forms.Look l, boolean edible, Body whole, float eaten, boolean straight, ItemStack item) {
+        this.item = item; this.eaten = eaten; this.straight = straight;
         flat = m; food = f; look = l; this.edible = edible; this.whole = whole == null ? this : whole;
         front = !l.form().stands();
         List<BakedQuad> seen = new ArrayList<>();
@@ -112,7 +127,7 @@ public final class Body implements BakedModel {
         if (eaten <= 0) return whole;
         if (whole.later == null) whole.later = new Body[2 * (STEPS + 1)];
         int i = Mth.clamp(Math.round(eaten * STEPS), 1, STEPS), at = i + (straight ? STEPS + 1 : 0);
-        if (whole.later[at] == null) whole.later[at] = new Body(flat, food, look, edible, whole, i / (float) STEPS, straight);
+        if (whole.later[at] == null) whole.later[at] = new Body(flat, food, look, edible, whole, i / (float) STEPS, straight, item);
         return whole.later[at];
     }
     List<BakedQuad> quads() { return all; }
@@ -146,8 +161,25 @@ public final class Body implements BakedModel {
         return deep <= 1 / 16F ? o : new ItemTransform(o.rotation, new Vector3f(o.translation).add(0, 0, -(deep - 0.5F / 16) * o.scale.z), o.scale, o.rightRotation);
     }
 
+    private BakedModel its(ItemDisplayContext c) {
+        BakedModel m = whole.own[c.ordinal()];
+        if (m == null) whole.own[c.ordinal()] = m = flat.applyTransform(c, new PoseStack(), false);
+        return m;
+    }
+
     @Override public BakedModel applyTransform(ItemDisplayContext c, PoseStack pose, boolean left) {
         if (c == ItemDisplayContext.GUI && (!edible || Mealtime.foods() != Foods.ALL)) return flat.applyTransform(c, pose, left);
+        if (c == ItemDisplayContext.HEAD) return flat.applyTransform(c, pose, left); // worn, it is placed by whoever draws it, to fit the model it has
+        if (c != ItemDisplayContext.GUI) {
+            BakedModel its = its(c);
+            if (its != flat) {
+                if (its.isCustomRenderer() || its.isGui3d()) return flat.applyTransform(c, pose, left); // it has a body already
+                Body b = whole.others[c.ordinal()];
+                if (b == null) b = whole.others[c.ordinal()] = new Body(its, new Food(its, item), look, edible, null, 0, false, item);
+                if (b.food.solid()) return flat.applyTransform(c, pose, left);
+                return (bitten() ? b.after(eaten, straight) : b).applyTransform(c, pose, left);
+            }
+        }
         if (Crowd.flat(c, pose, all.size())) return flat.applyTransform(c, pose, left);
         (ahead(c) ? AHEAD : transforms.getTransform(c)).apply(left, pose);
         return c == ItemDisplayContext.GUI ? whole.gui : this; // in a slot it is always whole: the stack is not smaller yet

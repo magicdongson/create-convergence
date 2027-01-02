@@ -5,9 +5,9 @@
   "plugin": "dev.convergence.shaderfixes.mixin.Plugin",
   "compatibilityLevel": "JAVA_21",
   "client": ["ThaumaturgeLateQueueMixin", "ThaumaturgeObeliskMixin", "BclibAutoFixMixin", "ExmiUpgradeOrbMixin", "AtmosphericsSunBeamsMixin", "AtmosphericsFoamLightMixin",
-    "AtmosphericsEclipseMixin", "AtmosphericsPackTypeMixin", "AtmosphericsMistMixin", "AtmosphericsCloudHoleMixin", "AtmosphericsRainSlantMixin", "AtmosphericsRainDropMixin", "AtmosphericsRainEdgeMixin", "AtmosphericsRealShadersMixin", "AtmosphericsLateSkyMixin", "IrisEclipseUniformMixin", "IrisLightShapesMixin", "LateDrawsMixin",
-    "SortedLabelMixin", "SortedLabelSinkMixin", "HorizonsFarTintMixin", "HorizonsHangingIceMixin", "RoomParticlesMixin", "NearDropsMixin", "VoxyDepthMixin", "VoxyFarCloudsMixin", "AtmosphericsFarBandAccess", "AtmosphericsFarBandMixin", "AtmosphericsHangingIceMixin", "WeatherGlassFogMixin", "ArsSecondSkyMixin", "AtmosphericsSecondSkyMixin",
+    "AtmosphericsEclipseMixin", "AtmosphericsSunSizeMixin", "AtmosphericsPackSunMixin", "AtmosphericsSunAxesAccess", "AtmosphericsPackTypeMixin", "AtmosphericsMistMixin", "AtmosphericsCloudHoleMixin", "AtmosphericsRainSlantMixin", "AtmosphericsRainDropMixin", "AtmosphericsRainEdgeMixin", "AtmosphericsRealShadersMixin", "AtmosphericsLateSkyMixin", "IrisEclipseUniformMixin", "IrisLightShapesMixin", "LateDrawsMixin",
+    "SortedLabelMixin", "SortedLabelSinkMixin", "HorizonsFarTintMixin", "HorizonsHangingIceMixin", "RoomParticlesMixin", "NearDropsMixin", "VoxyDepthMixin", "VoxyFarCloudsMixin", "AtmosphericsFarBandAccess", "AtmosphericsFarBandMixin", "AtmosphericsHangingIceMixin", "WeatherGlassFogMixin", "ArsSecondSkyMixin", "AstemirDepthFormatMixin", "AtmosphericsSecondSkyMixin", "AtmosphericsDeckLightMixin",
     "CopyIrisDepthMixin", "CopyWeatherGlassMixin", "CopyVeilDepthMixin", "CopySproutDepthMixin", "NtglProjectilesMixin",
-    "CopyWeatherGlassStagingMixin", "CopyForgetMixin", "NexusLibNamesMixin", "NtglListOnceMixin", "IronsCurioOnceMixin", "WaylandCursorMixin", "FastModelsBufferMixin", "FastModelsEmfMixin", "DioramaEndMixin", "DioramaFacesMixin", "SeedGenNoticeMixin"],
+    "CopyWeatherGlassStagingMixin", "CopyForgetMixin", "NexusLibNamesMixin", "NtglListOnceMixin", "IronsCurioOnceMixin", "WaylandCursorMixin", "FastModelsBufferMixin", "FastModelsEmfMixin", "DioramaEndMixin", "DioramaFacesMixin", "SeedGenNoticeMixin", "SeedGenRealMixin", "VoxyRawIngestMixin", "VoxyAirMixin", "VoxyUnloadMixin", "VoxySectionAccess"],
   "injectors": {"defaultRequire": 1}
 }

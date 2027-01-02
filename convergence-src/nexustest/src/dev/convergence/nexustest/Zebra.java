@@ -34,7 +34,8 @@ final class Zebra {
         close();
         srv(p -> { p.setInvulnerable(true); p.getInventory().clearContent(); p.serverLevel().setDayTime(6000); });
         clear();
-        old(); wild(); foal(); stripes(); mount(); book(); look();
+        if (System.getProperty("nexustest.part", "").equals("patterns")) { patterns(); clear(); srv(p -> p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL)); return; }
+        old(); wild(); foal(); stripes(); mount(); book(); look(); patterns();
         clear();
         srv(p -> p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL)); // the pictures were taken in creative
     }
@@ -156,6 +157,25 @@ final class Zebra {
     }
 
     static final class NexusMenuAt { static final int MAIN = dev.convergence.nexus.NexusMenu.MAIN; }
+
+    /** Brief 6: dozens of patterns, each there, and the same for an animal whenever it is asked. */
+    static void patterns() {
+        var of = new java.util.TreeMap<String, Integer>(); int[] bad = {0}; var lost = new java.util.TreeSet<String>();
+        var ids = server(p -> { var l = new java.util.ArrayList<UUID>(); for (int i = 0; i < 900; i++) l.add(UUID.randomUUID()); return l; });
+        run(() -> { for (int i = 0; i < ids.size(); i++) {
+            var z = (icy.betterhorses.net.entity.BhBreedHorse) BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(NEW)).create(mc.level); z.setUUID(ids.get(i)); z.bhSetCoat(i % 3);
+            var r = mc.getEntityRenderDispatcher().getRenderer(z); String t = r.getTextureLocation(z).toString();
+            if (!t.equals(r.getTextureLocation(z).toString())) bad[0]++;
+            of.merge(t, 1, Integer::sum); if (mc.getResourceManager().getResource(r.getTextureLocation(z)).isEmpty()) lost.add(t);
+            z.setBaby(true); var y = r.getTextureLocation(z); if (!y.getPath().endsWith(t.substring(t.lastIndexOf('/') + 1)) || !y.getPath().contains("/baby/")) bad[0]++; if (mc.getResourceManager().getResource(y).isEmpty()) lost.add(y.toString());
+        } });
+        check("dozens of patterns: " + of.size() + " among 900 zebras, the commonest " + java.util.Collections.max(of.values()) + " times", of.size() >= 60);
+        check("each keeps its own, also as a foal: " + bad[0] + " not", bad[0] == 0);
+        check("every picture is there: " + lost, lost.isEmpty());
+        srv(p -> { p.setGameMode(net.minecraft.world.level.GameType.CREATIVE); p.getInventory().clearContent(); p.teleportTo(p.serverLevel(), p.getX(), p.getY(), p.getZ(), 0, 12);
+            for (int i = 0; i < 15; i++) { var z = (icy.betterhorses.net.entity.BhBreedHorse) make(p, NEW); z.moveTo(p.getX() + (i % 5 - 2) * 2.7, p.getY() + i / 5 * 2.1, p.getZ() + 6, 90, 0); z.setNoGravity(true); z.setYBodyRot(90); z.setYHeadRot(90); z.setNoAi(true); p.serverLevel().addFreshEntity(z); z.bhSetCoat(i / 5); } });
+        run(() -> mc.options.hideGui = true); sleep(1800); shot("zebra_patterns"); run(() -> mc.options.hideGui = false);
+    }
 
     static void look() {
         srv(p -> { p.setGameMode(net.minecraft.world.level.GameType.CREATIVE); p.getInventory().clearContent(); });

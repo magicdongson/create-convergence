@@ -130,9 +130,9 @@ public final class NexusClient {
     public static void openStorageScreen(int menuId) {
         Minecraft mc = Minecraft.getInstance();
         if (held == null || mc.player == null) return;
-        boolean terminal = dev.convergence.nexus.compat.TerminalCompat.takes(held.getMenu());
-        PacketDistributor.sendToServer(new Net.Data(menuId, terminal ? "terminal_original" : "store_original",
-                terminal ? dev.convergence.nexus.NexusMenu.G_TERMINAL : dev.convergence.nexus.NexusMenu.G_STORE, new net.minecraft.nbt.CompoundTag()));
+        boolean terminal = dev.convergence.nexus.compat.TerminalCompat.takes(held.getMenu()), station = dev.convergence.nexus.module.StationModule.takes(held.getMenu());
+        PacketDistributor.sendToServer(new Net.Data(menuId, terminal ? "terminal_original" : station ? "station_original" : "store_original",
+                terminal ? dev.convergence.nexus.NexusMenu.G_TERMINAL : station ? dev.convergence.nexus.NexusMenu.G_STATION : dev.convergence.nexus.NexusMenu.G_STORE, new net.minecraft.nbt.CompoundTag()));
         mc.player.containerMenu = held.getMenu();
         showHeld(held.getMenu().containerId);
     }
@@ -199,14 +199,16 @@ public final class NexusClient {
         }
         boolean storage = e.getNewScreen() instanceof AbstractContainerScreen<?> c && !wantHeld && dev.convergence.nexus.module.StorageModule.takes(c.getMenu());
         boolean terminal = e.getNewScreen() instanceof AbstractContainerScreen<?> t && !wantHeld && dev.convergence.nexus.compat.TerminalCompat.takes(t.getMenu());
-        if (e.getNewScreen() instanceof AbstractContainerScreen<?> s && (storage || terminal || !wantHeld && dev.convergence.nexus.module.MountModule.takes(s.getMenu()))) {
-            if (!storage && !terminal && wantMount > 0) { wantMount = 0; return; }
+        boolean station = e.getNewScreen() instanceof AbstractContainerScreen<?> f && !wantHeld && dev.convergence.nexus.module.StationModule.takes(f.getMenu());
+        if (e.getNewScreen() instanceof AbstractContainerScreen<?> s && (storage || terminal || station || !wantHeld && dev.convergence.nexus.module.MountModule.takes(s.getMenu()))) {
+            if (!storage && !terminal && !station && wantMount > 0) { wantMount = 0; return; }
             var con = mc.getConnection();
             if (mc.player == null || mc.player.isSpectator() || s.getMenu() != mc.player.containerMenu || con == null || !con.hasChannel(Net.Mount.TYPE)
-                    || !dev.convergence.nexus.ServerConfig.moduleOn(terminal ? "terminal" : storage ? "storage" : "mounts")
-                    || !ClientConfig.get(terminal ? ClientConfig.TERMINALS : storage ? ClientConfig.STORAGE : ClientConfig.MOUNTS)) return;
+                    || !dev.convergence.nexus.ServerConfig.moduleOn(terminal ? "terminal" : station ? "stations" : storage ? "storage" : "mounts")
+                    || !ClientConfig.get(terminal ? ClientConfig.TERMINALS : station ? ClientConfig.STATIONS_HERE : storage ? ClientConfig.STORAGE : ClientConfig.MOUNTS)) return;
             held = s;
             dev.convergence.nexus.compat.TerminalCompat.hold(s.getMenu());
+            dev.convergence.nexus.module.StationModule.hold(s.getMenu());
             mc.options.keyUse.setDown(false); // opening a screen does the same; else a held button opens it again and again
             e.setCanceled(true);
             PacketDistributor.sendToServer(new Net.Mount());
@@ -289,5 +291,6 @@ public final class NexusClient {
         trip = Trip.NONE;
         held = null;
         dev.convergence.nexus.compat.TerminalCompat.hold(null);
+        dev.convergence.nexus.module.StationModule.hold(null);
     }
 }

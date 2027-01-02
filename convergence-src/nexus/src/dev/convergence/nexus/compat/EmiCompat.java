@@ -19,6 +19,10 @@ public final class EmiCompat implements EmiPlugin {
     public void register(EmiRegistry r) {
         r.addRecipeHandler(Nexus.MENU.get(), new StandardRecipeHandler<NexusMenu>() {
             private boolean terminal(NexusMenu m) { return TerminalCompat.ON && m.group(NexusMenu.G_TERMINAL_CRAFT) != null; }
+            /** How many of the open station's first slots take ingredients; 0 for a brewing stand, which is filled the other way round. */
+            private int station(NexusMenu m) {
+                return !m.viewing(NexusMenu.G_STATION) || m.stationKind == null ? 0 : switch (m.stationKind) { case BREWING -> 0; case ALLOY_FORGE -> 9; case COOKING_POT -> 6; case END_SMELTER, IE_ALLOY -> 2; default -> 1; };
+            }
             @Override public dev.emi.emi.api.recipe.EmiPlayerInventory getInventory(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<NexusMenu> s) {
                 return terminal(s.getMenu()) ? Terminal.inventory(s.getMenu()) : StandardRecipeHandler.super.getInventory(s);
             }
@@ -32,18 +36,21 @@ public final class EmiCompat implements EmiPlugin {
             }
             @Override public List<Slot> getInputSources(NexusMenu m) {
                 if (terminal(m)) return m.slotsOf(NexusMenu.G_MAIN);
+                if (station(m) > 0) { List<Slot> own = RecipeSources.of(m); own.addAll(getCraftingSlots(m)); return own; }
                 List<Slot> l = RecipeSources.of(m);
                 l.addAll(m.slotsOf(NexusMenu.G_CRAFT));
                 return l;
             }
-            @Override public List<Slot> getCraftingSlots(NexusMenu m) { return m.slotsOf(NexusMenu.G_CRAFT); }
-            @Override public Slot getOutputSlot(NexusMenu m) { return m.slots.get(NexusMenu.RESULT); }
+            @Override public List<Slot> getCraftingSlots(NexusMenu m) { int n = station(m); return n > 0 ? m.slotsOf(NexusMenu.G_STATION).subList(0, n) : m.slotsOf(NexusMenu.G_CRAFT); }
+            @Override public Slot getOutputSlot(NexusMenu m) { return station(m) > 0 ? null : m.slots.get(NexusMenu.RESULT); }
             @Override public boolean supportsRecipe(EmiRecipe e) {
                 var player = net.minecraft.client.Minecraft.getInstance().player;
                 if (player != null && player.containerMenu instanceof NexusMenu n && n.terminal >= 0) {
                     if (terminal(n)) return Terminal.supports(e);
                     if (n.viewing(NexusMenu.G_TERMINAL)) return false; // a Storage Terminal does not craft
                 }
+                if (player != null && player.containerMenu instanceof NexusMenu n && n.viewing(NexusMenu.G_STATION)) // a furnace does not craft
+                    return station(n) > 0 && e.getCategory().getId().toString().equals(n.stationKind.category) && e.getInputs().size() <= station(n);
                 boolean infusing = e.getCategory().getId().toString().equals("flavorbuffs:infusing"); // food and infusion, made in any grid
                 if (infusing) return true;
                 if (e.getCategory() != VanillaEmiRecipeCategories.CRAFTING || !e.supportsRecipeTree()) return false;

@@ -99,7 +99,7 @@ final class Larder {
         srv(p -> { p.stopUsingItem(); p.removeAllEffects(); p.getFoodData().setFoodLevel(6); p.getFoodData().setSaturation(4); p.getFoodData().setExhaustion(0); p.getInventory().clearContent(); p.getInventory().selected = 0; p.getInventory().setItem(0, s.copyWithCount(Math.min(5, s.getMaxStackSize()))); p.getInventory().setItem(1, item("minecraft:bread", 3)); });
         run(() -> mc.player.getInventory().selected = 0); until(() -> ItemStack.isSameItem(mc.player.getMainHandItem(), s), 3000); sleep(600);
     }
-    private static void key(boolean on) { run(() -> mc.options.keyUse.setDown(on)); }
+    static void key(boolean on) { run(() -> mc.options.keyUse.setDown(on)); }
     /** Eats until so much of the time has passed. */
     private static boolean eatTo(float t) {
         key(true); int all = client(() -> mc.player.getMainHandItem().getUseDuration(mc.player));
@@ -242,7 +242,7 @@ final class Larder {
     }
 
     // ---- the optional pack
-    private static void pack(boolean on) {
+    static void pack(boolean on) {
         run(() -> { var r = mc.getResourcePackRepository(); r.reload(); if (on) r.addPack("file/Convergence Voxel Items"); else r.removePack("file/Convergence Voxel Items"); });
         Object f = client(mc::reloadResourcePacks); ((java.util.concurrent.CompletableFuture<?>) f).join(); sleep(1500);
     }

@@ -1,5 +1,38 @@
 # Changelog
 
+## 1 January 2027, evening: furnaces in Nexus, weapons held right, clouds, eclipses and zebras
+
+**Everybody has to update before joining the server: close the game and run the install command again.** There is no new mod from others.
+
+### Screens
+
+- **Furnaces, Blast Furnaces and Smokers open in Nexus,** and so do those of other mods, the Brewing Stand, the Cooking Pot, the Alloy Forge and the ovens of Immersive Engineering. Fuel, hoppers and experience work as before.
+- **The small bar next to the recipe window can be moved.** Take it at its grip. It stays inside the window at every GUI size.
+- **Chains and locks on a backpack have the colors of your Nexus theme.**
+- **Every enchantment explains itself once.** Skewer and others had their text twice.
+
+### Things in your hands
+
+- **Glaives, katanas, maces and hammers are held by the handle** with the voxel pack, not by the blade.
+- **Repeaters, comparators, cauldrons and other small blocks look like the block** in your hand.
+- **Goggles, hats and crowns sit on your head** and no longer float beside it.
+- **Switchup uses the tool slots of Nexus too.** It only selects the tool there and goes back to your old choice three seconds after you stop.
+- **Every molten metal can be poured into an ingot** with an ingot pattern: 100 mB make one. 19 metals could not.
+
+### World
+
+- **Zebras: 72 patterns of stripes.** Each zebra keeps its own, and everybody sees the same one.
+- **Waypoints of bosses hide when you are more than 200 blocks away** and come back with you. The coordinates stay in the chat.
+- **The quest book has a page with all world tiers:** which boss opens each, and what changes.
+
+### Sky and light
+
+- **The moon of a solar eclipse covers the sun exactly,** with every shader style and without shaders.
+- **Clouds are no longer black from above** in foggy weather.
+- **No more pieces of trees floating in the sky** far away. Old ones in a single-player world go when you come near them.
+- **Blasts and effects of Archie's Dinosaurs show up on AMD cards** and on Linux.
+- **Frost grows along the edges of framed glass too,** where a slab or stairs cut it, instead of leaving a plain strip.
+
 ## 1 January 2027, morning: clouds to the horizon
 
 Only your own game changes, not the server: you can join with or without this update. To get it, close the game and run the install command again. There is no new mod.
