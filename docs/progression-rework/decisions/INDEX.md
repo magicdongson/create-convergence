@@ -2,10 +2,12 @@
 
 Made by `tools/decisions.py --index` from the logs in this folder. Do not edit it: change the log.
 
-752 decisions: 701 active, 14 proposed, 36 replaced, 1 undone. Newest first.
+754 decisions: 703 active, 14 proposed, 36 replaced, 1 undone. Newest first.
 
 | No. | Date | Decision | Decided by | Status |
 |---|---|---|---|---|
+| [QA-057](qa.md) | 2027-01-01 | The Golem Press asks for Create's sheets, and for the right metal | this agent, after a player could not make a brass golem | Active |
+| [QA-056](qa.md) | 2027-01-01 | Two blocks on the grid never crowd each other | this agent, after a player reported that funnels could not be placed | Active |
 | [SIXTH-016](v8-sixth.md) | 2027-01-01 | The cloud deck is at most white | this agent | Active |
 | [SIXTH-015](v8-sixth.md) | 2027-01-01 | Voxy saves a piece of land before it puts it away | this agent | Active |
 | [SIXTH-014](v8-sixth.md) | 2027-01-01 | Frost also grows along the cut edge of a pane | this agent | Active |

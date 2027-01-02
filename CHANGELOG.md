@@ -1,5 +1,12 @@
 # Changelog
 
+## 1 January 2027, late night: brass and iron golems
+
+**Everybody should update: close the game and run the install command again.** There is no new mod from others.
+
+- **Brass and iron golems can be made again.** The Golem Press takes Create's Brass and Iron Sheets; before, it asked for plates that have no recipe in this pack.
+- **Every golem needs its own metal.** Thaumium and void metal golems could be made out of any sheet, even cardboard.
+
 ## 1 January 2027, night: funnels can be placed again
 
 **Everybody has to update before joining the server: close the game and run the install command again.** There is no new mod from others.

@@ -559,3 +559,12 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 011 and 016 were wr
 - Instead of: The tag for the funnels as well (tried: the check still runs for them). Taking Offgrid out.
 - Where: `worldrules`: `OffgridCrowdsMixin`; `gen/modules/99zz_offgrid.py`; test `B7Funnels`, parts `steps`, `links` and `every` (all block items of the pack on a stone), and `B7Online` on a separate server
 - To change it: Take the mixin out of `worldrules.mixins.json` when Offgrid does this itself.
+
+### QA-057: The Golem Press asks for Create's sheets, and for the right metal
+- Date, status: 2027-01-01, Active
+- Decided by: this agent, after a player could not make a brass golem
+- Choice: Where Thaumaturge's parts list of a golem says its own brass or iron plate, it now says Create's Brass or Iron Sheet. An item counts as a plate only if it shares the tag of that metal (`c:plates/brass`), not the tag of all plates.
+- Why: The pack has one brass and one iron and no recipe for the two old plates, but the parts list is written in code. Brass and iron golems could not be made. The press also takes any item with a shared tag, so cardboard made a void metal golem and would have made a brass one.
+- Instead of: Giving the old plates a recipe back (two brass sheets again). Putting them back into the tag (every recipe would show both).
+- Where: `worldrules`: `GolemPlatesMixin`, `GolemPlateMatchMixin`; test `B8Golems` in the whole pack
+- To change it: Take the mixins out of `worldrules.mixins.json`.
