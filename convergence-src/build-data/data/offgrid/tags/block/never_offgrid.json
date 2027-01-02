@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "create:redstone_link",
+      "required": false
+    },
+    {
+      "id": "create_thaumaturgy:funnel_mirror",
+      "required": false
+    }
+  ]
+}

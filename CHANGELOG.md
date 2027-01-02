@@ -1,5 +1,11 @@
 # Changelog
 
+## 1 January 2027, night: funnels can be placed again
+
+**Everybody has to update before joining the server: close the game and run the install command again.** There is no new mod from others.
+
+- **Create's funnels can be placed again,** on every block and from every side. So can Redstone Links and the Funnel Mirror. Table cloths, chain conveyors, cuckoo clocks and many more, 71 blocks in all, had the same trouble. Off Grid, the mod that lets small things sit on slabs, refused them.
+
 ## 1 January 2027, evening: furnaces in Nexus, weapons held right, clouds, eclipses and zebras
 
 **Everybody has to update before joining the server: close the game and run the install command again.** There is no new mod from others.

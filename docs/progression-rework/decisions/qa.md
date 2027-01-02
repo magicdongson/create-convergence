@@ -550,3 +550,12 @@ Format and rules: `RULES.md`, "Decision log". Entries 001 to 011 and 016 were wr
 - Instead of: Mixins into Offgrid.
 - Where: -
 - To change it: `builderlinks`, `Panes.set`
+
+### QA-056: Two blocks on the grid never crowd each other
+- Date, status: 2027-01-01, Active. Replaces "no mixins into Offgrid" of QA-055 for this one case
+- Decided by: this agent, after a player reported that funnels could not be placed
+- Choice: Offgrid's check `Overlays.crowds` no longer counts ordinary blocks that sit on the grid. What sits off the grid is still in the way.
+- Why: It refused every block whose outline runs into its neighbour. Create's funnels reach two pixels into the block they hang on, so they only went on tops with a hollow (chest, hopper, basin, depot, belt). Table cloths, chain conveyors, cuckoo clocks, graves, chairs, lecterns and more were refused on some sides too: 69 block items in all. The game itself never makes this comparison. Redstone Link and Funnel Mirror are refused for another reason; for these two the tag `offgrid:never_offgrid` helps, so they are in it.
+- Instead of: The tag for the funnels as well (tried: the check still runs for them). Taking Offgrid out.
+- Where: `worldrules`: `OffgridCrowdsMixin`; `gen/modules/99zz_offgrid.py`; test `B7Funnels`, parts `steps`, `links` and `every` (all block items of the pack on a stone), and `B7Online` on a separate server
+- To change it: Take the mixin out of `worldrules.mixins.json` when Offgrid does this itself.

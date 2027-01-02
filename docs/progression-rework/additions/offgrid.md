@@ -1,6 +1,6 @@
 # Offgrid: does it fit into the pack?
 
-**Verdict: add Offgrid 2.0.0 as it is, on both sides, with its own settings.** Nothing found asks for a fix, a tag or a changed setting. The condition: the pictures with the shader in the whole pack must be looked at first (see "What only the whole pack can show").
+**Verdict: add Offgrid 2.0.0 as it is, on both sides, with its own settings.** Later found: it refused Create's funnels, Redstone Links and some other blocks, 71 block items in all; fixed beside it (QA-056). The condition: the pictures with the shader in the whole pack must be looked at first (see "What only the whole pack can show").
 
 Offgrid is all rights reserved: its jar is fetched like the others and nothing of it is copied.
 
