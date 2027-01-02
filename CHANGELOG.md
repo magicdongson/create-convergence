@@ -1,5 +1,9 @@
 # Changelog
 
+## 2 January 2027: joining the server works again
+
+- **Nobody could join the server after the last update** ("Failed to decode packet"). The list of items that do not burn was too long to be sent to a player. What burns stays the same.
+
 ## 2 January 2027: burning items and gravel
 
 **Everybody should update: close the game and run the install command again.** There is no new mod from others.
